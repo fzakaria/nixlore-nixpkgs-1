@@ -1,29 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Thu, 11 Apr 2024 13:56:22 +0000
-Message-ID: <303225.rc1561066848@nixpkgs.nixlore.dev>
-In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
-References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] avrdude: updates and enablement of compile-time features
+Date: Thu, 11 Apr 2024 13:57:06 +0000
+Message-ID: <303276.rc1561068061@nixpkgs.nixlore.dev>
+In-Reply-To: <303276.patch.55ddcaf70d70@nixpkgs.nixlore.dev>
+References: <303276@nixpkgs.nixlore.dev> <303276.patch.55ddcaf70d70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1561066848
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303276#discussion_r1561068061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/embedded/avrdude/libelf.nix b/pkgs/development/embedded/avrdude/libelf.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +    runHook postInstall
+> +  '';
 > +
-> +      etc = attrsets.mapAttrs' (
-> +        desktop: terminals:
-> +
-> +        # map desktop name such as GNOME to `xdg/gnome-xdg-terminals.list`, default to `xdg/xdg-terminals.list`
-> +        attrsets.nameValuePair (
-> +          "xdg/" + (if desktop == "default" then "" else "${strings.toLower desktop}-") + "xdg-terminals.list"
-> +        ) { text = strings.concatLines terminals; }
+> +  meta = {
+> +    description = "ELF object file access library";
+> +    homepage = "https://github.com/avrdudes/libelf";
+> +    license = lib.licenses.lgpl2Plus;
+> +    platforms = lib.platforms.all;
 
-```suggestion
-        ) { text = lib.concatLines terminals; }
-```
+We should just copy the avrdude maintainers to have a complete meta.

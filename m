@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msgpack-tools: include darwin
-Date: Thu, 11 Apr 2024 12:58:34 +0000
-Message-ID: <303169.c2049639419@nixpkgs.nixlore.dev>
-In-Reply-To: <303169@nixpkgs.nixlore.dev>
-References: <303169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] klee: 3.0 -> 3.1
+Date: Thu, 11 Apr 2024 12:58:45 +0000
+Message-ID: <303167.merged.1712840325@nixpkgs.nixlore.dev>
+In-Reply-To: <303167@nixpkgs.nixlore.dev>
+References: <303167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169#issuecomment-2049639419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303167
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you like to also test x86_64-darwin?
+Merged into release-23.11 as 6c5ad2fa3a97cd0ee44ac921a0bc1b0a780ce1be.

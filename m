@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "aisamu" <aisamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: duckdb on aarch64-darwin and x86_64-darwin
-Date: Thu, 11 Apr 2024 13:54:40 +0000
-Message-ID: <303226.c2049749921@nixpkgs.nixlore.dev>
-In-Reply-To: <303226@nixpkgs.nixlore.dev>
-References: <303226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-tools: include darwin
+Date: Thu, 11 Apr 2024 13:56:22 +0000
+Message-ID: <303169.c2049753438@nixpkgs.nixlore.dev>
+In-Reply-To: <303169@nixpkgs.nixlore.dev>
+References: <303169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303226#issuecomment-2049749921
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169#issuecomment-2049753438
+X-GitHub-Login: aisamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @annaleaves and @wegank !
+> Would you like to also test x86_64-darwin?
+
+I don't have one of those available to test right now, but will have one in 2 weeks!

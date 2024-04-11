@@ -1,32 +1,26 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.supermaven.supermaven: init at 0.1.42
-Date: Thu, 11 Apr 2024 18:04:55 +0000
-Message-ID: <303313.rc1561421259@nixpkgs.nixlore.dev>
-In-Reply-To: <303313.patch.12a172cd2ab2@nixpkgs.nixlore.dev>
-References: <303313@nixpkgs.nixlore.dev> <303313.patch.12a172cd2ab2@nixpkgs.nixlore.dev>
+Subject: Re: cpupower-gui launches through CLI but fails to launch through .desktop file
+Date: Thu, 11 Apr 2024 18:05:38 +0000
+Message-ID: <303084.c2050233349@nixpkgs.nixlore.dev>
+In-Reply-To: <303084@nixpkgs.nixlore.dev>
+References: <303084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303313#discussion_r1561421259
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303084#issuecomment-2050233349
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4099,6 +4099,26 @@ let
-> [...]
-> +        mktplcRef = {
-> +          hash = "sha256-O3AN8fy28ZSun+k6MJnJdFcmwDDE21ib+I9HtDE0JwU=";
-> +          name = "supermaven";
-> +          publisher = "supermaven";
-> +          version = "0.1.42";
-> +        };
-> +        meta = {
-> +          description = "The fastest copilot";
+@jtojnar From the link you shared:
 
-```suggestion
-          description = "The fastest copilot";
-```
-Can you improve description mentioning it is a Visual Studio Code extension? Like:
-> "A Visual Studio Code extension for code completion suggestions"
-(Main point being to point out it is a VSCode extension. Feel free to word it differently, if you wish.)
+>  A boolean value specifying if D-Bus activation is supported for this application. If this key is missing, the default value is false. If the value is true then implementations should ignore the Exec key and send a D-Bus message to launch the application. See [D-Bus Activation](https://specifications.freedesktop.org/desktop-entry-spec/desktop-entry-spec-1.1.html#dbus) for more information on how this works. **Applications should still include Exec= lines in their desktop files for compatibility with implementations that do not understand the DBusActivatable key.**
+
+From https://developer-old.gnome.org/gio/stable/gapplication-tool.html
+
+>  gapplication can be used to start applications that have DBusActivatable set to true in their .desktop files and can be used to send messages to already-running instances of other applications.
+
+If I understand these correctly using `gapplication` is correct as it uses `DBusActivatable`.
+
+However you mentioned that patching the absolute path to `gapplication` has its own issues.
+Is there any other option?

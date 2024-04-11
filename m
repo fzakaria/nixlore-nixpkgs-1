@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-monitor-attached: init at 0.1.5
-Date: Tue, 09 Apr 2024 15:58:26 +0000
-Message-ID: <283262.merged.1712678306@nixpkgs.nixlore.dev>
-In-Reply-To: <283262@nixpkgs.nixlore.dev>
-References: <283262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bazel_6: 6.4.0 -> 6.5.0
+Date: Thu, 11 Apr 2024 09:07:54 +0000
+Message-ID: <283480.c2049254724@nixpkgs.nixlore.dev>
+In-Reply-To: <283480@nixpkgs.nixlore.dev>
+References: <283480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283262
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480#issuecomment-2049254724
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddf067c116cb2ccb8b04ec9d042297d036c84b41.
+@uri-canva I think this is basically ready-for review, despite there being multiple problems:
+
+1. tests fail on darwin x86_64 and aarch64 but...
+2. tests seem to pass with my debugging change (so I would want to keep it but reword it) except that...
+3. currently darwin aarch64 builds (in general? I have another PR with the same problem) do not run and ...
+4. when I update the fixed hashes for dependent packages CI for darwin will fail because of this [issue](https://github.com/NixOS/nixpkgs/issues/294725)

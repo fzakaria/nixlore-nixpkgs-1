@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/fzf: bring back keybindings and completion option removed in #298692
-Date: Thu, 11 Apr 2024 08:51:08 +0000
-Message-ID: <303213.c2049226713@nixpkgs.nixlore.dev>
-In-Reply-To: <303213@nixpkgs.nixlore.dev>
-References: <303213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 11 Apr 2024 08:51:57 +0000
+Message-ID: <303286.c2049228006@nixpkgs.nixlore.dev>
+In-Reply-To: <303286@nixpkgs.nixlore.dev>
+References: <303286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303213#issuecomment-2049226713
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2049228006
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we could also revert https://github.com/NixOS/nixpkgs/commit/1035a9efdfe4 and optionally https://github.com/NixOS/nixpkgs/commit/de5b2ef096cc03796398f7ca627ad5f4306aa065
+For the [Reproducible Builds initiative in NixOS](https://reproducible.nixos.org), I think we are in good shape: for us the only blockers should be issues that prevent reproduction of the minimal iso. While https://github.com/orgs/NixOS/projects/30 does list some of those, the jfsutils nondeterminism seems sporadic and the others have known workarounds or a PR ready (https://github.com/NixOS/nixpkgs/issues/303436).

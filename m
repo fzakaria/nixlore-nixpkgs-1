@@ -1,27 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common libunwind
-Date: Thu, 11 Apr 2024 21:25:51 +0000
-Message-ID: <303447.rc1561766883@nixpkgs.nixlore.dev>
-In-Reply-To: <303447.patch.ae92b08fd436@nixpkgs.nixlore.dev>
-References: <303447@nixpkgs.nixlore.dev> <303447.patch.ae92b08fd436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fyta-cli: 0.3.5 -> 0.4.0
+Date: Thu, 11 Apr 2024 21:26:03 +0000
+Message-ID: <303444.r1995514360@nixpkgs.nixlore.dev>
+In-Reply-To: <303444@nixpkgs.nixlore.dev>
+References: <303444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303447#discussion_r1561766883
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303444#pullrequestreview-1995514360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  prePatch = lib.optionalString (lib.versionAtLeast release_version "15" && lib.versionOlder release_version "18") ''
-> +    cd ../${pname}
-> +    chmod -R u+w .
-> +  '';
-> +
-> +  postPatch = lib.optionalString (lib.versionAtLeast release_version "15" && lib.versionOlder release_version "18") ''
-> +    cd ../runtimes
-> +  '';
+Approved.
 
-what changed in 18?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

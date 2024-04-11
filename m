@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrutiny: 0.8.0 -> 0.8.1
-Date: Thu, 11 Apr 2024 12:05:22 +0000
-Message-ID: <303293.merged.1712837122@nixpkgs.nixlore.dev>
-In-Reply-To: <303293@nixpkgs.nixlore.dev>
-References: <303293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/getty: add option to autologin once per boot"
+Date: Thu, 11 Apr 2024 12:05:29 +0000
+Message-ID: <303340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303293
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303340
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68b3627a154ddf199ea2683d41533742d3da7c96.
+Reverts NixOS/nixpkgs#286310
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303340
+base-commit: 68b3627a154ddf199ea2683d41533742d3da7c96

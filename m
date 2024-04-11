@@ -1,48 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python312Packages.pytest-bdd: 6.1.1 -> 7.1.2, python312Packages.elastic-apm: 6.21.3 -> 6.22.0
-Date: Thu, 11 Apr 2024 13:18:03 +0000
-Message-ID: <303358@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python312Packages.pytest-bdd: 6.1.1 -> 7.1.2
+Date: Thu, 11 Apr 2024 13:18:04 +0000
+Message-ID: <303358.patch.6cde10ba6bf8@nixpkgs.nixlore.dev>
+In-Reply-To: <303358@nixpkgs.nixlore.dev>
+References: <303358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303358/commits/6cde10ba6bf8fcd9fc8a0e1e929bce73a6f9aec4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/255126893)
+Diff: https://github.com/pytest-dev/pytest-bdd/compare/refs/tags/6.1.1...7.1.2
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/pytest-dev/pytest-bdd/blob/7.1.2/CHANGES.rst
 ---
+ .../python-modules/pytest-bdd/default.nix     | 24 +++++++------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303358
-base-commit: 9f53efb9b525398a2ad9f09568bcea708dd79c97
+diff --git a/pkgs/development/python-modules/pytest-bdd/default.nix b/pkgs/development/python-modules/pytest-bdd/default.nix
+index 3660dc709f31..c5675f38cef2 100644
+--- a/pkgs/development/python-modules/pytest-bdd/default.nix
++++ b/pkgs/development/python-modules/pytest-bdd/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , mako
+ , parse
+ , parse-type
+@@ -14,27 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-bdd";
+-  version = "6.1.1";
+-  format = "pyproject";
++  version = "7.1.2";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+-    repo = pname;
++    repo = "pytest-bdd";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+76jIgfDQPdIoesTr1+QUu8wmOnrdf4KT+TJr9F2Hqk=";
++    hash = "sha256-PC4VSsUU5qEFp/C/7OTgHINo8wmOo0w2d1Hpe0EnFzE=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-setuptools.patch";
+-      url = "https://github.com/pytest-dev/pytest-bdd/commit/5d8eda3a30b47d3bd27849884a851adafca765cb.patch";
+-      hash = "sha256-G2WHaRKlQ9HINufh8wl7+ly7HfDGobMLzzlbwDwd+o8=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+@@ -42,7 +33,7 @@ buildPythonPackage rec {
+     pytest
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     mako
+     parse
+     parse-type
+@@ -63,9 +54,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "BDD library for the pytest";
+-    mainProgram = "pytest-bdd";
+     homepage = "https://github.com/pytest-dev/pytest-bdd";
++    changelog = "https://github.com/pytest-dev/pytest-bdd/blob/${version}/CHANGES.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jm2dev ];
++    mainProgram = "pytest-bdd";
+   };
+ }

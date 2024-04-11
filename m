@@ -1,59 +1,40 @@
-From: "YaroKasear" <YaroKasear@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FZF missing /share/fzf.
-Date: Thu, 11 Apr 2024 15:28:25 +0000
-Message-ID: <303381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xfce.xfce4-i3-workspaces-plugin: 1.4.1 -> 1.4.2
+Date: Thu, 11 Apr 2024 15:28:38 +0000
+Message-ID: <303382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303381
-X-GitHub-Login: YaroKasear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303382
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The fzf-0.49.0 package is missing /share/fzf, which is causing the following to appear on my terminal whenever I start my shell: 
+https://github.com/denesb/xfce4-i3-workspaces-plugin/compare/1.4.1...1.4.2
 
-```console
-[oh-my-zsh] fzf plugin: Cannot find fzf installation directory.
-Please add `export FZF_BASE=/path/to/fzf/install/dir` to your .zshrc
-```
+## Things done
 
-Googling tells me FZF_BASE is supposed to indicate /usr/share/fzf, or in the case of nixpkgs/NixOS: ${pkgs.fzf}/share/fzf.
-
-When I look at previous versions of the package, I see the directory is there, but not in  fzf-0.49.0.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install  fzf-0.49.0.
-2. Open a terminal with oh-my-zsh's fzf plugin enabled.
-3. See the error described above.
-
-### Expected behavior
-No message displayed and proper fzf integration where needed, and fzf's share directory being present.
-
-### Notify maintainers
-
-@Br1ght0ne
-@ma27
-@zowoq
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.25, NixOS, 24.05 (Uakari), 24.05.20240410.d6b3ddd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/bjv2qk3gg1iv69rbama3q9aprcp6d9wp-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/303381
+GitHub: https://github.com/NixOS/nixpkgs/pull/303382
+base-commit: 9030f1e684935133b5d93af802a10075bf4cb6f7

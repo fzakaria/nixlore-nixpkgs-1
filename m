@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
-Date: Thu, 11 Apr 2024 12:43:11 +0000
-Message-ID: <302385.c2049612225@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 12:44:38 +0000
+Message-ID: <302385.c2049614756@nixpkgs.nixlore.dev>
 In-Reply-To: <302385@nixpkgs.nixlore.dev>
 References: <302385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2049612225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2049614756
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please explore properly fixing this in another PR. Getting this fixed is release critical, the new feature is not, and fixing this will cause a lot of rebuilds, hence we should get this definitely into the next staging-next cycle to not delay build failure fixing for the 24.05 release.
+Cross-posting from https://github.com/NixOS/nixpkgs/pull/303057#issuecomment-2049602121 to for visibility:
+
+Do we need to carry over [`e05a3ec` (#303057)](https://github.com/NixOS/nixpkgs/pull/303057/commits/e05a3ec1ce20846f4520433b15b61814ae61ec19) because of the update or can we drop that here, too?

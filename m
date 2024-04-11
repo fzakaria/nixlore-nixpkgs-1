@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] enum4linux-ng: 1.3.2 -> 1.3.3
-Date: Thu, 11 Apr 2024 23:14:05 +0000
-Message-ID: <303486.patch.c0dcad2a9215@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] enum4linux-ng: format with nixfmt
+Date: Thu, 11 Apr 2024 23:14:06 +0000
+Message-ID: <303486.patch.8a1afb61b8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <303486@nixpkgs.nixlore.dev>
 References: <303486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303486/commits/c0dcad2a9215516af09bc98e2a3cf9aa59ff4577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303486/commits/8a1afb61b8e77b670820d57db3146e55c95ff160
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/enum4linux-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/enum4linux-ng/default.nix | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/tools/security/enum4linux-ng/default.nix b/pkgs/tools/security/enum4linux-ng/default.nix
-index 6c67773b6dd3..c3c267b69fdd 100644
+index c3c267b69fdd..956e71fed923 100644
 --- a/pkgs/tools/security/enum4linux-ng/default.nix
 +++ b/pkgs/tools/security/enum4linux-ng/default.nix
-@@ -6,14 +6,14 @@
+@@ -1,7 +1,8 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
+-, samba
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++  samba,
+ }:
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "enum4linux-ng";
--  version = "1.3.2";
-+  version = "1.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cddmp";
-     repo = "enum4linux-ng";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-O3TZcCn2kRLrMjQPVg8F5Q2ri968xRbXrdnfytfMkYM=";
-+    hash = "sha256-VpNYgdgvsQG5UcxoyyLCj5ijJdIKKhCSqnHTvTgD4lA=";
+@@ -16,17 +17,15 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-VpNYgdgvsQG5UcxoyyLCj5ijJdIKKhCSqnHTvTgD4lA=";
    };
  
-   build-system = with python3.pkgs; [
+-  build-system = with python3.pkgs; [
+-    setuptools
+-  ];
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  dependencies = [
+-    samba
+-  ] ++ (with python3.pkgs; [
+-    impacket
+-    ldap3
+-    pyyaml
+-  ]);
++  dependencies =
++    [ samba ]
++    ++ (with python3.pkgs; [
++      impacket
++      ldap3
++      pyyaml
++    ]);
+ 
+   # It's only a script and not a Python module. Project has no tests
+   doCheck = false;

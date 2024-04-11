@@ -1,27 +1,15 @@
-From: "lukaslihotzki" <lukaslihotzki@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] asahi-*: init
-Date: Thu, 11 Apr 2024 19:33:48 +0000
-Message-ID: <302205.rc1561549358@nixpkgs.nixlore.dev>
-In-Reply-To: <302205.rc1556048998@nixpkgs.nixlore.dev>
-References: <302205@nixpkgs.nixlore.dev> <302205.rc1556048998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.neorg: init at 8.4.0-1
+Date: Thu, 11 Apr 2024 20:32:43 +0000
+Message-ID: <302442.c2050489233@nixpkgs.nixlore.dev>
+In-Reply-To: <302442@nixpkgs.nixlore.dev>
+References: <302442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302205#discussion_r1561549358
-X-GitHub-Login: lukaslihotzki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#issuecomment-2050489233
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asahi-wifisync/package.nix b/pkgs/by-name/as/asahi-wifisync/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  cargoDepsName = pname;
-> +
-> +  meta = with lib; {
-> +    description = "A tool to sync Wifi passwords with macos on ARM Macs";
-> +    homepage = "https://crates.io/crates/asahi-wifisync";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ lukaslihotzki ];
-> +    mainProgram = "asahi-wifisync";
-
-Same as asahi-bless
+`doJailbreak` is relatively safe in Haskell because it likely won't compile if something breaks. I'm not sure if relying on tests will give us the same guarantees for lua packages.

@@ -1,35 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.0a5 -> 3.13.0a6
-Date: Thu, 11 Apr 2024 22:41:56 +0000
-Message-ID: <303478.patch.72502ca655b4@nixpkgs.nixlore.dev>
-In-Reply-To: <303478@nixpkgs.nixlore.dev>
-References: <303478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Date: Thu, 11 Apr 2024 22:42:56 +0000
+Message-ID: <303417.rc1561827640@nixpkgs.nixlore.dev>
+In-Reply-To: <303417.rc1561420603@nixpkgs.nixlore.dev>
+References: <303417@nixpkgs.nixlore.dev> <303417.rc1561420603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303478/commits/72502ca655b4292b7f91ff092330064812687f13
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1561827640
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-alpha-6
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/linux.nix b/pkgs/by-name/bi/bitwarden-desktop/linux.nix
+> @@ -0,0 +1,159 @@
+> +{ lib, pname, meta, buildNpmPackage, cargo, copyDesktopItems, dbus, electron_28
+> +, fetchFromGitHub, glib, gnome, gtk3, jq, libsecret, makeDesktopItem
+> +, makeWrapper, moreutils, napi-rs-cli, nodejs_18, patchutils_0_4_2, pkg-config
+> +, python3, runCommand, rustc, rustPlatform, ... }:
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 03147bc4c5f3..0edf4dcc027b 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -93,9 +93,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "a5";
-+      suffix = "a6";
-     };
--    hash = "sha256-Hom1NVGD58iYpaAbL2AXKP5J/bidnJeB8TNghHqu+mI=";
-+    hash = "sha256-S+85PXKygaz4HTnXRV8AA26GYZPfohpO05cP0PTLoEg=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+The first commit should be the absolute minimal to move the file. As-is, it is different enough to *not* trigger Git’s default rename threshold, meaning `git log --follow` etc. will not work, and makes it much more challenging to review because the diff does not understand the move. Further, please do not reformat the file in this way, as it is in the opposite direction of what nixfmt-rfc-style would do.
+
+Why is the `...` needed? It’s invoked by `callPackage`, after all. (I guess it is for the extra stuff, but perhaps a “nested” fn might be better e.g. `{ name, meta }: { buildNpmPackage, … }:` (or maybe the other way around?)

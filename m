@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.types.coercedTo`: `coercedType` must not have submodules. Why?
-Date: Thu, 11 Apr 2024 11:51:33 +0000
-Message-ID: <303004.c2049526378@nixpkgs.nixlore.dev>
-In-Reply-To: <303004@nixpkgs.nixlore.dev>
-References: <303004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: add cjson to obs-studio so RIST support is enabled
+Date: Thu, 11 Apr 2024 12:23:08 +0000
+Message-ID: <302830.c2049578109@nixpkgs.nixlore.dev>
+In-Reply-To: <302830@nixpkgs.nixlore.dev>
+References: <302830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303004#issuecomment-2049526378
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302830#issuecomment-2049578109
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the `coercedType`'s `.check` is used to determine whether the value needs to be coerced or not. All other fields of `coercedType`, including its merging behavior and submodules, are entirely ignored. Thus, `coercedTo (submodule { ... }) ...` is the same as `coercedTo (attrsOf raw) ...`, since both `submodule` and `attrsOf` just have `.check = isAttrs`.
+So, I'm confused, why was the same reasoning used to _remove_ dependencies in #291842, if the spurious warnings are not-so-spurious? And to be clear, it's _librist_ that depends on _cjson_, not OBS. Which is why _librist_ pulls in _cjson_:
+
+https://github.com/NixOS/nixpkgs/blob/5767a044edcd59bbac7b00709ae2012e6cd1eab4/pkgs/development/libraries/librist/default.nix#L7
+
+@natsukium  @jnsgruk thoughts?

@@ -1,51 +1,159 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python312Packages.bring-api: 0.5.6 -> 0.7.0
-Date: Thu, 11 Apr 2024 07:36:10 +0000
-Message-ID: <303297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.homeassistant-bring-api: rename to bring-api
+Date: Thu, 11 Apr 2024 07:36:11 +0000
+Message-ID: <303297.patch.7d1bcb47dbcf@nixpkgs.nixlore.dev>
+In-Reply-To: <303297@nixpkgs.nixlore.dev>
+References: <303297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303297/commits/7d1bcb47dbcfff3c2246a80fac863f2eccbbbbd6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/miaucl/bring-api/compare/refs/tags/0.5.6...0.7.0
-
-Changelog: https://github.com/miaucl/bring-api/blob/0.7.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/bring-api/default.nix      | 45 +++++++++++++++++++
+ .../homeassistant-bring-api/default.nix       | 45 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 4 files changed, 48 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bring-api/default.nix
+ delete mode 100644 pkgs/development/python-modules/homeassistant-bring-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303297
-base-commit: 7e29fe4391227feda8a30b84f0fbb02c4ef54915
+diff --git a/pkgs/development/python-modules/bring-api/default.nix b/pkgs/development/python-modules/bring-api/default.nix
+new file mode 100644
+index 000000000000..2912e26f5c80
+--- /dev/null
++++ b/pkgs/development/python-modules/bring-api/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "homeassistant-bring-api";
++  version = "0.5.6";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "miaucl";
++    repo = "homeassistant-bring-api";
++    rev = "refs/tags/${version}";
++    hash = "sha256-vfc4xKLeGF2FuBFwqU99qbkUDBK5Uz66S4F2ODRDPa8=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "homeassistant_bring_api"
++  ];
++
++  meta = with lib; {
++    description = "Module to access the Bring! shopping lists API with Home Assistant";
++    homepage = "https://github.com/miaucl/homeassistant-bring-api";
++    changelog = "https://github.com/miaucl/homeassistant-bring-api/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/development/python-modules/homeassistant-bring-api/default.nix b/pkgs/development/python-modules/homeassistant-bring-api/default.nix
+deleted file mode 100644
+index 2912e26f5c80..000000000000
+--- a/pkgs/development/python-modules/homeassistant-bring-api/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, fetchFromGitHub
+-, setuptools
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "homeassistant-bring-api";
+-  version = "0.5.6";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "miaucl";
+-    repo = "homeassistant-bring-api";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-vfc4xKLeGF2FuBFwqU99qbkUDBK5Uz66S4F2ODRDPa8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    setuptools
+-  ];
+-
+-  propagatedBuildInputs = [
+-    aiohttp
+-  ];
+-
+-  # Module has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "homeassistant_bring_api"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Module to access the Bring! shopping lists API with Home Assistant";
+-    homepage = "https://github.com/miaucl/homeassistant-bring-api";
+-    changelog = "https://github.com/miaucl/homeassistant-bring-api/blob/${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index d6f6e358a7b9..00573f5cc226 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -208,6 +208,7 @@ mapAliases ({
+   hcs_utils = hcs-utils; # added 2024-01-06
+   hdlparse = throw "hdlparse has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-01-18
+   hglib = python-hglib; # added 2023-10-13
++  homeassistant-bring-api = bring-api; # added 2024-04-11
+   homeassistant-pyozw = throw "homeassistant-pyozw has been removed, as it was packaged for home-assistant which has removed it as a dependency."; # added 2024-01-05
+   HTSeq = htseq; # added 2023-02-19
+   hyperkitty = throw "Please use pkgs.mailmanPackages.hyperkitty"; # added 2022-04-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d9a6001945e9..2226189c0815 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1730,6 +1730,8 @@ self: super: with self; {
+ 
+   brian2 = callPackage ../development/python-modules/brian2 { };
+ 
++  bring-api = callPackage ../development/python-modules/bring-api { };
++
+   broadbean = callPackage ../development/python-modules/broadbean { };
+ 
+   broadlink = callPackage ../development/python-modules/broadlink { };
+@@ -5379,8 +5381,6 @@ self: super: with self; {
+ 
+   home-assistant-bluetooth = callPackage ../development/python-modules/home-assistant-bluetooth { };
+ 
+-  homeassistant-bring-api = callPackage ../development/python-modules/homeassistant-bring-api { };
+-
+   home-assistant-chip-clusters = callPackage ../development/python-modules/home-assistant-chip-clusters { };
+ 
+   home-assistant-chip-core = callPackage ../development/python-modules/home-assistant-chip-core { };

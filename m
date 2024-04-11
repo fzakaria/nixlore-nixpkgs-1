@@ -1,40 +1,122 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.exchangelib: 5.2.0 -> 5.2.1
-Date: Thu, 11 Apr 2024 20:20:41 +0000
-Message-ID: <303443.patch.98d520fb5e9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.exchangelib: format with nixfmt
+Date: Thu, 11 Apr 2024 20:20:42 +0000
+Message-ID: <303443.patch.53f191b808a2@nixpkgs.nixlore.dev>
 In-Reply-To: <303443@nixpkgs.nixlore.dev>
 References: <303443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303443/commits/98d520fb5e9f0a513d0efcd1f9d460f4495d1775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303443/commits/53f191b808a2493a54077baac77f926aab50c1bf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/exchangelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/exchangelib/default.nix    | 69 +++++++++----------
+ 1 file changed, 31 insertions(+), 38 deletions(-)
 
 diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
-index 20e3cc1433a4..a549bd823e02 100644
+index a549bd823e02..b61753c6fe49 100644
 --- a/pkgs/development/python-modules/exchangelib/default.nix
 +++ b/pkgs/development/python-modules/exchangelib/default.nix
-@@ -28,7 +28,7 @@
+@@ -1,29 +1,30 @@
+-{ lib
+-, backports-zoneinfo
+-, buildPythonPackage
+-, cached-property
+-, defusedxml
+-, dnspython
+-, fetchFromGitHub
+-, flake8
+-, isodate
+-, lxml
+-, oauthlib
+-, psutil
+-, pygments
+-, python-dateutil
+-, pythonOlder
+-, pytz
+-, pyyaml
+-, requests
+-, requests-ntlm
+-, requests-gssapi
+-, requests-oauthlib
+-, requests-kerberos
+-, requests-mock
+-, setuptools
+-, tzdata
+-, tzlocal
++{
++  lib,
++  backports-zoneinfo,
++  buildPythonPackage,
++  cached-property,
++  defusedxml,
++  dnspython,
++  fetchFromGitHub,
++  flake8,
++  isodate,
++  lxml,
++  oauthlib,
++  psutil,
++  pygments,
++  python-dateutil,
++  pythonOlder,
++  pytz,
++  pyyaml,
++  requests,
++  requests-ntlm,
++  requests-gssapi,
++  requests-oauthlib,
++  requests-kerberos,
++  requests-mock,
++  setuptools,
++  tzdata,
++  tzlocal,
+ }:
  
  buildPythonPackage rec {
-   pname = "exchangelib";
--  version = "5.2.0";
-+  version = "5.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "ecederstrand";
-     repo = "exchangelib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-q45aYVyp75PUiqYSMSvSFMy3vaclv93QVkjKWVrxWc4=";
-+    hash = "sha256-4XcJNbnBCaSrGwfgDAlo4wCOjlwq2rLjSxRXniuzdzk=";
+@@ -40,9 +41,7 @@ buildPythonPackage rec {
+     hash = "sha256-4XcJNbnBCaSrGwfgDAlo4wCOjlwq2rLjSxRXniuzdzk=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     cached-property
+@@ -58,18 +57,14 @@ buildPythonPackage rec {
+     requests-kerberos
+     tzdata
+     tzlocal
+-  ] ++ lib.optionals (pythonOlder "3.9") [
+-    backports-zoneinfo
+-  ];
++  ] ++ lib.optionals (pythonOlder "3.9") [ backports-zoneinfo ];
+ 
+   passthru.optional-dependencies = {
+     complete = [
+       requests-gssapi
+       # requests-negotiate-sspi
+     ];
+-    kerberos = [
+-      requests-gssapi
+-    ];
++    kerberos = [ requests-gssapi ];
+     # sspi = [
+     #   requests-negotiate-sspi
+     # ];
+@@ -84,9 +79,7 @@ buildPythonPackage rec {
+     requests-mock
+   ];
+ 
+-  pythonImportsCheck = [
+-    "exchangelib"
+-  ];
++  pythonImportsCheck = [ "exchangelib" ];
+ 
+   meta = with lib; {
+     description = "Client for Microsoft Exchange Web Services (EWS)";

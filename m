@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.signatureSearch: disable package
-Date: Wed, 10 Apr 2024 23:20:55 +0000
-Message-ID: <302194.c2048587020@nixpkgs.nixlore.dev>
-In-Reply-To: <302194@nixpkgs.nixlore.dev>
-References: <302194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sagemaker: fix build and modernize
+Date: Thu, 11 Apr 2024 00:29:09 +0000
+Message-ID: <302379.merged.1712795349@nixpkgs.nixlore.dev>
+In-Reply-To: <302379@nixpkgs.nixlore.dev>
+References: <302379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302194#issuecomment-2048587020
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302379
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can just fix this up for all `ExperimentHub` dependents instead of one by one.
+Merged into master as da3e37a15463c39588dcb16da407f1ce20b0009f.

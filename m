@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmplay2: 24.04.02 -> 24.04.07
-Date: Thu, 11 Apr 2024 02:40:58 +0000
-Message-ID: <302658.r1993190189@nixpkgs.nixlore.dev>
-In-Reply-To: <302658@nixpkgs.nixlore.dev>
-References: <302658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: 0.32.6 -> 0.33.0
+Date: Thu, 11 Apr 2024 02:49:24 +0000
+Message-ID: <303019.merged.1712803764@nixpkgs.nixlore.dev>
+In-Reply-To: <303019@nixpkgs.nixlore.dev>
+References: <303019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302658#pullrequestreview-1993190189
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303019
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Merged into master as 9d1116ef745254f3ec645421ab62d7c828d77983.

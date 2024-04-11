@@ -1,19 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mikunimaru" <mikunimaru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Thu, 11 Apr 2024 06:39:16 +0000
-Message-ID: <300933.c2049018576@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: IBus module should not set `GTK_IM_MODULE = "ibus"` under gnome
+Date: Thu, 11 Apr 2024 17:50:49 +0000
+Message-ID: <300597.c2050204777@nixpkgs.nixlore.dev>
+In-Reply-To: <300597@nixpkgs.nixlore.dev>
+References: <300597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2049018576
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300597#issuecomment-2050204777
+X-GitHub-Login: mikunimaru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `qt6.qtdeclarative` fails on x86_64-darwin with `error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer`. I assume that
+Temporary workaround.
+```
+environment.variables.GTK_IM_MODULE = lib.mkForce "";
+```
 
-https://github.com/NixOS/nixpkgs/blob/d6a8dd27eead4832bead7043ba74511d68d2d811/pkgs/development/libraries/qt-6/default.nix#L32-L36
-
-also needs a darwin stdenv defined by `overrideSDK`?
+Perhaps the following patch is needed for ibus as well. Unfortunately I do not have time to work on it.
+https://github.com/NixOS/nixpkgs/pull/278765/files

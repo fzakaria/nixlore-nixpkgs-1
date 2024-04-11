@@ -1,16 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: glibc (cross-compiled from Darwin)
-Date: Thu, 11 Apr 2024 07:18:06 +0000
-Message-ID: <303193.c2049068792@nixpkgs.nixlore.dev>
-In-Reply-To: <303193@nixpkgs.nixlore.dev>
-References: <303193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prepend `vimplugin` to neovim plugins name based on lua
+Date: Thu, 11 Apr 2024 07:19:59 +0000
+Message-ID: <303200.rc1560539423@nixpkgs.nixlore.dev>
+In-Reply-To: <303200.patch.d9cf4223eb68@nixpkgs.nixlore.dev>
+References: <303200@nixpkgs.nixlore.dev> <303200.patch.d9cf4223eb68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303193#issuecomment-2049068792
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303200#discussion_r1560539423
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* APFS can do case-sensitive volumes, so I'll probably file a bug for the two relevant Nix installers to consider doing that (credits to @lheckemann for bringing this up)
-* we'll probably don't need the `ADVISORIES` file anyways, so we can probably mess around with some fetchpatch-like construct. Will try to do so soonish.
+> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+> @@ -27,8 +26,7 @@ rec {
+>      }@attrs:
+>      let
+>        drv = stdenv.mkDerivation (attrs // {
+> -        name = namePrefix + name;
+
+question: Is `buildVimPlugin` considered stable?
+I highly doubt anyone has been using the `namePrefix`, but maybe it's a good idea to default it to an empty string, with a deprecation warning if set, just in case?

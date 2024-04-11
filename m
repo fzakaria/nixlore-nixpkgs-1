@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-cmd: 0.17.5 -> 0.17.6
-Date: Thu, 11 Apr 2024 17:07:51 +0000
-Message-ID: <303410.patch.794fd46492d0@nixpkgs.nixlore.dev>
-In-Reply-To: <303410@nixpkgs.nixlore.dev>
-References: <303410@nixpkgs.nixlore.dev>
+Subject: Re: mission center fails to launch
+Date: Thu, 11 Apr 2024 17:08:02 +0000
+Message-ID: <303336.c2050137177@nixpkgs.nixlore.dev>
+In-Reply-To: <303336@nixpkgs.nixlore.dev>
+References: <303336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303410/commits/794fd46492d01641bb29161d715a28ae1c0c6c5b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303336#issuecomment-2050137177
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obs-cmd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+![image](https://github.com/NixOS/nixpkgs/assets/42209822/75c1e41b-8a07-4b42-a51c-659b01e87540)
 
-diff --git a/pkgs/by-name/ob/obs-cmd/package.nix b/pkgs/by-name/ob/obs-cmd/package.nix
-index 6d9f2763591a..f3db65626793 100644
---- a/pkgs/by-name/ob/obs-cmd/package.nix
-+++ b/pkgs/by-name/ob/obs-cmd/package.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "obs-cmd";
--  version = "0.17.5";
-+  version = "0.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "grigio";
-     repo = "obs-cmd";
-     rev = "v${version}";
--    hash = "sha256-AphpIehFHZwcZ7vO5FV6PBZSO3y6oLhH/kQhJjr34VY=";
-+    hash = "sha256-bZ3N0wCTXyCv6iBQDlieMDFa80yNu1XrI4W5EaN5y/I=";
-   };
- 
--  cargoHash = "sha256-s/nWJ/8JnZwmROFSd2y6btopk2Cxp0zkMdy7mxVxr6k=";
-+  cargoHash = "sha256-gIJOkWlBD1rv6bKf++v/pyI8/awdnZBo/U/5PFnEcvg=";
- 
-   meta = with lib; {
-     description = "Minimal CLI to control OBS Studio via obs-websocket";
+Works on
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-zen1, NixOS, 24.05 (Uakari), 24.05.20240314.d691274`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.0`
+ - nixpkgs: `/nix/store/9mf8fkjw3vw1gm4s6j5fqlwrv5wf2knf-source`
+
+```

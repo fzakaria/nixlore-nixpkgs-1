@@ -1,54 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulkan-cts: 1.3.8.1 -> 1.3.8.2
-Date: Thu, 11 Apr 2024 22:55:05 +0000
-Message-ID: <303480.patch.24e6e4d6e0da@nixpkgs.nixlore.dev>
-In-Reply-To: <303480@nixpkgs.nixlore.dev>
-References: <303480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [23.11] searxng: unstable-2023-10-31 -> 0-unstable-2024-03-08
+Date: Thu, 11 Apr 2024 22:55:07 +0000
+Message-ID: <303481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303480/commits/24e6e4d6e0dae644ec9163b857a85bbbb59334b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303481
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vulkan-cts/default.nix | 4 ++--
- pkgs/tools/graphics/vulkan-cts/sources.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
-index 58444354666f..670d2108f820 100644
---- a/pkgs/tools/graphics/vulkan-cts/default.nix
-+++ b/pkgs/tools/graphics/vulkan-cts/default.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-cts";
--  version = "1.3.8.1";
-+  version = "1.3.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "VK-GL-CTS";
-     rev = "${finalAttrs.pname}-${finalAttrs.version}";
--    hash = "sha256-lDMaJjAusK+Hva4BZnrXNmuGdSL04rh1W9PYsjxF3c8=";
-+    hash = "sha256-0Yyk7o5RSo1pzo1+oCi0TqEf62CLBURvZWgwELXDKKA=";
-   };
- 
-   prePatch = ''
-diff --git a/pkgs/tools/graphics/vulkan-cts/sources.nix b/pkgs/tools/graphics/vulkan-cts/sources.nix
-index e0a197188d66..d8dfdd6faaf6 100644
---- a/pkgs/tools/graphics/vulkan-cts/sources.nix
-+++ b/pkgs/tools/graphics/vulkan-cts/sources.nix
-@@ -11,8 +11,8 @@ rec {
-   glslang = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "glslang";
--    rev = "9fd0fcd737f1369e89fb3aa8b2e62bad57ac46c6";
--    hash = "sha256-A3IFW3kOuOGj4AfpdDfAHIySDLdIB9IK+wk8TSBcPrk=";
-+    rev = "bada5c87ec6db4441db129d8506742c4a72bd610";
-+    hash = "sha256-GayYjvJ935arbe4GUg8l6KhfImBCpqWRe8xSqlxXLYQ=";
-   };
- 
-   jsoncpp = fetchFromGitHub {
+Backport of searxng recent updates and fixes necessary to run the test.
+I haven't been following searxng development, so I'm not sure if it's ok to backport.
+If not, I would at least patch https://github.com/searxng/searxng/pull/3168, because this issue is very annoying.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested via `nixosTests.searx`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303481
+base-commit: 51651a540816273b67bc4dedea2d37d116c5f7fe

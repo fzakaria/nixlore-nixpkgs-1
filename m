@@ -1,23 +1,19 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Thu, 11 Apr 2024 09:02:38 +0000
-Message-ID: <303286.c2049245934@nixpkgs.nixlore.dev>
-In-Reply-To: <303286@nixpkgs.nixlore.dev>
-References: <303286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: fix Darwin builds
+Date: Thu, 11 Apr 2024 09:06:28 +0000
+Message-ID: <303228.c2049252261@nixpkgs.nixlore.dev>
+In-Reply-To: <303228@nixpkgs.nixlore.dev>
+References: <303228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2049245934
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303228#issuecomment-2049252261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to have https://nixos.github.io/amis either linked from the homepage or integrated into the homepage. So that people are aware again that there are AWS AMIs for 24.05!
-> 
-> Happy to coordinate with the marketing team on this
+Result of `nixpkgs-review pr 303228` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Awesome work. Let's get this work done ... are you able to do this work yourself, or you need some help from the marketing team?
+  1 package built:
 
-The relevant code is here:
-- https://github.com/NixOS/nixos-homepage/blob/main/src/components/pages/download/AWSTable.astro
-- https://github.com/NixOS/nixos-homepage/blob/main/flake.nix#L63-L65
+- trufflehog

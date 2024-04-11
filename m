@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: fix systemd-boot security warnings
-Date: Wed, 10 Apr 2024 17:34:40 +0000
-Message-ID: <300673.c2048115336@nixpkgs.nixlore.dev>
-In-Reply-To: <300673@nixpkgs.nixlore.dev>
-References: <300673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boinc: 7.24.3 -> 8.0.1
+Date: Thu, 11 Apr 2024 03:11:04 +0000
+Message-ID: <300785.merged.1712805064@nixpkgs.nixlore.dev>
+In-Reply-To: <300785@nixpkgs.nixlore.dev>
+References: <300785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#issuecomment-2048115336
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300785
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #303162
+Merged into master as 7d31098bc98e3bc56371f075e936a0378c23d52b.

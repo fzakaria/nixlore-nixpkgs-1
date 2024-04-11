@@ -1,23 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
-Date: Thu, 11 Apr 2024 04:58:21 +0000
-Message-ID: <302397.rc1560435447@nixpkgs.nixlore.dev>
-In-Reply-To: <302397.rc1555088057@nixpkgs.nixlore.dev>
-References: <302397@nixpkgs.nixlore.dev> <302397.rc1555088057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.01 -> 2024.04
+Date: Thu, 11 Apr 2024 05:21:56 +0000
+Message-ID: <302138.rc1560447932@nixpkgs.nixlore.dev>
+In-Reply-To: <302138.rc1560349377@nixpkgs.nixlore.dev>
+References: <302138@nixpkgs.nixlore.dev> <302138.rc1560349377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1560435447
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302138#discussion_r1560447932
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
-> @@ -2,13 +2,13 @@
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -607,6 +607,14 @@ in {
+>      filesToInstall = ["u-boot-sunxi-with-spl.bin"];
+>    };
 >  
->  stdenv.mkDerivation rec {
->    pname = "tiramisu";
-> -  version = "2.0.20211107";
-> +  version = "unstable-2023-03-29";
+> +  ubootTuringRK1RK3588 = buildUBoot {
 
-Can this be resolved now?
+I'm curious to hear about your rationale here.
+
+Though, the names *should* (but they don't always) reflect the defconfig name.
+
+While it's a mouthful to type, I think this name is appropriate.

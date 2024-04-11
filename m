@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stow: 2.3.1 -> 2.4.0
-Date: Thu, 11 Apr 2024 08:32:16 +0000
-Message-ID: <303021.merged.1712824336@nixpkgs.nixlore.dev>
-In-Reply-To: <303021@nixpkgs.nixlore.dev>
-References: <303021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typst-preview: 0.11.2 -> 0.11.4
+Date: Thu, 11 Apr 2024 08:36:29 +0000
+Message-ID: <302857.merged.1712824589@nixpkgs.nixlore.dev>
+In-Reply-To: <302857@nixpkgs.nixlore.dev>
+References: <302857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303021
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302857
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a9f22cf433b375a98bad7b75fbcb55451674d0b.
+Merged into master as 118bca639e6092490b60761cfe8aa74a4656fec9.

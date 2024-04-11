@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-loki,promtail: 2.9.6 -> 3.0.0
-Date: Thu, 11 Apr 2024 03:15:43 +0000
-Message-ID: <302709.merged.1712805343@nixpkgs.nixlore.dev>
-In-Reply-To: <302709@nixpkgs.nixlore.dev>
-References: <302709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioairzone-cloud: 0.4.7 -> 0.5.1
+Date: Thu, 11 Apr 2024 03:18:04 +0000
+Message-ID: <302765.r1993214631@nixpkgs.nixlore.dev>
+In-Reply-To: <302765@nixpkgs.nixlore.dev>
+References: <302765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302765#pullrequestreview-1993214631
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae58ca4c0df71f7f673b49458bb4d961560fea70.
+Changes requested.
+
+Breaks `home-assistant-component-tests.airzone_cloud`.

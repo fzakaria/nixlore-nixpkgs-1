@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: disable checks unconditionally
-Date: Thu, 11 Apr 2024 08:17:05 +0000
-Message-ID: <303296.c2049169891@nixpkgs.nixlore.dev>
-In-Reply-To: <303296@nixpkgs.nixlore.dev>
-References: <303296@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 11 Apr 2024 08:17:13 +0000
+Message-ID: <303286.c2049170099@nixpkgs.nixlore.dev>
+In-Reply-To: <303286@nixpkgs.nixlore.dev>
+References: <303286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303296#issuecomment-2049169891
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2049170099
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/295970 doubles the per-test timeout, does that help? It fixed the timeouts on my ancient 2005 hardware.
+I think the Haskell packages are fine since we just updated to GHC 9.6. We will do another round of "remove all broken flags and see how many packages do actually build now" before release, but we have plenty of time for that.

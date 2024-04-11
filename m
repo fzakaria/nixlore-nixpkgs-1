@@ -1,23 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
-Date: Thu, 11 Apr 2024 20:59:30 +0000
-Message-ID: <302397.rc1561701029@nixpkgs.nixlore.dev>
-In-Reply-To: <302397.patch.2b54af67e188@nixpkgs.nixlore.dev>
-References: <302397@nixpkgs.nixlore.dev> <302397.patch.2b54af67e188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asahi-*: init
+Date: Thu, 11 Apr 2024 21:08:22 +0000
+Message-ID: <302205.rc1561731783@nixpkgs.nixlore.dev>
+In-Reply-To: <302205.rc1556048474@nixpkgs.nixlore.dev>
+References: <302205@nixpkgs.nixlore.dev> <302205.rc1556048474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1561701029
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302205#discussion_r1561731783
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "tiramisu";
-> -  version = "2.0.20211107";
-> +  version = "2.0-unstable-2023-03-29";
+> diff --git a/pkgs/by-name/as/asahi-bless/package.nix b/pkgs/by-name/as/asahi-bless/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  cargoDepsName = pname;
+> +
+> +  meta = with lib; {
+> +    description = "A tool to select active boot partition on ARM Macs";
+> +    homepage = "https://crates.io/crates/asahi-bless";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ lukaslihotzki ];
+> +    mainProgram = "asahi-bless";
 
-can you leave a comment why version is not `2.0.20211107-unstable-2023-03-29`
+Well, I guess you could, hah 😜

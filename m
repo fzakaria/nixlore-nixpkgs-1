@@ -1,32 +1,29 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/steam: enable hashed certs
-Date: Thu, 11 Apr 2024 02:32:21 +0000
-Message-ID: <303265.patch.8088c78fba4d@nixpkgs.nixlore.dev>
-In-Reply-To: <303265@nixpkgs.nixlore.dev>
-References: <303265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shanggu-fonts: init at 1.020
+Date: Thu, 11 Apr 2024 02:33:07 +0000
+Message-ID: <303242.rc1560365184@nixpkgs.nixlore.dev>
+In-Reply-To: <303242.patch.d8f6e7df5775@nixpkgs.nixlore.dev>
+References: <303242@nixpkgs.nixlore.dev> <303242.patch.d8f6e7df5775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303265/commits/8088c78fba4d21ade61b1edc850fdaba0f537e49
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303242#discussion_r1560365184
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/sh/shanggu-fonts/package.nix b/pkgs/by-name/sh/shanggu-fonts/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pname = "shanggu-fonts";
+> +  inherit version;
+> +
+> +  outputs = [ "out" ] ++ builtins.attrNames source;
+> +
+> +  nativeBuildInputs = [ p7zip ];
+> +
+> +  unpackPhase = lib.strings.concatLines (
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 2ee464dc22d3..2826a9f40c48 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -201,6 +201,9 @@ in {
- 
-     hardware.steam-hardware.enable = true;
- 
-+    # Some games require hashed certificates
-+    security.pki.useHashedCertificates = true;
-+
-     environment.systemPackages = [
-       cfg.package
-       cfg.package.run
+```suggestion
+  unpackCmd = lib.strings.concatLines (
+```

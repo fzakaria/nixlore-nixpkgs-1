@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.result: use Dune 3
-Date: Thu, 11 Apr 2024 05:59:17 +0000
-Message-ID: <303034.c2048977270@nixpkgs.nixlore.dev>
-In-Reply-To: <303034@nixpkgs.nixlore.dev>
-References: <303034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 6.4.4 -> 7.1.0
+Date: Thu, 11 Apr 2024 06:16:31 +0000
+Message-ID: <303003.c2048994087@nixpkgs.nixlore.dev>
+In-Reply-To: <303003@nixpkgs.nixlore.dev>
+References: <303003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303034#issuecomment-2048977270
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303003#issuecomment-2048994087
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't we change the default to dune 3 here instead?
+Requires a later `checkov` release.

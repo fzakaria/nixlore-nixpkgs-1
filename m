@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.2.55 -> 3.2.60
-Date: Thu, 11 Apr 2024 08:50:01 +0000
-Message-ID: <303288.merged.1712825401@nixpkgs.nixlore.dev>
-In-Reply-To: <303288@nixpkgs.nixlore.dev>
-References: <303288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/fzf: bring back keybindings and completion option removed in #298692
+Date: Thu, 11 Apr 2024 08:50:40 +0000
+Message-ID: <303213.r1993631897@nixpkgs.nixlore.dev>
+In-Reply-To: <303213@nixpkgs.nixlore.dev>
+References: <303213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303288
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303213#pullrequestreview-1993631897
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 762b3b24c9fab5c4beb1c590f7c7b59a46640932.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

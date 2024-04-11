@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
-Date: Thu, 11 Apr 2024 07:51:19 +0000
-Message-ID: <302397.rc1560591181@nixpkgs.nixlore.dev>
-In-Reply-To: <302397.rc1555088057@nixpkgs.nixlore.dev>
-References: <302397@nixpkgs.nixlore.dev> <302397.rc1555088057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenlayer: 0.6.3 -> 0.7.0
+Date: Thu, 11 Apr 2024 08:45:50 +0000
+Message-ID: <302520.r1993622279@nixpkgs.nixlore.dev>
+In-Reply-To: <302520@nixpkgs.nixlore.dev>
+References: <302520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1560591181
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302520#pullrequestreview-1993622279
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "tiramisu";
-> -  version = "2.0.20211107";
-> +  version = "unstable-2023-03-29";
+Approved.
 
-No, certainly not `20240101`, which comes out of nowhere.
-
-Both `2.0-unstable-2023-03-29` and `2.0.20211107-unstable-2023-03-29` should be OK, choose the one you prefer.
+Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>

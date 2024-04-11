@@ -1,19 +1,17 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tablib: 3.5.0 -> 3.6.0
-Date: Thu, 11 Apr 2024 09:28:28 +0000
-Message-ID: <298350.r1993705439@nixpkgs.nixlore.dev>
-In-Reply-To: <298350@nixpkgs.nixlore.dev>
-References: <298350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] deej: init at 0.9.10
+Date: Thu, 11 Apr 2024 12:10:42 +0000
+Message-ID: <298188.c2049556904@nixpkgs.nixlore.dev>
+In-Reply-To: <298188@nixpkgs.nixlore.dev>
+References: <298188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298350#pullrequestreview-1993705439
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298188#issuecomment-2049556904
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The commit messages don't fit our [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and you merged in master. Please fix them and rebase this branch.
 
-LGTM
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Also, what does `"-X main.buildType=nix-release"` do? Does that lead to a release build?

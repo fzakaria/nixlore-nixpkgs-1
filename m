@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dirigera: 1.1.0 -> 1.1.1
-Date: Thu, 11 Apr 2024 14:18:14 +0000
-Message-ID: <303374.patch.7ab6f241e96e@nixpkgs.nixlore.dev>
-In-Reply-To: <303374@nixpkgs.nixlore.dev>
-References: <303374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardinal: 23.10 -> 24.04
+Date: Thu, 11 Apr 2024 14:18:28 +0000
+Message-ID: <303346.r1994330973@nixpkgs.nixlore.dev>
+In-Reply-To: <303346@nixpkgs.nixlore.dev>
+References: <303346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303374/commits/7ab6f241e96e0a251063627464de15e501322e6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303346#pullrequestreview-1994330973
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dirigera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dirigera/default.nix b/pkgs/development/python-modules/dirigera/default.nix
-index 7e4451553120..705d03cbe6d8 100644
---- a/pkgs/development/python-modules/dirigera/default.nix
-+++ b/pkgs/development/python-modules/dirigera/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dirigera";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Leggin";
-     repo = "dirigera";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UhHW7lwTvXncP3TVbIhtLl7sB0H2eOLOqrswRZk5xzs=";
-+    hash = "sha256-k5xChz3qfClWU131WH0CqaY8qrJXh85NQ0y1iPfnX5Y=";
-   };
- 
-   build-system = [ setuptools ];
+Builds and runs!
+
+Result of `nixpkgs-review pr 303346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cardinal
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

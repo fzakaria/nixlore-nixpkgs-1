@@ -1,17 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
-Date: Thu, 11 Apr 2024 23:04:45 +0000
-Message-ID: <303417.c2050693013@nixpkgs.nixlore.dev>
-In-Reply-To: <303417@nixpkgs.nixlore.dev>
-References: <303417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] Electron-source updates
+Date: Thu, 11 Apr 2024 23:05:24 +0000
+Message-ID: <303421.r1995612100@nixpkgs.nixlore.dev>
+In-Reply-To: <303421@nixpkgs.nixlore.dev>
+References: <303421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#issuecomment-2050693013
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303421#pullrequestreview-1995612100
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to build the Linux version on my Linux machine but I got an error during the build, one I suspect is not due to my changes.
+Approved.
 
-What was the error?
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

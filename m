@@ -1,17 +1,21 @@
-From: "rastarr" <rastarr@users.noreply.github.com>
+From: "itzwam" <itzwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ZLUDA
-Date: Thu, 11 Apr 2024 10:54:39 +0000
-Message-ID: <288392.c2049427327@nixpkgs.nixlore.dev>
-In-Reply-To: <288392@nixpkgs.nixlore.dev>
-References: <288392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubeswitch: fix broken package; add nixos module
+Date: Thu, 11 Apr 2024 13:03:36 +0000
+Message-ID: <288162.rc1560991224@nixpkgs.nixlore.dev>
+In-Reply-To: <288162.rc1530439521@nixpkgs.nixlore.dev>
+References: <288162@nixpkgs.nixlore.dev> <288162.rc1530439521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288392#issuecomment-2049427327
-X-GitHub-Login: rastarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288162#discussion_r1560991224
+X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-review-pull-requests but the gist is to build the package locally and then test that build.
+> diff --git a/nixos/modules/programs/kubeswitch.nix b/nixos/modules/programs/kubeswitch.nix
+> @@ -0,0 +1,54 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
 
-OK thanks for that. I read through it :)
+or you can inherit the functions you're using specifically

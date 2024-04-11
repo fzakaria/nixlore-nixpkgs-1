@@ -1,35 +1,16 @@
-From: "Tim Cuthbertson" <tim@gfxmonk.net>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: add proxy usage to fetchers chapter
-Date: Thu, 11 Apr 2024 08:28:03 +0000
-Message-ID: <303307.patch.7eb5c0991cc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
+Date: Thu, 11 Apr 2024 08:28:53 +0000
+Message-ID: <303307.c2049189070@nixpkgs.nixlore.dev>
 In-Reply-To: <303307@nixpkgs.nixlore.dev>
 References: <303307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307/commits/7eb5c0991cc5e6ad7fcef92848157e83e23f5fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307#issuecomment-2049189070
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/fetchers.chapter.md | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-index 2167df3f1748..21cadfaa21fa 100644
---- a/doc/build-helpers/fetchers.chapter.md
-+++ b/doc/build-helpers/fetchers.chapter.md
-@@ -157,6 +157,12 @@ Here are security considerations for this scenario:
- 
-   In more concrete terms, if you use any other hash, the [`--insecure` flag](https://curl.se/docs/manpage.html#-k) will be passed to the underlying call to `curl` when downloading content.
- 
-+## Proxy usage {#sec-pkgs-fetchers-proxy}
-+
-+Nixpkgs fetchers can make use of a http(s) proxy. Each fetcher will automatically inherit proxy-related environment variables (`http_proxy`, `https_proxy`, etc) via [impureEnvVars](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-impureEnvVars).
-+
-+The environment variable `NIX_SSL_CERT_FILE` is also inherited in fetchers, and can be used to provide a custom certificate bundle to fetchers. This is usually required for a https proxy to work without certificate validation errors.
-+
- []{#fetchurl}
- ## `fetchurl` {#sec-pkgs-fetchers-fetchurl}
- 
+@roberth would you mind taking another look at this now that I've rebased?
+(I had to close the old PR which you commented on previously, https://github.com/NixOS/nixpkgs/pull/271161#issuecomment-2049183843)

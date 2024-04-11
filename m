@@ -1,28 +1,23 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Thu, 11 Apr 2024 16:24:35 +0000
-Message-ID: <303225.rc1561297886@nixpkgs.nixlore.dev>
-In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
-References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 16:25:48 +0000
+Message-ID: <303225.r1994631348@nixpkgs.nixlore.dev>
+In-Reply-To: <303225@nixpkgs.nixlore.dev>
+References: <303225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1561297886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#pullrequestreview-1994631348
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    xdg.terminal-exec = {
-> +      enable = mkOption {
-> +        default = false;
-> +        type = types.bool;
-> +        description = ''
-> +          Whether to enable the proposal for XDG terminal execution utility.
-> +        '';
-> +      };
+Changes requested.
 
-enable options are normallly done with `lib.mkEnableOption`
-but idk about this one
+man i don't like the descriptions, but i don't really know how to phrase them better.
+
+XDG Terminal Execution is a Spec proposal, while xdg-terminal-exec is a reference implementation of that spec.
+So what are we enabling? The spec? The reference implementation? The proposal?
+The configration is afaik part of the spec, so are the options for the utility? For the spec? For any xdg terminal execution utilty implementing the spec?
+
+There are as far as I know no alternative implementations of the spec, but i think it would still make sense to add a package option.

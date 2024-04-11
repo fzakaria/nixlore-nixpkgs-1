@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: preserve cmake targets in install phase
-Date: Wed, 10 Apr 2024 14:30:52 +0000
-Message-ID: <289523.merged.1712759452@nixpkgs.nixlore.dev>
-In-Reply-To: <289523@nixpkgs.nixlore.dev>
-References: <289523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deltachat-desktop: 1.42.2 -> 1.44.0
+Date: Thu, 11 Apr 2024 11:46:22 +0000
+Message-ID: <289215.c2049518021@nixpkgs.nixlore.dev>
+In-Reply-To: <289215@nixpkgs.nixlore.dev>
+References: <289215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289523
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289215#issuecomment-2049518021
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38db005b2141b09a9b4a68c7818efbe042306530.
+Successfully created backport PR for `release-23.11`:
+- #303337

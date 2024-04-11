@@ -1,17 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: skip tests on darwin as they timeout
-Date: Thu, 11 Apr 2024 08:25:12 +0000
-Message-ID: <297660.c2049182925@nixpkgs.nixlore.dev>
-In-Reply-To: <297660@nixpkgs.nixlore.dev>
-References: <297660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: init at 1.4.4
+Date: Thu, 11 Apr 2024 12:14:32 +0000
+Message-ID: <297572.rc1560930262@nixpkgs.nixlore.dev>
+In-Reply-To: <297572.patch.3cbd3952c92f@nixpkgs.nixlore.dev>
+References: <297572@nixpkgs.nixlore.dev> <297572.patch.3cbd3952c92f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297660#issuecomment-2049182925
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297572#discussion_r1560930262
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any numbers / references on this? I feel like this should've gone to staging given the rebuild count. Unless this was blocking the channel or smth, which is not obvious to me from this.
+> diff --git a/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix b/pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "katawa-shoujo-re-engineered";
+> +  version = "1.4.4";
+> +
+> +  src = fetchFromGitHub {
+> +    /*
+> +      # alternative source:
 
-https://github.com/NixOS/nixpkgs/pull/295970 (on staging, due to rebuild count) doubles the per-test timeout, does that resolve those timeouts for you?
+what is the official one?

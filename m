@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] avrdude: updates and enablement of compile-time features
-Date: Thu, 11 Apr 2024 15:51:17 +0000
-Message-ID: <303276.rc1561257923@nixpkgs.nixlore.dev>
-In-Reply-To: <303276.rc1561068935@nixpkgs.nixlore.dev>
-References: <303276@nixpkgs.nixlore.dev> <303276.rc1561068935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis-bin: 5.0.5 -> 6.1.0
+Date: Thu, 11 Apr 2024 15:51:38 +0000
+Message-ID: <303364.c2050011106@nixpkgs.nixlore.dev>
+In-Reply-To: <303364@nixpkgs.nixlore.dev>
+References: <303364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303276#discussion_r1561257923
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303364#issuecomment-2050011106
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/avrdude/libelf.nix b/pkgs/development/embedded/avrdude/libelf.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    rev = "0c55bfe1d3020a20bddf6ce57c0d9d98ccb12586";
-> +    hash = "sha256-jz7Ef0Eg673IJVZvVNklY40s13LCuMVAc7FGrRI7scQ=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
-> +
-
-Thanks, TIL.
+@Ramblurr @danth new PR created --> #303391

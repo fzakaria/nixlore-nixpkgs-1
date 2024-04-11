@@ -1,79 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gallia: format with nixfmt
-Date: Thu, 11 Apr 2024 17:18:30 +0000
-Message-ID: <303412.patch.bce1960d378b@nixpkgs.nixlore.dev>
-In-Reply-To: <303412@nixpkgs.nixlore.dev>
-References: <303412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde/gear: 24.02.1 -> 24.02.2
+Date: Thu, 11 Apr 2024 17:20:09 +0000
+Message-ID: <303413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303412/commits/bce1960d378b1b6e125b07b6698bc2ecbed3d3e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303413
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gallia/default.nix | 30 +++++++++++---------------
- 1 file changed, 13 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index 1f481d280d82..be66306c331b 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, fetchFromGitHub
--, python3
--, cacert
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+  cacert,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -16,17 +17,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-hLGaImYkv6/1Wv1a+0tKmW4qmV4akNoyd0RXopJjetI=";
-   };
- 
--  pythonRelaxDeps = [
--    "httpx"
--  ];
-+  pythonRelaxDeps = [ "httpx" ];
- 
--  build-system = with python3.pkgs; [
--    poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
--  nativeBuildInputs = with python3.pkgs; [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = with python3.pkgs; [ pythonRelaxDepsHook ];
- 
-   dependencies = with python3.pkgs; [
-     aiofiles
-@@ -54,9 +49,7 @@ python3.pkgs.buildPythonApplication rec {
-     pytest-asyncio
-   ];
- 
--  pythonImportsCheck = [
--    "gallia"
--  ];
-+  pythonImportsCheck = [ "gallia" ];
- 
-   preCheck = ''
-     export PATH=$out/bin:$PATH
-@@ -67,7 +60,10 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/Fraunhofer-AISEC/gallia";
-     changelog = "https://github.com/Fraunhofer-AISEC/gallia/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab rumpelsepp ];
-+    maintainers = with maintainers; [
-+      fab
-+      rumpelsepp
-+    ];
-     platforms = platforms.linux;
-   };
- }
+https://kde.org/announcements/gear/24.02.2/
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303413
+base-commit: a0ca28084b913596a5d3d97d8a5cfa27c8dcaddd

@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polymake: 4.10 -> 4.11
-Date: Sun, 07 Apr 2024 19:02:53 +0000
-Message-ID: <266034.c2041571661@nixpkgs.nixlore.dev>
-In-Reply-To: <266034@nixpkgs.nixlore.dev>
-References: <266034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: support cross compilation
+Date: Thu, 11 Apr 2024 22:25:58 +0000
+Message-ID: <265968.c2050657364@nixpkgs.nixlore.dev>
+In-Reply-To: <265968@nixpkgs.nixlore.dev>
+References: <265968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266034#issuecomment-2041571661
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265968#issuecomment-2050657364
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [polymake: unpin perl536, perl536Packages](https://github.com/NixOS/nixpkgs/pull/302408)
+Tested this on x86_64 and solves some build issues. Sorry for the long wait and thanks a lot for this patch!

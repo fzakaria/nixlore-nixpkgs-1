@@ -1,48 +1,51 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadej.kastelic@bitstamp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.xorgproto: 2023.2 -> 2024.1
-Date: Thu, 11 Apr 2024 07:37:14 +0000
-Message-ID: <303298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.xorgproto: 2023.2 -> 2024.1
+Date: Thu, 11 Apr 2024 07:37:15 +0000
+Message-ID: <303298.patch.b2b3c6eae521@nixpkgs.nixlore.dev>
+In-Reply-To: <303298@nixpkgs.nixlore.dev>
+References: <303298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303298/commits/b2b3c6eae5210963d68a73e45b133f52b645f765
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://lists.x.org/archives/xorg-announce/2024-March/003495.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303298
-base-commit: 646f0dcd0133210c20805729e53168a15c7db211
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index ca9483ab0c20..b2cf692e4a88 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -4138,11 +4138,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt, python3, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "xorgproto";
+-    version = "2023.2";
++    version = "2024.1";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/proto/xorgproto-2023.2.tar.xz";
+-      sha256 = "0b4c27aq25w1fccks49p020avf9jzh75kaq5qwnww51bp1yvq7xn";
++      url = "mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz";
++      sha256 = "0nfbbi4j130m2gxzp20hp642xizbbl68jpbzahiq8nw183yja8ip";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index ce0d9105bea5..7a6ed191406d 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -210,7 +210,7 @@ mirror://xorg/individual/lib/libXxf86vm-1.1.5.tar.xz
+ mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
+ mirror://xorg/individual/lib/xtrans-1.5.0.tar.xz
+ mirror://xorg/individual/proto/xcb-proto-1.16.0.tar.xz
+-mirror://xorg/individual/proto/xorgproto-2023.2.tar.xz
++mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
+ mirror://xorg/individual/util/bdftopcf-1.1.1.tar.xz
+ mirror://xorg/individual/util/gccmakedep-1.0.3.tar.bz2
+ mirror://xorg/individual/util/imake-1.0.10.tar.xz

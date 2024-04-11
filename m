@@ -1,23 +1,27 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyright: repackage using buildNpmPackage
-Date: Thu, 11 Apr 2024 07:35:31 +0000
-Message-ID: <302680.rc1560572296@nixpkgs.nixlore.dev>
-In-Reply-To: <302680.rc1560015501@nixpkgs.nixlore.dev>
-References: <302680@nixpkgs.nixlore.dev> <302680.rc1560015501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cling: add a smoke test
+Date: Thu, 11 Apr 2024 07:46:29 +0000
+Message-ID: <302949.rc1560585453@nixpkgs.nixlore.dev>
+In-Reply-To: <302949.rc1560364298@nixpkgs.nixlore.dev>
+References: <302949@nixpkgs.nixlore.dev> <302949.rc1560364298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302680#discussion_r1560572296
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949#discussion_r1560585453
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4,7 +4,7 @@
->  , callPackage
->  , vscode-utils
->  , asciidoctor
-> -, nodePackages
-> +, pyright
+> diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
+> @@ -155,11 +155,37 @@ let
+> [...]
+> +    #include <iostream>
+> +    std::cout << "hello world" << std::endl
+> +    EOF
+> +    )
+> +
+> +    echo "$output" | grep -q "Type C++ code and press enter to run it"
+> +    echo "$output" | grep -q "hello world"
+> +  '';
 
-Did the commit split, as for extension split I don't use vscode so that would require me to learn its ecosystem first I don't have time for that, sorry.
+Whoops, done

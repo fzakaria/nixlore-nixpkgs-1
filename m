@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpcui: 1.3.3 -> 1.4.1
-Date: Thu, 11 Apr 2024 13:14:00 +0000
-Message-ID: <303249.merged.1712841240@nixpkgs.nixlore.dev>
-In-Reply-To: <303249@nixpkgs.nixlore.dev>
-References: <303249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/fzf: bring back keybindings and completion option removed in #298692
+Date: Thu, 11 Apr 2024 13:14:21 +0000
+Message-ID: <303213.c2049669239@nixpkgs.nixlore.dev>
+In-Reply-To: <303213@nixpkgs.nixlore.dev>
+References: <303213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303249
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303213#issuecomment-2049669239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80dccfaf7c8aef71f782a2eac9b7a1a7929b90ce.
+Removed a line I left in from the first draft.
+
+Also I could finally test this e2e as yesterday nixos-rebuild wanted to build electron for me.

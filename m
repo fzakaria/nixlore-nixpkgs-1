@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.13.1 -> 0.15.0
-Date: Thu, 11 Apr 2024 16:35:18 +0000
-Message-ID: <303278.c2050085489@nixpkgs.nixlore.dev>
-In-Reply-To: <303278@nixpkgs.nixlore.dev>
-References: <303278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_7: qr code support
+Date: Thu, 11 Apr 2024 16:36:35 +0000
+Message-ID: <303380.r1994639660@nixpkgs.nixlore.dev>
+In-Reply-To: <303380@nixpkgs.nixlore.dev>
+References: <303380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303278#issuecomment-2050085489
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303380#pullrequestreview-1994639660
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

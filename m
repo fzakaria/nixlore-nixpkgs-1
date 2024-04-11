@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
-Date: Thu, 11 Apr 2024 12:01:46 +0000
-Message-ID: <302385.c2049541982@nixpkgs.nixlore.dev>
-In-Reply-To: <302385@nixpkgs.nixlore.dev>
-References: <302385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-04-07
+Date: Thu, 11 Apr 2024 12:03:52 +0000
+Message-ID: <302489.c2049545863@nixpkgs.nixlore.dev>
+In-Reply-To: <302489@nixpkgs.nixlore.dev>
+References: <302489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2049541982
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302489#issuecomment-2049545863
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we get this into staging-next to get this fixed faster or should we target staging?
-
-[There is no staging-next currently underway](https://github.com/NixOS/nixpkgs/compare/master...staging-next), so this should just be merged into staging before the next staging-next starts.
+`llvmPackages_git.llvm` failed a unit test (HostTest.getMacOSHostVersion) on x86_64-darwin.

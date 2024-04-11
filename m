@@ -1,56 +1,93 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Disallow output changes in `installCheckPhase`
-Date: Thu, 11 Apr 2024 13:29:47 +0000
-Message-ID: <303361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: Disallow output changes in installCheck
+Date: Thu, 11 Apr 2024 13:29:48 +0000
+Message-ID: <303361.patch.5e3590d779cd@nixpkgs.nixlore.dev>
+In-Reply-To: <303361@nixpkgs.nixlore.dev>
+References: <303361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303361/commits/5e3590d779cde91807fe4fb2cd80d72290dccb20
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Spot installation script problems and avoid tests polluting the installation.
-- Add `tests.setup` which runs quicker than `tests.stdenv`. cc @Artturin
-
-This will indicate errors in the install script fixed up by the installed software, or software or configuration that relies on a writable installation directory.
-
-NOTE: this only works for derivations which use the installCheck phase as intended. Some language integrations, like `pythonPackages`, need to call the new functions on their own.
-
-- Replaces mass-ping #143862.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will indicate errors in the install script fixed up by the
+installed software, or software or configuration that relies on
+a writable installation directory.
 ---
+ pkgs/stdenv/generic/setup.sh | 47 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303361
-base-commit: 929d5257271c02e71e09d96f1546b219ba12fc38
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 9c918b12f96e..3ff0268390ab 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1499,6 +1499,45 @@ installCheckPhase() {
+ }
+ 
+ 
++# Summarize the relevant state of a directory. Distinct NARs will produce
++# distinct manifests.
++# Note: these manifests are purely an internal construct of stdenv to verify
++#       that installCheckPhase does not alter outputs.
++unsortedDirectoryManifest() {
++    sha256sum $(find "$1" -type f) \
++        | sed -e 's/\([0-9a-fA-F]\{64\}\)[[:space:]]*\(.*\)/\2: file with contents sha256:\1/'
++    find "$1" -type d -printf '%p: directory\n'
++    find "$1" -type l -printf '%p: symlink to %l\n'
++    find "$1" -type f -executable -printf '%p: executable\n'
++}
++
++# Summarize the state of the outputs, see unsortedDirectoryManifest.
++outputsManifest() {
++    local output
++    for output in $outputs; do
++        unsortedDirectoryManifest "${!output}"
++    done | sort
++}
++
++saveOutputHashes() {
++    outputsManifest >"$TMPDIR/before-installCheck"
++}
++
++checkOutputHashes() {
++    outputsManifest >"$TMPDIR/after-installCheck"
++    if ! diff "$TMPDIR/before-installCheck" "$TMPDIR/after-installCheck" -U0 --color=auto; then
++        cat <<EOF
++ERROR: Files were changed during installCheckPhase.
++       See the output above for the diff from before to after the checks.
++       Please make sure that the installation process prior to the installation
++       checks is complete and that the software is configured not to write to
++       its installation directory.
++EOF
++        false
++    fi
++}
++
++
+ distPhase() {
+     runHook preDist
+ 
+@@ -1566,6 +1605,10 @@ runPhase() {
+ 
+     local startTime=$(date +"%s")
+ 
++    if [[ "$curPhase" = installCheckPhase && -z "${allowWriteInInstallCheck:-}" ]]; then
++        saveOutputHashes
++    fi
++
+     # Evaluate the variable named $curPhase if it exists, otherwise the
+     # function named $curPhase.
+     eval "${!curPhase:-$curPhase}"
+@@ -1580,6 +1623,10 @@ runPhase() {
+ 
+         cd "${sourceRoot:-.}"
+     fi
++
++    if [[ "$curPhase" = installCheckPhase && -z "${allowWriteInInstallCheck:-}" ]]; then
++        checkOutputHashes
++    fi
+ }
+ 
+ 

@@ -1,22 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Thu, 11 Apr 2024 11:37:06 +0000
-Message-ID: <302300.c2049502587@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Re: Package request: quakespasm&ironwail [program rename req]
+Date: Thu, 11 Apr 2024 11:37:29 +0000
+Message-ID: <302065.c2049503560@nixpkgs.nixlore.dev>
+In-Reply-To: <302065@nixpkgs.nixlore.dev>
+References: <302065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2049502587
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302065#issuecomment-2049503560
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was thinking about splitting it because some of the bigger blobs from unpopular vendors are used very rarely anyway:
-
-fwiw that works pretty well. I use a thinclient with 4GB emmc as bluetooth/pulse/librespot-connected speaker which is why I didn't want to install linux-firmware on it. Instead, I built a derivation that only copies the relevant bluetooth parts over and called it a day.
-
-> Personally, I'ld love to see zstd support. But as others mentioned xz generally seems to have a better compression ratio than zstd. I hope the suggestions from @aviallon can make a difference.
-
-Agreed.
-I hope I'll get to it some time this week :)
+I only set it up in ironwail because it was copied from quakespasm. I have no opinion either way. If people feel it better to name the binary "ironwail", I will happily change it so.

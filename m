@@ -1,58 +1,42 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "nokazn" <41154684+nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proto: 0.32.2 -> 0.34.3
-Date: Thu, 11 Apr 2024 08:21:45 +0000
-Message-ID: <303305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proto: 0.32.2 -> 0.34.3
+Date: Thu, 11 Apr 2024 08:21:46 +0000
+Message-ID: <303305.patch.9f3c93eb7a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <303305@nixpkgs.nixlore.dev>
+References: <303305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303305/commits/9f3c93eb7a1f83fd768439e4db9b46516443c18c
 X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump up https://github.com/moonrepo/proto from `0.32.2` to `0.34.3`.
-
-[Diff](https://github.com/moonrepo/proto/compare/v0.32.2...v0.34.3):
-
-- Updated proto install --pin to pin to the local .prototools by default
-- Added a new option for the `detect-strategy` setting, `only-prototools`
-- Added `proto status` command
-- Improved `proto outdated` command with developer experience + fix some bugs
-- Bumped up bun, deno, go and node plugins version
-- Fix some version detecting bugs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/proto/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303305
-base-commit: 873bbd66c28f6a8de76d78c574fcbbe376961592
+diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
+index 62ca8f2b025d..20b5fa4b7e0a 100644
+--- a/pkgs/by-name/pr/proto/package.nix
++++ b/pkgs/by-name/pr/proto/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "proto";
+-  version = "0.32.2";
++  version = "0.34.3";
+ 
+   src = fetchFromGitHub {
+     owner = "moonrepo";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-QxaVXggVfr3O26RwSuUx4qpabhWE9+ZFLKRin/ya2e4=";
++    hash = "sha256-4stIazXr7+P6gF98NTWQoVW52ov9tQ1DQjPPuN7ssLU=";
+   };
+ 
+-  cargoHash = "sha256-j5wXmlauhrUnUVTj/KyqDrf1y9bq3ZInREZXIUQImVE=";
++  cargoHash = "sha256-lijDw55F7QBPqA17CPoee5unW/++LXo3Gbn24C7FLi8=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.SystemConfiguration

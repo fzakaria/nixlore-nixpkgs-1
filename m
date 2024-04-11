@@ -1,86 +1,97 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] vscode-extensions.foxundermoon.shell-format: move to a directory
-Date: Thu, 11 Apr 2024 13:51:34 +0000
-Message-ID: <303365.patch.6badd9fe8481@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] vscode-extensions.mgt19937.typst-preview: move to a directory
+Date: Thu, 11 Apr 2024 13:51:35 +0000
+Message-ID: <303365.patch.4e210b2a3b05@nixpkgs.nixlore.dev>
 In-Reply-To: <303365@nixpkgs.nixlore.dev>
 References: <303365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/6badd9fe8481a31c1a8b69fe8ef99174674fa02c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/4e210b2a3b058882222f1a61c25720d02687ebdf
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 24 +-------------
- .../foxundermoon.shell-format/default.nix     | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/foxundermoon.shell-format/default.nix
+ .../editors/vscode/extensions/default.nix     | 31 +--------------
+ .../mgt19937.typst-preview/default.nix        | 38 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 9f565d5cdb0a..4b56f18025d3 100644
+index 4b56f18025d3..34de692767b0 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -14,7 +14,6 @@
- , jq
+@@ -15,7 +15,6 @@
  , shellcheck
  , moreutils
--, shfmt
  , typst-lsp
- , typst-preview
+-, typst-preview
  , autoPatchelfHook
-@@ -1687,28 +1686,7 @@ let
+ , zlib
+ , stdenv
+@@ -2630,35 +2629,7 @@ let
          };
        };
  
--      foxundermoon.shell-format = buildVscodeMarketplaceExtension {
+-      # Keep pkgs/by-name/ty/typst-preview/package.nix in sync with this
+-      # extension
+-      mgt19937.typst-preview = buildVscodeMarketplaceExtension {
 -        mktplcRef = {
--          name = "shell-format";
--          publisher = "foxundermoon";
--          version = "7.2.5";
--          hash = "sha256-kfpRByJDcGY3W9+ELBzDOUMl06D/vyPlN//wPgQhByk=";
+-          name = "typst-preview";
+-          publisher = "mgt19937";
+-          version = "0.11.4";
+-          hash = "sha256-GwlzFphZmP87pLys01+PWTv13imcdGjunCMH6atz9xs=";
 -        };
+-
+-        buildInputs = [
+-          typst-preview
+-        ];
 -
 -        nativeBuildInputs = [ jq moreutils ];
 -
 -        postInstall = ''
 -          cd "$out/$installPrefix"
--          jq '.contributes.configuration.properties."shellformat.path".default = "${shfmt}/bin/shfmt"' package.json | sponge package.json
+-          jq '.contributes.configuration.properties."typst-preview.executable".default = "${lib.getExe typst-preview}"' package.json | sponge package.json
 -        '';
 -
 -        meta = {
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format";
--          homepage = "https://github.com/foxundermoon/vs-shell-format";
+-          description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
+-          homepage = "https://github.com/Enter-tainer/typst-preview-vscode";
 -          license = lib.licenses.mit;
--          maintainers = [ lib.maintainers.dbirks ];
+-          maintainers = [ lib.maintainers.drupol ];
 -        };
 -      };
-+      foxundermoon.shell-format = callPackage ./foxundermoon.shell-format { };
++      mgt19937.typst-preview = callPackage ./mgt19937.typst-preview { };
  
-       freebroccolo.reasonml = buildVscodeMarketplaceExtension {
-         meta = {
-diff --git a/pkgs/applications/editors/vscode/extensions/foxundermoon.shell-format/default.nix b/pkgs/applications/editors/vscode/extensions/foxundermoon.shell-format/default.nix
+       mhutchie.git-graph = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+diff --git a/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix b/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
 new file mode 100644
-index 000000000000..51824f34ff6e
+index 000000000000..156e35ab06a0
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/foxundermoon.shell-format/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
+@@ -0,0 +1,38 @@
++# Keep pkgs/by-name/ty/typst-preview/package.nix in sync with this extension
++
 +{
-+  jq,
-+  lib,
-+  moreutils,
-+  shfmt,
 +  vscode-utils,
++  lib,
++  jq,
++  moreutils,
++  typst-preview,
 +}:
 +
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
-+    name = "shell-format";
-+    publisher = "foxundermoon";
-+    version = "7.2.5";
-+    hash = "sha256-kfpRByJDcGY3W9+ELBzDOUMl06D/vyPlN//wPgQhByk=";
++    name = "typst-preview";
++    publisher = "mgt19937";
++    version = "0.11.4";
++    hash = "sha256-GwlzFphZmP87pLys01+PWTv13imcdGjunCMH6atz9xs=";
 +  };
++
++  buildInputs = [ typst-preview ];
 +
 +  nativeBuildInputs = [
 +    jq
@@ -89,13 +100,14 @@ index 000000000000..51824f34ff6e
 +
 +  postInstall = ''
 +    cd "$out/$installPrefix"
-+    jq '.contributes.configuration.properties."shellformat.path".default = "${shfmt}/bin/shfmt"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."typst-preview.executable".default = "${lib.getExe typst-preview}"' package.json | sponge package.json
 +  '';
 +
 +  meta = {
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=foxundermoon.shell-format";
-+    homepage = "https://github.com/foxundermoon/vs-shell-format";
++    description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
++    homepage = "https://github.com/Enter-tainer/typst-preview-vscode";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.dbirks ];
++    maintainers = [ lib.maintainers.drupol ];
 +  };
 +}

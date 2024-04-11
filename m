@@ -1,37 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.sparse: fix build and other minor changes
-Date: Thu, 11 Apr 2024 07:33:46 +0000
-Message-ID: <303231.c2049103776@nixpkgs.nixlore.dev>
-In-Reply-To: <303231@nixpkgs.nixlore.dev>
-References: <303231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 11 Apr 2024 07:34:30 +0000
+Message-ID: <303286.c2049104888@nixpkgs.nixlore.dev>
+In-Reply-To: <303286@nixpkgs.nixlore.dev>
+References: <303286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303231#issuecomment-2049103776
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2049104888
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- python311Packages.clifford
-- python311Packages.clifford.dist
-- python312Packages.clifford
-- python312Packages.clifford.dist
-
-  12 packages built:
-
-- python311Packages.dask-glm
-- python311Packages.dask-glm.dist
-- python311Packages.dask-ml
-- python311Packages.dask-ml.dist
-- python311Packages.sparse
-- python311Packages.sparse.dist
-- python312Packages.dask-glm
-- python312Packages.dask-glm.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
-- python312Packages.sparse
-- python312Packages.sparse.dist
+Geospatial software (@NixOS/geospatial) is in pretty good shape, no major changes are required, just regular maintenance.

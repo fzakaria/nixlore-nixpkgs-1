@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] hwdata: 0.380 -> 0.381
-Date: Fri, 12 Apr 2024 05:22:52 +0000
-Message-ID: <303527.patch.5e67bf7b5e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] nghttp2: 1.60.0 -> 1.61.0
+Date: Fri, 12 Apr 2024 05:22:53 +0000
+Message-ID: <303527.patch.2dd8d20e3f85@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/5e67bf7b5e83567503ba34d0e8a8a70a644c5eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/2dd8d20e3f855737ec65fcdc43caa1f26a067e0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
+ pkgs/development/libraries/nghttp2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index f7303b182ec7..83519d7f2a7a 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+index 805fe6e3bb20..5566b0c8f67d 100644
+--- a/pkgs/development/libraries/nghttp2/default.nix
++++ b/pkgs/development/libraries/nghttp2/default.nix
+@@ -32,11 +32,11 @@ assert enableJemalloc -> enableApp;
  
  stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.380";
-+  version = "0.381";
+   pname = "nghttp2";
+-  version = "1.60.0";
++  version = "1.61.0";
  
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    hash = "sha256-Ioa0tUiwgOZO3qrtwAr9A/yGfYTBk83OON8Sr47J9Mg=";
-+    hash = "sha256-FD1p4qyO+ZsBdMXRa9u6CpO07RewWH8OxULLxcYAsyk=";
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-W4wmgdQstLMcs+DaDggb+jAl1cNZKN6PYHAVUgFbAM4=";
++    sha256 = "sha256-Toz37DLUxaQwlmJC1yA10lXNlHCodm1h7tegGQ3VRP0=";
    };
  
-   configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+   outputs = [ "out" "dev" "lib" "doc" "man" ];

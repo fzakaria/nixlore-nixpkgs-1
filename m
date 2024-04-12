@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Fri, 12 Apr 2024 09:08:14 +0000
-Message-ID: <291705.rc1562273873@nixpkgs.nixlore.dev>
-In-Reply-To: <291705.rc1560047719@nixpkgs.nixlore.dev>
-References: <291705@nixpkgs.nixlore.dev> <291705.rc1560047719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] bear: fix
+Date: Fri, 12 Apr 2024 14:33:15 +0000
+Message-ID: <291814.merged.1712932395@nixpkgs.nixlore.dev>
+In-Reply-To: <291814@nixpkgs.nixlore.dev>
+References: <291814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#discussion_r1562273873
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291814
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-> @@ -20,17 +20,17 @@
->  , stdenv
->    # Options:
->  , cudaSupport ? config.cudaSupport
-> -, cudaPackagesGoogle
-> +, cudaPackages
-
-Great ! Any modification to do on this PR then ?
+Merged into release-23.11 as e45ca61142bdd55b5d931ec377efde082e0566e7.

@@ -1,49 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Fri, 12 Apr 2024 09:02:03 +0000
-Message-ID: <303562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: link native-messaging-hosts to correct location
+Date: Fri, 12 Apr 2024 09:02:04 +0000
+Message-ID: <303562.patch.296632cf5ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <303562@nixpkgs.nixlore.dev>
+References: <303562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562/commits/296632cf5ea11612fd194dead75b3dfbeba53600
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #47340
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/browsers/firefox/wrapper.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303562
-base-commit: 27cf93c040c0f7502ab8556b681764abafba02a1
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 15c8ffc3b22d..ed31597f354f 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -52,6 +52,7 @@ let
+     , extraPoliciesFiles ? []
+     , libName ? browser.libName or "firefox" # Important for tor package or the like
+     , nixExtensions ? null
++    , hasMozSystemDirPatch ? (lib.hasPrefix "firefox" pname && !lib.hasSuffix "-bin" pname)
+     }:
+ 
+     let
+@@ -318,12 +319,18 @@ let
+             ${lib.optionalString (!xdg-utils.meta.broken) "--suffix PATH ':' \"${xdg-utils}/bin\""} \
+             --suffix PATH ':' "$out/bin" \
+             --set MOZ_APP_LAUNCHER "${launcherName}" \
++        '' + lib.optionalString hasMozSystemDirPatch ''
+             --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
++        '' + ''
+             --set MOZ_LEGACY_PROFILES 1 \
+             --set MOZ_ALLOW_DOWNGRADE 1 \
+             --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+             --suffix XDG_DATA_DIRS : '${gnome.adwaita-icon-theme}/share' \
+             --set-default MOZ_ENABLE_WAYLAND 1 \
++        '' + lib.optionalString (!hasMozSystemDirPatch) ''
++            ${lib.optionalString (allNativeMessagingHosts != []) "--run \"mkdir -p \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts\""} \
++            ${lib.concatMapStringsSep " " (ext: "--run \"ln -sfLt \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts ${ext}/lib/mozilla/native-messaging-hosts/*\"") allNativeMessagingHosts} \
++        '' + ''
+             "''${oldWrapperArgs[@]}"
+         #############################
+         #                           #
+@@ -346,10 +353,12 @@ let
+ 
+         install -D -t $out/share/applications $desktopItem/share/applications/*
+ 
++      '' + lib.optionalString hasMozSystemDirPatch ''
+         mkdir -p $out/lib/mozilla/native-messaging-hosts
+         for ext in ${toString allNativeMessagingHosts}; do
+             ln -sLt $out/lib/mozilla/native-messaging-hosts $ext/lib/mozilla/native-messaging-hosts/*
+         done
++      '' + ''
+ 
+         mkdir -p $out/lib/mozilla/pkcs11-modules
+         for ext in ${toString pkcs11Modules}; do

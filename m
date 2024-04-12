@@ -1,69 +1,39 @@
-From: "Mateus Alves" <98139059+redyf@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] superfile: 1.1.2 -> 1.1.3 (#323021)
-Date: Fri, 12 Apr 2024 21:42:29 +0000
-Message-ID: <303718.patch.173ac921323e@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] picom-pijulius: 8.2-unstable-2024-06-13 -> 8.2-unstable-2024-07-01
+Date: Fri, 12 Apr 2024 21:42:30 +0000
+Message-ID: <303718.patch.58a1595fa7e8@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/173ac921323e65668b52ece2ad78443958372732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/58a1595fa7e8aceab11a1619c48042428cab236b
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/superfile/package.nix | 35 ++++++++++++---------------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+ pkgs/by-name/pi/picom-pijulius/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
-index 21abce75d3d0..0ba66643442b 100644
---- a/pkgs/by-name/su/superfile/package.nix
-+++ b/pkgs/by-name/su/superfile/package.nix
-@@ -3,30 +3,27 @@
-   buildGoModule,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
+index 998514b3f981..8337b0f694b4 100644
+--- a/pkgs/by-name/pi/picom-pijulius/package.nix
++++ b/pkgs/by-name/pi/picom-pijulius/package.nix
+@@ -8,13 +8,13 @@
  }:
--let
--  version = "1.1.2";
--in
--buildGoModule {
-+buildGoModule rec {
-   pname = "superfile";
--  inherit version;
-+  version = "1.1.3";
+ picom.overrideAttrs (previousAttrs: {
+   pname = "picom-pijulius";
+-  version = "8.2-unstable-2024-06-13";
++  version = "8.2-unstable-2024-07-01";
  
--  src =
--    fetchFromGitHub {
--      owner = "MHNightCat";
--      repo = "superfile";
--      rev = "v${version}";
--      hash = "sha256-Cn03oPGT+vCZQcC62p7COx8N8BGgra+qQaZyF+osVsA=";
--    }
--    + "/src";
-+  src = fetchFromGitHub {
-+    owner = "yorukot";
-+    repo = "superfile";
-+    rev = "v${version}";
-+    hash = "sha256-z1jcRzID20s7tEDUaEcnOYBfv/BPZtcXz9fy3V5iPPg=";
-+  };
-+
-+  vendorHash = "sha256-OzPH7dNu/V4HDGSxrvYxu3s+hw36NiulFZs0BJ44Pjk=";
- 
--  vendorHash = "sha256-gWrhy3qzlXG072u5mW971N2Y4Vmt0KbZkB8SFsFgSzo=";
-+  ldflags = ["-s" "-w"];
- 
--  meta = {
--    changelog = "https://github.com/MHNightCat/superfile/blob/v${version}/changelog.md";
-+  meta = with lib; {
-     description = "Pretty fancy and modern terminal file manager";
--    homepage = "https://github.com/MHNightCat/superfile";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ momeemt ];
-+    homepage = "https://github.com/yorukot/superfile";
-+    changelog = "https://github.com/yorukot/superfile/blob/${src.rev}/changelog.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [momeemt];
-     mainProgram = "superfile";
+   src = fetchFromGitHub {
+     owner = "pijulius";
+     repo = "picom";
+-    rev = "a0e818855daba0d2f11a298f7fd238f8a6049167";
+-    hash = "sha256-w1SWYhPfFGX2EumEe8UBZA3atW4jvW54GsMYLGg59Ys=";
++    rev = "b8fe9323e7606709d692976a7fe7d2455b328bc6";
++    hash = "sha256-bXeoWg1ZukXv+6ZNeRc8gGNsbtBztyW5lpfK0lQK+DE=";
    };
- }
+ 
+   buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ pcre ];

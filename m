@@ -1,18 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: coreutils
-Date: Fri, 12 Apr 2024 21:36:30 +0000
-Message-ID: <303680.c2052595154@nixpkgs.nixlore.dev>
-In-Reply-To: <303680@nixpkgs.nixlore.dev>
-References: <303680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ockam: 0.120.0 -> 0.121.0
+Date: Fri, 12 Apr 2024 21:38:36 +0000
+Message-ID: <303677.merged.1712957916@nixpkgs.nixlore.dev>
+In-Reply-To: <303677@nixpkgs.nixlore.dev>
+References: <303677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303680#issuecomment-2052595154
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303677
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainers for `coreutils` in nixpkgs would probably be able answer it better.
-
-But you can always overlay/add patch to your own config.
-Considering you are already building everything from scratch there won't be that much difference there.
+Merged into master as 5e03c79792892e4c0748b0af905ee7b81980d906.

@@ -1,67 +1,48 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxManualConfig: Sometimes depend on ubootTools
-Date: Fri, 12 Apr 2024 00:15:05 +0000
-Message-ID: <303499.patch.67039671961c@nixpkgs.nixlore.dev>
-In-Reply-To: <303499@nixpkgs.nixlore.dev>
-References: <303499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "NixOS Integration Tests: Enable again for darwin"
+Date: Fri, 12 Apr 2024 00:16:08 +0000
+Message-ID: <303187.c2050750987@nixpkgs.nixlore.dev>
+In-Reply-To: <303187@nixpkgs.nixlore.dev>
+References: <303187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303499/commits/67039671961c611edbfac1a20baa610fe3c3ae24
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303187#issuecomment-2050750987
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue was (understandably) introduced with #262677.
----
- .../linux/kernel/manual-config.nix            | 30 ++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+@tfc This diff should do it, but if you open a new PR, we'll watch ofborg to make sure it passes this time:
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index baf0231f13e1..5b222c4b45ef 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -59,6 +59,33 @@ let
- 
-   drvAttrs = config_: kernelConf: kernelPatches: configfile:
-     let
-+      # Folding in `ubootTools` in the default nativeBuildInputs is problematic, as
-+      # it makes updating U-Boot cumbersome, since it will go above the current
-+      # threshold of rebuilds
-+      #
-+      # To prevent these needless rounds of staging for U-Boot builds, we can
-+      # limit the inclusion of ubootTools to target platforms where uImage *may*
-+      # be produced.
-+      #
-+      # This command lists those (kernel-named) platforms:
-+      #     .../linux $ grep -l uImage ./arch/*/Makefile | cut -d'/' -f3 | sort
-+      #
-+      # This is still a guesstimation, but since none of our cached platforms
-+      # coincide in that list, this gives us "perfect" decoupling here.
-+      linuxPlatformsUsingUImage = [
-+        "arc"
-+        "arm"
-+        "csky"
-+        "mips"
-+        "powerpc"
-+        "sh"
-+        "sparc"
-+        "xtensa"
-+      ];
-+      needsUbootTools =
-+        lib.elem stdenv.hostPlatform.linuxArch linuxPlatformsUsingUImage
-+      ;
-+
-       config = let attrName = attr: "CONFIG_" + attr; in {
-         isSet = attr: hasAttr (attrName attr) config;
- 
-@@ -106,7 +133,8 @@ let
-       inherit src;
- 
-       depsBuildBuild = [ buildPackages.stdenv.cc ];
--      nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal kmod ubootTools ]
-+      nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr zstd python3Minimal kmod ]
-+                          ++ optional  needsUbootTools ubootTools
-                           ++ optional  (lib.versionOlder version "5.8") libelf
-                           ++ optionals (lib.versionAtLeast version "4.16") [ bison flex ]
-                           ++ optionals (lib.versionAtLeast version "5.2")  [ cpio pahole zlib ]
+```diff
+diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
+index 529fe714fcf6..bdf313e5b119 100644
+--- a/nixos/lib/testing/meta.nix
++++ b/nixos/lib/testing/meta.nix
+@@ -36,7 +36,7 @@ in
+           };
+           platforms = lib.mkOption {
+             type = types.listOf types.raw;
+-            default = lib.platforms.linux;
++            default = lib.platforms.linux ++ lib.platforms.darwin;
+             description = ''
+               Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
+             '';
+diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+index f41372d922bb..e1ed0be72bf3 100644
+--- a/pkgs/build-support/trivial-builders/test/default.nix
++++ b/pkgs/build-support/trivial-builders/test/default.nix
+@@ -20,11 +20,7 @@ recurseIntoAttrs {
+   concat = callPackage ./concat-test.nix {};
+   linkFarm = callPackage ./link-farm.nix {};
+   overriding = callPackage ../test-overriding.nix {};
+-  # VM test not supported beyond linux yet
+-  references =
+-    if stdenv.hostPlatform.isLinux
+-    then references
+-    else {};
++  inherit references;
+   writeCBin = callPackage ./writeCBin.nix {};
+   writeClosure-union = callPackage ./writeClosure-union.nix {
+     inherit (references) samples;
+```

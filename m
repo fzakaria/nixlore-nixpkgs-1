@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] Merge pull request #301170 from OPNA2608/fix/libsamplerate-darwin
-Date: Fri, 12 Apr 2024 05:22:33 +0000
-Message-ID: <303527.patch.25e80255bfd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Merge master into staging-next
+Date: Fri, 12 Apr 2024 05:22:34 +0000
+Message-ID: <303527.patch.e74231f370d6@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/25e80255bfd036060c8d748f748f36f9cb2eff8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/e74231f370d6f5927533e8ba6b23767039c49c19
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25e80255bfd036060c8d748f748f36f9cb2eff8d is a merge and has no patch of its own.]
+[nixlore: commit e74231f370d6f5927533e8ba6b23767039c49c19 is a merge and has no patch of its own.]

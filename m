@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/movim: init, movim: additions + patches
-Date: Thu, 11 Apr 2024 19:02:07 +0000
-Message-ID: <296641.merged.1712862127@nixpkgs.nixlore.dev>
-In-Reply-To: <296641@nixpkgs.nixlore.dev>
-References: <296641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: add option "trust-ad" when `useLocalResolver` is enabled
+Date: Fri, 12 Apr 2024 19:50:31 +0000
+Message-ID: <296584.r1998320126@nixpkgs.nixlore.dev>
+In-Reply-To: <296584@nixpkgs.nixlore.dev>
+References: <296584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296641
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296584#pullrequestreview-1998320126
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cde9116a17eab9aa45e62a415114e268d6b5990.
+Approved.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] sommelier: 125.0 -> 126.0
-Date: Fri, 12 Apr 2024 21:42:02 +0000
-Message-ID: <303718.patch.6f1fba599eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] readarr: 0.3.28.2554 -> 0.3.29.2565
+Date: Fri, 12 Apr 2024 21:42:03 +0000
+Message-ID: <303718.patch.95835d6a861e@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/6f1fba599eeeeaea55f7c60f10f186b624d73e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/95835d6a861eb07a84901b844b1225770ac8679a
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/sommelier/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/readarr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/sommelier/default.nix b/pkgs/applications/window-managers/sommelier/default.nix
-index a5b0398d4442..99c6892ba3da 100644
---- a/pkgs/applications/window-managers/sommelier/default.nix
-+++ b/pkgs/applications/window-managers/sommelier/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/servers/readarr/default.nix b/pkgs/servers/readarr/default.nix
+index 7040e2947056..f2f159f8e412 100644
+--- a/pkgs/servers/readarr/default.nix
++++ b/pkgs/servers/readarr/default.nix
+@@ -8,13 +8,13 @@ let
+     x86_64-darwin = "x64";
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   hash = {
+-    x64-linux_hash = "sha256-GncaJNZEbApPl6Tt9k0NblRPdYnOGiR1V6VTJB8+LIU=";
+-    arm64-linux_hash = "sha256-PvZHTjBmcpfu7fg5TLgcGoLofnAr6QM/2uNbGOpsx+U=";
+-    x64-osx_hash = "sha256-h6JPb9esNlR+zqa8P0U2+zeLyW2JWw+AE/5PBHBGIQA=";
++    x64-linux_hash = "sha256-jnsIftFHc2UpmW3WBWCff+cUqN40u/xKfQRMS1iMu4M=";
++    arm64-linux_hash = "sha256-ATdE9wXpew1D0wd/j2ntXBVYj/dMm/rWZLfOBKdrmnY=";
++    x64-osx_hash = "sha256-2/cUd45vhqdXAsrVPKlRTwOMd+kamW1OIOaB9G7xnjc=";
+   }."${arch}-${os}_hash";
+ in stdenv.mkDerivation rec {
+   pname = "readarr";
+-  version = "0.3.28.2554";
++  version = "0.3.29.2565";
  
- stdenv.mkDerivation {
-   pname = "sommelier";
--  version = "125.0";
-+  version = "126.0";
- 
-   src = fetchzip rec {
-     url = "https://chromium.googlesource.com/chromiumos/platform2/+archive/${passthru.rev}/vm_tools/sommelier.tar.gz";
--    passthru.rev = "4445ac169a9e043fd260a835384aaa49c457c358";
-+    passthru.rev = "fd3798efe23f2edbc48f86f2fbd82ba5059fd875";
-     stripRoot = false;
--    sha256 = "1PofODGZDknZpzXI1d3JcoNYz3IGfw32nm+SmUpeqb8=";
-+    sha256 = "BmWZnMcK7IGaEAkVPulyb3hngsmuI0D1YtQEbqMjV5c=";
-   };
- 
-   nativeBuildInputs = [
+   src = fetchurl {
+     url = "https://github.com/Readarr/Readarr/releases/download/v${version}/Readarr.develop.${version}.${os}-core-${arch}.tar.gz";

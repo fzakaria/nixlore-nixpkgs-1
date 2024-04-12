@@ -1,15 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] bear: fix
-Date: Fri, 12 Apr 2024 14:33:15 +0000
-Message-ID: <291814.merged.1712932395@nixpkgs.nixlore.dev>
-In-Reply-To: <291814@nixpkgs.nixlore.dev>
-References: <291814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
+Date: Fri, 12 Apr 2024 20:59:06 +0000
+Message-ID: <291705.rc1563194369@nixpkgs.nixlore.dev>
+In-Reply-To: <291705.rc1560047719@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev> <291705.rc1560047719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291814
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#discussion_r1563194369
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e45ca61142bdd55b5d931ec377efde082e0566e7.
+> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+> @@ -20,17 +20,17 @@
+>  , stdenv
+>    # Options:
+>  , cudaSupport ? config.cudaSupport
+> -, cudaPackagesGoogle
+> +, cudaPackages
+
+I propose that we remove the `cudaPackagesGoogle` alias since its ref count is now 1.

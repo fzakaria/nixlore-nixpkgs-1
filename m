@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.clarifai-grpc: 10.2.3 -> 10.3.0
-Date: Fri, 12 Apr 2024 07:20:43 +0000
-Message-ID: <303402.c2051166017@nixpkgs.nixlore.dev>
-In-Reply-To: <303402@nixpkgs.nixlore.dev>
-References: <303402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vscode-extensions: add documentation and move extensions with parameters to a directory
+Date: Fri, 12 Apr 2024 07:22:06 +0000
+Message-ID: <303365.rc1562137104@nixpkgs.nixlore.dev>
+In-Reply-To: <303365.rc1562039353@nixpkgs.nixlore.dev>
+References: <303365@nixpkgs.nixlore.dev> <303365.rc1562039353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303402#issuecomment-2051166017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365#discussion_r1562137104
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
+> @@ -0,0 +1,14 @@
+> [...]
+> +## Conventions for adding new extensions
+> +
+> +* Extensions are named in the **lowercase** version of the extension's unique identifier. Which is found on the marketplace extension page, and is the name under which the extension is installed by VSCode under `~/.vscode`.
+> +  Extension location should be: ${lib.strings.toLower mktplcRef.publisher}.${lib.string.toLower mktplcRef.name}
+> +
+> +* Move extension to a discrete directory whenever the extension needs `extra parameters` and other files (such as `patches` or `components`). The parameters that exist in the global index file are utilities shared by many extensions. Parameters that are specific to an extension or that are not globally used shouldn't be added to the global index page.
+> +
+> +* Currently `nixfmt-rfc-style` formatter is being used to format the VSCode extensions.
 
-  8 packages built:
-
-- python311Packages.clarifai
-- python311Packages.clarifai-grpc
-- python311Packages.clarifai-grpc.dist
-- python311Packages.clarifai.dist
-- python312Packages.clarifai
-- python312Packages.clarifai-grpc
-- python312Packages.clarifai-grpc.dist
-- python312Packages.clarifai.dist
+https://github.com/NixOS/rfcs/pull/166

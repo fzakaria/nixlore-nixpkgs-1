@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python312Packages.botocore-stubs: 1.34.136 -> 1.34.137
-Date: Fri, 12 Apr 2024 21:42:19 +0000
-Message-ID: <303718.patch.b6cbe4cb3f67@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] ollama: 0.1.47 -> 0.1.48
+Date: Fri, 12 Apr 2024 21:42:20 +0000
+Message-ID: <303718.patch.3b6706a79370@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/b6cbe4cb3f6729076079bc4ddec785ebaacb6fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/3b6706a793707456dc8b2a1aeedfe9898e2952fa
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+changelog: https://github.com/ollama/ollama/releases/tag/v0.1.48
 ---
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
+ pkgs/by-name/ol/ollama/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 34432cd96010..019e7466c43b 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 2b5e3a8540bf..3fb84c069583 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -32,13 +32,13 @@
+ let
+   pname = "ollama";
+   # don't forget to invalidate all hashes each update
+-  version = "0.1.47";
++  version = "0.1.48";
  
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.136";
-+  version = "1.34.137";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-uXvs5Eq8nxbB/LAi0/A8ItQR6j3LRzAgejGOuObvY+c=";
-+    hash = "sha256-e9q7P0pJWRhBswGgg8TwbHZdzsAO1xEAivsKLfmp1N4=";
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     rev = "v${version}";
+-    hash = "sha256-gxai2ORHABchnmdzjr9oYzk9p21qQjSIxrKt5k356i4=";
++    hash = "sha256-rMStHUFC88TXIH/1c9bCOU0csnEZHOhWKBlLKarmCmE=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [ poetry-core ];

@@ -1,55 +1,38 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] quickemu: fix Samba shares
-Date: Fri, 12 Apr 2024 21:42:47 +0000
-Message-ID: <303718.patch.3b7b68d0e99d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] rakudo: 2024.01 -> 2024.06
+Date: Fri, 12 Apr 2024 21:42:48 +0000
+Message-ID: <303718.patch.53dae4841853@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/3b7b68d0e99d4e40fec27fbc1f00893b0df861bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/53dae484185304e6a897f544c54e21c00b1affcf
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to share your home dir with a Windows guest.
-
-* use `qemu_full` for the correct smbd path; the fallback path `/usr/sbin/smbd` fails on NixOS [1]
-* make the `smbd` binary available to quickemu, enabling it to start qemu with Samba support [2]
-
-[1] https://github.com/qemu/qemu/blob/28b8a57ad63670aa0ce90334523dc552b13b4336/meson.build#L2217
-[2] https://github.com/quickemu-project/quickemu/blob/626591bca87e47c545d8fff9a9be0be24f26c3d8/quickemu#L1083
 ---
- pkgs/by-name/qu/quickemu/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/rakudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-index 83b44bfc388d..1f8e0cf07118 100644
---- a/pkgs/by-name/qu/quickemu/package.nix
-+++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -14,7 +14,7 @@
-   pciutils,
-   procps,
-   python3,
--  qemu,
-+  qemu_full,
-   socat,
-   spice-gtk,
-   swtpm,
-@@ -42,7 +42,7 @@ let
-     pciutils
-     procps
-     python3
--    qemu
-+    qemu_full
-     socat
-     swtpm
-     util-linux
-@@ -73,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-       -e '/OVMF_CODE_4M.fd/s|ovmfs=(|ovmfs=("${OVMF.firmware}","${OVMF.variables}" |' \
-       -e '/cp "''${VARS_IN}" "''${VARS_OUT}"/a chmod +w "''${VARS_OUT}"' \
-       -e 's/Icon=.*qemu.svg/Icon=qemu/' \
-+      -e 's,\[ -x "\$(command -v smbd)" \],true,' \
-       quickemu
-   '';
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index bb0b8bcdcae8..8ea91a46dd57 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rakudo";
+-  version = "2024.01";
++  version = "2024.06";
+ 
+   src = fetchFromGitHub {
+     owner = "rakudo";
+     repo = "rakudo";
+     rev = version;
+-    hash = "sha256-E4YwLds0eoh8PxcACntynQKeg8lRIsEy+JOiv8nF2t0=";
++    hash = "sha256-6XWfM7KJB+lMf/YFLaQ71DMa8owZtjjuMEyWY++CJnM=";
+     fetchSubmodules = true;
+   };
  

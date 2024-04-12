@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vaults: init at 0.7.1
-Date: Fri, 12 Apr 2024 11:19:25 +0000
-Message-ID: <287260.c2051566908@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 11:32:15 +0000
+Message-ID: <287260.r1996546830@nixpkgs.nixlore.dev>
 In-Reply-To: <287260@nixpkgs.nixlore.dev>
 References: <287260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287260#issuecomment-2051566908
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287260#pullrequestreview-1996546830
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3776
+Builds and runs for me. Thank you for packaging this!
+
+Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>

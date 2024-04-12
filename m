@@ -1,34 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] docker_27: 27.0.2 -> 27.0.3
-Date: Fri, 12 Apr 2024 21:41:36 +0000
-Message-ID: <303718.patch.8c7ba12a4b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixfmt: unstable-2024-05-28 -> unstable-2024-07-03
+Date: Fri, 12 Apr 2024 21:41:37 +0000
+Message-ID: <303718.patch.52cb1fb8e3f1@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/8c7ba12a4b6786f96c9468d054a07148be25592a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/52cb1fb8e3f1beeea6da43e2f341568b7f7fcd18
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nixfmt-rfc-style/date.txt              | 2 +-
+ pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 939a06d154de..a48eda041fef 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -315,9 +315,9 @@ rec {
+diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
+index c494f5c70a47..c934f09efc35 100644
+--- a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
++++ b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
+@@ -1 +1 @@
+-2024-05-28
++2024-07-03
+diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
+index 44ae05865fdd..70179792da8c 100644
+--- a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
++++ b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
+@@ -8,8 +8,8 @@ mkDerivation {
+   pname = "nixfmt";
+   version = "0.6.0";
+   src = fetchzip {
+-    url = "https://github.com/nixos/nixfmt/archive/c67a7b65906bd2432730929bd0e4957659c95b8e.tar.gz";
+-    sha256 = "03f00vwlla6i3m125389h3xjsl5xm07630ahm4w5gqwq1007y3r2";
++    url = "https://github.com/nixos/nixfmt/archive/698954723ecec3f91770460ecae762ce590f2d9e.tar.gz";
++    sha256 = "1k057nxj58ghid15gd4xi19whaavqgspypk69r0qshb5bhl74nm5";
    };
- 
-   docker_27 = callPackage dockerGen rec {
--    version = "27.0.2";
-+    version = "27.0.3";
-     cliRev = "v${version}";
--    cliHash = "sha256-6Occc3jZNS5N76bxLA+WBJuIzF8GJeaXWOMHfFjikIM=";
-+    cliHash = "sha256-fpjSnUq3T6WZO/FLeT377FWxwevbULob9dPiSBxZdHI=";
-     mobyRev = "v${version}";
-     mobyHash = "sha256-v5uhFQPbBIpfnKtAkmbq4w+TbaG01tqTSWNBE3NvPKU=";
-     runcRev = "v1.1.13";
+   isLibrary = true;
+   isExecutable = true;
+@@ -22,7 +22,7 @@ mkDerivation {
+   ];
+   jailbreak = true;
+   homepage = "https://github.com/NixOS/nixfmt";
+-  description = "Opinionated formatter for Nix";
++  description = "The official formatter for Nix code";
+   license = lib.licenses.mpl20;
+   mainProgram = "nixfmt";
+ }

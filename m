@@ -1,80 +1,33 @@
-From: "Norbert Melzer" <timmelzer@gmail.com>
+From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cope: remove
-Date: Fri, 12 Apr 2024 11:29:23 +0000
-Message-ID: <303596.patch.afc09f49b838@nixpkgs.nixlore.dev>
-In-Reply-To: <303596@nixpkgs.nixlore.dev>
-References: <303596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py_slvs: init at 1.0.6
+Date: Fri, 12 Apr 2024 11:29:53 +0000
+Message-ID: <303561.c2051581299@nixpkgs.nixlore.dev>
+In-Reply-To: <303561@nixpkgs.nixlore.dev>
+References: <303561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303596/commits/afc09f49b83806c5a51173189c202570f40e5ad5
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303561#issuecomment-2051581299
+X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cope/default.nix | 28 ----------------------------
- pkgs/top-level/aliases.nix       |  1 +
- pkgs/top-level/all-packages.nix  |  2 --
- 3 files changed, 1 insertion(+), 30 deletions(-)
- delete mode 100644 pkgs/tools/misc/cope/default.nix
+Looks like the build script needs to be customized because CMAKE needs to run in the git submodule, not the root. Will figure out how to do this eventually.
 
-diff --git a/pkgs/tools/misc/cope/default.nix b/pkgs/tools/misc/cope/default.nix
-deleted file mode 100644
-index 7e65c854f288..000000000000
---- a/pkgs/tools/misc/cope/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, fetchFromGitHub, perl, perlPackages }:
--
--perlPackages.buildPerlPackage rec {
--  pname = "cope";
--  version = "unstable-2015-01-29";
--
--  src = fetchFromGitHub {
--    owner = "lotrfan";
--    repo = pname;
--    rev = "0dc82a939a9498ff80caf472841c279dfe03efae";
--    sha256 = "sha256-Tkv26M6YnaUB0nudjKGG482fvUkCobPk0VF1manBCoY=";
--  };
--
--  buildInputs = with perlPackages; [ EnvPath FileShareDir IOPty IOStty ListMoreUtils RegexpCommon RegexpIPv6 ];
--
--  postInstall = ''
--    mkdir -p $out/bin
--    mv $out/lib/perl5/site_perl/${perl.version}/auto/share/dist/Cope/* $out/bin/
--    rm -r $out/lib/perl5/site_perl/${perl.version}/auto
--  '';
--
--  meta = with lib; {
--    description = "A colourful wrapper for terminal programs";
--    homepage = "https://github.com/lotrfan/cope";
--    license = with licenses; [ artistic1 gpl1Plus ];
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ae25b6b53e69..1939bf3df4e3 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -179,6 +179,7 @@ mapAliases ({
-   clpm = throw "'clpm' has been removed from nixpkgs"; # Added 2024-04-01
-   collada-dom = opencollada; # added 2024-02-21
-   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
-+  cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
-   cpp-ipfs-api = cpp-ipfs-http-client; # Project has been renamed. Added 2022-05-15
-   crispyDoom = crispy-doom; # Added 2023-05-01
-   cryptowatch-desktop = throw "Cryptowatch Desktop was sunset on September 30th 2023 and has been removed from nixpkgs"; # Added 2023-12-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c4603e87907..501bfd0bd1f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1752,8 +1752,6 @@ with pkgs;
- 
-   configurable-http-proxy = callPackage ../tools/networking/configurable-http-proxy { };
- 
--  cope = callPackage ../tools/misc/cope { };
--
-   crypto-tracker = callPackage ../tools/misc/crypto-tracker { };
- 
-   ejs = callPackage ../development/tools/ejs { };
+Closes #303594 
+
+```
+error: builder for '/nix/store/ppqmj743ak5vpc9c7m04yiyk7h4419c5-python3.10-py-slvs-1.0.6.drv' failed with exit code 1;
+       last 10 log lines:
+       > fixing cmake files...
+       > cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/share/doc/py-slvs -DCMAKE_INSTALL_INFODIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/include -DCMAKE_INSTALL_SBINDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/ac1hb5dc2z4biwgy8mjrhlifffkkrvdq-gcc-wrapper-13.2.0/bin/strip -DCMAKE_RANLIB=/nix/store/ac1hb5dc2z4biwgy8mjrhlifffkkrvdq-gcc-wrapper-13.2.0/bin/ranlib -DCMAKE_AR=/nix/store/ac1hb5dc2z4biwgy8mjrhlifffkkrvdq-gcc-wrapper-13.2.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/034v6bc63hdij55pj61rwx2lbzd8978p-python3.10-py-slvs-1.0.6
+       > CMake Warning:
+       >   Ignoring extra path from command line:
+       >
+       >    ".."
+       >
+       > 
+       > CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.
+       > Specify --help for usage, or press the help button on the CMake GUI.
+       For full logs, run 'nix log /nix/store/ppqmj743ak5vpc9c7m04yiyk7h4419c5-python3.10-py-slvs-1.0.6.drv'.
+```

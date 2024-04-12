@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Fri, 12 Apr 2024 15:32:06 +0000
-Message-ID: <300933.merged.1712935926@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.4 -> 0.0.1-rc.12
+Date: Fri, 12 Apr 2024 16:22:30 +0000
+Message-ID: <301043.c2052076415@nixpkgs.nixlore.dev>
+In-Reply-To: <301043@nixpkgs.nixlore.dev>
+References: <301043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301043#issuecomment-2052076415
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b4275da469beb4fcac56179e31fda12f8e06056.
+@NickCao, can you merge if this looks good to you?

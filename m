@@ -1,31 +1,31 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] postgresqlPackages.citus: fix typo: compatibilty to compatibility
-Date: Fri, 12 Apr 2024 05:22:10 +0000
-Message-ID: <303527.patch.269a99d6b879@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] eza: fix typo: compatibilty to compatibility
+Date: Fri, 12 Apr 2024 05:22:11 +0000
+Message-ID: <303527.patch.6e6d0b869a46@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/269a99d6b87916ceab49f90793389c3838ddfb4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/6e6d0b869a46e57edb3be550236772d3108e21ce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/citus.nix | 2 +-
+ pkgs/by-name/ez/eza/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-index b5e8cfbeebcc..c51aa7946f5e 100644
---- a/pkgs/servers/sql/postgresql/ext/citus.nix
-+++ b/pkgs/servers/sql/postgresql/ext/citus.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    # "Our soft policy for Postgres version compatibilty is to support Citus'
-+    # "Our soft policy for Postgres version compatibility is to support Citus'
-     # latest release with Postgres' 3 latest releases."
-     # https://www.citusdata.com/updates/v12-0/#deprecated_features
-     broken = versionOlder postgresql.version "14";
+diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
+index 73818c14c2a5..35f7b05bd26d 100644
+--- a/pkgs/by-name/ez/eza/package.nix
++++ b/pkgs/by-name/ez/eza/package.nix
+@@ -10,7 +10,7 @@
+ , darwin
+ , libiconv
+ , installShellFiles
+-  # once eza upstream gets support for setting up a compatibilty symlink for exa, we should change
++  # once eza upstream gets support for setting up a compatibility symlink for exa, we should change
+   # the handling here from postInstall to passing the required argument to the builder.
+ , exaAlias ? true
+ }:

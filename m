@@ -1,99 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.s3transfer: format with nixfmt
-Date: Fri, 12 Apr 2024 08:32:12 +0000
-Message-ID: <303560.patch.5a3c8c79e0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <303560@nixpkgs.nixlore.dev>
-References: <303560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langchain-core: 0.1.41 -> 0.1.42, python312Packages.langchain: 0.1.15 -> 0.1.16
+Date: Fri, 12 Apr 2024 08:38:04 +0000
+Message-ID: <303556.c2051296197@nixpkgs.nixlore.dev>
+In-Reply-To: <303556@nixpkgs.nixlore.dev>
+References: <303556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303560/commits/5a3c8c79e0fb524c941a872b8168a6939d1f6fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303556#issuecomment-2051296197
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/s3transfer/default.nix     | 61 ++++++++-----------
- 1 file changed, 26 insertions(+), 35 deletions(-)
+Result of `nixpkgs-review pr 303556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
-index 52bf82fc502d..ab7cbdc555ec 100644
---- a/pkgs/development/python-modules/s3transfer/default.nix
-+++ b/pkgs/development/python-modules/s3transfer/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, stdenv
--, botocore
--, buildPythonPackage
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  stdenv,
-+  botocore,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -22,38 +23,28 @@ buildPythonPackage rec {
-     hash = "sha256-EHNkYviafnuU8AADp9oyaDuAnoPOdOVNSLCcoONnHPY=";
-   };
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
--    botocore
--  ];
-+  dependencies = [ botocore ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  passthru.optional-dependencies = {
-+    crt = [ botocore.optional-dependencies.crt ];
-+  };
- 
--  disabledTestPaths = [
--    # Requires network access
--    "tests/integration"
--  ] ++
--  # There was a change in python 3.8 that defaults multiprocessing to spawn instead of fork on macOS
--  # See https://bugs.python.org/issue33725 and https://github.com/python/cpython/pull/13603.
--  # I suspect the underlying issue here is that upstream tests aren't compatible with spawn multiprocessing, and pass on linux where the default is still fork
--  lib.optionals stdenv.isDarwin [
--    "tests/unit/test_compat.py"
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "s3transfer"
--  ];
-+  disabledTestPaths =
-+    [
-+      # Requires network access
-+      "tests/integration"
-+    ]
-+    ++
-+    # There was a change in Python 3.8 that defaults multiprocessing to spawn instead of fork on macOS
-+    # See https://bugs.python.org/issue33725 and https://github.com/python/cpython/pull/13603.
-+    # I suspect the underlying issue here is that upstream tests aren't compatible with spawn multiprocessing, and pass on linux where the default is still fork
-+    lib.optionals stdenv.isDarwin [ "tests/unit/test_compat.py" ];
- 
--  passthru.optional-dependencies = {
--    crt = [
--      botocore.optional-dependencies.crt
--    ];
--  };
-+  pythonImportsCheck = [ "s3transfer" ];
- 
-   meta = with lib; {
-     description = "Library for managing Amazon S3 transfers";
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  18 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

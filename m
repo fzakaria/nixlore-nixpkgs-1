@@ -1,83 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.digital-ocean: refactor
-Date: Fri, 12 Apr 2024 19:22:34 +0000
-Message-ID: <303686.patch.7fd404603e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.digital-ocean: format with nixfmt
+Date: Fri, 12 Apr 2024 19:22:35 +0000
+Message-ID: <303686.patch.b416c3227cd0@nixpkgs.nixlore.dev>
 In-Reply-To: <303686@nixpkgs.nixlore.dev>
 References: <303686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303686/commits/7fd404603e3b7d4cdac2f91e3b43c0200e39ef20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303686/commits/b416c3227cd05f9a9963b73a6b3f3c2f19926959
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/digitalocean/default.nix   | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../python-modules/digitalocean/default.nix   | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-index 3d756312deda..6f8f38fe959c 100644
+index 6f8f38fe959c..c0ab09542d95 100644
 --- a/pkgs/development/python-modules/digitalocean/default.nix
 +++ b/pkgs/development/python-modules/digitalocean/default.nix
-@@ -1,39 +1,40 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, isPy3k
- , jsonpickle
--, mock
--, pytest
- , pytestCheckHook
-+, pythonOlder
- , requests
- , responses
-+, setuptools
+@@ -1,12 +1,13 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, jsonpickle
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, responses
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  jsonpickle,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  responses,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "python-digitalocean";
-   version = "1.17.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "koalalorenzo";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1c50ka4y712rr551gq3kdfw7fgfxr4w837sww6yy683yz7m1d1h8";
-+    repo = "python-digitalocean";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CIYW6vl+IOO94VyfgTjJ3T13uGtz4BdKyVmE44maoLA=";
+@@ -23,9 +24,7 @@ buildPythonPackage rec {
+     hash = "sha256-CIYW6vl+IOO94VyfgTjJ3T13uGtz4BdKyVmE44maoLA=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
      jsonpickle
-     requests
-   ];
+@@ -42,7 +41,7 @@ buildPythonPackage rec {
+   '';
  
--  dontUseSetuptoolsCheck = true;
--
-   nativeCheckInputs = [
--    pytest
-     pytestCheckHook
-     responses
--  ] ++ lib.optionals (!isPy3k) [
--    mock
-   ];
+   # Test tries to access the network
+-  disabledTests = ["TestFirewall"];
++  disabledTests = [ "TestFirewall" ];
  
-   preCheck = ''
-@@ -48,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API to manage Digital Ocean Droplets and Images";
+   pythonImportsCheck = [ "digitalocean" ];
+ 
+@@ -51,6 +50,9 @@ buildPythonPackage rec {
      homepage = "https://github.com/koalalorenzo/python-digitalocean";
-+    changelog = "https://github.com/koalalorenzo/python-digitalocean/releases/tag/v${version}";
+     changelog = "https://github.com/koalalorenzo/python-digitalocean/releases/tag/v${version}";
      license = with licenses; [ lgpl3Only ];
-     maintainers = with maintainers; [ kiwi teh ];
+-    maintainers = with maintainers; [ kiwi teh ];
++    maintainers = with maintainers; [
++      kiwi
++      teh
++    ];
    };
+ }

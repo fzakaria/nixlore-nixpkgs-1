@@ -1,29 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] hareHook: init
-Date: Thu, 11 Apr 2024 23:13:53 +0000
-Message-ID: <295155.rc1561844771@nixpkgs.nixlore.dev>
-In-Reply-To: <295155.rc1558866319@nixpkgs.nixlore.dev>
-References: <295155@nixpkgs.nixlore.dev> <295155.rc1558866319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_corrscope_0.8.1_=E2=86=92_0.9.0?=
+Date: Fri, 12 Apr 2024 09:44:45 +0000
+Message-ID: <295349.closed.1712915085@nixpkgs.nixlore.dev>
+In-Reply-To: <295349@nixpkgs.nixlore.dev>
+References: <295349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295155#discussion_r1561844771
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295349
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hare/setup-hook.sh b/pkgs/by-name/ha/hare/setup-hook.sh
-> @@ -1,9 +1,26 @@
-> [...]
-> +    HAREFLAGS="${HAREFLAGS-} ${hareDefaultFlags[*]}"
-> +    export HAREFLAGS
-> +    echoCmd 'HAREFLAGS' "$HAREFLAGS"
-> +    makeFlagsArray+=(
-> +        HARECACHE="$HARECACHE"
-> +        HAREFLAGS="$HAREFLAGS"
-> +    )
-> +    echoCmd 'makeFlagsArray' "${makeFlagsArray[@]}"
-
-as for the `noDefaultFlags` stuff, i notice several build hooks support attributes like `mesonBuildType = "plain"|"debug"|"release"|...` (e.g. `cmakeBuildType` for cmake, `cargoBuildType` for rust, `dubBuildType` for Dlang),  so `hareBuildType = "plain"|"release"` may be an idiomatic way to control whether we pass the `-R` flag or not.
-
-hopefully i'll have some time to dig into the wrapper stuff this weekend.
+Closed.

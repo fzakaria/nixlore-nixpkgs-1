@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sphinx-autodoc-typehints: 2.0.0 -> 2.0.1
-Date: Fri, 12 Apr 2024 21:07:12 +0000
-Message-ID: <303713.patch.631ce200f822@nixpkgs.nixlore.dev>
-In-Reply-To: <303713@nixpkgs.nixlore.dev>
-References: <303713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 8.1.27 -> 8.1.28, 8.2.17 -> 8.2.18, 8.3.4 -> 8.3.6, fix CVE-2024-2756, CVE-2024-3096, CVE-2024-2757
+Date: Fri, 12 Apr 2024 21:09:01 +0000
+Message-ID: <303711.rc1563201939@nixpkgs.nixlore.dev>
+In-Reply-To: <303711.patch.d12c76c716f4@nixpkgs.nixlore.dev>
+References: <303711@nixpkgs.nixlore.dev> <303711.patch.d12c76c716f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303713/commits/631ce200f822c43bd32bae94e857f2de349bed05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303711#discussion_r1563201939
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
+> @@ -2,8 +2,8 @@
+>  
+>  let
+>    base = callPackage ./generic.nix ((removeAttrs _args [ "fetchpatch" ]) // {
+> -    version = "8.1.27";
+> -    hash = "sha256-oV/XPqRPLfMLB9JHhuB9GUiw6j7tC4uEVzXVANwov/E=";
+> +    version = "8.1.28";
+> +    hash = "sha256-i+RQCW4BU8R9dThOfdWVzIl/HVPOAGBwjOlYm8wxQe4=";
+>      extraPatches = [
 
-diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-index e5bba673e4ce..45a29489f932 100644
---- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "sphinx-autodoc-typehints";
--  version = "2.0.0";
-+  version = "2.0.1";
- in
- 
- buildPythonPackage {
-@@ -22,7 +22,7 @@ buildPythonPackage {
-   src = fetchPypi {
-     pname = "sphinx_autodoc_typehints";
-     inherit version;
--    hash = "sha256-fyzawucP2Xh5Jrbp5UHNTe0eg40rRv2iobsKdexbfzo=";
-+    hash = "sha256-YO0eOyyXCswKpuh3vkLUgCmp+uxzeKF4OHFsrNjBCxI=";
-   };
- 
-   nativeBuildInputs = [
+The patch can now be removed.

@@ -1,81 +1,62 @@
 From: "Someone Serge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] imnodes: init at unstable
-Date: Fri, 12 Apr 2024 19:09:20 +0000
-Message-ID: <303682.patch.f85b1c7faa8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] implot: init at 0.16
+Date: Fri, 12 Apr 2024 19:09:21 +0000
+Message-ID: <303682.patch.e68afc9dc4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <303682@nixpkgs.nixlore.dev>
 References: <303682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/f85b1c7faa8a4c7eb5a17f8c15215ed7827f87cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/e68afc9dc4efc44b2fe69193a23fbac8671b87a8
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/imnodes/package.nix | 56 +++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/im/imnodes/package.nix
+ pkgs/by-name/im/implot/package.nix | 37 ++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/im/implot/package.nix
 
-diff --git a/pkgs/by-name/im/imnodes/package.nix b/pkgs/by-name/im/imnodes/package.nix
+diff --git a/pkgs/by-name/im/implot/package.nix b/pkgs/by-name/im/implot/package.nix
 new file mode 100644
-index 000000000000..bdaafa5fe335
+index 000000000000..1c2d06867242
 --- /dev/null
-+++ b/pkgs/by-name/im/imnodes/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/im/implot/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
++  callPackage,
 +  cmake,
++  vcpkg,
 +  imgui,
-+  SDL2,
-+  xorg,
-+  imnodes,
-+  withExamples ? false,
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "imnodes";
-+  version = "unstable-2024-03-12";
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
++  pname = "implot";
++  version = "0.16";
 +
 +  src = fetchFromGitHub {
-+    owner = "Nelarius";
-+    repo = "imnodes";
-+    rev = "8563e1655bd9bb1f249e6552cc6274d506ee788b";
-+    hash = "sha256-E7NNCxYq9dyVvutWbpl2a+D2Ap2ErvdYHBDqpX0kb0c=";
++    owner = "epezent";
++    repo = "implot";
++    rev = "v${version}";
++    hash = "sha256-/wkVsgz3wiUVZBCgRl2iDD6GWb+AoHN+u0aeqHHgem0=";
 +  };
-+  patches = [
-+    # CMake install rules
-+    (fetchpatch {
-+      url = "https://github.com/Nelarius/imnodes/commit/ff20336fcd82ce07c39fabd76d5bc9fa0a08b3bc.patch";
-+      hash = "sha256-JHOUjwMofDwt2kg6SLPFZmuQC4bOfjGa3qHFr5MdPIE=";
-+    })
-+  ];
 +
++  cmakeRules = "${vcpkg.src}/ports/implot";
++  postPatch = ''
++    cp "$cmakeRules"/CMakeLists.txt ./
++  '';
++
++  buildInputs = [ imgui ];
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs =
-+    [ imgui ]
-+    ++ lib.optionals withExamples [
-+      SDL2
-+      xorg.libXext
-+    ];
-+
-+  cmakeFlags = [ (lib.cmakeBool "IMNODES_EXAMPLES" withExamples) ];
-+
-+  passthru.tests.examples = imnodes.override { withExamples = true; };
 +
 +  meta = with lib; {
-+    description = "A small, dependency-free node editor for dear imgui";
-+    homepage = "https://github.com/Nelarius/imnodes";
++    description = "Immediate Mode Plotting";
++    homepage = "https://github.com/epezent/implot";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ SomeoneSerge ];
-+    mainProgram = "imnodes";
 +    platforms = platforms.all;
 +  };
 +}

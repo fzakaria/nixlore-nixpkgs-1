@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php: 8.1.27 -> 8.1.28, 8.2.17 -> 8.2.18, 8.3.4 -> 8.3.6
-Date: Fri, 12 Apr 2024 21:06:48 +0000
-Message-ID: <303712.closed.1712956008@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 21:07:01 +0000
+Message-ID: <303712.c2052533546@nixpkgs.nixlore.dev>
 In-Reply-To: <303712@nixpkgs.nixlore.dev>
 References: <303712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303712#issuecomment-2052533546
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you! All good!

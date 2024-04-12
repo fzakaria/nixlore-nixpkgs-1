@@ -1,27 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-4_4: drop
-Date: Fri, 12 Apr 2024 07:48:15 +0000
-Message-ID: <303318.rc1562166405@nixpkgs.nixlore.dev>
-In-Reply-To: <303318.rc1561821397@nixpkgs.nixlore.dev>
-References: <303318@nixpkgs.nixlore.dev> <303318.rc1561821397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Fri, 12 Apr 2024 07:50:04 +0000
+Message-ID: <303551.c2051208744@nixpkgs.nixlore.dev>
+In-Reply-To: <303551@nixpkgs.nixlore.dev>
+References: <303551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303318#discussion_r1562166405
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303551#issuecomment-2051208744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-> @@ -39,10 +39,10 @@ in
-> [...]
->  
->      services.unifi.mongodbPackage = lib.mkPackageOption pkgs "mongodb" {
-> -      default = "mongodb-4_4";
-> +      default = "mongodb-5_0";
->        extraDescription = ''
->          ::: {.note}
-> -        unifi7 officially only supports mongodb up until 3.6 but works with 4.4.
-> +        unifi7 officially only supports mongodb up until 3.6 but works with 5.0.
+Result of `nixpkgs-review pr 303551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  6 packages failed to build:
+
+- pacu
+- pacu.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
+
+  42 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-batch
+- python311Packages.mypy-boto3-batch.dist
+- python311Packages.mypy-boto3-cloudfront
+- python311Packages.mypy-boto3-cloudfront.dist
+- python311Packages.mypy-boto3-cloudwatch
+- python311Packages.mypy-boto3-cloudwatch.dist
+- python311Packages.mypy-boto3-codebuild
+- python311Packages.mypy-boto3-codebuild.dist
+- python311Packages.mypy-boto3-iam
+- python311Packages.mypy-boto3-iam.dist
+- python311Packages.mypy-boto3-medialive
+- python311Packages.mypy-boto3-medialive.dist
+- python311Packages.mypy-boto3-omics
+- python311Packages.mypy-boto3-omics.dist
+- python311Packages.mypy-boto3-pipes
+- python311Packages.mypy-boto3-pipes.dist
+- python311Packages.mypy-boto3-rds
+- python311Packages.mypy-boto3-rds.dist
+- python311Packages.mypy-boto3-s3control
+- python311Packages.mypy-boto3-s3control.dist
+- python312Packages.mypy-boto3-batch
+- python312Packages.mypy-boto3-batch.dist
+- python312Packages.mypy-boto3-cloudfront
+- python312Packages.mypy-boto3-cloudfront.dist
+- python312Packages.mypy-boto3-cloudwatch
+- python312Packages.mypy-boto3-cloudwatch.dist
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-iam
+- python312Packages.mypy-boto3-iam.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.mypy-boto3-omics
+- python312Packages.mypy-boto3-omics.dist
+- python312Packages.mypy-boto3-pipes
+- python312Packages.mypy-boto3-pipes.dist
+- python312Packages.mypy-boto3-rds
+- python312Packages.mypy-boto3-rds.dist
+- python312Packages.mypy-boto3-s3control
+- python312Packages.mypy-boto3-s3control.dist

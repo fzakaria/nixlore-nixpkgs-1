@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jussi Kuokkanen" <jussi.kuokkanen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] gopls: 0.16.0 -> 0.16.1
-Date: Fri, 12 Apr 2024 21:42:14 +0000
-Message-ID: <303718.patch.2a1cee9f36c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] kdiagram: remove licenses.gpl2
+Date: Fri, 12 Apr 2024 21:42:15 +0000
+Message-ID: <303718.patch.ac0dc476aa14@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/2a1cee9f36c126bdf02d638866195c31edb4c321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/ac0dc476aa14b23836bb6dd840849322902a2216
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/kde/misc/kdiagram/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
-index 9c1203486e79..655a6a8c1ff4 100644
---- a/pkgs/development/tools/language-servers/gopls/default.nix
-+++ b/pkgs/development/tools/language-servers/gopls/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/pkgs/kde/misc/kdiagram/default.nix b/pkgs/kde/misc/kdiagram/default.nix
+index f396db7a3378..f5d6d9d8bc58 100644
+--- a/pkgs/kde/misc/kdiagram/default.nix
++++ b/pkgs/kde/misc/kdiagram/default.nix
+@@ -16,5 +16,5 @@ mkKdeDerivation rec {
  
- buildGoModule rec {
-   pname = "gopls";
--  version = "0.16.0";
-+  version = "0.16.1";
+   extraNativeBuildInputs = [qttools qtsvg];
  
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     rev = "gopls/v${version}";
--    hash = "sha256-X5XBYTD+DIbHFBMWkLGosZUORexYt83mML/akUzrnFk=";
-+    hash = "sha256-4RpQrlFj0stefVBouxyYN3Pf0PkYZ4cn4IKIskqUhVY=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-XH3kSfnlwmbOLkWJCjKmU1ghCkarn23M0q0vJQHkCe0=";
-+  vendorHash = "sha256-D+ew0XyHRns1i9KAdV5vhCs3Uu338EujYjwU6IIZ8OY=";
- 
-   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-   ldflags = [ "-X main.version=v${version}" ];
+-  meta.license = [lib.licenses.gpl2];
++  meta.license = [lib.licenses.gpl2Only];
+ }

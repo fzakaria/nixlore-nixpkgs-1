@@ -1,31 +1,31 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pkgs/top-level/config.nix: fix typo: compatibity to compatibility
-Date: Fri, 12 Apr 2024 05:22:13 +0000
-Message-ID: <303527.patch.a4bed8f2e08b@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] formats.hocon: fix typo: compatability to compatibility
+Date: Fri, 12 Apr 2024 05:22:14 +0000
+Message-ID: <303527.patch.25f91c20b652@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/a4bed8f2e08b46d8f8e5e00d339a2a20a9411434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/25f91c20b65250fe34951c768d13941df862d130
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/config.nix | 2 +-
+ pkgs/pkgs-lib/formats/hocon/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 3418a44e0f13..2e2507911391 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -76,7 +76,7 @@ let
-         Whether to expose old attribute names for compatibility.
- 
-         The recommended setting is to enable this, as it
--        improves backward compatibity, easing updates.
-+        improves backward compatibility, easing updates.
- 
-         The only reason to disable aliases is for continuous
-         integration purposes. For instance, Nixpkgs should
+diff --git a/pkgs/pkgs-lib/formats/hocon/default.nix b/pkgs/pkgs-lib/formats/hocon/default.nix
+index 318ee0143320..0ae9c569ed2b 100644
+--- a/pkgs/pkgs-lib/formats/hocon/default.nix
++++ b/pkgs/pkgs-lib/formats/hocon/default.nix
+@@ -107,7 +107,7 @@ in
+     generate = name: value:
+       let
+         # TODO: remove in 24.11
+-        # Backwards compatability for generators in the following locations:
++        # Backwards compatibility for generators in the following locations:
+         #  - nixos/modules/services/networking/jibri/default.nix (__hocon_envvar)
+         #  - nixos/modules/services/networking/jicofo.nix (__hocon_envvar, __hocon_unquoted_string)
+         #  - nixos/modules/services/networking/jitsi-videobridge.nix (__hocon_envvar)

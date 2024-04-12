@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 25.0.3 -> 25.0.5
-Date: Fri, 12 Apr 2024 21:22:52 +0000
-Message-ID: <302940.merged.1712956972@nixpkgs.nixlore.dev>
-In-Reply-To: <302940@nixpkgs.nixlore.dev>
-References: <302940@nixpkgs.nixlore.dev>
+Subject: Re: Package request: toml-cli
+Date: Fri, 12 Apr 2024 21:30:01 +0000
+Message-ID: <302664.c2052562603@nixpkgs.nixlore.dev>
+In-Reply-To: <302664@nixpkgs.nixlore.dev>
+References: <302664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302940
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302664#issuecomment-2052562603
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4298c7f1bcfd465d807d9fc099ab905c58dc5af1.
+after reading a bit more, this seems quite bare-bones.  i'll settle for jq+toml2json.

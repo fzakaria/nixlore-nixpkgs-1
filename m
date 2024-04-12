@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2024.1.26888 -> 2024.1.27971
-Date: Fri, 12 Apr 2024 04:41:50 +0000
-Message-ID: <303524.patch.59f0aeb71b56@nixpkgs.nixlore.dev>
-In-Reply-To: <303524@nixpkgs.nixlore.dev>
-References: <303524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
+Date: Fri, 12 Apr 2024 04:42:50 +0000
+Message-ID: <303521.rc1562005897@nixpkgs.nixlore.dev>
+In-Reply-To: <303521.rc1562000468@nixpkgs.nixlore.dev>
+References: <303521@nixpkgs.nixlore.dev> <303521.rc1562000468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303524/commits/59f0aeb71b56d67835a5ab9ead33e00be2f9f387
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1562005897
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/youtrack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -135,10 +128,23 @@ in stdenv.mkDerivation (rec {
+>      substituteInPlace unittests/IR/CMakeLists.txt \
+>        --replace "PassBuilderCallbacksTest.cpp" ""
+>      rm unittests/IR/PassBuilderCallbacksTest.cpp
+> +  '' + (lib.optionalString (lib.versionAtLeast release_version "13") ''
 
-diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
-index 73a7537498b4..564c86e2842c 100644
---- a/pkgs/by-name/yo/youtrack/package.nix
-+++ b/pkgs/by-name/yo/youtrack/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "youtrack";
--  version = "2024.1.26888";
-+  version = "2024.1.27971";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.zip";
--    hash = "sha256-RSqxL7w0Pd4MPpXx6FpZrxQkhhlZXwgy26eQIniE5FY=";
-+    hash = "sha256-DropdHT3ZA4kuxyE8xyHB079OMzYH4zKPt38oW7XoFY=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+Removed the extra parentheses.

@@ -1,37 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] kdePackages.kfilemetadata: add new kcodecs dependency
-Date: Fri, 12 Apr 2024 16:33:13 +0000
-Message-ID: <303657.patch.d202fd07ed28@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] kdePackages.{kompare,libkomparediff2}: mark broken
+Date: Fri, 12 Apr 2024 16:33:14 +0000
+Message-ID: <303657.patch.1c224142f583@nixpkgs.nixlore.dev>
 In-Reply-To: <303657@nixpkgs.nixlore.dev>
 References: <303657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303657/commits/d202fd07ed282aca9485ef66fd75a9c1353abf48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303657/commits/1c224142f583f1a53edeb283f6bd08c7b8e226f7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Qt5 still.
 ---
- pkgs/kde/frameworks/kfilemetadata/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/kde/gear/kompare/default.nix         | 5 ++++-
+ pkgs/kde/gear/libkomparediff2/default.nix | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/kde/frameworks/kfilemetadata/default.nix b/pkgs/kde/frameworks/kfilemetadata/default.nix
-index 0e9fd5489e7e..b6b5f3a7bfbd 100644
---- a/pkgs/kde/frameworks/kfilemetadata/default.nix
-+++ b/pkgs/kde/frameworks/kfilemetadata/default.nix
-@@ -5,6 +5,7 @@
-   ebook_tools,
-   exiv2,
-   ffmpeg,
-+  kcodecs,
-   kconfig,
-   kdegraphics-mobipocket,
-   libappimage,
-@@ -17,5 +18,5 @@ mkKdeDerivation {
-   patches = [./cmake-install-paths.patch];
+diff --git a/pkgs/kde/gear/kompare/default.nix b/pkgs/kde/gear/kompare/default.nix
+index 32bcaf2401d9..1607d88ad905 100644
+--- a/pkgs/kde/gear/kompare/default.nix
++++ b/pkgs/kde/gear/kompare/default.nix
+@@ -1,5 +1,8 @@
+ {mkKdeDerivation}:
+ mkKdeDerivation {
+   pname = "kompare";
+-  meta.mainProgram = "kompare";
++  meta = {
++    mainProgram = "kompare";
++    broken = true; # Qt5
++  };
+ }
+diff --git a/pkgs/kde/gear/libkomparediff2/default.nix b/pkgs/kde/gear/libkomparediff2/default.nix
+index 43cccc19603f..eca12887d94b 100644
+--- a/pkgs/kde/gear/libkomparediff2/default.nix
++++ b/pkgs/kde/gear/libkomparediff2/default.nix
+@@ -6,4 +6,6 @@ mkKdeDerivation {
+   pname = "libkomparediff2";
  
-   extraNativeBuildInputs = [pkg-config];
--  extraBuildInputs = [attr ebook_tools exiv2 ffmpeg kconfig kdegraphics-mobipocket libappimage];
-+  extraBuildInputs = [attr ebook_tools exiv2 ffmpeg kcodecs kconfig kdegraphics-mobipocket libappimage];
+   extraBuildInputs = [qt5compat];
++
++  meta.broken = true; # Qt5
  }

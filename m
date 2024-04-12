@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gradio-pdf: 0.0.5 -> 0.0.7
-Date: Fri, 12 Apr 2024 20:50:43 +0000
-Message-ID: <302981.merged.1712955043@nixpkgs.nixlore.dev>
-In-Reply-To: <302981@nixpkgs.nixlore.dev>
-References: <302981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.result: use Dune 3
+Date: Fri, 12 Apr 2024 21:16:18 +0000
+Message-ID: <303034.r1998435413@nixpkgs.nixlore.dev>
+In-Reply-To: <303034@nixpkgs.nixlore.dev>
+References: <303034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302981
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303034#pullrequestreview-1998435413
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79cb825bf87d5629ae0f261d9bab5e5c9a05ed6b.
+Approved.
+
+Looks good!
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

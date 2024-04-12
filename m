@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.dkjson: 2.6-1 -> 2.7-1
-Date: Fri, 12 Apr 2024 14:06:38 +0000
-Message-ID: <303608.c2051831549@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 14:06:50 +0000
+Message-ID: <303608.c2051831929@nixpkgs.nixlore.dev>
 In-Reply-To: <303608@nixpkgs.nixlore.dev>
 References: <303608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303608#issuecomment-2051831549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303608#issuecomment-2051831929
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303608` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303608` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 

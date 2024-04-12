@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] flyctl: 0.2.75 -> 0.2.79
-Date: Fri, 12 Apr 2024 21:41:38 +0000
-Message-ID: <303718.patch.635bd234bf9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] containerd: 1.7.18 -> 1.7.19
+Date: Fri, 12 Apr 2024 21:41:39 +0000
+Message-ID: <303718.patch.65a0f68926c5@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/635bd234bf9bb3760bae8b99ff54cdd285a4c4c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/65a0f68926c5d123cf5b0d9408e8af0a3dc2bd88
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/flyctl/default.nix | 4 ++--
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index a635dd913300..cde017c71e5d 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index acb652e33cb7..ed68dbc376e9 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -11,13 +11,13 @@
  
  buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.75";
-+  version = "0.2.79";
+   pname = "containerd";
+-  version = "1.7.18";
++  version = "1.7.19";
  
    src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
+     owner = "containerd";
+     repo = "containerd";
      rev = "v${version}";
--    hash = "sha256-7qJDlMy2LmrUMxeacH6n/JP8Zg4ln12iC1BGysejMws=";
-+    hash = "sha256-mnLBSTzeDcxmKNile4Kfe0AABoLgK3EL9HU8r8OPsuc=";
+-    hash = "sha256-IlK5IwniaBhqMgxQzV8btQcbdJkNEQeUMoh6aOsBOHQ=";
++    hash = "sha256-+tYv80y//C67F0QUjCkZYcahiHO4rZtlcr+33foN/M8=";
    };
  
-   vendorHash = "sha256-RSLwEOtZsYfTgBdkZIxccxehz8lbozWJV5UdKiMeoLU=";
+   vendorHash = null;

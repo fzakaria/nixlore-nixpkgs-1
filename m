@@ -1,31 +1,29 @@
-From: "Aleksana" <alexander.huang.y@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] synology-drive-client: add aarch64-darwin support
-Date: Fri, 12 Apr 2024 02:08:08 +0000
-Message-ID: <303511.patch.d2bc1006a686@nixpkgs.nixlore.dev>
-In-Reply-To: <303511@nixpkgs.nixlore.dev>
-References: <303511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
+Date: Fri, 12 Apr 2024 02:09:50 +0000
+Message-ID: <303225.rc1561927627@nixpkgs.nixlore.dev>
+In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303511/commits/d2bc1006a686e51c3fcb9ecb65acaa5da80a5f83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1561927627
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/synology-drive-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  meta.maintainers = with lib.maintainers; [ Cryolitia ];
+> +
+> +  ###### interface
+> +
+> +  options = {
+> +
+> +    xdg.terminal-exec = {
+> +      enable = mkEnableOption "Whether to enable the [proposal](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46) for XDG terminal execution utility.";
 
-diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
-index f29d06af5985..172e5bfb669a 100644
---- a/pkgs/applications/networking/synology-drive-client/default.nix
-+++ b/pkgs/applications/networking/synology-drive-client/default.nix
-@@ -10,7 +10,7 @@ let
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
-     maintainers = with maintainers; [ jcouyang MoritzBoehme ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-     mainProgram = "synology-drive";
-   };
-   passthru.updateScript = writeScript "update-synology-drive-client" ''
+```suggestion
+      enable = mkEnableOption "xdg-terminal-exec, the [proposal](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46) for XDG terminal execution utility";
+```

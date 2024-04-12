@@ -1,39 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] SDL2: 2.30.1 -> 2.30.2
-Date: Fri, 12 Apr 2024 05:21:59 +0000
-Message-ID: <303527.patch.923ebca24801@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] lua.tests.checkSetupHook: test lua setup hook for http package
+Date: Fri, 12 Apr 2024 05:22:00 +0000
+Message-ID: <303527.patch.b8be0164260e@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/923ebca2480107027d4ed39532bb7b62318c1144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/b8be0164260e61c1859d12b5d973c0f3f67d379c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.30.2
+the 'http' package is an interesting one to test because all its lua
+files are in a 'http' subfolder, ie., there is no share/lua/5.1/*.lua,
+only share/lua/5.1/http/*.lua files unlike most packages. This tests we
+can match those subfolders.
 ---
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../interpreters/lua-5/hooks/setup-hook.sh        |  1 +
+ .../interpreters/lua-5/tests/default.nix          | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 838bb9ecdbe5..a15a963cb78b 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -58,13 +58,13 @@
+diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+index 3041b7f1c3f7..cbc7b7b53e9b 100644
+--- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
++++ b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
+@@ -25,6 +25,7 @@ addToLuaSearchPathWithCustomDelimiter() {
+   # export only if the folder contains lua files
+   shopt -s globstar
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2";
--  version = "2.30.1";
-+  version = "2.30.2";
++
+   for _file in ${absPattern/\?/\*\*}; do
+     export "${varName}=${!varName:+${!varName};}${absPattern}"
+     shopt -u globstar
+diff --git a/pkgs/development/interpreters/lua-5/tests/default.nix b/pkgs/development/interpreters/lua-5/tests/default.nix
+index 6ca6b153c0b6..c95d11aefc96 100644
+--- a/pkgs/development/interpreters/lua-5/tests/default.nix
++++ b/pkgs/development/interpreters/lua-5/tests/default.nix
+@@ -66,6 +66,21 @@ in
+       touch $out
+     '');
  
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-nwmmyJK1/5Mu7l1YCk4PsasJIrx3jdiM5f/Cu3n0paA=";
-+    hash = "sha256-yYYtsF6+IKynXpfay0rUmCQPdL8vp6dlmon8N7UG89A=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
++  # checks that lua's setup-hook adds dependencies to LUA_PATH
++  # Prevents the following regressions
++  # $ env NIX_PATH=nixpkgs=. nix-shell --pure -Q -p luajitPackages.lua luajitPackages.http
++  # nix-shell$ luajit
++  # > require('http.request')
++  # stdin:1: module 'http.request' not found:
++  checkSetupHook = pkgs.runCommandLocal "test-${lua.name}-setup-hook" ({
++      nativeBuildInputs = [lua];
++      buildInputs = [ lua.pkgs.http ];
++      meta.platforms = lua.meta.platforms;
++    }) (''
++      ${lua}/bin/lua -e "require'http.request'"
++      touch $out
++    '');
++
+   checkRelativeImports = pkgs.runCommandLocal "test-${lua.name}-relative-imports" ({
+     }) (''
+       source ${./assert.sh}

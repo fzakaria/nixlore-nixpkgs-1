@@ -1,19 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Thu, 11 Apr 2024 18:42:21 +0000
-Message-ID: <293032.r1995020551@nixpkgs.nixlore.dev>
-In-Reply-To: <293032@nixpkgs.nixlore.dev>
-References: <293032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catboost: 1.2.2 -> 1.2.3
+Date: Fri, 12 Apr 2024 22:52:25 +0000
+Message-ID: <292960.r1998617843@nixpkgs.nixlore.dev>
+In-Reply-To: <292960@nixpkgs.nixlore.dev>
+References: <292960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#pullrequestreview-1995020551
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292960#pullrequestreview-1998617843
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm, I defer to sandro for the generated nix part.
-
-Reviewed-by: hraban <hraban@users.noreply.github.com>
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

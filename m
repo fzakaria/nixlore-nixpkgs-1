@@ -1,26 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.htmldate: 1.8.0 -> 1.8.1
-Date: Fri, 12 Apr 2024 08:24:48 +0000
-Message-ID: <303557.c2051265873@nixpkgs.nixlore.dev>
-In-Reply-To: <303557@nixpkgs.nixlore.dev>
-References: <303557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-roborock: 1.0.0 -> 2.0.0
+Date: Fri, 12 Apr 2024 08:28:52 +0000
+Message-ID: <303558.c2051278273@nixpkgs.nixlore.dev>
+In-Reply-To: <303558@nixpkgs.nixlore.dev>
+References: <303558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303557#issuecomment-2051265873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303558#issuecomment-2051278273
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303557` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  4 packages built:
 
-- python311Packages.htmldate
-- python311Packages.htmldate.dist
-- python311Packages.trafilatura
-- python311Packages.trafilatura.dist
-- python312Packages.htmldate
-- python312Packages.htmldate.dist
-- python312Packages.trafilatura
-- python312Packages.trafilatura.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist
+- python312Packages.python-roborock
+- python312Packages.python-roborock.dist

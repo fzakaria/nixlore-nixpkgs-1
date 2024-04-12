@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FZF missing /share/fzf.
-Date: Fri, 12 Apr 2024 07:10:20 +0000
-Message-ID: <303381.closed.1712905820@nixpkgs.nixlore.dev>
-In-Reply-To: <303381@nixpkgs.nixlore.dev>
-References: <303381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-eventgrid: 4.18.0 -> 4.19.0
+Date: Fri, 12 Apr 2024 07:10:33 +0000
+Message-ID: <303367.r1996038509@nixpkgs.nixlore.dev>
+In-Reply-To: <303367@nixpkgs.nixlore.dev>
+References: <303367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303367#pullrequestreview-1996038509
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

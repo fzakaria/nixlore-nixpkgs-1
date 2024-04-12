@@ -1,91 +1,83 @@
 From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] electron: add libpulseaudio to RPATH
-Date: Fri, 12 Apr 2024 11:10:20 +0000
-Message-ID: <303590.patch.280c094f629d@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] electron: add speechd to RPATH
+Date: Fri, 12 Apr 2024 11:10:21 +0000
+Message-ID: <303590.patch.92a452733de4@nixpkgs.nixlore.dev>
 In-Reply-To: <303590@nixpkgs.nixlore.dev>
 References: <303590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590/commits/280c094f629d24742cac23039ba8e5ded901e786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590/commits/92a452733de4e8b4457aeba14fd9dae67411ca57
 X-GitHub-Login: mmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/teams-for-linux/default.nix          | 6 +-----
- .../networking/instant-messengers/webcord/default.nix       | 6 ------
- pkgs/development/tools/electron/common.nix                  | 2 ++
- 3 files changed, 3 insertions(+), 11 deletions(-)
+ pkgs/by-name/ve/vesktop/package.nix        | 14 --------------
+ pkgs/development/tools/electron/common.nix |  2 ++
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index 18c7713589f0..16ffcdd9ca84 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -9,9 +9,6 @@
- , fetchYarnDeps
- , prefetch-yarn-deps
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 17fb994f2ba4..980258ed863a 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -8,15 +8,11 @@
+ , copyDesktopItems
+ , vencord
  , electron
--, libnotify
--, libpulseaudio
 -, pipewire
- , alsa-utils
- , which
- , testers
-@@ -72,11 +69,10 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-     popd
+-, libpulseaudio
+ , libicns
+-, libnotify
+ , jq
+ , moreutils
+ , cacert
+ , nodePackages
+-, speechd
+ , withTTS ? true
+   # Enables the use of vencord from nixpkgs instead of
+   # letting vesktop manage it's own version
+@@ -116,15 +112,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--    # Linux needs 'aplay' for notification sounds, 'libpulse' for meeting sound, 'libpipewire' for screen sharing and 'libnotify' for notifications
-+    # Linux needs 'aplay' for notification sounds
-     makeWrapper '${electron}/bin/electron' "$out/bin/teams-for-linux" \
-       ${lib.optionalString stdenv.isLinux ''
-         --prefix PATH : ${lib.makeBinPath [ alsa-utils which ]} \
--        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio pipewire libnotify ]} \
-       ''} \
-       --add-flags "$out/share/teams-for-linux/app.asar" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-index d2796142e8f7..9fb020fc5b1b 100644
---- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-@@ -42,11 +42,6 @@ buildNpmPackage rec {
-   # override installPhase so we can copy the only folders that matter
+   # this is consistent with other nixpkgs electron packages and upstream, as far as I am aware
    installPhase =
-     let
--      libPath = lib.makeLibraryPath [
+-    let
+-      # this is mainly required for venmic
+-      libPath = lib.makeLibraryPath ([
 -        libpulseaudio
--        pipewire
 -        libnotify
--      ];
-       binPath = lib.makeBinPath [ xdg-utils ];
-     in
-   ''
-@@ -62,7 +57,6 @@ buildNpmPackage rec {
+-        pipewire
+-        stdenv.cc.cc.lib
+-      ] ++ lib.optional withTTS speechd);
+-    in
+     ''
+       runHook preInstall
  
-     # Add xdg-utils to path via suffix, per PR #181171
-     makeWrapper '${lib.getExe electron_29}' $out/bin/webcord \
--      --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
-       --suffix PATH : "${binPath}" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-       --add-flags $out/lib/node_modules/webcord/
+@@ -139,7 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
+       done
+ 
+       makeWrapper ${electron}/bin/electron $out/bin/vesktop \
+-        --prefix LD_LIBRARY_PATH : ${libPath} \
+         --add-flags $out/opt/Vesktop/resources/app.asar \
+         ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
 diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index fc22e49e285f..caa042b6a772 100644
+index caa042b6a772..fc52b0d832c7 100644
 --- a/pkgs/development/tools/electron/common.nix
 +++ b/pkgs/development/tools/electron/common.nix
-@@ -15,6 +15,7 @@
- , pkgsBuildHost
+@@ -16,6 +16,7 @@
  , pipewire
  , libsecret
-+, libpulseaudio
+ , libpulseaudio
++, speechd
  , info
  }:
  
-@@ -198,6 +199,7 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
-         pipewire
+@@ -200,6 +201,7 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
          stdenv.cc.cc.lib
          libsecret
-+        libpulseaudio
+         libpulseaudio
++        speechd
        ];
      in
    base.postFixup + ''

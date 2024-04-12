@@ -1,22 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.aiortm: 0.8.10 -> 0.8.11
-Date: Fri, 12 Apr 2024 08:33:39 +0000
-Message-ID: <303542.c2051288576@nixpkgs.nixlore.dev>
-In-Reply-To: <303542@nixpkgs.nixlore.dev>
-References: <303542@nixpkgs.nixlore.dev>
+Subject: Re: cpupower-gui launches through CLI but fails to launch through .desktop file
+Date: Fri, 12 Apr 2024 08:37:10 +0000
+Message-ID: <303084.c2051294495@nixpkgs.nixlore.dev>
+In-Reply-To: <303084@nixpkgs.nixlore.dev>
+References: <303084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303542#issuecomment-2051288576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303084#issuecomment-2051294495
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> If I understand these correctly using `gapplication` is correct as it uses `DBusActivatable`.
 
-  4 packages built:
+I meant that `Exec` should not be used by the launcher. The launcher should use ask D-Bus daemon to start the app and ignore `Exec=`.
 
-- python311Packages.aiortm
-- python311Packages.aiortm.dist
-- python312Packages.aiortm
-- python312Packages.aiortm.dist
+I would expect Plasma to support D-Bus activation since it is [mentioned in KDE docs](https://develop.kde.org/docs/features/d-bus/dbus_autostart_services/). Maybe it checks if program in `Exec` exists even if it would use D-Bus activation? Try copying the desktop file to `~/.local/share/application` and removing the `Exec` line to verify.
+
+> However you mentioned that patching the absolute path to `gapplication` has its own issues.
+> Is there any other option?
+
+Having user install `glib` manually. But that would have to be communicated somehow.

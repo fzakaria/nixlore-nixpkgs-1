@@ -1,29 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Fri, 12 Apr 2024 09:20:10 +0000
-Message-ID: <296461.rc1562288132@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.patch.f4ab77543498@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.patch.f4ab77543498@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 09:21:13 +0000
+Message-ID: <296461.rc1562289361@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.r1996297091@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.r1996297091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1562288132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1562289361
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
-> @@ -1,38 +1,83 @@
-> [...]
->  }:
-> -
-> -# Note: this installs conda as a library. The application cannot be used.
-> -# This is likely therefore NOT what you're looking for.
-> -
-> +let
-> +  inherit (lib) optionals;
-> +in
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -391,6 +391,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - The `erlang-ls` package no longer ships the `els_dap` binary as of v0.51.0.
+>  
+> +- The `conda` package has been updated to 24.1.2 and is now built from source. This package no longer relies on entering a shell to install miniconda. Running `conda init` is still required.
 
 ```suggestion
+- The `conda` package has been updated to 24.1.2 and is now built from source. This package no longer relies on entering a shell to install miniconda but running `conda init` is still required.
 ```
-just prefix the one optionals with lib. but we might remove that anyway

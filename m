@@ -1,90 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tcmal" <tcmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.playwrightcapture: format with nixfmt
-Date: Fri, 12 Apr 2024 22:54:26 +0000
-Message-ID: <303732.patch.b542a3f147c3@nixpkgs.nixlore.dev>
-In-Reply-To: <303732@nixpkgs.nixlore.dev>
-References: <303732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] akkoma: Backport #300343 to release 23.11
+Date: Fri, 12 Apr 2024 22:57:41 +0000
+Message-ID: <303733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303732/commits/b542a3f147c363748af9ad438ac44f0f0be6b7b5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303733
+X-GitHub-Login: tcmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../playwrightcapture/default.nix             | 49 +++++++++----------
- 1 file changed, 22 insertions(+), 27 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
-index 05919ad6be48..283a9ae38f31 100644
---- a/pkgs/development/python-modules/playwrightcapture/default.nix
-+++ b/pkgs/development/python-modules/playwrightcapture/default.nix
-@@ -1,21 +1,22 @@
--{ lib
--, beautifulsoup4
--, buildPythonPackage
--, dateparser
--, fetchFromGitHub
--, playwright
--, playwright-stealth
--, poetry-core
--, puremagic
--, pydub
--, pythonOlder
--, pythonRelaxDepsHook
--, pytz
--, requests
--, setuptools
--, speechrecognition
--, tzdata
--, w3lib
-+{
-+  lib,
-+  beautifulsoup4,
-+  buildPythonPackage,
-+  dateparser,
-+  fetchFromGitHub,
-+  playwright,
-+  playwright-stealth,
-+  poetry-core,
-+  puremagic,
-+  pydub,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  pytz,
-+  requests,
-+  setuptools,
-+  speechrecognition,
-+  tzdata,
-+  w3lib,
- }:
- 
- buildPythonPackage rec {
-@@ -39,13 +40,9 @@ buildPythonPackage rec {
-     "tzdata"
-   ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     beautifulsoup4
-@@ -71,9 +68,7 @@ buildPythonPackage rec {
-   # Module has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "playwrightcapture"
--  ];
-+  pythonImportsCheck = [ "playwrightcapture" ];
- 
-   meta = with lib; {
-     description = "Capture a URL with Playwright";
+Manual backport of #300343 to release 23.11.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303733
+base-commit: ec877443d62ed5268c741656657d1319554a55f4

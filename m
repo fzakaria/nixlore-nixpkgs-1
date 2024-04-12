@@ -1,17 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qownnotes: 24.4.0 -> 24.4.1
-Date: Fri, 12 Apr 2024 06:44:23 +0000
-Message-ID: <303457.r1995997926@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 06:44:36 +0000
+Message-ID: <303457.merged.1712904276@nixpkgs.nixlore.dev>
 In-Reply-To: <303457@nixpkgs.nixlore.dev>
 References: <303457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303457#pullrequestreview-1995997926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303457
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Merged into master as 8ecbd87641eaa181d1988ba84dc4a93b6203554f.

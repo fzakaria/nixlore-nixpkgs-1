@@ -1,27 +1,17 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "NikolaiSch" <NikolaiSch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hidviz: Init at 0.2
-Date: Fri, 12 Apr 2024 23:28:28 +0000
-Message-ID: <303695.rc1563345765@nixpkgs.nixlore.dev>
-In-Reply-To: <303695.rc1563318166@nixpkgs.nixlore.dev>
-References: <303695@nixpkgs.nixlore.dev> <303695.rc1563318166@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: realvnc-vnc-viewer
+Date: Fri, 12 Apr 2024 23:36:40 +0000
+Message-ID: <303675.c2052697057@nixpkgs.nixlore.dev>
+In-Reply-To: <303675@nixpkgs.nixlore.dev>
+References: <303675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303695#discussion_r1563345765
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303675#issuecomment-2052697057
+X-GitHub-Login: NikolaiSch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/hidviz/package.nix b/pkgs/by-name/hi/hidviz/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "hidviz";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-9crHFYVNNxJjwJojwqB8qdAGyr1Ieux9qC3m3rpIJw0=";
-> +  };
-> +
-> +  dontWrapQtApps = true;
+there is now a captcha on the page at "https://downloads.realvnc.com/download/file/viewer.files/VNC-Viewer-7.5.1-Linux-x64.rpm"
 
-Reason: I've got no clue what this is and just needed it on another project which I used as basis for this one,
+https://github.com/NixOS/nixpkgs/assets/94403162/9cb58b8f-16cd-426e-aba4-0ce47955e178

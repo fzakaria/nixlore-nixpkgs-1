@@ -1,27 +1,22 @@
 From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/restic: add option to inhibit going to sleep
-Date: Fri, 12 Apr 2024 06:46:14 +0000
-Message-ID: <296691.rc1562092057@nixpkgs.nixlore.dev>
-In-Reply-To: <296691.rc1561476558@nixpkgs.nixlore.dev>
-References: <296691@nixpkgs.nixlore.dev> <296691.rc1561476558@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 06:52:24 +0000
+Message-ID: <296691.rc1562097322@nixpkgs.nixlore.dev>
+In-Reply-To: <296691.rc1545806787@nixpkgs.nixlore.dev>
+References: <296691@nixpkgs.nixlore.dev> <296691.rc1545806787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296691#discussion_r1562092057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296691#discussion_r1562097322
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -292,7 +301,14 @@ in
-> [...]
-> -            resticCmd = "${backup.package}/bin/restic${extraOptions}";
-> +            inhibitCmd = concatStringsSep " " [
-> +              "${pkgs.systemd}/bin/systemd-inhibit"
-> +              "--mode='block'"
-> +              "--who='restic'"
-> +              "--what='sleep'"
-> +              "--why='Scheduled backup ${name}' "
-> +            ];
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -394,6 +394,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+> 
+>    `redirectCode`.
+> 
+> +- `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
 
-I split it up for readability, no other reason. I could change it, but the next reviewer would probably tell me to split it up as it is too long:D
+What do you think about the updated option description?

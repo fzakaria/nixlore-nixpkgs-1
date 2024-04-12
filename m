@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] streamlink-twitch-gui-bin: desktop icons
-Date: Fri, 12 Apr 2024 09:22:41 +0000
-Message-ID: <303275.rc1562291046@nixpkgs.nixlore.dev>
-In-Reply-To: <303275.patch.4c7b61ce7918@nixpkgs.nixlore.dev>
-References: <303275@nixpkgs.nixlore.dev> <303275.patch.4c7b61ce7918@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 09:24:17 +0000
+Message-ID: <303275.rc1562292946@nixpkgs.nixlore.dev>
+In-Reply-To: <303275.rc1562291046@nixpkgs.nixlore.dev>
+References: <303275@nixpkgs.nixlore.dev> <303275.rc1562291046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303275#discussion_r1562291046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303275#discussion_r1562292946
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +    ln -s $desktopItem/share/applications $out/share/
 
-Please use `copyDesktopItems` (place it in nativeBuildInputs) instead.
+```nix
+  desktopItem = makeDesktopItem {
+    name = basename;
+    exec = basename;
+    icon = basename;
+    desktopName = "Streamlink Twitch GUI";
+    genericName = meta.description;
+    categories = [ "AudioVideo" "Network" ];
+  };
+```
+
+Should be edited to
+```nix
+  desktopItems = [
+    (makeDesktopItem {
+      name = basename;
+      exec = basename;
+      icon = basename;
+      desktopName = "Streamlink Twitch GUI";
+      genericName = meta.description;
+      categories = [ "AudioVideo" "Network" ];
+    })
+  ];
+```

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] brave: fix overriding and update 1.64.116 -> 1.64.122
-Date: Fri, 12 Apr 2024 20:13:15 +0000
-Message-ID: <303570.merged.1712952795@nixpkgs.nixlore.dev>
-In-Reply-To: <303570@nixpkgs.nixlore.dev>
-References: <303570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.6.1, build from source
+Date: Fri, 12 Apr 2024 20:14:26 +0000
+Message-ID: <303638.c2052463043@nixpkgs.nixlore.dev>
+In-Reply-To: <303638@nixpkgs.nixlore.dev>
+References: <303638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303570
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303638#issuecomment-2052463043
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed5cb90177fcb17b19541225e5e5de2e5c3cd362.
+Stellar work. Builds and runs fine for me on linux.
+
+Unfortunately I have a build failure on my M1 mac. Log is [here](https://gist.github.com/lunik1/973421517e52d13ff25b0c321c94542a).

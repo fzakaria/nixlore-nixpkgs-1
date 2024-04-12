@@ -1,15 +1,17 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: re-add tetrio-plus, now from source
-Date: Fri, 12 Apr 2024 18:10:34 +0000
-Message-ID: <301169.c2052237906@nixpkgs.nixlore.dev>
-In-Reply-To: <301169@nixpkgs.nixlore.dev>
-References: <301169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: init at 0.58.0
+Date: Fri, 12 Apr 2024 20:36:29 +0000
+Message-ID: <301313.r1998391301@nixpkgs.nixlore.dev>
+In-Reply-To: <301313@nixpkgs.nixlore.dev>
+References: <301313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301169#issuecomment-2052237906
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301313#pullrequestreview-1998391301
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mentioned to the maintainer of tetrio-plus about having them include the modified package.json as well as a lock file on their side, so might be worth waiting for that before including this.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

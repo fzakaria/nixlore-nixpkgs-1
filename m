@@ -1,13 +1,13 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/restic: add option to inhibit going to sleep
-Date: Thu, 11 Apr 2024 18:30:44 +0000
-Message-ID: <296691.rc1561476558@nixpkgs.nixlore.dev>
-In-Reply-To: <296691.patch.a8038698d3fc@nixpkgs.nixlore.dev>
-References: <296691@nixpkgs.nixlore.dev> <296691.patch.a8038698d3fc@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 06:46:14 +0000
+Message-ID: <296691.rc1562092057@nixpkgs.nixlore.dev>
+In-Reply-To: <296691.rc1561476558@nixpkgs.nixlore.dev>
+References: <296691@nixpkgs.nixlore.dev> <296691.rc1561476558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296691#discussion_r1561476558
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296691#discussion_r1562092057
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              "--why='Scheduled backup ${name}' "
 > +            ];
 
-Why split the string beforhand?
-```suggestion
-            inhibitCmd = "${pkgs.systemd}/bin/systemd-inhibit --mode='block' --who='restic' --what='sleep' --why='Scheduled backup ${name}' ";
-```
+I split it up for readability, no other reason. I could change it, but the next reviewer would probably tell me to split it up as it is too long:D

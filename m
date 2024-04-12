@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] traefik: 3.0.3 -> 3.0.4
-Date: Fri, 12 Apr 2024 21:41:40 +0000
-Message-ID: <303718.patch.4f1c7469617f@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] cadical: 1.9.5 -> 2.0.0
+Date: Fri, 12 Apr 2024 21:41:41 +0000
+Message-ID: <303718.patch.1e624e3decee@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/4f1c7469617f5949c3caf8c14d2e206769089961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/1e624e3decee587e8913f5db99a61dae7c749143
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/logic/cadical/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index 375347b22fc1..e6275826ccf6 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
+index 12b01dea1a3d..6d49ef0ab3f6 100644
+--- a/pkgs/applications/science/logic/cadical/default.nix
++++ b/pkgs/applications/science/logic/cadical/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "traefik";
--  version = "3.0.3";
-+  version = "3.0.4";
+ stdenv.mkDerivation rec {
+   pname = "cadical";
+-  version = "1.9.5";
++  version = "2.0.0";
  
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    hash = "sha256-vjY8sbNkY/kdQiJ020iUWxIVzxkmpkeLhxBThc6tUuE=";
-+    hash = "sha256-9dxg9UL6wkoIs2ql+pLHzd2z+w83vzXYN6zRRLtIegQ=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "arminbiere";
+     repo = "cadical";
+     rev = "rel-${version}";
+-    sha256 = "sha256-mAKuz8WjX+ywQ7Sw5hRMPftsbbilTlmQ9qZVowXxs28=";
++    sha256 = "sha256-qoeEM9SdpuFuBPeQlCzuhPLcJ+bMQkTUTGiT8QdU8rc=";
    };
  
--  vendorHash = "sha256-rvo3nw9yUfikO82cy6BbukwqwBSrUCCEta3nKBprCbk=";
-+  vendorHash = "sha256-4zI4OL4UlaaefxRPQoUtjyn9M8yfuYOBOyYh6vTnMJg=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+   outputs = [ "out" "dev" "lib" ];

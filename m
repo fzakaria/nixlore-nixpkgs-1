@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest: 3.6 -> 3.7
+Subject: [PATCH 1/1] nest-mpi: 3.6 -> 3.7
 Date: Fri, 12 Apr 2024 13:30:27 +0000
-Message-ID: <303613.patch.04becf280aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <303613@nixpkgs.nixlore.dev>
-References: <303613@nixpkgs.nixlore.dev>
+Message-ID: <303614.patch.8b6bdcc41d62@nixpkgs.nixlore.dev>
+In-Reply-To: <303614@nixpkgs.nixlore.dev>
+References: <303614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303613/commits/04becf280aa0126cc3893089a14d187d00492e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303614/commits/8b6bdcc41d627eab79732da712fc2d1110dd0a89
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

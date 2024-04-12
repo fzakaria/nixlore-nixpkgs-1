@@ -1,17 +1,15 @@
-From: "jpeterburs" <jpeterburs@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jackbox-utility: init at 1.3.7+1
-Date: Fri, 12 Apr 2024 18:09:22 +0000
-Message-ID: <303197.c2052236480@nixpkgs.nixlore.dev>
-In-Reply-To: <303197@nixpkgs.nixlore.dev>
-References: <303197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-shear: init at 0.0.24
+Date: Fri, 12 Apr 2024 18:14:55 +0000
+Message-ID: <303399.c2052243651@nixpkgs.nixlore.dev>
+In-Reply-To: <303399@nixpkgs.nixlore.dev>
+References: <303399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303197#issuecomment-2052236480
-X-GitHub-Login: jpeterburs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303399#issuecomment-2052243651
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version `1.3.7+2` has been release.
-
-Full Changelog: https://github.com/JackboxUtility/JackboxUtility/releases/tag/1.3.7%2B2
+works pretty well, even found an unused dependency in one of my actual projects.

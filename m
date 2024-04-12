@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetrio-desktop: re-add tetrio-plus, now from source
-Date: Fri, 12 Apr 2024 18:08:37 +0000
-Message-ID: <301169.c2052235649@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 18:10:34 +0000
+Message-ID: <301169.c2052237906@nixpkgs.nixlore.dev>
 In-Reply-To: <301169@nixpkgs.nixlore.dev>
 References: <301169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301169#issuecomment-2052235649
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301169#issuecomment-2052237906
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3778
+I mentioned to the maintainer of tetrio-plus about having them include the modified package.json as well as a lock file on their side, so might be worth waiting for that before including this.

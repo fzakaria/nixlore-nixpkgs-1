@@ -1,28 +1,17 @@
-From: "neodix42" <neodix42@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
-Date: Fri, 12 Apr 2024 08:36:44 +0000
-Message-ID: <288624.c2051293721@nixpkgs.nixlore.dev>
-In-Reply-To: <288624@nixpkgs.nixlore.dev>
-References: <288624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix --specialisation with remote builder and target
+Date: Fri, 12 Apr 2024 17:05:25 +0000
+Message-ID: <288610.c2052144190@nixpkgs.nixlore.dev>
+In-Reply-To: <288610@nixpkgs.nixlore.dev>
+References: <288610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2051293721
-X-GitHub-Login: neodix42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288610#issuecomment-2052144190
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of passing readlinemy to buildInputs, does readlinemy.dev work?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-still the same errors :
-```
-/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4135): undefined reference to `tgoto'
-/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4149): undefined reference to `tputs'
-```
-
-with a very elegant solution from @wolfgangwalther where on contrary all packages are musl based also receiving the same error:
-```
-/nix/store/zq91mr9h32cippzbnn321vrmbqkh4mi5-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: (.text+0x414f): undefined reference to `tgoto'
-/nix/store/zq91mr9h32cippzbnn321vrmbqkh4mi5-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: (.text+0x4163): undefined reference to `tputs'
-```
-tried here also to use readline.dev and/or ncurses.dev.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3777

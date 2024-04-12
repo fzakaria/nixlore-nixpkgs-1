@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: add hd symlink for hexdump --canonical
-Date: Fri, 12 Apr 2024 20:33:44 +0000
-Message-ID: <298328.c2052491051@nixpkgs.nixlore.dev>
-In-Reply-To: <298328@nixpkgs.nixlore.dev>
-References: <298328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpoases: init at 3.2.1
+Date: Fri, 12 Apr 2024 20:39:35 +0000
+Message-ID: <298325.rc1563176050@nixpkgs.nixlore.dev>
+In-Reply-To: <298325.patch.840f9efd770a@nixpkgs.nixlore.dev>
+References: <298325@nixpkgs.nixlore.dev> <298325.patch.840f9efd770a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298328#issuecomment-2052491051
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298325#discussion_r1563176050
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/qp/qpoases/package.nix b/pkgs/by-name/qp/qpoases/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "qpoases";
+> +  version = "3.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "coin-or";
+> +    repo = finalAttrs.pname;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3781
+Please don't use this.
+
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "water-sucks" <water-sucks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/greetd: enable desktop session data
-Date: Fri, 12 Apr 2024 18:05:24 +0000
-Message-ID: <303674.merged.1712945124@nixpkgs.nixlore.dev>
-In-Reply-To: <303674@nixpkgs.nixlore.dev>
-References: <303674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.12.2 -> 1.12.3
+Date: Fri, 12 Apr 2024 18:16:41 +0000
+Message-ID: <303655.r1998177882@nixpkgs.nixlore.dev>
+In-Reply-To: <303655@nixpkgs.nixlore.dev>
+References: <303655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303674
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303655#pullrequestreview-1998177882
+X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b337ae1f73bb5159eb6080ca935ed22c20ad8a49.
+Approved.
+
+Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>

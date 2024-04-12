@@ -1,47 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.publicsuffix2: refactor, python312Packages.publicsuffix: refactor
-Date: Fri, 12 Apr 2024 15:39:04 +0000
-Message-ID: <303650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.publicsuffix2: refactor
+Date: Fri, 12 Apr 2024 15:39:05 +0000
+Message-ID: <303650.patch.94d87a332a71@nixpkgs.nixlore.dev>
+In-Reply-To: <303650@nixpkgs.nixlore.dev>
+References: <303650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303650/commits/94d87a332a7144f06f7df40872f41c7bfe194385
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/publicsuffix2/default.nix       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303650
-base-commit: 97390e1d6095bf54a2ca3dd4513b8a33673135fd
+diff --git a/pkgs/development/python-modules/publicsuffix2/default.nix b/pkgs/development/python-modules/publicsuffix2/default.nix
+index 064dc3f5f94f..00eda4cdefdf 100644
+--- a/pkgs/development/python-modules/publicsuffix2/default.nix
++++ b/pkgs/development/python-modules/publicsuffix2/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, buildPythonPackage, fetchFromGitHub }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++}:
+ let
+   tagVersion = "2.2019-12-21";
+ in
+@@ -7,15 +11,19 @@ buildPythonPackage {
+   # tags have dashes, while the library version does not
+   # see https://github.com/nexB/python-publicsuffix2/issues/12
+   version = lib.replaceStrings ["-"] [""] tagVersion;
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nexB";
+     repo = "python-publicsuffix2";
+     rev = "release-${tagVersion}";
+-    sha256 = "1dkvfvl0izq9hqzilnw8ipkbgjs9xyad9p21i3864hzinbh0wp9r";
++    hash = "sha256-OV0O4LLxQ2LQiEHc1JTvScu35o2IWxo/hgn/COh2e7Y=";
+   };
+ 
++  build-system = [
++    setuptools
++  ];
++
+   postPatch = ''
+     # only used to update the interal publicsuffix list
+     substituteInPlace setup.py \

@@ -1,17 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common libunwind
-Date: Fri, 12 Apr 2024 18:40:19 +0000
-Message-ID: <303447.c2052279953@nixpkgs.nixlore.dev>
-In-Reply-To: <303447@nixpkgs.nixlore.dev>
-References: <303447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-utils: Set the sourceRoot attribute on vscode extensions
+Date: Fri, 12 Apr 2024 18:41:21 +0000
+Message-ID: <303445.c2052282983@nixpkgs.nixlore.dev>
+In-Reply-To: <303445@nixpkgs.nixlore.dev>
+References: <303445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303447#issuecomment-2052279953
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303445#issuecomment-2052282983
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/llvm/17/libunwind/default.nix vs https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/llvm/18/libunwind/default.nix
+Result of `nixpkgs-review pr 303445` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LLVM 18 removes those hooks, 17 has them despite not having any patches. If we were to include the hooks only when there are patches then LLVM 17 will rebuild. We don't want rebuilds.
+  3 packages built:
+
+- vscode-extensions.ms-dotnettools.csharp
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-langservers-extracted

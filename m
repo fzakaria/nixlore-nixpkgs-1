@@ -1,51 +1,80 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cope: remove
-Date: Fri, 12 Apr 2024 11:29:22 +0000
-Message-ID: <303596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cope: remove
+Date: Fri, 12 Apr 2024 11:29:23 +0000
+Message-ID: <303596.patch.afc09f49b838@nixpkgs.nixlore.dev>
+In-Reply-To: <303596@nixpkgs.nixlore.dev>
+References: <303596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303596/commits/afc09f49b83806c5a51173189c202570f40e5ad5
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`cope` upstream is a bunch of wrapper script, which require the same named binary to exist somewhere else in `PATH`.
-
-This design barely works with nixpkgs, and fixing this would probably require a good amount of patching. It is also unclear if the nearly 10 year old wrappers still work for the modern variants of the wrapped tools.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/cope/default.nix | 28 ----------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ pkgs/top-level/all-packages.nix  |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/tools/misc/cope/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303596
-base-commit: 92323443a56f4e9fc4e4b712e3119f66d0969297
+diff --git a/pkgs/tools/misc/cope/default.nix b/pkgs/tools/misc/cope/default.nix
+deleted file mode 100644
+index 7e65c854f288..000000000000
+--- a/pkgs/tools/misc/cope/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, fetchFromGitHub, perl, perlPackages }:
+-
+-perlPackages.buildPerlPackage rec {
+-  pname = "cope";
+-  version = "unstable-2015-01-29";
+-
+-  src = fetchFromGitHub {
+-    owner = "lotrfan";
+-    repo = pname;
+-    rev = "0dc82a939a9498ff80caf472841c279dfe03efae";
+-    sha256 = "sha256-Tkv26M6YnaUB0nudjKGG482fvUkCobPk0VF1manBCoY=";
+-  };
+-
+-  buildInputs = with perlPackages; [ EnvPath FileShareDir IOPty IOStty ListMoreUtils RegexpCommon RegexpIPv6 ];
+-
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    mv $out/lib/perl5/site_perl/${perl.version}/auto/share/dist/Cope/* $out/bin/
+-    rm -r $out/lib/perl5/site_perl/${perl.version}/auto
+-  '';
+-
+-  meta = with lib; {
+-    description = "A colourful wrapper for terminal programs";
+-    homepage = "https://github.com/lotrfan/cope";
+-    license = with licenses; [ artistic1 gpl1Plus ];
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ae25b6b53e69..1939bf3df4e3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -179,6 +179,7 @@ mapAliases ({
+   clpm = throw "'clpm' has been removed from nixpkgs"; # Added 2024-04-01
+   collada-dom = opencollada; # added 2024-02-21
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
++  cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
+   cpp-ipfs-api = cpp-ipfs-http-client; # Project has been renamed. Added 2022-05-15
+   crispyDoom = crispy-doom; # Added 2023-05-01
+   cryptowatch-desktop = throw "Cryptowatch Desktop was sunset on September 30th 2023 and has been removed from nixpkgs"; # Added 2023-12-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c4603e87907..501bfd0bd1f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1752,8 +1752,6 @@ with pkgs;
+ 
+   configurable-http-proxy = callPackage ../tools/networking/configurable-http-proxy { };
+ 
+-  cope = callPackage ../tools/misc/cope { };
+-
+   crypto-tracker = callPackage ../tools/misc/crypto-tracker { };
+ 
+   ejs = callPackage ../development/tools/ejs { };

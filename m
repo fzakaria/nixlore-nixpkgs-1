@@ -1,49 +1,54 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afio: darwin build
-Date: Fri, 12 Apr 2024 00:05:01 +0000
-Message-ID: <303498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afio: darwin build
+Date: Fri, 12 Apr 2024 00:05:02 +0000
+Message-ID: <303498.patch.5fe89bc95dc7@nixpkgs.nixlore.dev>
+In-Reply-To: <303498@nixpkgs.nixlore.dev>
+References: <303498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303498/commits/5fe89bc95dc792594446c435036815c3ffecb466
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add required headers on darwin
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/afio/default.nix | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303498
-base-commit: d8b125efc00a75fa2ec3a60c0eebda1fe9040951
+diff --git a/pkgs/tools/archivers/afio/default.nix b/pkgs/tools/archivers/afio/default.nix
+index d321bd44985d..4f01c1c58ba6 100644
+--- a/pkgs/tools/archivers/afio/default.nix
++++ b/pkgs/tools/archivers/afio/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub } :
++{ lib, stdenv, fetchFromGitHub, fetchpatch } :
+ 
+ stdenv.mkDerivation rec {
+   version = "2.5.2";
+@@ -11,11 +11,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1vbxl66r5rp5a1qssjrkfsjqjjgld1cq57c871gd0m4qiq9rmcfy";
+   };
+ 
+-  /*
+-   * A patch to simplify the installation and for removing the
+-   * hard coded dependency on GCC.
+-   */
+-  patches = [ ./0001-makefile-fix-installation.patch ];
++  patches = [
++    /*
++     * A patch to simplify the installation and for removing the
++     * hard coded dependency on GCC.
++     */
++    ./0001-makefile-fix-installation.patch
++
++    # fix darwin build (include headers)
++    (fetchpatch {
++      url = "https://github.com/kholtman/afio/pull/18/commits/a726614f99913ced08f6ae74091c56969d5db210.patch";
++      name = "darwin-headers.patch";
++      hash = "sha256-pK8mN29fC2mL4B69Fv82dWFIQMGwquyl825OBDTxzpo=";
++    })
++  ];
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+ 

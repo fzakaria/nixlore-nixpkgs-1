@@ -1,39 +1,38 @@
 From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] electron: add pipewire to RPATH
-Date: Fri, 12 Apr 2024 11:10:16 +0000
-Message-ID: <303590.patch.044343966568@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] jitsi-meet-electron: do not set LD_LIBRARY_PATH
+Date: Fri, 12 Apr 2024 11:10:17 +0000
+Message-ID: <303590.patch.5df2409d852e@nixpkgs.nixlore.dev>
 In-Reply-To: <303590@nixpkgs.nixlore.dev>
 References: <303590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590/commits/044343966568b5a7ba61a84c61098521bb2c835a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590/commits/5df2409d852e2367dc2c209f1ef11bb7ae812041
 X-GitHub-Login: mmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../instant-messengers/jitsi-meet-electron/default.nix          | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index 6084fc3c8ebd..edecc91a37cb 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -13,7 +13,7 @@
- , unzip
- , pkgs
- , pkgsBuildHost
--
-+, pipewire
- , info
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+index 318f7a11c54b..83a3b78e1d4b 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+@@ -10,7 +10,6 @@
+ , libXtst
+ , zlib
+ , electron
+-, pipewire
  }:
  
-@@ -194,6 +194,7 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
-     let
-       libPath = lib.makeLibraryPath [
-         libnotify
-+        pipewire
-       ];
-     in
-   base.postFixup + ''
+ buildNpmPackage rec {
+@@ -72,7 +71,6 @@ buildNpmPackage rec {
+ 
+     makeWrapper ${lib.getExe electron} $out/bin/jitsi-meet-electron \
+         --add-flags $out/share/jitsi-meet-electron/resources/app.asar \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pipewire ]} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+         --inherit-argv0
+ 

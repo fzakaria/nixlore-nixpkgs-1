@@ -1,165 +1,71 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python311Packages.pytorch-metric-learning: refactor
-Date: Fri, 12 Apr 2024 21:42:38 +0000
-Message-ID: <303718.patch.c0b9155a4e24@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] catppuccin-gtk: fix inconsistent theme name
+Date: Fri, 12 Apr 2024 21:42:39 +0000
+Message-ID: <303718.patch.a51b45c000a1@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/c0b9155a4e248c94c6b7bd5cb3f6ece8e9b02b6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/a51b45c000a1b22b75a8d916258f6c58031957da
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use PEP517 builder
-- Set up optional dependencies
-- Update disabled tests for CUDA and Darwin
 ---
- .../pytorch-metric-learning/default.nix       | 85 +++++++++++++------
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 62 insertions(+), 27 deletions(-)
+ .../fix-inconsistent-theme-name.patch         | 32 +++++++++++++++++++
+ pkgs/by-name/ca/catppuccin-gtk/package.nix    |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ca/catppuccin-gtk/fix-inconsistent-theme-name.patch
 
-diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-index ec57a02f0acd..e667590bf1b7 100644
---- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-@@ -4,19 +4,30 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   isPy27,
+diff --git a/pkgs/by-name/ca/catppuccin-gtk/fix-inconsistent-theme-name.patch b/pkgs/by-name/ca/catppuccin-gtk/fix-inconsistent-theme-name.patch
+new file mode 100644
+index 000000000000..2a64a449d754
+--- /dev/null
++++ b/pkgs/by-name/ca/catppuccin-gtk/fix-inconsistent-theme-name.patch
+@@ -0,0 +1,32 @@
++The theme name uses `default` as fallback for tweaks when they aren't
++set, which not only is not a valid tweak name, but can lead to confusion 
++and inconsistencies (See: https://github.com/catppuccin/nix/pull/261).
++---
++ sources/build/context.py | 4 +++-
++ 1 file changed, 3 insertions(+), 1 deletion(-)
 +
-+  # build-system
-+  setuptools,
++diff --git a/sources/build/context.py b/sources/build/context.py
++index 3d43c01..6167f14 100644
++--- a/sources/build/context.py
+++++ b/sources/build/context.py
++@@ -45,7 +45,8 @@ class BuildContext:
++         return f"{self.output_root}/{self.build_id()}"
++ 
++     def build_id(self) -> str:
++-        return f"{self.theme_name}-{self.flavor.identifier}-{self.accent.identifier}-{self.size}+{self.tweaks.id() or 'default'}"
+++        tweaks = f"+{self.tweaks.id()}" if self.tweaks.id() != "" else ""
+++        return f"{self.theme_name}-{self.flavor.identifier}-{self.accent.identifier}-{self.size}" + tweaks
++ 
++     def apply_suffix(self, suffix: Suffix) -> str:
++         if suffix.test(self):
++@@ -59,6 +60,7 @@ class BuildContext:
++             Subsitution(find=f"\\${key}: {default}", replace=f"${key}: {value}"),
++         )
++ 
+++
++ IS_DARK = Suffix(true_value="-Dark", test=lambda ctx: ctx.flavor.dark)
++ IS_LIGHT = Suffix(true_value="-Light", test=lambda ctx: not ctx.flavor.dark)
++ IS_WINDOW_NORMAL = Suffix(
++-- 
++2.45.1
 +
-+  # dependencies
-   numpy,
-   scikit-learn,
--  pytestCheckHook,
-   torch,
--  torchvision,
-   tqdm,
-+
-+  # optional-dependencies
-   faiss,
-+  tensorboard,
-+
-+  # tests
-+  cudaSupport,
-+  pytestCheckHook,
-+  torchvision
- }:
- 
- buildPythonPackage rec {
-   pname = "pytorch-metric-learning";
-   version = "2.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = isPy27;
- 
-@@ -27,14 +38,30 @@ buildPythonPackage rec {
-     hash = "sha256-1y7VCnzgwFOMeMloVdYyszNhf/zZlBJUjuF4qgA5c0A=";
+diff --git a/pkgs/by-name/ca/catppuccin-gtk/package.nix b/pkgs/by-name/ca/catppuccin-gtk/package.nix
+index db7a3295903b..964e631c9cad 100644
+--- a/pkgs/by-name/ca/catppuccin-gtk/package.nix
++++ b/pkgs/by-name/ca/catppuccin-gtk/package.nix
+@@ -37,6 +37,8 @@ stdenvNoCC.mkDerivation {
+     hash = "sha256-q5/VcFsm3vNEw55zq/vcM11eo456SYE5TQA3g2VQjGc=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
++  patches = [ ./fix-inconsistent-theme-name.patch ];
 +
-+  dependencies = [
-     numpy
-     torch
-     scikit-learn
--    torchvision
-     tqdm
-   ];
- 
-+  optional-dependencies = {
-+    with-hooks = [
-+      # TODO: record-keeper
-+      faiss
-+      tensorboard
-+    ];
-+    with-hooks-cpu = [
-+      # TODO: record-keeper
-+      faiss
-+      tensorboard
-+    ];
-+  };
-+
-   preCheck = ''
-     export HOME=$TMP
-     export TEST_DEVICE=cpu
-@@ -43,29 +70,35 @@ buildPythonPackage rec {
- 
-   # package only requires `unittest`, but use `pytest` to exclude tests
-   nativeCheckInputs = [
--    faiss
-     pytestCheckHook
--  ];
-+    torchvision
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
--  disabledTests =
--    [
--      # TypeError: setup() missing 1 required positional argument: 'world_size'
--      "TestDistributedLossWrapper"
--      # require network access:
--      "TestInference"
--      "test_get_nearest_neighbors"
--      "test_tuplestoweights_sampler"
--      "test_untrained_indexer"
--      "test_metric_loss_only"
--      "test_pca"
--      # flaky
--      "test_distributed_classifier_loss_and_miner"
--    ]
--    ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
--      # RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
--      "test_global_embedding_space_tester"
--      "test_with_same_parent_label_tester"
--    ];
-+  disabledTests = [
-+    # network access
-+    "test_tuplestoweights_sampler"
-+    "test_metric_loss_only"
-+    "test_add_to_indexer"
-+    "test_get_nearest_neighbors"
-+    "test_list_of_text"
-+    "test_untrained_indexer"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # AttributeError: module 'torch.distributed' has no attribute 'init_process_group'
-+    "test_single_proc"
-+  ] ++ lib.optionals cudaSupport [
-+    # crashes with SIGBART
-+    "test_accuracy_calculator_and_faiss_with_torch_and_numpy"
-+    "test_accuracy_calculator_large_k"
-+    "test_custom_knn"
-+    "test_global_embedding_space_tester"
-+    "test_global_two_stream_embedding_space_tester"
-+    "test_index_type"
-+    "test_k_warning"
-+    "test_many_tied_distances"
-+    "test_query_within_reference"
-+    "test_tied_distances"
-+    "test_with_same_parent_label_tester"
-+  ];
- 
-   meta = {
-     description = "Metric learning library for PyTorch";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1044855bc635..6a2f27624940 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12779,7 +12779,9 @@ self: super: with self; {
- 
-   pytorch-lightning = callPackage ../development/python-modules/pytorch-lightning { };
- 
--  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
-+  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning {
-+    inherit (pkgs.config) cudaSupport;
-+  };
- 
-   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
- 
+   nativeBuildInputs = [
+     gtk3
+     sassc

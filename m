@@ -1,17 +1,29 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.6.1, build from source
-Date: Fri, 12 Apr 2024 20:14:26 +0000
-Message-ID: <303638.c2052463043@nixpkgs.nixlore.dev>
-In-Reply-To: <303638@nixpkgs.nixlore.dev>
-References: <303638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.python-digitalocean: rename from digital-ocean
+Date: Fri, 12 Apr 2024 20:17:20 +0000
+Message-ID: <303686.c2052467150@nixpkgs.nixlore.dev>
+In-Reply-To: <303686@nixpkgs.nixlore.dev>
+References: <303686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303638#issuecomment-2052463043
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303686#issuecomment-2052467150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stellar work. Builds and runs fine for me on linux.
+Result of `nixpkgs-review pr 303686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unfortunately I have a build failure on my M1 mac. Log is [here](https://gist.github.com/lunik1/973421517e52d13ff25b0c321c94542a).
+  2 packages failed to build:
+
+- nixops_unstable_full
+- nixops_unstable_full.dist
+
+  6 packages built:
+
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- python311Packages.python-digitalocean
+- python311Packages.python-digitalocean.dist
+- python312Packages.python-digitalocean
+- python312Packages.python-digitalocean.dist

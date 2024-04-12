@@ -1,22 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Fri, 12 Apr 2024 13:20:47 +0000
-Message-ID: <296461.rc1562543859@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1562289361@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1562289361@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 13:23:00 +0000
+Message-ID: <296461.rc1562546534@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.rc1562288132@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.rc1562288132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1562543859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1562546534
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -391,6 +391,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  
->  - The `erlang-ls` package no longer ships the `els_dap` binary as of v0.51.0.
->  
-> +- The `conda` package has been updated to 24.1.2 and is now built from source. This package no longer relies on entering a shell to install miniconda. Running `conda init` is still required.
+> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
+> @@ -1,38 +1,83 @@
+> [...]
+>  }:
+> -
+> -# Note: this installs conda as a library. The application cannot be used.
+> -# This is likely therefore NOT what you're looking for.
+> -
+> +let
+> +  inherit (lib) optionals;
+> +in
 
-Alternative opinion: it's good to keep run-on sentences out of the manual. It's easier to parse this way
+I don't mind it either way. Does this make enough difference to warrant a change request?

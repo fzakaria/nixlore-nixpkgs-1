@@ -1,31 +1,61 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gns3-server: fix ubridge support
-Date: Fri, 12 Apr 2024 01:15:35 +0000
-Message-ID: <303442.c2050795564@nixpkgs.nixlore.dev>
-In-Reply-To: <303442@nixpkgs.nixlore.dev>
-References: <303442@nixpkgs.nixlore.dev>
+Subject: `bundletool` relies on dynamically linked executables
+Date: Fri, 12 Apr 2024 01:19:54 +0000
+Message-ID: <303505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303442#issuecomment-2050795564
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303505
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still getting
+### Describe the bug
+A clear and concise description of what the bug is.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install bundletool: `nix-shell -p bundletool`
+2. Try to produce an APK from an AAB: `bundletool build-apks --bundle=./path/to/bundle.aab --output=./app.apks
+
+### Expected behavior
+
+The tool to produce an APK.
+
+### Actual behaviour
+
+Lots of errors like:
 ```
-Could not start auxiliary console process: [Errno 2] No such file or directory: 'script'
+Could not start dynamically linked executable: /tmp/AutoValue_BuildApksCommand11736886532655198518/output/linux/aapt2
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+Apr 12, 2024 11:12:36 AM com.google.common.util.concurrent.AggregateFuture log
+SEVERE: Got more than one input Future failure. Logging failures after the first
 ```
+### Additional context
+Add any other context about the problem here.
 
-Seems to be this line of code:
-https://github.com/GNS3/gns3-server/blob/5bab4131e186fbaa08943987fa9f7deb6a409642/gns3server/compute/docker/docker_vm.py#L530C1-L530C25
+### Notify maintainers
 
-It looks like GNS3 depends on a `script` util, not included in NixOS by default.
-[unixtools.script](https://search.nixos.org/packages?channel=23.11&from=0&size=50&sort=relevance&type=packages&query=script) provides that util (as well as some others), but simply adding it to system environment doesn't seem to work, not sure why.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240323.44d0940`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-hardware"`
+ - nixpkgs: `/nix/store/amxd2p02wx78nyaa4bkb0hjvgwhz1dq7-source`
+```
+---
 
-I guess it might require a patch to the package in order to work. Or it has to be available in the environment.
-There are also some other commands it depends on (not a complete list):
-* docker
-* telnet
-* vncviewer
-* remote-viewer (spice)
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303505

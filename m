@@ -1,20 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/display-managers: add renamed option missed in #291913
-Date: Fri, 12 Apr 2024 12:36:48 +0000
-Message-ID: <303186.r1996777094@nixpkgs.nixlore.dev>
-In-Reply-To: <303186@nixpkgs.nixlore.dev>
-References: <303186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.riscv-config: 3.18.0 -> 3.18.1
+Date: Fri, 12 Apr 2024 12:38:34 +0000
+Message-ID: <303397.c2051683518@nixpkgs.nixlore.dev>
+In-Reply-To: <303397@nixpkgs.nixlore.dev>
+References: <303397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303186#pullrequestreview-1996777094
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303397#issuecomment-2051683518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 303397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-# ✅
-Someday, I'll add detection like this to nixpkgs-check-by-name.
+  6 packages built:
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+- python311Packages.riscof
+- python311Packages.riscof.dist
+- python311Packages.riscv-config
+- python311Packages.riscv-config.dist
+- python312Packages.riscv-config
+- python312Packages.riscv-config.dist

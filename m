@@ -1,33 +1,47 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] mongodb-6_0: 6.0.15 -> 6.0.16
-Date: Fri, 12 Apr 2024 21:42:55 +0000
-Message-ID: <303718.patch.7d567898c0eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] yazi-unwrapped: build new yazi-cli tool
+Date: Fri, 12 Apr 2024 21:42:56 +0000
+Message-ID: <303718.patch.b24a502e8a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/7d567898c0ebe9c147ac65b0509c759fb9a9ae71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/b24a502e8a9f8db49760db2f4275183df1599d26
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In addition to the main program, there is a new CLI tool, now:
+https://github.com/sxyazi/yazi/issues/914
 ---
- pkgs/servers/nosql/mongodb/6.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 3 +++
+ pkgs/by-name/ya/yazi/package.nix           | 1 +
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/nosql/mongodb/6.0.nix b/pkgs/servers/nosql/mongodb/6.0.nix
-index 64be3b1f5f90..537fe93e01c5 100644
---- a/pkgs/servers/nosql/mongodb/6.0.nix
-+++ b/pkgs/servers/nosql/mongodb/6.0.nix
-@@ -10,8 +10,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "6.0.15";
--  sha256 = "sha256-DX1wbrDx1/JrEHbzNaXC4Hqq7MrLqz+JZgG98beyVds=";
-+  version = "6.0.16";
-+  sha256 = "sha256-DdMWacJTx6sxgIKG2M8DkboSBr0fD2w91M+ZYt75hQI=";
-   patches = [
-     # Patches a bug that it couldn't build MongoDB 6.0 on gcc 13 because a include in ctype.h was missing
-     ./fix-gcc-13-ctype-6_0.patch
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 7f536d92674c..c5023f339c2b 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -25,6 +25,9 @@ rustPlatform.buildRustPackage rec {
+ 
+   env.YAZI_GEN_COMPLETIONS = true;
+ 
++  # TODO: remove in the next release
++  cargoBuildFlags = ["-p" "yazi-fm" "-p" "yazi-cli"];
++
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.isDarwin [ Foundation ];
+ 
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 66d74e019d20..a6b2d5ca9498 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -87,6 +87,7 @@ runCommand yazi-unwrapped.name
+   ''
+     mkdir -p $out/bin
+     ln -s ${yazi-unwrapped}/share $out/share
++    ln -s ${yazi-unwrapped}/bin/ya $out/bin/ya
+     makeWrapper ${yazi-unwrapped}/bin/yazi $out/bin/yazi \
+       --prefix PATH : ${lib.makeBinPath runtimePaths} \
+       ${lib.optionalString (configHome != null) "--set YAZI_CONFIG_HOME ${configHome}"}

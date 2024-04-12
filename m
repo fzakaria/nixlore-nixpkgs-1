@@ -1,39 +1,51 @@
-From: "Hjdskes" <Hjdskes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
-Date: Fri, 12 Apr 2024 07:33:17 +0000
-Message-ID: <303417.c2051184057@nixpkgs.nixlore.dev>
-In-Reply-To: <303417@nixpkgs.nixlore.dev>
-References: <303417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] audiness: 0.3.1 -> 0.3.2
+Date: Fri, 12 Apr 2024 07:35:12 +0000
+Message-ID: <303546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#issuecomment-2051184057
-X-GitHub-Login: Hjdskes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What was the error?
+Diff: https://github.com/audiusGmbH/audiness/compare/refs/tags/0.3.1...0.3.2
 
-I think it's failing in some Electon related build set up, but I don't know enough about how that works to know if this is a nixpkgs-cache miss on my side (and my laptop is behind on what it's pulling) or if this package should be built on my machine when building bitwarden:
+Changelog: https://github.com/audiusGmbH/audiness/releases/tag/0.3.2
 
-```
-error: src/content/test/data/gpu/webcodecs/copyTo.html: No such file or directory
-/nix/store/ym5fm2km11rn0fb6z6n6zd16fwi5p159-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
-error: builder for '/nix/store/fbd4wbgknpgns5pcr6h5xnyrmagnqi2n-electron-unwrapped-28.2.10.drv' failed with exit code 1;
-       last 10 log lines:
-       > applying in src: enable_partition_alloc_ref_count_size.patch
-       > applying in src: ensure_an_axcontext_before_painting.patch
-       > applying in src: safely_crash_on_dangling_profile.patch
-       > applying in src: prevent_mojotrap_event_re-ordering.patch
-       > applying in src: m122_cherry_pick_cve-2024-25062_libxml_fix.patch
-       > applying in src: allowlist_devtools_for_file_access_permission.patch
-       > applying in src: update_crashpad_to_37afd37401253ebcebcf6e07ce15c8cfecb1a1cc.patch
-       > applying in src: m122_webcodecs_disable_async_videoframe_readback_to_mitigate_a.patch
-       > error: src/content/test/data/gpu/webcodecs/copyTo.html: No such file or directory
-       > /nix/store/ym5fm2km11rn0fb6z6n6zd16fwi5p159-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/fbd4wbgknpgns5pcr6h5xnyrmagnqi2n-electron-unwrapped-28.2.10.drv'.
-error: 1 dependencies of derivation '/nix/store/p0nsdrxfxz6lprhgb219wv8svwmxnb73-electron-28.2.10.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/h3g7x3lqkiaxl62r388rbm0rm5brx0rz-bitwarden-desktop-2024.3.0.drv' failed to build
-```
+## Description of changes
 
-Full output: https://gist.github.com/Hjdskes/6e349547c6d423222280178f3ffa56f0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303546
+base-commit: 0c250083fbd5849a9c24a1b08c32a741f12cc739

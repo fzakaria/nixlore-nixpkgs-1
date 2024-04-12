@@ -1,22 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wildmidi: 0.4.5 -> 0.4.6
-Date: Fri, 12 Apr 2024 06:52:53 +0000
-Message-ID: <303475.r1996009389@nixpkgs.nixlore.dev>
-In-Reply-To: <303475@nixpkgs.nixlore.dev>
-References: <303475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.81 -> 1.34.83
+Date: Fri, 12 Apr 2024 06:53:49 +0000
+Message-ID: <303465.c2051105130@nixpkgs.nixlore.dev>
+In-Reply-To: <303465@nixpkgs.nixlore.dev>
+References: <303465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303475#pullrequestreview-1996009389
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303465#issuecomment-2051105130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 303465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/Mindwerks/wildmidi/releases/tag/wildmidi-0.4.6:
+  6 packages failed to build:
 
-> Bug-fix and maintenance update after the previous version 0.4.5.
-> All users of wildmidi-0.4.x are encouraged to upgrade.
+- pacu
+- pacu.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  6 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

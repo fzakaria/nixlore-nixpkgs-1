@@ -1,47 +1,88 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.toml-edit: 0.1.5-1 -> 0.3.6-1
-Date: Fri, 12 Apr 2024 13:55:38 +0000
-Message-ID: <303623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.toml-edit: 0.1.5-1 -> 0.3.6-1
+Date: Fri, 12 Apr 2024 13:55:39 +0000
+Message-ID: <303623.patch.0a698605a850@nixpkgs.nixlore.dev>
+In-Reply-To: <303623@nixpkgs.nixlore.dev>
+References: <303623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303623/commits/0a698605a85046685929e8da62728bb2227fbf84
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lua-modules/generated-packages.nix        | 27 +++++++------------
+ pkgs/development/lua-modules/overrides.nix    | 12 +++++++--
+ 2 files changed, 19 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303623
-base-commit: a945f3fda983b86d6fe9711c8e5f6e118990ca02
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index fc312a599bb3..350515977e22 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3636,30 +3636,21 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
+-toml-edit = callPackage({ buildLuarocksPackage, fetchgit, fetchurl, lua, luaOlder, luarocks-build-rust-mlua }:
++toml-edit = callPackage({ buildLuarocksPackage, fetchzip, fetchurl, lua, luaOlder }:
+ buildLuarocksPackage {
+   pname = "toml-edit";
+-  version = "0.1.5-1";
++  version = "0.3.6-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/toml-edit-0.1.5-1.rockspec";
+-    sha256 = "1xgjh8x44kn24vc29si811zq2a7pr24zqj4w07pys5k6ccnv26qz";
++    url    = "mirror://luarocks/toml-edit-0.3.6-1.rockspec";
++    sha256 = "18fw256vzvfavfwrnzm507k4h3x2lx9l93ghr1ggsi4mhsnjki46";
+   }).outPath;
+-  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
+-  "url": "https://github.com/vhyrro/toml-edit.lua",
+-  "rev": "34f072d8ff054b3124d9d2efc0263028d7425525",
+-  "date": "2023-12-29T15:53:36+01:00",
+-  "path": "/nix/store/z1gn59hz9ypk3icn3gmafaa19nzx7a1v-toml-edit.lua",
+-  "sha256": "0jzzp4sd48haq1kmh2k85gkygfq39i10kvgjyqffcrv3frdihxvx",
+-  "hash": "sha256-fXcYW3ZjZ+Yc9vLtCUJMA7vn5ytoClhnwAoi0jS5/0s=",
+-  "fetchLFS": false,
+-  "fetchSubmodules": true,
+-  "deepClone": false,
+-  "leaveDotGit": false
+-}
+- '') ["date" "path" "sha256"]) ;
++  src = fetchzip {
++    url    = "https://github.com/vhyrro/toml-edit.lua/archive/v0.3.6.zip";
++    sha256 = "19v6axraj2n22lmilfr4x9nr40kcjb6wnpsfhf1mh2zy9nsd6ji6";
++  };
+ 
+   disabled = (luaOlder "5.1");
+-  propagatedBuildInputs = [ lua luarocks-build-rust-mlua ];
++  propagatedBuildInputs = [ lua ];
+ 
+   meta = {
+     homepage = "https://github.com/vhyrro/toml-edit.lua";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index a793f56f99d0..31ff2e6e3c58 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -685,10 +685,18 @@ in
+ 
+     cargoDeps = rustPlatform.fetchCargoTarball {
+       src = oa.src;
+-      hash = "sha256-gvUqkLOa0WvAK4GcTkufr0lC2BOs2FQ2bgFpB0qa47k=";
++      hash = "sha256-2P+mokkjdj2PccQG/kAGnIoUPVnK2FqNfYpHPhsp8kw=";
+     };
+ 
+-    nativeBuildInputs = oa.nativeBuildInputs ++ [ cargo rustPlatform.cargoSetupHook ];
++    nativeBuildInputs = let
++      # HACK: luarocks-nix doesn't pick up rockspec build dependencies,
++      # so we have to pass the correct package in here.
++      lua = lib.head oa.propagatedBuildInputs;
++    in oa.nativeBuildInputs ++ [
++      cargo
++      rustPlatform.cargoSetupHook
++      lua.pkgs.luarocks-build-rust-mlua
++    ];
+ 
+   });
+ 

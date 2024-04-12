@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common libcxx
-Date: Fri, 12 Apr 2024 05:12:58 +0000
-Message-ID: <303449.rc1562021474@nixpkgs.nixlore.dev>
-In-Reply-To: <303449.rc1562019330@nixpkgs.nixlore.dev>
-References: <303449@nixpkgs.nixlore.dev> <303449.rc1562019330@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_go_1.22.1_=E2=86=92_1.22.2?=
+Date: Fri, 12 Apr 2024 05:17:40 +0000
+Message-ID: <303525.closed.1712899060@nixpkgs.nixlore.dev>
+In-Reply-To: <303525@nixpkgs.nixlore.dev>
+References: <303525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303449#discussion_r1562021474
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303525
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-> @@ -13,13 +26,33 @@
-> [...]
-> +      cp -r ${monorepoSrc}/runtimes "$out"
-> +    '' + (lib.optionalString (cxxabi == null) ''
-> +      cp -r ${monorepoSrc}/libcxxabi "$out"
-> +    '')) else src;
-> +
-> +  cxxabiCMakeFlags = lib.optionals (lib.versionAtLeast release_version "18") [
-> +    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
-> +  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
-
-yes, i was being lazy.
+Closed.

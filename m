@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-shear: init at 0.0.24
-Date: Fri, 12 Apr 2024 20:58:40 +0000
-Message-ID: <303399.merged.1712955520@nixpkgs.nixlore.dev>
-In-Reply-To: <303399@nixpkgs.nixlore.dev>
-References: <303399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.1.3 -> 3.1.4
+Date: Fri, 12 Apr 2024 20:59:28 +0000
+Message-ID: <303236.merged.1712955568@nixpkgs.nixlore.dev>
+In-Reply-To: <303236@nixpkgs.nixlore.dev>
+References: <303236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303399
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303236
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 606cd8949cb67d8b18b1387ef5f83bfc7390f80d.
+Merged into master as 2989f99f0ffe3f185bdfbfe42f64e836bdd9e0ff.

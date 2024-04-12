@@ -1,17 +1,15 @@
-From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus-dnssec-exporter: init
-Date: Fri, 12 Apr 2024 10:40:42 +0000
-Message-ID: <302375.c2051511993@nixpkgs.nixlore.dev>
-In-Reply-To: <302375@nixpkgs.nixlore.dev>
-References: <302375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Rhisat2: fix build
+Date: Fri, 12 Apr 2024 12:15:48 +0000
+Message-ID: <302192.c2051647471@nixpkgs.nixlore.dev>
+In-Reply-To: <302192@nixpkgs.nixlore.dev>
+References: <302192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302375#issuecomment-2051511993
-X-GitHub-Login: SebastianWendel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302192#issuecomment-2051647471
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I hope everything should now be implemented correctly. Thanks for the support!
-
-I still have a question about the version attribute, @eclairevoyant had suggested this to me as a change in https://github.com/NixOS/nixpkgs/pull/299230. The date and unstable are understandable, but what can I interpret the zero as? I looked in the manual but didn't find anything suitable or searched incorrectly. Do you have a source where I can read more about versioning? Or is this simply the version tag of the nix package definition?
+I see that there’s also some macOS-specific stuff in the `Makefile`, for curiosity’s sake, @philipp-baumann could you try to build this on darwin? Might as well fix it completely in one go 😃

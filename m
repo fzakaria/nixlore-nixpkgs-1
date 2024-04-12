@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.BiocOncoTK: fix build
-Date: Fri, 12 Apr 2024 22:07:51 +0000
-Message-ID: <303194.merged.1712959671@nixpkgs.nixlore.dev>
-In-Reply-To: <303194@nixpkgs.nixlore.dev>
-References: <303194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.riscv-config: 3.18.0 -> 3.18.1
+Date: Fri, 12 Apr 2024 22:35:21 +0000
+Message-ID: <303397.merged.1712961321@nixpkgs.nixlore.dev>
+In-Reply-To: <303397@nixpkgs.nixlore.dev>
+References: <303397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303194
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303397
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07074caba27c3141b51d0525f4b9920ff894a9f1.
+Merged into master as 09f966e1ac3743c26c875ac0ed9d9fa36eaef035.

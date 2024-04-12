@@ -1,55 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.publicsuffix2: format with nixfmt
-Date: Fri, 12 Apr 2024 15:39:06 +0000
-Message-ID: <303650.patch.5244ff28146d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.publicsuffix: refactor
+Date: Fri, 12 Apr 2024 15:39:07 +0000
+Message-ID: <303650.patch.0d76f09f1544@nixpkgs.nixlore.dev>
 In-Reply-To: <303650@nixpkgs.nixlore.dev>
 References: <303650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303650/commits/5244ff28146d6c1f2e14337c49df23f4be5191d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303650/commits/0d76f09f1544f5fb0ebb09a76a804031d6496f34
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/publicsuffix2/default.nix      | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../python-modules/publicsuffix/default.nix   | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/publicsuffix2/default.nix b/pkgs/development/python-modules/publicsuffix2/default.nix
-index 00eda4cdefdf..02a686c31025 100644
---- a/pkgs/development/python-modules/publicsuffix2/default.nix
-+++ b/pkgs/development/python-modules/publicsuffix2/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
- }:
- let
-   tagVersion = "2.2019-12-21";
-@@ -10,7 +11,7 @@ buildPythonPackage {
-   pname = "publicsuffix2";
-   # tags have dashes, while the library version does not
-   # see https://github.com/nexB/python-publicsuffix2/issues/12
--  version = lib.replaceStrings ["-"] [""] tagVersion;
-+  version = lib.replaceStrings [ "-" ] [ "" ] tagVersion;
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/publicsuffix/default.nix b/pkgs/development/python-modules/publicsuffix/default.nix
+index 9de169f696dd..6423340b2379 100644
+--- a/pkgs/development/python-modules/publicsuffix/default.nix
++++ b/pkgs/development/python-modules/publicsuffix/default.nix
+@@ -1,25 +1,40 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, pythonOlder
++}:
  
-   src = fetchFromGitHub {
-@@ -20,9 +21,7 @@ buildPythonPackage {
-     hash = "sha256-OV0O4LLxQ2LQiEHc1JTvScu35o2IWxo/hgn/COh2e7Y=";
+ buildPythonPackage rec {
+   pname = "publicsuffix";
+   version = "1.1.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "22ce1d65ab6af5e9b2122e2443facdb93fb5c4abf24138099cb10fe7989f43b6";
++    hash = "sha256-Is4dZatq9emyEi4kQ/rNuT+1xKvyQTgJnLEP55ifQ7Y=";
    };
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
+-
+   # disable test_fetch and the doctests (which also invoke fetch)
    postPatch = ''
-     # only used to update the interal publicsuffix list
+     sed -i -e "/def test_fetch/i\\
+     \\t@unittest.skip('requires internet')" -e "/def additional_tests():/,+1d" tests.py
+   '';
+ 
++  build-system = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "publicsuffix"
++  ];
++
+   meta = with lib; {
+     description = "Allows to get the public suffix of a domain name";
+     homepage = "https://pypi.python.org/pypi/publicsuffix/";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }

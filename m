@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_8: 8.0.203 -> 8.0.204
-Date: Fri, 12 Apr 2024 13:44:59 +0000
-Message-ID: <303091.r1997130069@nixpkgs.nixlore.dev>
-In-Reply-To: <303091@nixpkgs.nixlore.dev>
-References: <303091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.qckitfastq: fix build
+Date: Fri, 12 Apr 2024 13:45:09 +0000
+Message-ID: <303212.c2051793595@nixpkgs.nixlore.dev>
+In-Reply-To: <303212@nixpkgs.nixlore.dev>
+References: <303212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303091#pullrequestreview-1997130069
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303212#issuecomment-2051793595
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+builds successfully on aarch64

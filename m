@@ -1,31 +1,33 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] zoom: fix typo: compatiblity to compatibility
-Date: Fri, 12 Apr 2024 05:22:17 +0000
-Message-ID: <303527.patch.c9c67a961be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] gnat-bootstrap: gate elfutils on package availability rather than isLinux
+Date: Fri, 12 Apr 2024 05:22:18 +0000
+Message-ID: <303527.patch.1c242513a001@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/c9c67a961be2595f6dfd288cc466494179b6a80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/1c242513a001bdd8f35b02db13b8c80e726836c3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/zoom-us/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/gnat-bootstrap/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 5c96be3bb82e..cdf8f4f886d6 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -179,7 +179,7 @@ stdenv.mkDerivation rec {
-       --prefix PATH : ${lib.makeBinPath [ coreutils glib.dev pciutils procps util-linux ]} \
-       --prefix LD_LIBRARY_PATH ":" ${libs}
+diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+index 162518adb56b..d59a6b4f51fb 100644
+--- a/pkgs/development/compilers/gnat-bootstrap/default.nix
++++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
+@@ -67,8 +67,9 @@ in {
+     zlib
+   ] ++ lib.optionals stdenv.buildPlatform.isLinux [
+     autoPatchelfHook
+-    elfutils
+     glibc
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.buildPlatform elfutils) [
++    elfutils
+   ];
  
--    # Backwards compatiblity: we used to call it zoom-us
-+    # Backwards compatibility: we used to call it zoom-us
-     ln -s $out/bin/{zoom,zoom-us}
-   '';
- 
+   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''

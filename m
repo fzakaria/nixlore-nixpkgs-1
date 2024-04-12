@@ -1,62 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: link native-messaging-hosts to correct location
-Date: Fri, 12 Apr 2024 09:02:04 +0000
-Message-ID: <303562.patch.296632cf5ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <303562@nixpkgs.nixlore.dev>
-References: <303562@nixpkgs.nixlore.dev>
+Subject: Rocprofiler is broken
+Date: Fri, 12 Apr 2024 09:04:40 +0000
+Message-ID: <303563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562/commits/296632cf5ea11612fd194dead75b3dfbeba53600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303563
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/firefox/wrapper.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Describe the bug
+Trying to profile anything:
+```
+rocprof --hip-trace testing
+/nix/store/vlfa0njqji6c7r2bsz44hnnzfi1xcx82-rocprofiler-6.0.2/bin/rocprof: line 42: /nix/store/vlfa0njqji6c7r2bsz44hnnzfi1xcx82-rocprofiler-6.0.2/bin/rocm_agent_enumerator: No such file or directory
+RPL: on '240412_105733' from '/nix/store/vlfa0njqji6c7r2bsz44hnnzfi1xcx82-rocprofiler-6.0.2' in '/home/quantmint/roba/gpu-project'
+RPL: profiling '"testing"'
+RPL: input file ''
+RPL: output dir '/tmp/rpl_data_240412_105733_48311'
+rocprof(v1) is not supported on this device.
+Please refer project's README for a list of supported architecures or use rocprofv2
+```
+rocprofv2 seems to be broken as well, while trying to profile an hip application:
+```
+rocprofv2 --hip-api testing
+terminate called after throwing an instance of 'rocprofiler::util::exception'
+  what():  Translate(), ImportMetrics: bad block name 'TCC',
+```
+### Notify maintainers
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 15c8ffc3b22d..ed31597f354f 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -52,6 +52,7 @@ let
-     , extraPoliciesFiles ? []
-     , libName ? browser.libName or "firefox" # Important for tor package or the like
-     , nixExtensions ? null
-+    , hasMozSystemDirPatch ? (lib.hasPrefix "firefox" pname && !lib.hasSuffix "-bin" pname)
-     }:
- 
-     let
-@@ -318,12 +319,18 @@ let
-             ${lib.optionalString (!xdg-utils.meta.broken) "--suffix PATH ':' \"${xdg-utils}/bin\""} \
-             --suffix PATH ':' "$out/bin" \
-             --set MOZ_APP_LAUNCHER "${launcherName}" \
-+        '' + lib.optionalString hasMozSystemDirPatch ''
-             --set MOZ_SYSTEM_DIR "$out/lib/mozilla" \
-+        '' + ''
-             --set MOZ_LEGACY_PROFILES 1 \
-             --set MOZ_ALLOW_DOWNGRADE 1 \
-             --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-             --suffix XDG_DATA_DIRS : '${gnome.adwaita-icon-theme}/share' \
-             --set-default MOZ_ENABLE_WAYLAND 1 \
-+        '' + lib.optionalString (!hasMozSystemDirPatch) ''
-+            ${lib.optionalString (allNativeMessagingHosts != []) "--run \"mkdir -p \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts\""} \
-+            ${lib.concatMapStringsSep " " (ext: "--run \"ln -sfLt \\\${MOZ_HOME:-~/.mozilla}/native-messaging-hosts ${ext}/lib/mozilla/native-messaging-hosts/*\"") allNativeMessagingHosts} \
-+        '' + ''
-             "''${oldWrapperArgs[@]}"
-         #############################
-         #                           #
-@@ -346,10 +353,12 @@ let
- 
-         install -D -t $out/share/applications $desktopItem/share/applications/*
- 
-+      '' + lib.optionalString hasMozSystemDirPatch ''
-         mkdir -p $out/lib/mozilla/native-messaging-hosts
-         for ext in ${toString allNativeMessagingHosts}; do
-             ln -sLt $out/lib/mozilla/native-messaging-hosts $ext/lib/mozilla/native-messaging-hosts/*
-         done
-+      '' + ''
- 
-         mkdir -p $out/lib/mozilla/pkcs11-modules
-         for ext in ${toString pkcs11Modules}; do
+ @NixOS/rocm-maintainers @mschwaig
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.4, NixOS, 24.05 (Uakari), 24.05.20240408.4cba8b5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/450afzqlzzgw6wnyc3dwysf3i5yxyqkr-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303563

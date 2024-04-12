@@ -1,67 +1,42 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] fastapi-cli: init at 0.0.4
-Date: Fri, 12 Apr 2024 21:42:53 +0000
-Message-ID: <303718.patch.6bccda41e815@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] parrot: use unstableGitUpdater
+Date: Fri, 12 Apr 2024 21:42:54 +0000
+Message-ID: <303718.patch.def70f1bdc74@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/6bccda41e8154011219b35f5a9cfbc195e74d526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/def70f1bdc74ef4e8610c764366651a8ce85ddc2
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fastapi-cli/package.nix | 42 +++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/fa/fastapi-cli/package.nix
+ pkgs/applications/audio/parrot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fastapi-cli/package.nix b/pkgs/by-name/fa/fastapi-cli/package.nix
-new file mode 100644
-index 000000000000..f940531aa46c
---- /dev/null
-+++ b/pkgs/by-name/fa/fastapi-cli/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "fastapi-cli";
-+  version = "0.0.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tiangolo";
-+    repo = "fastapi-cli";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-eWvZn7ZeLnQZAvGOzY77o6oO5y+QV2cx+peBov9YpJE=";
+diff --git a/pkgs/applications/audio/parrot/default.nix b/pkgs/applications/audio/parrot/default.nix
+index db5b89bb39fa..a0b2972ca037 100644
+--- a/pkgs/applications/audio/parrot/default.nix
++++ b/pkgs/applications/audio/parrot/default.nix
+@@ -5,7 +5,7 @@
+ , ffmpeg
+ , libopus
+ , makeBinaryWrapper
+-, nix-update-script
++, unstableGitUpdater
+ , openssl
+ , pkg-config
+ , stdenv
+@@ -35,7 +35,9 @@ rustPlatform.buildRustPackage {
+       --prefix PATH : ${lib.makeBinPath [ ffmpeg yt-dlp ]}
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
 +  };
-+
-+  build-system = [ python3.pkgs.pdm-backend ];
-+
-+  dependencies = with python3.pkgs; [
-+    rich
-+    typer
-+  ];
-+
-+  optional-dependencies = with python3.pkgs; {
-+    standard = [
-+      fastapi
-+      uvicorn
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "fastapi_cli" ];
-+
-+  meta = {
-+    description = "Run and manage FastAPI apps from the command line with FastAPI CLI";
-+    homepage = "https://github.com/tiangolo/fastapi-cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "fastapi-cli";
-+  };
-+}
+ 
+   meta = {
+     description = "Hassle-free Discord music bot";

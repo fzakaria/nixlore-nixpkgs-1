@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: build from source instead of binary
-Date: Fri, 12 Apr 2024 06:59:37 +0000
-Message-ID: <301739.r1996018816@nixpkgs.nixlore.dev>
-In-Reply-To: <301739@nixpkgs.nixlore.dev>
-References: <301739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auth0-cli: 1.1.2 -> 1.4.0
+Date: Fri, 12 Apr 2024 07:23:38 +0000
+Message-ID: <301875.r1996071116@nixpkgs.nixlore.dev>
+In-Reply-To: <301875@nixpkgs.nixlore.dev>
+References: <301875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301739#pullrequestreview-1996018816
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875#pullrequestreview-1996071116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] audiness: 0.3.1 -> 0.3.2
-Date: Fri, 12 Apr 2024 07:39:32 +0000
-Message-ID: <303546.c2051192794@nixpkgs.nixlore.dev>
-In-Reply-To: <303546@nixpkgs.nixlore.dev>
-References: <303546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: fix incorrect hash
+Date: Fri, 12 Apr 2024 07:41:04 +0000
+Message-ID: <303494.c2051194989@nixpkgs.nixlore.dev>
+In-Reply-To: <303494@nixpkgs.nixlore.dev>
+References: <303494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303546#issuecomment-2051192794
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303494#issuecomment-2051194989
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I don't think the bot got it wrong considering that OfBorg built the package correctly. It is more likely that GitHub is giving slightly different artifacts for some reason.
 
-  2 packages built:
-
-- audiness
-- audiness.dist
+I will try to investigate this later.

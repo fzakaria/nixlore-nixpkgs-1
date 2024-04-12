@@ -1,37 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "waynevanson" <waynevanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.71.1 -> 1.71.3
-Date: Fri, 12 Apr 2024 10:11:00 +0000
-Message-ID: <303574.patch.defc52f44275@nixpkgs.nixlore.dev>
-In-Reply-To: <303574@nixpkgs.nixlore.dev>
-References: <303574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py_slvs: init at 1.0.6
+Date: Fri, 12 Apr 2024 10:11:14 +0000
+Message-ID: <303561.c2051468018@nixpkgs.nixlore.dev>
+In-Reply-To: <303561@nixpkgs.nixlore.dev>
+References: <303561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303574/commits/defc52f44275959f854eea82faff1f713fd7465e
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303561#issuecomment-2051468018
+X-GitHub-Login: waynevanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~What command should I run build? I've read the contribution.md but couldn't see what I think I'm looking for.~~
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 9280ebe8fa8b..e28a8c347eac 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -10,12 +10,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.71.1";
-+  version = "1.71.3";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-TJBBguUMgH0QM8h6GMHrQmfmREB1O8k4tp3YMywYeXY=";
-+    hash = "sha256-jiGo4H38qAiGMh4ckswyeDcijYL2wbcjs+IubDFjobU=";
-   };
- 
-   dontPatch = true;
+Figured it out, had to add an entry in the top level of python packages.

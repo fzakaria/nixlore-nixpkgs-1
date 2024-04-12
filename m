@@ -1,21 +1,31 @@
-From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sweethome3d.application: 7.2 -> 7.3
-Date: Fri, 12 Apr 2024 15:02:36 +0000
-Message-ID: <303120.r1997528454@nixpkgs.nixlore.dev>
-In-Reply-To: <303120@nixpkgs.nixlore.dev>
-References: <303120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-utils: Set the sourceRoot attribute on vscode extensions
+Date: Fri, 12 Apr 2024 15:09:26 +0000
+Message-ID: <303445.c2051950097@nixpkgs.nixlore.dev>
+In-Reply-To: <303445@nixpkgs.nixlore.dev>
+References: <303445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303120#pullrequestreview-1997528454
-X-GitHub-Login: ashuramaruzxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303445#issuecomment-2051950097
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DontEatOreo It needs a review. Consider running `nixpkgs-review` here and posting the results.
 
-Currently requires a workaround with setting JAVA_TOOL_OPTIONS env with 
-`-Dcom.eteks.sweethome3d.j3d.useOffScreen3DView=true` value to work(haven't tested on amdgpu) will open a separate issue(#303646). 
-It's affected on both 7.2 and 7.3 as well　So the pr itself doesn't seems to be breaking　anything new
+From my brief attempt. `nixpkgs-review` did not finish. Package `vscode-extension-ms-python-python-2023.1.10091012` requires `python3.11-debugpy-1.8.0` which takes forever to build. While at master it builds quickly. ~~I don't know why it takes that much long to build this.~~  It doesn't use all cores. It just takes forever long to build.
 
-Reviewed-by: ashuramaruzxc <ashuramaruzxc@users.noreply.github.com>
+To replicate, at `release-23.11`, try to run: `nix build .#python311Packages.debugpy`
+
+`debugpy` has a version mismatch 1.8.0 (stable) -> 1.8.1 (unstable)
+
+Master has a fix for it:
+
+> disabledTests = [ "test_attach_pid_client" ];
+
+This fix works (I tested it). So `debugpy` needs a backport too. Then `nixpkgs-review` will hopefully complete.
+
+Workaround:
+
+> nixpkgs-review pr --post-result --skip-package vscode-extensions.ms-python.python 303445

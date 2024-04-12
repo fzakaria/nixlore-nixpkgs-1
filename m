@@ -1,39 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlfluff: 3.0.3 -> 3.0.4
-Date: Fri, 12 Apr 2024 11:52:50 +0000
-Message-ID: <303598.patch.43e1b321d2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sqlfluff: format with nixfmt
+Date: Fri, 12 Apr 2024 11:52:51 +0000
+Message-ID: <303598.patch.08901bd1f762@nixpkgs.nixlore.dev>
 In-Reply-To: <303598@nixpkgs.nixlore.dev>
 References: <303598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303598/commits/43e1b321d2fb23d47e3768463ff8cd08146b77f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303598/commits/08901bd1f7623a538b26445a00be97b8b8ef6f71
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/database/sqlfluff/default.nix       | 60 +++++++++----------
+ 1 file changed, 30 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index dcea75d51071..41b804908f12 100644
+index 41b804908f12..b452658e9fe9 100644
 --- a/pkgs/development/tools/database/sqlfluff/default.nix
 +++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -5,14 +5,14 @@
+@@ -1,6 +1,7 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
++{
++  lib,
++  fetchFromGitHub,
++  python3,
+ }:
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "sqlfluff";
--  version = "3.0.3";
-+  version = "3.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlfluff";
-     repo = "sqlfluff";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/Zp/iAX6Y6MaXMjpk3dRYgZNhjJtl3cr/FiCyhGK9X4=";
-+    hash = "sha256-C8xH7LMCVXeJerdp8skIsTBQHkz0pPVKgUG+tEwx5GI=";
+@@ -15,31 +16,32 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-C8xH7LMCVXeJerdp8skIsTBQHkz0pPVKgUG+tEwx5GI=";
    };
  
-   build-system = with python3.pkgs; [
+-  build-system = with python3.pkgs; [
+-    setuptools
+-  ];
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  dependencies = with python3.pkgs; [
+-    appdirs
+-    cached-property
+-    chardet
+-    click
+-    colorama
+-    configparser
+-    diff-cover
+-    jinja2
+-    oyaml
+-    pathspec
+-    pytest
+-    regex
+-    tblib
+-    toml
+-    tqdm
+-    typing-extensions
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    backports.cached-property
+-    importlib_metadata
+-  ];
++  dependencies =
++    with python3.pkgs;
++    [
++      appdirs
++      cached-property
++      chardet
++      click
++      colorama
++      configparser
++      diff-cover
++      jinja2
++      oyaml
++      pathspec
++      pytest
++      regex
++      tblib
++      toml
++      tqdm
++      typing-extensions
++    ]
++    ++ lib.optionals (pythonOlder "3.8") [
++      backports.cached-property
++      importlib_metadata
++    ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+     hypothesis
+@@ -61,9 +63,7 @@ python3.pkgs.buildPythonApplication rec {
+     "test__rules__std_file_dbt"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "sqlfluff"
+-  ];
++  pythonImportsCheck = [ "sqlfluff" ];
+ 
+   meta = with lib; {
+     description = "SQL linter and auto-formatter";

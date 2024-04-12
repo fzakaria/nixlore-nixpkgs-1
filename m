@@ -1,74 +1,96 @@
 From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add initial support for GCC 14
-Date: Fri, 12 Apr 2024 02:57:53 +0000
-Message-ID: <303514.patch.5cba57c8166e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Define gccFromSrc to allow building gcc from sources
+Date: Fri, 12 Apr 2024 02:57:54 +0000
+Message-ID: <303514.patch.5d70abeacac9@nixpkgs.nixlore.dev>
 In-Reply-To: <303514@nixpkgs.nixlore.dev>
 References: <303514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303514/commits/5cba57c8166efc47b05f12f616ec7ab89291ef2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303514/commits/5d70abeacac94725bdaae5be8d32c9a50096571e
 X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/common/dependencies.nix | 2 +-
- pkgs/development/compilers/gcc/default.nix             | 4 ++++
- pkgs/development/compilers/gcc/patches/default.nix     | 1 +
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/gcc/default.nix | 12 +++++++---
+ pkgs/top-level/all-packages.nix            | 28 ++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
-index a38cdcb9e20f..57d87d29d649 100644
---- a/pkgs/development/compilers/gcc/common/dependencies.nix
-+++ b/pkgs/development/compilers/gcc/common/dependencies.nix
-@@ -50,7 +50,7 @@ in
-   ]
-   ++ optionals (perl != null) [ perl ]
-   ++ optionals javaAwtGtk [ pkg-config ]
--  ++ optionals (with stdenv.targetPlatform; isVc4 || isRedox && flex != null) [ flex ]
-+  ++ optionals (lib.versionAtLeast version "14" || (with stdenv.targetPlatform; isVc4 || isRedox && flex != null)) [ flex ]
-   ++ optionals langAda [ gnat-bootstrap ]
-   # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
-   # "-i may not be used with stdin"), and `stdenvNative' doesn't provide it.
 diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 0144ab4cfff9..cad5006ccff2 100644
+index cad5006ccff2..0e0b7dcef3f3 100644
 --- a/pkgs/development/compilers/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/default.nix
-@@ -52,6 +52,7 @@ let
-   version = versions.fromMajorMinor majorMinorVersion;
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
++{ lib, stdenv, targetPackages, fetchFromGitHub, fetchurl, fetchpatch, noSysDirs
+ , langC ? true, langCC ? true, langFortran ? false
+ , langAda ? false
+ , langObjC ? stdenv.targetPlatform.isDarwin
+@@ -45,11 +45,15 @@
+ , libXrender ? null, xorgproto ? null
+ , libXrandr ? null, libXi ? null
+ , x11Support ? langJava
++
++, gccSrc ? null
+ }:
+ 
+ let
+   versions = import ./versions.nix;
+-  version = versions.fromMajorMinor majorMinorVersion;
++  version = if gccSrc != null
++    then majorMinorVersion
++    else versions.fromMajorMinor majorMinorVersion;
  
    majorVersion = lib.versions.major version;
-+  atLeast14 = lib.versionAtLeast version "14";
-   atLeast13 = lib.versionAtLeast version "13";
-   atLeast12 = lib.versionAtLeast version "12";
-   atLeast11 = lib.versionAtLeast version "11";
-@@ -61,6 +62,7 @@ let
-   atLeast7  = lib.versionAtLeast version  "7";
-   atLeast6  = lib.versionAtLeast version  "6";
-   atLeast49 = lib.versionAtLeast version  "4.9";
-+  is14 = majorVersion == "14";
-   is13 = majorVersion == "13";
-   is12 = majorVersion == "12";
-   is11 = majorVersion == "11";
-@@ -221,6 +223,8 @@ let inherit version;
-         url = "https://www.antlr.org/download/antlr-4.4-complete.jar";
-         sha256 = "02lda2imivsvsis8rnzmbrbp8rh1kb8vmq4i67pqhkwz7lf8y6dz";
-       };
-+    } // lib.optionalAttrs atLeast14 {
-+      inherit flex;
-     });
+   atLeast14 = lib.versionAtLeast version "14";
+@@ -236,7 +240,9 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+   pname = "${crossNameAddon}${name}";
+   inherit version;
  
- in
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 8f0c8f6d288c..9d260cb81e9b 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -63,6 +63,7 @@ in
- ++ optionals (noSysDirs) (
-   [(if atLeast12 then ./gcc-12-no-sys-dirs.patch else ./no-sys-dirs.patch)] ++
-   ({
-+    "14" = [ ./13/no-sys-dirs-riscv.patch ./13/mangle-NIX_STORE-in-__FILE__.patch ];
-     "13" = [ ./13/no-sys-dirs-riscv.patch ./13/mangle-NIX_STORE-in-__FILE__.patch ];
-     "12" = [ ./no-sys-dirs-riscv.patch ./12/mangle-NIX_STORE-in-__FILE__.patch ];
-     "11" = [ ./no-sys-dirs-riscv.patch ];
+-  src = if is6 && stdenv.targetPlatform.isVc4 then fetchFromGitHub {
++  src = if gccSrc != null
++  then gccSrc
++  else if is6 && stdenv.targetPlatform.isVc4 then fetchFromGitHub {
+     owner = "itszor";
+     repo = "gcc-vc4";
+     rev = "e90ff43f9671c760cf0d1dd62f569a0fb9bf8918";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdaa063bcdd3..5e5a03ec238c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15631,6 +15631,34 @@ with pkgs;
+   gccFun = callPackage ../development/compilers/gcc;
+   gcc-unwrapped = gcc.cc;
+ 
++  gccFromSrc =
++    let
++      noSysDirs' = noSysDirs;
++    in
++    lib.makeOverridable
++      ({ stdenv ? pkgs.stdenv
++       , src
++       , majorMinorVersion ? lib.fileContents "${src}/gcc/BASE-VER"
++       , noSysDirs ? noSysDirs'
++       , profiledCompiler ? false
++       , reproducibleBuild ? true
++       , libcCross ? if stdenv.targetPlatform != stdenv.buildPlatform then pkgs.libcCross else null
++       , threadsCross ? if stdenv.targetPlatform != stdenv.buildPlatform then pkgs.threadsCrossFor majorMinorVersion else { }
++       , cloog ? if stdenv.isDarwin
++         then null
++         else if lib.versionAtLeast majorMinorVersion "4.9" then cloog_0_18_0
++         else pkgs.cloog
++       , isl ? if stdenv.isDarwin then null
++         else if lib.versionAtLeast majorMinorVersion "9" then isl_0_20
++         else if lib.versionAtLeast majorMinorVersion "7" then isl_0_17
++         else if lib.versionAtLeast majorMinorVersion "6" then (if stdenv.targetPlatform.isRedox then isl_0_17 else isl_0_14)
++         else if lib.versionAtLeast majorMinorVersion "4.9" then isl_0_11
++         else /* "4.8" */ isl_0_14
++       }: wrapCC (gccFun {
++        inherit stdenv majorMinorVersion noSysDirs profiledCompiler reproducibleBuild libcCross threadsCross cloog isl;
++        gccSrc = src;
++      }));
++
+   wrapNonDeterministicGcc = stdenv: ccWrapper:
+     if ccWrapper.isGNU then ccWrapper.overrideAttrs(old: {
+       env = old.env // {

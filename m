@@ -1,31 +1,30 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] nvc: gate elfutils on package availability rather than isLinux
-Date: Fri, 12 Apr 2024 05:22:21 +0000
-Message-ID: <303527.patch.bb8c13160e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] gstreamer: gate elfutils on package availability rather than isLinux
+Date: Fri, 12 Apr 2024 05:22:22 +0000
+Message-ID: <303527.patch.5996ad015bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/bb8c13160e80e274508aff2bfffc8be20bdcd506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/5996ad015bb5b2658d57f1f04a23e2149536351d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/nvc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/gstreamer/core/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
-index 48c9b17816e9..a72043de3833 100644
---- a/pkgs/applications/science/electronics/nvc/default.nix
-+++ b/pkgs/applications/science/electronics/nvc/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     llvm
-     zlib
-     zstd
--  ] ++ lib.optionals stdenv.isLinux [
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 68a6acdc83b1..be56527ec47b 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -67,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap
+     libunwind
 +  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
      elfutils
-   ];
- 
+   ] ++ lib.optionals stdenv.isDarwin [
+     Cocoa

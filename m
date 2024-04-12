@@ -1,50 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamlink-twitch-gui-bin: desktop icons
-Date: Fri, 12 Apr 2024 09:24:17 +0000
-Message-ID: <303275.rc1562292946@nixpkgs.nixlore.dev>
-In-Reply-To: <303275.rc1562291046@nixpkgs.nixlore.dev>
-References: <303275@nixpkgs.nixlore.dev> <303275.rc1562291046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: override enabled tesseract languages with the in paperless configured ones
+Date: Fri, 12 Apr 2024 09:25:09 +0000
+Message-ID: <303388.rc1562294163@nixpkgs.nixlore.dev>
+In-Reply-To: <303388.patch.b579dac4ed3d@nixpkgs.nixlore.dev>
+References: <303388@nixpkgs.nixlore.dev> <303388.patch.b579dac4ed3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303275#discussion_r1562292946
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#discussion_r1562294163
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
-> @@ -92,8 +92,13 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+> @@ -37,17 +39,21 @@ let
 > [...]
-> -    cp -r "${desktopItem}/share/applications" $out/share/
-> +    ln -s $out/opt/${basename}/${basename} $out/bin/
-> +    for res in 16 32 48 64 128 256; do
-> +      install -Dm644 \
-> +        icons/icon-"$res".png \
-> +        $out/share/icons/hicolor/"$res"x"$res"/apps/${basename}.png
-> +    done
-> +    ln -s $desktopItem/share/applications $out/share/
+> +          src = fetchFromGitHub {
+> +            owner = "encode";
+> +            repo = "uvicorn";
+> +            rev = "0.25.0";
+> +            hash = "sha256-ng98DTw49zyFjrPnEwfnPfONyjKKZYuLl0qduxSppYk=";
+> +          };
+> +        });
+> +      })
 
-```nix
-  desktopItem = makeDesktopItem {
-    name = basename;
-    exec = basename;
-    icon = basename;
-    desktopName = "Streamlink Twitch GUI";
-    genericName = meta.description;
-    categories = [ "AudioVideo" "Network" ];
-  };
-```
-
-Should be edited to
-```nix
-  desktopItems = [
-    (makeDesktopItem {
-      name = basename;
-      exec = basename;
-      icon = basename;
-      desktopName = "Streamlink Twitch GUI";
-      genericName = meta.description;
-      categories = [ "AudioVideo" "Network" ];
-    })
-  ];
-```
+Should we perhaps switch the order, _just in case_ someone wants to override `uvicorn`?

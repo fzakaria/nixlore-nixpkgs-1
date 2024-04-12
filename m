@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nest: 3.6 -> 3.7
-Date: Fri, 12 Apr 2024 14:50:58 +0000
-Message-ID: <303637.patch.ebcfa5bf8d53@nixpkgs.nixlore.dev>
-In-Reply-To: <303637@nixpkgs.nixlore.dev>
-References: <303637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.21.1 -> 0.22.0
+Date: Fri, 12 Apr 2024 14:51:18 +0000
+Message-ID: <303634.c2051911816@nixpkgs.nixlore.dev>
+In-Reply-To: <303634@nixpkgs.nixlore.dev>
+References: <303634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303637/commits/ebcfa5bf8d53238302910338909dd4fdcef13b2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303634#issuecomment-2051911816
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/nest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Basically to fetch the lockfile I did the following command:
 
-diff --git a/pkgs/applications/science/biology/nest/default.nix b/pkgs/applications/science/biology/nest/default.nix
-index 5f0ad540f696..2e5eac788139 100644
---- a/pkgs/applications/science/biology/nest/default.nix
-+++ b/pkgs/applications/science/biology/nest/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nest";
--  version = "3.6";
-+  version = "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "nest";
-     repo = "nest-simulator";
-     rev = "v${version}";
--    hash = "sha256-sXtF4JmHYoLp0t3o4KF6R2E0qLnKrzSPMXOxVJAm+sU=";
-+    hash = "sha256-KoeehD0HNG6Uafv6ICf8d4gjggJ7+/8RBJCpttf7AGk=";
-   };
- 
-   postPatch = ''
+```
+curl -L https://raw.githubusercontent.com/flet-dev/flet/v0.22.0/client/pubspec.lock | yq > pubspec.lock.json
+```

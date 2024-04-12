@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: split router into a separate file and remove `with lib;` antipattern
-Date: Fri, 12 Apr 2024 20:35:08 +0000
-Message-ID: <296500.merged.1712954108@nixpkgs.nixlore.dev>
-In-Reply-To: <296500@nixpkgs.nixlore.dev>
-References: <296500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add the conda package manager
+Date: Fri, 12 Apr 2024 22:19:37 +0000
+Message-ID: <296461.rc1563280095@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.rc1562289683@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.rc1562289683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296500
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1563280095
+X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ac255deb576100fd80f3114ef852429bac02f6a.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -391,6 +391,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - The `erlang-ls` package no longer ships the `els_dap` binary as of v0.51.0.
+>  
+> +- The `conda` package has been updated to 24.1.2 and is now built from source. This package no longer relies on entering a shell to install miniconda. Running `conda init` is still required.
+> +  By default, conda environments will be installed in `~/.conda/envs` and conda packages will be cached in `~/.conda/pkgs`
+
+this is an upstream default.

@@ -1,85 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pytest-aio: format with nixfmt
-Date: Fri, 12 Apr 2024 23:00:37 +0000
-Message-ID: <303734.patch.4801ec1d5b35@nixpkgs.nixlore.dev>
-In-Reply-To: <303734@nixpkgs.nixlore.dev>
-References: <303734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hidviz: Init at 0.2
+Date: Fri, 12 Apr 2024 23:00:44 +0000
+Message-ID: <303695.rc1563317702@nixpkgs.nixlore.dev>
+In-Reply-To: <303695.patch.d3992ec28ba6@nixpkgs.nixlore.dev>
+References: <303695@nixpkgs.nixlore.dev> <303695.patch.d3992ec28ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303734/commits/4801ec1d5b358307f77d9b1187c7c5746f5ddc87
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303695#discussion_r1563317702
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-aio/default.nix     | 43 ++++++++-----------
- 1 file changed, 18 insertions(+), 25 deletions(-)
+> diff --git a/pkgs/by-name/hi/hidviz/package.nix b/pkgs/by-name/hi/hidviz/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/hidviz/hidviz";
+> +    description = "A GUI application for in-depth analysis of USB HID class devices.";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [];
 
-diff --git a/pkgs/development/python-modules/pytest-aio/default.nix b/pkgs/development/python-modules/pytest-aio/default.nix
-index 0b763ed74086..ef643d765a7a 100644
---- a/pkgs/development/python-modules/pytest-aio/default.nix
-+++ b/pkgs/development/python-modules/pytest-aio/default.nix
-@@ -1,16 +1,17 @@
--{ lib
--, anyio
--, buildPythonPackage
--, curio
--, fetchFromGitHub
--, hypothesis
--, pytest
--, pytestCheckHook
--, pythonOlder
--, poetry-core
--, sniffio
--, trio
--, trio-asyncio
-+{
-+  lib,
-+  anyio,
-+  buildPythonPackage,
-+  curio,
-+  fetchFromGitHub,
-+  hypothesis,
-+  pytest,
-+  pytestCheckHook,
-+  pythonOlder,
-+  poetry-core,
-+  sniffio,
-+  trio,
-+  trio-asyncio,
- }:
- 
- buildPythonPackage rec {
-@@ -27,13 +28,9 @@ buildPythonPackage rec {
-     hash = "sha256-MexIL9yFTzhkJ/61GgYoT54MWV8B0c1/CWkN5FVTvnw=";
-   };
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  buildInputs = [
--    pytest
--  ];
-+  buildInputs = [ pytest ];
- 
-   dependencies = [
-     anyio
-@@ -44,13 +41,9 @@ buildPythonPackage rec {
-     trio-asyncio
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "pytest_aio"
--  ];
-+  pythonImportsCheck = [ "pytest_aio" ];
- 
-   meta = with lib; {
-     description = "Pytest plugin for aiohttp support";
+Would you be willing to add yourself as a maintainer as well?
+
+You can add it in this PR in a separate commit if you would like!
+
+We prefer not to merge packages without a listed maintainer, especially leaf packages, since there will be no one to ping for questions or for testing PRs

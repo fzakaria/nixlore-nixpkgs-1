@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Franzl" <michael@franzl.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] roddhjav-apparmor-rules: 0-unstable-2024-06-27 -> 0-unstable-2024-07-02
-Date: Fri, 12 Apr 2024 21:42:51 +0000
-Message-ID: <303718.patch.7ff37bd6ff51@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Add regression test for libvirt NSS modules
+Date: Fri, 12 Apr 2024 21:42:52 +0000
+Message-ID: <303718.patch.fe0be8b942fb@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/7ff37bd6ff51d77e1cd11ae359f15b73b5ed3e46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/fe0be8b942fbb72aa0c5d88eb132ddc9201b2a6a
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a regression test for the implementation in
+412543ddd83f4ee235ee32772afc19483aaf83ab which was fixed in #322022.
 ---
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/libvirtd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index 8709e0b4de99..37d7c8c889b2 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "roddhjav-apparmor-rules";
--  version = "0-unstable-2024-06-27";
-+  version = "0-unstable-2024-07-02";
- 
-   src = fetchFromGitHub {
-     owner = "roddhjav";
-     repo = "apparmor.d";
--    rev = "86b2f74a24fdf2957f6aad28fb999fa6a2e43e82";
--    hash = "sha256-ns6j8ChJpV4ryxajGmdbRlJj3eL8qRIYzrD4VPfTYDY=";
-+    rev = "1675a26fbf06d3085759ccd63b102b3ce8583c3a";
-+    hash = "sha256-4GPEufI5j03jCN3N8AUtQIKAsFjPi4DbfNcdoMnbNQ0=";
+diff --git a/nixos/tests/libvirtd.nix b/nixos/tests/libvirtd.nix
+index df80dcc21a2e..27ffaac3e62d 100644
+--- a/nixos/tests/libvirtd.nix
++++ b/nixos/tests/libvirtd.nix
+@@ -20,6 +20,11 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         networking.hostId = "deadbeef"; # needed for zfs
+         security.polkit.enable = true;
+         environment.systemPackages = with pkgs; [ virt-manager ];
++
++        # This adds `resolve` to the `hosts` line of /etc/nsswitch.conf; NSS modules placed after it
++        # will not be consulted. Therefore this tests that the libvirtd NSS modules will be
++        # be placed early enough for name resolution to work.
++        services.resolved.enable = true;
+       };
    };
  
-   dontConfigure = true;

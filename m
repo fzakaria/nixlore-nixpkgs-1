@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] kubectl-gadget: 0.29.0 -> 0.30.0
-Date: Fri, 12 Apr 2024 21:41:48 +0000
-Message-ID: <303718.patch.6e3693a33732@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] k3s_1_28: 1.28.10+k3s1 -> 1.28.11+k3s1
+Date: Fri, 12 Apr 2024 21:41:49 +0000
+Message-ID: <303718.patch.16d31f9c2b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/6e3693a33732604874f5e54878745a0c64b9d2f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/16d31f9c2b3e53a18225d18ce5204cec654b5730
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/kubectl-gadget/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/k3s/1_28/versions.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-index 739413144965..c9bc3537ae3e 100644
---- a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-gadget";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     rev = "v${version}";
--    hash = "sha256-5lXM7SuQvjQYWWbtRVJrdYBRbHFs1Ha9hQLDweaTKQ4=";
-+    hash = "sha256-cMaOqybXzbAelhSfUal4kgQKwz/dEp/fVQ8SyjaaAZU=";
-   };
- 
--  vendorHash = "sha256-Fc3WLeEqH2CK6b4jWqcxCBYl2ST6scjjNA1/Rl3Go1o=";
-+  vendorHash = "sha256-M2nco2qxutpxKv//o+h2LY0x5Tk6DWxFL383cpGVnkI=";
- 
-   CGO_ENABLED = 0;
- 
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+index 1778aa32efa9..b75eb6296138 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+@@ -1,14 +1,14 @@
+ {
+-  k3sVersion = "1.28.10+k3s1";
+-  k3sCommit = "a4c5612ea3dd202135e7c691c534c671a7d43690";
+-  k3sRepoSha256 = "00r06kc98nvbmaai8m2pbqsl0v6y3kbc3rz3l7lb9wy4qhiyxrww";
+-  k3sVendorHash = "sha256-8PbpjPVX+Yimhwbydu9YOTIMRTf/iLG21Ee/QMowp5Y=";
++  k3sVersion = "1.28.11+k3s1";
++  k3sCommit = "617b0e84f419e37ba995c6dec06ccfbb24bd649c";
++  k3sRepoSha256 = "04pmg0qx1sidpkv72vllmnk82v4fg490gvppp79m3jc931v059w9";
++  k3sVendorHash = "sha256-6uCzObYCIETT/aswsHR9hOzUPNZe8GJbLWfNqOKWyag=";
+   chartVersions = import ./chart-versions.nix;
+   k3sRootVersion = "0.12.2";
+   k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
+   k3sCNIVersion = "1.4.0-k3s2";
+   k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+-  containerdVersion = "1.7.15-k3s1";
+-  containerdSha256 = "18hlj4ixjk7wvamfd66xyc0cax2hs9s7yjvlx52afxdc73194y0f";
++  containerdVersion = "1.7.17-k3s1.28";
++  containerdSha256 = "0nhhx932j551ran3kkvyp4nmsg5c71mq0g6jrcbs2j4nn7yqdkhm";
+   criCtlVersion = "1.26.0-rc.0-k3s1";
+ }

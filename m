@@ -1,27 +1,28 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "neodix42" <neodix42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Fri, 12 Apr 2024 07:50:46 +0000
-Message-ID: <288644.rc1562169127@nixpkgs.nixlore.dev>
-In-Reply-To: <288644.rc1561298745@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev> <288644.rc1561298745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
+Date: Fri, 12 Apr 2024 08:36:44 +0000
+Message-ID: <288624.c2051293721@nixpkgs.nixlore.dev>
+In-Reply-To: <288624@nixpkgs.nixlore.dev>
+References: <288624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1562169127
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2051293721
+X-GitHub-Login: neodix42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    description = "ZLUDA - CUDA on Intel GPUs";
-> +    homepage = "https://github.com/vosen/ZLUDA";
-> +    license = licenses.mit;
-> +    maintainers = [
-> +      lib.maintainers.errnoh
-> +    ];
-> +  };
-> +}
+> Instead of passing readlinemy to buildInputs, does readlinemy.dev work?
 
-Shouldn't it be `lib.maintainers.errnoh` as well?
+still the same errors :
+```
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4135): undefined reference to `tgoto'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4149): undefined reference to `tputs'
+```
+
+with a very elegant solution from @wolfgangwalther where on contrary all packages are musl based also receiving the same error:
+```
+/nix/store/zq91mr9h32cippzbnn321vrmbqkh4mi5-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: (.text+0x414f): undefined reference to `tgoto'
+/nix/store/zq91mr9h32cippzbnn321vrmbqkh4mi5-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: (.text+0x4163): undefined reference to `tputs'
+```
+tried here also to use readline.dev and/or ncurses.dev.

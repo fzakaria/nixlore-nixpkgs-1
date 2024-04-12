@@ -1,39 +1,49 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fontbakery: 0.11.2 -> 0.12.2
-Date: Fri, 12 Apr 2024 21:10:01 +0000
-Message-ID: <303622.c2052536629@nixpkgs.nixlore.dev>
-In-Reply-To: <303622@nixpkgs.nixlore.dev>
-References: <303622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fgqcanvas: Init at 0.1
+Date: Fri, 12 Apr 2024 21:10:49 +0000
+Message-ID: <303714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303622#issuecomment-2052536629
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303714
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the update itself is okay, all the package unit tests are passing. `passthru.tests` is failing because of some changes in the command-line interface.
+## Description of changes
 
-The `check-ufo-sources` subcommand got renamed to `check-ufo`. And the `--list-subcommands` option no longer exists (not sure if this change was intentional upstream, or a bug). We can fix this in the test script:
+A Qt-based remote canvas application for FlightGear
 
-```diff
-diff --git a/pkgs/development/python-modules/fontbakery/tests.nix b/pkgs/development/python-modules/fontbakery/tests.nix
-index 4725b1fee3e3..d968d6ec056d 100644
---- a/pkgs/development/python-modules/fontbakery/tests.nix
-+++ b/pkgs/development/python-modules/fontbakery/tests.nix
-@@ -10,13 +10,10 @@ runCommand "${pname}-tests" { meta.timeout = 5; } ''
-   # Check the version matches what we packaged.
-   ${fontbakery}/bin/fontbakery --version | grep -q "${version}"
+## Things done
 
--  # Can it list its own subcommands?
--  ${fontbakery}/bin/fontbakery --list-subcommands >>$out
--
-   # Unpack src to get some test fonts.
-   tar -xzf ${src} --strip-components=1 ${pname}-${version}/data/test
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-   # Run some font checks.
--  ${fontbakery}/bin/fontbakery check-ufo-sources --no-progress --no-colors data/test/test.ufo >>$out
-+  ${fontbakery}/bin/fontbakery check-ufo --no-progress --no-colors data/test/test.ufo >>$out
-   # TODO add more
- ''
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303714
+base-commit: f685a63133f8c87962626710f8d7344ae3bcf60a

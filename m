@@ -1,51 +1,81 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove unused copyDesktopItems from some packages
-Date: Fri, 12 Apr 2024 20:23:58 +0000
-Message-ID: <303705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove unused copyDesktopItems from some packages
+Date: Fri, 12 Apr 2024 20:23:59 +0000
+Message-ID: <303705.patch.ac27f7cab1a3@nixpkgs.nixlore.dev>
+In-Reply-To: <303705@nixpkgs.nixlore.dev>
+References: <303705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303705/commits/ac27f7cab1a38101204f68b7bb6488266511e1eb
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is the other side of https://github.com/NixOS/nixpkgs/pull/303573.
-
-I've checked these packages. They have the correct desktop entries in their $out, and they don't have `desktopItems` defined, so they have nothing to do with `copyDesktopItems`. Removed these to avoid confusion.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/duckstation/default.nix | 2 --
+ pkgs/games/ecwolf/default.nix                       | 3 +--
+ pkgs/tools/misc/valeronoi/default.nix               | 2 --
+ 3 files changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303705
-base-commit: d71b16f2635d7021f12b93a9a783da8a02ceee1f
+diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+index 7e7bfd494600..91d2b23705ad 100644
+--- a/pkgs/applications/emulators/duckstation/default.nix
++++ b/pkgs/applications/emulators/duckstation/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , SDL2
+ , cmake
+-, copyDesktopItems
+ , cubeb
+ , curl
+ , extra-cmake-modules
+@@ -48,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    copyDesktopItems
+     extra-cmake-modules
+     ninja
+     pkg-config
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+index 08b24deee0d4..8bbbc53a0dcd 100644
+--- a/pkgs/games/ecwolf/default.nix
++++ b/pkgs/games/ecwolf/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , fetchFromBitbucket
+ , cmake
+-, copyDesktopItems
+ , pkg-config
+ , makeWrapper
+ , zlib
+@@ -25,7 +24,7 @@ stdenv.mkDerivation rec {
+     sha256 = "V2pSP8i20zB50WtUMujzij+ISSupdQQ/oCYYrOaTU1g=";
+   };
+ 
+-  nativeBuildInputs = [ cmake copyDesktopItems pkg-config ]
++  nativeBuildInputs = [ cmake pkg-config ]
+     ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
+   buildInputs = [ zlib bzip2 libjpeg SDL2 SDL2_net SDL2_mixer gtk3 ];
+ 
+diff --git a/pkgs/tools/misc/valeronoi/default.nix b/pkgs/tools/misc/valeronoi/default.nix
+index 9826ce510bfc..b27fe3e499a3 100644
+--- a/pkgs/tools/misc/valeronoi/default.nix
++++ b/pkgs/tools/misc/valeronoi/default.nix
+@@ -4,7 +4,6 @@
+ , boost
+ , cgal
+ , cmake
+-, copyDesktopItems
+ , gpp
+ , mpfr
+ , qtbase
+@@ -36,7 +35,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
+-    copyDesktopItems
+     wrapQtAppsHook
+   ];
+ 

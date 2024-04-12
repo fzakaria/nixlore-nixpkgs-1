@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_go_1.22.1_=E2=86=92_1.22.2?=
-Date: Fri, 12 Apr 2024 04:55:26 +0000
-Message-ID: <303525.c2050973900@nixpkgs.nixlore.dev>
-In-Reply-To: <303525@nixpkgs.nixlore.dev>
-References: <303525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-inspect: init at 0.1.0
+Date: Fri, 12 Apr 2024 05:07:08 +0000
+Message-ID: <303512.rc1562018293@nixpkgs.nixlore.dev>
+In-Reply-To: <303512.patch.d00e7644c3e4@nixpkgs.nixlore.dev>
+References: <303512@nixpkgs.nixlore.dev> <303512.patch.d00e7644c3e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303525#issuecomment-2050973900
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303512#discussion_r1562018293
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/301373
+> diff --git a/pkgs/by-name/ni/nix-inspect/package.nix b/pkgs/by-name/ni/nix-inspect/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  nlohmann_json,
+> +  nixVersions,
+> +  pkg-config,
+> +  meson,
+> +  ninja,
+> +  stdenv,
+> +}: let
+> +  crateName = "nix-inspect";
 
-https://nixpk.gs/pr-tracker.html?pr=301373
+this is only used once, can be inlined

@@ -1,42 +1,27 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.44.0_=E2=86=92_2.44.1?=
-Date: Fri, 12 Apr 2024 05:41:05 +0000
-Message-ID: <303534.patch.546a822fc055@nixpkgs.nixlore.dev>
-In-Reply-To: <303534@nixpkgs.nixlore.dev>
-References: <303534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vscode-extensions: add documentation and move extensions with parameters to a directory
+Date: Fri, 12 Apr 2024 05:42:34 +0000
+Message-ID: <303365.rc1562039353@nixpkgs.nixlore.dev>
+In-Reply-To: <303365.patch.9011e6c722c8@nixpkgs.nixlore.dev>
+References: <303365@nixpkgs.nixlore.dev> <303365.patch.9011e6c722c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303534/commits/546a822fc055fa8b9188853e0aeb340f4f35ab06
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365#discussion_r1562039353
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2024/04/09/webkitgtk2.44.1-released.html
-(cherry picked from commit 50e1ce4c3b39e7933c7b6d698bc6a8c6356f4251)
----
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
+> @@ -0,0 +1,14 @@
+> [...]
+> +## Conventions for adding new extensions
+> +
+> +* Extensions are named in the **lowercase** version of the extension's unique identifier. Which is found on the marketplace extension page, and is the name under which the extension is installed by VSCode under `~/.vscode`.
+> +  Extension location should be: ${lib.strings.toLower mktplcRef.publisher}.${lib.string.toLower mktplcRef.name}
+> +
+> +* Move extension to a discrete directory whenever the extension needs `extra parameters` and other files (such as `patches` or `components`). The parameters that exist in the global index file are utilities shared by many extensions. Parameters that are specific to an extension or that are not globally used shouldn't be added to the global index page.
+> +
+> +* Currently `nixfmt-rfc-style` formatter is being used to format the VSCode extensions.
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 7a3664ba6baa..b3b6b82c4b63 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -68,7 +68,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.44.0";
-+  version = "2.44.1";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-xmUw5Bulmx7bpO6J7yCyGI4nO+0El+lQhHKePPvjDIc=";
-+    hash = "sha256-QlsUWbDwTQYAx40au15+36PAYKQg+LIx6aai1dKcVWE=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+I don't know much about `nixfmt-rfc-style`, is this a new standard formatter being used everywhere, or is this just something you're using? If there isn't consensus on this in general. I'd probably drop it.

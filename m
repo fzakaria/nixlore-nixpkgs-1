@@ -1,17 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ShreyBana" <ShreyBana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Android Emulator not working on NixOS unstable
-Date: Fri, 12 Apr 2024 08:50:26 +0000
-Message-ID: <267176.c2051318970@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 09:05:33 +0000
+Message-ID: <267176.c2051350571@nixpkgs.nixlore.dev>
 In-Reply-To: <267176@nixpkgs.nixlore.dev>
 References: <267176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-2051318970
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-2051350571
+X-GitHub-Login: ShreyBana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShreyBana can you test #303462
-
-also how are you running ? `./emulator -list-avds` this will not work unless you run it from inside of android-studio
+@kirillrdy Yeah so I just did a fresh install & I think I used to be able to run it, but that was maybe w/ `steam-run`. It's been a while since I've had to run it with cli so I just thought it's supposed to run as is. My bad there :(
+Also I see that #303462 is merged to master, so just upgrading should work right ?

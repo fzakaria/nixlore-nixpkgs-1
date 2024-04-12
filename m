@@ -1,35 +1,165 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nixos/tests/prometheus-exporters: add test script for fastly-exporter
-Date: Fri, 12 Apr 2024 21:42:37 +0000
-Message-ID: <303718.patch.b683b5f5bceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python311Packages.pytorch-metric-learning: refactor
+Date: Fri, 12 Apr 2024 21:42:38 +0000
+Message-ID: <303718.patch.c0b9155a4e24@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/b683b5f5bceb3ad1ee14ba53318c78e9ffbb75f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/c0b9155a4e248c94c6b7bd5cb3f6ece8e9b02b6d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Use PEP517 builder
+- Set up optional dependencies
+- Update disabled tests for CUDA and Darwin
 ---
- nixos/tests/prometheus-exporters.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../pytorch-metric-learning/default.nix       | 85 +++++++++++++------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 62 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 56569c4de2c8..d9a52fa89b1c 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -314,10 +314,9 @@ let
-         tokenPath = pkgs.writeText "token" "abc123";
-       };
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index ec57a02f0acd..e667590bf1b7 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -4,19 +4,30 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   isPy27,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   numpy,
+   scikit-learn,
+-  pytestCheckHook,
+   torch,
+-  torchvision,
+   tqdm,
++
++  # optional-dependencies
+   faiss,
++  tensorboard,
++
++  # tests
++  cudaSupport,
++  pytestCheckHook,
++  torchvision
+ }:
  
--      # noop: fastly's exporter can't start without first talking to fastly
--      # see: https://github.com/peterbourgon/fastly-exporter/issues/87
-       exporterTest = ''
--        succeed("true");
-+        wait_for_unit("prometheus-fastly-exporter.service")
-+        wait_for_open_port(9118)
-       '';
-     };
+ buildPythonPackage rec {
+   pname = "pytorch-metric-learning";
+   version = "2.5.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = isPy27;
+ 
+@@ -27,14 +38,30 @@ buildPythonPackage rec {
+     hash = "sha256-1y7VCnzgwFOMeMloVdYyszNhf/zZlBJUjuF4qgA5c0A=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     numpy
+     torch
+     scikit-learn
+-    torchvision
+     tqdm
+   ];
+ 
++  optional-dependencies = {
++    with-hooks = [
++      # TODO: record-keeper
++      faiss
++      tensorboard
++    ];
++    with-hooks-cpu = [
++      # TODO: record-keeper
++      faiss
++      tensorboard
++    ];
++  };
++
+   preCheck = ''
+     export HOME=$TMP
+     export TEST_DEVICE=cpu
+@@ -43,29 +70,35 @@ buildPythonPackage rec {
+ 
+   # package only requires `unittest`, but use `pytest` to exclude tests
+   nativeCheckInputs = [
+-    faiss
+     pytestCheckHook
+-  ];
++    torchvision
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests =
+-    [
+-      # TypeError: setup() missing 1 required positional argument: 'world_size'
+-      "TestDistributedLossWrapper"
+-      # require network access:
+-      "TestInference"
+-      "test_get_nearest_neighbors"
+-      "test_tuplestoweights_sampler"
+-      "test_untrained_indexer"
+-      "test_metric_loss_only"
+-      "test_pca"
+-      # flaky
+-      "test_distributed_classifier_loss_and_miner"
+-    ]
+-    ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
+-      # RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly
+-      "test_global_embedding_space_tester"
+-      "test_with_same_parent_label_tester"
+-    ];
++  disabledTests = [
++    # network access
++    "test_tuplestoweights_sampler"
++    "test_metric_loss_only"
++    "test_add_to_indexer"
++    "test_get_nearest_neighbors"
++    "test_list_of_text"
++    "test_untrained_indexer"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # AttributeError: module 'torch.distributed' has no attribute 'init_process_group'
++    "test_single_proc"
++  ] ++ lib.optionals cudaSupport [
++    # crashes with SIGBART
++    "test_accuracy_calculator_and_faiss_with_torch_and_numpy"
++    "test_accuracy_calculator_large_k"
++    "test_custom_knn"
++    "test_global_embedding_space_tester"
++    "test_global_two_stream_embedding_space_tester"
++    "test_index_type"
++    "test_k_warning"
++    "test_many_tied_distances"
++    "test_query_within_reference"
++    "test_tied_distances"
++    "test_with_same_parent_label_tester"
++  ];
+ 
+   meta = {
+     description = "Metric learning library for PyTorch";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1044855bc635..6a2f27624940 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12779,7 +12779,9 @@ self: super: with self; {
+ 
+   pytorch-lightning = callPackage ../development/python-modules/pytorch-lightning { };
+ 
+-  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
++  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning {
++    inherit (pkgs.config) cudaSupport;
++  };
+ 
+   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
  

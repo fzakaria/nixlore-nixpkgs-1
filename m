@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-inspect: init at 0.1.0
-Date: Fri, 12 Apr 2024 08:51:57 +0000
-Message-ID: <303512.merged.1712911917@nixpkgs.nixlore.dev>
-In-Reply-To: <303512@nixpkgs.nixlore.dev>
-References: <303512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] searxng: unstable-2023-10-31 -> 0-unstable-2024-03-08
+Date: Fri, 12 Apr 2024 08:53:36 +0000
+Message-ID: <303481.c2051324130@nixpkgs.nixlore.dev>
+In-Reply-To: <303481@nixpkgs.nixlore.dev>
+References: <303481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303512
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303481#issuecomment-2051324130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 044191fb36084f433ac128b925e1253244adac6b.
+cherry-picked the test fix into #301920

@@ -1,32 +1,37 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] qt6.qtmultimedia: gate elfutils on package availability rather than isLinux
-Date: Fri, 12 Apr 2024 05:22:19 +0000
-Message-ID: <303527.patch.b80a7bb5a648@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] opencpn: gate elfutils on package availability rather than isLinux
+Date: Fri, 12 Apr 2024 05:22:20 +0000
+Message-ID: <303527.patch.61815c17d97e@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/b80a7bb5a648c5ae34bdad44a86017c9c470049b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/61815c17d97ec71597a44aa50ed7f584bb85b90f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtmultimedia.nix | 3 ++-
+ pkgs/applications/misc/opencpn/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-index 974f8f98bdc0..4045a55f6d6e 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-@@ -30,7 +30,8 @@ qtModule {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ ffmpeg_6 ]
-     ++ lib.optionals (!stdenv.hostPlatform.isMinGW) [ libunwind orc ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [ libpulseaudio elfutils alsa-lib wayland libXrandr libva ];
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ libpulseaudio alsa-lib wayland libXrandr libva ]
-+    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [ elfutils ];
-   propagatedBuildInputs = [ qtbase qtdeclarative qtsvg qtshadertools ]
-     ++ lib.optionals (!stdenv.hostPlatform.isMinGW) [ qtquick3d ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
+diff --git a/pkgs/applications/misc/opencpn/default.nix b/pkgs/applications/misc/opencpn/default.nix
+index 89d656798008..52cf30b1ffba 100644
+--- a/pkgs/applications/misc/opencpn/default.nix
++++ b/pkgs/applications/misc/opencpn/default.nix
+@@ -108,12 +108,13 @@ stdenv.mkDerivation (finalAttrs: {
+     wxGTK32
+   ] ++ lib.optionals stdenv.isLinux [
+     alsa-utils
+-    elfutils
+     libselinux
+     libsepol
+     util-linux
+     xorg.libXdmcp
+     xorg.libXtst
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
++    elfutils
+   ] ++ lib.optionals stdenv.isDarwin [
+     lame
+   ];

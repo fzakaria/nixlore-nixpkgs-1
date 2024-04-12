@@ -1,166 +1,172 @@
 From: "Someone Serge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] imgui: configure with vcpkgs' cmake rules
-Date: Fri, 12 Apr 2024 19:09:16 +0000
-Message-ID: <303682.patch.5a522b707316@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] imgui: add a test for the cmake rules
+Date: Fri, 12 Apr 2024 19:09:17 +0000
+Message-ID: <303682.patch.8983234b564a@nixpkgs.nixlore.dev>
 In-Reply-To: <303682@nixpkgs.nixlore.dev>
 References: <303682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/5a522b707316d3172c50da92c7c91894411ccea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/8983234b564a21202000daec757efa8fcd3b54c0
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imgui/default.nix | 123 +++++++++++++++++--
- 1 file changed, 113 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/imgui/default.nix  |  4 +
+ .../libraries/imgui/demo/CMakeLists.txt       | 11 +++
+ .../libraries/imgui/demo/default.nix          | 19 +++++
+ pkgs/development/libraries/imgui/demo/demo.cc | 85 +++++++++++++++++++
+ 4 files changed, 119 insertions(+)
+ create mode 100644 pkgs/development/libraries/imgui/demo/CMakeLists.txt
+ create mode 100644 pkgs/development/libraries/imgui/demo/default.nix
+ create mode 100644 pkgs/development/libraries/imgui/demo/demo.cc
 
 diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
-index 8ea1a79a1a66..bfa049d6144c 100644
+index bfa049d6144c..3034eb321c32 100644
 --- a/pkgs/development/libraries/imgui/default.nix
 +++ b/pkgs/development/libraries/imgui/default.nix
-@@ -1,8 +1,67 @@
--{ stdenv, lib, fetchFromGitHub }:
-+{
-+  stdenv,
-+  lib,
-+  applyPatches,
-+  callPackage,
-+  cmake,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  darwin,
-+  glfw,
-+  libGL,
-+  SDL2,
-+  vcpkg,
-+  vulkan-headers,
-+  vulkan-loader,
-+
-+  # The intent is to mirror vcpkg's flags[^1],
-+  # but we only actually support Linux and glfw3 until someone contributes the rest
-+  # [^1]: https://github.com/microsoft/vcpkg/blob/095ee06e7f60dceef7d713e3f8b1c2eb10d650d7/ports/imgui/CMakeLists.txt#L33-L108
-+  IMGUI_BUILD_ALLEGRO5_BINDING ? false,
-+  IMGUI_BUILD_ANDROID_BINDING ? stdenv.hostPlatform.isAndroid,
-+  IMGUI_BUILD_DX9_BINDING ? false,
-+  IMGUI_BUILD_DX10_BINDING ? false,
-+  IMGUI_BUILD_DX11_BINDING ? false,
-+  IMGUI_BUILD_DX12_BINDING ? false,
-+  IMGUI_BUILD_GLFW_BINDING ? !stdenv.isDarwin,
-+  IMGUI_BUILD_GLUT_BINDING ? false,
-+  IMGUI_BUILD_METAL_BINDING ? stdenv.isDarwin,
-+  IMGUI_BUILD_OPENGL2_BINDING ? false,
-+  IMGUI_BUILD_OPENGL3_BINDING ?
-+    IMGUI_BUILD_SDL2_BINDING || IMGUI_BUILD_GLFW_BINDING || IMGUI_BUILD_GLUT_BINDING,
-+  IMGUI_BUILD_OSX_BINDING ? stdenv.isDarwin,
-+  IMGUI_BUILD_SDL2_BINDING ?
-+    !IMGUI_BUILD_GLFW_BINDING && !stdenv.isDarwin,
-+  IMGUI_BUILD_SDL2_RENDERER_BINDING ? IMGUI_BUILD_SDL2_BINDING,
-+  IMGUI_BUILD_VULKAN_BINDING ? false,
-+  IMGUI_BUILD_WIN32_BINDING ? false,
-+  IMGUI_FREETYPE ? false,
-+  IMGUI_FREETYPE_LUNASVG ? false,
-+  IMGUI_USE_WCHAR32 ? false,
-+}@args:
-+
-+let
-+  vcpkgSource = applyPatches {
-+    inherit (vcpkg) src;
-+    patches = [
-+      # Install imgui into split outputs:
-+      (fetchpatch {
-+        url = "https://github.com/microsoft/vcpkg/commit/e91750f08383112e8850f209e55ed2f960181fa6.patch";
-+        hash = "sha256-T+DN42PRl2gWGM8zJb9wZEsDl7+XNT6CFypNX3lBHNc=";
-+      })
-+    ];
+@@ -114,6 +114,10 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "IMGUI_USE_WCHAR32" IMGUI_USE_WCHAR32)
+   ];
+ 
++  passthru.tests = {
++    demo = callPackage ./demo { };
 +  };
-+in
- 
- stdenv.mkDerivation rec {
-   pname = "imgui";
-   version = "1.90.6";
-+  outputs = [
-+    # Note: no "dev" because vcpkg installs include/ and imgui-config.cmake
-+    # into different prefixes but expects the merged layout at import time
-+    "out"
-+    "lib"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "ocornut";
-@@ -11,21 +70,65 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-FSob6FPfg0tF0n72twA5/moLvEaB251BPkIDJUXhYbg=";
-   };
- 
--  dontBuild = true;
-+  cmakeRules = "${vcpkgSource}/ports/imgui";
-+  postPatch = ''
-+    cp "$cmakeRules"/{CMakeLists.txt,*.cmake.in} ./
-+  '';
- 
--  installPhase = ''
--    mkdir -p $out/include/imgui
-+  nativeBuildInputs = [ cmake ];
- 
--    cp *.h $out/include/imgui
--    cp *.cpp $out/include/imgui
--    cp -a backends $out/include/imgui/
--    cp -a misc $out/include/imgui/
--  '';
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.apple_sdk.frameworks.ApplicationServices
-+  ];
 +
-+  propagatedBuildInputs =
-+    lib.optionals (IMGUI_BUILD_OPENGL2_BINDING || IMGUI_BUILD_OPENGL3_BINDING) [ libGL ]
-+    ++ lib.optionals IMGUI_BUILD_GLFW_BINDING [ glfw ]
-+    ++ lib.optionals IMGUI_BUILD_SDL2_BINDING [ SDL2 ]
-+    ++ lib.optionals IMGUI_BUILD_VULKAN_BINDING [
-+      vulkan-headers
-+      vulkan-loader
-+    ]
-+    ++ lib.optionals IMGUI_BUILD_METAL_BINDING [ darwin.apple_sdk.frameworks.Metal ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "IMGUI_BUILD_GLFW_BINDING" IMGUI_BUILD_GLFW_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_ALLEGRO5_BINDING" IMGUI_BUILD_ALLEGRO5_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_ANDROID_BINDING" IMGUI_BUILD_ANDROID_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_DX9_BINDING" IMGUI_BUILD_DX9_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_DX10_BINDING" IMGUI_BUILD_DX10_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_DX11_BINDING" IMGUI_BUILD_DX11_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_DX12_BINDING" IMGUI_BUILD_DX12_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_GLFW_BINDING" IMGUI_BUILD_GLFW_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_GLUT_BINDING" IMGUI_BUILD_GLUT_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_METAL_BINDING" IMGUI_BUILD_METAL_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_OPENGL2_BINDING" IMGUI_BUILD_OPENGL2_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_OPENGL3_BINDING" IMGUI_BUILD_OPENGL3_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_OSX_BINDING" IMGUI_BUILD_OSX_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_SDL2_BINDING" IMGUI_BUILD_SDL2_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_SDL2_RENDERER_BINDING" IMGUI_BUILD_SDL2_RENDERER_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_VULKAN_BINDING" IMGUI_BUILD_VULKAN_BINDING)
-+    (lib.cmakeBool "IMGUI_BUILD_WIN32_BINDING" IMGUI_BUILD_WIN32_BINDING)
-+    (lib.cmakeBool "IMGUI_FREETYPE" IMGUI_FREETYPE)
-+    (lib.cmakeBool "IMGUI_FREETYPE_LUNASVG" IMGUI_FREETYPE_LUNASVG)
-+    (lib.cmakeBool "IMGUI_USE_WCHAR32" IMGUI_USE_WCHAR32)
-+  ];
- 
    meta = with lib; {
-+    # These flags haven't been tested:
-+    broken =
-+      IMGUI_FREETYPE
-+      || IMGUI_FREETYPE_LUNASVG
-+      || IMGUI_BUILD_DX9_BINDING
-+      || IMGUI_BUILD_DX10_BINDING
-+      || IMGUI_BUILD_DX11_BINDING
-+      || IMGUI_BUILD_DX12_BINDING
-+      || IMGUI_BUILD_WIN32_BINDING
-+      || IMGUI_BUILD_ALLEGRO5_BINDING
-+      || IMGUI_BUILD_ANDROID_BINDING;
-     description = "Bloat-free Graphical User interface for C++ with minimal dependencies";
-     homepage = "https://github.com/ocornut/imgui";
--    license = licenses.mit;
-+    license = licenses.mit; # vcpkg licensed as MIT too
-     maintainers = with maintainers; [ wolfangaukang ];
-     platforms = platforms.all;
-   };
+     # These flags haven't been tested:
+     broken =
+diff --git a/pkgs/development/libraries/imgui/demo/CMakeLists.txt b/pkgs/development/libraries/imgui/demo/CMakeLists.txt
+new file mode 100644
+index 000000000000..53f48c3c72d5
+--- /dev/null
++++ b/pkgs/development/libraries/imgui/demo/CMakeLists.txt
+@@ -0,0 +1,11 @@
++project(ImguiDemo LANGUAGES CXX)
++cmake_minimum_required(VERSION 3.20)
++
++add_executable(demo ./demo.cc)
++
++find_package(imgui REQUIRED)
++find_package(glfw3 REQUIRED)
++find_package(OpenGL REQUIRED)
++target_link_libraries(demo PRIVATE imgui glfw OpenGL::GL)
++
++install(TARGETS demo RUNTIME DESTINATION bin)
+diff --git a/pkgs/development/libraries/imgui/demo/default.nix b/pkgs/development/libraries/imgui/demo/default.nix
+new file mode 100644
+index 000000000000..cc55dddc2174
+--- /dev/null
++++ b/pkgs/development/libraries/imgui/demo/default.nix
+@@ -0,0 +1,19 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  imgui,
++  glew,
++}:
++
++stdenv.mkDerivation {
++  pname = "${imgui.pname}-demo";
++  inherit (imgui) version;
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ (imgui.override { IMGUI_BUILD_GLFW_BINDING = true; }) ];
++
++  src = ./.;
++
++  meta.mainProgram = "demo";
++}
+diff --git a/pkgs/development/libraries/imgui/demo/demo.cc b/pkgs/development/libraries/imgui/demo/demo.cc
+new file mode 100644
+index 000000000000..eaf21a273cc5
+--- /dev/null
++++ b/pkgs/development/libraries/imgui/demo/demo.cc
+@@ -0,0 +1,85 @@
++#include <GLFW/glfw3.h>
++#include <cstdlib>
++#include <iostream>
++
++#include <imgui.h>
++#include <imgui_impl_glfw.h>
++#include <imgui_impl_opengl3.h>
++
++template <typename T> class Finally {
++private:
++  T f;
++
++public:
++  Finally(T f) : f(std::move(f)) {}
++  virtual ~Finally() { f(); }
++
++  Finally(Finally &) = delete;
++  Finally(Finally &&) = delete;
++};
++
++template <typename T> void abort(const T &msg) {
++  std::cerr << msg << std::endl;
++  std::abort();
++}
++
++void glfwPrintAbort(int error, const char *msg) { abort(msg); }
++
++int main(int argc, char *argv[]) {
++  glfwSetErrorCallback(glfwPrintAbort);
++  if (!glfwInit()) {
++    abort("glfwInit() failed");
++  }
++  Finally delGlfw([]() { glfwTerminate(); });
++
++  glfwWindowHint(GLFW_RESIZABLE, GL_TRUE);
++  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
++  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
++  glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
++  glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
++
++  const auto width = 768;
++  const auto height = 512;
++  const char title[] = "imgui demo";
++  GLFWwindow *window = glfwCreateWindow(width, height, title, nullptr, nullptr);
++  Finally delWindow([&]() { glfwDestroyWindow(window); });
++  glfwMakeContextCurrent(window);
++
++  IMGUI_CHECKVERSION();
++  ImGui::CreateContext();
++  ImGui_ImplGlfw_InitForOpenGL(window, true);
++  ImGui_ImplOpenGL3_Init("#version 150");
++  ImGui::StyleColorsDark();
++
++  Finally delImgui([]() {
++    ImGui_ImplOpenGL3_Shutdown();
++    ImGui_ImplGlfw_Shutdown();
++    ImGui::DestroyContext();
++  });
++
++  while (!glfwWindowShouldClose(window)) {
++
++    glfwPollEvents();
++    glClearColor(.45f, .55f, .6f, 1.0f);
++    glClear(GL_COLOR_BUFFER_BIT);
++
++    Finally endGlfwFrame([&window]() {
++      int dispWidth, dispHeight;
++      glfwGetFramebufferSize(window, &dispWidth, &dispHeight);
++      glViewport(0, 0, dispWidth, dispHeight);
++      glfwSwapBuffers(window);
++    });
++
++    ImGui_ImplOpenGL3_NewFrame();
++    ImGui_ImplGlfw_NewFrame();
++    ImGui::NewFrame();
++    Finally endFrame([]() {
++      ImGui::Render();
++      ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
++    });
++
++    if (ImGui::Begin("A window", nullptr)) {
++    }
++    ImGui::End();
++  }
++}

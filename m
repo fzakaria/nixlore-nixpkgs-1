@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma6 seems to implicitly include ibus
-Date: Fri, 12 Apr 2024 11:32:14 +0000
-Message-ID: <303593.c2051584579@nixpkgs.nixlore.dev>
-In-Reply-To: <303593@nixpkgs.nixlore.dev>
-References: <303593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.landmarks{,-ppx}: init at 1.4
+Date: Fri, 12 Apr 2024 11:37:25 +0000
+Message-ID: <303559.c2051591936@nixpkgs.nixlore.dev>
+In-Reply-To: <303559@nixpkgs.nixlore.dev>
+References: <303559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303593#issuecomment-2051584579
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303559#issuecomment-2051591936
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because it's a dependency. What is the actual problem?
+Thanks for your contribution. There are a few parts of the `landmarks-ppx` package that could be shared with the `landmarks` one. For inspiration, see for instance [`ocf-ppx`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ocaml-modules/ocf/ppx.nix).

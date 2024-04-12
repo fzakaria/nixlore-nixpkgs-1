@@ -1,39 +1,82 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] yt-dlp: 2024.7.1 -> 2024.7.2
-Date: Fri, 12 Apr 2024 21:42:44 +0000
-Message-ID: <303718.patch.c9cb38e8d8f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] lxd-unwrapped-lts: fetch from github and fix updater
+Date: Fri, 12 Apr 2024 21:42:45 +0000
+Message-ID: <303718.patch.4a5c1f0c19bd@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/c9cb38e8d8f401e367caf0ef7d651c9dfa8a383d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/4a5c1f0c19bd9b4baa7b3387fbf51df6444d3415
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.7.2
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lx/lxd-unwrapped-lts/package.nix | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 151e9c575185..ef14e8e11eab 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.7.1";
-+  version = "2024.7.2";
-   pyproject = true;
+diff --git a/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix b/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
+index 41b20f486068..7f287be087c6 100644
+--- a/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
++++ b/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
+@@ -4,7 +4,7 @@
+   pkg-config,
+   lxc,
+   buildGo122Module,
+-  fetchurl,
++  fetchFromGitHub,
+   acl,
+   libcap,
+   dqlite,
+@@ -13,8 +13,7 @@
+   udev,
+   installShellFiles,
+   nixosTests,
+-  gitUpdater,
+-  callPackage,
++  nix-update-script,
+ }:
  
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-6wAZR0/95peTeMB1VfoBFzz1W96QsXKgGBtXFnk6rvI=";
-+    hash = "sha256-KwyGtXnUoETq88SwDj17JNgubiaGn6EcKI6kOVs4f0E=";
+ buildGo122Module rec {
+@@ -22,12 +21,14 @@ buildGo122Module rec {
+   # major/minor are used in updateScript to pin to LTS
+   version = "5.21.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
+-    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
++  src = fetchFromGitHub {
++    owner = "canonical";
++    repo = "lxd";
++    rev = "refs/tags/lxd-${version}";
++    hash = "sha256-PqYlFnyEzdkGZhZwuDhWjPLIH5Ee5qUaVePTheMO/ls=";
    };
  
-   build-system = [
+-  vendorHash = null;
++  vendorHash = "sha256-E+707xNqOMd46n+FU4m6AKt33ZklfiAM5SeA4kZBUxw=";
+ 
+   postPatch = ''
+     substituteInPlace shared/usbid/load.go \
+@@ -87,11 +88,16 @@ buildGo122Module rec {
+     installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
+   '';
+ 
+-  passthru.tests.lxd = nixosTests.lxd;
+-  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
+-  passthru.updateScript = gitUpdater {
+-    url = "https://github.com/canonical/lxd.git";
+-    rev-prefix = "lxd-5.21";
++  passthru = {
++    tests.lxd = nixosTests.lxd;
++    tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "lxd-(5.21.*)"
++      ];
++    };
+   };
+ 
+   meta = with lib; {

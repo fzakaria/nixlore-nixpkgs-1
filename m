@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.7.1 -> 1.8.1
-Date: Fri, 12 Apr 2024 00:07:21 +0000
-Message-ID: <303474.merged.1712880441@nixpkgs.nixlore.dev>
-In-Reply-To: <303474@nixpkgs.nixlore.dev>
-References: <303474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: unstable-2023-10-11 -> unstable-2024-04-10
+Date: Fri, 12 Apr 2024 00:11:40 +0000
+Message-ID: <303277.merged.1712880700@nixpkgs.nixlore.dev>
+In-Reply-To: <303277@nixpkgs.nixlore.dev>
+References: <303277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303474
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303277
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 774b9e99c3f7014716d0671a4d97b705e0305c6d.
+Merged into master as d9110b97053f3fd502ea0af486aaa508cd567df1.

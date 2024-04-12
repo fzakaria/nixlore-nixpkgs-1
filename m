@@ -1,94 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] marwaita-icons: init at 5.0
-Date: Fri, 12 Apr 2024 21:41:21 +0000
-Message-ID: <303718.patch.a317b8689e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] yazi: add eljamm as maintainer
+Date: Fri, 12 Apr 2024 21:41:22 +0000
+Message-ID: <303718.patch.6b1b9f71661e@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/a317b8689e48249507f97dfcdff0fcf6a0478759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/6b1b9f71661e4679610ca1e0976faa3827369791
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marwaita-icons/package.nix | 53 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ma/marwaita-icons/package.nix
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/marwaita-icons/package.nix b/pkgs/by-name/ma/marwaita-icons/package.nix
-new file mode 100644
-index 000000000000..022e56b834e5
---- /dev/null
-+++ b/pkgs/by-name/ma/marwaita-icons/package.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gtk3
-+, breeze-icons
-+, hicolor-icon-theme
-+, pantheon
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "marwaita-icons";
-+  version = "5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "darkomarko42";
-+    repo = "marwaita-icons";
-+    rev = version;
-+    hash = "sha256-6NFCXj80VAoFX+i4By5IpbtJC4qL+sAzlLHUJjTQ/sI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gtk3
-+  ];
-+
-+  propagatedBuildInputs = [
-+    breeze-icons
-+    hicolor-icon-theme
-+    pantheon.elementary-icon-theme
-+  ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons
-+    cp -a Marwaita* $out/share/icons
-+
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache "$theme"
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Icon pack for linux";
-+    homepage = "https://github.com/darkomarko42/Marwaita-Icons";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ef49f68e439..3e3aa238a869 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28589,6 +28589,10 @@ with pkgs;
- 
-   marwaita = callPackage ../data/themes/marwaita { };
- 
-+  marwaita-icons = callPackage ../by-name/ma/marwaita-icons/package.nix {
-+    inherit (kdePackages) breeze-icons;
-+  };
-+
-   marwaita-manjaro = callPackage ../data/themes/marwaita-manjaro { };
- 
-   marwaita-peppermint = callPackage ../data/themes/marwaita-peppermint { };
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 77a9b9ad8b5b..7f536d92674c 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
+     homepage = "https://github.com/sxyazi/yazi";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ xyenon matthiasbeyer linsui ];
++    maintainers = with lib.maintainers; [ xyenon matthiasbeyer linsui eljamm ];
+     mainProgram = "yazi";
+   };
+ }

@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.trytond: 7.0.8 -> 7.0.9
-Date: Fri, 12 Apr 2024 18:55:44 +0000
-Message-ID: <302313.merged.1712948144@nixpkgs.nixlore.dev>
-In-Reply-To: <302313@nixpkgs.nixlore.dev>
-References: <302313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lshw-gui: init at 02.20
+Date: Fri, 12 Apr 2024 19:17:37 +0000
+Message-ID: <302060.r1998275184@nixpkgs.nixlore.dev>
+In-Reply-To: <302060@nixpkgs.nixlore.dev>
+References: <302060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302313
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302060#pullrequestreview-1998275184
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7e0af63145a8138785ae2479d1480ccfb3a8c8.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

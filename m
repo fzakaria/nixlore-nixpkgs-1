@@ -1,23 +1,23 @@
-From: "Hjdskes" <Hjdskes@users.noreply.github.com>
+From: "jcouyang" <jcouyang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
-Date: Fri, 12 Apr 2024 07:25:26 +0000
-Message-ID: <303417.rc1562140597@nixpkgs.nixlore.dev>
-In-Reply-To: <303417.rc1561837754@nixpkgs.nixlore.dev>
-References: <303417@nixpkgs.nixlore.dev> <303417.rc1561837754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] synology-drive-client: 3.4.0-15724 -> 3.5.0-16084
+Date: Fri, 12 Apr 2024 07:26:38 +0000
+Message-ID: <303511.rc1562141967@nixpkgs.nixlore.dev>
+In-Reply-To: <303511.patch.d2bc1006a686@nixpkgs.nixlore.dev>
+References: <303511@nixpkgs.nixlore.dev> <303511.patch.d2bc1006a686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1562140597
-X-GitHub-Login: Hjdskes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303511#discussion_r1562141967
+X-GitHub-Login: jcouyang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -9,12 +9,12 @@ let
->      homepage = "https://bitwarden.com";
->      description = "A secure and free password manager for all of your devices";
->      license = licenses.gpl3;
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = [ "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+> diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+> @@ -30,7 +30,7 @@ let
+>  
+>      src = fetchurl {
+>        url = "${baseUrl}/${version}/Ubuntu/Installer/synology-drive-client-${buildNumber}.x86_64.deb";
+> -      sha256 = "sha256-Zf6JMghXy8ODbR4MhVSPmD4QDu003MTc7YNfbiRVRoY=";
+> +      sha256 = "sha256-Spl6DC+wf+JaXjwH2ecraySo1VtA+EiI3/TWw9UOSA8=";
 
-I'm not sure what you mean, but if it helps: the Spotify package does this.
+Should sha for mac version also be updated?

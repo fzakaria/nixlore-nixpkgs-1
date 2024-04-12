@@ -1,19 +1,39 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.6.1, build from source
-Date: Fri, 12 Apr 2024 21:09:57 +0000
-Message-ID: <303638.c2052536577@nixpkgs.nixlore.dev>
-In-Reply-To: <303638@nixpkgs.nixlore.dev>
-References: <303638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fontbakery: 0.11.2 -> 0.12.2
+Date: Fri, 12 Apr 2024 21:10:01 +0000
+Message-ID: <303622.c2052536629@nixpkgs.nixlore.dev>
+In-Reply-To: <303622@nixpkgs.nixlore.dev>
+References: <303622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303638#issuecomment-2052536577
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303622#issuecomment-2052536629
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lunik1 First of all, thank you for having provided your [NUR feishin package](https://github.com/lunik1/nur-packages/tree/master/pkgs/feishin-appimage) (which I noticed just now is marked as `x86_64-linux` only :stuck_out_tongue:) to the community; I never got to use it because I focused on getting this to work out of stubbornness, but it was nice there was/is an alternative. (It's actually how I found out about NUR in the first place!)
+Looks like the update itself is okay, all the package unit tests are passing. `passthru.tests` is failing because of some changes in the command-line interface.
 
-Thank you so much for having tested this package on `darwin`; as I mentioned on the PR description, I couldn't test it on `darwin`, so I apologize for having broken it. I'll probably need to get a VM with MacOS working for testing this.
+The `check-ufo-sources` subcommand got renamed to `check-ufo`. And the `--list-subcommands` option no longer exists (not sure if this change was intentional upstream, or a bug). We can fix this in the test script:
 
-A quick `NixOS/nixpkgs` search based on "corrupted Electron dist" (from your logs) lead me to [this issue/comment](https://github.com/NixOS/nixpkgs/pull/224319#issuecomment-1493303894), which seems to point in the right direction.
+```diff
+diff --git a/pkgs/development/python-modules/fontbakery/tests.nix b/pkgs/development/python-modules/fontbakery/tests.nix
+index 4725b1fee3e3..d968d6ec056d 100644
+--- a/pkgs/development/python-modules/fontbakery/tests.nix
++++ b/pkgs/development/python-modules/fontbakery/tests.nix
+@@ -10,13 +10,10 @@ runCommand "${pname}-tests" { meta.timeout = 5; } ''
+   # Check the version matches what we packaged.
+   ${fontbakery}/bin/fontbakery --version | grep -q "${version}"
+
+-  # Can it list its own subcommands?
+-  ${fontbakery}/bin/fontbakery --list-subcommands >>$out
+-
+   # Unpack src to get some test fonts.
+   tar -xzf ${src} --strip-components=1 ${pname}-${version}/data/test
+
+   # Run some font checks.
+-  ${fontbakery}/bin/fontbakery check-ufo-sources --no-progress --no-colors data/test/test.ufo >>$out
++  ${fontbakery}/bin/fontbakery check-ufo --no-progress --no-colors data/test/test.ufo >>$out
+   # TODO add more
+ ''
+```

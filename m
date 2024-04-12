@@ -1,39 +1,110 @@
-From: "abysssol" <abysssol@pm.me>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] ollama: 0.1.47 -> 0.1.48
-Date: Fri, 12 Apr 2024 21:42:20 +0000
-Message-ID: <303718.patch.3b6706a79370@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] spades: 3.15.5 -> 4.0.0
+Date: Fri, 12 Apr 2024 21:42:21 +0000
+Message-ID: <303718.patch.6dd9010e2170@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/3b6706a793707456dc8b2a1aeedfe9898e2952fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/6dd9010e2170fd59721fa8dd521847738876355e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/ollama/ollama/releases/tag/v0.1.48
+Release: https://github.com/ablab/spades/releases/tag/v4.0.0
 ---
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sp/spades/package.nix | 52 +++++++++++++++++++++++-------
+ 1 file changed, 40 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 2b5e3a8540bf..3fb84c069583 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -32,13 +32,13 @@
- let
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.1.47";
-+  version = "0.1.48";
+diff --git a/pkgs/by-name/sp/spades/package.nix b/pkgs/by-name/sp/spades/package.nix
+index 9a60ee499a64..74b23059cf7b 100644
+--- a/pkgs/by-name/sp/spades/package.nix
++++ b/pkgs/by-name/sp/spades/package.nix
+@@ -1,46 +1,74 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
+-  zlib,
+   bzip2,
+   cmake,
++  fetchFromGitHub,
++  fetchpatch,
++  ncurses,
+   python3,
++  readline,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     rev = "v${version}";
--    hash = "sha256-gxai2ORHABchnmdzjr9oYzk9p21qQjSIxrKt5k356i4=";
-+    hash = "sha256-rMStHUFC88TXIH/1c9bCOU0csnEZHOhWKBlLKarmCmE=";
-     fetchSubmodules = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spades";
+-  version = "3.15.5";
++  version = "4.0.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/ablab/spades/releases/download/v${finalAttrs.version}/SPAdes-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-FVw2QNVx8uexmgUDHR/Q0ZvYLfeF04hw+5O9JBsSu/o=";
++  src = fetchFromGitHub {
++    owner = "ablab";
++    repo = "spades";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-k2+ddJIgGE41KGZODovU9VdurbWerEtdqNrFDwyuFjo=";
    };
+-  sourceRoot = "SPAdes-${finalAttrs.version}/src";
  
+-  env.CXXFLAGS = toString [
+-    # GCC 13: error: 'uint32_t' does not name a type
+-    "-include cstdint"
++  sourceRoot = "source/src";
++
++  patches = [
++    # https://github.com/ablab/spades/pull/1314
++    (fetchpatch {
++      name = "copytree.patch";
++      url = "https://github.com/ablab/spades/commit/af1f756a46c5da669897b841d4f753af1eaa9588.patch";
++      hash = "sha256-tkT7hb0TqsbLkcTs9u43nzvV8bVdh3G9VKYqFFLrQv8=";
++      stripLen = 3;
++      extraPrefix = "projects/";
++    })
++  ];
++
++  cmakeFlags = [
++    "-DZLIB_ENABLE_TESTS=OFF"
++    "-DSPADES_BUILD_INTERNAL=OFF"
+   ];
+ 
++  preConfigure = ''
++    # The CMakeListsInternal.txt file should be empty in the release tarball
++    echo "" > CMakeListsInternal.txt
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    zlib
+     bzip2
++    ncurses
+     python3
++    readline
+   ];
+ 
+   doCheck = true;
+ 
++  strictDeps = true;
++
+   meta = {
+     description = "St. Petersburg genome assembler, a toolkit for assembling and analyzing sequencing data";
+-    license = lib.licenses.gpl2Only;
++    changelog = "https://github.com/ablab/spades/blob/${finalAttrs.version}/changelog.md";
++    downloadPage = "https://github.com/ablab/spades";
+     homepage = "http://ablab.github.io/spades";
++    license = lib.licenses.gpl2Only;
+     platforms = [
++      "aarch64-linux"
+       "x86_64-linux"
+       "x86_64-darwin"
+     ];
+     maintainers = with lib.maintainers; [ bzizou ];
++    broken = stdenv.hostPlatform.isMusl;
+   };
+ })

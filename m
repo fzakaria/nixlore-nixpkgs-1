@@ -1,18 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "zefrof" <zefrof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Thu, 11 Apr 2024 14:57:12 +0000
-Message-ID: <286134.c2049890373@nixpkgs.nixlore.dev>
-In-Reply-To: <286134@nixpkgs.nixlore.dev>
-References: <286134@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-web: how to customize config.json?
+Date: Fri, 12 Apr 2024 02:14:39 +0000
+Message-ID: <286503.c2050843946@nixpkgs.nixlore.dev>
+In-Reply-To: <286503@nixpkgs.nixlore.dev>
+References: <286503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#issuecomment-2049890373
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286503#issuecomment-2050843946
+X-GitHub-Login: zefrof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to, but there's still at least one problem. The source-built sdk only has packages for the target rid, and we currently do fetch-deps by restoring for all possible rids, so you end up with a bunch of stuff in deps.nix that wouldn't be there with the binary sdk. I should probably make an issue to discuss this and possible solutions.
+I'm not sure if this is the best place to mention this, but it seemed more relevant here than in a new issue.
 
-Given that the source-built distribution *should* be able to cross-build, I believe we should find a way to add to it the packages for other RIDs.
-Is it a matter of building it for 4 different RIDs or are these the bootstrap pre-built CentOS packages?
+Something that I feel isn't handled well by overriding is Add-ons. Some add-ons, such as [this one](https://github.com/jumoog/intro-skipper), dynamically inject code into the web files. For example the linked intro skipper add-on injects at least one `script` tag into `index.html`. Overriding `index.html` seems like bad practice to me since _what's_ injected _where_ could change.
+
+Guess I could override the output of the `jellyfin-web` package, but as mentioned by @nu-nu-ko above that feels messy. Open to suggestions if anyone has ideas.

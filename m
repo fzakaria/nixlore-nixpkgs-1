@@ -1,19 +1,22 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: 0.28.1 -> 0.28.2
-Date: Fri, 12 Apr 2024 04:29:07 +0000
-Message-ID: <303523.r1995848526@nixpkgs.nixlore.dev>
-In-Reply-To: <303523@nixpkgs.nixlore.dev>
-References: <303523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
+Date: Fri, 12 Apr 2024 04:32:29 +0000
+Message-ID: <303521.rc1562000468@nixpkgs.nixlore.dev>
+In-Reply-To: <303521.patch.2941e519667a@nixpkgs.nixlore.dev>
+References: <303521@nixpkgs.nixlore.dev> <303521.patch.2941e519667a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303523#pullrequestreview-1995848526
-X-GitHub-Login: sudosubin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1562000468
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -135,10 +128,23 @@ in stdenv.mkDerivation (rec {
+>      substituteInPlace unittests/IR/CMakeLists.txt \
+>        --replace "PassBuilderCallbacksTest.cpp" ""
+>      rm unittests/IR/PassBuilderCallbacksTest.cpp
+> +  '' + (lib.optionalString (lib.versionAtLeast release_version "13") ''
 
-Thanks.
-
-Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
+As far as I know, you don't need the extra set of parens here (or below)

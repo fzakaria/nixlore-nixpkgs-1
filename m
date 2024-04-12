@@ -1,19 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/test-driver: Add Junit XML report creation
-Date: Fri, 12 Apr 2024 12:58:34 +0000
-Message-ID: <301772.c2051714830@nixpkgs.nixlore.dev>
-In-Reply-To: <301772@nixpkgs.nixlore.dev>
-References: <301772@nixpkgs.nixlore.dev>
+Subject: Re: Specifying `projectFile` as a path rather than string for `buildDotnetModule` causes duplicate assembly attributes error on build
+Date: Fri, 12 Apr 2024 13:47:27 +0000
+Message-ID: <301735.c2051797619@nixpkgs.nixlore.dev>
+In-Reply-To: <301735@nixpkgs.nixlore.dev>
+References: <301735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301772#issuecomment-2051714830
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301735#issuecomment-2051797619
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a great improvement. I'd love to see one last change: 
-
-`AbstractLogger` that is subclassed by `TerminalLogger`, `XMLLogger`, and `JUnitXMLLogger`, does not have to have the same interface as `CompositeLogger`. If `AbstractLogger` implementations keep implementing the *bare minimum* of functionality (e.g. only `nested` but not `subtest`), we can enrich the CompositeLogger with all the extra non-atomic functionality to build on top of the abstract core functionality and end up with less duplicate logic.
-
-Can you please do that?
+Adding a check and giving a meaningful error would be the best approach here. It'd improve UX without having to do any drastic changes

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pineapple-pictures: 0.7.3 -> 0.7.4
-Date: Fri, 12 Apr 2024 16:57:16 +0000
-Message-ID: <303661.patch.1b6555792933@nixpkgs.nixlore.dev>
-In-Reply-To: <303661@nixpkgs.nixlore.dev>
-References: <303661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librum: 0.12.1 -> 0.12.2
+Date: Fri, 12 Apr 2024 16:58:52 +0000
+Message-ID: <303564.c2052132029@nixpkgs.nixlore.dev>
+In-Reply-To: <303564@nixpkgs.nixlore.dev>
+References: <303564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303661/commits/1b6555792933d0340bb55376023c204aa7aacf4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303564#issuecomment-2052132029
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pineapple-pictures/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> change log [Librum-Reader/Librum@`v.0.12.2` (release)](https://github.com/Librum-Reader/Librum/releases/tag/v.0.12.2)
+> 
+> @Aleksanaa please consider adding Changelog and or Diff to commit message ( and PR )
+> 
+> something like [d19ef2a](https://github.com/NixOS/nixpkgs/commit/d19ef2a03c1f97af0c7d3b55f11933ad1c8f5346)
 
-diff --git a/pkgs/applications/graphics/pineapple-pictures/default.nix b/pkgs/applications/graphics/pineapple-pictures/default.nix
-index cb7e1310a066..86e85e0efad2 100644
---- a/pkgs/applications/graphics/pineapple-pictures/default.nix
-+++ b/pkgs/applications/graphics/pineapple-pictures/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pineapple-pictures";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "BLumia";
-     repo = "pineapple-pictures";
-     rev = finalAttrs.version;
--    hash = "sha256-UZVpyrUFf/uJNs2GHLYXpb81e7yzC8EFuoD+0Bzj6xQ=";
-+    hash = "sha256-aiQlcTID8mfrT4MEx4s5K+QmMHBlHOu2HfsValiH5qU=";
-   };
- 
-   nativeBuildInputs = [
+Okay. The CI has completed before commit message is edited.

@@ -1,44 +1,19 @@
-From: "hellwolf" <hellwolf@freehell.org>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hevm: fix ghc96 build
-Date: Fri, 12 Apr 2024 16:48:42 +0000
-Message-ID: <303658.patch.cccf2b33fe3b@nixpkgs.nixlore.dev>
-In-Reply-To: <303658@nixpkgs.nixlore.dev>
-References: <303658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librum: 0.12.1 -> 0.12.2
+Date: Fri, 12 Apr 2024 16:48:54 +0000
+Message-ID: <303564.c2052115031@nixpkgs.nixlore.dev>
+In-Reply-To: <303564@nixpkgs.nixlore.dev>
+References: <303564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303658/commits/cccf2b33fe3bd39d82ed90da0bc8b2da794a2916
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303564#issuecomment-2052115031
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix      | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Result of `nixpkgs-review pr 303564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9f973b6902cc..0c0b9cbc4c9b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2840,6 +2840,21 @@ self: super: {
-   # base <4.14
-   decimal-literals = doJailbreak super.decimal-literals;
- 
-+  # 2024-06-22: hevm ghc96 fixes
-+  hevm = lib.pipe super.hevm [
-+    (appendPatch (fetchpatch {
-+      url = "https://github.com/ethereum/hevm/compare/02c072f...hellwolf:hevm:c29d3a7.patch";
-+      hash = "sha256-cL26HD77vXsiKqo5G6PXgK0q19MUGMwaNium5x93CBI=";
-+    }))
-+    (overrideCabal (old: {
-+      postPatch = old.postPatch or "" + ''
-+        sed -i 's/^ *brick .*,/brick,/' hevm.cabal
-+        sed -i 's/^ *vty .*,/vty,/' hevm.cabal
-+      '';
-+    }))
-+    doJailbreak
-+  ];
-+
-   # multiple bounds too strict
-   snaplet-sqlite-simple = doJailbreak super.snaplet-sqlite-simple;
- 
+  1 package failed to build:
+
+- librum

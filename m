@@ -1,37 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python311Packages.libknot: 3.3.6 -> 3.3.7
-Date: Fri, 12 Apr 2024 21:42:33 +0000
-Message-ID: <303718.patch.54a1ded0be99@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] miriway: 0-unstable-2024-05-17 -> 0-unstable-2024-06-13
+Date: Fri, 12 Apr 2024 21:42:34 +0000
+Message-ID: <303718.patch.557f930b2520@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/54a1ded0be99c9cb41f34d13a6f42467e9a08fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/557f930b25203e7e40cfa9bf49cbcba626c072c4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libknot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/miriway/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
-index 60c282a1e59b..7800dbd0f6b5 100644
---- a/pkgs/development/python-modules/libknot/default.nix
-+++ b/pkgs/development/python-modules/libknot/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/applications/window-managers/miriway/default.nix b/pkgs/applications/window-managers/miriway/default.nix
+index a51f3838aa3a..6bbbf6100949 100644
+--- a/pkgs/applications/window-managers/miriway/default.nix
++++ b/pkgs/applications/window-managers/miriway/default.nix
+@@ -11,13 +11,13 @@
  
- buildPythonPackage rec {
-   pname = "libknot";
--  version = "3.3.6";
-+  version = "3.3.7";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miriway";
+-  version = "0-unstable-2024-05-17";
++  version = "0-unstable-2024-06-13";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-N96gdO5sezMyKt0QdX7ORg5DnEVSqb1j+WohvOHdYYU=";
-+    hash = "sha256-3t/YYP7Hnua3fZ4PPN59BcPKHWukygUlcBGfNPOjJAE=";
+   src = fetchFromGitHub {
+     owner = "Miriway";
+     repo = "Miriway";
+-    rev = "5be8f60326181b22e111f02918ae5778cf1a89b0";
+-    hash = "sha256-dHY0bfVfRpiBY5rPnhmu3aHXx1l9jQhXBtcBbej2JFk=";
++    rev = "2e88df729fb4961fa81dc9848291fe73c5657c03";
++    hash = "sha256-a5c48U+FaHns52/wQQxYQMSXjjqGzaMh1gs3HTOM7Ys=";
    };
  
-   postPatch = ''
+   strictDeps = true;

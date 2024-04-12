@@ -1,52 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.aiortm: refactor
-Date: Fri, 12 Apr 2024 07:22:57 +0000
-Message-ID: <303542.patch.7c5abad9c219@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.aiortm: format with nixfmt
+Date: Fri, 12 Apr 2024 07:22:58 +0000
+Message-ID: <303542.patch.8f0e4dbb0b29@nixpkgs.nixlore.dev>
 In-Reply-To: <303542@nixpkgs.nixlore.dev>
 References: <303542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303542/commits/7c5abad9c2191cbc763cf1e9ab3a6f24c2aa4db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303542/commits/8f0e4dbb0b2955d2be6dc298e4fd7fe8e7cbf29d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiortm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/aiortm/default.nix         | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
-index 7209364c1761..fe58b5cbdf64 100644
+index fe58b5cbdf64..f9776a0cb6f1 100644
 --- a/pkgs/development/python-modules/aiortm/default.nix
 +++ b/pkgs/development/python-modules/aiortm/default.nix
-@@ -29,14 +29,14 @@ buildPythonPackage rec {
+@@ -1,16 +1,17 @@
+-{ lib
+-, aiohttp
+-, aioresponses
+-, buildPythonPackage
+-, ciso8601
+-, click
+-, fetchFromGitHub
+-, mashumaro
+-, poetry-core
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, yarl
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  ciso8601,
++  click,
++  fetchFromGitHub,
++  mashumaro,
++  poetry-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  yarl,
+ }:
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-warn " --cov=aiortm --cov-report=term-missing:skip-covered" ""
-+      --replace-fail " --cov=aiortm --cov-report=term-missing:skip-covered" ""
+ buildPythonPackage rec {
+@@ -32,9 +33,7 @@ buildPythonPackage rec {
+       --replace-fail " --cov=aiortm --cov-report=term-missing:skip-covered" ""
    '';
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     aiohttp
+@@ -50,9 +49,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     ciso8601
-     click
-@@ -56,10 +56,10 @@ buildPythonPackage rec {
+-  pythonImportsCheck = [
+-    "aiortm"
+-  ];
++  pythonImportsCheck = [ "aiortm" ];
  
    meta = with lib; {
      description = "Library for the Remember the Milk API";
--    mainProgram = "aiortm";
-     homepage = "https://github.com/MartinHjelmare/aiortm";
-     changelog = "https://github.com/MartinHjelmare/aiortm/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "aiortm";
-   };
- }

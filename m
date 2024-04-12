@@ -1,59 +1,47 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 1.4.17 -> 1.4.22
-Date: Fri, 12 Apr 2024 10:40:46 +0000
-Message-ID: <303580.patch.f452a7030b42@nixpkgs.nixlore.dev>
-In-Reply-To: <303580@nixpkgs.nixlore.dev>
-References: <303580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.aioeafm: refactor
+Date: Fri, 12 Apr 2024 10:42:08 +0000
+Message-ID: <303581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303580/commits/f452a7030b42d32c14281894decd5edf00cd446a
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303581
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.4.22
----
- .../instant-messengers/teams-for-linux/default.nix          | 6 +++---
- pkgs/top-level/all-packages.nix                             | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-index a5d3fc19bf3c..18c7713589f0 100644
---- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-@@ -20,18 +20,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "teams-for-linux";
--  version = "1.4.17";
-+  version = "1.4.22";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fpz3JzJ6RaSajCwc44Uavln572mT5ixLnIK8FFoKWMg=";
-+    hash = "sha256-eNd12p9QvuYpiy9FaGaMSfQ3qVYzmYyO2/v/rdV3nN8=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-/8Jxly02EZxp5JZ3mVlv01aWX53V9eSy0pvVMfpb9I0=";
-+    hash = "sha256-jBwyIyiWeqNmOnxmVOr7c4oMWwHElEjM25sShhTMi78=";
-   };
- 
-   nativeBuildInputs = [ yarn prefetch-yarn-deps nodejs copyDesktopItems makeWrapper ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45f166400973..aa913ee2737f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34965,7 +34965,7 @@ with pkgs;
-   teams = callPackage ../applications/networking/instant-messengers/teams { };
- 
-   teams-for-linux = callPackage ../applications/networking/instant-messengers/teams-for-linux {
--    electron = electron_28;
-+    electron = electron_29;
-   };
- 
-   teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303581
+base-commit: 0e53547984e6fdb7876ef7d8550b760ed7c123ff

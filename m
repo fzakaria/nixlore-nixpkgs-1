@@ -1,17 +1,15 @@
-From: "NikolaiSch" <NikolaiSch@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: realvnc-vnc-viewer
-Date: Fri, 12 Apr 2024 23:36:40 +0000
-Message-ID: <303675.c2052697057@nixpkgs.nixlore.dev>
-In-Reply-To: <303675@nixpkgs.nixlore.dev>
-References: <303675@nixpkgs.nixlore.dev>
+Subject: Re: vscodium breaks (doesn't function) on Nixpkgs 23.11
+Date: Fri, 12 Apr 2024 23:37:07 +0000
+Message-ID: <303702.c2052697495@nixpkgs.nixlore.dev>
+In-Reply-To: <303702@nixpkgs.nixlore.dev>
+References: <303702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303675#issuecomment-2052697057
-X-GitHub-Login: NikolaiSch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303702#issuecomment-2052697495
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is now a captcha on the page at "https://downloads.realvnc.com/download/file/viewer.files/VNC-Viewer-7.5.1-Linux-x64.rpm"
-
-https://github.com/NixOS/nixpkgs/assets/94403162/9cb58b8f-16cd-426e-aba4-0ce47955e178
+This is a known electron issue for electron <28, known to be solved by deleting `~/.config/<program>/GPUCache` (or wherever the GPUCache folder would be located)

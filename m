@@ -1,17 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages_{5,6}.miopen: fix test builds by linking gtest
-Date: Fri, 12 Apr 2024 15:46:30 +0000
-Message-ID: <300079.c2052012080@nixpkgs.nixlore.dev>
-In-Reply-To: <300079@nixpkgs.nixlore.dev>
-References: <300079@nixpkgs.nixlore.dev>
+Subject: Re: Sound over HDMI via USB-C dock complete gone
+Date: Fri, 12 Apr 2024 17:14:35 +0000
+Message-ID: <300281.c2052161444@nixpkgs.nixlore.dev>
+In-Reply-To: <300281@nixpkgs.nixlore.dev>
+References: <300281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300079#issuecomment-2052012080
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300281#issuecomment-2052161444
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From what I can tell these changes looks good. I'm currently running `nixpkgs-review` and it failed building `libjpeg-turbo` because some patch doesn't apply, but I don't see how that is related to this change.
-
-It is not. This if fixed here: https://github.com/NixOS/nixpkgs/pull/300257
+Issue fixed somewhere between 2726f127c15a4cc9810843b96cad73c7eb39e443 and 53dad94e874c9586e71decf82d972dfb640ef044 :shrug:

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bluskript" <bluskript@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatus: 5.8.0 -> 5.9.0
-Date: Fri, 12 Apr 2024 06:13:41 +0000
-Message-ID: <303537.patch.f3e66fad0433@nixpkgs.nixlore.dev>
-In-Reply-To: <303537@nixpkgs.nixlore.dev>
-References: <303537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-inspect: init at 0.1.0
+Date: Fri, 12 Apr 2024 06:16:25 +0000
+Message-ID: <303512.rc1562064202@nixpkgs.nixlore.dev>
+In-Reply-To: <303512.rc1562018617@nixpkgs.nixlore.dev>
+References: <303512@nixpkgs.nixlore.dev> <303512.rc1562018617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303537/commits/f3e66fad04333f7addc3dab3f095e8ec28e86245
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303512#discussion_r1562064202
+X-GitHub-Login: bluskript
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gatus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-inspect/package.nix b/pkgs/by-name/ni/nix-inspect/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    sourceRoot = "source/worker";
+> +
+> +    nativeBuildInputs = [meson ninja pkg-config];
+> +
+> +    buildInputs = [
+> +      boost
+> +      nlohmann_json
+> +      nixVersions.nix_2_19.dev
 
-diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
-index 311d0ff8ce63..ef7df35bdaed 100644
---- a/pkgs/by-name/ga/gatus/package.nix
-+++ b/pkgs/by-name/ga/gatus/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gatus";
--  version = "5.8.0";
-+  version = "5.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "TwiN";
-     repo = "gatus";
-     rev = "v${version}";
--    hash = "sha256-FFnrtdJiN7B27sJXzoGsbPKX3NeuHOtA34WQrw6pvEI=";
-+    hash = "sha256-obrdEnNxLdWtbGL57D/nTClaOdzJlLDU3+K9VdR8XI4=";
-   };
- 
-   vendorHash = "sha256-VICVo7XYeHs/43knHA4CMSgHloyYSjOFe1TUb4u+egE=";
+`nix-inspect` requires headers from at least nix 2.19 to work, 2.18 has a different C++ API and leads to a build failure.

@@ -1,83 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] nixos/prometheus-fastly-exporter: unwrap execstart
-Date: Fri, 12 Apr 2024 21:42:36 +0000
-Message-ID: <303718.patch.e234c57c3e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nixos/tests/prometheus-exporters: add test script for fastly-exporter
+Date: Fri, 12 Apr 2024 21:42:37 +0000
+Message-ID: <303718.patch.b683b5f5bceb@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/e234c57c3e7bed9d5bb80fa8610167386e0c2618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/b683b5f5bceb3ad1ee14ba53318c78e9ffbb75f5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was only ever used to pass the FASTLY_API_TOKEN, but Environment= can
-do that with the %d formatter.
 ---
- .../prometheus/exporters/fastly.nix           | 41 +++++++++++--------
- 1 file changed, 23 insertions(+), 18 deletions(-)
+ nixos/tests/prometheus-exporters.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-index 097ea3959478..e470ebe2eb59 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-@@ -1,17 +1,20 @@
--{ config
--, lib
--, pkgs
--, options
--, ...
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
- }:
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 56569c4de2c8..d9a52fa89b1c 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -314,10 +314,9 @@ let
+         tokenPath = pkgs.writeText "token" "abc123";
+       };
  
- let
-   inherit (lib)
--    escapeShellArgs
-+    getExe
-     mkOption
-     optionals
-     types
--  ;
-+    ;
-+
-+  inherit (utils) escapeSystemdExecArgs;
- 
-   cfg = config.services.prometheus.exporters.fastly;
- in
-@@ -39,17 +42,19 @@ in
-   serviceOpts = {
-     serviceConfig = {
-       LoadCredential = "fastly-api-token:${cfg.tokenPath}";
-+      Environment = [ "FASTLY_API_TOKEN=%d/fastly-api-token" ];
-+      ExecStart = escapeSystemdExecArgs (
-+        [
-+          (getExe pkgs.prometheus-fastly-exporter)
-+          "-listen"
-+          "${cfg.listenAddress}:${toString cfg.port}"
-+        ]
-+        ++ optionals (cfg.configFile != null) [
-+          "--config-file"
-+          cfg.configFile
-+        ]
-+        ++ cfg.extraFlags
-+      );
+-      # noop: fastly's exporter can't start without first talking to fastly
+-      # see: https://github.com/peterbourgon/fastly-exporter/issues/87
+       exporterTest = ''
+-        succeed("true");
++        wait_for_unit("prometheus-fastly-exporter.service")
++        wait_for_open_port(9118)
+       '';
      };
--    script = let
--      call = escapeShellArgs ([
--        "${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter"
--        "-listen" "${cfg.listenAddress}:${toString cfg.port}"
--      ] ++ optionals (cfg.configFile != null) [
--        "--config-file" cfg.configFile
--      ] ++ cfg.extraFlags);
--    in ''
--      export FASTLY_API_TOKEN="$(cat $CREDENTIALS_DIRECTORY/fastly-api-token)"
--      ${call}
--    '';
-   };
- }
+ 

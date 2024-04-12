@@ -1,52 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.5 -> 0.3.7
-Date: Fri, 12 Apr 2024 08:32:54 +0000
-Message-ID: <303461.c2051287294@nixpkgs.nixlore.dev>
-In-Reply-To: <303461@nixpkgs.nixlore.dev>
-References: <303461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiortm: 0.8.10 -> 0.8.11
+Date: Fri, 12 Apr 2024 08:33:39 +0000
+Message-ID: <303542.c2051288576@nixpkgs.nixlore.dev>
+In-Reply-To: <303542@nixpkgs.nixlore.dev>
+References: <303542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303461#issuecomment-2051287294
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303542#issuecomment-2051288576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303461` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages failed to build:
+  4 packages built:
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- maigret
-- maigret.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- sasview
-- sasview.dist
-
-  13 packages built:
-
-- nbqa
-- nbqa.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
+- python311Packages.aiortm
+- python311Packages.aiortm.dist
+- python312Packages.aiortm
+- python312Packages.aiortm.dist

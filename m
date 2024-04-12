@@ -1,47 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Brian McGee" <brian@bmcgee.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] vimPlugins.codesnap-nvim: 1.3.1 -> 1.4.0
-Date: Fri, 12 Apr 2024 21:42:40 +0000
-Message-ID: <303718.patch.0f2dcc78455b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] treefmt2: 2.0.1 -> 2.0.2 (#323995)
+Date: Fri, 12 Apr 2024 21:42:41 +0000
+Message-ID: <303718.patch.fa257b99448c@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/0f2dcc78455bc8e7c769931474d6c8d9e3c6aab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/fa257b99448c86e8e0ca7e9d72bccb3f98f77c6e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistricky/codesnap.nvim/compare/refs/tags/v1.3.1...v1.4.0
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/treefmt2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 450595595cf3..1389a0b5603e 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -408,12 +408,12 @@
+diff --git a/pkgs/by-name/tr/treefmt2/package.nix b/pkgs/by-name/tr/treefmt2/package.nix
+index 81ca1b6b6f62..e62d1de59649 100644
+--- a/pkgs/by-name/tr/treefmt2/package.nix
++++ b/pkgs/by-name/tr/treefmt2/package.nix
+@@ -1,13 +1,13 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ buildGoModule rec {
+   pname = "treefmt";
+-  version = "2.0.1";
++  version = "2.0.2";
  
-   codesnap-nvim =
-     let
--      version = "1.3.1";
-+      version = "1.4.0";
-       src = fetchFromGitHub {
-         owner = "mistricky";
-         repo = "codesnap.nvim";
-         rev = "refs/tags/v${version}";
--        hash = "sha256-nS/bAWsBQ1L4M9437Yp6FdmHoogzalKlLIAXnRZyMp0=";
-+        hash = "sha256-fBeojxvi++3ShqxvFQ5/sv8WbpVrN7+XRPZWWrbpEL4=";
-       };
-       codesnap-lib = rustPlatform.buildRustPackage {
-         pname = "codesnap-lib";
-@@ -421,7 +421,7 @@
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "treefmt";
+     rev = "v${version}";
+-    hash = "sha256-Ckvpb2at7lg7AB0XNtIxeo8lWXX+04MVHHKoUs876dg=";
++    hash = "sha256-059lZJ68jGJQYYNqVXetntPrquMY7BZrYHNdL5jmq3M=";
+   };
  
-         sourceRoot = "${src.name}/generator";
- 
--        cargoHash = "sha256-FTQl5WIGEf+RQKYJ4BbIE3cCeN+NYUp7VXIrpxB05tU=";
-+        cargoHash = "sha256-lDy+FUph4CognY0oN7qhFsbnoC3gxguwq5YVtsiP1lo=";
- 
-         nativeBuildInputs = [
-           pkg-config
+   vendorHash = "sha256-rjdGNfR2DpLZCzL/+3xiZ7gGDd4bPyBT5qMCO+NyWbg=";

@@ -1,45 +1,39 @@
-From: "Johann Wagner" <johann.wagner@wobcom.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/cloud-init: Allow additional packages in cloud-init module
-Date: Fri, 12 Apr 2024 21:42:43 +0000
-Message-ID: <303718.patch.b981158fce0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] yt-dlp: 2024.7.1 -> 2024.7.2
+Date: Fri, 12 Apr 2024 21:42:44 +0000
+Message-ID: <303718.patch.c9cb38e8d8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/b981158fce0a37e499e8a78495852ed29970d7d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/c9cb38e8d8f401e367caf0ef7d651c9dfa8a383d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.7.2
 ---
- nixos/modules/services/system/cloud-init.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
-index 18fe1a12e3b3..7148d62b9084 100644
---- a/nixos/modules/services/system/cloud-init.nix
-+++ b/nixos/modules/services/system/cloud-init.nix
-@@ -16,6 +16,7 @@ let
-   ++ optional cfg.btrfs.enable btrfs-progs
-   ++ optional cfg.ext4.enable e2fsprogs
-   ++ optional cfg.xfs.enable xfsprogs
-+  ++ cfg.extraPackages
-   ;
-   hasFs = fsName: lib.any (fs: fs.fsType == fsName) (lib.attrValues config.fileSystems);
-   settingsFormat = pkgs.formats.yaml { };
-@@ -79,6 +80,14 @@ in
-         '';
-       };
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index 151e9c575185..ef14e8e11eab 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -25,13 +25,13 @@ buildPythonPackage rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2024.7.1";
++  version = "2024.7.2";
+   pyproject = true;
  
-+      extraPackages = mkOption {
-+        type = types.listOf types.package;
-+        default = [ ];
-+        description = ''
-+          List of additional packages to be available within cloud-init jobs.
-+        '';
-+      };
-+
-       settings = mkOption {
-         description = ''
-           Structured cloud-init configuration.
+   src = fetchPypi {
+     inherit version;
+     pname = "yt_dlp";
+-    hash = "sha256-6wAZR0/95peTeMB1VfoBFzz1W96QsXKgGBtXFnk6rvI=";
++    hash = "sha256-KwyGtXnUoETq88SwDj17JNgubiaGn6EcKI6kOVs4f0E=";
+   };
+ 
+   build-system = [

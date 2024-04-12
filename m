@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building a flake package using requireFile still fails after adding file to nix store
-Date: Fri, 12 Apr 2024 16:44:00 +0000
-Message-ID: <303631.c2052107916@nixpkgs.nixlore.dev>
-In-Reply-To: <303631@nixpkgs.nixlore.dev>
-References: <303631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.6.1, build from source
+Date: Fri, 12 Apr 2024 16:45:19 +0000
+Message-ID: <303638.merged.1712940319@nixpkgs.nixlore.dev>
+In-Reply-To: <303638@nixpkgs.nixlore.dev>
+References: <303638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303631#issuecomment-2052107916
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303638
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/attempting-to-get-requirefile-working-to-package-proprietary-software/40863/3
+Merged into master as 623ac957cb99a5647c9cf127ed6b5b9edfbba087.

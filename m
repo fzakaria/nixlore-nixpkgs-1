@@ -1,15 +1,22 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: fix useLocalResolver when IPv6 is enabled
-Date: Fri, 12 Apr 2024 19:59:42 +0000
-Message-ID: <302608.merged.1712951982@nixpkgs.nixlore.dev>
-In-Reply-To: <302608@nixpkgs.nixlore.dev>
-References: <302608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: move Kerberos support into a dedicated package
+Date: Fri, 12 Apr 2024 20:27:00 +0000
+Message-ID: <302688.rc1563160239@nixpkgs.nixlore.dev>
+In-Reply-To: <302688.rc1562164492@nixpkgs.nixlore.dev>
+References: <302688@nixpkgs.nixlore.dev> <302688.rc1562164492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302608
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302688#discussion_r1563160239
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeeedb0b60ea5b861ce0f30686616aa54fdf643e.
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -385,6 +385,20 @@ in
+>                  Specifies whether keyboard-interactive authentication is allowed.
+>                '';
+>              };
+> +            KerberosAuthentication = mkOption {
+
+I mainly added them to be able to use them in the assertions. Changed that in the latest version of the patch to directly check the final config file (and I do not want to break existing config that might have set something lik e `KerberosAuthentication = "yes"`).

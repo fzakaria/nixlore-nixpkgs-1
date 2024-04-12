@@ -1,10 +1,10 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python311Packages.brainflow
-Date: Fri, 12 Apr 2024 03:34:26 +0000
-Message-ID: <303517@nixpkgs.nixlore.dev>
+Subject: Package request: python310Packages.brainflow
+Date: Fri, 12 Apr 2024 03:35:09 +0000
+Message-ID: <303518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303518
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,4 +29,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/303517
+GitHub: https://github.com/NixOS/nixpkgs/issues/303518

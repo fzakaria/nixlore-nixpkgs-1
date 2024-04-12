@@ -1,50 +1,64 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesuite: disable gui by default and add limesuiteWithGui
-Date: Fri, 12 Apr 2024 19:45:59 +0000
-Message-ID: <303692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesuite: disable gui by default and add limesuiteWithGui
+Date: Fri, 12 Apr 2024 19:46:00 +0000
+Message-ID: <303692.patch.5ae151de0e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <303692@nixpkgs.nixlore.dev>
+References: <303692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303692/commits/5ae151de0e8c37204bcbd2ddc35ae246c4c86ddb
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The limesuite package is a dependency for numerous sdr software, this means that even if you don't have a limesdr you will still have this library installed. The current limesuite packages includes a gui that massively increases the closure size.
-This PR disables the GUI by default and reduces the closure size of limesuite from 1.4G to 44.0M.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/radio/limesuite/default.nix |  3 ++-
+ pkgs/top-level/all-packages.nix               | 13 ++++++++++---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303692
-base-commit: 17bd78bfb1c29bef7e15fd9ed0e6cb1c3278d0d3
+diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
+index f92b63a9ba98..d8d7bcd22d0a 100644
+--- a/pkgs/applications/radio/limesuite/default.nix
++++ b/pkgs/applications/radio/limesuite/default.nix
+@@ -2,7 +2,7 @@
+ , sqlite, wxGTK32, libusb1, soapysdr
+ , mesa_glu, libX11, gnuplot, fltk
+ , GLUT
+-, withGui ? !stdenv.isDarwin # withGui transitively depends on mesa, which is broken on darwin
++, withGui ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ markuskowa ];
+     platforms = platforms.unix;
++    badPlatforms = lib.optionals withGui platforms.darwin; # withGui transitively depends on mesa, which is broken on darwin
+   };
+ }
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7c78d560d04..4aba97376755 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10490,9 +10490,16 @@ with pkgs;
+ 
+   lidarr = callPackage ../servers/lidarr { };
+ 
+-  limesuite = callPackage ../applications/radio/limesuite {
+-    inherit (darwin.apple_sdk.frameworks) GLUT;
+-  };
++  inherit ({
++    limesuite = callPackage ../applications/radio/limesuite {
++      inherit (darwin.apple_sdk.frameworks) GLUT;
++    };
++    limesuiteWithGui = limesuite.override {
++      withGui = true;
++    };
++  })
++  limesuite
++  limesuiteWithGui;
+ 
+   limesurvey = callPackage ../servers/limesurvey { };
+ 

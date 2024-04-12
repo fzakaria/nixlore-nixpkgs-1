@@ -1,26 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.dkjson: 2.6-1 -> 2.7-1
-Date: Fri, 12 Apr 2024 13:46:54 +0000
-Message-ID: <303608.c2051796654@nixpkgs.nixlore.dev>
-In-Reply-To: <303608@nixpkgs.nixlore.dev>
-References: <303608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.41.3 -> 1.42.3
+Date: Fri, 12 Apr 2024 13:48:38 +0000
+Message-ID: <303621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303608#issuecomment-2051796654
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303621
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hash error makes absolutely no sense to me.
-- Builds fine for all architectures on my machine.
-- Builds fine on ofborg for `aarch64-linux` but not for `x86_64-linux`
-- Doesn't build on another `x86_64-linux` system of mine
 
-```
-[gaetan@server:~]$ nix build github:GaetanLepage/nixpkgs/dkjson#luaPackages.dkjson --refresh
-error: hash mismatch in fixed-output derivation '/nix/store/lgi0k122aimjw3x0jlb4v7kkkb5az5bd-dkjson-2.7.tar.gz.drv':
-         specified: sha256-n3jS4mD1k5lFYB/R9SeaIEvWccfjFoOQSbNvqCCsiMk=
-            got:    sha256-TFGmIQLy9r23Z3fx23NgUJtKARaANYi06CVfQ1ryOVw=
-error: 1 dependencies of derivation '/nix/store/sbywjyqy6x5hs1gh6pgap7rpqaf8mqpb-lua5.2-dkjson-2.7-1.drv' failed to build
-```
+## Description of changes
+
+Updates to 1.42.3
+
+Resolves #303604
+
+librusty_v8 is distributed as .a.gz now
+
+Need to check other packages that depend on librusty_v8 but it's specifically hidden under deno so it's not really supported outside of that.
+
+Depending on results I might just copy the current file to relevant packages until they're updated.
+
+Building was going well but I ran out of storage on /tmp
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303621
+base-commit: a945f3fda983b86d6fe9711c8e5f6e118990ca02

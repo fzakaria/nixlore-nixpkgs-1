@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/your_spotify: init at 1.10.1
-Date: Fri, 12 Apr 2024 13:13:44 +0000
-Message-ID: <293817.rc1562534849@nixpkgs.nixlore.dev>
-In-Reply-To: <293817.patch.05b36f060da2@nixpkgs.nixlore.dev>
-References: <293817@nixpkgs.nixlore.dev> <293817.patch.05b36f060da2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.dynamic-crop: init at 0-unstable-2023-12-22
+Date: Fri, 12 Apr 2024 23:15:16 +0000
+Message-ID: <293939.merged.1712963716@nixpkgs.nixlore.dev>
+In-Reply-To: <293939@nixpkgs.nixlore.dev>
+References: <293939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293817#discussion_r1562534849
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293939
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -993,6 +993,7 @@ in {
->    xterm = handleTest ./xterm.nix {};
->    xxh = handleTest ./xxh.nix {};
->    yabar = handleTest ./yabar.nix {};
-> +  your_spotify = handleTest ./your_spotify.nix {};
-
-nixos tests should be in its own commit.
+Merged into master as cfd6b5fc90b15709b780a5a1619695a88505a176.

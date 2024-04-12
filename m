@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Hjdskes" <Hjdskes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioopenexchangerates: 0.4.9 -> 0.4.10
-Date: Fri, 12 Apr 2024 07:24:34 +0000
-Message-ID: <303544.patch.d833e87ebe6d@nixpkgs.nixlore.dev>
-In-Reply-To: <303544@nixpkgs.nixlore.dev>
-References: <303544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Date: Fri, 12 Apr 2024 07:24:53 +0000
+Message-ID: <303417.rc1562139975@nixpkgs.nixlore.dev>
+In-Reply-To: <303417.rc1561426554@nixpkgs.nixlore.dev>
+References: <303417@nixpkgs.nixlore.dev> <303417.rc1561426554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303544/commits/d833e87ebe6d902ff3fd0c809601f548995fa6cf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1562139975
+X-GitHub-Login: Hjdskes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aioopenexchangerates/compare/refs/tags/v0.4.9...v0.4.10
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/linux.nix b/pkgs/by-name/bi/bitwarden-desktop/linux.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +, python3, runCommand, rustc, rustPlatform, ... }:
+> +
+> +let
+> +  icon = "bitwarden";
+> +  electron = electron_28;
+> +in buildNpmPackage rec {
+> +  inherit pname meta;
+> +  version = "2024.3.0";
 
-Changelog: https://github.com/MartinHjelmare/aioopenexchangerates/blob/v0.4.10/CHANGELOG.md
----
- .../python-modules/aioopenexchangerates/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is there precedent for having the version vary by platform?
 
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index 34948ce7b78d..8b67a007b6b5 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.4.9";
-+  version = "0.4.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-goOzp5nPkQCtGV7U71ek1LQ93Ko5BdEvawYb/feGRQQ=";
-+    hash = "sha256-keZebaqIs+xaGy5O1551w05fV301XHzJpPDwvY4Tjnk=";
-   };
- 
-   postPatch = ''
+I based this work off of how Spotify is [currently packaged](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/audio/spotify). They set the versions independently.
+
+> I think this is the big question here since the two are vastly different derivations: should this just be a separate bitwarden-desktop-bin?
+
+Also here we can look at the Spotify package. There's only one package, where the Darwin version repackages the .dmg and the Linux one is built (very differently) from the Ubuntu Snap package. These OS-specific files have different maintainers. I would prefer to follow that format: have a single `bitwarden-desktop` package (because it is discoverable and means users with e.g. a home-manager configuration for both Darwin and Linux don't need to special-case) but with different maintainers.

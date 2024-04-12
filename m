@@ -1,60 +1,54 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] albert: 0.22.17 -> 0.23.0; fix `LinguistTools` error
-Date: Fri, 12 Apr 2024 14:22:31 +0000
-Message-ID: <303628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] albert: 0.22.17 -> 0.23.0
+Date: Fri, 12 Apr 2024 14:22:32 +0000
+Message-ID: <303628.patch.2ea07897e73d@nixpkgs.nixlore.dev>
+In-Reply-To: <303628@nixpkgs.nixlore.dev>
+References: <303628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303628/commits/2ea07897e73d9e3493c379a6cfd125ce166775c1
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/303572
-
-https://github.com/albertlauncher/albert/releases/tag/v0.23.0
-
-added qttools so that the `LinguistTools` dependency can be satisfied and the error:
-```
-  but it set Qt6_FOUND to FALSE so package "Qt6" is considered to be NOT
-  FOUND.  Reason given by package:
-
-  Failed to find required Qt component "LinguistTools".
-```
-can be fixed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/albert/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303628
-base-commit: 90d0d40c04ff788a34d1e9d614b7a07ecb01377d
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index 4bfeaea7d36a..f9533663daa4 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -12,6 +12,7 @@
+ , qtdeclarative
+ , qtwayland
+ , qt5compat
++, qttools
+ , wrapQtAppsHook
+ , nix-update-script
+ , pkg-config
+@@ -19,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "albert";
+-  version = "0.22.17";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "albertlauncher";
+     repo = "albert";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-2wu4bOQDKoZ4DDzTttXXRNDluvuJth7M1pCvJmYQ+f4=";
++    sha256 = "sha256-L6qHaksArgwySk6J7N5zamUDWh5qa6zTtPFdpxU2NTM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtdeclarative
+     qtwayland
+     qt5compat
++    qttools
+   ] ++ (with python3Packages; [ python pybind11 ]);
+ 
+   postPatch = ''

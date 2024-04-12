@@ -1,31 +1,29 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] eza: fix typo: compatibilty to compatibility
-Date: Fri, 12 Apr 2024 05:22:11 +0000
-Message-ID: <303527.patch.6e6d0b869a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] lib.fileset: fix typo: compatibity to compatibility
+Date: Fri, 12 Apr 2024 05:22:12 +0000
+Message-ID: <303527.patch.4b2e46dd39d8@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/6e6d0b869a46e57edb3be550236772d3108e21ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/4b2e46dd39d87bd20ac67e85f8075d4ce86ca883
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ez/eza/package.nix | 2 +-
+ lib/fileset/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 73818c14c2a5..35f7b05bd26d 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -10,7 +10,7 @@
- , darwin
- , libiconv
- , installShellFiles
--  # once eza upstream gets support for setting up a compatibilty symlink for exa, we should change
-+  # once eza upstream gets support for setting up a compatibility symlink for exa, we should change
-   # the handling here from postInstall to passing the required argument to the builder.
- , exaAlias ? true
- }:
+diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+index ce9afc796a3f..e29f30251c69 100644
+--- a/lib/fileset/default.nix
++++ b/lib/fileset/default.nix
+@@ -1,5 +1,5 @@
+ /*
+-  <!-- This anchor is here for backwards compatibity -->
++  <!-- This anchor is here for backwards compatibility -->
+   []{#sec-fileset}
+ 
+   The [`lib.fileset`](#sec-functions-library-fileset) library allows you to work with _file sets_.

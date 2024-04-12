@@ -1,48 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] librsvg: 2.57.92 -> 2.58.0
-Date: Fri, 12 Apr 2024 05:22:08 +0000
-Message-ID: <303527.patch.54fd2bb7729c@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] refind: fix typo: compatbile to compatible
+Date: Fri, 12 Apr 2024 05:22:09 +0000
+Message-ID: <303527.patch.eb4b86353dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/54fd2bb7729ca64f53d0e580ec4d47e3e1428bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/eb4b86353dc7fa6d58df8aa6bd698eb029279fa8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/librsvg/-/releases/2.58.0
 ---
- pkgs/development/libraries/librsvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/bootloaders/refind/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index f82cc8b4c108..c5788e690344 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -42,7 +42,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librsvg";
--  version = "2.57.92";
-+  version = "2.58.0";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals withIntrospection [
-     "devdoc"
-@@ -50,13 +50,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/librsvg/${lib.versions.majorMinor finalAttrs.version}/librsvg-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Kiwwvqvzz91ApKbb7T+zPmd8ruXY8wR4gkm3Mee+OFI=";
-+    hash = "sha256-18REqSZAa1l5C+DerhluGO0mBZ2lc/oaqeycp2WKVZw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
-     name = "librsvg-deps-${finalAttrs.version}";
--    hash = "sha256-yJf3V2dPwI+RcDH6Lh/AhUgaisdbTnzdAFt+SeNw9NY=";
-+    hash = "sha256-ta+3KkDtqTLGoKknUn89c+3XHzvcZyPFPFpgLH5f5uw=";
-     # TODO: move this to fetchCargoTarball
-     dontConfigure = true;
-   };
+diff --git a/pkgs/tools/bootloaders/refind/default.nix b/pkgs/tools/bootloaders/refind/default.nix
+index 1a0b333b70a7..c6a1de973d31 100644
+--- a/pkgs/tools/bootloaders/refind/default.nix
++++ b/pkgs/tools/bootloaders/refind/default.nix
+@@ -128,7 +128,7 @@ stdenv.mkDerivation rec {
+       computers, such as all Intel-based Macs and recent (most 2011
+       and later) PCs. rEFInd presents a boot menu showing all the EFI
+       boot loaders on the EFI-accessible partitions, and optionally
+-      BIOS-bootable partitions on Macs. EFI-compatbile OSes, including
++      BIOS-bootable partitions on Macs. EFI-compatible OSes, including
+       Linux, provide boot loaders that rEFInd can detect and
+       launch. rEFInd can launch Linux EFI boot loaders such as ELILO,
+       GRUB Legacy, GRUB 2, and 3.3.0 and later kernels with EFI stub

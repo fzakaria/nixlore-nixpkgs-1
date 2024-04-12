@@ -1,38 +1,31 @@
-From: "Brian McGee" <brian@bmcgee.ie>
+From: "Johann Wagner" <johann.wagner@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] treefmt2: 2.0.1 -> 2.0.2 (#323995)
-Date: Fri, 12 Apr 2024 21:42:41 +0000
-Message-ID: <303718.patch.fa257b99448c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos/cloud-init: Allow systemd.network to be enabled if cloud-init.network is disabled
+Date: Fri, 12 Apr 2024 21:42:42 +0000
+Message-ID: <303718.patch.d4e4b2035962@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/fa257b99448c86e8e0ca7e9d72bccb3f98f77c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/d4e4b2035962ad449a1fd875d80212995f39de51
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/treefmt2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/system/cloud-init.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tr/treefmt2/package.nix b/pkgs/by-name/tr/treefmt2/package.nix
-index 81ca1b6b6f62..e62d1de59649 100644
---- a/pkgs/by-name/tr/treefmt2/package.nix
-+++ b/pkgs/by-name/tr/treefmt2/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "treefmt";
--  version = "2.0.1";
-+  version = "2.0.2";
+diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
+index 5d7258cac778..18fe1a12e3b3 100644
+--- a/nixos/modules/services/system/cloud-init.nix
++++ b/nixos/modules/services/system/cloud-init.nix
+@@ -163,7 +163,7 @@ in
+         { text = cfg.config; }
+     ;
  
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "treefmt";
-     rev = "v${version}";
--    hash = "sha256-Ckvpb2at7lg7AB0XNtIxeo8lWXX+04MVHHKoUs876dg=";
-+    hash = "sha256-059lZJ68jGJQYYNqVXetntPrquMY7BZrYHNdL5jmq3M=";
-   };
+-    systemd.network.enable = cfg.network.enable;
++    systemd.network.enable = mkIf cfg.network.enable true;
  
-   vendorHash = "sha256-rjdGNfR2DpLZCzL/+3xiZ7gGDd4bPyBT5qMCO+NyWbg=";
+     systemd.services.cloud-init-local = {
+       description = "Initial cloud-init job (pre-networking)";

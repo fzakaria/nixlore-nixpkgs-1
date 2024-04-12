@@ -1,23 +1,28 @@
 From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Fri, 12 Apr 2024 22:19:37 +0000
-Message-ID: <296461.rc1563280095@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1562289683@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1562289683@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 22:28:41 +0000
+Message-ID: <296461.rc1563287980@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.rc1562287339@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.rc1562287339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1563280095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1563287980
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -391,6 +391,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
+> @@ -1,38 +1,83 @@
+> [...]
+> +    ''--set-default CONDA_ENVS_PATH "${defaultEnvPath}"''
+> +    ''--set-default CONDA_PKGS_DIRS "${defaultPkgPath}"''
+> +  ];
 >  
->  - The `erlang-ls` package no longer ships the `els_dap` binary as of v0.51.0.
->  
-> +- The `conda` package has been updated to 24.1.2 and is now built from source. This package no longer relies on entering a shell to install miniconda. Running `conda init` is still required.
-> +  By default, conda environments will be installed in `~/.conda/envs` and conda packages will be cached in `~/.conda/pkgs`
+> -  # No tests
+> -  doCheck = false;
+> +  # menuinst is currently not packaged
+> +  pythonRemoveDeps = optionals (!hostPlatform.isWindows) [ "menuinst" ];
 
-this is an upstream default.
+It's because this is the more correct handling of upstream intentions. 
+If someone did want to use conda on window installed through nix, they would have to package menuinst (amongst other things)

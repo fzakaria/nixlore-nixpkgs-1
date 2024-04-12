@@ -1,28 +1,29 @@
 From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] Add network library
-Date: Fri, 12 Apr 2024 04:25:28 +0000
-Message-ID: <299409.rc1561997176@nixpkgs.nixlore.dev>
-In-Reply-To: <299409.rc1557967450@nixpkgs.nixlore.dev>
-References: <299409@nixpkgs.nixlore.dev> <299409.rc1557967450@nixpkgs.nixlore.dev>
+Date: Fri, 12 Apr 2024 06:19:16 +0000
+Message-ID: <299409.rc1562066276@nixpkgs.nixlore.dev>
+In-Reply-To: <299409.rc1557987082@nixpkgs.nixlore.dev>
+References: <299409@nixpkgs.nixlore.dev> <299409.rc1557987082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#discussion_r1561997176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#discussion_r1562066276
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/network/tests.sh b/lib/network/tests.sh
-> @@ -0,0 +1,136 @@
+> diff --git a/lib/network/internal.nix b/lib/network/internal.nix
+> @@ -0,0 +1,220 @@
 > [...]
+> +      ```
 > +
-> +# Test pow function
-> +expectEqual 'internal.common.pow 2 0' '1'
-> +expectEqual 'internal.common.pow 2 3' '8'
-> +expectFailure 'internal.common.pow 2 (-1)' 'lib.network.pow: Exponent cannot be negative.'
+> +      # Arguments
 > +
-> +# Test basic cases for encoding IPv4 address.
-> +expectEqual 'internal.ipv4._encode 0' '"0.0.0.0"'
+> +      - [address] An IPv4 address.
+> +      - [prefixLength] A prefix length.
+> +    */
+> +    _parse = address: prefixLength: {
 
-Good call. Cleaned up the and it looks much better.
-Left the test for the pow function.
+I'm having a hard time understanding your suggestion. What is the first argument for these parse functions supposed to do?
+
+For example, in `_parseIp "lib.network.ipv4.someFunction" "12.34.56.78"`, I don't understand what the intent of passing `"lib.network.ipv4.someFunction"` and how it would be used in the function.

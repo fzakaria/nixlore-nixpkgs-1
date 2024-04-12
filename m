@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscodium breaks (doesn't function) on Nixpkgs 23.11
-Date: Fri, 12 Apr 2024 21:31:29 +0000
-Message-ID: <303702.c2052574264@nixpkgs.nixlore.dev>
-In-Reply-To: <303702@nixpkgs.nixlore.dev>
-References: <303702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_26: 26.2.3 -> 26.2.4
+Date: Fri, 12 Apr 2024 21:34:08 +0000
+Message-ID: <303611.merged.1712957648@nixpkgs.nixlore.dev>
+In-Reply-To: <303611@nixpkgs.nixlore.dev>
+References: <303611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303702#issuecomment-2052574264
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303611
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: fixed by deleting the dot-files (`~/.vscode-oss` and `~/.config/VSCodium`).
+Merged into master as 14f196fabfb9d76af0cb012cb0e28eef893f0193.

@@ -1,49 +1,70 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: jxl support
-Date: Fri, 12 Apr 2024 22:41:02 +0000
-Message-ID: <303730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: jxl support
+Date: Fri, 12 Apr 2024 22:41:03 +0000
+Message-ID: <303730.patch.9a9e475ca4f9@nixpkgs.nixlore.dev>
+In-Reply-To: <303730@nixpkgs.nixlore.dev>
+References: <303730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303730/commits/9a9e475ca4f96eb50fb2c8576b93496a252d88d9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Did a png -> jxl -> jpeg conversion
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303730
-base-commit: 1fff08d185492f5b6de3cb0df12f079acabc5335
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 24533f97ef88..9645bea894c2 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -66,6 +66,7 @@
+ , withHarfbuzz ? withHeadlessDeps && lib.versionAtLeast version "6.1" # Needed for drawtext filter
+ , withIconv ? withHeadlessDeps
+ , withJack ? withFullDeps && !stdenv.isDarwin # Jack audio
++, withJxl ? withFullDeps && lib.versionAtLeast version "5" # JPEG XL de/encoding
+ , withLadspa ? withFullDeps # LADSPA audio filtering
+ , withLzma ? withHeadlessDeps # xz-utils
+ , withMfx ? withFullDeps && (with stdenv.hostPlatform; isLinux && !isAarch) # Hardware acceleration via intel-media-sdk/libmfx
+@@ -239,6 +240,7 @@
+ , libGLU
+ , libiconv
+ , libjack2
++, libjxl
+ , libmodplug
+ , libmysofa
+ , libogg
+@@ -411,6 +413,13 @@ stdenv.mkDerivation (finalAttrs: {
+         '';
+       }
+     ]
++    ++ (lib.optionals (lib.versionAtLeast version "5" && lib.versionOlder version "6") [
++      {
++        name = "fix_build_failure_due_to_libjxl_version_to_new";
++        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/75b1a555a70c178a9166629e43ec2f6250219eb2";
++        hash = "sha256-+2kzfPJf5piim+DqEgDuVEEX5HLwRsxq0dWONJ4ACrU=";
++      }
++    ])
+     ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
+       { # this can be removed post 6.1
+         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
+@@ -552,6 +561,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ [
+     (enableFeature withIconv "iconv")
+     (enableFeature withJack "libjack")
++  ] ++ optionals (versionAtLeast finalAttrs.version "5.0") [
++    (enableFeature withJxl "libjxl")
++  ] ++ [
+     (enableFeature withLadspa "ladspa")
+     (enableFeature withLzma "lzma")
+     (enableFeature withMfx "libmfx")
+@@ -686,6 +698,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withHarfbuzz [ harfbuzz ]
+   ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
+   ++ optionals withJack [ libjack2 ]
++  ++ optionals withJxl [ libjxl ]
+   ++ optionals withLadspa [ ladspaH ]
+   ++ optionals withLzma [ xz ]
+   ++ optionals withMfx [ intel-media-sdk ]

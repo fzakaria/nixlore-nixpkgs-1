@@ -1,19 +1,25 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
-Date: Fri, 12 Apr 2024 17:09:30 +0000
-Message-ID: <303177.c2052152038@nixpkgs.nixlore.dev>
-In-Reply-To: <303177@nixpkgs.nixlore.dev>
-References: <303177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
+Date: Fri, 12 Apr 2024 17:10:06 +0000
+Message-ID: <303416.rc1562890052@nixpkgs.nixlore.dev>
+In-Reply-To: <303416.patch.493d74ef4a59@nixpkgs.nixlore.dev>
+References: <303416@nixpkgs.nixlore.dev> <303416.patch.493d74ef4a59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#issuecomment-2052152038
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#discussion_r1562890052
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+> @@ -62,6 +48,10 @@ stdenv.mkDerivation rec {
+>      CFLAGS="$CFLAGS_FOR_BUILD" \
+>      CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
+>      LDFLAGS="$LDFLAGS_FOR_BUILD" \
+> +
+> +    # write rebuild args to file after bootstrap
+> +    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
+> +
 
-  1 package built:
-
-- adventure-games-studio
+Why this change.

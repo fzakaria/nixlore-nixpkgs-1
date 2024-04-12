@@ -1,15 +1,22 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen: 3.21.3 -> 3.22.0
-Date: Fri, 12 Apr 2024 07:22:30 +0000
-Message-ID: <303441.merged.1712906550@nixpkgs.nixlore.dev>
-In-Reply-To: <303441@nixpkgs.nixlore.dev>
-References: <303441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: 1.17.0 -> 1.17.1
+Date: Fri, 12 Apr 2024 07:22:41 +0000
+Message-ID: <303540.c2051168597@nixpkgs.nixlore.dev>
+In-Reply-To: <303540@nixpkgs.nixlore.dev>
+References: <303540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303441
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303540#issuecomment-2051168597
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eac134318b7d2160f3a9a6a3c3c6c82949cad706.
+Result of `nixpkgs-review pr 303540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- foot
+- foot.debug
+- foot.terminfo
+- foot.themes

@@ -1,32 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.htmldate: update license
-Date: Fri, 12 Apr 2024 08:19:39 +0000
-Message-ID: <303557.patch.a0493a140820@nixpkgs.nixlore.dev>
-In-Reply-To: <303557@nixpkgs.nixlore.dev>
-References: <303557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.python-roborock: 1.0.0 -> 2.0.0
+Date: Fri, 12 Apr 2024 08:24:35 +0000
+Message-ID: <303558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303557/commits/a0493a1408208751dc5b2c927816710da8395473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303558
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was GPLv3, is now Apache-2
----
- pkgs/development/python-modules/htmldate/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/humbertogontijo/python-roborock/compare/refs/tags/v1.0.0...v2.0.0
 
-diff --git a/pkgs/development/python-modules/htmldate/default.nix b/pkgs/development/python-modules/htmldate/default.nix
-index 41d1b81bf784..7ba14ca5e714 100644
---- a/pkgs/development/python-modules/htmldate/default.nix
-+++ b/pkgs/development/python-modules/htmldate/default.nix
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
-     description = "Module for the extraction of original and updated publication dates from URLs and web pages";
-     homepage = "https://htmldate.readthedocs.io";
-     changelog = "https://github.com/adbar/htmldate/blob/v${version}/CHANGELOG.md";
--    license = licenses.gpl3Plus;
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ jokatzke ];
-     mainProgram = "htmldate";
-   };
+Changelog: https://github.com/humbertogontijo/python-roborock/blob/v2.0.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303558
+base-commit: ecaf0a5bed8c79f41b007807518b7bb307ecc39b

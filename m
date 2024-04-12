@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-utils: Set the sourceRoot attribute on vscode extensions
-Date: Fri, 12 Apr 2024 16:17:22 +0000
-Message-ID: <303445.merged.1712938642@nixpkgs.nixlore.dev>
-In-Reply-To: <303445@nixpkgs.nixlore.dev>
-References: <303445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: override enabled tesseract languages with the in paperless configured ones
+Date: Fri, 12 Apr 2024 16:20:10 +0000
+Message-ID: <303388.c2052073061@nixpkgs.nixlore.dev>
+In-Reply-To: <303388@nixpkgs.nixlore.dev>
+References: <303388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303445
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#issuecomment-2052073061
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c5c13bbca159b49a742ec67bcafba0c34603e1f8.
+Oh my bad, one more override than I thought about, sorry :/

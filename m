@@ -1,19 +1,33 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix various metadata urls
-Date: Fri, 12 Apr 2024 22:09:03 +0000
-Message-ID: <299293.r1998507402@nixpkgs.nixlore.dev>
-In-Reply-To: <299293@nixpkgs.nixlore.dev>
-References: <299293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.snakemake-storage-plugin-{s3,xrootd}: init
+Date: Fri, 12 Apr 2024 22:09:46 +0000
+Message-ID: <299256.c2052624085@nixpkgs.nixlore.dev>
+In-Reply-To: <299256@nixpkgs.nixlore.dev>
+References: <299256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299293#pullrequestreview-1998507402
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299256#issuecomment-2052624085
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 299256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please make sure your commits and messages match up with the contributing guidelines, especially in terms of squashing commits and naming them. `"Merge branch 'master' into meta-url-fix"` shouldn't be contributed like that. You probably want to rebase and force push to your fork to fix it.
+  6 packages failed to build:
 
-Other than that, two inconsistencies i found are explained in the review comments.
+- python312Packages.snakemake
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.snakemake.dist
+
+  6 packages built:
+
+- python311Packages.snakemake
+- python311Packages.snakemake-storage-plugin-s3
+- python311Packages.snakemake-storage-plugin-s3.dist
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.snakemake.dist

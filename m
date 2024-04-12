@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.mongodb: 1.18.0 -> 1.18.1
-Date: Fri, 12 Apr 2024 13:46:05 +0000
-Message-ID: <303620.patch.75e43f38d529@nixpkgs.nixlore.dev>
-In-Reply-To: <303620@nixpkgs.nixlore.dev>
-References: <303620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.dkjson: 2.6-1 -> 2.7-1
+Date: Fri, 12 Apr 2024 13:46:54 +0000
+Message-ID: <303608.c2051796654@nixpkgs.nixlore.dev>
+In-Reply-To: <303608@nixpkgs.nixlore.dev>
+References: <303608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303620/commits/75e43f38d5299549c9cb74d369ddc2db574a90ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303608#issuecomment-2051796654
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This hash error makes absolutely no sense to me.
+- Builds fine for all architectures on my machine.
+- Builds fine on ofborg for `aarch64-linux` but not for `x86_64-linux`
+- Doesn't build on another `x86_64-linux` system of mine
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 7e83041da136..02771c90167e 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPecl rec {
-   pname = "mongodb";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-KrRWogmGMGaMRhU5D5xF5LTvJ6g9XSoDA5KfJxftvws=";
-+    hash = "sha256-GstDJShuwzXZqlzhLWMEkvrNgCdmORAkGncpmPe879Q=";
-     fetchSubmodules = true;
-   };
- 
+```
+[gaetan@server:~]$ nix build github:GaetanLepage/nixpkgs/dkjson#luaPackages.dkjson --refresh
+error: hash mismatch in fixed-output derivation '/nix/store/lgi0k122aimjw3x0jlb4v7kkkb5az5bd-dkjson-2.7.tar.gz.drv':
+         specified: sha256-n3jS4mD1k5lFYB/R9SeaIEvWccfjFoOQSbNvqCCsiMk=
+            got:    sha256-TFGmIQLy9r23Z3fx23NgUJtKARaANYi06CVfQ1ryOVw=
+error: 1 dependencies of derivation '/nix/store/sbywjyqy6x5hs1gh6pgap7rpqaf8mqpb-lua5.2-dkjson-2.7-1.drv' failed to build
+```

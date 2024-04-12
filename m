@@ -1,15 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.5.7 -> 2.5.9, ruby.rubygems: 3.5.7 -> 3.5.9
-Date: Fri, 12 Apr 2024 17:01:44 +0000
-Message-ID: <303663.c2052137258@nixpkgs.nixlore.dev>
-In-Reply-To: <303663@nixpkgs.nixlore.dev>
-References: <303663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240406 -> 20240412-2
+Date: Fri, 12 Apr 2024 17:01:45 +0000
+Message-ID: <303660.c2052137315@nixpkgs.nixlore.dev>
+In-Reply-To: <303660@nixpkgs.nixlore.dev>
+References: <303660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303663#issuecomment-2052137258
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303660#issuecomment-2052137315
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ruby.rubygems bundler
+Result of `nixpkgs-review pr 303660` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools

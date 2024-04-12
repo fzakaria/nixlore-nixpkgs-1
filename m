@@ -1,24 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-04-07
-Date: Fri, 12 Apr 2024 14:25:47 +0000
-Message-ID: <302489.rc1562629036@nixpkgs.nixlore.dev>
-In-Reply-To: <302489.rc1562626319@nixpkgs.nixlore.dev>
-References: <302489@nixpkgs.nixlore.dev> <302489.rc1562626319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
+Date: Fri, 12 Apr 2024 14:31:02 +0000
+Message-ID: <302397.rc1562635670@nixpkgs.nixlore.dev>
+In-Reply-To: <302397.rc1561701029@nixpkgs.nixlore.dev>
+References: <302397@nixpkgs.nixlore.dev> <302397.rc1561701029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302489#discussion_r1562629036
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1562635670
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-> @@ -81,6 +81,8 @@ stdenv.mkDerivation {
->      # `COMPILER_RT_DEFAULT_TARGET_ONLY` does not apply to Darwin:
->      # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/base-config-ix.cmake#L153
->      "-DCOMPILER_RT_ENABLE_IOS=OFF"
-> +  ] ++ lib.optionalString (lib.versionAtLeast version "19" && stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
+> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tiramisu";
+> -  version = "2.0.20211107";
+> +  version = "2.0-unstable-2023-03-29";
 
-How did that happen /s
-
-Done
+Sure. I amended the commit. Because it would be confusing to have two dates in the version.

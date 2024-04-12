@@ -1,84 +1,36 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nixos/scion: improve robustness testing
-Date: Fri, 12 Apr 2024 21:41:31 +0000
-Message-ID: <303718.patch.a0264fd9908d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] global: 6.6.12 -> 6.6.13
+Date: Fri, 12 Apr 2024 21:41:32 +0000
+Message-ID: <303718.patch.8806ff2ec426@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/a0264fd9908d6ac44681dcd5babb430d8d56d29f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/8806ff2ec4268bac67c88f01426c669989622aee
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds random process kills, crashes and reboots etc to the testing of the SCION module
 ---
- .../scion/freestanding-deployment/default.nix | 52 +++++++++++++++----
- 1 file changed, 43 insertions(+), 9 deletions(-)
+ pkgs/development/tools/misc/global/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/scion/freestanding-deployment/default.nix b/nixos/tests/scion/freestanding-deployment/default.nix
-index 0c9686fbfbad..e060f9c31270 100644
---- a/nixos/tests/scion/freestanding-deployment/default.nix
-+++ b/nixos/tests/scion/freestanding-deployment/default.nix
-@@ -156,17 +156,51 @@ in
-     # List of AS instances
-     machines = [scion01, scion02, scion03, scion04, scion05]
+diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
+index 757c4269e79b..7f3d79f6a3d7 100644
+--- a/pkgs/development/tools/misc/global/default.nix
++++ b/pkgs/development/tools/misc/global/default.nix
+@@ -6,11 +6,11 @@ let
+   pygments = python3Packages.pygments;
+ in stdenv.mkDerivation rec {
+   pname = "global";
+-  version = "6.6.12";
++  version = "6.6.13";
  
-+    # Functions to avoid many for loops
-+    def start(allow_reboot=False):
-+        for i in machines:
-+            i.start(allow_reboot=allow_reboot)
-+
-+    def wait_for_unit(service_name):
-+        for i in machines:
-+            i.wait_for_unit(service_name)
-+
-+    def succeed(command):
-+        for i in machines:
-+            i.succeed(command)
-+
-+    def reboot():
-+        for i in machines:
-+            i.reboot()
-+
-+    def crash():
-+        for i in machines:
-+            i.crash()
-+
-+    # Start all machines, allowing reboot for later
-+    start(allow_reboot=True)
-+
-     # Wait for scion-control.service on all instances
--    for i in machines:
--        i.wait_for_unit("scion-control.service")
-+    wait_for_unit("scion-control.service")
+   src = fetchurl {
+     url = "mirror://gnu/global/${pname}-${version}.tar.gz";
+-    hash = "sha256-VCpbBoQOFOylSLS7YLRMCtzwECTmjrNi+L9xYAeIWQE=";
++    hash = "sha256-lF80lzDaAfd4VNmBHKj4AWaclGE5WimWbY2Iy2cDNHs=";
+   };
  
-     # Execute pingAll command on all instances
--    for i in machines:
--        i.succeed("${pingAll} >&2")
--
--    # Restart scion-dispatcher and ping again to test robustness
--    for i in machines:
--        i.succeed("systemctl restart scion-dispatcher >&2")
--        i.succeed("${pingAll} >&2")
-+    succeed("${pingAll} >&2")
-+
-+    # Restart all scion services and ping again to test robustness
-+    succeed("systemctl restart scion-* >&2")
-+    succeed("${pingAll} >&2")
-+
-+    # Reboot machines, wait for service, and ping again
-+    reboot()
-+    wait_for_unit("scion-control.service")
-+    succeed("${pingAll} >&2")
-+
-+    # Crash, start, wait for service, and ping again
-+    crash()
-+    start()
-+    wait_for_unit("scion-control.service")
-+    succeed("pkill -9 scion-* >&2")
-+    wait_for_unit("scion-control.service")
-+    succeed("${pingAll} >&2")
-   '';
- })
+   nativeBuildInputs = [ libtool makeWrapper ];

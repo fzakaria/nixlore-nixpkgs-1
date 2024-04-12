@@ -1,103 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] yaml-language-server: drop dev dependencies to reduce closure size
-Date: Fri, 12 Apr 2024 21:42:11 +0000
-Message-ID: <303718.patch.663cf02d139d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] tagparser: 12.1.0 -> 12.2.0
+Date: Fri, 12 Apr 2024 21:42:12 +0000
+Message-ID: <303718.patch.d27c4263bac4@nixpkgs.nixlore.dev>
 In-Reply-To: <303718@nixpkgs.nixlore.dev>
 References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/663cf02d139dde8c09e7e6495baf3b89d40241ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718/commits/d27c4263bac4baac4acab231553f3109cf5ccd66
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- ➜ nix path-info -hS ./result-before
-/nix/store/ghv9p5gvafyma394gxacv8jjazy9k0ia-yaml-language-server-1.15.0  439.6 MiB
-
- ➜ nix path-info -hS ./result-after
-/nix/store/lsxjzg66pcz4g8lrc9a5zyzbc0pf28yp-yaml-language-server-1.15.0  181.2 MiB
 ---
- .../yaml-language-server/default.nix          | 49 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/tagparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/yaml-language-server/default.nix b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
-index 90aae9d0d82b..585ea255ef7d 100644
---- a/pkgs/development/tools/language-servers/yaml-language-server/default.nix
-+++ b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
-@@ -1,10 +1,14 @@
- { lib
--, mkYarnPackage
--, fetchYarnDeps
- , fetchFromGitHub
-+, fetchYarnDeps
-+, fixup-yarn-lock
-+, makeWrapper
-+, nodejs
-+, stdenv
-+, yarn
- }:
+diff --git a/pkgs/development/libraries/tagparser/default.nix b/pkgs/development/libraries/tagparser/default.nix
+index c0f6f3fd42b4..4fb415430c5f 100644
+--- a/pkgs/development/libraries/tagparser/default.nix
++++ b/pkgs/development/libraries/tagparser/default.nix
+@@ -9,13 +9,13 @@
  
--mkYarnPackage rec {
-+stdenv.mkDerivation rec {
-   pname = "yaml-language-server";
-   version = "1.15.0";
+ stdenv.mkDerivation rec {
+   pname = "tagparser";
+-  version = "12.1.0";
++  version = "12.2.0";
  
-@@ -15,21 +19,54 @@ mkYarnPackage rec {
-     hash = "sha256-Y3Q/y9UIiy7US8Jl4vxT0Pfw8h3hiXK+Cu9TEQHyAaA=";
+   src = fetchFromGitHub {
+     owner = "Martchus";
+     repo = "tagparser";
+     rev = "v${version}";
+-    hash = "sha256-83Xxj1CQsghbAsQ/3GKIYCz9lBNEBvLlx1iOKbszn8A=";
++    hash = "sha256-Plq6iimXStrveSw+SfzuXUuLlQ06ugO21e97fXivqYk=";
    };
  
--  packageJSON = ./package.json;
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
-     hash = "sha256-zHcxZ4VU6CGux72Nsy0foU4gFshK1wO/LTfnwOoirmg=";
-   };
- 
-+  nativeBuildInputs = [
-+    makeWrapper
-+    fixup-yarn-lock
-+    yarn
-+  ];
-+
-+  buildInputs = [
-+    nodejs
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-   buildPhase = ''
-     runHook preBuild
- 
--    export HOME=$(mktemp -d)
--    yarn --offline build
-+    yarn --offline compile
-+    yarn --offline build:libs
- 
-     runHook postBuild
-   '';
- 
-+  installPhase = ''
-+    runHook preInstall
-+
-+    yarn --offline --production install
-+
-+    mkdir -p $out/bin $out/lib/node_modules/yaml-language-server
-+    cp -r . $out/lib/node_modules/yaml-language-server
-+    ln -s $out/lib/node_modules/yaml-language-server/bin/yaml-language-server $out/bin/
-+
-+    runHook postInstall
-+  '';
-+
-   meta = {
-     changelog = "https://github.com/redhat-developer/yaml-language-server/blob/${src.rev}/CHANGELOG.md";
-     description = "Language Server for YAML Files";
+   nativeBuildInputs = [ cmake ];

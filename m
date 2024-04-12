@@ -1,37 +1,60 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] lua: fix setup-hook *.lua matching
-Date: Fri, 12 Apr 2024 05:22:01 +0000
-Message-ID: <303527.patch.c55b4dbcd2af@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] curl: 8.6.0 -> 8.7.1
+Date: Fri, 12 Apr 2024 05:22:02 +0000
+Message-ID: <303527.patch.2e4e6618cb86@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/c55b4dbcd2af7ff8065ee4fece2c8793427ec88b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/2e4e6618cb8695b42c8cc63d0facb4b8f459017b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the setup-hook checks if a derivation contains lua files matching
-lua_path patterns. We use bash's globstar extension for that but
-`**.lua` doesn't return files in subfolders, it has to be `**/*.lua`.
-Adjust the pattern accordingly.
----
- pkgs/development/interpreters/lua-5/hooks/setup-hook.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes CVE-2024-2466, CVE-2024-2398, CVE-2024-2379 and CVE-2024-2004.
 
-diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-index cbc7b7b53e9b..302702166139 100644
---- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-+++ b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-@@ -25,8 +25,8 @@ addToLuaSearchPathWithCustomDelimiter() {
-   # export only if the folder contains lua files
-   shopt -s globstar
+Changes:
+https://curl.se/changes.html#8_7_1
+---
+ pkgs/tools/networking/curl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index c2438f1b5777..deaede8f9602 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -49,14 +49,14 @@ assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsS
  
--
--  for _file in ${absPattern/\?/\*\*}; do
-+  local adjustedPattern="${absPattern/\?/\*\*\/\*}"
-+  for _file in $adjustedPattern; do
-     export "${varName}=${!varName:+${!varName};}${absPattern}"
-     shopt -u globstar
-     return;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.6.0";
++  version = "8.7.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
+       "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-PM1V2Rr5UWU534BiX4GMc03G8uz5utozx2dl6ZEh2xU=";
++    hash = "sha256-b+oqrGpGEPvQQAr7C83b5yWKZMY/H2jlhV68DGWXEM0=";
+   };
+ 
+   postPatch = ''
+@@ -196,6 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+       nginx-http3 = nixosTests.nginx-http3;
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    } // lib.optionalAttrs (stdenv.hostPlatform.system != "x86_64-darwin") {
+       static = pkgsStatic.curl;
+     } // lib.optionalAttrs (!stdenv.isDarwin) {
+       fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+@@ -210,7 +211,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with maintainers; [ lovek323 ];
+     platforms = platforms.all;
+     # Fails to link against static brotli or gss
+-    broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);
++    broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport || stdenv.hostPlatform.system == "x86_64-darwin");
+     pkgConfigModules = [ "libcurl" ];
+     mainProgram = "curl";
+   };

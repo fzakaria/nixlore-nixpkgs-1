@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.62.1 -> 1.64.0
-Date: Fri, 12 Apr 2024 14:51:35 +0000
-Message-ID: <303515.r1997468075@nixpkgs.nixlore.dev>
-In-Reply-To: <303515@nixpkgs.nixlore.dev>
-References: <303515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rawrr: make mono available
+Date: Fri, 12 Apr 2024 14:51:37 +0000
+Message-ID: <303458.c2051912386@nixpkgs.nixlore.dev>
+In-Reply-To: <303458@nixpkgs.nixlore.dev>
+References: <303458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303515#pullrequestreview-1997468075
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303458#issuecomment-2051912386
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Have you tried running 'rawrr::installRawFileReaderDLLs()'?
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+No, I assumed this would not have worked on nix

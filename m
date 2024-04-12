@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] deltachat-desktop: 1.42.2 -> 1.44.0
-Date: Fri, 12 Apr 2024 07:51:42 +0000
-Message-ID: <303337.c2051211366@nixpkgs.nixlore.dev>
-In-Reply-To: <303337@nixpkgs.nixlore.dev>
-References: <303337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: add shell completion
+Date: Fri, 12 Apr 2024 07:53:02 +0000
+Message-ID: <303547.r1996122828@nixpkgs.nixlore.dev>
+In-Reply-To: <303547@nixpkgs.nixlore.dev>
+References: <303547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303337#issuecomment-2051211366
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303547#pullrequestreview-1996122828
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

@@ -1,36 +1,166 @@
 From: "Someone Serge" <else@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] glfw3: retain a reference to libwayland-client.so
-Date: Fri, 12 Apr 2024 19:09:15 +0000
-Message-ID: <303682.patch.a4ebe70f13c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] imgui: configure with vcpkgs' cmake rules
+Date: Fri, 12 Apr 2024 19:09:16 +0000
+Message-ID: <303682.patch.5a522b707316@nixpkgs.nixlore.dev>
 In-Reply-To: <303682@nixpkgs.nixlore.dev>
 References: <303682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/a4ebe70f13c1f9d422d73bfab8fdbd203d4d64b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682/commits/5a522b707316d3172c50da92c7c91894411ccea4
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glfw may dlopen libwayland-client.so.
-This was observed when testing .#imgui.tests.demo
 ---
- pkgs/development/libraries/glfw/3.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/imgui/default.nix | 123 +++++++++++++++++--
+ 1 file changed, 113 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 5e0b6adbb226..67d5a0095148 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -53,6 +53,11 @@ stdenv.mkDerivation rec {
-       --replace "libxkbcommon.so.0" "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"
-   '';
- 
-+  # glfw may dlopen libwayland-client.so:
-+  postFixup = lib.optionalString stdenv.isLinux ''
-+    patchelf ''${!outputLib}/lib/libglfw.so --add-rpath ${lib.getLib wayland}/lib
-+  '';
+diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
+index 8ea1a79a1a66..bfa049d6144c 100644
+--- a/pkgs/development/libraries/imgui/default.nix
++++ b/pkgs/development/libraries/imgui/default.nix
+@@ -1,8 +1,67 @@
+-{ stdenv, lib, fetchFromGitHub }:
++{
++  stdenv,
++  lib,
++  applyPatches,
++  callPackage,
++  cmake,
++  fetchFromGitHub,
++  fetchpatch,
++  darwin,
++  glfw,
++  libGL,
++  SDL2,
++  vcpkg,
++  vulkan-headers,
++  vulkan-loader,
 +
++  # The intent is to mirror vcpkg's flags[^1],
++  # but we only actually support Linux and glfw3 until someone contributes the rest
++  # [^1]: https://github.com/microsoft/vcpkg/blob/095ee06e7f60dceef7d713e3f8b1c2eb10d650d7/ports/imgui/CMakeLists.txt#L33-L108
++  IMGUI_BUILD_ALLEGRO5_BINDING ? false,
++  IMGUI_BUILD_ANDROID_BINDING ? stdenv.hostPlatform.isAndroid,
++  IMGUI_BUILD_DX9_BINDING ? false,
++  IMGUI_BUILD_DX10_BINDING ? false,
++  IMGUI_BUILD_DX11_BINDING ? false,
++  IMGUI_BUILD_DX12_BINDING ? false,
++  IMGUI_BUILD_GLFW_BINDING ? !stdenv.isDarwin,
++  IMGUI_BUILD_GLUT_BINDING ? false,
++  IMGUI_BUILD_METAL_BINDING ? stdenv.isDarwin,
++  IMGUI_BUILD_OPENGL2_BINDING ? false,
++  IMGUI_BUILD_OPENGL3_BINDING ?
++    IMGUI_BUILD_SDL2_BINDING || IMGUI_BUILD_GLFW_BINDING || IMGUI_BUILD_GLUT_BINDING,
++  IMGUI_BUILD_OSX_BINDING ? stdenv.isDarwin,
++  IMGUI_BUILD_SDL2_BINDING ?
++    !IMGUI_BUILD_GLFW_BINDING && !stdenv.isDarwin,
++  IMGUI_BUILD_SDL2_RENDERER_BINDING ? IMGUI_BUILD_SDL2_BINDING,
++  IMGUI_BUILD_VULKAN_BINDING ? false,
++  IMGUI_BUILD_WIN32_BINDING ? false,
++  IMGUI_FREETYPE ? false,
++  IMGUI_FREETYPE_LUNASVG ? false,
++  IMGUI_USE_WCHAR32 ? false,
++}@args:
++
++let
++  vcpkgSource = applyPatches {
++    inherit (vcpkg) src;
++    patches = [
++      # Install imgui into split outputs:
++      (fetchpatch {
++        url = "https://github.com/microsoft/vcpkg/commit/e91750f08383112e8850f209e55ed2f960181fa6.patch";
++        hash = "sha256-T+DN42PRl2gWGM8zJb9wZEsDl7+XNT6CFypNX3lBHNc=";
++      })
++    ];
++  };
++in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imgui";
+   version = "1.90.6";
++  outputs = [
++    # Note: no "dev" because vcpkg installs include/ and imgui-config.cmake
++    # into different prefixes but expects the merged layout at import time
++    "out"
++    "lib"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "ocornut";
+@@ -11,21 +70,65 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-FSob6FPfg0tF0n72twA5/moLvEaB251BPkIDJUXhYbg=";
+   };
+ 
+-  dontBuild = true;
++  cmakeRules = "${vcpkgSource}/ports/imgui";
++  postPatch = ''
++    cp "$cmakeRules"/{CMakeLists.txt,*.cmake.in} ./
++  '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/include/imgui
++  nativeBuildInputs = [ cmake ];
+ 
+-    cp *.h $out/include/imgui
+-    cp *.cpp $out/include/imgui
+-    cp -a backends $out/include/imgui/
+-    cp -a misc $out/include/imgui/
+-  '';
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.ApplicationServices
++  ];
++
++  propagatedBuildInputs =
++    lib.optionals (IMGUI_BUILD_OPENGL2_BINDING || IMGUI_BUILD_OPENGL3_BINDING) [ libGL ]
++    ++ lib.optionals IMGUI_BUILD_GLFW_BINDING [ glfw ]
++    ++ lib.optionals IMGUI_BUILD_SDL2_BINDING [ SDL2 ]
++    ++ lib.optionals IMGUI_BUILD_VULKAN_BINDING [
++      vulkan-headers
++      vulkan-loader
++    ]
++    ++ lib.optionals IMGUI_BUILD_METAL_BINDING [ darwin.apple_sdk.frameworks.Metal ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "IMGUI_BUILD_GLFW_BINDING" IMGUI_BUILD_GLFW_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_ALLEGRO5_BINDING" IMGUI_BUILD_ALLEGRO5_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_ANDROID_BINDING" IMGUI_BUILD_ANDROID_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_DX9_BINDING" IMGUI_BUILD_DX9_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_DX10_BINDING" IMGUI_BUILD_DX10_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_DX11_BINDING" IMGUI_BUILD_DX11_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_DX12_BINDING" IMGUI_BUILD_DX12_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_GLFW_BINDING" IMGUI_BUILD_GLFW_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_GLUT_BINDING" IMGUI_BUILD_GLUT_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_METAL_BINDING" IMGUI_BUILD_METAL_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_OPENGL2_BINDING" IMGUI_BUILD_OPENGL2_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_OPENGL3_BINDING" IMGUI_BUILD_OPENGL3_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_OSX_BINDING" IMGUI_BUILD_OSX_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_SDL2_BINDING" IMGUI_BUILD_SDL2_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_SDL2_RENDERER_BINDING" IMGUI_BUILD_SDL2_RENDERER_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_VULKAN_BINDING" IMGUI_BUILD_VULKAN_BINDING)
++    (lib.cmakeBool "IMGUI_BUILD_WIN32_BINDING" IMGUI_BUILD_WIN32_BINDING)
++    (lib.cmakeBool "IMGUI_FREETYPE" IMGUI_FREETYPE)
++    (lib.cmakeBool "IMGUI_FREETYPE_LUNASVG" IMGUI_FREETYPE_LUNASVG)
++    (lib.cmakeBool "IMGUI_USE_WCHAR32" IMGUI_USE_WCHAR32)
++  ];
+ 
    meta = with lib; {
-     description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
-     homepage = "https://www.glfw.org/";
++    # These flags haven't been tested:
++    broken =
++      IMGUI_FREETYPE
++      || IMGUI_FREETYPE_LUNASVG
++      || IMGUI_BUILD_DX9_BINDING
++      || IMGUI_BUILD_DX10_BINDING
++      || IMGUI_BUILD_DX11_BINDING
++      || IMGUI_BUILD_DX12_BINDING
++      || IMGUI_BUILD_WIN32_BINDING
++      || IMGUI_BUILD_ALLEGRO5_BINDING
++      || IMGUI_BUILD_ANDROID_BINDING;
+     description = "Bloat-free Graphical User interface for C++ with minimal dependencies";
+     homepage = "https://github.com/ocornut/imgui";
+-    license = licenses.mit;
++    license = licenses.mit; # vcpkg licensed as MIT too
+     maintainers = with maintainers; [ wolfangaukang ];
+     platforms = platforms.all;
+   };

@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.7.5 -> 1.8.0
-Date: Fri, 12 Apr 2024 05:11:54 +0000
-Message-ID: <303267.r1995883489@nixpkgs.nixlore.dev>
-In-Reply-To: <303267@nixpkgs.nixlore.dev>
-References: <303267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common libcxx
+Date: Fri, 12 Apr 2024 05:12:58 +0000
+Message-ID: <303449.rc1562021474@nixpkgs.nixlore.dev>
+In-Reply-To: <303449.rc1562019330@nixpkgs.nixlore.dev>
+References: <303449@nixpkgs.nixlore.dev> <303449.rc1562019330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303267#pullrequestreview-1995883489
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303449#discussion_r1562021474
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+> @@ -13,13 +26,33 @@
+> [...]
+> +      cp -r ${monorepoSrc}/runtimes "$out"
+> +    '' + (lib.optionalString (cxxabi == null) ''
+> +      cp -r ${monorepoSrc}/libcxxabi "$out"
+> +    '')) else src;
+> +
+> +  cxxabiCMakeFlags = lib.optionals (lib.versionAtLeast release_version "18") [
+> +    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
+> +  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
 
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+yes, i was being lazy.

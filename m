@@ -1,44 +1,71 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] Revert "knot-resolver: temporarily make it pass"
-Date: Fri, 12 Apr 2024 05:22:59 +0000
-Message-ID: <303527.patch.d6f46ee34e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] unbound: 1.19.2 -> 1.19.3
+Date: Fri, 12 Apr 2024 05:23:00 +0000
+Message-ID: <303527.patch.643f047f5a00@nixpkgs.nixlore.dev>
 In-Reply-To: <303527@nixpkgs.nixlore.dev>
 References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/d6f46ee34e62a5dfff79a9e94f034df322423e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527/commits/643f047f5a0094cb040bb229a9ba8ef207674474
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4cad0502dbb4e9ca487b7b59d8f936d5ad64b7f8.
-
-The underlying issue has been fixed in
-https://github.com/NixOS/nixpkgs/pull/300905/files, this workaround is
-not needed anymore.
+Changes: https://www.nlnetlabs.nl/news/2024/Mar/14/unbound-1.19.3-released/
 ---
- pkgs/servers/dns/knot-resolver/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/tools/networking/unbound/default.nix | 29 ++---------------------
+ 1 file changed, 2 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index f64bc5a1fc01..6bb931a961fc 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -53,8 +53,6 @@ unwrapped = stdenv.mkDerivation rec {
-     echo 'os.exit(77)' > daemon/lua/trust_anchors.test/bootstrap.test.lua
-     sed -E '/^[[:blank:]]*test_(dstaddr|headers),?$/d' -i \
-       tests/config/doh2.test.lua modules/http/http_doh.test.lua
--  '' + /* FIXME: see PR #286822 */ ''
--    sed '/doh2\.test\.lua/d' -i tests/config/meson.build
-   '';
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index 617f5f03f1c3..45c794a532eb 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , openssl
+ , nettle
+ , expat
+@@ -51,37 +50,13 @@
  
-   preConfigure = ''
-@@ -120,7 +118,6 @@ wrapped-full = runCommand unwrapped.name
-     allowSubstitutes = false;
-     inherit (unwrapped) meta;
-   }
--  assert false; # FIXME: the http module won't work; see PR #286822
-   (''
-     mkdir -p "$out"/bin
-     makeWrapper '${unwrapped}/bin/kresd' "$out"/bin/kresd \
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+-  version = "1.19.2";
++  version = "1.19.3";
+ 
+   src = fetchurl {
+     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-zFYNNFc0ImwbOecadpeX5/3eImXLt3685UJwS7pInlU=";
++    hash = "sha256-OuMivn3C+DFgPksDkUNVM61YYcIyLjSnYAap+2XrVrk=";
+   };
+ 
+-
+-  # Cherry pick some already merged upstream patches for configure
+-  patches = [
+-    # Search for protobuf-c with pkg-config
+-    # https://github.com/NLnetLabs/unbound/pull/999
+-    (fetchpatch {
+-      url = "https://github.com/NLnetLabs/unbound/commit/59d98b9ef64e597c331c27160715d7a1b40c8638.patch";
+-      hash = "sha256-DvYoYBTXOwbR8Z0GRgt724WqX3dbIEOdICU2/VMRSVQ=";
+-    })
+-    # Fix for previous patch
+-    # https://github.com/NLnetLabs/unbound/issues/1006
+-    (fetchpatch {
+-      url = "https://github.com/NLnetLabs/unbound/commit/93490a0fc1bf9e62e6edcd6b69f1463c7ac410e9.patch";
+-      hash = "sha256-mBo63ZlayD3YkOgIoQN0dG+xuFq/BxcjBmSo1vapiYA=";
+-      excludes = [ "doc/Changelog" ];
+-    })
+-    # Fix for previous patch
+-    # https://github.com/NLnetLabs/unbound/commit/3f5175584b0bb9ff7d417bc195ec6e4316ae58d3
+-    (fetchpatch {
+-      url = "https://github.com/NLnetLabs/unbound/commit/3f5175584b0bb9ff7d417bc195ec6e4316ae58d3.patch";
+-      hash = "sha256-DcWfvmk+4K3c9Z+4grwzEGIkEBYNpbTK3xuBqRI33fY=";
+-    })
+-  ];
+-
+   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+ 
+   nativeBuildInputs =

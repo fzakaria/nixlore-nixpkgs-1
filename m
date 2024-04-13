@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove lib.mdDoc
-Date: Sat, 13 Apr 2024 13:57:42 +0000
-Message-ID: <303841.c2053654111@nixpkgs.nixlore.dev>
-In-Reply-To: <303841@nixpkgs.nixlore.dev>
-References: <303841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitleaks: refactor
+Date: Sat, 13 Apr 2024 14:01:04 +0000
+Message-ID: <303838.c2053654910@nixpkgs.nixlore.dev>
+In-Reply-To: <303838@nixpkgs.nixlore.dev>
+References: <303838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303841#issuecomment-2053654111
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303838#issuecomment-2053654910
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you share your method to generate them?
+Could you also remove the remaining `pname` references? The executable name also isn't necessarily equal to `pname`.

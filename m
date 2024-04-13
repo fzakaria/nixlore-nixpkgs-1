@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 8.1.27 -> 8.1.28, 8.2.17 -> 8.2.18, 8.3.4 -> 8.3.6, fix CVE-2024-2756, CVE-2024-3096, CVE-2024-2757
-Date: Sat, 13 Apr 2024 07:32:00 +0000
-Message-ID: <303711.c2053558220@nixpkgs.nixlore.dev>
-In-Reply-To: <303711@nixpkgs.nixlore.dev>
-References: <303711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
+Date: Sat, 13 Apr 2024 07:35:20 +0000
+Message-ID: <303682.rc1563836540@nixpkgs.nixlore.dev>
+In-Reply-To: <303682.rc1563583910@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev> <303682.rc1563583910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303711#issuecomment-2053558220
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1563836540
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/pull/303793
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -16,6 +17,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      hash = "sha256-HMK3sebq/9TuxHQ75+5UIMvN09cPWmq7TFBBwRY4X7o=";
+>    };
+>  
+> +  patches = [
+
+I updated the description and I no longer touch `pkgs.vcpkg`. There's no need to synchronize any patches yet

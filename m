@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turso-cli: 0.90.3 -> 0.90.7
-Date: Sat, 13 Apr 2024 22:34:26 +0000
-Message-ID: <303915.patch.7a80e67cb302@nixpkgs.nixlore.dev>
-In-Reply-To: <303915@nixpkgs.nixlore.dev>
-References: <303915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
+Date: Sat, 13 Apr 2024 22:36:27 +0000
+Message-ID: <303710.rc1564294042@nixpkgs.nixlore.dev>
+In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
+References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303915/commits/7a80e67cb302fc4c7d39c38e18f7b992eb674006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564294042
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/turso-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+> +    description = "A 4D Minesweeper game written in Godot";
+> +    license = licenses.mpl20;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ nayala ];
 
-diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-index c68b1a3010a8..84113832cb34 100644
---- a/pkgs/development/tools/turso-cli/default.nix
-+++ b/pkgs/development/tools/turso-cli/default.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule rec {
-   pname = "turso-cli";
--  version = "0.90.3";
-+  version = "0.90.7";
- 
-   src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso-cli";
-     rev = "v${version}";
--    hash = "sha256-NkCkInQLwGwb8bFeRTSk2rpuPBOkMvWBgVx2IFFyRFQ=";
-+    hash = "sha256-+pd2bRyu1BFhzJ1iGDmBv/DR8oZHC0hGZBgZZIxpaYo=";
-   };
- 
--  vendorHash = "sha256-oxlIaSSLZ6JirvUPOIHirp43G5qrDFJhNd6HjA9UYKo=";
-+  vendorHash = "sha256-2NjdjB09WYzHjQEl2hMUWN1/xsj/Hlr8lVYU/pkxTqQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+I'm new to nixpkgs stuff, could you please explain what this means?

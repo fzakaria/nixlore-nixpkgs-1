@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irods: 4.3.0 -> 4.3.1 + fix pam auth
-Date: Fri, 12 Apr 2024 20:53:59 +0000
-Message-ID: <296938.merged.1712955239@nixpkgs.nixlore.dev>
-In-Reply-To: <296938@nixpkgs.nixlore.dev>
-References: <296938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] llvmPackages*.llvm: Disable checkPhase on powerpc64-linux
+Date: Sat, 13 Apr 2024 12:58:05 +0000
+Message-ID: <296666.c2053639673@nixpkgs.nixlore.dev>
+In-Reply-To: <296666@nixpkgs.nixlore.dev>
+References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296938
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666#issuecomment-2053639673
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da09de0e5f162ba00cbc60cb4938b740fd509531.
+Rebased - LLVM 9 has since been dropped, and 18 was added.

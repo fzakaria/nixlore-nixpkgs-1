@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 2.2.3 -> 2.2.4
-Date: Sat, 13 Apr 2024 20:12:27 +0000
-Message-ID: <303232.r1999344319@nixpkgs.nixlore.dev>
-In-Reply-To: <303232@nixpkgs.nixlore.dev>
-References: <303232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: override enabled tesseract languages with the in paperless configured ones
+Date: Sat, 13 Apr 2024 20:45:23 +0000
+Message-ID: <303388.c2053757632@nixpkgs.nixlore.dev>
+In-Reply-To: <303388@nixpkgs.nixlore.dev>
+References: <303388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303232#pullrequestreview-1999344319
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303388#issuecomment-2053757632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Moved the overwrite like in the linked patch. Thanks!

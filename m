@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rerun: fix checkPhase
-Date: Sat, 13 Apr 2024 10:38:48 +0000
-Message-ID: <303433.merged.1713004728@nixpkgs.nixlore.dev>
-In-Reply-To: <303433@nixpkgs.nixlore.dev>
-References: <303433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] streamlink-twitch-gui-bin: desktop icons
+Date: Sat, 13 Apr 2024 10:42:29 +0000
+Message-ID: <303275.merged.1713004949@nixpkgs.nixlore.dev>
+In-Reply-To: <303275@nixpkgs.nixlore.dev>
+References: <303275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303433
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303275
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e5499be1a9369e0808e6c4a2fce2ba375dd7f3.
+Merged into master as 26e5c05a146f54dac3871e9f6a6d5f21520b3b7d.

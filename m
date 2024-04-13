@@ -1,165 +1,83 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pkgs/test/top-level: add tests for package set composability
-Date: Sat, 13 Apr 2024 14:40:16 +0000
-Message-ID: <303849.patch.b75355ccc317@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos/nixpkgs: pass original system args instead of elaborated
+Date: Sat, 13 Apr 2024 14:40:17 +0000
+Message-ID: <303849.patch.eec21001b0f7@nixpkgs.nixlore.dev>
 In-Reply-To: <303849@nixpkgs.nixlore.dev>
 References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849/commits/b75355ccc317b8562c4a7a66373070f210f6ed72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849/commits/eec21001b0f7961cb84fe40512e8238ec3effb87
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds some basic tests to compose package sets. The cases that are
-currently broken
-are commented out, they include things like:
+Passing the elaborated system defeats what pkgs/top-level/default.nix
+tries to do: Pass only the original args and let defaults be inferred.
 
-- pkgsStatic.pkgsMusl losing the isStatic flag
-- pkgsCross.ppc64-musl.pkgsMusl losing the gcc.abi setting
-- pkgsCross.mingwW64.pkgsStatic losing the config string
-- pkgsLLVM.pkgsMusl losing the useLLVM flag
-- pkgsLLVM.pkgsStatic losing the useLLVM flag
-- pkgsLLVM.pkgsi686Linux losing the useLLVM flag
-
-And probably more.
+The underlying problem is that lib.systems.elaborate can not deal with
+arbitrary overrides, but will often return an inconsistent system
+description when partially overriding some values. This becomes most
+prominent if trying to override an already elaborated system.
 ---
- pkgs/test/top-level/stage.nix | 128 ++++++++++++++++++++++++++++++++++
- 1 file changed, 128 insertions(+)
- create mode 100644 pkgs/test/top-level/stage.nix
+ lib/modules.nix                |  2 ++
+ nixos/modules/misc/nixpkgs.nix | 15 ++++++++++-----
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/test/top-level/stage.nix b/pkgs/test/top-level/stage.nix
-new file mode 100644
-index 000000000000..c56d417659ce
---- /dev/null
-+++ b/pkgs/test/top-level/stage.nix
-@@ -0,0 +1,128 @@
-+# run like this:
-+#  nix-build pkgs/test/top-level/stage.nix
-+{
-+  localSystem ? {
-+    system = builtins.currentSystem;
-+  },
-+}:
-+
-+with import ../../top-level { inherit localSystem; };
-+
-+let
-+  # To silence platform specific evaluation errors
-+  discardEvaluationErrors = e: (builtins.tryEval e).success -> e;
-+
-+  # Basic test for idempotency of the package set, i.e:
-+  # Applying the same package set twice should work and
-+  # not change anything.
-+  isIdempotent = set: discardEvaluationErrors (pkgs.${set}.stdenv == pkgs.${set}.${set}.stdenv);
-+
-+  # Some package sets should be noops in certain circumstances.
-+  # This is very similar to the idempotency test, but not going
-+  # via the super' overlay.
-+  isNoop =
-+    parent: child:
-+    discardEvaluationErrors (
-+      (lib.getAttrFromPath parent pkgs).stdenv == (lib.getAttrFromPath parent pkgs).${child}.stdenv
-+    );
-+
-+  allMuslExamples = builtins.attrNames (
-+    lib.filterAttrs (_: system: lib.hasSuffix "-musl" system.config) lib.systems.examples
-+  );
-+
-+  allLLVMExamples = builtins.attrNames (
-+    lib.filterAttrs (_: system: system.useLLVM or false) lib.systems.examples
-+  );
-+
-+  # A package set should only change specific configuration, but needs
-+  # to keep all other configuration from previous layers in place.
-+  # Each package set has one or more key characteristics for which we
-+  # test here. Those should be kept, even when applying the "set" package
-+  # set.
-+  isComposable =
-+    set:
-+    (
-+      # Can't compose two different libcs...
-+      builtins.elem set [ "pkgsLLVMLibc" ]
-+      || discardEvaluationErrors (
-+        pkgsCross.mingwW64.${set}.stdenv.hostPlatform.config == "x86_64-w64-mingw32"
-+      )
-+    )
-+    && (
-+      # Can't compose two different libcs...
-+      builtins.elem set [ "pkgsLLVMLibc" ]
-+      || discardEvaluationErrors (pkgsCross.mingwW64.${set}.stdenv.hostPlatform.libc == "msvcrt")
-+    )
-+    && discardEvaluationErrors (pkgsCross.ppc64-musl.${set}.stdenv.hostPlatform.gcc.abi == "elfv2")
-+    && discardEvaluationErrors (
-+      builtins.elem "trivialautovarinit" pkgs.pkgsExtraHardening.${set}.stdenv.cc.defaultHardeningFlags
-+    )
-+    && discardEvaluationErrors (pkgs.pkgsLLVM.${set}.stdenv.hostPlatform.useLLVM)
-+    && (
-+      # Can't compose two different libcs...
-+      builtins.elem set [
-+        "pkgsMusl"
-+        "pkgsStatic"
-+      ]
-+      || discardEvaluationErrors (pkgs.pkgsLLVMLibc.${set}.stdenv.hostPlatform.isLLVMLibc)
-+    )
-+    && discardEvaluationErrors (pkgs.pkgsArocc.${set}.stdenv.hostPlatform.useArocc)
-+    && discardEvaluationErrors (pkgs.pkgsZig.${set}.stdenv.hostPlatform.useZig)
-+    && discardEvaluationErrors (pkgs.pkgsLinux.${set}.stdenv.buildPlatform.isLinux)
-+    && (
-+      # Can't compose two different libcs...
-+      builtins.elem set [ "pkgsLLVMLibc" ]
-+      || discardEvaluationErrors (pkgs.pkgsMusl.${set}.stdenv.hostPlatform.isMusl)
-+    )
-+    && discardEvaluationErrors (pkgs.pkgsStatic.${set}.stdenv.hostPlatform.isStatic)
-+    && discardEvaluationErrors (pkgs.pkgsi686Linux.${set}.stdenv.hostPlatform.isx86_32)
-+    && discardEvaluationErrors (pkgs.pkgsx86_64Darwin.${set}.stdenv.hostPlatform.isx86_64);
-+in
-+
-+# Appends same defaultHardeningFlags again on each .pkgsExtraHardening - thus not idempotent.
-+# assert isIdempotent "pkgsExtraHardening";
-+# TODO: Remove the isDarwin condition, which currently results in infinite recursion.
-+# Also see https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894653309
-+assert (stdenv.hostPlatform.isDarwin || isIdempotent "pkgsLLVM");
-+# TODO: This currently results in infinite recursion, even on Linux
-+# assert isIdempotent "pkgsLLVMLibc";
-+assert isIdempotent "pkgsArocc";
-+assert isIdempotent "pkgsZig";
-+assert isIdempotent "pkgsLinux";
-+assert isIdempotent "pkgsMusl";
-+assert isIdempotent "pkgsStatic";
-+assert isIdempotent "pkgsi686Linux";
-+assert isIdempotent "pkgsx86_64Darwin";
-+
-+# TODO: fails
-+# assert isNoop [ "pkgsStatic" ] "pkgsMusl";
-+# TODO: fails because of ppc64-musl
-+# assert lib.all (sys: isNoop [ "pkgsCross" sys ] "pkgsMusl") allMuslExamples;
-+assert lib.all (sys: isNoop [ "pkgsCross" sys ] "pkgsLLVM") allLLVMExamples;
-+
-+# TODO: fails
-+# assert isComposable "pkgsExtraHardening";
-+# assert isComposable "pkgsLLVM";
-+# assert isComposable "pkgsLLVMLibc";
-+# assert isComposable "pkgsArocc";
-+# TODO: unexpected argument 'bintools' - uncomment once https://github.com/NixOS/nixpkgs/pull/331011 is done
-+# assert isComposable "pkgsZig";
-+# TODO: attribute 'abi' missing
-+# assert isComposable "pkgsMusl";
-+# TODO: fails
-+# assert isComposable "pkgsStatic";
-+# assert isComposable "pkgsi686Linux";
-+
-+# Special cases regarding buildPlatform vs hostPlatform
-+# TODO: fails
-+# assert discardEvaluationErrors (pkgsCross.gnu64.pkgsMusl.stdenv.hostPlatform.isMusl);
-+# assert discardEvaluationErrors (pkgsCross.gnu64.pkgsi686Linux.stdenv.hostPlatform.isx86_32);
-+# assert discardEvaluationErrors (pkgsCross.mingwW64.pkgsLinux.stdenv.hostPlatform.isLinux);
-+# assert discardEvaluationErrors (pkgsCross.aarch64-darwin.pkgsx86_64Darwin.stdenv.hostPlatform.isx86_64);
-+
-+# pkgsCross should keep upper cross settings
-+# TODO: fails
-+# assert discardEvaluationErrors (with pkgsStatic.pkgsCross.gnu64.stdenv.hostPlatform; isGnu && isStatic);
-+# assert discardEvaluationErrors (with pkgsLLVM.pkgsCross.musl64.stdenv.hostPlatform; isMusl && useLLVM);
-+
-+emptyFile
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 79b8f25c2f43..8ec850b59193 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -844,6 +844,8 @@ let
+ 
+     in warnDeprecation opt //
+       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
++        # raw value before "apply" above
++        rawValue = addErrorContext "while evaluating the option `${showOption loc}':" res.mergedValue;
+         inherit (res.defsFinal') highestPrio;
+         definitions = map (def: def.value) res.defsFinal;
+         files = map (def: def.file) res.defsFinal;
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index e1c705eef3b5..f99f75af7659 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -70,19 +70,24 @@ let
+     ++ lib.optional (opt.localSystem.highestPrio < (lib.mkOptionDefault { }).priority) opt.localSystem
+     ++ lib.optional (opt.crossSystem.highestPrio < (lib.mkOptionDefault { }).priority) opt.crossSystem;
+ 
++  # pkgs/top-level/default.nix takes great strides to pass the *original* localSystem/crossSystem args
++  # on to nixpkgsFun to create package sets like pkgsStatic, pkgsMusl. This is to be able to infer default
++  # values again. Since cfg.xxxPlatform and cfg.xxxSystem are elaborated via apply, those can't be passed
++  # directly. Instead we use the rawValue before the apply/elaboration step, via opt.xxx.rawValue.
+   defaultPkgs =
+     if opt.hostPlatform.isDefined then
+       let
++        # This compares elaborated systems on purpose, **not** using rawValue.
+         isCross = cfg.buildPlatform != cfg.hostPlatform;
+         systemArgs =
+           if isCross then
+             {
+-              localSystem = cfg.buildPlatform;
+-              crossSystem = cfg.hostPlatform;
++              localSystem = opt.buildPlatform.rawValue;
++              crossSystem = opt.hostPlatform.rawValue;
+             }
+           else
+             {
+-              localSystem = cfg.hostPlatform;
++              localSystem = opt.hostPlatform.rawValue;
+             };
+       in
+       import ../../.. (
+@@ -96,9 +101,9 @@ let
+         inherit (cfg)
+           config
+           overlays
+-          localSystem
+-          crossSystem
+           ;
++        localSystem = opt.localSystem.rawValue;
++        crossSystem = opt.crossSystem.rawValue;
+       };
+ 
+   finalPkgs = if opt.pkgs.isDefined then cfg.pkgs.appendOverlays cfg.overlays else defaultPkgs;

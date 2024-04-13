@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radcli: init at 1.3.1
-Date: Sat, 13 Apr 2024 13:21:08 +0000
-Message-ID: <303836.c2053645037@nixpkgs.nixlore.dev>
-In-Reply-To: <303836@nixpkgs.nixlore.dev>
-References: <303836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add taskwarrior3 and taskchampion-sync-server
+Date: Sat, 13 Apr 2024 13:21:14 +0000
+Message-ID: <303632.r1999260690@nixpkgs.nixlore.dev>
+In-Reply-To: <303632@nixpkgs.nixlore.dev>
+References: <303632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303836#issuecomment-2053645037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303632#pullrequestreview-1999260690
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303836` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Diff itself looks good, commit messages as well, so I unblock this :wink:
 
-- radcli
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

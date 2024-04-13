@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: setup hook to fix dylib references
-Date: Wed, 10 Apr 2024 15:53:59 +0000
-Message-ID: <299088.c2047917244@nixpkgs.nixlore.dev>
-In-Reply-To: <299088@nixpkgs.nixlore.dev>
-References: <299088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresql{12,13}Packages.pg_safeupdate: 1.5 -> 1.4
+Date: Sat, 13 Apr 2024 11:58:09 +0000
+Message-ID: <299136.c2053625613@nixpkgs.nixlore.dev>
+In-Reply-To: <299136@nixpkgs.nixlore.dev>
+References: <299136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088#issuecomment-2047917244
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299136#issuecomment-2053625613
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @reckenrode this was a very insightful comment, I have gone back to the drawing board. I don't have a lot of free time atm, but I will get back to you with an updated PR.
+It would be great to get this merged soon, otherwise 24.05 will ship a broken pg_safeupdate for PG 12 + 13.

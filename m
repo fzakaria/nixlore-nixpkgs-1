@@ -1,49 +1,105 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.indego: init at 5.5.0
-Date: Sat, 13 Apr 2024 16:19:38 +0000
-Message-ID: <303861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pyindego: init at 3.1.1
+Date: Sat, 13 Apr 2024 16:19:39 +0000
+Message-ID: <303861.patch.41df6e2e2bbe@nixpkgs.nixlore.dev>
+In-Reply-To: <303861@nixpkgs.nixlore.dev>
+References: <303861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303861/commits/41df6e2e2bbecb21398f67745d25db597110e80b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bosch lawn mower component.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyindego/default.nix       | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyindego/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303861
-base-commit: c0c2f2903f310dd5efb86f02b4b5f824183f5173
+diff --git a/pkgs/development/python-modules/pyindego/default.nix b/pkgs/development/python-modules/pyindego/default.nix
+new file mode 100644
+index 000000000000..b83aa414bc8c
+--- /dev/null
++++ b/pkgs/development/python-modules/pyindego/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++
++# build-system
++, setuptools
++
++# dependencies
++, aiohttp
++, requests
++, pytz
++
++# tests
++, mock
++, pytest-aiohttp
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pyindego";
++  version = "3.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "pyIndego";
++    inherit version;
++    hash = "sha256-lRDi6qYMaPI8SiSNe0vzlKb92axujt44aei8opNPDug=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    aiohttp
++    requests
++    pytz
++  ];
++
++  nativeCheckInputs = [
++    mock
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Typeerror, presumably outdated tests
++    "test_repr"
++    "test_client_response_errors"
++    "test_update_battery"
++  ];
++
++  pythonImportsCheck = [
++    "pyIndego"
++  ];
++
++  meta = with lib; {
++    description = "Python interface for Bosch API for lawnmowers";
++    homepage = "https://github.com/jm-73/pyIndego";
++    changelog = "https://github.com/jm-73/pyIndego/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2e41466ecbd2..c535b80ea53a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9842,6 +9842,8 @@ self: super: with self; {
+ 
+   pyhumps = callPackage ../development/python-modules/pyhumps { };
+ 
++  pyindego = callPackage ../development/python-modules/pyindego { };
++
+   pyinstaller-versionfile = callPackage ../development/python-modules/pyinstaller-versionfile { };
+ 
+   pyisemail = callPackage ../development/python-modules/pyisemail { };

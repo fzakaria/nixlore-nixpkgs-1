@@ -1,82 +1,28 @@
-From: "sarahec" <sarahec@nextquestion.net>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.joblib-spark: init at 0.5.2
-Date: Sat, 13 Apr 2024 22:54:42 +0000
-Message-ID: <303917.patch.99cdba6d791f@nixpkgs.nixlore.dev>
-In-Reply-To: <303917@nixpkgs.nixlore.dev>
-References: <303917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
+Date: Sat, 13 Apr 2024 23:03:20 +0000
+Message-ID: <303710.rc1564305044@nixpkgs.nixlore.dev>
+In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
+References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303917/commits/99cdba6d791fe641fa4ebd250360108c9fa8d958
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564305044
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/joblib-spark/default.nix   | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/joblib-spark/default.nix
+> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+> +    description = "A 4D Minesweeper game written in Godot";
+> +    license = licenses.mpl20;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ nayala ];
 
-diff --git a/pkgs/development/python-modules/joblib-spark/default.nix b/pkgs/development/python-modules/joblib-spark/default.nix
-new file mode 100644
-index 000000000000..2bc7a55b1002
---- /dev/null
-+++ b/pkgs/development/python-modules/joblib-spark/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, wheel
-+, joblib
-+, pyspark
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "joblib-spark";
-+  version = "0.5.2";
-+  pyproject = true;
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "joblib";
-+    repo = "joblib-spark";
-+    rev = "v${version}";
-+    hash = "sha256-RzkeOFAUI4gX2mgQRYw0LZbTTmAWmQvLTmQ8uo4kHa8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    joblib
-+    pyspark
-+  ];
-+
-+  pythonImportsCheck = [ "joblibspark" ];
-+
-+  meta = with lib; {
-+    description = "Joblib Apache Spark Backend";
-+    homepage = "https://github.com/joblib/joblib-spark";
-+    changelog = "https://github.com/joblib/joblib-spark/blob/${src.rev}/CHANGES.rst";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ sarahec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9054af524893..f37f39342697 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6035,6 +6035,8 @@ self: super: with self; {
- 
-   joblib = callPackage ../development/python-modules/joblib { };
- 
-+  joblib-spark = callPackage ../development/python-modules/joblib-spark { };
-+
-   johnnycanencrypt = callPackage ../development/python-modules/johnnycanencrypt {
-     inherit (pkgs.darwin.apple_sdk.frameworks) PCSC;
-   };
+thanks
+So if I change the package name as you suggested, this would be resolved too as it matches then, right?

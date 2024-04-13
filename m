@@ -1,124 +1,136 @@
 From: "Quantenzitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ydotool: move to pkgs/by-name, add meta.mainProgram, refactor
-Date: Sat, 13 Apr 2024 00:29:06 +0000
-Message-ID: <303745.patch.6722b4ade920@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/ydotool: init module
+Date: Sat, 13 Apr 2024 00:29:07 +0000
+Message-ID: <303745.patch.73d91cdd70bf@nixpkgs.nixlore.dev>
 In-Reply-To: <303745@nixpkgs.nixlore.dev>
 References: <303745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745/commits/6722b4ade920b46ff51144e06bffc92f7b8bb1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745/commits/73d91cdd70bf10f155d3701b0949ec227bfbaf31
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Cosima Neidahl <opna2608@protonmail.com>
 ---
- pkgs/by-name/yd/ydotool/package.nix    | 46 ++++++++++++++++++++++++++
- pkgs/tools/wayland/ydotool/default.nix | 31 -----------------
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 46 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/yd/ydotool/package.nix
- delete mode 100644 pkgs/tools/wayland/ydotool/default.nix
+ .../manual/release-notes/rl-2405.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/ydotool.nix            | 83 +++++++++++++++++++
+ 3 files changed, 86 insertions(+)
+ create mode 100644 nixos/modules/programs/ydotool.nix
 
-diff --git a/pkgs/by-name/yd/ydotool/package.nix b/pkgs/by-name/yd/ydotool/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index e9d13cc3c265..55fb366a75e9 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -209,6 +209,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [isolate](https://github.com/ioi/isolate), a sandbox for securely executing untrusted programs. Available as [security.isolate](#opt-security.isolate.enable).
+ 
++- [ydotool](https://github.com/ReimuNotMoe/ydotool), a generic command-line automation tool now has a module. Available as [programs.ydotool](#opt-programs.ydotool.enable)
++
+ - [private-gpt](https://github.com/zylon-ai/private-gpt), a service to interact with your documents using the power of LLMs, 100% privately, no data leaks. Available as [services.private-gpt](#opt-services.private-gpt.enable).
+ 
+ ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3cbb4617517a..f0bf5bf9ec30 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -308,6 +308,7 @@
+   ./programs/xwayland.nix
+   ./programs/yabar.nix
+   ./programs/yazi.nix
++  ./programs/ydotool.nix
+   ./programs/yubikey-touch-detector.nix
+   ./programs/zmap.nix
+   ./programs/zsh/oh-my-zsh.nix
+diff --git a/nixos/modules/programs/ydotool.nix b/nixos/modules/programs/ydotool.nix
 new file mode 100644
-index 000000000000..70c75165af45
+index 000000000000..f639e9283de4
 --- /dev/null
-+++ b/pkgs/by-name/yd/ydotool/package.nix
-@@ -0,0 +1,46 @@
++++ b/nixos/modules/programs/ydotool.nix
+@@ -0,0 +1,83 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  scdoc,
-+  util-linux,
-+  xorg,
++  pkgs,
++  ...
 +}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ydotool";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ReimuNotMoe";
-+    repo = "ydotool";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-MtanR+cxz6FsbNBngqLE+ITKPZFHmWGsD1mBDk0OVng=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace Daemon/ydotoold.c \
-+      --replace "/usr/bin/xinput" "${xorg.xinput}/bin/xinput"
-+    substituteInPlace Daemon/ydotool.service.in \
-+      --replace "/usr/bin/kill" "${util-linux}/bin/kill"
-+  '';
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    cmake
-+    scdoc
-+  ];
-+
++let
++  cfg = config.programs.ydotool;
++in
++{
 +  meta = {
-+    description = "Generic Linux command-line automation tool";
-+    homepage = "https://github.com/ReimuNotMoe/ydotool";
-+    license = lib.licenses.agpl3Plus;
-+    mainProgram = "ydotool";
-+    maintainers = with lib.maintainers; [
-+      willibutz
-+      kraem
-+    ];
-+    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ quantenzitrone ];
 +  };
-+})
-diff --git a/pkgs/tools/wayland/ydotool/default.nix b/pkgs/tools/wayland/ydotool/default.nix
-deleted file mode 100644
-index 42f95735de59..000000000000
---- a/pkgs/tools/wayland/ydotool/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, scdoc, util-linux, xorg }:
--
--stdenv.mkDerivation rec {
--  pname = "ydotool";
--  version = "1.0.4";
--
--  src = fetchFromGitHub {
--    owner = "ReimuNotMoe";
--    repo = "ydotool";
--    rev = "v${version}";
--    hash = "sha256-MtanR+cxz6FsbNBngqLE+ITKPZFHmWGsD1mBDk0OVng=";
--  };
--
--  postPatch = ''
--    substituteInPlace Daemon/ydotoold.c \
--      --replace "/usr/bin/xinput" "${xorg.xinput}/bin/xinput"
--    substituteInPlace Daemon/ydotool.service.in \
--      --replace "/usr/bin/kill" "${util-linux}/bin/kill"
--  '';
--
--  strictDeps = true;
--  nativeBuildInputs = [ cmake scdoc ];
--
--  meta = with lib; {
--    homepage = "https://github.com/ReimuNotMoe/ydotool";
--    description = "Generic Linux command-line automation tool";
--    license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ willibutz kraem ];
--    platforms = with platforms; linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 323c8fba6fcc..3714a4c3c51e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4766,8 +4766,6 @@ with pkgs;
- 
-   wtype = callPackage ../tools/wayland/wtype { };
- 
--  ydotool = callPackage ../tools/wayland/ydotool { };
--
-   cambalache = callPackage ../development/tools/cambalache { };
- 
-   cambrinary = python3Packages.callPackage ../applications/misc/cambrinary { };
++
++  options.programs.ydotool = {
++    enable = lib.mkEnableOption ''
++      ydotoold system service and install ydotool.
++      Add yourself to the 'ydotool' group to be able to use it.
++    '';
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.groups.ydotool = { };
++
++    systemd.services.ydotoold = {
++      description = "ydotoold - backend for ydotool";
++      wantedBy = [ "multi-user.target" ];
++      partOf = [ "multi-user.target" ];
++      serviceConfig = {
++        Group = "ydotool";
++        RuntimeDirectory = "ydotoold";
++        RuntimeDirectoryMode = "0750";
++        ExecStart = "${lib.getExe' pkgs.ydotool "ydotoold"} --socket-path=/run/ydotoold/socket --socket-perm=0660";
++
++        # hardening
++
++        ## allow access to uinput
++        DeviceAllow = [ "/dev/uinput" ];
++        DevicePolicy = "closed";
++
++        ## allow creation of unix sockets
++        RestrictAddressFamilies = [ "AF_UNIX" ];
++
++        CapabilityBoundingSet = "";
++        IPAddressDeny = "any";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateNetwork = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        ProtectUser = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
++        UMask = "0077";
++
++        # -> systemd-analyze security score 0.7 SAFE 😀
++      };
++    };
++
++    environment.variables = {
++      YDOTOOL_SOCKET = "/run/ydotoold/socket";
++    };
++    environment.systemPackages = with pkgs; [ ydotool ];
++  };
++}

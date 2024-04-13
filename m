@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-utils: add relativeLocation in toExtensionJson
-Date: Sat, 13 Apr 2024 17:29:31 +0000
-Message-ID: <279400.merged.1713029371@nixpkgs.nixlore.dev>
-In-Reply-To: <279400@nixpkgs.nixlore.dev>
-References: <279400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py65: 1.1.0 -> 1.2.0, clean up
+Date: Sat, 13 Apr 2024 22:58:58 +0000
+Message-ID: <279148.c2053787249@nixpkgs.nixlore.dev>
+In-Reply-To: <279148@nixpkgs.nixlore.dev>
+References: <279148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279400
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279148#issuecomment-2053787249
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5faab26458ee5d1e95b4932359590414c8c4e965.
+Result of `nixpkgs-review pr 279148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- py65 (python311Packages.py65)
+- py65.dist (python311Packages.py65.dist)
+- python312Packages.py65
+- python312Packages.py65.dist
+- smb3-foundry

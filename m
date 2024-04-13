@@ -1,16 +1,27 @@
 From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Sat, 13 Apr 2024 11:20:11 +0000
-Message-ID: <302300.c2053617632@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 11:23:48 +0000
+Message-ID: <302300.rc1563965565@nixpkgs.nixlore.dev>
+In-Reply-To: <302300.patch.378177d2693b@nixpkgs.nixlore.dev>
+References: <302300@nixpkgs.nixlore.dev> <302300.patch.378177d2693b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2053617632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#discussion_r1563965565
 X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a pity there is no `Kconfig` option for setting compressor's parameters. Perhaps I could try to tease upstream about that (though I have a feeling it'll get rejected).
-In any case, thank you very much @Ma27 for your work 😃
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -40,10 +40,14 @@ rec {
+> [...]
+> +        ${pkgs.stdenv.cc.libc}/lib/libpthread.so.* \
+> +        ${pkgs.zstd.out}/lib/libzstd.so.* \
+> +        ${pkgs.xz.out}/lib/liblzma.so.* \
+>          $out/lib
+>  
+>        # Copy BusyBox.
+>        cp -pd ${pkgs.busybox}/bin/* $out/bin
+> +      cp -pd ${pkgs.kmod}/bin/* $out/bin
+
+Ah, that's right, `busybox` doesn't support zstd modules in its `kmod`.

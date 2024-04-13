@@ -1,22 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb-next: Fix udev rule
-Date: Sat, 13 Apr 2024 23:37:05 +0000
-Message-ID: <303919.rc1564320541@nixpkgs.nixlore.dev>
-In-Reply-To: <303919.patch.671d051a48c7@nixpkgs.nixlore.dev>
-References: <303919@nixpkgs.nixlore.dev> <303919.patch.671d051a48c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
+Date: Sat, 13 Apr 2024 23:42:23 +0000
+Message-ID: <303710.rc1564323675@nixpkgs.nixlore.dev>
+In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
+References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303919#discussion_r1564320541
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564323675
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
-> @@ -1,6 +1,6 @@
->  { lib, wrapQtAppsHook, fetchFromGitHub, substituteAll, udev, stdenv
->  , pkg-config, qtbase, cmake, zlib, kmod, libXdmcp, qttools, qtx11extras, libdbusmenu
-> -, withPulseaudio ? stdenv.isLinux, libpulseaudio, quazip
-> +, withPulseaudio ? stdenv.isLinux, libpulseaudio, quazip, gnused
+> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+> +    description = "A 4D Minesweeper game written in Godot";
+> +    license = licenses.mpl20;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ nayala ];
 
-Not exclusive to withPulseaudio so move it to the previous line
+How do I know when it is applicable?

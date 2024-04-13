@@ -1,28 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.1.30 -> 0.1.31
-Date: Sat, 13 Apr 2024 08:07:01 +0000
-Message-ID: <303708.rc1563853749@nixpkgs.nixlore.dev>
-In-Reply-To: <303708.patch.3769ffed5960@nixpkgs.nixlore.dev>
-References: <303708@nixpkgs.nixlore.dev> <303708.patch.3769ffed5960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.0.20240411 -> 0.10.0.20240412
+Date: Sat, 13 Apr 2024 08:07:04 +0000
+Message-ID: <303729.merged.1712995624@nixpkgs.nixlore.dev>
+In-Reply-To: <303729@nixpkgs.nixlore.dev>
+References: <303729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303708#discussion_r1563853749
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303729
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-> @@ -55,13 +56,20 @@ let
->    };
->  
->  
-> -  validAccel = lib.assertOneOf "ollama.acceleration" acceleration [ null "rocm" "cuda" ];
-> -
-> +  validateAccel = lib.assertOneOf "ollama.acceleration" acceleration [ null "rocm" "cuda" ];
-
-```suggestion
-  validAccelerator = assert lib.assertOneOf "ollama.acceleration" acceleration [ null false "rocm" "cuda" ]; acceleration;
-```
-
-Then you don't have to `validateAccel &&` below
+Merged into master as 3d6f559ee5d7b875a0a4a72c4b7a803ee655eb41.

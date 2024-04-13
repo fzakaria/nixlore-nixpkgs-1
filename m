@@ -1,15 +1,15 @@
-From: "xinyifly" <xinyifly@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager keep 100% CPU usage after upgraded to 23.11
-Date: Fri, 12 Apr 2024 13:06:07 +0000
-Message-ID: <278005.closed.1712927167@nixpkgs.nixlore.dev>
-In-Reply-To: <278005@nixpkgs.nixlore.dev>
-References: <278005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miraclecast: 1.0-20190403 -> 1.0-20231112
+Date: Sat, 13 Apr 2024 23:23:12 +0000
+Message-ID: <277656.merged.1713050592@nixpkgs.nixlore.dev>
+In-Reply-To: <277656@nixpkgs.nixlore.dev>
+References: <277656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278005
-X-GitHub-Login: xinyifly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277656
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9e8bc41303b8d241b84c8a7d70db8822b4da0352.

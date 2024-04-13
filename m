@@ -1,15 +1,18 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "AldebaraanMKII" <AldebaraanMKII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Sat, 13 Apr 2024 13:16:23 +0000
-Message-ID: <303225.r1999255621@nixpkgs.nixlore.dev>
-In-Reply-To: <303225@nixpkgs.nixlore.dev>
-References: <303225@nixpkgs.nixlore.dev>
+Subject: Re: mission center fails to launch
+Date: Sat, 13 Apr 2024 13:29:01 +0000
+Message-ID: <303336.c2053647024@nixpkgs.nixlore.dev>
+In-Reply-To: <303336@nixpkgs.nixlore.dev>
+References: <303336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#pullrequestreview-1999255621
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303336#issuecomment-2053647024
+X-GitHub-Login: AldebaraanMKII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+[MyNixOSConfig.zip](https://github.com/NixOS/nixpkgs/files/14967495/MyNixOSConfig.zip)
+i can't seem to get it working with this config. Even setting 
+`nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";                  `
+so that every package uses the latest version doesn't make it work.

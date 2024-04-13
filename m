@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-print: 1.4.3 -> 1.5-unstable-2024-02-11
-Date: Sat, 13 Apr 2024 14:45:19 +0000
-Message-ID: <300353.merged.1713019519@nixpkgs.nixlore.dev>
-In-Reply-To: <300353@nixpkgs.nixlore.dev>
-References: <300353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages_5.mivisionx: fix build
+Date: Sat, 13 Apr 2024 15:04:34 +0000
+Message-ID: <300257.c2053671615@nixpkgs.nixlore.dev>
+In-Reply-To: <300257@nixpkgs.nixlore.dev>
+References: <300257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300353
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#issuecomment-2053671615
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3644d8d681f7ffa10c0c1cf4541df0280a8216e.
+@ulrikstrid would you mind also taking a look at this one?
+
+The reasons for the changes are explained in the commit messages.

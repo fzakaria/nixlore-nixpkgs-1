@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
-Date: Sat, 13 Apr 2024 20:05:23 +0000
-Message-ID: <285253.r1999342113@nixpkgs.nixlore.dev>
-In-Reply-To: <285253@nixpkgs.nixlore.dev>
-References: <285253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clairvoyant: 3.1.2 -> 3.1.3
+Date: Sat, 13 Apr 2024 22:43:15 +0000
+Message-ID: <285227.merged.1713048195@nixpkgs.nixlore.dev>
+In-Reply-To: <285227@nixpkgs.nixlore.dev>
+References: <285227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#pullrequestreview-1999342113
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285227
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as 311da2877ecab975cdb3c98366b3df0bd3a40ccc.

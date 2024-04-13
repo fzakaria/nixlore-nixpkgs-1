@@ -1,17 +1,17 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "flemzord" <flemzord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocmPackages_5.mivisionx: fix build
-Date: Sat, 13 Apr 2024 15:04:34 +0000
-Message-ID: <300257.c2053671615@nixpkgs.nixlore.dev>
-In-Reply-To: <300257@nixpkgs.nixlore.dev>
-References: <300257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.22.10 -> 1.23.1
+Date: Sat, 13 Apr 2024 16:21:39 +0000
+Message-ID: <300489.r1999310629@nixpkgs.nixlore.dev>
+In-Reply-To: <300489@nixpkgs.nixlore.dev>
+References: <300489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#issuecomment-2053671615
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300489#pullrequestreview-1999310629
+X-GitHub-Login: flemzord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulrikstrid would you mind also taking a look at this one?
+Approved.
 
-The reasons for the changes are explained in the commit messages.
+Reviewed-by: flemzord <flemzord@users.noreply.github.com>

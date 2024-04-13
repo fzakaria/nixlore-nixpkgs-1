@@ -1,27 +1,17 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Sat, 13 Apr 2024 10:54:05 +0000
-Message-ID: <292472.rc1563949622@nixpkgs.nixlore.dev>
-In-Reply-To: <292472.rc1543884230@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev> <292472.rc1543884230@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 11:20:23 +0000
+Message-ID: <292472.rc1563964233@nixpkgs.nixlore.dev>
+In-Reply-To: <292472.rc1543886199@nixpkgs.nixlore.dev>
+References: <292472@nixpkgs.nixlore.dev> <292472.rc1543886199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1563949622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1563964233
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -454,8 +436,28 @@ in
-> [...]
-> +      Example patch:
-> +      ```patch
-> +         networking.networkmanager = {
-> +      -    extraConfig = '''
-> +      -      [main]
-> +      -      no-autodefault=*
-> +      -    '''
-> +      +    extraConfig.main.no-auto-default = "*";
+> diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
 
-fixed
+I rebased now that the other pr is merged and the changes are gone so I'll mark this as resolved.

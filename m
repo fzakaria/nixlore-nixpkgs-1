@@ -1,30 +1,31 @@
 From: "Friedrich Altheide" <11352905+FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] virtualboxGuestAdditions: disable VBOX_WITH_UPDATE_AGENT
-Date: Sat, 13 Apr 2024 07:12:47 +0000
-Message-ID: <303790.patch.0d8d62378add@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] virtualboxGuestAdditions: disable more includes
+Date: Sat, 13 Apr 2024 07:12:48 +0000
+Message-ID: <303790.patch.0aaed9212aed@nixpkgs.nixlore.dev>
 In-Reply-To: <303790@nixpkgs.nixlore.dev>
 References: <303790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303790/commits/0d8d62378addefa14e3a025a797bffd0e8a42258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303790/commits/0aaed9212aeddd193bce895b55275e9233ba5171
 X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/virtualbox/guest-additions/builder.nix        | 1 +
- 1 file changed, 1 insertion(+)
+ .../virtualization/virtualbox/guest-additions/builder.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-index ec2fa5142ba6..2eaaba91d883 100644
+index 2eaaba91d883..6ae59040efc4 100644
 --- a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
 +++ b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-@@ -90,6 +90,7 @@ in stdenv.mkDerivation (finalAttrs: {
-       VBOX_WITH_GUEST_CONTROL := 1
-       VBOX_WITHOUT_LINUX_GUEST_PACKAGE := 1
-       VBOX_WITH_PAM :=
-+      VBOX_WITH_UPDATE_AGENT :=
+@@ -79,6 +79,8 @@ in stdenv.mkDerivation (finalAttrs: {
+       VBOX_USE_SYSTEM_XORG_HEADERS := 1
+       VBOX_USE_SYSTEM_GL_HEADERS := 1
+       VBOX_NO_LEGACY_XORG_X11 := 1
++      SDK_VBoxLibPng_INCS :=
++      SDK_VBoxLibXml2_INCS :=
  
-       VBOX_BUILD_PUBLISHER := _NixOS
-       LOCAL_CONFIG
+       SDK_VBoxOpenSslStatic_INCS := ${openssl.dev}/include/ssl
+ 

@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
-Date: Sat, 13 Apr 2024 14:39:39 +0000
-Message-ID: <303521.rc1564070239@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 14:41:53 +0000
+Message-ID: <303521.rc1564071282@nixpkgs.nixlore.dev>
 In-Reply-To: <303521.rc1564069215@nixpkgs.nixlore.dev>
 References: <303521@nixpkgs.nixlore.dev> <303521.rc1564069215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564070239
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564071282
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -           RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 > +diff --git a/CMakeLists.txt b/CMakeLists.txt
 
-Idk either, could be things got mixed up? Should I just copy what we got in master?
+Yes. This file looks like `pkgs/development/compilers/llvm/git/llvm/gnu-install-dirs.patch`, actually.

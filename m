@@ -1,34 +1,20 @@
-From: "Preston Hunt" <me@prestonhunt.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/greenclip: restart daemon if it exits
-Date: Sat, 13 Apr 2024 16:11:19 +0000
-Message-ID: <303859.patch.6f51d654868c@nixpkgs.nixlore.dev>
-In-Reply-To: <303859@nixpkgs.nixlore.dev>
-References: <303859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bird: remove globin as maintainer
+Date: Sat, 13 Apr 2024 16:14:16 +0000
+Message-ID: <303860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303859/commits/6f51d654868c0198ad836b7edd1cbc7b14e25ca9
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303860
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/greenclip.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #300977.
 
-diff --git a/nixos/modules/services/misc/greenclip.nix b/nixos/modules/services/misc/greenclip.nix
-index 554769b63331..c2fb0be9a786 100644
---- a/nixos/modules/services/misc/greenclip.nix
-+++ b/nixos/modules/services/misc/greenclip.nix
-@@ -18,7 +18,10 @@ in {
-       description = "greenclip daemon";
-       wantedBy = [ "graphical-session.target" ];
-       after    = [ "graphical-session.target" ];
--      serviceConfig.ExecStart = "${cfg.package}/bin/greenclip daemon";
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/greenclip daemon";
-+        Restart = "always";
-+      };
-     };
- 
-     environment.systemPackages = [ cfg.package ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303860
+base-commit: 8d33b703598932e2bc71a63341e092f275c0dbfa

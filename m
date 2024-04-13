@@ -1,32 +1,29 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Sat, 13 Apr 2024 13:10:26 +0000
-Message-ID: <303225.rc1564018196@nixpkgs.nixlore.dev>
-In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
-References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: 20.5 -> 21.0
+Date: Sat, 13 Apr 2024 13:13:48 +0000
+Message-ID: <303497.rc1564020923@nixpkgs.nixlore.dev>
+In-Reply-To: <303497.rc1563955388@nixpkgs.nixlore.dev>
+References: <303497@nixpkgs.nixlore.dev> <303497.rc1563955388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1564018196
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303497#discussion_r1564020923
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -120,13 +92,19 @@ in stdenv.mkDerivation {
 > [...]
 > +
-> +          To define your current desktop environment, run `echo $XDG_CURRENT_DESKTOP`.
-> +
-> +          The default value is used when the desktop environment is not found in the configuration.
-> +        '';
-> +        example = {
-> +          default = [ "kitty.desktop" ];
-> +          GNOME = [ "com.raggesilver.BlackBox.desktop" ];
+>      buildInputs = [
+>        gnutls libidn2 libtasn1 nasm p11-kit
+>        libxml2 python3Packages.python
+>        boost libmicrohttpd
+>        gettext pcre-cpp yajl fribidi libva libdrm
+> -      openssl gperf tinyxml2 taglib libssh
+> +      openssl gperf tinyxml2 tinyxml-2 taglib libssh
 
-```suggestion
-          default = [ "kitty.desktop" ];
-          GNOME = [ "com.raggesilver.BlackBox.desktop" "org.gnome.Terminal.desktop" ];
-```
+yes, both still needed:
 
-an example of multiple terminals is probably good
+https://github.com/xbmc/xbmc/blob/4d70847511fc1461a12218020b57c77b861c1a67/CMakeLists.txt#L223-L224

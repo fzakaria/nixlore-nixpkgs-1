@@ -1,19 +1,25 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ex_doc: 0.31.2 -> 0.32.0
-Date: Sat, 13 Apr 2024 01:31:33 +0000
-Message-ID: <303282.r1998907403@nixpkgs.nixlore.dev>
-In-Reply-To: <303282@nixpkgs.nixlore.dev>
-References: <303282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
+Date: Sat, 13 Apr 2024 01:53:39 +0000
+Message-ID: <303416.rc1563575137@nixpkgs.nixlore.dev>
+In-Reply-To: <303416.rc1562890052@nixpkgs.nixlore.dev>
+References: <303416@nixpkgs.nixlore.dev> <303416.rc1562890052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303282#pullrequestreview-1998907403
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#discussion_r1563575137
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+> @@ -62,6 +48,10 @@ stdenv.mkDerivation rec {
+>      CFLAGS="$CFLAGS_FOR_BUILD" \
+>      CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
+>      LDFLAGS="$LDFLAGS_FOR_BUILD" \
+> +
+> +    # write rebuild args to file after bootstrap
+> +    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
+> +
 
-Appears to work after testing 👍
-
-Reviewed-by: chiroptical <chiroptical@users.noreply.github.com>
+`postPatch` has nothing to do with patches, you can leave it there.

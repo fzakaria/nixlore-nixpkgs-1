@@ -1,27 +1,25 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
-Date: Sat, 13 Apr 2024 14:59:16 +0000
-Message-ID: <303521.rc1564081033@nixpkgs.nixlore.dev>
-In-Reply-To: <303521.rc1564069215@nixpkgs.nixlore.dev>
-References: <303521@nixpkgs.nixlore.dev> <303521.rc1564069215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
+Date: Sat, 13 Apr 2024 15:04:28 +0000
+Message-ID: <303416.rc1564083644@nixpkgs.nixlore.dev>
+In-Reply-To: <303416.rc1562890052@nixpkgs.nixlore.dev>
+References: <303416@nixpkgs.nixlore.dev> <303416.rc1562890052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564081033
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#discussion_r1564083644
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/git/clang/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/git/clang/gnu-install-dirs.patch
-> @@ -1,71 +1,137 @@
-> [...]
-> -           COMPONENT ${lib}
-> -           ${export_to_clangtargets}
-> --          LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-> --          ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-> -+          LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-> -+          ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-> -           RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
-> +diff --git a/CMakeLists.txt b/CMakeLists.txt
+> diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+> @@ -62,6 +48,10 @@ stdenv.mkDerivation rec {
+>      CFLAGS="$CFLAGS_FOR_BUILD" \
+>      CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
+>      LDFLAGS="$LDFLAGS_FOR_BUILD" \
+> +
+> +    # write rebuild args to file after bootstrap
+> +    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
+> +
 
-Well, I'll have to try that this evening.
+I've updated it, please check.

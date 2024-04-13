@@ -1,27 +1,29 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 1.2.15 -> 1.2.16.1
-Date: Sat, 13 Apr 2024 06:15:31 +0000
-Message-ID: <303775.rc1563748004@nixpkgs.nixlore.dev>
-In-Reply-To: <303775.rc1563747001@nixpkgs.nixlore.dev>
-References: <303775@nixpkgs.nixlore.dev> <303775.rc1563747001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castero: init at 0.9.5
+Date: Sat, 13 Apr 2024 06:19:15 +0000
+Message-ID: <303771.rc1563749868@nixpkgs.nixlore.dev>
+In-Reply-To: <303771.patch.87ef9f4b1598@nixpkgs.nixlore.dev>
+References: <303771@nixpkgs.nixlore.dev> <303771.patch.87ef9f4b1598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303775#discussion_r1563748004
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303771#discussion_r1563749868
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/anilibria-winmaclinux/default.nix b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-> @@ -11,23 +11,27 @@
+> diff --git a/pkgs/by-name/ca/castero/package.nix b/pkgs/by-name/ca/castero/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  version = "1.2.16.1";
->  
->    src = fetchFromGitHub {
->      owner = "anilibria";
->      repo = "anilibria-winmaclinux";
->      rev = version;
-> -    sha256 = "sha256-pfM3o4H3XJ4ZE0FXVR1k8pc7lr7SOQjKEMWuG9YkvvI=";
-> +    sha256 = "sha256-QQliz/tLeYsWgh/ZAO7FfbApAEqWhWoaQe9030QZxA8=";
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "castero";
+> +  version = "0.9.5";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xgi";
+> +    repo = pname;
 
-done
+usage of pname is considered anti-pattern
+
+https://github.com/NixOS/nixpkgs/issues/277994

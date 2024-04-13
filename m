@@ -1,19 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fragments: 2.1.1 -> 3.0.0
-Date: Sat, 13 Apr 2024 18:09:58 +0000
-Message-ID: <303867.c2053719801@nixpkgs.nixlore.dev>
-In-Reply-To: <303867@nixpkgs.nixlore.dev>
-References: <303867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-calc: 2.12.2 -> 2.12.3
+Date: Sat, 13 Apr 2024 18:15:18 +0000
+Message-ID: <303847.r1999326957@nixpkgs.nixlore.dev>
+In-Reply-To: <303847@nixpkgs.nixlore.dev>
+References: <303847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303867#issuecomment-2053719801
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303847#pullrequestreview-1999326957
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Built & Tested.
+
+Result of `nixpkgs-review pr 303847` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- fragments
+- mini-calc
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

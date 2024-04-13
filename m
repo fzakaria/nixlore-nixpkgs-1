@@ -1,33 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.21.1 -> 0.22.0
-Date: Sat, 13 Apr 2024 18:00:41 +0000
-Message-ID: <303634.c2053717207@nixpkgs.nixlore.dev>
-In-Reply-To: <303634@nixpkgs.nixlore.dev>
-References: <303634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixel-code: 2.1 -> 2.2
+Date: Sat, 13 Apr 2024 18:01:33 +0000
+Message-ID: <303757.r1999325137@nixpkgs.nixlore.dev>
+In-Reply-To: <303757@nixpkgs.nixlore.dev>
+References: <303757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303634#issuecomment-2053717207
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303757#pullrequestreview-1999325137
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  15 packages built:
-
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- python311Packages.flet
-- python311Packages.flet-core
-- python311Packages.flet-core.dist
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet
-- python312Packages.flet-core
-- python312Packages.flet-core.dist
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

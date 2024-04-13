@@ -1,19 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
-Date: Sat, 13 Apr 2024 10:45:42 +0000
-Message-ID: <295107.rc1563945921@nixpkgs.nixlore.dev>
-In-Reply-To: <295107@nixpkgs.nixlore.dev>
-References: <295107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins.gap: patch ffmpeg to avoid asm error
+Date: Sat, 13 Apr 2024 12:59:40 +0000
+Message-ID: <295257.c2053640037@nixpkgs.nixlore.dev>
+In-Reply-To: <295257@nixpkgs.nixlore.dev>
+References: <295257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#discussion_r1563945921
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295257#issuecomment-2053640037
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/basalt-monado/default.nix b/pkgs/applications/graphics/basalt-monado/default.nix
+Result of `nixpkgs-review pr 295257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh I should have been a little more precise. So we can keep this package in `pkgs/by-name` we just add a callPackage to `all-packages.nix` that will override the automatic invocation.
+  2 packages built:
 
-See this package as an example: https://github.com/NixOS/nixpkgs/pull/302517
+- gimp-with-plugins
+- gimpPlugins.gap

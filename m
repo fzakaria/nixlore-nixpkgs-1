@@ -1,15 +1,15 @@
-From: "malteneuss" <malteneuss@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Ollama-webui package and service for Mixtral
-Date: Sat, 06 Apr 2024 20:51:49 +0000
-Message-ID: <275448.c2041202792@nixpkgs.nixlore.dev>
-In-Reply-To: <275448@nixpkgs.nixlore.dev>
-References: <275448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Rename autocreate (a no-op) to verify_bucket_exists
+Date: Sat, 13 Apr 2024 20:21:44 +0000
+Message-ID: <275165.c2053749792@nixpkgs.nixlore.dev>
+In-Reply-To: <275165@nixpkgs.nixlore.dev>
+References: <275165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275448#issuecomment-2041202792
-X-GitHub-Login: malteneuss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275165#issuecomment-2053749792
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada @mschwaig Thanks for the review comments and pushing this topic further. I've been busy with my full-time job and a two year old, and have little to no time to move this forward in the next months. Would your branch be stable and usable enough to be merged and improved in smaller steps?
+SGTM. Would you mind rebasing?

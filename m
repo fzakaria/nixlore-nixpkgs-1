@@ -1,13 +1,13 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
-Date: Sat, 13 Apr 2024 23:42:23 +0000
-Message-ID: <303710.rc1564323675@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 23:46:49 +0000
+Message-ID: <303710.rc1564325405@nixpkgs.nixlore.dev>
 In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
 References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564323675
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564325405
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms   = platforms.linux;
 > +    maintainers = with maintainers; [ nayala ];
 
-How do I know when it is applicable?
+When there's a main executable. for example, pkgs.coreutils don't have a mainProgram, because there is multiple executable (eg: `ls` `dd` `sha1sum` `cat`) in the package and none of them are the *main* executable

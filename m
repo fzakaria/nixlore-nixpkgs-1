@@ -1,23 +1,21 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Fri, 12 Apr 2024 20:59:06 +0000
-Message-ID: <291705.rc1563194369@nixpkgs.nixlore.dev>
-In-Reply-To: <291705.rc1560047719@nixpkgs.nixlore.dev>
-References: <291705@nixpkgs.nixlore.dev> <291705.rc1560047719@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 00:22:26 +0000
+Message-ID: <291705.r1998770857@nixpkgs.nixlore.dev>
+In-Reply-To: <291705@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#discussion_r1563194369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#pullrequestreview-1998770857
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
-> @@ -20,17 +20,17 @@
->  , stdenv
->    # Options:
->  , cudaSupport ? config.cudaSupport
-> -, cudaPackagesGoogle
-> +, cudaPackages
+Approved.
 
-I propose that we remove the `cudaPackagesGoogle` alias since its ref count is now 1.
+LGTM
+
+I'm a tad concerned about removing the `passthru.cudaPackages` bits, but I wasn't able to find any usages in nixpkgs in my cursory search.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

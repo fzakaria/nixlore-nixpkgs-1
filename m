@@ -1,49 +1,39 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "necrophcodr" <nc@scalehost.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fteqw: unstable-2023-08-03 -> 0-unstable-2024-04-13
-Date: Sat, 13 Apr 2024 10:39:39 +0000
-Message-ID: <303813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fteqw: unstable-2023-08-03 -> 0-unstable-2024-04-13
+Date: Sat, 13 Apr 2024 10:39:40 +0000
+Message-ID: <303813.patch.0e9632b597df@nixpkgs.nixlore.dev>
+In-Reply-To: <303813@nixpkgs.nixlore.dev>
+References: <303813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303813/commits/0e9632b597df1e7736d2ea191fe9fe3bd62fef0e
 X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Just a simple update. There's no formal changelog upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/fteqw/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303813
-base-commit: 01bbd6cee73bcb6dbe11a44722cb3ed4bc829577
+diff --git a/pkgs/games/fteqw/generic.nix b/pkgs/games/fteqw/generic.nix
+index a525cf5a6c44..2d83b8b2af81 100644
+--- a/pkgs/games/fteqw/generic.nix
++++ b/pkgs/games/fteqw/generic.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation {
+   inherit pname buildFlags buildInputs nativeBuildInputs postFixup;
+-  version = "unstable-2023-08-03";
++  version = "0-unstable-2024-04-13";
+ 
+   src = fetchFromGitHub {
+     owner = "fte-team";
+     repo = "fteqw";
+-    rev = "3adec5d0a53ba9ae32a92fc0a805cf6d5ec107fb";
+-    hash = "sha256-p/U02hwKI+YqlVXIS/7+gujknNDLr5L53unjvG5qLJU=";
++    rev = "1f9f3635f0aef3b2eed6b40e35fcf6223c6ad533";
++    hash = "sha256-AgTkkP8pT6yioIcVNpxmfCFF0M+7BGx3TXgQSkOgfPI=";
+   };
+ 
+   makeFlags = [

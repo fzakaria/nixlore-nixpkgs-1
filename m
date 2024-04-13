@@ -1,15 +1,15 @@
 From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coder: add update script
-Date: Sat, 13 Apr 2024 19:28:38 +0000
-Message-ID: <303885.c2053738468@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 19:29:17 +0000
+Message-ID: <303885.c2053738579@nixpkgs.nixlore.dev>
 In-Reply-To: <303885@nixpkgs.nixlore.dev>
 References: <303885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303885#issuecomment-2053738468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303885#issuecomment-2053738579
 X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. Will change!
+@superherointj fixed!

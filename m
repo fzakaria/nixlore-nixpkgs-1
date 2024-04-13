@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] function-runner: 4.2.0 -> 5.0.0
-Date: Sat, 13 Apr 2024 01:02:30 +0000
-Message-ID: <303751.patch.6dacda320745@nixpkgs.nixlore.dev>
-In-Reply-To: <303751@nixpkgs.nixlore.dev>
-References: <303751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_27: init at 27-rc2
+Date: Sat, 13 Apr 2024 01:02:57 +0000
+Message-ID: <303750.rc1563478935@nixpkgs.nixlore.dev>
+In-Reply-To: <303750.patch.92b656e0446a@nixpkgs.nixlore.dev>
+References: <303750@nixpkgs.nixlore.dev> <303750.patch.92b656e0446a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303751/commits/6dacda320745e393854a258c399c216fea958d47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303750#discussion_r1563478935
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/function-runner/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -114,8 +117,18 @@ stdenv.mkDerivation ({
+> [...]
+> +  # For OTP 27+ we need ex_doc to build the documentation
+> +  # When exdocSupport is enabled, patch ex_doc and setup necessary assets
+>    preConfigure = ''
+>      ./otp_build autoconf
+> +  '' + optionalString exdocSupport ''
+> +    mkdir -p $out/bin
+> +    cp ${exdoc}/bin/.ex_doc-wrapped $out/bin/ex_doc
+> +    sed -i "1 s:^.*$:#!$out/bin/escript:" $out/bin/ex_doc
 
-diff --git a/pkgs/development/web/function-runner/default.nix b/pkgs/development/web/function-runner/default.nix
-index ba1be2863f81..1eb7dff5b2e2 100644
---- a/pkgs/development/web/function-runner/default.nix
-+++ b/pkgs/development/web/function-runner/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "function-runner";
--  version = "4.2.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Shopify";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-33UVo7mPD/o3Z/R5PFhosiSLFLLpJ0pHqUbKtX6THJE=";
-+    sha256 = "sha256-Li3v3kXze0KgK16XVwdshZWaRF89YSC1Yk9iHXfGWKI=";
-   };
- 
--  cargoHash = "sha256-TNbGmqITCk1VKVuO46LxO+zjAG7Laguq7EAruuhJIxk=";
-+  cargoHash = "sha256-jPiy4ULEfF/aRhWV1j2SOIe2u9uctEsmzWQ6MLXRu7A=";
- 
-   meta = with lib; {
-     description = "A CLI tool which allows you to run Wasm Functions intended for the Shopify Functions infrastructure";
+Step 2. patch the `ex_doc` executable to use the current derivation's `escript`

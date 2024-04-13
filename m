@@ -1,31 +1,27 @@
-From: "colbs255" <colby@dev.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: add desktop file
-Date: Sat, 13 Apr 2024 23:22:56 +0000
-Message-ID: <303923.patch.7c6344a39ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <303923@nixpkgs.nixlore.dev>
-References: <303923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
+Date: Sat, 13 Apr 2024 23:24:43 +0000
+Message-ID: <303710.rc1564314632@nixpkgs.nixlore.dev>
+In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
+References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303923/commits/7c6344a39ab5d6a4af574eb875db8dbf24c23809
-X-GitHub-Login: colbs255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564314632
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bottom/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+> +    description = "A 4D Minesweeper game written in Godot";
+> +    license = licenses.mpl20;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ nayala ];
 
-diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
-index b325d7b66c41..bef7d0e4264f 100644
---- a/pkgs/tools/system/bottom/default.nix
-+++ b/pkgs/tools/system/bottom/default.nix
-@@ -34,6 +34,8 @@ rustPlatform.buildRustPackage rec {
-     installShellCompletion \
-       target/tmp/bottom/completion/btm.{bash,fish} \
-       --zsh target/tmp/bottom/completion/_btm
-+
-+    install -Dm444 desktop/bottom.desktop -t $out/share/applications
-   '';
- 
-   BTM_GENERATE = true;
+Now I'm confused... so I need to add this to every single package?

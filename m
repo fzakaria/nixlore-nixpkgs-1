@@ -1,22 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
-Date: Sat, 13 Apr 2024 07:35:20 +0000
-Message-ID: <303682.rc1563836540@nixpkgs.nixlore.dev>
-In-Reply-To: <303682.rc1563583910@nixpkgs.nixlore.dev>
-References: <303682@nixpkgs.nixlore.dev> <303682.rc1563583910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.21.0 -> 0.22.0
+Date: Sat, 13 Apr 2024 07:37:34 +0000
+Message-ID: <303763.merged.1712993854@nixpkgs.nixlore.dev>
+In-Reply-To: <303763@nixpkgs.nixlore.dev>
+References: <303763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1563836540
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303763
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -16,6 +17,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      hash = "sha256-HMK3sebq/9TuxHQ75+5UIMvN09cPWmq7TFBBwRY4X7o=";
->    };
->  
-> +  patches = [
-
-I updated the description and I no longer touch `pkgs.vcpkg`. There's no need to synchronize any patches yet
+Merged into master as ac6c93e57592408c7fb65cfd35b3293435589089.

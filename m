@@ -1,17 +1,15 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fteqw: unstable-2023-08-03 -> 0-unstable-2024-04-13
-Date: Sat, 13 Apr 2024 21:10:37 +0000
-Message-ID: <303813.c2053762343@nixpkgs.nixlore.dev>
-In-Reply-To: <303813@nixpkgs.nixlore.dev>
-References: <303813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] bird: add herbetom as maintainer
+Date: Sat, 13 Apr 2024 21:11:55 +0000
+Message-ID: <303881.merged.1713042715@nixpkgs.nixlore.dev>
+In-Reply-To: <303881@nixpkgs.nixlore.dev>
+References: <303881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303813#issuecomment-2053762343
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303881
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you update commit message and PR title ?
-
-done!
+Merged into release-23.11 as c27f3b6d8e29346af16eecc0e9d54b1071eae27e.

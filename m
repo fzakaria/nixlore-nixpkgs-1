@@ -1,27 +1,20 @@
 From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sat, 13 Apr 2024 00:12:27 +0000
-Message-ID: <296461.rc1563405489@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1562284740@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1562284740@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 00:37:54 +0000
+Message-ID: <296461.r1998774656@nixpkgs.nixlore.dev>
+In-Reply-To: <296461@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1563405489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#pullrequestreview-1998774656
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libmambapy/default.nix b/pkgs/development/python-modules/libmambapy/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  buildPhase = ''
-> +    ninjaBuildPhase
-> +    cp -r libmambapy ../libmambapy
-> +    cd ../libmambapy
-> +    pypaBuildPhase
-> +  '';
-> +
-> +  pythonPath = [
+I've made all the updates.
 
-It's a python package build dependency. I've renamed it `build-system`
+
+I've updated the default libsolv library tonow build with conda as a default. 
+Regarding the language in the release notes: I don't have any preference. Both are fine with me. I've updated them with your suggestions. 
+pythonImportChecks: There was one package (conda-libmamba-solver) that I could not add it as it would create a circular dependency. I left a comment about it.

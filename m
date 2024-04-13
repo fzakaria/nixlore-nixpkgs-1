@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-components.midea-air-appliances-lan: 0.9.2 -> 0.9.4
-Date: Sat, 13 Apr 2024 07:12:55 +0000
-Message-ID: <303788.merged.1712992375@nixpkgs.nixlore.dev>
-In-Reply-To: <303788@nixpkgs.nixlore.dev>
-References: <303788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 8.1.27 -> 8.1.28, 8.2.17 -> 8.2.18, 8.3.4 -> 8.3.6, fix CVE-2024-2756, CVE-2024-3096, CVE-2024-2757
+Date: Sat, 13 Apr 2024 07:22:36 +0000
+Message-ID: <303711.merged.1712992956@nixpkgs.nixlore.dev>
+In-Reply-To: <303711@nixpkgs.nixlore.dev>
+References: <303711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303788
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303711
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b33dd0d92dc2fe4625bd4c113a7cf2ad5f92734c.
+Merged into master as 4370f64a6caa70951d1bf214a1cadd9cb47396c3.

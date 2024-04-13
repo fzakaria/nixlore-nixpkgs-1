@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DrakaSAN" <DrakaSAN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
-Date: Sat, 13 Apr 2024 19:18:35 +0000
-Message-ID: <301010.c2053736554@nixpkgs.nixlore.dev>
-In-Reply-To: <301010@nixpkgs.nixlore.dev>
-References: <301010@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postman fails to install
+Date: Sat, 13 Apr 2024 20:57:46 +0000
+Message-ID: <300587.c2053759759@nixpkgs.nixlore.dev>
+In-Reply-To: <300587@nixpkgs.nixlore.dev>
+References: <300587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#issuecomment-2053736554
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300587#issuecomment-2053759759
+X-GitHub-Login: DrakaSAN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1588
+@boustanihani  I am currently having the exact same error, what did you do to fix it before marking it as complete ?

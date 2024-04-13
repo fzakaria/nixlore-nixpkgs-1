@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamlink-twitch-gui-bin: desktop icons
-Date: Sat, 13 Apr 2024 10:42:29 +0000
-Message-ID: <303275.merged.1713004949@nixpkgs.nixlore.dev>
-In-Reply-To: <303275@nixpkgs.nixlore.dev>
-References: <303275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: 20.5 -> 21.0
+Date: Sat, 13 Apr 2024 11:01:57 +0000
+Message-ID: <303497.rc1563954939@nixpkgs.nixlore.dev>
+In-Reply-To: <303497.patch.f54620d0891d@nixpkgs.nixlore.dev>
+References: <303497@nixpkgs.nixlore.dev> <303497.patch.f54620d0891d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303497#discussion_r1563954939
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26e5c05a146f54dac3871e9f6a6d5f21520b3b7d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35902,15 +35902,18 @@ with pkgs;
+>    kodiPackages = recurseIntoAttrs (kodi.packages);
+>  
+>    kodi = callPackage ../applications/video/kodi {
+> +    ffmpeg = ffmpeg_6-full;
+
+Why do we have to fix the version here? Is this because we need the full package?

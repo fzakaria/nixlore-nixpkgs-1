@@ -1,19 +1,15 @@
-From: "amatrelan" <amatrelan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyprland crashes on startup
-Date: Sat, 13 Apr 2024 17:20:06 +0000
-Message-ID: <301892.c2053707153@nixpkgs.nixlore.dev>
-In-Reply-To: <301892@nixpkgs.nixlore.dev>
-References: <301892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtommath: 1.2.1 -> 1.3.0
+Date: Sat, 13 Apr 2024 21:44:05 +0000
+Message-ID: <301674.merged.1713044645@nixpkgs.nixlore.dev>
+In-Reply-To: <301674@nixpkgs.nixlore.dev>
+References: <301674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2053707153
-X-GitHub-Login: amatrelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301674
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had a similar problem, i fixed it by allowing read/write/execute to `/user/share`
-
-Did you put `777` on that or some other rule?
-
-edit: put 777 for now, and now Hyprland works just fine.
+Merged into master as 3d2afcff3f70f4df84c44e0e19f382452742cee2.

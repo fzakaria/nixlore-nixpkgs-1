@@ -1,49 +1,119 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] templ: move to `pkgs/by-name`
-Date: Sat, 13 Apr 2024 16:46:52 +0000
-Message-ID: <303866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] templ: move to `pkgs/by-name`
+Date: Sat, 13 Apr 2024 16:46:53 +0000
+Message-ID: <303866.patch.2e1cafdad3fb@nixpkgs.nixlore.dev>
+In-Reply-To: <303866@nixpkgs.nixlore.dev>
+References: <303866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303866/commits/2e1cafdad3fbb14ad1120f20871b9eeb1705e795
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC: @a-h
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/templ/package.nix        | 36 ++++++++++++++++++++++++
+ pkgs/development/tools/templ/default.nix | 36 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/te/templ/package.nix
+ delete mode 100644 pkgs/development/tools/templ/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303866
-base-commit: c7c6f047b357ec100354fa1531a26c1f8c6367ca
+diff --git a/pkgs/by-name/te/templ/package.nix b/pkgs/by-name/te/templ/package.nix
+new file mode 100644
+index 000000000000..f3442c0de4fb
+--- /dev/null
++++ b/pkgs/by-name/te/templ/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "templ";
++  version = "0.2.663";
++
++  src = fetchFromGitHub {
++    owner = "a-h";
++    repo = "templ";
++    rev = "v${version}";
++    hash = "sha256-TU8QG6OmUzSNDAX9W0Ntmz5cucLqVQeTskfnJbm/YM0=";
++  };
++
++  vendorHash = "sha256-Upd5Wq4ajsyOMDiAWS2g2iNO1sm1XJc43AFQLIo5eDM=";
++
++  subPackages = [ "cmd/templ" ];
++
++  CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-extldflags -static"
++  ];
++
++  meta = {
++    description = "A language for writing HTML user interfaces in Go";
++    homepage = "https://github.com/a-h/templ";
++    license = lib.licenses.mit;
++    mainProgram = "templ";
++    maintainers = with lib.maintainers; [ luleyleo ];
++  };
++}
+diff --git a/pkgs/development/tools/templ/default.nix b/pkgs/development/tools/templ/default.nix
+deleted file mode 100644
+index d4380a959609..000000000000
+--- a/pkgs/development/tools/templ/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-}:
+-
+-buildGoModule rec {
+-  pname = "templ";
+-  version = "0.2.663";
+-
+-  subPackages = [ "cmd/templ" ];
+-
+-  CGO_ENABLED = 0;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-extldflags -static"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    owner = "a-h";
+-    repo = "templ";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-TU8QG6OmUzSNDAX9W0Ntmz5cucLqVQeTskfnJbm/YM0=";
+-  };
+-
+-  vendorHash = "sha256-Upd5Wq4ajsyOMDiAWS2g2iNO1sm1XJc43AFQLIo5eDM=";
+-
+-  meta = with lib; {
+-    description = "A language for writing HTML user interfaces in Go";
+-    homepage = "https://templ.guide/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ luleyleo ];
+-    mainProgram = "templ";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a6e6d9754569..cfe8fd14346d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29531,8 +29531,6 @@ with pkgs;
+ 
+   template-glib = callPackage ../development/libraries/template-glib { };
+ 
+-  templ = callPackage ../development/tools/templ { };
+-
+   tempora_lgc = callPackage ../data/fonts/tempora-lgc { };
+ 
+   tenderness = callPackage ../data/fonts/tenderness { };

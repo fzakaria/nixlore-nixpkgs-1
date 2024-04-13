@@ -1,17 +1,29 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: add meta.pkgConfigModules, passthru.tests.pkg-config
-Date: Sat, 13 Apr 2024 10:53:45 +0000
-Message-ID: <302109.r1999227725@nixpkgs.nixlore.dev>
-In-Reply-To: <302109@nixpkgs.nixlore.dev>
-References: <302109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiasl: init at 1.1.67
+Date: Sat, 13 Apr 2024 11:00:58 +0000
+Message-ID: <302104.rc1563954584@nixpkgs.nixlore.dev>
+In-Reply-To: <302104.patch.5e0952e26454@nixpkgs.nixlore.dev>
+References: <302104@nixpkgs.nixlore.dev> <302104.patch.5e0952e26454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302109#pullrequestreview-1999227725
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302104#discussion_r1563954584
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xi/xiasl/package.nix b/pkgs/by-name/xi/xiasl/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      categories = [ "Development" "IDE" ];
+> +    })
+> +  ];
+> +
+> +  meta = {
+> +    description = "A cross-platform DSDT & SSDT IDE";
+> +    homepage = "https://github.com/ic005k/Xiasl";
+> +    downloadPage = "${finalAttrs.meta.homepage}/releases";
 
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+```suggestion
+    downloadPage = "https://github.com/ic005k/Xiasl/releases";
+```

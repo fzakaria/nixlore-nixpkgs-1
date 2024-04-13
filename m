@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oncalendar: 1.0 -> 1.1
-Date: Sat, 13 Apr 2024 06:35:11 +0000
-Message-ID: <303783.patch.1a6e0b9a8265@nixpkgs.nixlore.dev>
-In-Reply-To: <303783@nixpkgs.nixlore.dev>
-References: <303783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.4.1 -> 24.4.2
+Date: Sat, 13 Apr 2024 06:35:53 +0000
+Message-ID: <303685.r1999066263@nixpkgs.nixlore.dev>
+In-Reply-To: <303685@nixpkgs.nixlore.dev>
+References: <303685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303783/commits/1a6e0b9a82659ae8a36d1b80aebcabe89f806916
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303685#pullrequestreview-1999066263
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oncalendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/oncalendar/default.nix b/pkgs/development/python-modules/oncalendar/default.nix
-index 5b4920a6cef7..f37261a058bd 100644
---- a/pkgs/development/python-modules/oncalendar/default.nix
-+++ b/pkgs/development/python-modules/oncalendar/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "oncalendar";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "cuu508";
-     repo = "oncalendar";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eQYxOnL4/TJbY/nijcPl8TqK2MrwcdISKGfZQoI7828=";
-+    hash = "sha256-MPKzC2QYA3tWxg19URKheAbPaiS0jXP96xR0Hyl58V0=";
-   };
- 
-   nativeBuildInputs = [ pytestCheckHook ];
+Reviewed-by: wineee <wineee@users.noreply.github.com>

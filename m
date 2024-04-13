@@ -1,66 +1,72 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sat, 13 Apr 2024 14:40:12 +0000
-Message-ID: <303849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pkgs/top-level: rewrite some outdated comments
+Date: Sat, 13 Apr 2024 14:40:13 +0000
+Message-ID: <303849.patch.4e7cc47a2261@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849/commits/4e7cc47a2261b3d9270abfa260120dfa3fba3f45
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The various `pkgsXYZ` top-level package sets did not pass `localSystem` / `crossSystem` options to lower levels, so far. This change propagates the original arguments, i.e. `localSystem0` / `crossSystem0` to lower levels. Those include the overrides made by an upper package set.
-
-Example: `pkgsStatic` adds `crossSystem = { isStatic = true }`. `pkgsStatic.pkgsMusl` previously lost this setting, because it didn't propagate `crossSystem0`, yet.
-
-The first commit removes / rewrites some outdated comments, which referred to the cross and i686 package sets. Meanwhile, we have a lot more, so I rewrote those comments to not say anything about specific sets anymore.
-
-The second commit adds some tests to confirm composability of package sets. This helped me coming up with the fixes, I'm not sure whether it should be kept. It takes about 8-9 seconds for me to run. It also helps showing what the remaining commits fix by uncommenting the previously broken tests.
-
-The remaining commits fix those composability issues. This:
-- will fix #281596 (@yshui, @wegank)
-- could possibly fix #283460 with a more principal approach (@rodarima, @alyssais, @K900)
-- supersedes the fix in #136549 (@r-burns, @rnhmjoj)
-
-~~One open question for me is how to deal with `pkgsXYZ.pkgsCross`. This has practical challenges (#114510), but is also conceptually unsound: In a way `pkgsCross` expects to reset `crossSystem` from scratch, because the whole point about this layer is to start with "well known" example configurations. IMHO, it's fine to make modifications on top of that. e.g. `pkgsCross.XYZ.pkgsLLVM` or `pkgsCross.XYZ.pkgsStatic`, but it makes little sense to have `pkgsLLVM.pkgsCross...` or `pkgsStatic.pkgsCross...`. Probably completely unusable is `pkgsCross.XYZ.pkgsCross.ABC`.~~
-
-~~One idea would be to just restrict `pkgsCross` to be used at the top-level, for example by adding something like this in each package set, including `pkgsCross` itself: [...]~~
-
-~~That would also disallow `pkgsMusl.pkgsCross.XYZ`, which I think is about the only remotely reasonable use-case here: "cross compiling from a native musl environment". I'm not sure whether anyone uses that, though, and whether it's worth supporting at all.~~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This removes all specific references to pkgsCross or pkgsi686Linux, because
+they have become outdated with the addition of many more package sets.
 ---
+ pkgs/top-level/default.nix | 16 ++++++----------
+ pkgs/top-level/stage.nix   |  7 +------
+ 2 files changed, 7 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303849
-base-commit: 9fb5dbf351e26c9645062a120dfff732ccc65bb8
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index fd443ac773ff..918a47639f3c 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -122,22 +122,18 @@ in let
+   config = lib.showWarnings configEval.config.warnings configEval.config;
+ 
+   # A few packages make a new package set to draw their dependencies from.
+-  # (Currently to get a cross tool chain, or forced-i686 package.) Rather than
+-  # give `all-packages.nix` all the arguments to this function, even ones that
+-  # don't concern it, we give it this function to "re-call" nixpkgs, inheriting
+-  # whatever arguments it doesn't explicitly provide. This way,
+-  # `all-packages.nix` doesn't know more than it needs too.
++  # Rather than give `all-packages.nix` all the arguments to this function,
++  # even ones that don't concern it, we give it this function to "re-call"
++  # nixpkgs, inheriting whatever arguments it doesn't explicitly provide. This
++  # way, `all-packages.nix` doesn't know more than it needs to.
+   #
+   # It's OK that `args` doesn't include default arguments from this file:
+   # they'll be deterministically inferred. In fact we must *not* include them,
+   # because it's important that if some parameter which affects the default is
+   # substituted with a different argument, the default is re-inferred.
+   #
+-  # To put this in concrete terms, this function is basically just used today to
+-  # use package for a different platform for the current platform (namely cross
+-  # compiling toolchains and 32-bit packages on x86_64). In both those cases we
+-  # want the provided non-native `localSystem` argument to affect the stdenv
+-  # chosen.
++  # To put this in concrete terms, we want the provided non-native `localSystem`
++  # and `crossSystem` arguments to affect the stdenv chosen.
+   #
+   # NB!!! This thing gets its `config` argument from `args`, i.e. it's actually
+   # `config0`. It is important to keep it to `config0` format (as opposed to the
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 64bc2308f6da..7b20ed0f4e4b 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -180,12 +180,7 @@ let
+       ((config.packageOverrides or (super: {})) super);
+ 
+   # Convenience attributes for instantitating package sets. Each of
+-  # these will instantiate a new version of allPackages. Currently the
+-  # following package sets are provided:
+-  #
+-  # - pkgsCross.<system> where system is a member of lib.systems.examples
+-  # - pkgsMusl
+-  # - pkgsi686Linux
++  # these will instantiate a new version of allPackages.
+   otherPackageSets = self: super: {
+     # This maps each entry in lib.systems.examples to its own package
+     # set. Each of these will contain all packages cross compiled for

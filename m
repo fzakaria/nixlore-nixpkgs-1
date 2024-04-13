@@ -1,32 +1,19 @@
-From: "meshy" <meshy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: git-toolbelt
-Date: Sat, 13 Apr 2024 18:39:24 +0000
-Message-ID: <303878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-04-09 -> 2024-04-13
+Date: Sat, 13 Apr 2024 18:41:04 +0000
+Message-ID: <303876.c2053727893@nixpkgs.nixlore.dev>
+In-Reply-To: <303876@nixpkgs.nixlore.dev>
+References: <303876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303878
-X-GitHub-Login: meshy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303876#issuecomment-2053727893
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 303876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-"A suite of useful Git commands"
+  1 package built:
 
-**Metadata**
-
-* homepage URL: N/A
-* source URL: https://github.com/nvie/git-toolbelt
-* license: BSD 3-Clause
-* platforms: All, I think? (I'd like it for linux, please!)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/303878
+- exploitdb

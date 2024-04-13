@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "3541" <3541@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llhttp: 9.2.0 -> 9.2.1
-Date: Fri, 12 Apr 2024 20:38:04 +0000
-Message-ID: <301518.merged.1712954284@nixpkgs.nixlore.dev>
-In-Reply-To: <301518@nixpkgs.nixlore.dev>
-References: <301518@nixpkgs.nixlore.dev>
+Subject: Re: Xonsh no longer start
+Date: Sat, 13 Apr 2024 00:30:40 +0000
+Message-ID: <301444.c2052727426@nixpkgs.nixlore.dev>
+In-Reply-To: <301444@nixpkgs.nixlore.dev>
+References: <301444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301444#issuecomment-2052727426
+X-GitHub-Login: 3541
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f44426395e934ef8eca8f007661763dd5020ee61.
+> ```shell
+> python3.withPackages (p: with p; [ xonsh ])'
+> ```
+
+Not sure this ever worked—`xonsh` in this expression is coming from Nixpkgs directly, not `p`. It still does not work after https://github.com/NixOS/nixpkgs/pull/302385.

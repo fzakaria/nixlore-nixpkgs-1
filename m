@@ -1,13 +1,13 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
-Date: Sat, 13 Apr 2024 23:24:43 +0000
-Message-ID: <303710.rc1564314632@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 23:31:01 +0000
+Message-ID: <303710.rc1564317594@nixpkgs.nixlore.dev>
 In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
 References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564314632
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564317594
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms   = platforms.linux;
 > +    maintainers = with maintainers; [ nayala ];
 
-Now I'm confused... so I need to add this to every single package?
+Yes, if applicable

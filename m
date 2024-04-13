@@ -1,49 +1,66 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Sat, 13 Apr 2024 11:20:34 +0000
-Message-ID: <303817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fork-cleaner: init at 2.3.1
+Date: Sat, 13 Apr 2024 11:20:35 +0000
+Message-ID: <303817.patch.1b8431ab0d2b@nixpkgs.nixlore.dev>
+In-Reply-To: <303817@nixpkgs.nixlore.dev>
+References: <303817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817/commits/1b8431ab0d2bed46410ecbe6871509332655d5d1
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [caarlos0/fork-cleaner](https://github.com/caarlos0/fork-cleaner), a tool to quickly clean up unused forks on your github account.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/fork-cleaner/package.nix | 41 ++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/fo/fork-cleaner/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303817
-base-commit: 4271aeb2267d21f5f251ef5f3ac78d50463df527
+diff --git a/pkgs/by-name/fo/fork-cleaner/package.nix b/pkgs/by-name/fo/fork-cleaner/package.nix
+new file mode 100644
+index 000000000000..30a670ab189b
+--- /dev/null
++++ b/pkgs/by-name/fo/fork-cleaner/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++let
++  version = "2.3.1";
++in
++buildGoModule {
++  name = "fork-cleaner";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "caarlos0";
++    repo = "fork-cleaner";
++    rev = "v${version}";
++    sha256 = "sha256-JNmpcDwmxR+s4regOWz8FAJllBNRfOCmVwkDs7tlChA=";
++  };
++
++  vendorHash = "sha256-QuIaXXkch5PCpX8P755X8j7MeNnbewWo7NB+Vue1/Pk=";
++
++  # allowGoRefence adds the flag `-trimpath` which is also denoted by, fork-cleaner goreleaser config
++  #  <https://github.com/caarlos0/fork-cleaner/blob/645345bf97d751614270de4ade698ddbc53509c1/goreleaser.yml#L38>
++  allowGoReference = true;
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++    "-X main.builtBy=nixpkgs"
++  ];
++
++  meta = {
++    description = "Quickly clean up unused forks on your GitHub account";
++    homepage = "https://github.com/caarlos0/fork-cleaner";
++    changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ isabelroses ];
++    mainProgram = "fork-cleaner";
++  };
++}

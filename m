@@ -1,57 +1,73 @@
 From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bats: add bats-tested packages to passthru.tests
-Date: Sat, 13 Apr 2024 19:06:30 +0000
-Message-ID: <303883.patch.7fb2aab01510@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bats: 0.10.0 -> 0.11.0
+Date: Sat, 13 Apr 2024 19:06:31 +0000
+Message-ID: <303883.patch.1f9a9252a7f2@nixpkgs.nixlore.dev>
 In-Reply-To: <303883@nixpkgs.nixlore.dev>
 References: <303883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303883/commits/7fb2aab0151067b4df1d374707d158254c63c6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303883/commits/1f9a9252a7f268cc05066d5ee2e2793ecf2ebdb4
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would have been ~easy for someone to update bats without noticing
-whether the update broke any packages that depend directly on the
-nixpkgs-packaged bats for their tests. (I'm phrasing this tediously
-because there are also some packages that vendor a copy of bats.)
-
-Hopefully this will make it easier to confirm future updates.
+Also conditionally excludes pkill from resolution on macOS, since the
+procps package should contain pkill on other platforms.
 ---
- pkgs/development/interpreters/bats/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/interpreters/bats/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
-index 3828ed8a0968..8591552d45dd 100644
+index 8591552d45dd..cbb490615b7d 100644
 --- a/pkgs/development/interpreters/bats/default.nix
 +++ b/pkgs/development/interpreters/bats/default.nix
-@@ -18,6 +18,11 @@
- , makeWrapper
- , runCommand
- , doInstallCheck ? true
-+# packages that use bats (for update testing)
-+, bash-preexec
-+, kikit
-+, locate-dominating-file
-+, packcc
- }:
+@@ -27,13 +27,13 @@
  
  resholve.mkDerivation rec {
-@@ -207,6 +212,16 @@ resholve.mkDerivation rec {
-         touch $out
-       '';
-     });
-+
-+    # to see when updates would break things, include packages
-+    # that use nixpkgs' bats for testing (as long as they
-+    # aren't massive builds)
-+    inherit bash-preexec locate-dominating-file packcc;
-+    resholve = resholve.tests.cli;
-+  } // lib.optionalAttrs (!stdenv.isDarwin) {
-+    # TODO: kikit's kicad dependency is marked broken on darwin atm
-+    # may be able to fold this up if that resolves.
-+    inherit kikit;
+   pname = "bats";
+-  version = "1.10.0";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bats-core";
+     repo = "bats-core";
+     rev = "v${version}";
+-    sha256 = "sha256-gy4dyoKRlf2WFmH1/mSNwhVR3df92BgpT4TjTpV4FyQ=";
++    hash = "sha256-goHIhbBoCf1eb1N8xIHdVvAURofvLDgEDXofhDHrr7Y=";
    };
  
-   meta = with lib; {
+   patchPhase = ''
+@@ -69,11 +69,13 @@ resholve.mkDerivation rec {
+         external = [
+           "greadlink"
+           "shlock"
++        ] ++ lib.optionals stdenv.isDarwin [
+           "pkill" # procps doesn't supply this on darwin
+         ];
+       };
+       fix = {
+         "$BATS_ROOT" = [ "${placeholder "out"}" ];
++        "$BATS_LIBDIR" = [ "lib" ];
+         "$BATS_LIBEXEC" = [ "${placeholder "out"}/libexec/bats-core" ];
+       };
+       keep = {
+@@ -99,6 +101,7 @@ resholve.mkDerivation rec {
+         "$BATS_LINE_REFERENCE_FORMAT" = "comma_line";
+         "$BATS_LOCKING_IMPLEMENTATION" = "${flock}/bin/flock";
+         "$parallel_binary_name" = "${parallel}/bin/parallel";
++        "${placeholder "out"}/libexec/bats-core/bats-preprocess" = true;
+       };
+       execer = [
+         /*
+@@ -115,6 +118,10 @@ resholve.mkDerivation rec {
+         # these do exec, but other internal files
+         "cannot:libexec/bats-core/bats-exec-file"
+         "cannot:libexec/bats-core/bats-exec-suite"
++        "cannot:libexec/bats-core/bats-gather-tests"
++      ] ++ lib.optionals (!stdenv.isDarwin) [
++        # checked invocations for exec
++        "cannot:${procps}/bin/pkill"
+       ];
+     };
+   };

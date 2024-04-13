@@ -1,15 +1,16 @@
-From: "Cloudef" <Cloudef@users.noreply.github.com>
+From: "pmorch" <pmorch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth is broken after update
-Date: Fri, 12 Apr 2024 23:53:16 +0000
-Message-ID: <300737.c2052705532@nixpkgs.nixlore.dev>
-In-Reply-To: <300737@nixpkgs.nixlore.dev>
-References: <300737@nixpkgs.nixlore.dev>
+Subject: Re: Improve the default Firefox installation in Gnome ISO to ease nixos new users.
+Date: Sat, 13 Apr 2024 00:00:02 +0000
+Message-ID: <300577.c2052708282@nixpkgs.nixlore.dev>
+In-Reply-To: <300577@nixpkgs.nixlore.dev>
+References: <300577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300737#issuecomment-2052705532
-X-GitHub-Login: Cloudef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300577#issuecomment-2052708282
+X-GitHub-Login: pmorch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.8.4 might fix this, you still have to do full power cycle to get the bluetooth chip out from the bugged state if you have booted into a bugged kernel before
+This also bit me and caused me to create
+this discourse question: [https://extensions.gnome.org: No such native application org.gnome.chrome_gnome_shell](https://discourse.nixos.org/t/https-extensions-gnome-org-no-such-native-application-org-gnome-chrome-gnome-shell/43280/1) to which this is the answer :-)

@@ -1,15 +1,15 @@
 From: "bonsairobo" <bonsairobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ktx-tools: init at 4.3.2
-Date: Sat, 06 Apr 2024 23:10:03 +0000
-Message-ID: <267009.c2041227989@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 20:32:47 +0000
+Message-ID: <267009.c2053755046@nixpkgs.nixlore.dev>
 In-Reply-To: <267009@nixpkgs.nixlore.dev>
 References: <267009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#issuecomment-2041227989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#issuecomment-2053755046
 X-GitHub-Login: bonsairobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this build failure is a result of the C++ toolchain being upgraded since I last built this.
+Upgraded the package to 4.3.2, build seems to work for me. Also reformatted with `nixfmt`.

@@ -1,17 +1,19 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Sat, 13 Apr 2024 11:33:24 +0000
-Message-ID: <302300.r1999242513@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: 8.7.9 -> 8.7.10
+Date: Sat, 13 Apr 2024 11:49:33 +0000
+Message-ID: <302499.r1999247035@nixpkgs.nixlore.dev>
+In-Reply-To: <302499@nixpkgs.nixlore.dev>
+References: <302499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#pullrequestreview-1999242513
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302499#pullrequestreview-1999247035
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aviallon <aviallon@users.noreply.github.com>
+`nixpkgs-review` happy, binary runs, macos 12 x86_64 & nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

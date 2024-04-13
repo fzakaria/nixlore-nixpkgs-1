@@ -1,69 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.indego: init at 5.5.0
-Date: Sat, 13 Apr 2024 16:19:40 +0000
-Message-ID: <303861.patch.ba2a15e0c469@nixpkgs.nixlore.dev>
-In-Reply-To: <303861@nixpkgs.nixlore.dev>
-References: <303861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bird: add herbetom as maintainer
+Date: Sat, 13 Apr 2024 16:22:12 +0000
+Message-ID: <303862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303861/commits/ba2a15e0c469f71eae8071e26f4130099b0df88b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303862
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/default.nix             |  2 ++
- .../custom-components/indego/default.nix      | 30 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/indego/default.nix
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index aba723d24bc4..1a7f9d47e187 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -20,6 +20,8 @@
- 
-   homematicip_local = callPackage ./homematicip_local { };
- 
-+  indego = callPackage ./indego { };
-+
-   local_luftdaten = callPackage ./local_luftdaten { };
- 
-   localtuya = callPackage ./localtuya {};
-diff --git a/pkgs/servers/home-assistant/custom-components/indego/default.nix b/pkgs/servers/home-assistant/custom-components/indego/default.nix
-new file mode 100644
-index 000000000000..657d8b80a862
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/indego/default.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  pyindego,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "jm-73";
-+  domain = "indego";
-+  version = "5.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jm-73";
-+    repo = "Indego";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ur6KOqU6KAseABL0ibpGJ6109wSSZq9HWSVbMIrRSqc=";
-+  };
-+
-+  dependencies = [ pyindego ];
-+
-+  meta = with lib; {
-+    description = "Bosch Indego lawn mower component";
-+    changelog = "https://github.com/jm-73/Indego/releases/tag/${version}";
-+    homepage = "https://github.com/jm-73/Indego";
-+    # https://github.com/jm-73/pyIndego/issues/125
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303862
+base-commit: 7ea497abce1f2f64b5cac8be2047e024957dc96a

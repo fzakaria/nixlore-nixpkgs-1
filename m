@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlfluff: 3.0.3 -> 3.0.4
-Date: Sat, 13 Apr 2024 14:19:41 +0000
-Message-ID: <303598.merged.1713017981@nixpkgs.nixlore.dev>
-In-Reply-To: <303598@nixpkgs.nixlore.dev>
-References: <303598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: unstable-2023-08-03 -> 0-unstable-2024-04-13
+Date: Sat, 13 Apr 2024 14:24:36 +0000
+Message-ID: <303813.rc1564063458@nixpkgs.nixlore.dev>
+In-Reply-To: <303813.rc1563960159@nixpkgs.nixlore.dev>
+References: <303813@nixpkgs.nixlore.dev> <303813.rc1563960159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303813#discussion_r1564063458
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b41efa712de0b47af634744b5918315669d12529.
+> diff --git a/pkgs/games/fteqw/generic.nix b/pkgs/games/fteqw/generic.nix
+> @@ -14,13 +14,13 @@
+>  
+>  stdenv.mkDerivation {
+>    inherit pname buildFlags buildInputs nativeBuildInputs postFixup;
+> -  version = "unstable-2023-08-03";
+> +  version = "unstable-2024-04-13";
+
+I had not seen that the naming scheme had changed. Thank you!

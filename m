@@ -1,15 +1,25 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hyprland: add the correct user profile bin directory to systemd PATH
-Date: Sat, 13 Apr 2024 18:20:22 +0000
-Message-ID: <303174.merged.1713032422@nixpkgs.nixlore.dev>
-In-Reply-To: <303174@nixpkgs.nixlore.dev>
-References: <303174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
+Date: Sat, 13 Apr 2024 18:31:52 +0000
+Message-ID: <303416.rc1564183773@nixpkgs.nixlore.dev>
+In-Reply-To: <303416.rc1562890052@nixpkgs.nixlore.dev>
+References: <303416@nixpkgs.nixlore.dev> <303416.rc1562890052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303174
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#discussion_r1564183773
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 304c66ce0504c1fd94b7cb31c450b32ae4974b2a.
+> diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+> @@ -62,6 +48,10 @@ stdenv.mkDerivation rec {
+>      CFLAGS="$CFLAGS_FOR_BUILD" \
+>      CXXFLAGS="$CXXFLAGS_FOR_BUILD" \
+>      LDFLAGS="$LDFLAGS_FOR_BUILD" \
+> +
+> +    # write rebuild args to file after bootstrap
+> +    substituteInPlace configure.py --replace "subprocess.check_call(rebuild_args)" "open('rebuild_args','w').write(rebuild_args[0])"
+> +
+
+Thanks for noticing.

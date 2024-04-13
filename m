@@ -1,15 +1,15 @@
-From: "tasiaiso" <tasiaiso@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tildefriends: init at 0.0.17
-Date: Sat, 13 Apr 2024 21:11:46 +0000
-Message-ID: <302628.closed.1713042706@nixpkgs.nixlore.dev>
-In-Reply-To: <302628@nixpkgs.nixlore.dev>
-References: <302628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texturepacker: 7.1.0 -> 7.2.0
+Date: Sat, 13 Apr 2024 21:20:47 +0000
+Message-ID: <302650.c2053764179@nixpkgs.nixlore.dev>
+In-Reply-To: <302650@nixpkgs.nixlore.dev>
+References: <302650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302628
-X-GitHub-Login: tasiaiso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302650#issuecomment-2053764179
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks!

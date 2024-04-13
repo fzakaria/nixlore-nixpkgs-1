@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
-Date: Sat, 13 Apr 2024 14:55:02 +0000
-Message-ID: <303521.rc1564078488@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 14:59:16 +0000
+Message-ID: <303521.rc1564081033@nixpkgs.nixlore.dev>
 In-Reply-To: <303521.rc1564069215@nixpkgs.nixlore.dev>
 References: <303521@nixpkgs.nixlore.dev> <303521.rc1564069215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564078488
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564081033
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -           RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 > +diff --git a/CMakeLists.txt b/CMakeLists.txt
 
-Probably `git checkout HEAD^ pkgs/development/compilers/llvm/git/clang/gnu-install-dirs.patch` could help?
+Well, I'll have to try that this evening.

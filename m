@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] llvmPackages*.llvm: Disable checkPhase on powerpc64-linux
-Date: Sat, 13 Apr 2024 12:58:05 +0000
-Message-ID: <296666.c2053639673@nixpkgs.nixlore.dev>
-In-Reply-To: <296666@nixpkgs.nixlore.dev>
-References: <296666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 0.9.0 -> 0.9.2
+Date: Sat, 13 Apr 2024 16:29:16 +0000
+Message-ID: <297049.c2053694465@nixpkgs.nixlore.dev>
+In-Reply-To: <297049@nixpkgs.nixlore.dev>
+References: <297049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666#issuecomment-2053639673
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297049#issuecomment-2053694465
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased - LLVM 9 has since been dropped, and 18 was added.
+I think 0.9.2 has the fix for CVE-2024-2002

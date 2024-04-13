@@ -1,53 +1,140 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmicrohttpd: remove unused old versions
-Date: Sat, 13 Apr 2024 09:46:56 +0000
-Message-ID: <303805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmicrohttpd: remove unused old versions
+Date: Sat, 13 Apr 2024 09:46:57 +0000
+Message-ID: <303805.patch.640586d9d8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <303805@nixpkgs.nixlore.dev>
+References: <303805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303805/commits/640586d9d8b5f95d838bb1aae697e93fc2deb802
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Motivated by @vcunat's comment: https://github.com/NixOS/nixpkgs/pull/278920#issuecomment-1956213702
-
-There are no build side-effects, because the versions weren't used anymore in nixpkgs.
-
-I would keep the structure for multi-versions for the moment, since there are new releases of libmicrohttpd and the nixpkg should be updated (TODO separate PR).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libmicrohttpd/0.9.69.nix | 10 ----------
+ pkgs/development/libraries/libmicrohttpd/0.9.71.nix | 10 ----------
+ pkgs/development/libraries/libmicrohttpd/0.9.72.nix | 10 ----------
+ pkgs/development/libraries/libmicrohttpd/0.9.74.nix | 10 ----------
+ .../development/libraries/libmicrohttpd/generic.nix | 13 +------------
+ pkgs/top-level/all-packages.nix                     |  8 --------
+ 6 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.69.nix
+ delete mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.71.nix
+ delete mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.72.nix
+ delete mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.74.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303805
-base-commit: 07000911fa08b4c9e0d40f0e8faba0d1baf0b498
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.69.nix b/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
+deleted file mode 100644
+index 866658c224f3..000000000000
+--- a/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ callPackage, fetchurl }:
+-
+-callPackage ./generic.nix ( rec {
+-  version = "0.9.69";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
+-    sha256 = "sha256-+5trFIt4dJPmN9MINYhxHmXLy3JvoCzuLNVDxd4n434=";
+-  };
+-})
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.71.nix b/pkgs/development/libraries/libmicrohttpd/0.9.71.nix
+deleted file mode 100644
+index 7e60f8c72726..000000000000
+--- a/pkgs/development/libraries/libmicrohttpd/0.9.71.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ callPackage, fetchurl }:
+-
+-callPackage ./generic.nix ( rec {
+-  version = "0.9.71";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
+-    sha256 = "10mii4mifmfs3v7kgciqml7f0fj7ljp0sngrx64pnwmgbzl4bx78";
+-  };
+-})
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.72.nix b/pkgs/development/libraries/libmicrohttpd/0.9.72.nix
+deleted file mode 100644
+index 4c695218184c..000000000000
+--- a/pkgs/development/libraries/libmicrohttpd/0.9.72.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ callPackage, fetchurl }:
+-
+-callPackage ./generic.nix ( rec {
+-  version = "0.9.72";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
+-    sha256 = "sha256-Cugl+ODX9BIB/USg3xz0VMHLC8UP6dWcJlUiYCZML/g=";
+-  };
+-})
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.74.nix b/pkgs/development/libraries/libmicrohttpd/0.9.74.nix
+deleted file mode 100644
+index c4b3343ecd4c..000000000000
+--- a/pkgs/development/libraries/libmicrohttpd/0.9.74.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ callPackage, fetchurl }:
+-
+-callPackage ./generic.nix ( rec {
+-  version = "0.9.74";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
+-    sha256 = "sha256-QgNdAmE3MyS/tDQBj0q4klFLECU9GvIy5BtMwsEeZQs=";
+-  };
+-})
+diff --git a/pkgs/development/libraries/libmicrohttpd/generic.nix b/pkgs/development/libraries/libmicrohttpd/generic.nix
+index d5bc619e9042..0af066c71238 100644
+--- a/pkgs/development/libraries/libmicrohttpd/generic.nix
++++ b/pkgs/development/libraries/libmicrohttpd/generic.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, libgcrypt, curl, gnutls, pkg-config, libiconv, libintl, version, src, meta ? {}, fetchpatch }:
++{ lib, stdenv, libgcrypt, curl, gnutls, pkg-config, libiconv, libintl, version, src, meta ? {} }:
+ 
+ let
+   meta_ = meta;
+@@ -8,17 +8,6 @@ stdenv.mkDerivation rec {
+   pname = "libmicrohttpd";
+   inherit version src;
+ 
+-  patches = lib.optionals (lib.versionOlder version "0.9.76") [
+-    (fetchpatch {
+-      name = "CVE-2023-27371.patch";
+-      url = "https://git.gnunet.org/libmicrohttpd.git/patch/?id=e0754d1638c602382384f1eface30854b1defeec";
+-      hash = "sha256-vzrq9HPysGpc13rFEk6zLPgpUqp/ST4q/Wp30Dam97k=";
+-      excludes = [
+-        "ChangeLog"
+-      ];
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" "devdoc" "info" ];
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libgcrypt curl gnutls libiconv libintl ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50102825047d..a21b8b00ebcf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22785,16 +22785,8 @@ with pkgs;
+ 
+   inherit
+     ({
+-      libmicrohttpd_0_9_69 = callPackage ../development/libraries/libmicrohttpd/0.9.69.nix { };
+-      libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
+-      libmicrohttpd_0_9_72 = callPackage ../development/libraries/libmicrohttpd/0.9.72.nix { };
+-      libmicrohttpd_0_9_74 = callPackage ../development/libraries/libmicrohttpd/0.9.74.nix { };
+       libmicrohttpd_0_9_77 = callPackage ../development/libraries/libmicrohttpd/0.9.77.nix { };
+     })
+-    libmicrohttpd_0_9_69
+-    libmicrohttpd_0_9_71
+-    libmicrohttpd_0_9_72
+-    libmicrohttpd_0_9_74
+     libmicrohttpd_0_9_77
+     ;
+ 

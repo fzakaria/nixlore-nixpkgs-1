@@ -1,21 +1,25 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: fix various metadata urls
-Date: Sat, 13 Apr 2024 01:15:19 +0000
-Message-ID: <299293.c2052835711@nixpkgs.nixlore.dev>
-In-Reply-To: <299293@nixpkgs.nixlore.dev>
-References: <299293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Add network library
+Date: Sat, 13 Apr 2024 04:23:26 +0000
+Message-ID: <299409.c2053389329@nixpkgs.nixlore.dev>
+In-Reply-To: <299409@nixpkgs.nixlore.dev>
+References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299293#issuecomment-2052835711
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#issuecomment-2053389329
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You probably want to rebase and force push to your fork to fix it.
+> So this is the line in `default.nix` that is causing the manuals to fail to build. If I remove it, it builds.
+> 
+> ```
+>   - [`lib.network.ipv4.fromCidrString`](#function-library-lib.network.ipv4.fromCidrString):
+> ```
+> 
+> I think it is because it the `fromCidrString` doc comment is not rendering. But I have no idea why... 🙃
 
-my local nixpkgs copy is maintained using shallow pulls, and the rebase command has several modes it can operate in.
+I may have found out why -> https://matrix.to/#/!avYyleMexqjFHoqrME:nixos.org/$L7FoTeNQhJOOeZRdrv-kWY4IEe2_FBALlI7f8BX2qOw?via=nixos.org&via=matrix.org&via=nixos.dev
 
-if you can point me towards the correct incantations that will make sure i don't have to open a new PR, that would be greatly appreciated.
-
-also, the thing about merges should probably be in the contributing guide.
+It seems at the moment, function references can't be nested.

@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaggle: 1.6.11 -> 1.6.12
-Date: Sat, 13 Apr 2024 16:22:29 +0000
-Message-ID: <303863.patch.b0835756b85a@nixpkgs.nixlore.dev>
-In-Reply-To: <303863@nixpkgs.nixlore.dev>
-References: <303863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove lib.mdDoc
+Date: Sat, 13 Apr 2024 16:25:19 +0000
+Message-ID: <303841.r1999311259@nixpkgs.nixlore.dev>
+In-Reply-To: <303841@nixpkgs.nixlore.dev>
+References: <303841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303863/commits/b0835756b85a273b8373e7c79a9f77734eabb1fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303841#pullrequestreview-1999311259
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kaggle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/kaggle/default.nix b/pkgs/development/python-modules/kaggle/default.nix
-index f6e0a7fcfaeb..38c3dce53151 100644
---- a/pkgs/development/python-modules/kaggle/default.nix
-+++ b/pkgs/development/python-modules/kaggle/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "kaggle";
--  version = "1.6.11";
-+  version = "1.6.12";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-oN3jld3SB5XZTqoM9mIj4bdgMuzOX6Rj3VQhbedvX1Y=";
-+    sha256 = "sha256-8SoFuC0q+xCnStxppfinNsZL2ZNNC1rPtP5PlzV1MLQ=";
-   };
- 
-   propagatedBuildInputs = [
+Massive work ! Thanks.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

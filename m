@@ -1,47 +1,162 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Sat, 13 Apr 2024 02:14:40 +0000
-Message-ID: <303758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gvmd: init at 23.4.0
+Date: Sat, 13 Apr 2024 02:14:41 +0000
+Message-ID: <303758.patch.c3b29136d2ff@nixpkgs.nixlore.dev>
+In-Reply-To: <303758@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758/commits/c3b29136d2ff2d3d63528721ef3df4a0aab3d750
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release: https://github.com/greenbone/gvmd/releases/tag/v23.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gv/gvmd/package.nix | 136 +++++++++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/gv/gvmd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303758
-base-commit: 0ad09cf8b3b18d828d57545e478877f9b60afc79
+diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
+new file mode 100644
+index 000000000000..22c101624a54
+--- /dev/null
++++ b/pkgs/by-name/gv/gvmd/package.nix
+@@ -0,0 +1,136 @@
++{
++  cmake,
++  doxygen,
++  fetchFromGitHub,
++  git,
++  glib,
++  gnutls,
++  gpgme,
++  graphviz,
++  gvm-libs,
++  icu,
++  lib,
++  libbsd,
++  libical,
++  libidn2,
++  libpkgconf,
++  libselinux,
++  libsepol,
++  libtasn1,
++  libxslt,
++  openvas-scanner,
++  ospd-openvas,
++  p11-kit,
++  perl538Packages,
++  pcre2,
++  pkg-config,
++  postgresql,
++  stdenv,
++  util-linux,
++  xmltoman,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gvmd";
++  version = "23.4.0";
++
++  src = fetchFromGitHub {
++    owner = "greenbone";
++    repo = "gvmd";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Bxq6o98viMMwt2eoiZgPDTYqD/z6jRWYLgH/ZJvkpV4=";
++  };
++
++  prePatch = ''
++    substituteInPlace src/sql_pg.c \
++      --replace-fail "#include <postgresql/libpq-fe.h>" "#include <${postgresql}/include/libpq-fe.h>"
++    substituteInPlace doc/CMakeLists.txt \
++      --replace-fail "share/doc/gvm/html/" "\''${GMP_DIR}/doc/gvm/html/" \
++      --replace-fail "share/man/man8/" "\''${GVMD_MAN_DIR}/man/man8/"
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cmake -DSYSCONFDIR=$out/etc \
++      -DBINDIR=$out/bin \
++      -DSBINDIR=$out/sbin \
++      -DLIBDIR=$out/lib \
++      -DLOCALSTATEDIR=$out/var \
++      -DINCLUDEDIR=$out/include \
++      -DGMP_DIR=$out/share \
++      -DGVMD_MAN_DIR=$out/share \
++      -DDATADIR=$out/share \
++      -DGVM_SYSCONF_DIR=$out/etc/gvm \
++      -DGVM_DATA_DIR=$out/share/gvm \
++      -DGVM_STATE_DIR=$out/var/lib/gvm \
++      -DGVMD_STATE_DIR=$out/var/lib/gvm/gvmd \
++      -DGVM_LIB_INSTALL_DIR=$out/lib \
++      -DGVMD_RUN_DIR=$out/run/gvmd \
++      -DXSLTPROC_EXECUTABLE=${libxslt.bin}/bin/xsltproc \
++      -DINSTALL_OLD_SYNC_SCRIPTS=ON \
++      -DCMAKE_BUILD_TYPE=Release \
++      -DSYSTEMD_SERVICE_DIR=$out/lib/systemd/system .
++
++    runHook postConfigure
++  '';
++
++  postConfigure = ''
++    mkdir -p \
++      $out/var/lib/gvm/{scap-data,cert-data,data-objects}
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs =
++    [
++      cmake
++      doxygen
++      pkg-config
++      util-linux
++      xmltoman
++    ]
++    ++ (with perl538Packages; [
++      XMLTwig
++      XMLParser
++    ])
++    ++ lib.optional stdenv.isDarwin git;
++
++  buildInputs = [
++    glib
++    gnutls
++    gpgme
++    graphviz
++    gvm-libs
++    icu
++    libbsd
++    libical
++    libidn2
++    libpkgconf
++    libselinux
++    libsepol
++    libtasn1
++    libxslt
++    openvas-scanner
++    ospd-openvas
++    p11-kit
++    pcre2
++    postgresql
++    xmltoman
++  ];
++
++  preFixup = ''
++    substituteInPlace $out/lib/systemd/system/gvmd.service \
++      --replace-fail "/run/ospd/ospd-openvas.sock" "${ospd-openvas}/run/ospd/ospd-openvas.sock"
++  '';
++
++  meta = {
++    description = "The central management service between security scanners and the user clients";
++    homepage = "https://github.com/greenbone/gvmd";
++    changelog = "https://github.com/greenbone/gvmd/releases/tag/v${version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ tochiaha ];
++    mainProgram = "gvmd";
++    platforms = lib.platforms.all;
++  };
++}

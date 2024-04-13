@@ -1,22 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
-Date: Sat, 13 Apr 2024 18:19:40 +0000
-Message-ID: <303682.rc1564178408@nixpkgs.nixlore.dev>
-In-Reply-To: <303682.rc1563583910@nixpkgs.nixlore.dev>
-References: <303682@nixpkgs.nixlore.dev> <303682.rc1563583910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ydotool: refactor ; nixos/ydotool: init module & nixosTest
+Date: Sat, 13 Apr 2024 18:20:30 +0000
+Message-ID: <303745.c2053722904@nixpkgs.nixlore.dev>
+In-Reply-To: <303745@nixpkgs.nixlore.dev>
+References: <303745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1564178408
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745#issuecomment-2053722904
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -16,6 +17,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      hash = "sha256-HMK3sebq/9TuxHQ75+5UIMvN09cPWmq7TFBBwRY4X7o=";
->    };
->  
-> +  patches = [
-
-The upstream PR is at https://github.com/microsoft/vcpkg/pull/38159, although probably not yet in shape that upstream would accept.
+oh man i should've looked before

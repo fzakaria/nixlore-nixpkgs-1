@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commandergenius: 2.3.3 -> 3.5.0
-Date: Sat, 13 Apr 2024 09:35:21 +0000
-Message-ID: <284039.merged.1713000921@nixpkgs.nixlore.dev>
-In-Reply-To: <284039@nixpkgs.nixlore.dev>
-References: <284039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-libvirt-exporter: init at 2.3.3 and add the prometheus module
+Date: Sat, 13 Apr 2024 17:19:47 +0000
+Message-ID: <283985.c2053707080@nixpkgs.nixlore.dev>
+In-Reply-To: <283985@nixpkgs.nixlore.dev>
+References: <283985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284039
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283985#issuecomment-2053707080
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07000911fa08b4c9e0d40f0e8faba0d1baf0b498.
+@ofborg eval

@@ -1,20 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.62.1 -> 1.64.0
-Date: Sat, 13 Apr 2024 19:31:28 +0000
-Message-ID: <303515.c2053738986@nixpkgs.nixlore.dev>
-In-Reply-To: <303515@nixpkgs.nixlore.dev>
-References: <303515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vectorscan: 5.4.10.1 -> 5.4.11
+Date: Sat, 13 Apr 2024 19:41:41 +0000
+Message-ID: <303207.c2053741081@nixpkgs.nixlore.dev>
+In-Reply-To: <303207@nixpkgs.nixlore.dev>
+References: <303207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303515#issuecomment-2053738986
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303207#issuecomment-2053741081
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tailscale
-- trayscale
+Hey @vlaci, could you check this PR? It uses a more recent boost version directly here in nixpkgs. I believe this allows you to drop some override stuff around libcxx/boost from your pyperscan repo.

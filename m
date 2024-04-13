@@ -1,29 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: 20.5 -> 21.0
-Date: Sat, 13 Apr 2024 13:13:48 +0000
-Message-ID: <303497.rc1564020923@nixpkgs.nixlore.dev>
-In-Reply-To: <303497.rc1563955388@nixpkgs.nixlore.dev>
-References: <303497@nixpkgs.nixlore.dev> <303497.rc1563955388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
+Date: Sat, 13 Apr 2024 13:15:15 +0000
+Message-ID: <303225.rc1564021937@nixpkgs.nixlore.dev>
+In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303497#discussion_r1564020923
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1564021937
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-> @@ -120,13 +92,19 @@ in stdenv.mkDerivation {
-> [...]
-> +
->      buildInputs = [
->        gnutls libidn2 libtasn1 nasm p11-kit
->        libxml2 python3Packages.python
->        boost libmicrohttpd
->        gettext pcre-cpp yajl fribidi libva libdrm
-> -      openssl gperf tinyxml2 taglib libssh
-> +      openssl gperf tinyxml2 tinyxml-2 taglib libssh
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -149,6 +149,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - [ALVR](https://github.com/alvr-org/alvr), a VR desktop streamer. Available as [programs.alvr](#opt-programs.alvr.enable)
+>  
+> +- [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec), a proposal for XDG terminal execution utility. Available as [xdg.terminal-exec](#opt-xdg.terminal-exec.enable).
 
-yes, both still needed:
-
-https://github.com/xbmc/xbmc/blob/4d70847511fc1461a12218020b57c77b861c1a67/CMakeLists.txt#L223-L224
+```suggestion
+- [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec), the proposed Default Terminal Execution Specification. Available as [xdg.terminal-exec](#opt-xdg.terminal-exec.enable).
+```

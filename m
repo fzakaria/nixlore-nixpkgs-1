@@ -1,27 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gns3-server: ubridge doesn't work
-Date: Thu, 11 Apr 2024 20:26:32 +0000
-Message-ID: <292258.c2050473171@nixpkgs.nixlore.dev>
-In-Reply-To: <292258@nixpkgs.nixlore.dev>
-References: <292258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
+Date: Sat, 13 Apr 2024 10:54:05 +0000
+Message-ID: <292472.rc1563949622@nixpkgs.nixlore.dev>
+In-Reply-To: <292472.rc1543884230@nixpkgs.nixlore.dev>
+References: <292472@nixpkgs.nixlore.dev> <292472.rc1543884230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292258#issuecomment-2050473171
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1563949622
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did the PR to remove SystemD hardenings: https://github.com/NixOS/nixpkgs/pull/303442
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -454,8 +436,28 @@ in
+> [...]
+> +      Example patch:
+> +      ```patch
+> +         networking.networkmanager = {
+> +      -    extraConfig = '''
+> +      -      [main]
+> +      -      no-autodefault=*
+> +      -    '''
+> +      +    extraConfig.main.no-auto-default = "*";
 
-I have tested it on my workstation and it fixes the problems with ubridge on my workstation:
-
-```console
-base_node.py:701 Starting new uBridge hypervisor 0.0.0.0:36177
-hypervisor.py:169 starting ubridge: ['/run/wrappers/bin/ubridge', '-H', '0.0.0.0:36177']
-hypervisor.py:179 ubridge started PID=292152
-base_node.py:704 Hypervisor 0.0.0.0:36177 has successfully started
-ubridge_hypervisor.py:83 Connected to uBridge hypervisor on 127.0.0.1:36177 after 0.1015 seconds
-```
-
-I would need help from someone to review the PR and also test the patch, please :pray:
+fixed

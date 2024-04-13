@@ -1,18 +1,18 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] shaka-packager: 2.6.1 -> 3.2.0
-Date: Sat, 13 Apr 2024 11:14:52 +0000
-Message-ID: <301846.c2053616387@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 11:18:33 +0000
+Message-ID: <301846.c2053617205@nixpkgs.nixlore.dev>
 In-Reply-To: <301846@nixpkgs.nixlore.dev>
 References: <301846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#issuecomment-2053616387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#issuecomment-2053617205
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 301846` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 

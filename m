@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dwf" <dwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: add hd symlink for hexdump --canonical
-Date: Fri, 12 Apr 2024 22:11:47 +0000
-Message-ID: <298328.r1998512780@nixpkgs.nixlore.dev>
-In-Reply-To: <298328@nixpkgs.nixlore.dev>
-References: <298328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6.hiprand: init at 6.0.2
+Date: Sat, 13 Apr 2024 08:34:18 +0000
+Message-ID: <298451.c2053573679@nixpkgs.nixlore.dev>
+In-Reply-To: <298451@nixpkgs.nixlore.dev>
+References: <298451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298328#pullrequestreview-1998512780
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298451#issuecomment-2053573679
+X-GitHub-Login: dwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+@ulrikstrid Like the miopen tests, this is another ROCm fix that should be uncontroversial, when you have a moment.

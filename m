@@ -1,15 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.1 -> 0.18.0
-Date: Sat, 13 Apr 2024 09:31:40 +0000
-Message-ID: <301743.merged.1713000700@nixpkgs.nixlore.dev>
-In-Reply-To: <301743@nixpkgs.nixlore.dev>
-References: <301743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] buildGoModule: vendorHash fixes for proxyVendor and Go 1.22
+Date: Sat, 13 Apr 2024 10:36:11 +0000
+Message-ID: <301928.rc1563942299@nixpkgs.nixlore.dev>
+In-Reply-To: <301928.patch.3e28bdc6786c@nixpkgs.nixlore.dev>
+References: <301928@nixpkgs.nixlore.dev> <301928.patch.3e28bdc6786c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301928#discussion_r1563942299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f1f21b41799412907f8f50d8a9821f53c92a82b.
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -142,6 +142,7 @@ Many attributes [controlling the build phase](#variables-controlling-the-build-p
+>  - [`patchFlags`](#var-stdenv-patchFlags)
+>  - [`postPatch`](#var-stdenv-postPatch)
+>  - [`preBuild`](#var-stdenv-preBuild)
+> +- `env`
+
+I think we should add at least a sentence here to explain things

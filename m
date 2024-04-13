@@ -1,27 +1,19 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
-Date: Sat, 13 Apr 2024 22:36:27 +0000
-Message-ID: <303710.rc1564294042@nixpkgs.nixlore.dev>
-In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
-References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 3.102.14 -> 3.103.36
+Date: Sat, 13 Apr 2024 22:37:49 +0000
+Message-ID: <303740.r1999369073@nixpkgs.nixlore.dev>
+In-Reply-To: <303740@nixpkgs.nixlore.dev>
+References: <303740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564294042
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303740#pullrequestreview-1999369073
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  dontStrip = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
-> +    description = "A 4D Minesweeper game written in Godot";
-> +    license = licenses.mpl20;
-> +    platforms   = platforms.linux;
-> +    maintainers = with maintainers; [ nayala ];
+Approved.
 
-I'm new to nixpkgs stuff, could you please explain what this means?
+Built and tested. LGTM
+
+Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>

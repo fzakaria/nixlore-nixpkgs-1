@@ -1,29 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Sat, 13 Apr 2024 22:55:29 +0000
-Message-ID: <303225.rc1564301726@nixpkgs.nixlore.dev>
-In-Reply-To: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
-References: <303225@nixpkgs.nixlore.dev> <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prepend `vimplugin` to neovim plugins name based on lua
+Date: Sat, 13 Apr 2024 23:22:34 +0000
+Message-ID: <303200.rc1564313839@nixpkgs.nixlore.dev>
+In-Reply-To: <303200.rc1560539423@nixpkgs.nixlore.dev>
+References: <303200@nixpkgs.nixlore.dev> <303200.rc1560539423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225#discussion_r1564301726
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303200#discussion_r1564313839
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  meta.maintainers = with lib.maintainers; [ Cryolitia ];
-> +
-> +  ###### interface
-> +
-> +  options = {
-> +
-> +    xdg.terminal-exec = {
-> +      enable = mkEnableOption "xdg-termonal-exec, the [proposed](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46) Default Terminal Execution Specification";
+> diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+> @@ -27,8 +26,7 @@ rec {
+>      }@attrs:
+>      let
+>        drv = stdenv.mkDerivation (attrs // {
+> -        name = namePrefix + name;
 
-```suggestion
-      enable = mkEnableOption "xdg-terminal-exec, the [proposed](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46) Default Terminal Execution Specification";
-```
+Looks good to me.

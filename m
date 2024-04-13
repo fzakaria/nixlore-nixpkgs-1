@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustywind: 0.21.1 -> 0.22.0
-Date: Sat, 13 Apr 2024 14:34:55 +0000
-Message-ID: <303691.merged.1713018895@nixpkgs.nixlore.dev>
-In-Reply-To: <303691@nixpkgs.nixlore.dev>
-References: <303691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pex: 2.3.0 -> 2.3.1
+Date: Sat, 13 Apr 2024 14:35:38 +0000
+Message-ID: <303688.r1999274069@nixpkgs.nixlore.dev>
+In-Reply-To: <303688@nixpkgs.nixlore.dev>
+References: <303688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303688#pullrequestreview-1999274069
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e82223974b58ccfcf691a05db54fed5aa9c9ab18.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

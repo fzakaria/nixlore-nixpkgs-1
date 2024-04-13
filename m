@@ -1,20 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: fails to start at aarch64-linux
-Date: Fri, 12 Apr 2024 22:27:12 +0000
-Message-ID: <295363.c2052637937@nixpkgs.nixlore.dev>
-In-Reply-To: <295363@nixpkgs.nixlore.dev>
-References: <295363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
+Date: Sat, 13 Apr 2024 01:13:48 +0000
+Message-ID: <295107.c2052830624@nixpkgs.nixlore.dev>
+In-Reply-To: <295107@nixpkgs.nixlore.dev>
+References: <295107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2052637937
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#issuecomment-2052830624
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you tweak K3s nixos test to reproduce the problem?
+> Also, this doesn't build when rebased onto master, because `tbb_2021_8` doesn't exist anymore: #301391
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/k3s/single-node.nix
-
-At nixpkgs repository, to execute test:
-> nix build .#k3s.passthru.tests.single-node
+Updating to `tbb_2021_11` seems fine, so I will just change it to that.

@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: flag as vulnerable to CVE-2024-30255
-Date: Sat, 13 Apr 2024 11:24:29 +0000
-Message-ID: <303204.merged.1713007469@nixpkgs.nixlore.dev>
-In-Reply-To: <303204@nixpkgs.nixlore.dev>
-References: <303204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: 20.5 -> 21.0
+Date: Sat, 13 Apr 2024 11:31:41 +0000
+Message-ID: <303497.rc1563968410@nixpkgs.nixlore.dev>
+In-Reply-To: <303497.rc1563954939@nixpkgs.nixlore.dev>
+References: <303497@nixpkgs.nixlore.dev> <303497.rc1563954939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303204
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303497#discussion_r1563968410
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92b25654694161c60e983a1ac5ab6b6d2ce0c186.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35902,15 +35902,18 @@ with pkgs;
+>    kodiPackages = recurseIntoAttrs (kodi.packages);
+>  
+>    kodi = callPackage ../applications/video/kodi {
+> +    ffmpeg = ffmpeg_6-full;
+
+we need version 6 specifically
+
+i assume we want the `full` variant

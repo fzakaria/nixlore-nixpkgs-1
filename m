@@ -1,48 +1,48 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: =?utf-8?q?Nikodem_Rabuli=C5=84ski?= <nikodem@rabulinski.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llef: unstable-2023-10-18 -> 1.1.0
-Date: Sat, 13 Apr 2024 08:25:46 +0000
-Message-ID: <303800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llef: unstable-2023-10-18 -> 1.1.0
+Date: Sat, 13 Apr 2024 08:25:47 +0000
+Message-ID: <303800.patch.af924bbaad1a@nixpkgs.nixlore.dev>
+In-Reply-To: <303800@nixpkgs.nixlore.dev>
+References: <303800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303800/commits/af924bbaad1a84a8ccb3f8be2822ac02745ef02e
 X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated [llef](https://github.com/foundryzero/llef) to latest version, while also adding it to all supported llvm versions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/lldb-plugins/llef.nix        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303800
-base-commit: 48966eacad26db1fa97bcd51b272c9f9d1eaebbb
+diff --git a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
+index f671132aa61e..c06aeb187105 100644
+--- a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
++++ b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
+@@ -5,15 +5,15 @@
+ , lldb
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "llef";
+-  version = "unstable-2023-10-18";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "foundryzero";
+     repo = "llef";
+-    rev = "629bd75f44c356f7a3576a6436d3919ce111240d";
+-    hash = "sha256-JtCHG89s436Di/6+V7Le4CZnkIPh/RYIllfXEO/B7+8";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-tta99ncWJdnnSkVdnOwx36utEcefMy7fb5NDN2aZ5F0=";
+   };
+ 
+   dontBuild = true;
+@@ -40,4 +40,4 @@ stdenv.mkDerivation {
+     maintainers = with maintainers; [ nrabulinski ];
+     mainProgram = "llef";
+   };
+-}
++})

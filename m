@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixel-code: 2.1 -> 2.2
-Date: Sat, 13 Apr 2024 01:37:32 +0000
-Message-ID: <303757.patch.aa2c07f76789@nixpkgs.nixlore.dev>
-In-Reply-To: <303757@nixpkgs.nixlore.dev>
-References: <303757@nixpkgs.nixlore.dev>
+Subject: Re: Basic flake.nix results in `error: attribute 'currentSystem' missing` on `nix build`
+Date: Sat, 13 Apr 2024 01:39:45 +0000
+Message-ID: <303736.c2052915185@nixpkgs.nixlore.dev>
+In-Reply-To: <303736@nixpkgs.nixlore.dev>
+References: <303736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303757/commits/aa2c07f76789fda718574ffe37f3e8a49d71feeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303736#issuecomment-2052915185
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixel-code/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@samuela `nix-shell` defaults to impure evaluation, whereas `nix shell` defaults to pure evaluation (unless it is called with `--file`).
 
-diff --git a/pkgs/by-name/pi/pixel-code/package.nix b/pkgs/by-name/pi/pixel-code/package.nix
-index 7c1640f8a954..47a678ce6e02 100644
---- a/pkgs/by-name/pi/pixel-code/package.nix
-+++ b/pkgs/by-name/pi/pixel-code/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   name = "pixel-code";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchzip {
-     url = "https://github.com/qwerasd205/PixelCode/releases/download/v${version}/otf.zip";
--    hash = "sha256-qu55qXcDL6YIyiFavysI9O2foccvu2Hyw7/JyIMXYv4=";
-+    hash = "sha256-GNYEnv0bIWz5d8821N46FD2NBNBf3Dd7DNqjSdJKDoE=";
-     stripRoot=false;
-   };
- 
+> Shouldn't it ought to default to the host system?
+that's what it's trying to do, using `builtins.currentSystem`, but that information is not available in pure evaluation mode.
+
+also, you should really be doing `pkgs = nixpkgs.legacyPackages.${system};` to actually import the packages from the flake.  currently you are implicitly asking nix to evaluate the `default.nix` file found in the same directory as the `flake.nix` file.

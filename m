@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyprland: 2.2.3 -> 2.2.5
-Date: Sat, 13 Apr 2024 21:42:46 +0000
-Message-ID: <303910.patch.96614a06f441@nixpkgs.nixlore.dev>
-In-Reply-To: <303910@nixpkgs.nixlore.dev>
-References: <303910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
+Date: Sat, 13 Apr 2024 21:45:59 +0000
+Message-ID: <303710.rc1564273019@nixpkgs.nixlore.dev>
+In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
+References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303910/commits/96614a06f441e860e44aa73fb952ea51b562e218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564273019
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyprland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  dontStrip = true;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+> +    description = "A 4D Minesweeper game written in Godot";
+> +    license = licenses.mpl20;
+> +    platforms   = platforms.linux;
+> +    maintainers = with maintainers; [ nayala ];
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index c5681e11db54..baa05e840c66 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -2,7 +2,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyprland";
--  version = "2.2.3";
-+  version = "2.2.5";
-   format = "pyproject";
- 
-   disabled = python3Packages.pythonOlder "3.10";
-@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "hyprland-community";
-     repo = "pyprland";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WGLcrmKHti5Hu2Ed4/G1UgYGXPyGYHmkPK/yo4gdMNM=";
-+    hash = "sha256-ech+KqB0SyFYDWNP+luv+K2aDjJHZDWp72V6wkGBJJw=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
+```
+❯ nix run github:NixOS/nixpkgs/pull/303710/head#4d-minesweeper
+error: unable to execute '/nix/store/pwm564c2bv9y20j5qisvpgk3iwazrr52-4D-Minesweeper-2.0/bin/4D-Minesweeper': No such file or director
+```
+Needed by `nix run` and `getExe`, if `mainProgram` is not found, it looks for `./bin/${pname}`, however this behavior is deprecated.
+
+https://github.com/NixOS/nixpkgs/blob/f4e4674ea5a981b2fcaa9139a58c49117baf28c5/lib/meta.nix#L167

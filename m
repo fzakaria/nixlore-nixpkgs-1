@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
-Date: Sat, 13 Apr 2024 14:41:53 +0000
-Message-ID: <303521.rc1564071282@nixpkgs.nixlore.dev>
+Date: Sat, 13 Apr 2024 14:50:34 +0000
+Message-ID: <303521.rc1564075826@nixpkgs.nixlore.dev>
 In-Reply-To: <303521.rc1564069215@nixpkgs.nixlore.dev>
 References: <303521@nixpkgs.nixlore.dev> <303521.rc1564069215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564071282
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#discussion_r1564075826
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -           RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 > +diff --git a/CMakeLists.txt b/CMakeLists.txt
 
-Yes. This file looks like `pkgs/development/compilers/llvm/git/llvm/gnu-install-dirs.patch`, actually.
+Yeah, I just copied from master and stable right now for this patch but diff says they're the same file. GitHub seems to think otherwise.

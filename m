@@ -1,19 +1,17 @@
-From: "3541" <3541@users.noreply.github.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xonsh no longer start
-Date: Sat, 13 Apr 2024 00:30:40 +0000
-Message-ID: <301444.c2052727426@nixpkgs.nixlore.dev>
-In-Reply-To: <301444@nixpkgs.nixlore.dev>
-References: <301444@nixpkgs.nixlore.dev>
+Subject: Re: superqt source does not exist anymore
+Date: Sat, 13 Apr 2024 00:39:18 +0000
+Message-ID: <301437.c2052731822@nixpkgs.nixlore.dev>
+In-Reply-To: <301437@nixpkgs.nixlore.dev>
+References: <301437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301444#issuecomment-2052727426
-X-GitHub-Login: 3541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301437#issuecomment-2052731822
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```shell
-> python3.withPackages (p: with p; [ xonsh ])'
-> ```
+> Thanks! Interesting that the source hasn't got substituted from hydra for you?
 
-Not sure this ever worked—`xonsh` in this expression is coming from Nixpkgs directly, not `p`. It still does not work after https://github.com/NixOS/nixpkgs/pull/302385.
+Sorry, forgot to mention I'm not using the nixos hydra.

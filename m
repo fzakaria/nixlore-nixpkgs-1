@@ -1,17 +1,19 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "amatrelan" <amatrelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-helm-mapkubeapis: init at 0.4.1
-Date: Sat, 13 Apr 2024 16:20:29 +0000
-Message-ID: <301933.r1999310493@nixpkgs.nixlore.dev>
-In-Reply-To: <301933@nixpkgs.nixlore.dev>
-References: <301933@nixpkgs.nixlore.dev>
+Subject: Re: Hyprland crashes on startup
+Date: Sat, 13 Apr 2024 17:20:06 +0000
+Message-ID: <301892.c2053707153@nixpkgs.nixlore.dev>
+In-Reply-To: <301892@nixpkgs.nixlore.dev>
+References: <301892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301933#pullrequestreview-1999310493
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2053707153
+X-GitHub-Login: amatrelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I had a similar problem, i fixed it by allowing read/write/execute to `/user/share`
 
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+Did you put `777` on that or some other rule?
+
+edit: put 777 for now, and now Hyprland works just fine.

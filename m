@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govc: 0.36.3 -> 0.37.0
-Date: Sat, 13 Apr 2024 01:03:18 +0000
-Message-ID: <303752.patch.61646987e621@nixpkgs.nixlore.dev>
-In-Reply-To: <303752@nixpkgs.nixlore.dev>
-References: <303752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_27: init at 27-rc2
+Date: Sat, 13 Apr 2024 01:03:43 +0000
+Message-ID: <303750.rc1563480668@nixpkgs.nixlore.dev>
+In-Reply-To: <303750.patch.92b656e0446a@nixpkgs.nixlore.dev>
+References: <303750@nixpkgs.nixlore.dev> <303750.patch.92b656e0446a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303752/commits/61646987e6217410580223ab17d477478cf3d668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303750#discussion_r1563480668
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/govc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+> @@ -114,8 +117,18 @@ stdenv.mkDerivation ({
+> [...]
+> +  # When exdocSupport is enabled, patch ex_doc and setup necessary assets
+>    preConfigure = ''
+>      ./otp_build autoconf
+> +  '' + optionalString exdocSupport ''
+> +    mkdir -p $out/bin
+> +    cp ${exdoc}/bin/.ex_doc-wrapped $out/bin/ex_doc
+> +    sed -i "1 s:^.*$:#!$out/bin/escript:" $out/bin/ex_doc
+> +    export EX_DOC=$out/bin/ex_doc
 
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index 64334c3cd121..95203d44a74a 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "govc";
--  version = "0.36.3";
-+  version = "0.37.0";
- 
-   subPackages = [ "govc" ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "sha256-R/YqP7vrgfTeRVf6VDFdY2GGtHJZmZm1z/QA9tIE9HE=";
-+    sha256 = "sha256-rE19ky/x3pqlz2/6W8ucrctgpJFefEKfzpW4DEDCQ3E=";
-   };
- 
-   vendorHash = "sha256-1EAQMYaTEtfAiu7+UTkC7QZwSWC1Ihwj9leTd90T0ZU=";
+Point the configure script to our newly patched `ex_doc`
+
+Note: it took me awhile to realize how to get this to work. Ideally, we could pass this as `configureFlags`

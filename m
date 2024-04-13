@@ -1,21 +1,32 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] akkoma: Backport #300343 to release 23.11
-Date: Sat, 13 Apr 2024 08:15:58 +0000
-Message-ID: <303733.c2053568828@nixpkgs.nixlore.dev>
-In-Reply-To: <303733@nixpkgs.nixlore.dev>
-References: <303733@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.openai-triton
+Date: Sat, 13 Apr 2024 08:23:50 +0000
+Message-ID: <303759.c2053570840@nixpkgs.nixlore.dev>
+In-Reply-To: <303759@nixpkgs.nixlore.dev>
+References: <303759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303733#issuecomment-2053568828
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303759#issuecomment-2053570840
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed a number of non‐functional changes to formatting inconsistent with the rest of the files, for example: <https://github.com/NixOS/nixpkgs/pull/303733/files#diff-9a3a1a75457221f8bb90ae13db288c63d6b452bb58e332abc52203504372f70dL112> or <https://github.com/NixOS/nixpkgs/pull/303733/files#diff-9a3a1a75457221f8bb90ae13db288c63d6b452bb58e332abc52203504372f70dL73>. It does not matter to me personally, but I suspect that these may have been introduced unintentionally.
+For triton specifically, consider opening a PR setting `MAX_JOBS`: I suppose it's technically a "bug" that the derivation doesn't currently respect `NIX_BUILD_CORES`.
 
-I ran the tests locally and was unable to reproduce the issue with the confined test we experienced on master. The module tests both pass consistently.
+> MAX_JOBS=4 is an appropriate amount of jobs
 
-I wondered if it makes sense to mention this update in the 23.11 release notes with respect to the security implications of serving media from the same domain. I don’t think it is strictly necessary as this update does not break anything, and I do not have a strong opinion on it.
+I suppose it wouldn't hurt much to do something like
 
-Thank you for taking care of this update, @tcmal.
+```
+MAX_JOBS="$NIX_BUILD_CORES"
+if (( $MAX_JOBS > 4 )); then
+  MAX_JOBS=4
+fi
+export MAX_JOBS
+```
+
+But also let's not unless we find issues with `NIX_BUILD_CORES`.
+
+
+Also, thanks for the research you've done

@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re-flex: 4.2.0 -> 4.2.1
-Date: Sat, 13 Apr 2024 11:09:52 +0000
-Message-ID: <303815.patch.d803d2e8b8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <303815@nixpkgs.nixlore.dev>
-References: <303815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.6.0 -> 0.6.1
+Date: Sat, 13 Apr 2024 11:10:55 +0000
+Message-ID: <303807.c2053615541@nixpkgs.nixlore.dev>
+In-Reply-To: <303807@nixpkgs.nixlore.dev>
+References: <303807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303815/commits/d803d2e8b8b68d90a17f0a5c1708c81d7d4eb517
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303807#issuecomment-2053615541
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/re-flex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 303807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/parsing/re-flex/default.nix b/pkgs/development/tools/parsing/re-flex/default.nix
-index 3a69cb18803c..2f989d9bfb1e 100644
---- a/pkgs/development/tools/parsing/re-flex/default.nix
-+++ b/pkgs/development/tools/parsing/re-flex/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "re-flex";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "RE-flex";
-     rev = "v${version}";
--    hash = "sha256-+/Q3lcdV4tEArYmuQN5iL6r5TS0J/zoLQ85bNazpSf8=";
-+    hash = "sha256-tWV7HnIeTao3IbT2xxsu+//4aLQLKP/+ySqrvzU139c=";
-   };
- 
-   outputs = [ "out" "bin" "dev" ];
+  1 package built:
+
+- cargo-about

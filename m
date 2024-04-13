@@ -1,179 +1,165 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pkgs/top-level: refactor mkPkgs
-Date: Sat, 13 Apr 2024 14:40:15 +0000
-Message-ID: <303849.patch.071851299f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pkgs/test/top-level: add tests for package set composability
+Date: Sat, 13 Apr 2024 14:40:16 +0000
+Message-ID: <303849.patch.b75355ccc317@nixpkgs.nixlore.dev>
 In-Reply-To: <303849@nixpkgs.nixlore.dev>
 References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849/commits/071851299f3a5b2880b456e487fd9010011118ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849/commits/b75355ccc317b8562c4a7a66373070f210f6ed72
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sharing a first piece of common code between all package sets makes it
-easier to maintain and less likely to introduce a new package set
-without this.
----
- pkgs/top-level/stage.nix | 66 +++++++++++++---------------------------
- 1 file changed, 21 insertions(+), 45 deletions(-)
+This adds some basic tests to compose package sets. The cases that are
+currently broken
+are commented out, they include things like:
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 782fcae95da4..781dcd357cd4 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -181,7 +181,15 @@ let
- 
-   # Convenience attributes for instantitating package sets. Each of
-   # these will instantiate a new version of allPackages.
--  otherPackageSets = self: super: {
-+  otherPackageSets = let
-+    mkPkgs = name: nixpkgsArgs: nixpkgsFun (nixpkgsArgs // {
-+      overlays = [
-+        (self': super': {
-+          "${name}" = super';
-+        })
-+      ] ++ nixpkgsArgs.overlays or [] ++ overlays;
-+    });
-+  in self: super: {
-     # This maps each entry in lib.systems.examples to its own package
-     # set. Each of these will contain all packages cross compiled for
-     # that target system. For instance, pkgsCross.raspberryPi.hello,
-@@ -191,12 +199,7 @@ let
-                               nixpkgsFun { inherit crossSystem; })
-                               lib.systems.examples;
- 
--    pkgsLLVM = nixpkgsFun {
--      overlays = [
--        (self': super': {
--          pkgsLLVM = super';
--        })
--      ] ++ overlays;
-+    pkgsLLVM = mkPkgs "pkgsLLVM" {
-       # Bootstrap a cross stdenv using the LLVM toolchain.
-       # This is currently not possible when compiling natively,
-       # so we don't need to check hostPlatform != buildPlatform.
-@@ -206,10 +209,7 @@ let
-       };
-     };
- 
--    pkgsLLVMLibc = nixpkgsFun {
--      overlays = [ (self': super': {
--        pkgsLLVMLibc = super';
--      })] ++ overlays;
-+    pkgsLLVMLibc = mkPkgs "pkgsLLVMLibc" {
-       # Bootstrap a cross stdenv using LLVM libc.
-       # This is currently not possible when compiling natively,
-       # so we don't need to check hostPlatform != buildPlatform.
-@@ -219,12 +219,7 @@ let
-       };
-     };
- 
--    pkgsArocc = nixpkgsFun {
--      overlays = [
--        (self': super': {
--          pkgsArocc = super';
--        })
--      ] ++ overlays;
-+    pkgsArocc = mkPkgs "pkgsArocc" {
-       # Bootstrap a cross stdenv using the Aro C compiler.
-       # This is currently not possible when compiling natively,
-       # so we don't need to check hostPlatform != buildPlatform.
-@@ -234,12 +229,7 @@ let
-       };
-     };
- 
--    pkgsZig = nixpkgsFun {
--      overlays = [
--        (self': super': {
--          pkgsZig = super';
--        })
--      ] ++ overlays;
-+    pkgsZig = mkPkgs "pkgsZig" {
-       # Bootstrap a cross stdenv using the Zig toolchain.
-       # This is currently not possible when compiling natively,
-       # so we don't need to check hostPlatform != buildPlatform.
-@@ -252,10 +242,7 @@ let
-     # All packages built with the Musl libc. This will override the
-     # default GNU libc on Linux systems. Non-Linux systems are not
-     # supported. 32-bit is also not supported.
--    pkgsMusl = if stdenv.hostPlatform.isLinux && stdenv.buildPlatform.is64bit then nixpkgsFun {
--      overlays = [ (self': super': {
--        pkgsMusl = super';
--      })] ++ overlays;
-+    pkgsMusl = if stdenv.hostPlatform.isLinux && stdenv.buildPlatform.is64bit then mkPkgs "pkgsMusl" {
-       ${if stdenv.hostPlatform == stdenv.buildPlatform
-         then "localSystem" else "crossSystem"} = {
-         config = lib.systems.parse.tripleFromSystem (makeMuslParsedPlatform stdenv.hostPlatform.parsed);
-@@ -264,10 +251,7 @@ let
- 
-     # All packages built for i686 Linux.
-     # Used by wine, firefox with debugging version of Flash, ...
--    pkgsi686Linux = if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86 then nixpkgsFun {
--      overlays = [ (self': super': {
--        pkgsi686Linux = super';
--      })] ++ overlays;
-+    pkgsi686Linux = if stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86 then mkPkgs "pkgsi686Linux" {
-       ${if stdenv.hostPlatform == stdenv.buildPlatform
-         then "localSystem" else "crossSystem"} = {
-         config = lib.systems.parse.tripleFromSystem (stdenv.hostPlatform.parsed // {
-@@ -277,10 +261,7 @@ let
-     } else throw "i686 Linux package set can only be used with the x86 family.";
- 
-     # x86_64-darwin packages for aarch64-darwin users to use with Rosetta for incompatible packages
--    pkgsx86_64Darwin = if stdenv.hostPlatform.isDarwin then nixpkgsFun {
--      overlays = [ (self': super': {
--        pkgsx86_64Darwin = super';
--      })] ++ overlays;
-+    pkgsx86_64Darwin = if stdenv.hostPlatform.isDarwin then mkPkgs "pkgsx86_64Darwin" {
-       localSystem = {
-         config = lib.systems.parse.tripleFromSystem (stdenv.hostPlatform.parsed // {
-           cpu = lib.systems.parse.cpuTypes.x86_64;
-@@ -290,20 +271,16 @@ let
- 
-     # If already linux: the same package set unaltered
-     # Otherwise, return a natively built linux package set for the current cpu architecture string.
--    # (ABI and other details will be set to the default for the cpu/os pair)
-     pkgsLinux =
-       if stdenv.hostPlatform.isLinux
-       then self
--      else nixpkgsFun {
-+      else mkPkgs "pkgsLinux" {
-         localSystem = lib.systems.elaborate "${stdenv.hostPlatform.parsed.cpu.name}-linux";
-       };
- 
-     # Fully static packages.
-     # Currently uses Musl on Linux (couldn’t get static glibc to work).
--    pkgsStatic = nixpkgsFun ({
--      overlays = [ (self': super': {
--        pkgsStatic = super';
--      })] ++ overlays;
-+    pkgsStatic = mkPkgs "pkgsStatic" {
-       crossSystem = {
-         isStatic = true;
-         config = lib.systems.parse.tripleFromSystem (
-@@ -314,12 +291,11 @@ let
-         gcc = lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") { abi = "elfv2"; } //
-           stdenv.hostPlatform.gcc or {};
-       };
--    });
-+    };
- 
--    pkgsExtraHardening = nixpkgsFun {
-+    pkgsExtraHardening = mkPkgs "pkgsExtraHardening" {
-       overlays = [
-         (self': super': {
--          pkgsExtraHardening = super';
-           stdenv = super'.withDefaultHardeningFlags (
-             super'.stdenv.cc.defaultHardeningFlags ++ [
-               "shadowstack"
-@@ -338,7 +314,7 @@ let
-           pcre-cpp = super'.pcre-cpp.override { enableJit = false; };
-           pcre16 = super'.pcre16.override { enableJit = false; };
-         })
--      ] ++ overlays;
-+      ];
-     };
- 
-     # Extend the package set with zero or more overlays. This preserves
+- pkgsStatic.pkgsMusl losing the isStatic flag
+- pkgsCross.ppc64-musl.pkgsMusl losing the gcc.abi setting
+- pkgsCross.mingwW64.pkgsStatic losing the config string
+- pkgsLLVM.pkgsMusl losing the useLLVM flag
+- pkgsLLVM.pkgsStatic losing the useLLVM flag
+- pkgsLLVM.pkgsi686Linux losing the useLLVM flag
+
+And probably more.
+---
+ pkgs/test/top-level/stage.nix | 128 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
+ create mode 100644 pkgs/test/top-level/stage.nix
+
+diff --git a/pkgs/test/top-level/stage.nix b/pkgs/test/top-level/stage.nix
+new file mode 100644
+index 000000000000..c56d417659ce
+--- /dev/null
++++ b/pkgs/test/top-level/stage.nix
+@@ -0,0 +1,128 @@
++# run like this:
++#  nix-build pkgs/test/top-level/stage.nix
++{
++  localSystem ? {
++    system = builtins.currentSystem;
++  },
++}:
++
++with import ../../top-level { inherit localSystem; };
++
++let
++  # To silence platform specific evaluation errors
++  discardEvaluationErrors = e: (builtins.tryEval e).success -> e;
++
++  # Basic test for idempotency of the package set, i.e:
++  # Applying the same package set twice should work and
++  # not change anything.
++  isIdempotent = set: discardEvaluationErrors (pkgs.${set}.stdenv == pkgs.${set}.${set}.stdenv);
++
++  # Some package sets should be noops in certain circumstances.
++  # This is very similar to the idempotency test, but not going
++  # via the super' overlay.
++  isNoop =
++    parent: child:
++    discardEvaluationErrors (
++      (lib.getAttrFromPath parent pkgs).stdenv == (lib.getAttrFromPath parent pkgs).${child}.stdenv
++    );
++
++  allMuslExamples = builtins.attrNames (
++    lib.filterAttrs (_: system: lib.hasSuffix "-musl" system.config) lib.systems.examples
++  );
++
++  allLLVMExamples = builtins.attrNames (
++    lib.filterAttrs (_: system: system.useLLVM or false) lib.systems.examples
++  );
++
++  # A package set should only change specific configuration, but needs
++  # to keep all other configuration from previous layers in place.
++  # Each package set has one or more key characteristics for which we
++  # test here. Those should be kept, even when applying the "set" package
++  # set.
++  isComposable =
++    set:
++    (
++      # Can't compose two different libcs...
++      builtins.elem set [ "pkgsLLVMLibc" ]
++      || discardEvaluationErrors (
++        pkgsCross.mingwW64.${set}.stdenv.hostPlatform.config == "x86_64-w64-mingw32"
++      )
++    )
++    && (
++      # Can't compose two different libcs...
++      builtins.elem set [ "pkgsLLVMLibc" ]
++      || discardEvaluationErrors (pkgsCross.mingwW64.${set}.stdenv.hostPlatform.libc == "msvcrt")
++    )
++    && discardEvaluationErrors (pkgsCross.ppc64-musl.${set}.stdenv.hostPlatform.gcc.abi == "elfv2")
++    && discardEvaluationErrors (
++      builtins.elem "trivialautovarinit" pkgs.pkgsExtraHardening.${set}.stdenv.cc.defaultHardeningFlags
++    )
++    && discardEvaluationErrors (pkgs.pkgsLLVM.${set}.stdenv.hostPlatform.useLLVM)
++    && (
++      # Can't compose two different libcs...
++      builtins.elem set [
++        "pkgsMusl"
++        "pkgsStatic"
++      ]
++      || discardEvaluationErrors (pkgs.pkgsLLVMLibc.${set}.stdenv.hostPlatform.isLLVMLibc)
++    )
++    && discardEvaluationErrors (pkgs.pkgsArocc.${set}.stdenv.hostPlatform.useArocc)
++    && discardEvaluationErrors (pkgs.pkgsZig.${set}.stdenv.hostPlatform.useZig)
++    && discardEvaluationErrors (pkgs.pkgsLinux.${set}.stdenv.buildPlatform.isLinux)
++    && (
++      # Can't compose two different libcs...
++      builtins.elem set [ "pkgsLLVMLibc" ]
++      || discardEvaluationErrors (pkgs.pkgsMusl.${set}.stdenv.hostPlatform.isMusl)
++    )
++    && discardEvaluationErrors (pkgs.pkgsStatic.${set}.stdenv.hostPlatform.isStatic)
++    && discardEvaluationErrors (pkgs.pkgsi686Linux.${set}.stdenv.hostPlatform.isx86_32)
++    && discardEvaluationErrors (pkgs.pkgsx86_64Darwin.${set}.stdenv.hostPlatform.isx86_64);
++in
++
++# Appends same defaultHardeningFlags again on each .pkgsExtraHardening - thus not idempotent.
++# assert isIdempotent "pkgsExtraHardening";
++# TODO: Remove the isDarwin condition, which currently results in infinite recursion.
++# Also see https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894653309
++assert (stdenv.hostPlatform.isDarwin || isIdempotent "pkgsLLVM");
++# TODO: This currently results in infinite recursion, even on Linux
++# assert isIdempotent "pkgsLLVMLibc";
++assert isIdempotent "pkgsArocc";
++assert isIdempotent "pkgsZig";
++assert isIdempotent "pkgsLinux";
++assert isIdempotent "pkgsMusl";
++assert isIdempotent "pkgsStatic";
++assert isIdempotent "pkgsi686Linux";
++assert isIdempotent "pkgsx86_64Darwin";
++
++# TODO: fails
++# assert isNoop [ "pkgsStatic" ] "pkgsMusl";
++# TODO: fails because of ppc64-musl
++# assert lib.all (sys: isNoop [ "pkgsCross" sys ] "pkgsMusl") allMuslExamples;
++assert lib.all (sys: isNoop [ "pkgsCross" sys ] "pkgsLLVM") allLLVMExamples;
++
++# TODO: fails
++# assert isComposable "pkgsExtraHardening";
++# assert isComposable "pkgsLLVM";
++# assert isComposable "pkgsLLVMLibc";
++# assert isComposable "pkgsArocc";
++# TODO: unexpected argument 'bintools' - uncomment once https://github.com/NixOS/nixpkgs/pull/331011 is done
++# assert isComposable "pkgsZig";
++# TODO: attribute 'abi' missing
++# assert isComposable "pkgsMusl";
++# TODO: fails
++# assert isComposable "pkgsStatic";
++# assert isComposable "pkgsi686Linux";
++
++# Special cases regarding buildPlatform vs hostPlatform
++# TODO: fails
++# assert discardEvaluationErrors (pkgsCross.gnu64.pkgsMusl.stdenv.hostPlatform.isMusl);
++# assert discardEvaluationErrors (pkgsCross.gnu64.pkgsi686Linux.stdenv.hostPlatform.isx86_32);
++# assert discardEvaluationErrors (pkgsCross.mingwW64.pkgsLinux.stdenv.hostPlatform.isLinux);
++# assert discardEvaluationErrors (pkgsCross.aarch64-darwin.pkgsx86_64Darwin.stdenv.hostPlatform.isx86_64);
++
++# pkgsCross should keep upper cross settings
++# TODO: fails
++# assert discardEvaluationErrors (with pkgsStatic.pkgsCross.gnu64.stdenv.hostPlatform; isGnu && isStatic);
++# assert discardEvaluationErrors (with pkgsLLVM.pkgsCross.musl64.stdenv.hostPlatform; isMusl && useLLVM);
++
++emptyFile

@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add devcontainer CLI
-Date: Fri, 12 Apr 2024 20:40:54 +0000
-Message-ID: <276208.closed.1712954454@nixpkgs.nixlore.dev>
-In-Reply-To: <276208@nixpkgs.nixlore.dev>
-References: <276208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iroh: 0.11 -> 0.12
+Date: Sat, 13 Apr 2024 22:23:48 +0000
+Message-ID: <276099.c2053778604@nixpkgs.nixlore.dev>
+In-Reply-To: <276099@nixpkgs.nixlore.dev>
+References: <276099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276208
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276099#issuecomment-2053778604
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #299006.

@@ -1,25 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
-Date: Sat, 13 Apr 2024 11:17:01 +0000
-Message-ID: <288624.c2053616959@nixpkgs.nixlore.dev>
-In-Reply-To: <288624@nixpkgs.nixlore.dev>
-References: <288624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZLUDA: init at 3
+Date: Sat, 13 Apr 2024 12:26:26 +0000
+Message-ID: <288644.rc1563992753@nixpkgs.nixlore.dev>
+In-Reply-To: <288644.rc1561300152@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev> <288644.rc1561300152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2053616959
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1563992753
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> where on contrary all packages are musl based also receiving the same error:
+> diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  # Disable vergen and manually set env
+> +  postPatch = ''
+> +    substituteInPlace zluda/build.rs \
+> +      --replace-fail 'vergen(Config::default())' 'Some(())'
+> +    # ZLUDA repository missing Cargo.lock: vosen/ZLUDA#43
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +  env.VERGEN_GIT_SHA = src.rev;
 
-Ok, very good to confirm, that this wasn't about your static build setup, then.
-
-Noting this comment:
-
-```
-# export NIX_PATH=nixpkgs=https://github.com/nixOS/nixpkgs/archive/23.05.tar.gz
-```
-
-Did you try with 23.11 or latest unstable, too?
+fixed in latest commit

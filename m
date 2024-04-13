@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscalesd: init at 0.3.0
-Date: Sat, 13 Apr 2024 22:22:53 +0000
-Message-ID: <303911.rc1564287566@nixpkgs.nixlore.dev>
-In-Reply-To: <303911.rc1564282259@nixpkgs.nixlore.dev>
-References: <303911@nixpkgs.nixlore.dev> <303911.rc1564282259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: add vulkan-loader
+Date: Sat, 13 Apr 2024 22:26:58 +0000
+Message-ID: <303880.c2053779469@nixpkgs.nixlore.dev>
+In-Reply-To: <303880@nixpkgs.nixlore.dev>
+References: <303880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303911#discussion_r1564287566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303880#issuecomment-2053779469
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailscalesd/package.nix b/pkgs/by-name/ta/tailscalesd/package.nix
-> @@ -0,0 +1,27 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
-
-using rec here is fine.
+Shouldn't this change also be added to the -unwrapped package? Sorry if I am a bit noobish

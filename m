@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.23.1 -> 2.23.2
-Date: Sun, 14 Apr 2024 14:58:39 +0000
-Message-ID: <303988.merged.1713106719@nixpkgs.nixlore.dev>
-In-Reply-To: <303988@nixpkgs.nixlore.dev>
-References: <303988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pace: init at 0.15.2
+Date: Sun, 14 Apr 2024 14:59:44 +0000
+Message-ID: <303997.merged.1713106784@nixpkgs.nixlore.dev>
+In-Reply-To: <303997@nixpkgs.nixlore.dev>
+References: <303997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303988
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303997
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f525f595978a3770a305dedf32444193f5464c3a.
+Merged into master as efe282a8728e5d458af60bccc5609b67782b0294.

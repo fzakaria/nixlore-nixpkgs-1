@@ -1,47 +1,69 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt: convert warnings to throw
-Date: Sun, 14 Apr 2024 17:49:06 +0000
-Message-ID: <304082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt: convert warnings to throw
+Date: Sun, 14 Apr 2024 17:49:07 +0000
+Message-ID: <304082.patch.57834828340e@nixpkgs.nixlore.dev>
+In-Reply-To: <304082@nixpkgs.nixlore.dev>
+References: <304082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304082/commits/57834828340ec803c2ba5ee15461b2548270f41b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-6/default.nix | 6 ++----
+ pkgs/top-level/qt5-packages.nix             | 6 ++----
+ pkgs/top-level/qt6-packages.nix             | 6 ++----
+ 3 files changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304082
-base-commit: efb96bc312fdd1fc4fdca67b4901f1a3409b7bda
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 96741ee8ae67..6604596fe468 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -203,10 +203,8 @@ let
+           } ./hooks/qmake-hook.sh)
+         { };
+     } // lib.optionalAttrs config.allowAliases {
+-      # Convert to a throw on 03-01-2023 and backport the change.
+-      # Warnings show up in various cli tool outputs, throws do not.
+-      # Remove completely before 24.05
+-      overrideScope' = lib.warnIf (lib.isInOldestRelease 2311) "qt6 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
++      # Remove completely before 24.11
++      overrideScope' = builtins.throw "qt6 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
+     };
+ 
+   baseScope = makeScopeWithSplicing' {
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 791df02b6998..331c97d5a4d3 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -293,9 +293,7 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+ 
+   yuview = callPackage ../applications/video/yuview { };
+ }) // lib.optionalAttrs pkgs.config.allowAliases {
+-  # Convert to a throw on 01-01-2023.
+-  # Warnings show up in various cli tool outputs, throws do not.
+-  # Remove completely before 24.05
+-  overrideScope' = lib.warn "libsForQt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
++  # Remove completely before 24.11
++  overrideScope' = builtins.throw "libsForQt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
+ }));
+ }
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index eb04beaef279..aab679783224 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -115,9 +115,7 @@ makeScopeWithSplicing' {
+   wayqt = callPackage ../development/libraries/wayqt { };
+ 
+   } // lib.optionalAttrs pkgs.config.allowAliases {
+-    # Convert to a throw on 01-01-2023.
+-    # Warnings show up in various cli tool outputs, throws do not.
+-    # Remove completely before 24.05
+-    overrideScope' = lib.warn "qt6Packages now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
++    # Remove completely before 24.11
++    overrideScope' = builtins.throw "qt6Packages now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
+   });
+ }

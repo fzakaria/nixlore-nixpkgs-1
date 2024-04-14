@@ -1,15 +1,15 @@
-From: "wargio" <wargio@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs.rizin: Update sha256 hash in default.nix
-Date: Sun, 14 Apr 2024 11:59:48 +0000
-Message-ID: <303513.c2054025014@nixpkgs.nixlore.dev>
-In-Reply-To: <303513@nixpkgs.nixlore.dev>
-References: <303513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jrl-cmakemodules: init at 0-unstable-2024-04-12
+Date: Sun, 14 Apr 2024 12:10:10 +0000
+Message-ID: <303339.c2054027872@nixpkgs.nixlore.dev>
+In-Reply-To: <303339@nixpkgs.nixlore.dev>
+References: <303339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303513#issuecomment-2054025014
-X-GitHub-Login: wargio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303339#issuecomment-2054027872
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.7.3 has been pushed
+eigenpy just got a new release allowing us to use this feature: https://github.com/stack-of-tasks/eigenpy/releases/tag/v3.5.0

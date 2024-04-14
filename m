@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cemu: 2.0-74 -> 2.0-78
-Date: Sun, 14 Apr 2024 11:34:03 +0000
-Message-ID: <304005.patch.9ea353aa8d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <304005@nixpkgs.nixlore.dev>
-References: <304005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pace: init at 0.15.2
+Date: Sun, 14 Apr 2024 11:34:43 +0000
+Message-ID: <303997.rc1564644332@nixpkgs.nixlore.dev>
+In-Reply-To: <303997.patch.57f408c562d6@nixpkgs.nixlore.dev>
+References: <303997@nixpkgs.nixlore.dev> <303997.patch.57f408c562d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304005/commits/9ea353aa8d6fb8065c8843063329293a58f7388c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303997#discussion_r1564644332
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/cemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pa/pace/package.nix b/pkgs/by-name/pa/pace/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +        --fish <($out/bin/pace setup completions fish) \
+> +        --zsh <($out/bin/pace setup completions zsh)
+> +    '';
+> +
+> +    meta = with lib; {
+> +      description = "Mindful Time Tracking: Simplify Your Focus and Boost Productivity Effortlessly.";
+> +      homepage = "https://github.com/pace-rs/pace";
+> +      license = licenses.agpl3;
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 2b3f5e28a8cf..26230f8d72a7 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -46,13 +46,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-74";
-+  version = "2.0-78";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-taV2HEKRUQ7k5BpgA3nwVzX8qkTN02O9kqswjdCHod0=";
-+    hash = "sha256-ivdqO44+8sDgOshUDFc+4eTgzcEDSiPPIawyktYpob4=";
-   };
- 
-   patches = [
+nonexistent license, please choose a license that exists (agpl3Only or agpl3Plus, depending on upstream)

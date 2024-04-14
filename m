@@ -1,77 +1,53 @@
-From: "kreutzi" <kreutzi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BUG: KFENCE: use-after-free read in amdgpu_bo_move+0x1ce/0x710 [amdgpu]
-Date: Sun, 14 Apr 2024 18:33:24 +0000
-Message-ID: <304090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflare-warp: 2023.3.470 -> 2024.4.133
+Date: Sun, 14 Apr 2024 18:43:20 +0000
+Message-ID: <304091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304090
-X-GitHub-Login: kreutzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304091
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Error screen after suspend
-```console
-Apr 14 16:44:01 nixos kernel: ==================================================================
-Apr 14 16:44:01 nixos kernel: BUG: KFENCE: use-after-free read in amdgpu_bo_move+0x1ce/0x710 [amdgpu]
-Apr 14 16:44:01 nixos kernel: Use-after-free read at 0x0000000040d712ce (in kfence-#252):
-Apr 14 16:44:01 nixos kernel: 
-Apr 14 16:44:01 nixos kernel: 
-Apr 14 16:44:01 nixos kernel: CPU: 10 PID: 1633 Comm: kwin_wayla:cs0 Tainted: P    B      O       6.6.26 #1-NixOS
-Apr 14 16:44:01 nixos kernel: Hardware name: LENOVO 82JU/LNVNB161216, BIOS GKCN60WW 03/07/2023
-Apr 14 16:44:01 nixos kernel: ==================================================================
-Apr 14 20:18:24 nixos kernel: ==================================================================
-Apr 14 20:18:24 nixos kernel: BUG: KFENCE: use-after-free read in amdgpu_bo_move+0x1ce/0x710 [amdgpu]
-Apr 14 20:18:24 nixos kernel: Use-after-free read at 0x00000000362c5f46 (in kfence-#56):
-Apr 14 20:18:24 nixos kernel: 
-Apr 14 20:18:24 nixos kernel: 
-Apr 14 20:18:24 nixos kernel: CPU: 3 PID: 186975 Comm: systemd-sleep Tainted: P    B      O       6.6.26 #1-NixOS
-Apr 14 20:18:24 nixos kernel: Hardware name: LENOVO 82JU/LNVNB161216, BIOS GKCN60WW 03/07/2023
-Apr 14 20:18:24 nixos kernel: ==================================================================
-Apr 14 20:18:37 nixos kernel: ==================================================================
-Apr 14 20:18:37 nixos kernel: BUG: KFENCE: use-after-free read in amdgpu_bo_move+0x1ce/0x710 [amdgpu]
-Apr 14 20:18:37 nixos kernel: Use-after-free read at 0x0000000034ce0747 (in kfence-#163):
-Apr 14 20:18:37 nixos kernel: 
-Apr 14 20:18:37 nixos kernel: 
-Apr 14 20:18:37 nixos kernel: CPU: 10 PID: 1633 Comm: kwin_wayla:cs0 Tainted: P    B      O       6.6.26 #1-NixOS
-Apr 14 20:18:37 nixos kernel: Hardware name: LENOVO 82JU/LNVNB161216, BIOS GKCN60WW 03/07/2023
-Apr 14 20:18:37 nixos kernel: ==================================================================
+## Description of changes
 
-```
+Update cloudflare-warp to 2024.4.113
 
+## Things done
 
-### Steps To Reproduce
-This happened to me the 2 times my laptop was on suspend 
-Steps to reproduce the behavior:
-1. open firefox
-2. suspend 
-3. reopen laptop
+Added some new dependencies. warp-dex depends on an older version of libpcap,
+so patching it manually with patchelf. Seemed to work fine in my testing.
+This version also adds support for aarch64-linux, so updated the package to reflect that.
 
-### Screenshots
-
-![Screenshot_20240414_202638](https://github.com/NixOS/nixpkgs/assets/88722623/40be3a64-b03e-4603-b695-b6a3b4a229ce)
-
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.26, NixOS, 24.05 (Uakari), 24.05.20240410.1042fd8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/r1g09wfd968168f6drdl7agfaf3msik4-source`
-
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304090
+GitHub: https://github.com/NixOS/nixpkgs/pull/304091
+base-commit: 6158aa1c12c119fc148af2bfb3fbf5f06af58f74

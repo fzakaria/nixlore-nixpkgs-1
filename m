@@ -1,28 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textpieces: apply patch to fix build
-Date: Sat, 13 Apr 2024 23:31:42 +0000
-Message-ID: <298722.rc1564317882@nixpkgs.nixlore.dev>
-In-Reply-To: <298722.patch.5ebe96dfd577@nixpkgs.nixlore.dev>
-References: <298722@nixpkgs.nixlore.dev> <298722.patch.5ebe96dfd577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cloudflared_2024.2.1_=E2=86=92_2024.3.0?=
+Date: Sun, 14 Apr 2024 08:04:20 +0000
+Message-ID: <298625.c2053955402@nixpkgs.nixlore.dev>
+In-Reply-To: <298625@nixpkgs.nixlore.dev>
+References: <298625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298722#discussion_r1564317882
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298625#issuecomment-2053955402
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/textpieces/default.nix b/pkgs/tools/text/textpieces/default.nix
-> @@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
->      pythonEnv
->    ];
->  
-> +  patches = [ ./change_float_to_nearest_integer.patch ];
-
-Please submit a patch upstream and fetch it
-```suggestion
-  patches = [ (fetchpatch {
-    url = "...";
-    hash = "...";
-  }) ];
-```
+Done in https://github.com/NixOS/nixpkgs/pull/298579

@@ -1,56 +1,42 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "Marcelo Giles" <marcelogiles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firecracker: 1.6.0 -> 1.7.0
-Date: Sun, 14 Apr 2024 07:53:25 +0000
-Message-ID: <303979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firecracker: 1.6.0 -> 1.7.0
+Date: Sun, 14 Apr 2024 07:53:26 +0000
+Message-ID: <303979.patch.58c9b98c3dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <303979@nixpkgs.nixlore.dev>
+References: <303979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303979/commits/58c9b98c3dcd9a44f404c9e4edf78acf49647b73
 X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This commit updates Firecracker to release [v1.7.0](https://github.com/firecracker-microvm/firecracker/releases/tag/v1.7.0)
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- firecracker
-- flintlock
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/firecracker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303979
-base-commit: 5477b3525f9ac49086d15866b27c0db6dfa90b50
+diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+index 2c3ec6c9a75b..eeabb94536e1 100644
+--- a/pkgs/applications/virtualization/firecracker/default.nix
++++ b/pkgs/applications/virtualization/firecracker/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, lib, stdenv }:
+ 
+ let
+-  version = "1.6.0";
++  version = "1.7.0";
+   # nixpkgs-update: no auto update
+ 
+   suffix = {
+@@ -23,8 +23,8 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = ".";
+   src = dlbin {
+-    x86_64-linux = "sha256-FflAYvWTcigIchVrAaUgg6IRleEtis6eh6fCqrZ5lb8=";
+-    aarch64-linux = "sha256-4O0kPMl7RbMjszUNql0OQrl/4or/e8ZCHPngqq0CNxk=";
++    x86_64-linux = "sha256-Vb0+bVmf3RCONuUvmu4jGfBsGKkPL6SbZOk/3wb1/1M=";
++    aarch64-linux = "sha256-PLoQA4a6qulxSns/ZRSgn6EtHr46/hstNhP1pAHt9VA=";
+   };
+ 
+   dontConfigure = true;

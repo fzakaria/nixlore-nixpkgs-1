@@ -1,23 +1,30 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gns3-server: fix ubridge support
-Date: Sun, 14 Apr 2024 06:21:58 +0000
-Message-ID: <303442.rc1564498745@nixpkgs.nixlore.dev>
-In-Reply-To: <303442.patch.c1104aee4de8@nixpkgs.nixlore.dev>
-References: <303442@nixpkgs.nixlore.dev> <303442.patch.c1104aee4de8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hiddify-next: init at 1.1.1
+Date: Sun, 14 Apr 2024 06:33:14 +0000
+Message-ID: <303085.rc1564503801@nixpkgs.nixlore.dev>
+In-Reply-To: <303085.patch.32b565fabbf5@nixpkgs.nixlore.dev>
+References: <303085@nixpkgs.nixlore.dev> <303085.patch.32b565fabbf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303442#discussion_r1564498745
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085#discussion_r1564503801
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/gns3-server.nix b/nixos/modules/services/networking/gns3-server.nix
-> @@ -226,37 +232,6 @@ in {
->            ++ lib.optional cfg.ubridge.enable "ubridge";
->          User = "gns3";
->          WorkingDirectory = "%S/gns3";
-> -
-> -        # Hardening
+> diff --git a/pkgs/by-name/hi/hiddify-next/package.nix b/pkgs/by-name/hi/hiddify-next/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    longDescription = ''
+> +      Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH etc.
+> +    '';
+> +    homepage = "https://github.com/hiddify/hiddify-next";
+> +    license = licenses.cc-by-nc-sa-40;
+> +    platforms = [ "x86_64-linux" ];
+> +    maintainers = with maintainers; [ wenjinnn ];
+> +    mainProgram = "hiddify";
 
-Add a comment stating that these SystemD hardenings are incompatible with GNS3 (DynamicUsers, and NoNewPrivileges)
+```suggestion
+    mainProgram = "hiddify";
+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+```

@@ -1,48 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gitlab-runner: 16.9.1 -> 16.10.0
-Date: Sun, 14 Apr 2024 13:00:16 +0000
-Message-ID: <304021.patch.fdb9a84f8217@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] keepassxc: add and enable passkeys build option
+Date: Sun, 14 Apr 2024 13:00:17 +0000
+Message-ID: <304021.patch.4f348e045072@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/fdb9a84f82172eb0c893f1460e7ce3ccfe5a4c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/4f348e045072ddca7ad47f5d0bb1bb318b950b79
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25d492efeaa9875580d16bdc6d6a939bd2c45420)
+(cherry picked from commit dcccf09f976a9465c5fb265345921d3086a06d96)
 ---
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/keepassxc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 374e46b87f5b..04d9db9de714 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
+diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
+index b40283538c87..e74a45c02f31 100644
+--- a/pkgs/applications/misc/keepassxc/default.nix
++++ b/pkgs/applications/misc/keepassxc/default.nix
+@@ -27,6 +27,7 @@
+ , LocalAuthentication
  
- let
--  version = "16.9.1";
-+  version = "16.10.0";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
- 
--  vendorHash = "sha256-ErDwGjU6085/on5qazLME3stTLYhP8quHV/EoIZOO04=";
-+  vendorHash = "sha256-ng3ea60qK98nKGmwlSN2hPiE4BF64cgxEYPSeAoeOh0=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-NEDqXgc0hbQc5BzyPuxddW+rvAWUz8KxnqSkzTDDu/I=";
-+    sha256 = "sha256-TN8T/iib7G1NjyHZzZw686KZ3RCwpA1xRli3/0fnLBI=";
-   };
- 
-   patches = [
+ , withKeePassBrowser ? true
++, withKeePassBrowserPasskeys ? true
+ , withKeePassFDOSecrets ? true
+ , withKeePassKeeShare ? true
+ , withKeePassNetworking ? true
+@@ -70,6 +71,7 @@ stdenv.mkDerivation rec {
+   ++ (lib.optional (withKeePassFDOSecrets && stdenv.isLinux) "-DWITH_XC_FDOSECRETS=ON")
+   ++ (lib.optional (withKeePassYubiKey && stdenv.isLinux) "-DWITH_XC_YUBIKEY=ON")
+   ++ (lib.optional withKeePassBrowser "-DWITH_XC_BROWSER=ON")
++  ++ (lib.optional withKeePassBrowserPasskeys "-DWITH_XC_BROWSER_PASSKEYS=ON")
+   ++ (lib.optional withKeePassKeeShare "-DWITH_XC_KEESHARE=ON")
+   ++ (lib.optional withKeePassNetworking "-DWITH_XC_NETWORKING=ON")
+   ++ (lib.optional withKeePassSSHAgent "-DWITH_XC_SSHAGENT=ON");

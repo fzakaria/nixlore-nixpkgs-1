@@ -1,37 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mpi4py: 3.1.5 -> 3.1.6
-Date: Sun, 14 Apr 2024 19:12:57 +0000
-Message-ID: <304093.patch.0cc51a679911@nixpkgs.nixlore.dev>
-In-Reply-To: <304093@nixpkgs.nixlore.dev>
-References: <304093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
+Date: Sun, 14 Apr 2024 19:13:04 +0000
+Message-ID: <304094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304093/commits/0cc51a679911f5ee1dccc63a7c6cd418a0cb41cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpi4py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-index b5f4e403ab38..9119db8a204b 100644
---- a/pkgs/development/python-modules/mpi4py/default.nix
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -4,12 +4,12 @@
- 
- buildPythonPackage rec {
-   pname = "mpi4py";
--  version = "3.1.5";
-+  version = "3.1.6";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pwbnbbklUTXC+10e9Uy097DkrZ4zy62n3idiYgXyoVM=";
-+    hash = "sha256-yPpiXg+SsILvlVv7UvGfpmkdKSc9fXETXSlaoUPe5ss=";
-   };
- 
-   passthru = {
+- upgrade redocly-cli to v1.12.0 ([diff](https://github.com/Redocly/redocly-cli/compare/%40redocly/cli%401.6.0...%40redocly/openapi-core%401.12.0))
+- rename redocly-cli -> redocly
+
+Reasons for renaming:
+- it's called redocly in other repos (see repology.org)
+  - the naming difference is causing `r-ryantm` to miss updates
+- the cli tool upstream is called `redocly` (see [README](https://github.com/Redocly/redocly-cli?tab=readme-ov-file#generate-api-reference-documentation))
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304094
+base-commit: 0024829c285c89ff24b064c1920e3ca86ea04e86

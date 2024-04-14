@@ -1,46 +1,49 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapCC: check darwin-ness for -mcpu/-march based on targetPlatform
-Date: Sun, 14 Apr 2024 13:56:49 +0000
-Message-ID: <304034.patch.2776df44d110@nixpkgs.nixlore.dev>
-In-Reply-To: <304034@nixpkgs.nixlore.dev>
-References: <304034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binutils 2.41 -> 2.42
+Date: Sun, 14 Apr 2024 13:58:17 +0000
+Message-ID: <304035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304034/commits/2776df44d110bc0d6a480b6050fd32bb061ffa9e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304035
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stdenv.is*` defaults to `hostPlatform` which is technically incorrect
-here, since what we are gating concerns the target platform only.
+## Description of changes
 
-This would be a problem in practice if cross compiling from
-x86_64-darwin to aarch64-darwin whilst using gcc which is probably
-rare enough.
+This PR updates `binutils` to version `2.42`.
+
+I removed two patches:
+
+- `gold-powerpc-for-llvm.patch`: seems to be applied upstream
+- `0001-libtool.m4-update-macos-version-detection-block.patch`: doesn't apply; not clear if it's still needed
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@Ericson2314 @lovesegfault
+
 ---
- pkgs/build-support/cc-wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index ba2f1c3d516d..fa32108963f3 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -623,7 +623,7 @@ stdenv.mkDerivation {
-     # For clang, this is handled in add-clang-cc-cflags-before.sh
- 
-     # TODO: aarch64-darwin has mcpu incompatible with gcc
--    + optionalString ((targetPlatform ? gcc.arch) && !isClang && !(stdenv.isDarwin && stdenv.isAarch64) &&
-+    + optionalString ((targetPlatform ? gcc.arch) && !isClang && !(targetPlatform.isDarwin && targetPlatform.isAarch64) &&
-                       isGccArchSupported targetPlatform.gcc.arch) ''
-       echo "-march=${targetPlatform.gcc.arch}" >> $out/nix-support/cc-cflags-before
-     ''
-@@ -632,7 +632,7 @@ stdenv.mkDerivation {
-     # instead of march. On all other platforms you should use mtune
-     # and march instead.
-     # TODO: aarch64-darwin has mcpu incompatible with gcc
--    + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(stdenv.isDarwin && stdenv.isAarch64))) ''
-+    + optionalString ((targetPlatform ? gcc.cpu) && (isClang || !(targetPlatform.isDarwin && targetPlatform.isAarch64))) ''
-       echo "-mcpu=${targetPlatform.gcc.cpu}" >> $out/nix-support/cc-cflags-before
-     ''
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/304035
+base-commit: 667f4bf8524fa8a282e2c80ae8dbfa5b92bca5e6

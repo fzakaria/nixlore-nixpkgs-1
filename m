@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
-Date: Sat, 13 Apr 2024 22:20:28 +0000
-Message-ID: <299812.c2053777675@nixpkgs.nixlore.dev>
-In-Reply-To: <299812@nixpkgs.nixlore.dev>
-References: <299812@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.libxcrypt
+Date: Sun, 14 Apr 2024 05:25:04 +0000
+Message-ID: <299849.c2053910301@nixpkgs.nixlore.dev>
+In-Reply-To: <299849@nixpkgs.nixlore.dev>
+References: <299849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2053777675
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299849#issuecomment-2053910301
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/would-it-be-feasible-to-make-dbus-broker-the-default-dbus-implementation/41760/1
+This is reproducible and I have ran into it.

@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] jfrog-cli: 2.52.10 -> 2.55.0
-Date: Sun, 14 Apr 2024 01:30:08 +0000
-Message-ID: <301375.rc1564369756@nixpkgs.nixlore.dev>
-In-Reply-To: <301375.patch.706b9c23c918@nixpkgs.nixlore.dev>
-References: <301375@nixpkgs.nixlore.dev> <301375.patch.706b9c23c918@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 03:22:42 +0000
+Message-ID: <301375.rc1564419198@nixpkgs.nixlore.dev>
+In-Reply-To: <301375.rc1564369756@nixpkgs.nixlore.dev>
+References: <301375@nixpkgs.nixlore.dev> <301375.rc1564369756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301375#discussion_r1564369756
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301375#discussion_r1564419198
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    vendorHash = "sha256-Cm6Wu2U2i6WZfps1WLAjYuVZZ1y7J4WXFLmX2bkevd4=";
 
-4 neutral checks, doesn't look good. Does this need to be updated as well?
+You're right, it does.  I should have used `nix-update-script` for `passthru.updateScript`.  I'm sorry, I don't know how I didn't catch this.

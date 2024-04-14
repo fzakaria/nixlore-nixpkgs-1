@@ -1,18 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Sun, 14 Apr 2024 10:17:05 +0000
-Message-ID: <303817.c2053996837@nixpkgs.nixlore.dev>
-In-Reply-To: <303817@nixpkgs.nixlore.dev>
-References: <303817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pace: init at 0.15.2
+Date: Sun, 14 Apr 2024 10:22:18 +0000
+Message-ID: <303996.closed.1713090138@nixpkgs.nixlore.dev>
+In-Reply-To: <303996@nixpkgs.nixlore.dev>
+References: <303996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817#issuecomment-2053996837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303996
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-- fork-cleaner
+Closed without merging.

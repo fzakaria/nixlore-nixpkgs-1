@@ -1,22 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.equinox: 0.11.3 -> 0.11.4
-Date: Sun, 14 Apr 2024 21:17:21 +0000
-Message-ID: <304068.c2054186802@nixpkgs.nixlore.dev>
-In-Reply-To: <304068@nixpkgs.nixlore.dev>
-References: <304068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxruntime: CUDA fixes
+Date: Sun, 14 Apr 2024 21:31:10 +0000
+Message-ID: <304069.rc1564935698@nixpkgs.nixlore.dev>
+In-Reply-To: <304069.patch.db0727e8c004@nixpkgs.nixlore.dev>
+References: <304069@nixpkgs.nixlore.dev> <304069.patch.db0727e8c004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304068#issuecomment-2054186802
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304069#discussion_r1564935698
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304068` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
 
-  4 packages built:
+>  I don't think trying to tie it to NIX_BUILD_CORES is a good idea, as that would eat up...
 
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
+
+Can't say this is very convincing given that `NIX_BUILD_CORES` can be controlled by the user 🤔

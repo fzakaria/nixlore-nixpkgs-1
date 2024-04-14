@@ -1,100 +1,129 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] zfs: update latestCompatibleLinuxPackages
-Date: Sun, 14 Apr 2024 13:00:52 +0000
-Message-ID: <304021.patch.22f2c3288d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] zfs_2_1: 2.1.14 -> 2.1.15
+Date: Sun, 14 Apr 2024 13:00:53 +0000
+Message-ID: <304021.patch.98cb00a7d068@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/22f2c3288d24826c5204f11320c3f0c88e4ba728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/98cb00a7d068755b02348cd08a4852233623dc01
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS no longer tries to use GPL-only symbols on aarch64.
+This adds compatibility with newer kernels, which fixes
+nixosTests.zfs.series_2_1, which broke when the default kernel version
+was bumped.
 
-Tested by building nixosTests.zfs.stable (modified to use Linux 6.6)
-and nixosTests.zfs.unstable.
+This means we no longer need the removeLinuxDRM option at all, but
+I've kept it around as a no-op so people can leave it set in case the
+same thing happens again in future.
 
-(cherry picked from commit 2b9f0438230377995efb9a6efeec5f8572967643)
+(cherry picked from commit 45f1428902a6fe08ff343a7ebb7254cd1ca98785)
 ---
- nixos/modules/tasks/filesystems/zfs.nix | 6 ++++--
- pkgs/os-specific/linux/zfs/stable.nix   | 6 +-----
- pkgs/os-specific/linux/zfs/unstable.nix | 7 ++-----
- 3 files changed, 7 insertions(+), 12 deletions(-)
+ nixos/modules/tasks/filesystems/zfs.nix | 41 ++++---------------------
+ pkgs/os-specific/linux/zfs/2_1.nix      | 10 ++----
+ 2 files changed, 9 insertions(+), 42 deletions(-)
 
 diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 72bc79f31b68..f1faf474c93d 100644
+index f1faf474c93d..a9aaf8487711 100644
 --- a/nixos/modules/tasks/filesystems/zfs.nix
 +++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -583,7 +583,9 @@ in
+@@ -340,24 +340,12 @@ in
+       removeLinuxDRM = lib.mkOption {
+         type = types.bool;
+         default = false;
+-        description = lib.mdDoc ''
+-          Linux 6.2 dropped some kernel symbols required on aarch64 required by zfs.
+-          Enabling this option will bring them back to allow this kernel version.
+-          Note that in some jurisdictions this may be illegal as it might be considered
+-          removing copyright protection from the code.
+-          See https://www.ifross.org/?q=en/artikel/ongoing-dispute-over-value-exportsymbolgpl-function for further information.
+-
+-          If configure your kernel package with `zfs.latestCompatibleLinuxPackages`, you will need to also pass removeLinuxDRM to that package like this:
++        description = ''
++          Patch the kernel to change symbols needed by ZFS from
++          EXPORT_SYMBOL_GPL to EXPORT_SYMBOL.
+ 
+-          ```
+-          { pkgs, ... }: {
+-            boot.kernelPackages = (pkgs.zfs.override {
+-              removeLinuxDRM = pkgs.hostPlatform.isAarch64;
+-            }).latestCompatibleLinuxPackages;
+-
+-            boot.zfs.removeLinuxDRM = true;
+-          }
+-          ```
++          Currently has no effect, but may again in future if a kernel
++          update breaks ZFS due to symbols being newly changed to GPL.
+         '';
+       };
+     };
+@@ -583,9 +571,7 @@ in
          kernelParams = lib.optionals (!config.boot.zfs.allowHibernation) [ "nohibernate" ];
  
          extraModulePackages = [
--          (cfgZfs.modulePackage.override { inherit (cfgZfs) removeLinuxDRM; })
-+          (cfgZfs.modulePackage.override
-+            (lib.optionalAttrs (lib.versionOlder cfgZfs.package.version "2.2.3")
-+              { inherit (cfgZfs) removeLinuxDRM; }))
+-          (cfgZfs.modulePackage.override
+-            (lib.optionalAttrs (lib.versionOlder cfgZfs.package.version "2.2.3")
+-              { inherit (cfgZfs) removeLinuxDRM; }))
++          cfgZfs.modulePackage
          ];
        };
  
-@@ -716,7 +718,7 @@ in
-       # this symbol.
-       # In the meantime, we restore what was once a working piece of code
-       # in the kernel.
--      boot.kernelPatches = lib.optional (cfgZfs.removeLinuxDRM && pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
-+      boot.kernelPatches = lib.optional (lib.versionOlder cfgZfs.package.version "2.2.3" && cfgZfs.removeLinuxDRM && pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
-         name = "export-neon-symbols-as-gpl";
-         patch = pkgs.fetchpatch {
-           url = "https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3.patch";
-diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-index 8acc66d74636..5b5084511a51 100644
---- a/pkgs/os-specific/linux/zfs/stable.nix
-+++ b/pkgs/os-specific/linux/zfs/stable.nix
+@@ -712,21 +698,6 @@ in
+       services.udev.packages = [ cfgZfs.package ]; # to hook zvol naming, etc.
+       systemd.packages = [ cfgZfs.package ];
+ 
+-      # Export kernel_neon_* symbols again.
+-      # This change is necessary until ZFS figures out a solution
+-      # with upstream or in their build system to fill the gap for
+-      # this symbol.
+-      # In the meantime, we restore what was once a working piece of code
+-      # in the kernel.
+-      boot.kernelPatches = lib.optional (lib.versionOlder cfgZfs.package.version "2.2.3" && cfgZfs.removeLinuxDRM && pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
+-        name = "export-neon-symbols-as-gpl";
+-        patch = pkgs.fetchpatch {
+-          url = "https://github.com/torvalds/linux/commit/aaeca98456431a8d9382ecf48ac4843e252c07b3.patch";
+-          hash = "sha256-L2g4G1tlWPIi/QRckMuHDcdWBcKpObSWSRTvbHRIwIk=";
+-          revert = true;
+-        };
+-      };
+-
+       systemd.services = let
+         createImportService' = pool: createImportService {
+           inherit pool;
+diff --git a/pkgs/os-specific/linux/zfs/2_1.nix b/pkgs/os-specific/linux/zfs/2_1.nix
+index 7da642c5278b..97173a5154a5 100644
+--- a/pkgs/os-specific/linux/zfs/2_1.nix
++++ b/pkgs/os-specific/linux/zfs/2_1.nix
 @@ -2,7 +2,6 @@
  , kernel ? null
  , stdenv
  , linuxKernel
 -, removeLinuxDRM ? false
+ , lib
  , nixosTests
  , ...
- } @ args:
-@@ -15,10 +14,7 @@ callPackage ./generic.nix args {
+@@ -16,18 +15,15 @@ callPackage ./generic.nix args {
    # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs";
+   kernelModuleAttribute = "zfs_2_1";
    # check the release notes for compatible kernels
 -  kernelCompatible =
 -    if stdenv'.isx86_64 || removeLinuxDRM
--    then kernel.kernelOlder "6.8"
+-    then kernel.kernelOlder "6.6"
 -    else kernel.kernelOlder "6.2";
 +  kernelCompatible = kernel.kernelOlder "6.8";
  
    latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
  
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 28b07b73fc79..a9ad7a218207 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -2,7 +2,6 @@
- , kernel ? null
- , stdenv
- , linuxKernel
--, removeLinuxDRM ? false
- , nixosTests
- , ...
- } @ args:
-@@ -14,11 +13,9 @@ callPackage ./generic.nix args {
-   # You have to ensure that in `pkgs/top-level/linux-kernels.nix`
-   # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfsUnstable";
-+
-   # check the release notes for compatible kernels
--  kernelCompatible =
--    if stdenv'.isx86_64 || removeLinuxDRM
--    then kernel.kernelOlder "6.7"
--    else kernel.kernelOlder "6.2";
-+  kernelCompatible = kernel.kernelOlder "6.9";
+   # This is a fixed version to the 2.1.x series, move only
+   # if the 2.1.x series moves.
+-  version = "2.1.14";
++  version = "2.1.15";
  
-   latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+-  hash = "sha256-RVAoZbV9yclGuN+D37SB6UCRFbbLEpBoyrQOQCVsQwE=";
++  hash = "sha256-zFO8fMbirEOrn5W57rAN7IWY6EIXG8jDXqhP7BWJyiY=";
  
+   tests = [
+     nixosTests.zfs.series_2_1

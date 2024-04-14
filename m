@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-04-10
-Date: Sun, 14 Apr 2024 10:31:56 +0000
-Message-ID: <303342.r1999544180@nixpkgs.nixlore.dev>
-In-Reply-To: <303342@nixpkgs.nixlore.dev>
-References: <303342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 2.2.3 -> 2.2.4
+Date: Sun, 14 Apr 2024 10:35:47 +0000
+Message-ID: <303232.merged.1713090947@nixpkgs.nixlore.dev>
+In-Reply-To: <303232@nixpkgs.nixlore.dev>
+References: <303232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303342#pullrequestreview-1999544180
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303232
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Why did you draft this?
-
-If it's because there's a newer version, let's merge this first.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as b025595eb95b5c6ea0f29299e561fe57ff838cdc.

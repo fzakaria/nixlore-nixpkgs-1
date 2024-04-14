@@ -1,43 +1,57 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] telegram-desktop: 4.16.1 -> 4.16.4
-Date: Sun, 14 Apr 2024 13:00:29 +0000
-Message-ID: <304021.patch.1b37ca192776@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] renode: use robotframework at 6.0.2
+Date: Sun, 14 Apr 2024 13:00:30 +0000
+Message-ID: <304021.patch.db9c2bcd31ed@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/1b37ca192776e7379b642d345ef4dbfd54b63c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/db9c2bcd31edca328c56d12ba60d1b6d4badd052
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.16.1...v4.16.4
+Renode expects a specific version or it keeps warning about. Fixes:
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.16.4
-(cherry picked from commit 8cbbf9a73caeb8f04c794ce4e18ff1ac739060f4)
+,----
+| Required `robotframework` version is `6.0.2`, while the one available in
+| your system is `7.0.0`. Tests may still work, but this version of Robot
+| is not officially supported. Please install the required version using
+| `pip install robotframework==6.0.2` before running the tests
+`----
+
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+(cherry picked from commit 1a702c97c2e3657cdfed21016a6e56bd48ff2f6a)
 ---
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/renode/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 4e598b5edd15..b5984367c224 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+index ab0df9f5c3e1..0a514587f838 100644
+--- a/pkgs/by-name/re/renode/package.nix
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , lib
++, fetchFromGitHub
+ , fetchurl
+ , autoPatchelfHook
+ , makeWrapper
+@@ -17,7 +18,15 @@ let
+     psutil
+     pyyaml
+     requests
+-    robotframework
++
++    (robotframework.overrideDerivation (oldAttrs: {
++      src = fetchFromGitHub {
++        owner = "robotframework";
++        repo = "robotframework";
++        rev = "v6.0.2";
++        hash = "sha256-c7pPcDgqyqWQtiMbLQbQd0nAgx4TIFUFHrlBVDNdr8M=";
++      };
++    }))
+   ];
  in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.16.1";
-+  version = "4.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-sb7BpEIjSJS4ntv8s0RSJAj4BhTgHF7fEei5QXl60mA=";
-+    hash = "sha256-WBLDsUUEbyn6/NqdbfaUKhoH0T/c9k6lKCy23WPRuqk=";
-   };
- 
-   patches = [
+ stdenv.mkDerivation (finalAttrs: {

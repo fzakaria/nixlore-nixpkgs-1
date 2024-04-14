@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua.tests.checkSetupHook: test lua setup hook for http package
-Date: Sun, 14 Apr 2024 05:14:20 +0000
-Message-ID: <300905.c2053908262@nixpkgs.nixlore.dev>
-In-Reply-To: <300905@nixpkgs.nixlore.dev>
-References: <300905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
+Date: Sun, 14 Apr 2024 10:10:02 +0000
+Message-ID: <301039.rc1564606859@nixpkgs.nixlore.dev>
+In-Reply-To: <301039.patch.a8eb148ac044@nixpkgs.nixlore.dev>
+References: <301039@nixpkgs.nixlore.dev> <301039.patch.a8eb148ac044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300905#issuecomment-2053908262
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#discussion_r1564606859
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lua*.tests.checkSetupHook` got broken very fast again &ndash; it doesn't work on current `staging-next` branch already, and consequently `knot-resolver` also fails again.
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -202,6 +202,12 @@ merging is handled.
+>  
+>  :   A string. Multiple definitions are concatenated with a colon `":"`.
+>  
+> +`types.hexStr`
+> +
+> +:   A hexadecimal value represented as string. The type only allows lowercase
+> +    values. The type also does not allow for hex prefixes like `0x` or `#`.
+> +
+
+```suggestion
+    Leading zeroes are not stripped.
+```

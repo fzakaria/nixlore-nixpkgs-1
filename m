@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sun, 14 Apr 2024 16:22:20 +0000
-Message-ID: <303849.c2054112505@nixpkgs.nixlore.dev>
-In-Reply-To: <303849@nixpkgs.nixlore.dev>
-References: <303849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/greenclip: restart daemon if it exits
+Date: Sun, 14 Apr 2024 16:26:01 +0000
+Message-ID: <303859.r1999689991@nixpkgs.nixlore.dev>
+In-Reply-To: <303859@nixpkgs.nixlore.dev>
+References: <303859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2054112505
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303859#pullrequestreview-1999689991
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Eval is broken :(
+Approved.
 
-I haven't been able to find out why, yet :/
+Reviewed-by: steve-chavez <steve-chavez@users.noreply.github.com>

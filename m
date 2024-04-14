@@ -1,27 +1,21 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2024.4.0 -> 2024.4.5
-Date: Sun, 14 Apr 2024 09:59:26 +0000
-Message-ID: <303503.r1999536362@nixpkgs.nixlore.dev>
-In-Reply-To: <303503@nixpkgs.nixlore.dev>
-References: <303503@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Sun, 14 Apr 2024 10:09:16 +0000
+Message-ID: <303286.c2053994262@nixpkgs.nixlore.dev>
+In-Reply-To: <303286@nixpkgs.nixlore.dev>
+References: <303286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303503#pullrequestreview-1999536362
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2053994262
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Not sure if this should be considered a blocker but without #299589 `composable_kernel` in the ROCm packages is not cached by hydra and since it takes multiple hours to build even on a 64 core machine it's essentially unusable without the cache.
+> 
+> Cc @mschwaig
 
-```
-unpacking source archive /private/tmp/nix-build-source.drv-1/v2024.4.4.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/fhrwyzincs29ic4g4vp0wx29ly5991x8-source.drv':
-         specified: sha256-3Wjh07J2GkgVHPR74YcB7r1A04kfRzc/tq4FfKTGX3E=
-            got:    sha256-u1lls9x7x5Q8Exezkv2GhveeX9WAp6gZhx6oneJBDpY=
-```
+Yes. Landing https://github.com/NixOS/nixpkgs/pull/299589 would be important, since I would consider ROCm 6.0 effectively broken without it. If we cannot backport this later I would consider it a blocker.
 
-Seems like the hash of the source is different in both darwin jobs.
-The same happens on my local darwin machine, but the linux one works.
-
-This is extremely confusing. Why would source hash depend on the platform? Any ideas?
+It would be nice it we could also get in get in https://github.com/NixOS/nixpkgs/pull/298388, to get ROCm working out of the box on more GPUs, since there are users on stable releases, who have opened issues related to that (https://github.com/NixOS/nixpkgs/issues/302412).

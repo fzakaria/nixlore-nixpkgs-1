@@ -1,54 +1,49 @@
-From: "YMSTNT" <21342713+YMSTNT@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hifile: 0.9.9.10 -> 0.9.9.11 https://www.hifile.app/changelog
-Date: Sun, 14 Apr 2024 19:15:16 +0000
-Message-ID: <304095.patch.4dd2f42dc90b@nixpkgs.nixlore.dev>
-In-Reply-To: <304095@nixpkgs.nixlore.dev>
-References: <304095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php81: add missing patch
+Date: Sun, 14 Apr 2024 19:15:50 +0000
+Message-ID: <304096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304095/commits/4dd2f42dc90bfd121aab8c7eff00868d863cffb3
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304096
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hifile/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+To fix broken hydra build: https://hydra.nixos.org/build/256263019/nixlog/2
 
-diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
-index 5831e162d528..5af67f9177b4 100644
---- a/pkgs/by-name/hi/hifile/package.nix
-+++ b/pkgs/by-name/hi/hifile/package.nix
-@@ -1,12 +1,12 @@
- { lib, appimageTools, fetchurl }:
- 
- let
--  version = "0.9.9.10";
-+  version = "0.9.9.11";
-   pname = "hifile";
- 
-   src = fetchurl {
-     url = "https://www.hifile.app/files/HiFile-${version}.AppImage";
--    hash = "sha256-wNS+vaWvJsZDrgiA7RWRfkGv9Mb6BZ2qyn67jwJu61I=";
-+    hash = "sha256-T/ig5Tfo58+yMp+kOEa96+QvABg6gTaIbdy53jWucvM=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -22,7 +22,7 @@ in appimageTools.wrapType2 rec {
-     install -m 444 -D ${appimageContents}/HiFile.desktop $out/share/applications/HiFile.desktop
-     install -m 444 -D ${appimageContents}/HiFile.png $out/share/icons/hicolor/512x512/apps/HiFile.png
-     substituteInPlace $out/share/applications/HiFile.desktop \
--      --replace 'Exec=HiFile' 'Exec=${pname}'
-+      --replace-fail 'Exec=HiFile' 'Exec=${pname}'
-   '';
- 
-   meta = with lib; {
-@@ -35,6 +35,7 @@ in appimageTools.wrapType2 rec {
-     license = licenses.unfree;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     maintainers = with maintainers; [ ymstnt ];
-+    mainProgram = "hifile";
-     platforms = [ "x86_64-linux" ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304096
+base-commit: ad27491b769676e844a099daa9d1d2e445f45a05

@@ -1,35 +1,72 @@
 From: "Francesco Carmelo Capria" <francesco@capria.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add fccapria
-Date: Sun, 14 Apr 2024 13:38:35 +0000
-Message-ID: <304029.patch.48913e107e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sandbar: init at 0.1
+Date: Sun, 14 Apr 2024 13:38:36 +0000
+Message-ID: <304029.patch.fb5fba3b3176@nixpkgs.nixlore.dev>
 In-Reply-To: <304029@nixpkgs.nixlore.dev>
 References: <304029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304029/commits/48913e107e7994f14e2d6b666015b869cd872101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304029/commits/fb5fba3b3176d58d3efd5751e70a3bbea71b9cc3
 X-GitHub-Login: fccapria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sa/sandbar/package.nix | 47 +++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/sa/sandbar/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4cf41a9a9bfa..bf3ad3ec3d32 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6427,6 +6427,12 @@
-     githubId = 4246921;
-     name = "Florian Beeres";
-   };
-+  fccapria = {
-+    email = "francesco@capria.eu";
-+    github = "fccapria";
-+    githubId = 62179193;
-+    name = "Francesco Carmelo Capria";
+diff --git a/pkgs/by-name/sa/sandbar/package.nix b/pkgs/by-name/sa/sandbar/package.nix
+new file mode 100644
+index 000000000000..8c754289aa00
+--- /dev/null
++++ b/pkgs/by-name/sa/sandbar/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pixman,
++  fcft,
++  pkg-config,
++  wayland-protocols,
++  wayland-scanner,
++  wayland
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sandbar";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "kolunmi";
++    repo = "sandbar";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-uG+/e75s/OQtEotR+8aXTEjW6p3oJM8btuRNgUVmIiQ=";
 +  };
-   fd = {
-     email = "simon.menke@gmail.com";
-     github = "fd";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    wayland-scanner
++    wayland-protocols
++    wayland
++    pixman
++    fcft
++  ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/kolunmi/sandbar";
++    description = "DWM-like bar for the river wayland compositor";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fccapria ];
++    platforms = platforms.all;
++    badPlatforms = platforms.darwin;
++    mainProgram = "sandbar";
++  };
++})

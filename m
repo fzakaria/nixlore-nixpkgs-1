@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: fix path to onvif wsdl files
-Date: Sun, 14 Apr 2024 19:52:31 +0000
-Message-ID: <303731.merged.1713124351@nixpkgs.nixlore.dev>
-In-Reply-To: <303731@nixpkgs.nixlore.dev>
-References: <303731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240404gitbfa16ba07 -> 1.15.0+20240414gitf47548cef
+Date: Sun, 14 Apr 2024 19:56:32 +0000
+Message-ID: <304046.closed.1713124592@nixpkgs.nixlore.dev>
+In-Reply-To: <304046@nixpkgs.nixlore.dev>
+References: <304046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303731
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304046
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc6d23fe09c2a3e53bcf3707b531cc0ecc83b173.
+Closed without merging.

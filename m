@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubeswitch: fix broken package; add nixos module
-Date: Fri, 12 Apr 2024 00:07:37 +0000
-Message-ID: <288162.merged.1712880457@nixpkgs.nixlore.dev>
-In-Reply-To: <288162@nixpkgs.nixlore.dev>
-References: <288162@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ZLUDA
+Date: Sun, 14 Apr 2024 14:17:10 +0000
+Message-ID: <288392.c2054076235@nixpkgs.nixlore.dev>
+In-Reply-To: <288392@nixpkgs.nixlore.dev>
+References: <288392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288162
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288392#issuecomment-2054076235
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715b67f79ef06f494d186767d97a5ed45c77db02.
+ZLUDA v3 [has now been merged](https://github.com/NixOS/nixpkgs/pull/288644). Worth mentioning that `zluda_blaslt` is not supported on this release and will be added later once `hipblaslt` package is available in nixpkgs. Everything else supported by ZLUDA should work fine though.

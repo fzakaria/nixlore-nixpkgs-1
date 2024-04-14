@@ -1,17 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Sun, 14 Apr 2024 17:32:43 +0000
-Message-ID: <303817.c2054129151@nixpkgs.nixlore.dev>
-In-Reply-To: <303817@nixpkgs.nixlore.dev>
-References: <303817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.7 -> 1.5.0
+Date: Sun, 14 Apr 2024 17:33:40 +0000
+Message-ID: <303928.r1999708153@nixpkgs.nixlore.dev>
+In-Reply-To: <303928@nixpkgs.nixlore.dev>
+References: <303928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817#issuecomment-2054129151
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303928#pullrequestreview-1999708153
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to be outputting the wrong version?
+Approved.
 
-Resolved.
+Thank you kindly for investigating this.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

@@ -1,59 +1,49 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Netbird not using the wireguard kernel module
-Date: Sun, 14 Apr 2024 04:03:04 +0000
-Message-ID: <303960@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] treewide: migrate maintained packages to by-name
+Date: Sun, 14 Apr 2024 04:13:59 +0000
+Message-ID: <303961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303960
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-With `netbird status`
-```
-[...]
-Interface type: Userspace
-[...]
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set NixOS configuration with `security.lockKernelModules = true;`
-2. Enable the netbird module `services.netbird.enable = true;`
-3. Netbird will be using userspace bind - System log for `netbird.service` shows `INFO iface/tun_usp_linux.go:33: using userspace bind mode`
+## Description of changes
 
-### Expected behavior
-The wireguard kernel module to be imported.
+Looking to take advantage of nixpkgs-merge-bot for some of the packages I maintain. Moving these to by-name.
 
-### Additional context
-Typically, on a machine without the kernel modules locked, netbird will attempt to import the wireguard module (https://github.com/netbirdio/netbird/blob/v0.27.1/iface/module_linux.go#L87). However, since the ability to load kernel modules is locked, netbird can't import the module, and it uses the userspace implementation for wireguard.
+## Things done
 
-This caused many issues on my end, with strange problems with the network, like packets being lost when I try to iperf to a userspace netbird client.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I suggest adding `boot.kernelModules = [ "wireguard" "tun" ]`, as netbird tries in https://github.com/netbirdio/netbird/blob/v0.27.1/iface/module_linux.go
-
-### Notify maintainers
-
-@misuzu
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[hubble@enterprise-asus-lcluster:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.20240410.b2cf36f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/bwibdavbf6p8lci025h3qmln6laq5x82-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/303960
+GitHub: https://github.com/NixOS/nixpkgs/pull/303961
+base-commit: 44cbc4f74962a2e39f0c35b415bc628a6a6b50db

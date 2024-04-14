@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama: 0.1.30 -> 0.1.31
-Date: Sun, 14 Apr 2024 08:57:54 +0000
-Message-ID: <303708.merged.1713085074@nixpkgs.nixlore.dev>
-In-Reply-To: <303708@nixpkgs.nixlore.dev>
-References: <303708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
+Date: Sun, 14 Apr 2024 08:59:55 +0000
+Message-ID: <303849.c2053973483@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303708
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2053973483
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d67f4277d84c14d2e098dfa524c37291ded8138.
+Eval is broken :(

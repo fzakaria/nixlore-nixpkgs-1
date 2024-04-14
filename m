@@ -1,17 +1,29 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.Rhisat2: fix build
-Date: Sun, 14 Apr 2024 05:42:25 +0000
-Message-ID: <302192.c2053917404@nixpkgs.nixlore.dev>
-In-Reply-To: <302192@nixpkgs.nixlore.dev>
-References: <302192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiasl: init at 1.1.67
+Date: Sun, 14 Apr 2024 06:43:54 +0000
+Message-ID: <302104.rc1564508902@nixpkgs.nixlore.dev>
+In-Reply-To: <302104.rc1563958490@nixpkgs.nixlore.dev>
+References: <302104@nixpkgs.nixlore.dev> <302104.rc1563958490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302192#issuecomment-2053917404
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302104#discussion_r1564508902
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what the patch does but there's two other files that I didn't patch which were changed in the original commit, but it didn't seem to be related
+> diff --git a/pkgs/by-name/xi/xiasl/package.nix b/pkgs/by-name/xi/xiasl/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm644 icon.png "$out/share/pixmaps/xiasl.png"
+> +  '';
+> +
+> +  preFixup = ''
+> +    patchelf --add-rpath '${lib.makeLibraryPath [ libsForQt5.qscintilla ]}' "$out/bin/Xiasl"
 
-https://github.com/fmicompbio/Rhisat2/commit/a0f27b018831b39f080f99e6db8a4b876fd56fc3
+> autoPatchelfHook could let future mistakes slip through unnoticed.
+
+But how? `runtimeDependencies` are always added in the same way you used.

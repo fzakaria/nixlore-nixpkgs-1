@@ -1,15 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron: Add libnotify, pipewire, and several other runtime dependencies to RPATH; fixes desktop notifications and screenshare
-Date: Sun, 14 Apr 2024 12:36:12 +0000
-Message-ID: <303590.c2054035394@nixpkgs.nixlore.dev>
-In-Reply-To: <303590@nixpkgs.nixlore.dev>
-References: <303590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-04-13 -> 2024-04-14
+Date: Sun, 14 Apr 2024 12:36:51 +0000
+Message-ID: <303981.c2054035558@nixpkgs.nixlore.dev>
+In-Reply-To: <303981@nixpkgs.nixlore.dev>
+References: <303981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590#issuecomment-2054035394
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303981#issuecomment-2054035558
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Your comment made me think if there could be a `RPATH` + `patchelf` solution in `electron` for `pipewire` #303725 as well? Pinging @yu-re-ka regarding this question.
+Result of `nixpkgs-review pr 303981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb

@@ -1,22 +1,28 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos-infra jitsi prep
-Date: Sun, 14 Apr 2024 19:26:08 +0000
-Message-ID: <297809.rc1564886960@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 19:28:23 +0000
+Message-ID: <297809.rc1564887776@nixpkgs.nixlore.dev>
 In-Reply-To: <297809.patch.1276322ea92f@nixpkgs.nixlore.dev>
 References: <297809@nixpkgs.nixlore.dev> <297809.patch.1276322ea92f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297809#discussion_r1564886960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297809#discussion_r1564887776
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -135,6 +135,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -336,10 +336,10 @@ let
+>          '';
+>        };
 >  
->  - `unrar` was updated to v7. See [changelog](https://www.rarlab.com/unrar7notes.htm) for more information.
->  
-> +- `prosody` `services.prosody.muc.*.vcard_muc` was removed in favor of `services.prosody.muc.*.extraModules`.
+> -      vcard_muc = mkOption {
+> -        type = types.bool;
+> -        default = true;
+> -      description = lib.mdDoc "Adds the ability to set vCard for Multi User Chat rooms";
+> +      extraModules = mkOption {
 
-`mkRemovedOptionModule`?
+Lists tend to be annoying because they make it very difficult to remove items from the default value. Can this be an attrset instead with e.g. `"muc_mam".enable = true;`?
+
+(I actually don't know if we have something better as a common pattern for this in NixOS - I just know lists are annoying and that's how I would intuitively have go at fixing this.)

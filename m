@@ -1,78 +1,49 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nitrokey-app2: 2.1.5 -> 2.2.2, use qt6 wrap hook
-Date: Sun, 14 Apr 2024 20:56:18 +0000
-Message-ID: <304110.patch.c3fad51a016c@nixpkgs.nixlore.dev>
-In-Reply-To: <304110@nixpkgs.nixlore.dev>
-References: <304110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.29.1 -> 3.29.2
+Date: Sun, 14 Apr 2024 21:07:20 +0000
+Message-ID: <304111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304110/commits/c3fad51a016c59d4c9f0b5891033d0fe3f852964
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304111
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nitrokey-app2/default.nix | 13 +++++++++++--
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+Changes: https://cmake.org/cmake/help/latest/release/3.29.html#id2
 
-diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
-index 563a76732dbe..8e97ce02af4c 100644
---- a/pkgs/tools/security/nitrokey-app2/default.nix
-+++ b/pkgs/tools/security/nitrokey-app2/default.nix
-@@ -1,7 +1,11 @@
- { lib
-+, stdenv
- , python3
- , fetchPypi
- , fetchFromGitHub
-+, wrapQtAppsHook
-+, qtbase
-+, qtwayland
- }:
- 
- let
-@@ -19,7 +23,7 @@ let
-   };
- in python.pkgs.buildPythonApplication rec {
-   pname = "nitrokey-app2";
--  version = "2.1.5";
-+  version = "2.2.2";
-   pyproject = true;
- 
-   disabled = python.pythonOlder "3.9";
-@@ -28,7 +32,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "Nitrokey";
-     repo = "nitrokey-app2";
-     rev = "v${version}";
--    hash = "sha256-mR13zUgCdNS09EnpGLrnOnoIn3p6ZM/0fHKg0OUMWj4=";
-+    hash = "sha256-MiyfmsrKZRoe7YMEjR1LHPesfJh6+dcSydoEAgrALJ8=";
-   };
- 
-   # https://github.com/Nitrokey/nitrokey-app2/issues/152
-@@ -41,6 +45,11 @@ in python.pkgs.buildPythonApplication rec {
- 
-   nativeBuildInputs = with python.pkgs; [
-     poetry-core
-+    wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [ qtbase ] ++ lib.optionals stdenv.isLinux [
-+    qtwayland
-   ];
- 
-   propagatedBuildInputs = with python.pkgs; [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88cfaafafe9d..3855d38ac7ae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40935,7 +40935,7 @@ with pkgs;
- 
-   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
- 
--  nitrokey-app2 = callPackage ../tools/security/nitrokey-app2 { };
-+  nitrokey-app2 = qt6Packages.callPackage ../tools/security/nitrokey-app2 { };
- 
-   fpm2 = callPackage ../tools/security/fpm2 { };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304111
+base-commit: 8354618bb8dd245dcb0ee2a634a8b0221fd126a0

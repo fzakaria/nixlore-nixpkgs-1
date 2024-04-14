@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.22.17 -> 0.23.0; fix `LinguistTools` error
-Date: Sun, 14 Apr 2024 06:36:57 +0000
-Message-ID: <303628.r1999481293@nixpkgs.nixlore.dev>
-In-Reply-To: <303628@nixpkgs.nixlore.dev>
-References: <303628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flannel: 0.24.4 -> 0.25.1
+Date: Sun, 14 Apr 2024 06:37:01 +0000
+Message-ID: <303610.r1999481306@nixpkgs.nixlore.dev>
+In-Reply-To: <303610@nixpkgs.nixlore.dev>
+References: <303610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303628#pullrequestreview-1999481293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303610#pullrequestreview-1999481306
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

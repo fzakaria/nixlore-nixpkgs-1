@@ -1,29 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/slock: add .package option (for those wishing to override it)
-Date: Sun, 14 Apr 2024 15:38:49 +0000
-Message-ID: <303990.rc1564780756@nixpkgs.nixlore.dev>
-In-Reply-To: <303990.rc1564773447@nixpkgs.nixlore.dev>
-References: <303990@nixpkgs.nixlore.dev> <303990.rc1564773447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
+Date: Sun, 14 Apr 2024 15:44:54 +0000
+Message-ID: <303924.rc1564783455@nixpkgs.nixlore.dev>
+In-Reply-To: <303924.rc1564482417@nixpkgs.nixlore.dev>
+References: <303924@nixpkgs.nixlore.dev> <303924.rc1564482417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303990#discussion_r1564780756
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1564783455
+X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/slock.nix b/nixos/modules/programs/slock.nix
-> @@ -16,16 +16,17 @@ in
+> diff --git a/pkgs/applications/terminal-emulators/tabby/default.nix b/pkgs/applications/terminal-emulators/tabby/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> -    environment.systemPackages = [ pkgs.slock ];
-> +    environment.systemPackages = [ cfg.package ];
->      security.wrappers.slock =
->        { setuid = true;
->          owner = "root";
->          group = "root";
-> -        source = "${pkgs.slock.out}/bin/slock";
-> +        source = "${cfg.package.out}/bin/slock";
+> +  postInstall = ''
+> +    mkdir -p $out/{opt,bin}
+> +    cp -r opt $out
+> +    wrapProgram "$out/opt/Tabby/tabby" --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}" --set LD_LIBRARY_PATH=${lib.makeLibraryPath buildInputs}
+> +    cp -r usr/* $out
+> +
+> +    cat > $out/bin/tabby << END
+> +    #!/bin/sh
 
-Also fair, but needs `meta.mainProgram` to be defined in slock's recipe (it's not).
+About the flag applied - I just looked at what the deb from Tabby did and copied the same thing. The Tabby deb does create a file in `/usr/bin` that is basically a wrapper to `/opt/Tabby/tabby` with the flag applied.
 
-edit: oops, it is, I was just looking at the 23.11 version
+Idk what `--no-sandbox` does, but that's what the Tabby deb contains. I'm open to moving the `--no-sandbox` flag to be built-in to `/opt/Tabby/tabby` instead of in the file in `/bin` and Desktop file.

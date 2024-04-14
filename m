@@ -1,78 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dolerich-hirnfiedler" <dolerich-hirnfiedler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.aiooss2: refactor
-Date: Sun, 14 Apr 2024 16:32:36 +0000
-Message-ID: <304064.patch.2246d3ff90aa@nixpkgs.nixlore.dev>
-In-Reply-To: <304064@nixpkgs.nixlore.dev>
-References: <304064@nixpkgs.nixlore.dev>
+Subject: Package request: Lampray
+Date: Sun, 14 Apr 2024 16:33:02 +0000
+Message-ID: <304065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304064/commits/2246d3ff90aa087b1ad7b225bc570acb73f02f06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304065
+X-GitHub-Login: dolerich-hirnfiedler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiooss2/default.nix        | 34 +++++++++----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+**Project description**
+Lampray is a mod manager for gaming on Linux
+Currently supported
+ Note: At this time, mods using .rar files are not supported.
+ - Baldur's Gate 3
+ - Cyberpunk 2077
 
-diff --git a/pkgs/development/python-modules/aiooss2/default.nix b/pkgs/development/python-modules/aiooss2/default.nix
-index e44becd2d972..7bdd692ac2d6 100644
---- a/pkgs/development/python-modules/aiooss2/default.nix
-+++ b/pkgs/development/python-modules/aiooss2/default.nix
-@@ -1,16 +1,17 @@
--{ lib
--, aiohttp
--, buildPythonPackage
--, fetchFromGitHub
--, oss2
--, pytest-asyncio
--, pytest-mock
--, pytestCheckHook
--, pythonOlder
--, pythonRelaxDepsHook
--, requests
--, setuptools
--, setuptools-scm
-+{
-+  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  oss2,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  requests,
-+  setuptools,
-+  setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-@@ -33,11 +34,12 @@ buildPythonPackage rec {
-   ];
- 
-   build-system = [
--    pythonRelaxDepsHook
-     setuptools
-     setuptools-scm
-   ];
- 
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-   dependencies = [
-     aiohttp
-     oss2
-@@ -50,9 +52,7 @@ buildPythonPackage rec {
-     requests
-   ];
- 
--  pythonImportsCheck = [
--    "aiooss2"
--  ];
-+  pythonImportsCheck = [ "aiooss2" ];
- 
-   disabledTestPaths = [
-     # Tests require network access
+Planned support
+ - The Elder Scrolls V: Skyrim (SE and AE)
+ - Elder Scrolls IV: Oblivion
+ - Elder Scrolls III: Morrowind
+ - Fallout 4
+ - The Sims 4
+
+**Metadata**
+
+* homepage URL:
+* source URL: https://github.com/CHollingworth/Lampray
+* license: The Unlicense
+* platforms:  linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304065

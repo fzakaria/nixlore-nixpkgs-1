@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.libxcrypt
-Date: Sun, 14 Apr 2024 05:25:04 +0000
-Message-ID: <299849.c2053910301@nixpkgs.nixlore.dev>
-In-Reply-To: <299849@nixpkgs.nixlore.dev>
-References: <299849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
+Date: Sun, 14 Apr 2024 07:33:28 +0000
+Message-ID: <299589.c2053946621@nixpkgs.nixlore.dev>
+In-Reply-To: <299589@nixpkgs.nixlore.dev>
+References: <299589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299849#issuecomment-2053910301
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2053946621
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is reproducible and I have ran into it.
+https://github.com/NixOS/nixpkgs/pull/298388#issuecomment-2032791130
+
+This comment is interesting, maybe we can drop those versions that are mentioned? This can be done in a separate PR however so that we can merge this without anything that could be considered controversial sneaking in.

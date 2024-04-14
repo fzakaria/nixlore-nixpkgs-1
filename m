@@ -1,15 +1,15 @@
-From: "dileep-kishore" <dileep-kishore@users.noreply.github.com>
+From: "jonathan-conder" <jonathan-conder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextflow: 22.10.6 -> 23.10.1
-Date: Sun, 14 Apr 2024 00:58:06 +0000
-Message-ID: <286701.c2053828848@nixpkgs.nixlore.dev>
-In-Reply-To: <286701@nixpkgs.nixlore.dev>
-References: <286701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: enable pam_systemd_loadkey if available
+Date: Sun, 14 Apr 2024 08:59:49 +0000
+Message-ID: <286587.c2053973458@nixpkgs.nixlore.dev>
+In-Reply-To: <286587@nixpkgs.nixlore.dev>
+References: <286587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286701#issuecomment-2053828848
-X-GitHub-Login: dileep-kishore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286587#issuecomment-2053973458
+X-GitHub-Login: jonathan-conder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am uncertain if this is the right place to mention this, but the [metadata for the nextflow package](https://search.nixos.org/packages?channel=unstable&show=nextflow&from=0&size=50&sort=relevance&type=packages&query=nextflow) is missing, and the source incorrectly points to the [builder template](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/build-support/trivial-builders/default.nix#L87) rather than the [proper file](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/nextflow/default.nix).
+I just noticed another discrepancy/omission in [`pam_systemd_loadkey(8)`](https://www.freedesktop.org/software/systemd/man/latest/pam_systemd_loadkey.html). Sometimes you have to use a different `keyname`, such as `fido2-pin`, `tpm2-pin` or `luks2-pin`. [This code](https://github.com/systemd/systemd/blob/ae9fd433d6e245677e6e916a3461be462362e7b8/src/cryptsetup/cryptsetup.c#L2391) has more details. I guess this PR should add an option for that.

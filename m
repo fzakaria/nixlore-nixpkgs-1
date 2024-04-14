@@ -1,91 +1,47 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simulide: format with nixfmt
-Date: Sun, 14 Apr 2024 16:56:18 +0000
-Message-ID: <304066.patch.345c3a0ace08@nixpkgs.nixlore.dev>
-In-Reply-To: <304066@nixpkgs.nixlore.dev>
-References: <304066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_18: drop an orphaned file
+Date: Sun, 14 Apr 2024 16:56:37 +0000
+Message-ID: <304067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304066/commits/345c3a0ace08622363b5eef4571ecd6e0f49d51d
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304067
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/simulide/default.nix  | 45 ++++++++++---------
- 1 file changed, 24 insertions(+), 21 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
-index 6ba83bb65fdd..9053bcfe58e5 100644
---- a/pkgs/applications/science/electronics/simulide/default.nix
-+++ b/pkgs/applications/science/electronics/simulide/default.nix
-@@ -1,26 +1,28 @@
--{ lib
--, fetchbzr
--, mkDerivation
--, qmake
--, qtserialport
--, qtmultimedia
--, qttools
--, qtscript
-+{
-+  lib,
-+  fetchbzr,
-+  mkDerivation,
-+  qmake,
-+  qtserialport,
-+  qtmultimedia,
-+  qttools,
-+  qtscript,
- }:
- 
- let
-   generic =
--    { version
--    , release
--    , rev
--    , src
--    , extraPostPatch ? ""
--    , extraBuildInputs ? [ ]
--    , iconPath ? "resources/icons/simulide.png"
--    , installFiles ? ''
-+    {
-+      version,
-+      release,
-+      rev,
-+      src,
-+      extraPostPatch ? "",
-+      extraBuildInputs ? [ ],
-+      iconPath ? "resources/icons/simulide.png",
-+      installFiles ? ''
-         cp -r data examples $out/share/simulide
-         cp simulide $out/bin/simulide
--      ''
-+      '',
-     }:
-     mkDerivation {
-       pname = "simulide";
-@@ -46,9 +48,7 @@ let
-         cd build_XX
-       '';
- 
--      nativeBuildInputs = [
--        qmake
--      ];
-+      nativeBuildInputs = [ qmake ];
- 
-       buildInputs = [
-         qtserialport
-@@ -80,7 +80,10 @@ let
-         homepage = "https://simulide.com/";
-         license = lib.licenses.gpl3Only;
-         mainProgram = "simulide";
--        maintainers = with lib.maintainers; [ carloscraveiro tomasajt ];
-+        maintainers = with lib.maintainers; [
-+          carloscraveiro
-+          tomasajt
-+        ];
-         platforms = [ "x86_64-linux" ];
-       };
-     };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304067
+base-commit: e3a065c4148f17e2691c15742112b30720d6e8cb

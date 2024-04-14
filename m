@@ -1,81 +1,49 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmicrohttpd: init at 1.0.1
-Date: Sun, 14 Apr 2024 15:53:39 +0000
-Message-ID: <304061.patch.1c942babfa83@nixpkgs.nixlore.dev>
-In-Reply-To: <304061@nixpkgs.nixlore.dev>
-References: <304061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.cassandra-driver: 3.28.0 -> 3.29.1
+Date: Sun, 14 Apr 2024 16:05:20 +0000
+Message-ID: <304062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304061/commits/1c942babfa83fbf3eb5c0f42f115d5e04d1cac1c
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304062
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.gnunet.org/libmicrohttpd.git/tree/NEWS?h=v1.0.1
----
- pkgs/development/libraries/libmicrohttpd/1.0.nix     | 10 ++++++++++
- pkgs/development/libraries/libmicrohttpd/generic.nix | 10 +++-------
- pkgs/top-level/all-packages.nix                      |  4 +++-
- 3 files changed, 16 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/libraries/libmicrohttpd/1.0.nix
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libmicrohttpd/1.0.nix b/pkgs/development/libraries/libmicrohttpd/1.0.nix
-new file mode 100644
-index 000000000000..16a4f2ed884e
---- /dev/null
-+++ b/pkgs/development/libraries/libmicrohttpd/1.0.nix
-@@ -0,0 +1,10 @@
-+{ callPackage, fetchurl }:
-+
-+callPackage ./generic.nix (rec {
-+  version = "1.0.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
-+    hash = "sha256-qJ4J/JtN403eGfT8tPqqHOECmbmQjbETK7+h3keIK5Q=";
-+  };
-+})
-diff --git a/pkgs/development/libraries/libmicrohttpd/generic.nix b/pkgs/development/libraries/libmicrohttpd/generic.nix
-index 0af066c71238..531b5e5f017a 100644
---- a/pkgs/development/libraries/libmicrohttpd/generic.nix
-+++ b/pkgs/development/libraries/libmicrohttpd/generic.nix
-@@ -1,10 +1,6 @@
- { lib, stdenv, libgcrypt, curl, gnutls, pkg-config, libiconv, libintl, version, src, meta ? {} }:
- 
--let
--  meta_ = meta;
--in
--
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libmicrohttpd";
-   inherit version src;
- 
-@@ -34,5 +30,5 @@ stdenv.mkDerivation rec {
- 
-     maintainers = with maintainers; [ eelco vrthra fpletz ];
-     platforms = platforms.unix;
--  } // meta_;
--}
-+  } // meta;
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2783826e5b9..11018e6fd840 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22793,11 +22793,13 @@ with pkgs;
-   inherit
-     ({
-       libmicrohttpd_0_9_77 = callPackage ../development/libraries/libmicrohttpd/0.9.77.nix { };
-+      libmicrohttpd_1_0 = callPackage ../development/libraries/libmicrohttpd/1.0.nix { };
-     })
-     libmicrohttpd_0_9_77
-+    libmicrohttpd_1_0
-     ;
- 
--  libmicrohttpd = libmicrohttpd_0_9_77;
-+  libmicrohttpd = libmicrohttpd_1_0;
- 
-   libmikmod = callPackage ../development/libraries/libmikmod {
-     inherit (darwin.apple_sdk.frameworks) CoreAudio;
+Boring bump.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304062
+base-commit: 5f81b2812ea76d998cb25a3491cce03093326cb2

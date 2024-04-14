@@ -1,51 +1,32 @@
-From: "Samiser" <github@me.samiser.xyz>
+From: "Samiser" <32001364+Samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nomad-device-nvidia: init at 1.0.0
-Date: Sun, 14 Apr 2024 20:47:26 +0000
-Message-ID: <304108.patch.9a0ce2fa6b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix
+Date: Sun, 14 Apr 2024 20:47:27 +0000
+Message-ID: <304108.patch.da935162809c@nixpkgs.nixlore.dev>
 In-Reply-To: <304108@nixpkgs.nixlore.dev>
 References: <304108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304108/commits/9a0ce2fa6b28ecbdf788d81a038c3dbc035370c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304108/commits/da935162809cb0b79098122337d335f6cc18bf2c
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: lolbinarycat <dogedoge61+github@gmail.com>
 ---
- .../cluster/nomad-device-nvidia/default.nix   | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix
+ .../networking/cluster/nomad-device-nvidia/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix b/pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix
-new file mode 100644
-index 000000000000..06e9a0b2242c
---- /dev/null
+index 06e9a0b2242c..bb20deb8be73 100644
+--- a/pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix
 +++ b/pkgs/applications/networking/cluster/nomad-device-nvidia/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "nomad-device-nvidia";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hashicorp";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-jWhESp/LrNPhWbmSa5z3hZtqgcm9kStXEqP3Twssd7w=";
-+  };
-+
-+  vendorHash = "sha256-WWgyuqxWJl87nTIAJI1F21rLO+tuzljokqQRrcj9ftc=";
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/hashicorp/nomad-device-nvidia";
-+    description = "Nomad device plugin for Nvidia GPUs";
-+    mainProgram = "nomad-device-nvidia";
-+    platforms = platforms.linux;
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ samiser ];
-+  };
-+}
+@@ -6,7 +6,7 @@ buildGoModule rec {
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+-    repo = pname;
++    repo = "nomad-device-nvidia";
+     rev = "v${version}";
+     sha256 = "sha256-jWhESp/LrNPhWbmSa5z3hZtqgcm9kStXEqP3Twssd7w=";
+   };

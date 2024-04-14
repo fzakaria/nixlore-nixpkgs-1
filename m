@@ -1,49 +1,81 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wrapCC, wrapBintools, stdenv: make Nix code a bit more consistent
-Date: Sun, 14 Apr 2024 13:46:19 +0000
-Message-ID: <304033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_stdenv:_consistently_use_`self:_super:_=E2=80=A6`_f?= =?utf-8?q?or_bootstrapping_overlays?=
+Date: Sun, 14 Apr 2024 13:46:20 +0000
+Message-ID: <304033.patch.0198f43efbe1@nixpkgs.nixlore.dev>
+In-Reply-To: <304033@nixpkgs.nixlore.dev>
+References: <304033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304033/commits/0198f43efbe15e98a23cd9f3e7eb2978aa38f68f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+As of late, `final: prev: …` for overlays has become more prevalent in
+newer code. This is also exhibited in some code (presumably added
+recently) in stdenv. This change is not about any merits or demerits of
+any naming convention, but rather aims to make the nomenclature in
+stdenv bootstrapping consistent to lessen confusion.
 
-Simple cleanups that aim to make the stdenv/wrapper code more consistent and less confusing. These should be easy to review and uncontroversial. ~~A follow-up change concerning darwin is noted as `FIXME`, but I think that's better reviewed separately.~~ See #304034.
+I've chosen to stick to `self: super: …` convention because:
 
-## Things done
+1. It is more common in the code as it stands.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+2. Using `final: prev: …` makes the code more confusing, als it causes
+   `prev` to be in scope alongside `prevStage`. `prevStage` actually
+   bears no relation to `prev` even though their naming suggests it,
+   making it easy to confuse them (the former is the (final) package set
+   of the previous stage while the latter is just the `prev`/`super` of
+   the overlay “chaining” on a completely fresh package set, i.e. `prev`
+   doesn't even relate to the previous stage's `overrides` argument).
 
+This change also corrects a naming error in stdenv/native which had no
+effect, as the variables were unused.
 ---
+ pkgs/stdenv/linux/default.nix  | 8 ++++----
+ pkgs/stdenv/native/default.nix | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304033
-base-commit: fde3861f2109c4cd80c5fe6ba3aec827762cdb63
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 9d13eb0b8e17..0e1852805cfd 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -328,12 +328,12 @@ in
+     assert isBuiltByBootstrapFilesCompiler prevStage.patchelf;
+     stageFun prevStage {
+       name = "bootstrap-stage-xgcc";
+-      overrides = final: prev: {
++      overrides = self: super: {
+         inherit (prevStage) ccWrapperStdenv coreutils gnugrep gettext bison texinfo zlib gnum4 perl patchelf;
+         ${localSystem.libc} = getLibc prevStage;
+-        gmp      = prev.gmp.override { cxx = false; };
++        gmp = super.gmp.override { cxx = false; };
+         gcc-unwrapped =
+-          (prev.gcc-unwrapped.override (commonGccOverrides // {
++          (super.gcc-unwrapped.override (commonGccOverrides // {
+             # The most logical name for this package would be something like
+             # "gcc-stage1".  Unfortunately "stage" is already reserved for the
+             # layers of stdenv, so using "stage" in the name of this package
+@@ -376,7 +376,7 @@ in
+             #
+             configureFlags = (a.configureFlags or []) ++ [
+               "--with-native-system-header-dir=/include"
+-              "--with-build-sysroot=${lib.getDev final.stdenv.cc.libc}"
++              "--with-build-sysroot=${lib.getDev self.stdenv.cc.libc}"
+             ];
+ 
+             # This is a separate phase because gcc assembles its phase scripts
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index de447f4e7567..242bf9d1b3f9 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -152,7 +152,7 @@ in
+     inherit config overlays;
+     stdenv = makeStdenv {
+       inherit (prevStage) cc fetchurl;
+-      overrides = prev: final: { inherit (prevStage) fetchurl; };
++      overrides = self: super: { inherit (prevStage) fetchurl; };
+     } // {
+       inherit (prevStage) fetchurl;
+     };

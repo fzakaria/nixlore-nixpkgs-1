@@ -1,167 +1,547 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] dooit: pkgs/tools/misc -> pkgs/by-name
-Date: Sun, 14 Apr 2024 04:14:01 +0000
-Message-ID: <303961.patch.737774568504@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] catppuccin: pkgs/data/themes -> pkgs/by-name
+Date: Sun, 14 Apr 2024 04:14:02 +0000
+Message-ID: <303961.patch.3f85f5c0e8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <303961@nixpkgs.nixlore.dev>
 References: <303961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/7377745685047c43dcdc67a3e6bd6cbc92fb76e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/3f85f5c0e8b67f3e686fdbb8ff18088027131380
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dooit/package.nix | 60 +++++++++++++++++++++++++++++++
- pkgs/tools/misc/dooit/default.nix | 60 -------------------------------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 60 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/by-name/do/dooit/package.nix
- delete mode 100644 pkgs/tools/misc/dooit/default.nix
+ pkgs/by-name/ca/catppuccin/package.nix  | 250 ++++++++++++++++++++++++
+ pkgs/data/themes/catppuccin/default.nix | 250 ------------------------
+ pkgs/top-level/all-packages.nix         |   2 -
+ 3 files changed, 250 insertions(+), 252 deletions(-)
+ create mode 100644 pkgs/by-name/ca/catppuccin/package.nix
+ delete mode 100644 pkgs/data/themes/catppuccin/default.nix
 
-diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
+diff --git a/pkgs/by-name/ca/catppuccin/package.nix b/pkgs/by-name/ca/catppuccin/package.nix
 new file mode 100644
-index 000000000000..c532b13877d3
+index 000000000000..2463b1fde6db
 --- /dev/null
-+++ b/pkgs/by-name/do/dooit/package.nix
-@@ -0,0 +1,60 @@
-+{ lib
-+, fetchFromGitHub
-+, dooit
-+, python3
-+, testers
-+, nix-update-script
++++ b/pkgs/by-name/ca/catppuccin/package.nix
+@@ -0,0 +1,250 @@
++let
++  validThemes = [ "bat" "bottom" "btop" "grub" "hyprland" "k9s" "kvantum" "lazygit" "lxqt" "plymouth" "qt5ct" "refind" "rofi" "starship" "thunderbird" "waybar" ];
++in
++{ fetchFromGitHub
++, lib
++, stdenvNoCC
++, accent ? "blue"
++, variant ? "macchiato"
++, themeList ? validThemes
 +}:
++let
++  pname = "catppuccin";
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "dooit";
-+  version = "2.2.0";
-+  pyproject = true;
++  validAccents = [ "rosewater" "flamingo" "pink" "mauve" "red" "maroon" "peach" "yellow" "green" "teal" "sky" "sapphire" "blue" "lavender" ];
++  validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
 +
-+  src = fetchFromGitHub {
-+    owner = "kraanzu";
-+    repo = "dooit";
-+    rev = "v${version}";
-+    hash = "sha256-GtXRzj+o+FClleh73kqelk0JrSyafZhf847lX1BiS9k=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "textual"
-+    "tzlocal"
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    appdirs
-+    pyperclip
-+    python-dateutil
-+    pyyaml
-+    textual
-+    tzlocal
-+  ];
-+
-+  # No tests available
-+  doCheck = false;
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = dooit;
-+      command = "HOME=$(mktemp -d) dooit --version";
++  selectedSources = map (themeName: builtins.getAttr themeName sources) themeList;
++  sources = {
++    bat = fetchFromGitHub {
++      name = "bat";
++      owner = "catppuccin";
++      repo = "bat";
++      rev = "2bafe4454d8db28491e9087ff3a1382c336e7d27";
++      hash = "sha256-yHt3oIjUnljARaihalcWSNldtaJfVDfmfiecYfbzGs0=";
 +    };
 +
-+    updateScript = nix-update-script { };
-+  };
++    bottom = fetchFromGitHub {
++      name = "bottom";
++      owner = "catppuccin";
++      repo = "bottom";
++      rev = "c0efe9025f62f618a407999d89b04a231ba99c92";
++      hash = "sha256-VaHX2I/Gn82wJWzybpWNqU3dPi3206xItOlt0iF6VVQ=";
++    };
 +
-+  meta = with lib; {
-+    description = "A TUI todo manager";
-+    homepage = "https://github.com/kraanzu/dooit";
-+    changelog = "https://github.com/kraanzu/dooit/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ khaneliman wesleyjrz ];
-+    mainProgram = "dooit";
++    btop = fetchFromGitHub {
++      name = "btop";
++      owner = "catppuccin";
++      repo = "btop";
++      rev = "1.0.0";
++      hash = "sha256-J3UezOQMDdxpflGax0rGBF/XMiKqdqZXuX4KMVGTxFk=";
++    };
++
++    grub = fetchFromGitHub {
++      name = "grub";
++      owner = "catppuccin";
++      repo = "grub";
++      rev = "v1.0.0";
++      hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
++    };
++
++    hyprland = fetchFromGitHub {
++      name = "hyprland";
++      owner = "catppuccin";
++      repo = "hyprland";
++      rev = "v1.2";
++      hash = "sha256-07B5QmQmsUKYf38oWU3+2C6KO4JvinuTwmW1Pfk8CT8=";
++    };
++
++    k9s = fetchFromGitHub {
++      name = "k9s";
++      owner = "catppuccin";
++      repo = "k9s";
++      rev = "590a762110ad4b6ceff274265f2fe174c576ce96";
++      hash = "sha256-EBDciL3F6xVFXvND+5duT+OiVDWKkFMWbOOSruQ0lus=";
++    };
++
++    kvantum = fetchFromGitHub {
++      name = "kvantum";
++      owner = "catppuccin";
++      repo = "Kvantum";
++      rev = "d1e174c85311de9715aefc1eba4b8efd6b2730fc";
++      sha256 = "sha256-IrHo8pnR3u90bq12m7FEXucUF79+iub3I9vgH5h86Lk=";
++    };
++
++    lazygit = fetchFromGitHub {
++      name = "lazygit";
++      owner = "catppuccin";
++      repo = "lazygit";
++      rev = "v2.0.0";
++      hash = "sha256-gM0HplHhcpvtpmIVdlX/p59h0v+ihKEidS1imqPYlBg=";
++    };
++
++    lxqt = fetchFromGitHub {
++      name = "lxqt";
++      owner = "catppuccin";
++      repo = "lxqt";
++      rev = "38cf86b3e499e0c0928a102c9c030e5dc6b79255";
++      hash = "sha256-3TuUkOwk6BSc7BnLnTowGAkSlNTOtGTRlEcjJ6MNJ5g=";
++    };
++
++    plymouth = fetchFromGitHub {
++      name = "plymouth";
++      owner = "catppuccin";
++      repo = "plymouth";
++      rev = "67759fbe15eb9490d096ef8014d9f92fc5748fe7";
++      hash = "sha256-IzoyVOi44Uay7DTfzR9RdRLSjORsdBM4pPrgeXk5YMI=";
++    };
++
++    qt5ct = fetchFromGitHub {
++      name = "qt5ct";
++      owner = "catppuccin";
++      repo = "qt5ct";
++      rev = "89ee948e72386b816c7dad72099855fb0d46d41e";
++      hash = "sha256-t/uyK0X7qt6qxrScmkTU2TvcVJH97hSQuF0yyvSO/qQ=";
++    };
++
++    refind = fetchFromGitHub {
++      name = "refind";
++      owner = "catppuccin";
++      repo = "refind";
++      rev = "ff0b593c19bb9b469ee0ee36068b8d373f0fadc5";
++      hash = "sha256-itUMo0lA23bJzH0Ndq7L2IaEYoVdNPYxbB/VWkRfRso=";
++    };
++
++    rofi = fetchFromGitHub {
++      name = "rofi";
++      owner = "catppuccin";
++      repo = "rofi";
++      rev = "5350da41a11814f950c3354f090b90d4674a95ce";
++      hash = "sha256-DNorfyl3C4RBclF2KDgwvQQwixpTwSRu7fIvihPN8JY=";
++    };
++
++    starship = fetchFromGitHub {
++      name = "starship";
++      owner = "catppuccin";
++      repo = "starship";
++      rev = "5629d2356f62a9f2f8efad3ff37476c19969bd4f";
++      hash = "sha256-nsRuxQFKbQkyEI4TXgvAjcroVdG+heKX5Pauq/4Ota0=";
++    };
++
++    thunderbird = fetchFromGitHub {
++      name = "thunderbird";
++      owner = "catppuccin";
++      repo = "thunderbird";
++      rev = "d61882ad9fd35909a75da6bb95fca38db552135c";
++      hash = "sha256-wn8//8lHScbbB1nEiDY8DphnLUMKZBFMc1GPaTRjTOY=";
++    };
++
++    waybar = fetchFromGitHub {
++      name = "waybar";
++      owner = "catppuccin";
++      repo = "waybar";
++      rev = "v1.0";
++      hash = "sha256-vfwfBE3iqIN1cGoItSssR7h0z6tuJAhNarkziGFlNBw=";
++    };
++  };
++in
++lib.checkListOfEnum "${pname}: variant" validVariants [ variant ]
++lib.checkListOfEnum "${pname}: accent" validAccents [ accent ]
++lib.checkListOfEnum "${pname}: themes" validThemes themeList
++
++stdenvNoCC.mkDerivation {
++  inherit pname;
++  version = "unstable-2024-03-12";
++
++  srcs = selectedSources;
++
++  unpackPhase = ''
++    for s in $selectedSources; do
++      b=$(basename $s)
++      cp $s ''${b#*-}
++    done
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    local capitalizedVariant=$(sed 's/^\(.\)/\U\1/' <<< "${variant}")
++    local capitalizedAccent=$(sed 's/^\(.\)/\U\1/' <<< "${accent}")
++
++  '' + lib.optionalString (lib.elem "bat" themeList) ''
++    mkdir -p $out/bat
++    cp "${sources.bat}/themes/Catppuccin "$capitalizedVariant".tmTheme" "$out/bat/"
++
++  '' + lib.optionalString (lib.elem "btop" themeList) ''
++    mkdir -p $out/btop
++    cp "${sources.btop}/themes/catppuccin_${variant}.theme" "$out/btop/"
++
++  '' + lib.optionalString (lib.elem "bottom" themeList) ''
++    mkdir -p $out/bottom
++    cp "${sources.bottom}/themes/${variant}.toml" "$out/bottom/"
++
++  '' + lib.optionalString (lib.elem "grub" themeList) ''
++    mkdir -p $out/grub
++    cp -r ${sources.grub}/src/catppuccin-${variant}-grub-theme/* "$out/grub/"
++
++  '' + lib.optionalString (lib.elem "hyprland" themeList) ''
++    mkdir -p $out/hyprland
++    cp "${sources.hyprland}/themes/${variant}.conf" "$out/hyprland/"
++
++  '' + lib.optionalString (lib.elem "k9s" themeList) ''
++    mkdir -p $out/k9s
++    cp "${sources.k9s}/dist/catppuccin-${variant}.yaml" "$out/k9s/"
++    cp "${sources.k9s}/dist/catppuccin-${variant}-transparent.yaml" "$out/k9s/"
++
++  '' + lib.optionalString (lib.elem "kvantum" themeList) ''
++    mkdir -p $out/share/Kvantum
++    cp -r ${sources.kvantum}/src/Catppuccin-"$capitalizedVariant"-"$capitalizedAccent" $out/share/Kvantum
++
++  '' + lib.optionalString (lib.elem "lazygit" themeList) ''
++    mkdir -p $out/lazygit/{themes,themes-mergable}
++    cp "${sources.lazygit}/themes/${variant}/${accent}.yml" "$out/lazygit/themes/"
++    cp "${sources.lazygit}/themes-mergable/${variant}/${accent}.yml" "$out/lazygit/themes-mergable/"
++
++  '' + lib.optionalString (lib.elem "lxqt" themeList) ''
++    mkdir -p $out/share/lxqt/themes/catppuccin-${variant}
++    cp -r ${sources.lxqt}/src/catppuccin-${variant}/* $out/share/lxqt/themes/catppuccin-${variant}/
++
++  '' + lib.optionalString (lib.elem "plymouth" themeList) ''
++    mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
++    cp ${sources.plymouth}/themes/catppuccin-${variant}/* $out/share/plymouth/themes/catppuccin-${variant}
++    sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' $out/share/plymouth/themes/catppuccin-${variant}/catppuccin-${variant}.plymouth
++
++  '' + lib.optionalString (lib.elem "qt5ct" themeList) ''
++    mkdir -p $out/qt5ct
++    cp ${sources.qt5ct}/themes/Catppuccin-"$capitalizedVariant".conf $out/qt5ct/
++
++  '' + lib.optionalString (lib.elem "rofi" themeList) ''
++    mkdir -p $out/rofi
++    cp ${sources.rofi}/basic/.local/share/rofi/themes/catppuccin-${variant}.rasi $out/rofi/
++
++  '' + lib.optionalString (lib.elem "refind" themeList) ''
++    mkdir -p $out/refind/assets
++    cp ${sources.refind}/${variant}.conf $out/refind/
++    cp -r ${sources.refind}/assets/${variant} $out/refind/assets/
++
++  '' + lib.optionalString (lib.elem "starship" themeList) ''
++    mkdir -p $out/starship
++    cp ${sources.starship}/palettes/${variant}.toml $out/starship/
++
++  '' + lib.optionalString (lib.elem "thunderbird" themeList) ''
++    mkdir -p $out/thunderbird
++    cp ${sources.thunderbird}/themes/${variant}/${variant}-${accent}.xpi $out/thunderbird/
++
++  '' + lib.optionalString (lib.elem "waybar" themeList) ''
++    mkdir -p $out/waybar
++    cp ${sources.waybar}/${variant}.css $out/waybar/
++
++  '' + ''
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Soothing pastel themes";
++    homepage = "https://github.com/catppuccin/catppuccin";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.khaneliman ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/dooit/default.nix b/pkgs/tools/misc/dooit/default.nix
+diff --git a/pkgs/data/themes/catppuccin/default.nix b/pkgs/data/themes/catppuccin/default.nix
 deleted file mode 100644
-index c532b13877d3..000000000000
---- a/pkgs/tools/misc/dooit/default.nix
+index 2463b1fde6db..000000000000
+--- a/pkgs/data/themes/catppuccin/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--{ lib
--, fetchFromGitHub
--, dooit
--, python3
--, testers
--, nix-update-script
+@@ -1,250 +0,0 @@
+-let
+-  validThemes = [ "bat" "bottom" "btop" "grub" "hyprland" "k9s" "kvantum" "lazygit" "lxqt" "plymouth" "qt5ct" "refind" "rofi" "starship" "thunderbird" "waybar" ];
+-in
+-{ fetchFromGitHub
+-, lib
+-, stdenvNoCC
+-, accent ? "blue"
+-, variant ? "macchiato"
+-, themeList ? validThemes
 -}:
+-let
+-  pname = "catppuccin";
 -
--python3.pkgs.buildPythonApplication rec {
--  pname = "dooit";
--  version = "2.2.0";
--  pyproject = true;
+-  validAccents = [ "rosewater" "flamingo" "pink" "mauve" "red" "maroon" "peach" "yellow" "green" "teal" "sky" "sapphire" "blue" "lavender" ];
+-  validVariants = [ "latte" "frappe" "macchiato" "mocha" ];
 -
--  src = fetchFromGitHub {
--    owner = "kraanzu";
--    repo = "dooit";
--    rev = "v${version}";
--    hash = "sha256-GtXRzj+o+FClleh73kqelk0JrSyafZhf847lX1BiS9k=";
--  };
--
--  nativeBuildInputs = with python3.pkgs; [
--    poetry-core
--    pythonRelaxDepsHook
--  ];
--
--  pythonRelaxDeps = [
--    "textual"
--    "tzlocal"
--  ];
--
--  propagatedBuildInputs = with python3.pkgs; [
--    appdirs
--    pyperclip
--    python-dateutil
--    pyyaml
--    textual
--    tzlocal
--  ];
--
--  # No tests available
--  doCheck = false;
--
--  passthru = {
--    tests.version = testers.testVersion {
--      package = dooit;
--      command = "HOME=$(mktemp -d) dooit --version";
+-  selectedSources = map (themeName: builtins.getAttr themeName sources) themeList;
+-  sources = {
+-    bat = fetchFromGitHub {
+-      name = "bat";
+-      owner = "catppuccin";
+-      repo = "bat";
+-      rev = "2bafe4454d8db28491e9087ff3a1382c336e7d27";
+-      hash = "sha256-yHt3oIjUnljARaihalcWSNldtaJfVDfmfiecYfbzGs0=";
 -    };
 -
--    updateScript = nix-update-script { };
--  };
+-    bottom = fetchFromGitHub {
+-      name = "bottom";
+-      owner = "catppuccin";
+-      repo = "bottom";
+-      rev = "c0efe9025f62f618a407999d89b04a231ba99c92";
+-      hash = "sha256-VaHX2I/Gn82wJWzybpWNqU3dPi3206xItOlt0iF6VVQ=";
+-    };
 -
--  meta = with lib; {
--    description = "A TUI todo manager";
--    homepage = "https://github.com/kraanzu/dooit";
--    changelog = "https://github.com/kraanzu/dooit/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ khaneliman wesleyjrz ];
--    mainProgram = "dooit";
+-    btop = fetchFromGitHub {
+-      name = "btop";
+-      owner = "catppuccin";
+-      repo = "btop";
+-      rev = "1.0.0";
+-      hash = "sha256-J3UezOQMDdxpflGax0rGBF/XMiKqdqZXuX4KMVGTxFk=";
+-    };
+-
+-    grub = fetchFromGitHub {
+-      name = "grub";
+-      owner = "catppuccin";
+-      repo = "grub";
+-      rev = "v1.0.0";
+-      hash = "sha256-/bSolCta8GCZ4lP0u5NVqYQ9Y3ZooYCNdTwORNvR7M0=";
+-    };
+-
+-    hyprland = fetchFromGitHub {
+-      name = "hyprland";
+-      owner = "catppuccin";
+-      repo = "hyprland";
+-      rev = "v1.2";
+-      hash = "sha256-07B5QmQmsUKYf38oWU3+2C6KO4JvinuTwmW1Pfk8CT8=";
+-    };
+-
+-    k9s = fetchFromGitHub {
+-      name = "k9s";
+-      owner = "catppuccin";
+-      repo = "k9s";
+-      rev = "590a762110ad4b6ceff274265f2fe174c576ce96";
+-      hash = "sha256-EBDciL3F6xVFXvND+5duT+OiVDWKkFMWbOOSruQ0lus=";
+-    };
+-
+-    kvantum = fetchFromGitHub {
+-      name = "kvantum";
+-      owner = "catppuccin";
+-      repo = "Kvantum";
+-      rev = "d1e174c85311de9715aefc1eba4b8efd6b2730fc";
+-      sha256 = "sha256-IrHo8pnR3u90bq12m7FEXucUF79+iub3I9vgH5h86Lk=";
+-    };
+-
+-    lazygit = fetchFromGitHub {
+-      name = "lazygit";
+-      owner = "catppuccin";
+-      repo = "lazygit";
+-      rev = "v2.0.0";
+-      hash = "sha256-gM0HplHhcpvtpmIVdlX/p59h0v+ihKEidS1imqPYlBg=";
+-    };
+-
+-    lxqt = fetchFromGitHub {
+-      name = "lxqt";
+-      owner = "catppuccin";
+-      repo = "lxqt";
+-      rev = "38cf86b3e499e0c0928a102c9c030e5dc6b79255";
+-      hash = "sha256-3TuUkOwk6BSc7BnLnTowGAkSlNTOtGTRlEcjJ6MNJ5g=";
+-    };
+-
+-    plymouth = fetchFromGitHub {
+-      name = "plymouth";
+-      owner = "catppuccin";
+-      repo = "plymouth";
+-      rev = "67759fbe15eb9490d096ef8014d9f92fc5748fe7";
+-      hash = "sha256-IzoyVOi44Uay7DTfzR9RdRLSjORsdBM4pPrgeXk5YMI=";
+-    };
+-
+-    qt5ct = fetchFromGitHub {
+-      name = "qt5ct";
+-      owner = "catppuccin";
+-      repo = "qt5ct";
+-      rev = "89ee948e72386b816c7dad72099855fb0d46d41e";
+-      hash = "sha256-t/uyK0X7qt6qxrScmkTU2TvcVJH97hSQuF0yyvSO/qQ=";
+-    };
+-
+-    refind = fetchFromGitHub {
+-      name = "refind";
+-      owner = "catppuccin";
+-      repo = "refind";
+-      rev = "ff0b593c19bb9b469ee0ee36068b8d373f0fadc5";
+-      hash = "sha256-itUMo0lA23bJzH0Ndq7L2IaEYoVdNPYxbB/VWkRfRso=";
+-    };
+-
+-    rofi = fetchFromGitHub {
+-      name = "rofi";
+-      owner = "catppuccin";
+-      repo = "rofi";
+-      rev = "5350da41a11814f950c3354f090b90d4674a95ce";
+-      hash = "sha256-DNorfyl3C4RBclF2KDgwvQQwixpTwSRu7fIvihPN8JY=";
+-    };
+-
+-    starship = fetchFromGitHub {
+-      name = "starship";
+-      owner = "catppuccin";
+-      repo = "starship";
+-      rev = "5629d2356f62a9f2f8efad3ff37476c19969bd4f";
+-      hash = "sha256-nsRuxQFKbQkyEI4TXgvAjcroVdG+heKX5Pauq/4Ota0=";
+-    };
+-
+-    thunderbird = fetchFromGitHub {
+-      name = "thunderbird";
+-      owner = "catppuccin";
+-      repo = "thunderbird";
+-      rev = "d61882ad9fd35909a75da6bb95fca38db552135c";
+-      hash = "sha256-wn8//8lHScbbB1nEiDY8DphnLUMKZBFMc1GPaTRjTOY=";
+-    };
+-
+-    waybar = fetchFromGitHub {
+-      name = "waybar";
+-      owner = "catppuccin";
+-      repo = "waybar";
+-      rev = "v1.0";
+-      hash = "sha256-vfwfBE3iqIN1cGoItSssR7h0z6tuJAhNarkziGFlNBw=";
+-    };
+-  };
+-in
+-lib.checkListOfEnum "${pname}: variant" validVariants [ variant ]
+-lib.checkListOfEnum "${pname}: accent" validAccents [ accent ]
+-lib.checkListOfEnum "${pname}: themes" validThemes themeList
+-
+-stdenvNoCC.mkDerivation {
+-  inherit pname;
+-  version = "unstable-2024-03-12";
+-
+-  srcs = selectedSources;
+-
+-  unpackPhase = ''
+-    for s in $selectedSources; do
+-      b=$(basename $s)
+-      cp $s ''${b#*-}
+-    done
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    local capitalizedVariant=$(sed 's/^\(.\)/\U\1/' <<< "${variant}")
+-    local capitalizedAccent=$(sed 's/^\(.\)/\U\1/' <<< "${accent}")
+-
+-  '' + lib.optionalString (lib.elem "bat" themeList) ''
+-    mkdir -p $out/bat
+-    cp "${sources.bat}/themes/Catppuccin "$capitalizedVariant".tmTheme" "$out/bat/"
+-
+-  '' + lib.optionalString (lib.elem "btop" themeList) ''
+-    mkdir -p $out/btop
+-    cp "${sources.btop}/themes/catppuccin_${variant}.theme" "$out/btop/"
+-
+-  '' + lib.optionalString (lib.elem "bottom" themeList) ''
+-    mkdir -p $out/bottom
+-    cp "${sources.bottom}/themes/${variant}.toml" "$out/bottom/"
+-
+-  '' + lib.optionalString (lib.elem "grub" themeList) ''
+-    mkdir -p $out/grub
+-    cp -r ${sources.grub}/src/catppuccin-${variant}-grub-theme/* "$out/grub/"
+-
+-  '' + lib.optionalString (lib.elem "hyprland" themeList) ''
+-    mkdir -p $out/hyprland
+-    cp "${sources.hyprland}/themes/${variant}.conf" "$out/hyprland/"
+-
+-  '' + lib.optionalString (lib.elem "k9s" themeList) ''
+-    mkdir -p $out/k9s
+-    cp "${sources.k9s}/dist/catppuccin-${variant}.yaml" "$out/k9s/"
+-    cp "${sources.k9s}/dist/catppuccin-${variant}-transparent.yaml" "$out/k9s/"
+-
+-  '' + lib.optionalString (lib.elem "kvantum" themeList) ''
+-    mkdir -p $out/share/Kvantum
+-    cp -r ${sources.kvantum}/src/Catppuccin-"$capitalizedVariant"-"$capitalizedAccent" $out/share/Kvantum
+-
+-  '' + lib.optionalString (lib.elem "lazygit" themeList) ''
+-    mkdir -p $out/lazygit/{themes,themes-mergable}
+-    cp "${sources.lazygit}/themes/${variant}/${accent}.yml" "$out/lazygit/themes/"
+-    cp "${sources.lazygit}/themes-mergable/${variant}/${accent}.yml" "$out/lazygit/themes-mergable/"
+-
+-  '' + lib.optionalString (lib.elem "lxqt" themeList) ''
+-    mkdir -p $out/share/lxqt/themes/catppuccin-${variant}
+-    cp -r ${sources.lxqt}/src/catppuccin-${variant}/* $out/share/lxqt/themes/catppuccin-${variant}/
+-
+-  '' + lib.optionalString (lib.elem "plymouth" themeList) ''
+-    mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
+-    cp ${sources.plymouth}/themes/catppuccin-${variant}/* $out/share/plymouth/themes/catppuccin-${variant}
+-    sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' $out/share/plymouth/themes/catppuccin-${variant}/catppuccin-${variant}.plymouth
+-
+-  '' + lib.optionalString (lib.elem "qt5ct" themeList) ''
+-    mkdir -p $out/qt5ct
+-    cp ${sources.qt5ct}/themes/Catppuccin-"$capitalizedVariant".conf $out/qt5ct/
+-
+-  '' + lib.optionalString (lib.elem "rofi" themeList) ''
+-    mkdir -p $out/rofi
+-    cp ${sources.rofi}/basic/.local/share/rofi/themes/catppuccin-${variant}.rasi $out/rofi/
+-
+-  '' + lib.optionalString (lib.elem "refind" themeList) ''
+-    mkdir -p $out/refind/assets
+-    cp ${sources.refind}/${variant}.conf $out/refind/
+-    cp -r ${sources.refind}/assets/${variant} $out/refind/assets/
+-
+-  '' + lib.optionalString (lib.elem "starship" themeList) ''
+-    mkdir -p $out/starship
+-    cp ${sources.starship}/palettes/${variant}.toml $out/starship/
+-
+-  '' + lib.optionalString (lib.elem "thunderbird" themeList) ''
+-    mkdir -p $out/thunderbird
+-    cp ${sources.thunderbird}/themes/${variant}/${variant}-${accent}.xpi $out/thunderbird/
+-
+-  '' + lib.optionalString (lib.elem "waybar" themeList) ''
+-    mkdir -p $out/waybar
+-    cp ${sources.waybar}/${variant}.css $out/waybar/
+-
+-  '' + ''
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Soothing pastel themes";
+-    homepage = "https://github.com/catppuccin/catppuccin";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.all;
+-    maintainers = [ lib.maintainers.khaneliman ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 945b04d880d7..090876960a63 100644
+index 090876960a63..9c4133eafc6e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3733,8 +3733,6 @@ with pkgs;
+@@ -428,8 +428,6 @@ with pkgs;
  
-   dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
+   catatonit = callPackage ../applications/virtualization/catatonit { };
  
--  dooit = callPackage ../tools/misc/dooit { };
+-  catppuccin = callPackage ../data/themes/catppuccin { };
 -
-   doona = callPackage ../tools/security/doona { };
+   catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };
  
-   dotter = callPackage ../tools/misc/dotter {
+   catppuccin-gtk = callPackage ../data/themes/catppuccin-gtk { };

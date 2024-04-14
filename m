@@ -1,10 +1,12 @@
-From: "RoseHobgoblin" <RoseHobgoblin@users.noreply.github.com>
+From: "J. L. Bowden" <J.L.Bowden@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradience: add python3Packages.packaging to propagatedBuildInputs
-Date: Sun, 14 Apr 2024 14:27:44 +0000
-Message-ID: <304041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradience: add python3Packages.packaging to propagatedBuildInputs
+Date: Sun, 14 Apr 2024 14:27:45 +0000
+Message-ID: <304041.patch.e17aeff80705@nixpkgs.nixlore.dev>
+In-Reply-To: <304041@nixpkgs.nixlore.dev>
+References: <304041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304041/commits/e17aeff80705a318b7dd1f14c2dcc50cd8fde498
 X-GitHub-Login: RoseHobgoblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,19 @@ Content-Transfer-Encoding: 8bit
 For whatever reason, Gradience was failing to start up and demanding packaging.
 
 This patch adds packaging and allows Gradience to start up.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gradience/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304041
-base-commit: 237bab77a8be427ed93cabee63931afca3f166f1
+diff --git a/pkgs/applications/misc/gradience/default.nix b/pkgs/applications/misc/gradience/default.nix
+index fcb7d10c0162..3ddbe86cd78b 100644
+--- a/pkgs/applications/misc/gradience/default.nix
++++ b/pkgs/applications/misc/gradience/default.nix
+@@ -67,6 +67,7 @@ python3Packages.buildPythonApplication rec {
+     pygobject3
+     svglib
+     yapsy
++    packaging
+   ];
+ 
+   preFixup = ''

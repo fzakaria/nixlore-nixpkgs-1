@@ -1,64 +1,53 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] mozillavpn: 2.20.0 -> 2.21.0
-Date: Sun, 14 Apr 2024 13:00:27 +0000
-Message-ID: <304021.patch.4b39bf3d1068@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] opencolorio: fix tests on staging-next-23.11
+Date: Sun, 14 Apr 2024 13:00:28 +0000
+Message-ID: <304021.patch.b7da079f641c@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/4b39bf3d1068cfcee0bc474d499e2edaf0b9fac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/b7da079f641cbb9ebd08835eea672a8cffa2772e
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.21.0
-https://github.com/mozilla-mobile/mozilla-vpn-client/compare/releases/2.20.0...releases/2.21.0
-(cherry picked from commit 915fb28ec3e54c077ebac29df7887790cdb61e5e)
+(cherry picked from commit 2b0673c217a04a40b9195deb84b103f6dc54343a)
 ---
- pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/opencolorio/default.nix  |  2 ++
+ .../libraries/opencolorio/line-numbers.patch        | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/opencolorio/line-numbers.patch
 
-diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
-index 2f6fb0ff4b78..ca0ae8c4448d 100644
---- a/pkgs/tools/networking/mozillavpn/default.nix
-+++ b/pkgs/tools/networking/mozillavpn/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index 9b5018ef4182..496d68c33018 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
+     # Workaround for https://gitlab.kitware.com/cmake/cmake/-/issues/25200.
+     # Needed for zlib >= 1.3 && cmake < 3.27.4.
+     ./broken-cmake-zlib-version.patch
++    # Fix incorrect line number in test
++    ./line-numbers.patch
+   ];
  
- let
-   pname = "mozillavpn";
--  version = "2.20.0";
-+  version = "2.21.0";
-   src = fetchFromGitHub {
-     owner = "mozilla-mobile";
-     repo = "mozilla-vpn-client";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-pPc7++m21DO349VJsaJZRk3xY+qqzgv6Jj5cwYQI3NI=";
-+    hash = "sha256-XBvKSgMuWgMuV+is2G028UNQ4hID7tKiHFuMdPOZcsI=";
-   };
-   patches = [ ];
- 
-@@ -47,19 +47,19 @@ let
-     inherit src patches;
-     name = "${pname}-${version}-extension-bridge";
-     preBuild = "cd extension/bridge";
--    hash = "sha256-wXr9+eyHBQcwEHy/DLixLZ/0DnFHhtiqrbl5q/7qx0U=";
-+    hash = "sha256-1BXlp9AC9oQo/UzCtgNWVv8Er2ERoDLKdlTYXLzodMQ=";
-   };
-   signatureDeps = rustPlatform.fetchCargoTarball {
-     inherit src patches;
-     name = "${pname}-${version}-signature";
-     preBuild = "cd signature";
--    hash = "sha256-7Gz4T5wF/xpbNJZqudEaEs67q1Y6NMUuXe6u34FWqIA=";
-+    hash = "sha256-GtkDkeFdPsLuTpZh5UqIhFMpzW3HMkbz7npryOQkkGw=";
-   };
-   qtgleanDeps = rustPlatform.fetchCargoTarball {
-     inherit src patches;
-     name = "${pname}-${version}-qtglean";
-     preBuild = "cd qtglean";
--    hash = "sha256-CTubwS4O3az8AHGa5YQgvjXQfh1j9w6jFmiX37aYjOw=";
-+    hash = "sha256-HFmRcfxCcc83IPPIovbf3jNftp0olKQ6RzV8vPpCYAM=";
-   };
- 
- in
+   postPatch = lib.optionalString stdenv.isDarwin ''
+diff --git a/pkgs/development/libraries/opencolorio/line-numbers.patch b/pkgs/development/libraries/opencolorio/line-numbers.patch
+new file mode 100644
+index 000000000000..21b6820b4f86
+--- /dev/null
++++ b/pkgs/development/libraries/opencolorio/line-numbers.patch
+@@ -0,0 +1,13 @@
++diff --git a/tests/cpu/fileformats/FileFormatCTF_tests.cpp b/tests/cpu/fileformats/FileFormatCTF_tests.cpp
++index 7a7ab67b..18c1f55e 100644
++--- a/tests/cpu/fileformats/FileFormatCTF_tests.cpp
+++++ b/tests/cpu/fileformats/FileFormatCTF_tests.cpp
++@@ -1416,7 +1416,7 @@ OCIO_ADD_TEST(FileFormatCTF, difficult_xml_unknown_elements)
++             "(37): Unrecognized element 'just_ignore' where its parent is 'ProcessList' (8): Unknown element",
++             "(69): Unrecognized element 'just_ignore' where its parent is 'Description' (66)",
++             "(70): Unrecognized element 'just_ignore' where its parent is 'just_ignore' (69)",
++-            "(75): Unrecognized element 'Matrix' where its parent is 'LUT1D' (43): 'Matrix' not allowed in this element",
+++            "(75): Unrecognized element 'Matrix' where its parent is 'LUT1D' (46): 'Matrix' not allowed in this element",
++             "(76): Unrecognized element 'Description' where its parent is 'Matrix' (75)",
++             "(77): Unrecognized element 'Array' where its parent is 'Matrix' (75)"
++         };

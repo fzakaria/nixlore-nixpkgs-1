@@ -1,32 +1,23 @@
-From: "Eggflaw" <Eggflaw@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luau-lsp: init at 1.28.1
-Date: Sun, 14 Apr 2024 10:08:43 +0000
-Message-ID: <297426.rc1564606162@nixpkgs.nixlore.dev>
-In-Reply-To: <297426.rc1554560120@nixpkgs.nixlore.dev>
-References: <297426@nixpkgs.nixlore.dev> <297426.rc1554560120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Sun, 14 Apr 2024 21:07:49 +0000
+Message-ID: <297434.c2054184757@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426#discussion_r1564606162
-X-GitHub-Login: Eggflaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2054184757
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  # Build fails if this is false
-> +  dontUseCmakeConfigure = true;
-> +
-> +  nativeBuildInputs = [ cmake ]
-> +    ++ lib.optional stdenv.isLinux gcc9;
+Nice, I've tested this again and now it's working without xserver enabled. Thanks!
+However, I have a few warnings when rebuilding my system with it:
+```
+trace: Obsolete option `services.xserver.displayManager.autoLogin' is used. It was renamed to `services.displayManager.autoLogin'.
+trace: Obsolete option `services.xserver.displayManager.sessionData' is used. It was renamed to `services.displayManager.sessionData'.
+```
+Additionally, `nix-tree` tells me that `xorg-server` and `xauth` are still installed on my system by `ly-data-wrapper`, even if `services.xserver.enable = false;`. I think it would be good to omit those from ly's config when xserver isn't enabled, thus limiting the amount of installed packages.
 
-Sorry for the late reply.
-
-When I use GCC version 13.2.0, I get the following error: https://gist.github.com/Eggflaw/d2682964b8733628fa35649af36d046f#file-build-log-L193-L255
-
-I tried to temporarily remove the `Werror` option with substituteInPlace, the previous error pops up as a warning but another error pops up when it reaches to 100%
-https://gist.github.com/Eggflaw/920dd55bf83471e7faeef289cbbf1b77#file-build-log2-L257-L272
+Lastly, I've found that ly isn't starting Hyprland correctly, while the same wayland-session file works fine when started from sddm. But that probably isn't caused by this PR but rather by ly itself.

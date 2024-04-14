@@ -1,31 +1,17 @@
-From: "Tungsten842" <886724vf@anonaddy.me>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtl-sdr: add myself as maintainer
-Date: Sun, 14 Apr 2024 16:10:19 +0000
-Message-ID: <304063.patch.31ab33d346cb@nixpkgs.nixlore.dev>
-In-Reply-To: <304063@nixpkgs.nixlore.dev>
-References: <304063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage_1_x: expose at top-level
+Date: Sun, 14 Apr 2024 16:30:52 +0000
+Message-ID: <304056.r1999690663@nixpkgs.nixlore.dev>
+In-Reply-To: <304056@nixpkgs.nixlore.dev>
+References: <304056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304063/commits/31ab33d346cbf2b3715051151f1926bfd133cac1
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304056#pullrequestreview-1999690663
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/rtl-sdr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
-index 1b08033f31bb..f0bbba9b0a3b 100644
---- a/pkgs/applications/radio/rtl-sdr/default.nix
-+++ b/pkgs/applications/radio/rtl-sdr/default.nix
-@@ -31,7 +31,7 @@ let
-         inherit (meta) longDescription homepage;
-         description = "Software to turn the RTL2832U into a SDR receiver";
-         license = licenses.gpl2Plus;
--        maintainers = with maintainers; [ bjornfor skovati ];
-+        maintainers = with maintainers; [ bjornfor skovati Tungsten842 ];
-         platforms = platforms.unix;
-         mainProgram = "rtl_sdr";
-       };
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

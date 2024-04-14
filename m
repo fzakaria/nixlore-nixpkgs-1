@@ -1,15 +1,15 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: realvnc-vnc-viewer
-Date: Sun, 14 Apr 2024 16:01:22 +0000
-Message-ID: <303675.c2054106759@nixpkgs.nixlore.dev>
-In-Reply-To: <303675@nixpkgs.nixlore.dev>
-References: <303675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common clang
+Date: Sun, 14 Apr 2024 16:07:35 +0000
+Message-ID: <303948.c2054108374@nixpkgs.nixlore.dev>
+In-Reply-To: <303948@nixpkgs.nixlore.dev>
+References: <303948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303675#issuecomment-2054106759
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303948#issuecomment-2054108374
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh  Looks like it's the original website request captcha, I've submitted a PR to prompt it.
+`pkgs/development/compilers/llvm/18/clang/default.nix` was not removed in this commit. Intentional?

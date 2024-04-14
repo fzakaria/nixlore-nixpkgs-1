@@ -1,15 +1,244 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raycast: fix passthru.updateScript
-Date: Sun, 14 Apr 2024 17:34:32 +0000
-Message-ID: <304053.merged.1713116072@nixpkgs.nixlore.dev>
-In-Reply-To: <304053@nixpkgs.nixlore.dev>
-References: <304053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geos, proj: unpin stdenv on darwin
+Date: Sun, 14 Apr 2024 17:34:35 +0000
+Message-ID: <303941.c2054129588@nixpkgs.nixlore.dev>
+In-Reply-To: <303941@nixpkgs.nixlore.dev>
+References: <303941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304053
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303941#issuecomment-2054129588
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a18c38eaf04fa110b0a509e5ff23db4a1df96da.
+Result of `nixpkgs-review pr 303941` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages marked as broken and skipped:
+
+- gplates
+- khoj
+- khoj.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.opensfm
+- python311Packages.opensfm.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- python311Packages.wrf-python
+- python311Packages.wrf-python.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.opensfm
+- python312Packages.opensfm.dist
+- python312Packages.pygmt
+- python312Packages.pygmt.dist
+- python312Packages.worldengine
+- python312Packages.worldengine.dist
+- python312Packages.wrf-python
+- python312Packages.wrf-python.dist
+- worldengine-cli
+- worldengine-cli.dist
+
+  15 packages failed to build:
+
+- gnudatalanguage
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python311Packages.pytest-postgresql
+- python311Packages.pytest-postgresql.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+
+  180 packages built:
+
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- gdal (python311Packages.gdal)
+- gdalMinimal
+- grass
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- haskellPackages.hgeos
+- haskellPackages.hgeos.data
+- haskellPackages.hgeos.doc
+- libLAS
+- libgeotiff
+- libgeotiff.dev
+- librasterlite2
+- librttopo
+- librttopo.dev
+- libspatialite
+- libspatialite.dev
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- nominatim
+- openorienteering-mapper
+- osm2pgsql
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pgcli (python311Packages.pgcli)
+- pgcli.dist (python311Packages.pgcli.dist)
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
+- postgresqlPackages.postgis (postgresql15Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql15Packages.postgis.doc)
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- proj
+- proj.dev
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.asf-search
+- python311Packages.asf-search.dist
+- python311Packages.basemap
+- python311Packages.basemap.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.cf-xarray
+- python311Packages.cf-xarray.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.flask-admin
+- python311Packages.flask-admin.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geoalchemy2
+- python311Packages.geoalchemy2.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.labelbox
+- python311Packages.labelbox.dist
+- python311Packages.mayim
+- python311Packages.mayim.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.owslib
+- python311Packages.owslib.dist
+- python311Packages.pgspecial
+- python311Packages.pgspecial.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.preprocess-cancellation
+- python311Packages.preprocess-cancellation.dist
+- python311Packages.psycopg
+- python311Packages.psycopg.dist
+- python311Packages.psycopg.doc
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyosmium
+- python311Packages.pyosmium.dist
+- python311Packages.pyproj
+- python311Packages.pyproj.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.shapely
+- python311Packages.shapely.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.asf-search
+- python312Packages.asf-search.dist
+- python312Packages.basemap
+- python312Packages.basemap.dist
+- python312Packages.cf-xarray
+- python312Packages.cf-xarray.dist
+- python312Packages.django-bootstrap4
+- python312Packages.django-bootstrap4.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.fiona
+- python312Packages.fiona.dist
+- python312Packages.flask-admin
+- python312Packages.flask-admin.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.gdal
+- python312Packages.geoalchemy2
+- python312Packages.geoalchemy2.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.labelbox
+- python312Packages.labelbox.dist
+- python312Packages.mayim
+- python312Packages.mayim.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.owslib
+- python312Packages.owslib.dist
+- python312Packages.pgcli
+- python312Packages.pgcli.dist
+- python312Packages.pgspecial
+- python312Packages.pgspecial.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.preprocess-cancellation
+- python312Packages.preprocess-cancellation.dist
+- python312Packages.psycopg
+- python312Packages.psycopg.dist
+- python312Packages.psycopg.doc
+- python312Packages.pyosmium
+- python312Packages.pyosmium.dist
+- python312Packages.pyproj
+- python312Packages.pyproj.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.shapely
+- python312Packages.shapely.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist
+- saga
+- spatialite_gui
+- spatialite_tools
+- survex
+- t-rex

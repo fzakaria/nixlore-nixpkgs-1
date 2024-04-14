@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deemp" <deemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeswitch: 0.8.1 -> 0.9.0
-Date: Sun, 14 Apr 2024 13:12:52 +0000
-Message-ID: <304025.patch.9c9836c4dcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <304025@nixpkgs.nixlore.dev>
-References: <304025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: add `lib.attrsets.mapAttrsRecursiveFunc`
+Date: Sun, 14 Apr 2024 13:12:58 +0000
+Message-ID: <304026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304025/commits/9c9836c4dcd10311e18db25f6d95840d685faa0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304026
+X-GitHub-Login: deemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kubeswitch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/kubeswitch/default.nix b/pkgs/development/tools/kubeswitch/default.nix
-index aad4fb5318c7..64701124a159 100644
---- a/pkgs/development/tools/kubeswitch/default.nix
-+++ b/pkgs/development/tools/kubeswitch/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "kubeswitch";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielfoehrKn";
-     repo = "kubeswitch";
-     rev = version;
--    hash = "sha256-zf7o41YYAppRge0EMXgIN8rI5Kco4/n7BJ90b/X6L1M=";
-+    hash = "sha256-0SY7JLFkhLEFcE1veqac9I9DZstXfxtnmSYIdDiVieg=";
-   };
- 
-   vendorHash = null;
+Added a new function `lib.attrsets.mapAttrsRecursiveFunc` that allows to apply a given function `f` to attrsets (not derivations) where `f` is applicable.
+
+## Initial problem
+
+I use `pkgs.writeShellApplication` and create a number of scripts with similar `runtimeInputs`.
+I have to write a `pkgs.writeShellApplication`, a  `name`, and `runtimeInputs` for each script.
+
+## Initial solution
+
+Create a custom library of functions and provide there a function that reduces boilerplate.
+However, I don't want to use that library in my public projects because of a single function.
+
+## Things done
+
+> [!NOTE]
+> no packages depend on the new function
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304026
+base-commit: ee1428c6543df8ad9f497af343fad8ac6be1d900

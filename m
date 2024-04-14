@@ -1,34 +1,31 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] linuxKernel.kernels.linux_zen: 6.7.9-zen1 -> 6.8-zen1
-Date: Sun, 14 Apr 2024 13:01:36 +0000
-Message-ID: <304021.patch.1f7901e57026@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] kernels.linux_lqx: fix build
+Date: Sun, 14 Apr 2024 13:01:37 +0000
+Message-ID: <304021.patch.379d2c55ac51@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/1f7901e57026d5db8f00017577ff18aa8353d9ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/379d2c55ac513d1880dd0e7d9889ebcb38582886
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index f7f513e21f60..d8261beb1764 100644
+index d8261beb1764..05caf6e9be43 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "6.7.9"; #zen
-+    version = "6.8"; #zen
-     suffix = "zen1"; #zen
--    sha256 = "0g20hx5jhs99gm7bc3b99x6cg3hkx6r91dnxjzbplinzgh2kp0pz"; #zen
-+    sha256 = "19rsi8747xw5lsq4pwizq2va6inmwrywgy8b5f2ppcd6ny0whn1i"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
+@@ -93,6 +93,8 @@ let
+       RT_GROUP_SCHED = lib.mkForce (option no);
+       SCHED_AUTOGROUP = lib.mkForce (option no);
+       SCHED_CORE = lib.mkForce (option no);
++      UCLAMP_TASK = lib.mkForce (option no);
++      UCLAMP_TASK_GROUP = lib.mkForce (option no);
+ 
+       # ERROR: modpost: "sched_numa_hop_mask" [drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.ko] undefined!
+       MLX5_CORE = no;

@@ -1,30 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pace: init at 0.15.2
-Date: Sun, 14 Apr 2024 11:35:58 +0000
-Message-ID: <303997.rc1564644776@nixpkgs.nixlore.dev>
-In-Reply-To: <303997.patch.57f408c562d6@nixpkgs.nixlore.dev>
-References: <303997@nixpkgs.nixlore.dev> <303997.patch.57f408c562d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.14.2 -> 3.14.3
+Date: Sun, 14 Apr 2024 11:36:41 +0000
+Message-ID: <303785.c2054019169@nixpkgs.nixlore.dev>
+In-Reply-To: <303785@nixpkgs.nixlore.dev>
+References: <303785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303997#discussion_r1564644776
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303785#issuecomment-2054019169
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pace/package.nix b/pkgs/by-name/pa/pace/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  rustPlatform.buildRustPackage {
-> +    pname = "pace";
-> +    inherit version;
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "pace-rs";
-> +      repo = "pace";
-> +      rev = "pace-rs-v${version}";
-
-```suggestion
-      rev = "refs/tags/pace-rs-v${version}";
-```
-prevents confusion for update bots esp if an identically-named branch appears
+Correct.

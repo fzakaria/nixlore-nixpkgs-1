@@ -1,122 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-photos: Build without webkit2gtk-4.0
-Date: Sun, 14 Apr 2024 23:44:38 +0000
-Message-ID: <304126.patch.050c43b4fcb3@nixpkgs.nixlore.dev>
-In-Reply-To: <304126@nixpkgs.nixlore.dev>
-References: <304126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spotify-qt: 3.9 -> 3.11
+Date: Sun, 14 Apr 2024 23:49:48 +0000
+Message-ID: <304127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304126/commits/050c43b4fcb3556a754275edbe8b5638d1fdacdc
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304127
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By fully removing publishing plugins (we are not enabling plugins before already).
+## Description of changes
 
-https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
+## Things done
+
+- Updated spotify-qt to version 3.11
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../apps/elementary-photos/default.nix        | 43 +++++++++++++------
- 1 file changed, 29 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-index 8a1017cfaeb1..5170940c9138 100644
---- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , meson
- , ninja
-@@ -11,19 +12,15 @@
- , libexif
- , libgee
- , libhandy
--, geocode-glib
-+, geocode-glib_2
- , gexiv2
- , libgphoto2
- , granite
- , gst_all_1
- , libgudev
--, json-glib
- , libraw
--, librest
--, libsoup
- , sqlite
- , python3
--, webkitgtk
- , libwebp
- , appstream
- , wrapGAppsHook
-@@ -40,6 +37,32 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-VhJggQMy1vk21zNA5pR4uAPGCwnIxLUHVO58AZs+h6s=";
-   };
- 
-+  patches = [
-+    # The following 5 patches allow building this without webkit2gtk-4.0.
-+    # https://github.com/elementary/photos/pull/743, https://github.com/elementary/photos/pull/746
-+    (fetchpatch {
-+      url = "https://github.com/elementary/photos/commit/c48f49869bbf44aa37e64c0c1e25aff887783a02.patch";
-+      hash = "sha256-CeKRONVevJqVEIchgxyPqnM16Y2zUJ1+wnL2jLdJqec=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/elementary/photos/commit/d7a8265ecb562e439d003b61b0823de8348fb10d.patch";
-+      hash = "sha256-6M3t0l8BUhoaowUSfaiz6xjQBHliO13i+qi5cgfEY04=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/elementary/photos/commit/d8e13e8e803ed7ab1bd23527866567d998744f57.patch";
-+      hash = "sha256-BGBDIHR5iYtd+rJG9sur1oWa4FK/lF0vLdjyPbyNbdU=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/elementary/photos/commit/075f983a65e9c6d4e80ee07f0c05309badef526a.patch";
-+      excludes = [ ".github/workflows/ci.yml" ];
-+      hash = "sha256-QOtssVwwHxFdtfhcVyaN33LMZdOkg/DoAC+UAbrkmDk=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/elementary/photos/commit/ea11cf23db6945df6cc3495fd698456054389371.patch";
-+      hash = "sha256-4a/CRx7Dmyyda6SUr0QF++R73v7FBzjXfyxvspynnG0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     appstream
-     desktop-file-utils
-@@ -52,22 +75,18 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    geocode-glib
-+    geocode-glib_2
-     gexiv2
-     granite
-     gtk3
--    json-glib
-     libexif
-     libgee
-     libgphoto2
-     libgudev
-     libhandy
-     libraw
--    librest
--    libsoup
-     libwebp
-     sqlite
--    webkitgtk
-   ] ++ (with gst_all_1; [
-     gst-plugins-bad
-     gst-plugins-base
-@@ -76,10 +95,6 @@ stdenv.mkDerivation rec {
-     gstreamer
-   ]);
- 
--  mesonFlags = [
--    "-Dplugins=false"
--  ];
--
-   postPatch = ''
-     chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304127
+base-commit: 1f54fa2ddf2623784a2b4431b35a1b5ce91a14bf

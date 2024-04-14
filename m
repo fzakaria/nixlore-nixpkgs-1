@@ -1,17 +1,15 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "filips123" <filips123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jfrog-cli: 2.52.10 -> 2.55.0
-Date: Sun, 14 Apr 2024 06:36:08 +0000
-Message-ID: <301375.r1999481183@nixpkgs.nixlore.dev>
-In-Reply-To: <301375@nixpkgs.nixlore.dev>
-References: <301375@nixpkgs.nixlore.dev>
+Subject: Re: firefoxpwa : Failed to create icon directory
+Date: Sun, 14 Apr 2024 07:45:58 +0000
+Message-ID: <301194.c2053950410@nixpkgs.nixlore.dev>
+In-Reply-To: <301194@nixpkgs.nixlore.dev>
+References: <301194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301375#pullrequestreview-1999481183
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301194#issuecomment-2053950410
+X-GitHub-Login: filips123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Detegr <Detegr@users.noreply.github.com>
+I'll fix the PWA installation so that it creates required directories if they don't already exists in the next release.

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: 0.11.0 -> 0.13.0
-Date: Sat, 13 Apr 2024 22:23:31 +0000
-Message-ID: <299006.merged.1713047011@nixpkgs.nixlore.dev>
-In-Reply-To: <299006@nixpkgs.nixlore.dev>
-References: <299006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hyprland: Add systemd.setPath.enable option to include system and user bin directory in PATH
+Date: Sun, 14 Apr 2024 07:33:25 +0000
+Message-ID: <298896.c2053946608@nixpkgs.nixlore.dev>
+In-Reply-To: <298896@nixpkgs.nixlore.dev>
+References: <298896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299006
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896#issuecomment-2053946608
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72dcd7c04222967bc9fa0582e80d2af4680ba122.
+> Kitty launches for a second and closes instantly.
+
+Exactly. Before, the window stayed open as intended. When i first run `kitty` and then run `hx` in the kitty window, it stays open as before.
+
+`foot sh hx` shows the same behaviour but without the error output. So i guess the problem is not caused by `kitty`.
+
+> Note: you can disable this by setting the following in your configuration.nix:
+> 
+> ```nix
+> programs.hyprland.systemd.setPath.enable = false;
+> ```
+
+Sorry, i didn't think of that. I disabled it and the behaviour is still there. So i guess my problem is unrelated to this PR, sorry.

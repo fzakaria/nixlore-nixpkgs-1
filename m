@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: 3.32-19 -> 3.32-20
-Date: Sun, 14 Apr 2024 14:00:38 +0000
-Message-ID: <303741.merged.1713103238@nixpkgs.nixlore.dev>
-In-Reply-To: <303741@nixpkgs.nixlore.dev>
-References: <303741@nixpkgs.nixlore.dev>
+Subject: Re: freshrss: it returns `Error during context user init!`
+Date: Sun, 14 Apr 2024 14:04:02 +0000
+Message-ID: <303965.c2054071988@nixpkgs.nixlore.dev>
+In-Reply-To: <303965@nixpkgs.nixlore.dev>
+References: <303965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303741
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303965#issuecomment-2054071988
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55b4d7d86fce40c1388e9d6051e43b92baddac98.
+@honnip I think this issue is happening because the default user isn't being created by the 'freshrss-config' service when authType none is specified.
+
+I'll work on a PR to fix this shortly.
+
+In the meanwhile, I think a workaround would be to start freshrss with authType form configured once, to initialize the default user, then switching to authType none afterwards.

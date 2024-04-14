@@ -1,40 +1,17 @@
-From: "Josh Pearce" <joshua.pearce@gmail.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soapyrtlsdr: change dependency rtl-sdr -> rtl-sdr-osmocom
-Date: Sun, 14 Apr 2024 10:59:10 +0000
-Message-ID: <304002.patch.202a9cb8f827@nixpkgs.nixlore.dev>
-In-Reply-To: <304002@nixpkgs.nixlore.dev>
-References: <304002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.14.2 -> 3.14.3
+Date: Sun, 14 Apr 2024 11:06:02 +0000
+Message-ID: <303785.c2054011566@nixpkgs.nixlore.dev>
+In-Reply-To: <303785@nixpkgs.nixlore.dev>
+References: <303785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304002/commits/202a9cb8f8277be3886a1ee9c0c8ddcf1d61116b
-X-GitHub-Login: joshpearce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303785#issuecomment-2054011566
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/soapyrtlsdr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/radio/soapyrtlsdr/default.nix b/pkgs/applications/radio/soapyrtlsdr/default.nix
-index 80ea41e4f950..2cbb5e89ea45 100644
---- a/pkgs/applications/radio/soapyrtlsdr/default.nix
-+++ b/pkgs/applications/radio/soapyrtlsdr/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromGitHub
- , cmake
- , pkg-config
--, rtl-sdr
-+, rtl-sdr-osmocom
- , soapysdr
- , libobjc
- , IOKit
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ rtl-sdr soapysdr ]
-+  buildInputs = [ rtl-sdr-osmocom soapysdr ]
-     ++ lib.optionals stdenv.isDarwin [ libobjc IOKit Security ];
- 
-   cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
+Is `capSysNice = true;` working for you in 3.14.3?
+Launching from terminal `gamescope glxgears` for example and it works correctly, but when i'm trying to launch any game on steam with this command line `gamescope -w 2560 -h 1440  -f -r 240 --force-grab-cursor  gamemoderun  --mangoapp %command%`  i got this error: `failed to inherit capabilities: Operation not permittedUploaded AppInterfaceStats to Steam`
+Also `--mangoapp` not showing nvidia related sensors. Normal `mangohud` working.

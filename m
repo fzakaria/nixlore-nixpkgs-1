@@ -1,61 +1,48 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] cargo-llvm-cov: 0.6.8 -> 0.6.9
-Date: Sun, 14 Apr 2024 13:00:15 +0000
-Message-ID: <304021.patch.48e783e79604@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gitlab-runner: 16.9.1 -> 16.10.0
+Date: Sun, 14 Apr 2024 13:00:16 +0000
+Message-ID: <304021.patch.fdb9a84f8217@nixpkgs.nixlore.dev>
 In-Reply-To: <304021@nixpkgs.nixlore.dev>
 References: <304021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/48e783e796046eb5330577a50dd2b4b1d07360a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304021/commits/fdb9a84f82172eb0c893f1460e7ce3ccfe5a4c5e
 X-GitHub-Login: nanachi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit 3be04b33601485716f1053fbb9c4496333a62138)
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit 25d492efeaa9875580d16bdc6d6a939bd2c45420)
 ---
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index 7b5e1892384d..3ec655e1033d 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 374e46b87f5b..04d9db9de714 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
  
  let
-   pname = "cargo-llvm-cov";
--  version = "0.6.8";
-+  version = "0.6.9";
+-  version = "16.9.1";
++  version = "16.10.0";
+ in
+ buildGoModule rec {
+   inherit version;
+@@ -17,13 +17,13 @@ buildGoModule rec {
+   # For patchShebangs
+   buildInputs = [ bash ];
  
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-rvu18Sbbc8R85NEgSGYDGOsRlfSzu9l8yTlheJa7kbo=";
-+    sha256 = "sha256-r4C7z2/z4OVEf+IhFe061E7FzSx0VzADmg56Lb+DO/g=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
+-  vendorHash = "sha256-ErDwGjU6085/on5qazLME3stTLYhP8quHV/EoIZOO04=";
++  vendorHash = "sha256-ng3ea60qK98nKGmwlSN2hPiE4BF64cgxEYPSeAoeOh0=";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
      rev = "v${version}";
--    sha256 = "sha256-KJmZ97YdIdn86Ty9alQV+nw/dDrMPxKoNHv1pO378Wg=";
-+    sha256 = "sha256-mNpZj8c+IHcW0StFzRPt7wcysADh01eLFcIK6fX/2KQ=";
-     leaveDotGit = true;
+-    sha256 = "sha256-NEDqXgc0hbQc5BzyPuxddW+rvAWUz8KxnqSkzTDDu/I=";
++    sha256 = "sha256-TN8T/iib7G1NjyHZzZw686KZ3RCwpA1xRli3/0fnLBI=";
    };
  
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-JwdEuOj3ftHT6J6mYc8DBrweMixUKk/h/xWWbJCqSE0=";
-+  cargoSha256 = "sha256-pfNb5P3IG1fQdhiQE3FGW8s4Rt2YyLxTejuzs3nqZUU=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+   patches = [

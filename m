@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.periodiq: Relax pendulum dependency
-Date: Sat, 13 Apr 2024 23:05:50 +0000
-Message-ID: <300086.c2053789416@nixpkgs.nixlore.dev>
-In-Reply-To: <300086@nixpkgs.nixlore.dev>
-References: <300086@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libarchive
+Date: Sun, 14 Apr 2024 00:39:40 +0000
+Message-ID: <300512.c2053822886@nixpkgs.nixlore.dev>
+In-Reply-To: <300512@nixpkgs.nixlore.dev>
+References: <300512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300086#issuecomment-2053789416
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300512#issuecomment-2053822886
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I use fedora and got the same error (it's my first time trying nix)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3786
+Thanks for the report. The failure you report has a slightly different signature than ~two~ mine in this ticket. 
+
+I'll start reporting them upstream.

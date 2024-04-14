@@ -1,31 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sarif-tools: init at 2.0.0
-Date: Sun, 14 Apr 2024 22:04:42 +0000
-Message-ID: <283208.rc1564949067@nixpkgs.nixlore.dev>
-In-Reply-To: <283208.r1999753915@nixpkgs.nixlore.dev>
-References: <283208@nixpkgs.nixlore.dev> <283208.r1999753915@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 22:05:21 +0000
+Message-ID: <283208.rc1564949322@nixpkgs.nixlore.dev>
+In-Reply-To: <283208.patch.62e48b44c639@nixpkgs.nixlore.dev>
+References: <283208@nixpkgs.nixlore.dev> <283208.patch.62e48b44c639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283208#discussion_r1564949067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283208#discussion_r1564949322
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12877,6 +12877,8 @@ with pkgs;
->  
->    sanjuuni = callPackage ../tools/graphics/sanjuuni { };
->  
-> +  sarif-tools = with python3Packages; toPythonApplication sarif-tools;
+> diff --git a/pkgs/development/python-modules/sarif-tools/default.nix b/pkgs/development/python-modules/sarif-tools/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "test_version"
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "sarif"
+> +  ];
+> +
+> +  meta = with lib; {
 
-write the code below into `pkgs/by-name/sa/sarif-tools/package.nix`:
-
-```nix
-{ python3Packages }:
-
-with python3Packages; 
-toPythonApplication sarif-tools
+```suggestion
+  meta = {
 ```
-
-and delete the lines in all-packages.

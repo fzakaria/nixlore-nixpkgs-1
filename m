@@ -1,20 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cmakeMinimal
-Date: Sun, 14 Apr 2024 14:23:36 +0000
-Message-ID: <304011.c2054078259@nixpkgs.nixlore.dev>
-In-Reply-To: <304011@nixpkgs.nixlore.dev>
-References: <304011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
+Date: Sun, 14 Apr 2024 14:24:04 +0000
+Message-ID: <303758.rc1564749720@nixpkgs.nixlore.dev>
+In-Reply-To: <303758.rc1564502844@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev> <303758.rc1564502844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304011#issuecomment-2054078259
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1564749720
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not related to neovim at all, as visible from the error:
-```
-       For full logs, run 'nix-store -l /nix/store/3i56mpxvwv6cff5gh0dw5g4gj34glvkj-cmake-minimal-3.27.7.drv'
-```
+> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +, libidn2
+> +, graphviz
+> +, icu
+> +, p11-kit
+> +, pcre2
+> +, libxslt
+> +, libtasn1
+> +, postgresql_16
 
-I'd strongly not recommend disabling substitution unless you really want to rebuild the world
+no, prerequisite: * PostgreSQL database >= 9.6

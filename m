@@ -1,57 +1,55 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.7 -> 1.5.0
-Date: Sun, 14 Apr 2024 00:30:08 +0000
-Message-ID: <303928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-vkcapture: 1.4.7 -> 1.5.0
+Date: Sun, 14 Apr 2024 00:30:09 +0000
+Message-ID: <303928.patch.6543ef14b864@nixpkgs.nixlore.dev>
+In-Reply-To: <303928@nixpkgs.nixlore.dev>
+References: <303928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303928/commits/6543ef14b864913fc547e091baba2e0f0c0f900f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Release on GitHub](https://github.com/nowrep/obs-vkcapture/releases/tag/v1.5.0)
-
-[Compare changes on GitHub](https://github.com/nowrep/obs-vkcapture/compare/v1.4.7...v1.5.0)
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/277671
-
-Tested on OpenGL & Vulkan games, working as expected with the patching.
-
-@AtilaSaraiva @PedroHLC @NickCao
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/obs-studio/plugins/obs-vkcapture.nix     | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303928
-base-commit: 1b691969594504eabec53a11a366acf1c75387d1
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+index 08109434a0b7..e059412e17fa 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-vkcapture";
+-  version = "1.4.7";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nowrep";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-/EbavDDeFQys9zu3FAgsAeVVbs1Rrv8YR4949XCHc6s=";
++    hash = "sha256-hYPQ1N4k4eb+bvGWZqaQJ/C8C5Lh8ooZ03raGF5ORgE=";
+   };
+ 
+   cmakeFlags = lib.optionals stdenv.isi686 [
+@@ -51,6 +51,16 @@ stdenv.mkDerivation (finalAttrs: {
+     obs-studio
+   ];
+ 
++  postPatch = ''
++    substituteInPlace src/glinject.c \
++      --replace "libGLX.so.0" "${lib.getLib libGL}/lib/libGLX.so.0" \
++      --replace "libX11.so.6" "${lib.getLib libX11}/lib/libX11.so.6" \
++      --replace "libX11-xcb.so.1" "${lib.getLib libX11}/lib/libX11-xcb.so.1" \
++      --replace "libxcb-dri3.so.0" "${lib.getLib libxcb}/lib/libxcb-dri3.so.0" \
++      --replace "libEGL.so.1" "${lib.getLib libGL}/lib/libEGL.so.1" \
++      --replace "libvulkan.so.1" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
++  '';
++
+   # Support 32bit Vulkan applications by linking in the 32bit Vulkan layer
+   postInstall = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+     ln -s ${obs-vkcapture32}/share/vulkan/implicit_layer.d/obs_vkcapture_32.json \

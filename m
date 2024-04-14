@@ -1,343 +1,214 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] yabai: pkgs/os-specific -> pkgs/by-name
-Date: Sun, 14 Apr 2024 04:14:08 +0000
-Message-ID: <303961.patch.ca634ac85c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] sketchybar: pkgs/os-specific -> pkgs/by-name
+Date: Sun, 14 Apr 2024 04:14:09 +0000
+Message-ID: <303961.patch.a82fad2c539c@nixpkgs.nixlore.dev>
 In-Reply-To: <303961@nixpkgs.nixlore.dev>
 References: <303961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/ca634ac85c25bd5f3d3b7b6557d2f43e287549fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/a82fad2c539cb239065998409ae271020ad02a64
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yabai/package.nix         | 153 ++++++++++++++++++++++
- pkgs/os-specific/darwin/yabai/default.nix | 141 --------------------
- pkgs/top-level/all-packages.nix           |   4 -
- 3 files changed, 153 insertions(+), 145 deletions(-)
- create mode 100644 pkgs/by-name/ya/yabai/package.nix
- delete mode 100644 pkgs/os-specific/darwin/yabai/default.nix
+ pkgs/by-name/sk/sketchybar/package.nix        | 88 +++++++++++++++++++
+ .../os-specific/darwin/sketchybar/default.nix | 77 ----------------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 88 insertions(+), 81 deletions(-)
+ create mode 100644 pkgs/by-name/sk/sketchybar/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/sketchybar/default.nix
 
-diff --git a/pkgs/by-name/ya/yabai/package.nix b/pkgs/by-name/ya/yabai/package.nix
+diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
 new file mode 100644
-index 000000000000..2a0e5e9cea8a
+index 000000000000..37a9849b2830
 --- /dev/null
-+++ b/pkgs/by-name/ya/yabai/package.nix
-@@ -0,0 +1,153 @@
++++ b/pkgs/by-name/sk/sketchybar/package.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
-+  stdenv,
 +  overrideSDK,
-+  fetchFromGitHub,
-+  fetchzip,
-+  installShellFiles,
-+  testers,
-+  writeShellScript,
-+  common-updater-scripts,
-+  curl,
++  stdenv,
 +  darwin,
-+  jq,
-+  xcodebuild,
-+  xxd,
-+  yabai,
++  fetchFromGitHub,
++  testers,
++  nix-update-script,
 +}:
++
 +let
++  inherit (stdenv.hostPlatform) system;
 +  inherit (darwin.apple_sdk_11_0.frameworks)
++    AppKit
 +    Carbon
-+    Cocoa
-+    ScriptingBridge
++    CoreAudio
++    CoreWLAN
++    CoreVideo
++    DisplayServices
++    IOKit
++    MediaRemote
 +    SkyLight
 +    ;
++
++  target =
++    {
++      "aarch64-darwin" = "arm64";
++      "x86_64-darwin" = "x86";
++    }
++    .${system} or (throw "Unsupported system: ${system}");
 +
 +  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
 +in
 +stdenv'.mkDerivation (finalAttrs: {
-+  pname = "yabai";
-+  version = "7.1.0";
++  pname = "sketchybar";
++  version = "2.21.0";
 +
-+  src =
-+    finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+
-+  env = {
-+    # silence service.h error
-+    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
++  src = fetchFromGitHub {
++    owner = "FelixKratz";
++    repo = "SketchyBar";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
 +  };
 +
-+  nativeBuildInputs =
-+    [ installShellFiles ]
-+    ++ lib.optionals stdenv.isx86_64 [
-+      xcodebuild
-+      xxd
-+    ];
-+
-+  buildInputs = lib.optionals stdenv.isx86_64 [
++  buildInputs = [
++    AppKit
 +    Carbon
-+    Cocoa
-+    ScriptingBridge
++    CoreAudio
++    CoreWLAN
++    CoreVideo
++    DisplayServices
++    IOKit
++    MediaRemote
 +    SkyLight
 +  ];
 +
-+  dontConfigure = true;
-+  dontBuild = stdenv.isAarch64;
-+  enableParallelBuilding = true;
++  makeFlags = [ target ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/{bin,share/icons/hicolor/scalable/apps}
-+
-+    cp ./bin/yabai $out/bin/yabai
-+    ${lib.optionalString stdenv.isx86_64 "cp ./assets/icon/icon.svg $out/share/icons/hicolor/scalable/apps/yabai.svg"}
-+    installManPage ./doc/yabai.1
++    mkdir -p $out/bin
++    cp ./bin/sketchybar $out/bin/sketchybar
 +
 +    runHook postInstall
 +  '';
 +
-+  postPatch =
-+    lib.optionalString stdenv.isx86_64 # bash
-+      ''
-+        # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
-+        # Since multilib doesn't work on darwin i dont know of a better way of handling this.
-+        substituteInPlace makefile \
-+        --replace "-arch arm64e" "" \
-+        --replace "-arch arm64" "" \
-+        --replace "clang" "${stdenv.cc.targetPrefix}clang"
-+
-+        # `NSScreen::safeAreaInsets` is only available on macOS 12.0 and above, which frameworks aren't packaged.
-+        # When a lower OS version is detected upstream just returns 0, so we can hardcode that at compile time.
-+        # https://github.com/koekeishiya/yabai/blob/v4.0.2/src/workspace.m#L109
-+        substituteInPlace src/workspace.m \
-+        --replace 'return screen.safeAreaInsets.top;' 'return 0;'
-+      '';
-+
 +  passthru = {
 +    tests.version = testers.testVersion {
-+      package = yabai;
-+      version = "yabai-v${finalAttrs.version}";
++      package = finalAttrs.finalPackage;
++      version = "sketchybar-v${finalAttrs.version}";
 +    };
 +
-+    sources = {
-+      # Unfortunately compiling yabai from source on aarch64-darwin is a bit complicated. We use the precompiled binary instead for now.
-+      # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
-+      "aarch64-darwin" = fetchzip {
-+        url = "https://github.com/koekeishiya/yabai/releases/download/v${finalAttrs.version}/yabai-v${finalAttrs.version}.tar.gz";
-+        hash = "sha256-88Sh2nizAQ0a0cnlnrkhb5x3VjHa372HhjHlmNjGdQ4=";
-+      };
-+      "x86_64-darwin" = fetchFromGitHub {
-+        owner = "koekeishiya";
-+        repo = "yabai";
-+        rev = "v${finalAttrs.version}";
-+        hash = "sha256-5iC1U6tyUYFLjOfnIxCrjCjj2deUZ/rvsJN4jlrr2Tc=";
-+      };
-+    };
-+
-+    updateScript = writeShellScript "update-yabai" ''
-+      set -o errexit
-+      export PATH="${
-+        lib.makeBinPath [
-+          curl
-+          jq
-+          common-updater-scripts
-+        ]
-+      }"
-+      NEW_VERSION=$(curl --silent https://api.github.com/repos/koekeishiya/yabai/releases/latest | jq '.tag_name | ltrimstr("v")' --raw-output)
-+      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
-+          echo "The new version same as the old version."
-+          exit 0
-+      fi
-+      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
-+        update-source-version "yabai" "0" "${lib.fakeHash}" --source-key="sources.$platform"
-+        update-source-version "yabai" "$NEW_VERSION" --source-key="sources.$platform"
-+      done
-+    '';
++    updateScript = nix-update-script { };
 +  };
 +
 +  meta = {
-+    description = "A tiling window manager for macOS based on binary space partitioning";
-+    longDescription = ''
-+      yabai is a window management utility that is designed to work as an extension to the built-in
-+      window manager of macOS. yabai allows you to control your windows, spaces and displays freely
-+      using an intuitive command line interface and optionally set user-defined keyboard shortcuts
-+      using skhd and other third-party software.
-+    '';
-+    homepage = "https://github.com/koekeishiya/yabai";
-+    changelog = "https://github.com/koekeishiya/yabai/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    platforms = builtins.attrNames finalAttrs.passthru.sources;
-+    mainProgram = "yabai";
++    description = "A highly customizable macOS status bar replacement";
++    homepage = "https://github.com/FelixKratz/SketchyBar";
++    license = lib.licenses.gpl3;
++    mainProgram = "sketchybar";
 +    maintainers = with lib.maintainers; [
-+      cmacrae
-+      shardy
-+      ivar
++      azuwis
 +      khaneliman
 +    ];
-+    sourceProvenance =
-+      with lib.sourceTypes;
-+      lib.optionals stdenv.isx86_64 [ fromSource ] ++ lib.optionals stdenv.isAarch64 [ binaryNativeCode ];
++    platforms = lib.platforms.darwin;
 +  };
 +})
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
 deleted file mode 100644
-index 150db493198f..000000000000
---- a/pkgs/os-specific/darwin/yabai/default.nix
+index 0cc820986c08..000000000000
+--- a/pkgs/os-specific/darwin/sketchybar/default.nix
 +++ /dev/null
-@@ -1,141 +0,0 @@
+@@ -1,77 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
--, fetchzip
--, installShellFiles
--, testers
--, writeShellScript
--, common-updater-scripts
--, curl
--, jq
--, xcodebuild
--, xxd
--, yabai
+-, AppKit
 -, Carbon
--, Cocoa
--, ScriptingBridge
+-, CoreAudio
+-, CoreWLAN
+-, CoreVideo
+-, DisplayServices
+-, IOKit
+-, MediaRemote
 -, SkyLight
+-, testers
+-, nix-update-script
 -}:
 -
+-let
+-  inherit (stdenv.hostPlatform) system;
+-  target = {
+-    "aarch64-darwin" = "arm64";
+-    "x86_64-darwin" = "x86";
+-  }.${system} or (throw "Unsupported system: ${system}");
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "yabai";
--  version = "7.1.0";
+-  pname = "sketchybar";
+-  version = "2.21.0";
 -
--  src = finalAttrs.passthru.sources.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--
--  env = {
--    # silence service.h error
--    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+-  src = fetchFromGitHub {
+-    owner = "FelixKratz";
+-    repo = "SketchyBar";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
 -  };
 -
--  nativeBuildInputs = [
--    installShellFiles
--  ]
--  ++ lib.optionals stdenv.isx86_64 [
--    xcodebuild
--    xxd
--  ];
--
--  buildInputs = [ ] ++ lib.optionals stdenv.isx86_64 [
+-  buildInputs = [
+-    AppKit
 -    Carbon
--    Cocoa
--    ScriptingBridge
+-    CoreAudio
+-    CoreWLAN
+-    CoreVideo
+-    DisplayServices
+-    IOKit
+-    MediaRemote
 -    SkyLight
 -  ];
 -
--  dontConfigure = true;
--  dontBuild = stdenv.isAarch64;
--  enableParallelBuilding = true;
+-  makeFlags = [
+-    target
+-  ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/{bin,share/icons/hicolor/scalable/apps}
--
--    cp ./bin/yabai $out/bin/yabai
--    ${lib.optionalString stdenv.isx86_64 "cp ./assets/icon/icon.svg $out/share/icons/hicolor/scalable/apps/yabai.svg"}
--    installManPage ./doc/yabai.1
+-    mkdir -p $out/bin
+-    cp ./bin/sketchybar $out/bin/sketchybar
 -
 -    runHook postInstall
 -  '';
 -
--  postPatch = lib.optionalString stdenv.isx86_64 /* bash */ ''
--    # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
--    # Since multilib doesnt work on darwin i dont know of a better way of handling this.
--    substituteInPlace makefile \
--    --replace "-arch arm64e" "" \
--    --replace "-arch arm64" "" \
--    --replace "clang" "${stdenv.cc.targetPrefix}clang"
--
--    # `NSScreen::safeAreaInsets` is only available on macOS 12.0 and above, which frameworks arent packaged.
--    # When a lower OS version is detected upstream just returns 0, so we can hardcode that at compiletime.
--    # https://github.com/koekeishiya/yabai/blob/v4.0.2/src/workspace.m#L109
--    substituteInPlace src/workspace.m \
--    --replace 'return screen.safeAreaInsets.top;' 'return 0;'
--  '';
--
 -  passthru = {
 -    tests.version = testers.testVersion {
--      package = yabai;
--      version = "yabai-v${finalAttrs.version}";
+-      package = finalAttrs.finalPackage;
+-      version = "sketchybar-v${finalAttrs.version}";
 -    };
 -
--    sources = {
--      # Unfortunately compiling yabai from source on aarch64-darwin is a bit complicated. We use the precompiled binary instead for now.
--      # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
--      "aarch64-darwin" = fetchzip {
--        url = "https://github.com/koekeishiya/yabai/releases/download/v${finalAttrs.version}/yabai-v${finalAttrs.version}.tar.gz";
--        hash = "sha256-88Sh2nizAQ0a0cnlnrkhb5x3VjHa372HhjHlmNjGdQ4=";
--      };
--      "x86_64-darwin" = fetchFromGitHub
--        {
--          owner = "koekeishiya";
--          repo = "yabai";
--          rev = "v${finalAttrs.version}";
--          hash = "sha256-5iC1U6tyUYFLjOfnIxCrjCjj2deUZ/rvsJN4jlrr2Tc=";
--        };
--    };
--
--    updateScript = writeShellScript "update-yabai" ''
--      set -o errexit
--      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts ]}"
--      NEW_VERSION=$(curl --silent https://api.github.com/repos/koekeishiya/yabai/releases/latest | jq '.tag_name | ltrimstr("v")' --raw-output)
--      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
--          echo "The new version same as the old version."
--          exit 0
--      fi
--      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
--        update-source-version "yabai" "0" "${lib.fakeHash}" --source-key="sources.$platform"
--        update-source-version "yabai" "$NEW_VERSION" --source-key="sources.$platform"
--      done
--    '';
+-    updateScript = nix-update-script { };
 -  };
 -
 -  meta = {
--    description = "A tiling window manager for macOS based on binary space partitioning";
--    longDescription = ''
--      yabai is a window management utility that is designed to work as an extension to the built-in
--      window manager of macOS. yabai allows you to control your windows, spaces and displays freely
--      using an intuitive command line interface and optionally set user-defined keyboard shortcuts
--      using skhd and other third-party software.
--    '';
--    homepage = "https://github.com/koekeishiya/yabai";
--    changelog = "https://github.com/koekeishiya/yabai/blob/v${finalAttrs.version}/CHANGELOG.md";
--    license = lib.licenses.mit;
--    platforms = builtins.attrNames finalAttrs.passthru.sources;
--    mainProgram = "yabai";
--    maintainers = with lib.maintainers; [
--      cmacrae
--      shardy
--      ivar
--      khaneliman
--    ];
--    sourceProvenance = with lib.sourceTypes; [ ]
--      ++ lib.optionals stdenv.isx86_64 [
--      fromSource
--    ] ++ lib.optionals stdenv.isAarch64 [
--      binaryNativeCode
--    ];
+-    description = "A highly customizable macOS status bar replacement";
+-    homepage = "https://github.com/FelixKratz/SketchyBar";
+-    license = lib.licenses.gpl3;
+-    mainProgram = "sketchybar";
+-    maintainers = with lib.maintainers; [ azuwis khaneliman ];
+-    platforms = lib.platforms.darwin;
 -  };
 -})
--
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 896dcc122daf..d2ff9d9addab 100644
+index d2ff9d9addab..aa929c5976ae 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -40729,10 +40729,6 @@ with pkgs;
+@@ -13089,10 +13089,6 @@ with pkgs;
  
-   xzoom = callPackage ../tools/X11/xzoom { };
+   sixpair = callPackage ../tools/misc/sixpair { };
  
--  yabai = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/yabai {
--    inherit (darwin.apple_sdk_11_0.frameworks) SkyLight Cocoa Carbon ScriptingBridge;
+-  sketchybar = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/sketchybar {
+-    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Carbon CoreAudio CoreWLAN CoreVideo DisplayServices IOKit MediaRemote SkyLight;
 -  };
 -
-   yacreader = libsForQt5.callPackage ../applications/graphics/yacreader { };
+   skippy-xd = callPackage ../tools/X11/skippy-xd { };
  
-   yadm = callPackage ../applications/version-management/yadm { };
+   sks = callPackage ../servers/sks {

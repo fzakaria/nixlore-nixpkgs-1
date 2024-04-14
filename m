@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xiasl: init at 1.1.67
-Date: Sun, 14 Apr 2024 06:43:54 +0000
-Message-ID: <302104.rc1564508902@nixpkgs.nixlore.dev>
-In-Reply-To: <302104.rc1563958490@nixpkgs.nixlore.dev>
-References: <302104@nixpkgs.nixlore.dev> <302104.rc1563958490@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 06:44:43 +0000
+Message-ID: <302104.rc1564509246@nixpkgs.nixlore.dev>
+In-Reply-To: <302104.rc1563954584@nixpkgs.nixlore.dev>
+References: <302104@nixpkgs.nixlore.dev> <302104.rc1563954584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302104#discussion_r1564508902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302104#discussion_r1564509246
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/xi/xiasl/package.nix b/pkgs/by-name/xi/xiasl/package.nix
 > @@ -0,0 +1,76 @@
 > [...]
-> +  '';
+> +      categories = [ "Development" "IDE" ];
+> +    })
+> +  ];
 > +
-> +  postInstall = ''
-> +    install -Dm644 icon.png "$out/share/pixmaps/xiasl.png"
-> +  '';
-> +
-> +  preFixup = ''
-> +    patchelf --add-rpath '${lib.makeLibraryPath [ libsForQt5.qscintilla ]}' "$out/bin/Xiasl"
+> +  meta = {
+> +    description = "A cross-platform DSDT & SSDT IDE";
+> +    homepage = "https://github.com/ic005k/Xiasl";
+> +    downloadPage = "${finalAttrs.meta.homepage}/releases";
 
-> autoPatchelfHook could let future mistakes slip through unnoticed.
-
-But how? `runtimeDependencies` are always added in the same way you used.
+Useless, making it unable to click or copy, and lower the evaluation speed (only with `finalAttrs`)

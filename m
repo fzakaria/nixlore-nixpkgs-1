@@ -1,27 +1,24 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 4d-minesweeper: Init at 2.0
-Date: Sat, 13 Apr 2024 23:59:25 +0000
-Message-ID: <303710.rc1564331031@nixpkgs.nixlore.dev>
-In-Reply-To: <303710.rc1564267891@nixpkgs.nixlore.dev>
-References: <303710@nixpkgs.nixlore.dev> <303710.rc1564267891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ollama: 0.1.30 -> 0.1.31
+Date: Sun, 14 Apr 2024 00:00:04 +0000
+Message-ID: <303708.rc1564331308@nixpkgs.nixlore.dev>
+In-Reply-To: <303708.rc1563853749@nixpkgs.nixlore.dev>
+References: <303708@nixpkgs.nixlore.dev> <303708.rc1563853749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303710#discussion_r1564331031
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303708#discussion_r1564331308
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  dontStrip = true;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/gapophustu/4D-Minesweeper";
-> +    description = "A 4D Minesweeper game written in Godot";
-> +    license = licenses.mpl20;
-> +    platforms   = platforms.linux;
-> +    maintainers = with maintainers; [ nayala ];
+> diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
+> @@ -55,13 +56,20 @@ let
+>    };
+>  
+>  
+> -  validAccel = lib.assertOneOf "ollama.acceleration" acceleration [ null "rocm" "cuda" ];
+> -
+> +  validateAccel = lib.assertOneOf "ollama.acceleration" acceleration [ null "rocm" "cuda" ];
 
-No problem, and please mark thread as resolved.
+Thank you; I was unaware of nix's `assert` language feature.

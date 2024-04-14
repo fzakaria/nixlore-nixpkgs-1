@@ -1,30 +1,17 @@
-From: "spitulax" <spitulax@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] brave: fix overriding and update 1.64.116 -> 1.64.122
-Date: Sun, 14 Apr 2024 06:42:45 +0000
-Message-ID: <303570.c2053933720@nixpkgs.nixlore.dev>
-In-Reply-To: <303570@nixpkgs.nixlore.dev>
-References: <303570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castero: init at 0.9.5
+Date: Sun, 14 Apr 2024 06:49:28 +0000
+Message-ID: <303771.c2053935318@nixpkgs.nixlore.dev>
+In-Reply-To: <303771@nixpkgs.nixlore.dev>
+References: <303771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303570#issuecomment-2053933720
-X-GitHub-Login: spitulax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303771#issuecomment-2053935318
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, sorry to butt in, but how should something like `commandLineArgs` be applied after this change? Before I had:
-> ```nix
->   brave = (pkgs.brave.override {
->     commandLineArgs = [ "--force-device-scale-factor=1.5" ];
->   });
-> ```
-> but now this fails to build. Sorry for the noobie question!
-> 
-> EDIT: Something like the following will build, but not apply the actual options:
-> ```nix
->   brave = (pkgs.brave.overrideAttrs (oldAttrs: {
->     commandLineArgs = [ "--force-device-scale-factor=1.5" ];
->   }));
-> ```
+> I think the package should use the [category hierarchy](https://github.com/NixOS/nixpkgs/blob/cc109e13b23202805a3420bf72ba3f8db4fb999f/pkgs/README.md#category-hierarchy), right? This way the `with python3.pkgs; [ ... ]` expressions wouldn't be necessary...
 
-That is the problem this PR should fix, but this PR has not been merged to nixpkgs-unstable and nixos-unstable as seen in https://nixpk.gs/pr-tracker.html?pr=303570. If you're using those branches you might want to override brave with the package from the master branch until this gets merged to the other branches.
+this is only necessary for python modules, for applications `by-name` hierarchy is fine

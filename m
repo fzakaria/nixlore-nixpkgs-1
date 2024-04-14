@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dialect lacks TLS support, cannot translate
-Date: Fri, 08 Mar 2024 09:55:33 +0000
-Message-ID: <285091.closed.1709891733@nixpkgs.nixlore.dev>
-In-Reply-To: <285091@nixpkgs.nixlore.dev>
-References: <285091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16.llvm: actually enable libLLVMGold.so
+Date: Sun, 14 Apr 2024 17:25:29 +0000
+Message-ID: <285116.c2054127610@nixpkgs.nixlore.dev>
+In-Reply-To: <285116@nixpkgs.nixlore.dev>
+References: <285116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285091
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285116#issuecomment-2054127610
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR needs attention now that everything is commonified.

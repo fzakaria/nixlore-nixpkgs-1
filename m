@@ -1,17 +1,27 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.Agda: Split outputs to reduce closure size
-Date: Sat, 13 Apr 2024 23:22:40 +0000
-Message-ID: <302351.c2053794693@nixpkgs.nixlore.dev>
-In-Reply-To: <302351@nixpkgs.nixlore.dev>
-References: <302351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiasl: init at 1.1.67
+Date: Sun, 14 Apr 2024 00:55:51 +0000
+Message-ID: <302104.rc1564354554@nixpkgs.nixlore.dev>
+In-Reply-To: <302104.rc1563954584@nixpkgs.nixlore.dev>
+References: <302104@nixpkgs.nixlore.dev> <302104.rc1563954584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302351#issuecomment-2053794693
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302104#discussion_r1564354554
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now tested this with my workflow -- everything works as it should. (I'm using the agda-mode for Emacs, however I'm not using emacsPackages.agda-mode.) Thank you for your work! Unfortunately I cannot comment on your question regading `outputsToInstall`.
+> diff --git a/pkgs/by-name/xi/xiasl/package.nix b/pkgs/by-name/xi/xiasl/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      categories = [ "Development" "IDE" ];
+> +    })
+> +  ];
+> +
+> +  meta = {
+> +    description = "A cross-platform DSDT & SSDT IDE";
+> +    homepage = "https://github.com/ic005k/Xiasl";
+> +    downloadPage = "${finalAttrs.meta.homepage}/releases";
 
-I propose to handle the issue of unconditional dependency on GHC at some later point and don't hold off this pull request just for that reaon.
+Why this change?

@@ -1,15 +1,19 @@
-From: "bonsairobo" <bonsairobo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ktx-tools: init at 4.3.2
-Date: Sat, 13 Apr 2024 20:32:47 +0000
-Message-ID: <267009.c2053755046@nixpkgs.nixlore.dev>
+Date: Sun, 14 Apr 2024 06:24:24 +0000
+Message-ID: <267009.r1999478524@nixpkgs.nixlore.dev>
 In-Reply-To: <267009@nixpkgs.nixlore.dev>
 References: <267009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#issuecomment-2053755046
-X-GitHub-Login: bonsairobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#pullrequestreview-1999478524
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgraded the package to 4.3.2, build seems to work for me. Also reformatted with `nixfmt`.
+Approved.
+
+Tested
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

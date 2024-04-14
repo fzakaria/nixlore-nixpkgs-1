@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common llvm
-Date: Sun, 14 Apr 2024 02:58:10 +0000
-Message-ID: <303521.c2053872138@nixpkgs.nixlore.dev>
-In-Reply-To: <303521@nixpkgs.nixlore.dev>
-References: <303521@nixpkgs.nixlore.dev>
+Subject: Re: Discord fails to start
+Date: Sun, 14 Apr 2024 04:00:44 +0000
+Message-ID: <303157.c2053890232@nixpkgs.nixlore.dev>
+In-Reply-To: <303157@nixpkgs.nixlore.dev>
+References: <303157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303521#issuecomment-2053872138
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303157#issuecomment-2053890232
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the merge conflict
+Try nuking (or less destructively, renaming) `.config/{discord,discordptb,discordcanary}` so it generates the directory from scratch, and see if it still does it. Discord keeps a frustratingly large amount of state,

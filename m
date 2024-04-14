@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] local-ai: 2.12.3 -> 2.12.4
-Date: Sun, 14 Apr 2024 15:25:52 +0000
-Message-ID: <304054.patch.7d1cfb83bbbb@nixpkgs.nixlore.dev>
-In-Reply-To: <304054@nixpkgs.nixlore.dev>
-References: <304054@nixpkgs.nixlore.dev>
+Subject: Package request: sonic3air
+Date: Sun, 14 Apr 2024 15:26:28 +0000
+Message-ID: <304055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304054/commits/7d1cfb83bbbb94ce5c14df9737dd29ed5cacdba3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304055
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/local-ai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index 7142a529b486..f597097dc8e3 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -371,12 +371,12 @@ let
-       stdenv;
- 
-   pname = "local-ai";
--  version = "2.12.3";
-+  version = "2.12.4";
-   src = fetchFromGitHub {
-     owner = "go-skynet";
-     repo = "LocalAI";
-     rev = "v${version}";
--    hash = "sha256-/Q0t5OozpgqmjUOYHvVAj1k7VnIixfOS8gNAguuu6p0=";
-+    hash = "sha256-piu2B6u4ZfxiOd9SXrE7jiiiwL2SM8EqXo2s5qeKRl0=";
-   };
- 
-   self = buildGoModule.override { stdenv = effectiveStdenv; } {
+A fan-made widescreen remaster of Sonic 3 & Knuckles.
+
+**Metadata**
+
+* homepage URL: https://sonic3air.org/
+* source URL: https://github.com/Eukaryot/sonic3air
+* license: GPLv3
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304055

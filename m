@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cakelisp: 0.3.0-unstable-2024-04-01 -> 0.3.0-unstable-2024-04-18
-Date: Sun, 14 Apr 2024 03:26:38 +0000
-Message-ID: <303959.patch.23e8ad4cee19@nixpkgs.nixlore.dev>
-In-Reply-To: <303959@nixpkgs.nixlore.dev>
-References: <303959@nixpkgs.nixlore.dev>
+Subject: Netbird not using the wireguard kernel module
+Date: Sun, 14 Apr 2024 04:03:04 +0000
+Message-ID: <303960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303959/commits/23e8ad4cee19b21dad3f29944ad8186897f8ff25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303960
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cakelisp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+With `netbird status`
+```
+[...]
+Interface type: Userspace
+[...]
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set NixOS configuration with `security.lockKernelModules = true;`
+2. Enable the netbird module `services.netbird.enable = true;`
+3. Netbird will be using userspace bind - System log for `netbird.service` shows `INFO iface/tun_usp_linux.go:33: using userspace bind mode`
 
-diff --git a/pkgs/development/compilers/cakelisp/default.nix b/pkgs/development/compilers/cakelisp/default.nix
-index 1dffc52f7576..c71f2dd48e21 100644
---- a/pkgs/development/compilers/cakelisp/default.nix
-+++ b/pkgs/development/compilers/cakelisp/default.nix
-@@ -3,12 +3,12 @@
- stdenv.mkDerivation {
-   pname = "cakelisp";
-   # using unstable as it's the only version that builds against gcc-13
--  version = "0.3.0-unstable-2024-04-01";
-+  version = "0.3.0-unstable-2024-04-18";
- 
-   src = fetchgit {
-     url = "https://macoy.me/code/macoy/cakelisp";
--    rev = "7f09a08623f4141d3c2940bca3e8ea646a7049cc";
--    hash = "sha256-5ey2j38bhoRADMFcTGcUiOHE/UlU2mPGqzfv7dEk6oQ=";
-+    rev = "115ab436056602b7f3a1ca30be40edbfcc88299d";
-+    hash = "sha256-rgBtT24aopXLTeDffjXGvJ3RgT+QLlr50Ju9a6ccyzc=";
-   };
- 
-   buildInputs = [ gcc ];
+### Expected behavior
+The wireguard kernel module to be imported.
+
+### Additional context
+Typically, on a machine without the kernel modules locked, netbird will attempt to import the wireguard module (https://github.com/netbirdio/netbird/blob/v0.27.1/iface/module_linux.go#L87). However, since the ability to load kernel modules is locked, netbird can't import the module, and it uses the userspace implementation for wireguard.
+
+This caused many issues on my end, with strange problems with the network, like packets being lost when I try to iperf to a userspace netbird client.
+
+I suggest adding `boot.kernelModules = [ "wireguard" "tun" ]`, as netbird tries in https://github.com/netbirdio/netbird/blob/v0.27.1/iface/module_linux.go
+
+### Notify maintainers
+
+@misuzu
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[hubble@enterprise-asus-lcluster:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.20240410.b2cf36f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/bwibdavbf6p8lci025h3qmln6laq5x82-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303960

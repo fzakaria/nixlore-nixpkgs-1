@@ -1,368 +1,469 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] fastfetch: pkgs/tools/misc -> pkgs/by-name
-Date: Sun, 14 Apr 2024 04:14:03 +0000
-Message-ID: <303961.patch.bb738faa7899@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] waybar: pkgs/applications/misc -> pkgs/by-name
+Date: Sun, 14 Apr 2024 04:14:04 +0000
+Message-ID: <303961.patch.a42b69627e6a@nixpkgs.nixlore.dev>
 In-Reply-To: <303961@nixpkgs.nixlore.dev>
 References: <303961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/bb738faa78990ed45202fbc70074b46b5722ee9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303961/commits/a42b69627e6aa6f1dc070d66bbf79cfca87e7450
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fastfetch/package.nix | 161 ++++++++++++++++++++++++++
- pkgs/tools/misc/fastfetch/default.nix | 158 -------------------------
- pkgs/top-level/all-packages.nix       |   4 -
- 3 files changed, 161 insertions(+), 162 deletions(-)
- create mode 100644 pkgs/by-name/fa/fastfetch/package.nix
- delete mode 100644 pkgs/tools/misc/fastfetch/default.nix
+ pkgs/applications/misc/waybar/default.nix | 211 ----------------------
+ pkgs/by-name/wa/waybar/package.nix        | 211 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 211 insertions(+), 213 deletions(-)
+ delete mode 100644 pkgs/applications/misc/waybar/default.nix
+ create mode 100644 pkgs/by-name/wa/waybar/package.nix
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-new file mode 100644
-index 000000000000..3524b3db3231
---- /dev/null
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -0,0 +1,161 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, chafa
-+, cmake
-+, darwin
-+, dbus
-+, dconf
-+, ddcutil
-+, glib
-+, hwdata
-+, imagemagick_light
-+, libXrandr
-+, libglvnd
-+, libpulseaudio
-+, libselinux
-+, libsepol
-+, libxcb
-+, makeBinaryWrapper
-+, networkmanager
-+, nix-update-script
-+, ocl-icd
-+, opencl-headers
-+, overrideSDK
-+, pcre
-+, pcre2
-+, pkg-config
-+, python3
-+, rpm
-+, sqlite
-+, testers
-+, util-linux
-+, vulkan-loader
-+, wayland
-+, xfce
-+, xorg
-+, yyjson
-+, zlib
-+, rpmSupport ? false
-+, vulkanSupport ? true
-+, waylandSupport ? true
-+, x11Support ? true
-+}:
-+let
-+  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-+in
-+stdenv'.mkDerivation (finalAttrs: {
-+  pname = "fastfetch";
-+  version = "2.9.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "fastfetch-cli";
-+    repo = "fastfetch";
-+    rev = finalAttrs.version;
-+    hash = "sha256-SEt/qw8ixlgRY2+fqyCmhqzLVoAw/BMl//JqQxbuB0s=";
-+  };
-+
-+  outputs = [ "out" "man" ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeBinaryWrapper
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    chafa
-+    imagemagick_light
-+    pcre
-+    pcre2
-+    sqlite
-+    yyjson
-+  ] ++ lib.optionals stdenv.isLinux [
-+    dbus
-+    dconf
-+    ddcutil
-+    glib
-+    hwdata
-+    libpulseaudio
-+    libselinux
-+    libsepol
-+    networkmanager
-+    ocl-icd
-+    opencl-headers
-+    util-linux
-+    zlib
-+  ] ++ lib.optionals rpmSupport [
-+    rpm
-+  ] ++ lib.optionals vulkanSupport [
-+    vulkan-loader
-+  ] ++ lib.optionals waylandSupport [
-+    wayland
-+  ] ++ lib.optionals x11Support [
-+    libXrandr
-+    libglvnd
-+    libxcb
-+    xorg.libXau
-+    xorg.libXdmcp
-+    xorg.libXext
-+  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [
-+    xfce.xfconf
-+  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-+    Apple80211
-+    AppKit
-+    AVFoundation
-+    Cocoa
-+    CoreDisplay
-+    CoreVideo
-+    CoreWLAN
-+    DisplayServices
-+    IOBluetooth
-+    MediaRemote
-+    OpenCL
-+    SystemConfiguration
-+    darwin.moltenvk
-+  ]);
-+
-+  cmakeFlags = [
-+    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
-+    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
-+    (lib.cmakeBool "ENABLE_DRM" false)
-+    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
-+    (lib.cmakeBool "ENABLE_OSMESA" false)
-+    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
-+    (lib.cmakeBool "ENABLE_GLX" x11Support)
-+    (lib.cmakeBool "ENABLE_RPM" rpmSupport)
-+    (lib.cmakeBool "ENABLE_VULKAN" x11Support)
-+    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
-+    (lib.cmakeBool "ENABLE_X11" x11Support)
-+    (lib.cmakeBool "ENABLE_XCB" x11Support)
-+    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
-+    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
-+    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/fastfetch \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
-+    wrapProgram $out/bin/flashfetch \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "fastfetch -v | cut -d '(' -f 1";
-+      version = "fastfetch ${finalAttrs.version}";
-+    };
-+  };
-+
-+  meta = {
-+    description = "Like neofetch, but much faster because written in C";
-+    homepage = "https://github.com/fastfetch-cli/fastfetch";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gerg-l khaneliman federicoschonborn ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "fastfetch";
-+  };
-+})
-diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
 deleted file mode 100644
-index 27da89ceb31a..000000000000
---- a/pkgs/tools/misc/fastfetch/default.nix
+index d4122e6571d9..000000000000
+--- a/pkgs/applications/misc/waybar/default.nix
 +++ /dev/null
-@@ -1,158 +0,0 @@
+@@ -1,211 +0,0 @@
 -{ lib
 -, stdenv
+-, bash
 -, fetchFromGitHub
--, chafa
--, cmake
--, darwin
--, dbus
--, dconf
--, ddcutil
+-, fetchFromGitLab
+-, SDL2
+-, alsa-lib
+-, catch2_3
+-, fftw
 -, glib
--, hwdata
--, imagemagick_light
--, libXrandr
--, libglvnd
+-, gobject-introspection
+-, gtk-layer-shell
+-, gtkmm3
+-, howard-hinnant-date
+-, hyprland
+-, iniparser
+-, jsoncpp
+-, libdbusmenu-gtk3
+-, libevdev
+-, libinotify-kqueue
+-, libinput
+-, libjack2
+-, libmpdclient
+-, libnl
 -, libpulseaudio
--, libselinux
--, libsepol
--, libxcb
--, makeBinaryWrapper
--, networkmanager
--, nix-update-script
--, ocl-icd
--, opencl-headers
--, pcre
--, pcre2
+-, libsigcxx
+-, libxkbcommon
+-, meson
+-, ncurses
+-, ninja
+-, pipewire
 -, pkg-config
+-, playerctl
+-, portaudio
 -, python3
--, rpm
--, sqlite
--, testers
--, util-linux
--, vulkan-loader
+-, scdoc
+-, sndio
+-, spdlog
+-, sway
+-, udev
+-, upower
 -, wayland
--, xfce
--, xorg
--, yyjson
--, zlib
--, rpmSupport ? false
--, vulkanSupport ? true
--, waylandSupport ? true
--, x11Support ? true
+-, wireplumber
+-, wrapGAppsHook
+-
+-, cavaSupport ? true
+-, evdevSupport ? true
+-, experimentalPatches ? true
+-, hyprlandSupport ? true
+-, inputSupport ? true
+-, jackSupport ? true
+-, mpdSupport ? true
+-, mprisSupport ? stdenv.isLinux
+-, nlSupport ? true
+-, pipewireSupport ? true
+-, pulseSupport ? true
+-, rfkillSupport ? true
+-, runTests ? true
+-, sndioSupport ? true
+-, swaySupport ? true
+-, traySupport ? true
+-, udevSupport ? true
+-, upowerSupport ? true
+-, wireplumberSupport ? true
+-, withMediaPlayer ? mprisSupport && false
+-, nix-update-script
 -}:
 -
+-let
+-  # Derived from subprojects/cava.wrap
+-  libcava.src = fetchFromGitHub {
+-    owner = "LukashonakV";
+-    repo = "cava";
+-    rev = "0.10.1";
+-    hash = "sha256-iIYKvpOWafPJB5XhDOSIW9Mb4I3A4pcgIIPQdQYEqUw=";
+-  };
+-
+-  wireplumber_0_4 = wireplumber.overrideAttrs (attrs: rec {
+-    version = "0.4.17";
+-    src = fetchFromGitLab {
+-      domain = "gitlab.freedesktop.org";
+-      owner = "pipewire";
+-      repo = "wireplumber";
+-      rev = version;
+-      hash = "sha256-vhpQT67+849WV1SFthQdUeFnYe/okudTQJoL3y+wXwI=";
+-    };
+-  });
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "fastfetch";
--  version = "2.9.2";
+-  pname = "waybar";
+-  version = "0.10.0";
 -
 -  src = fetchFromGitHub {
--    owner = "fastfetch-cli";
--    repo = "fastfetch";
+-    owner = "Alexays";
+-    repo = "Waybar";
 -    rev = finalAttrs.version;
--    hash = "sha256-SEt/qw8ixlgRY2+fqyCmhqzLVoAw/BMl//JqQxbuB0s=";
+-    hash = "sha256-p1VRrKT2kTDy48gDXPMHlLbfcokAOFeTZXGzTeO1SAE=";
 -  };
 -
--  outputs = [ "out" "man" ];
--
--  nativeBuildInputs = [
--    cmake
--    makeBinaryWrapper
--    pkg-config
--    python3
--  ];
--
--  buildInputs = [
--    chafa
--    imagemagick_light
--    pcre
--    pcre2
--    sqlite
--    yyjson
--  ] ++ lib.optionals stdenv.isLinux [
--    dbus
--    dconf
--    ddcutil
--    glib
--    hwdata
--    libpulseaudio
--    libselinux
--    libsepol
--    networkmanager
--    ocl-icd
--    opencl-headers
--    util-linux
--    zlib
--  ] ++ lib.optionals rpmSupport [
--    rpm
--  ] ++ lib.optionals vulkanSupport [
--    vulkan-loader
--  ] ++ lib.optionals waylandSupport [
--    wayland
--  ] ++ lib.optionals x11Support [
--    libXrandr
--    libglvnd
--    libxcb
--    xorg.libXau
--    xorg.libXdmcp
--    xorg.libXext
--  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [
--    xfce.xfconf
--  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
--    Apple80211
--    AppKit
--    AVFoundation
--    Cocoa
--    CoreDisplay
--    CoreVideo
--    CoreWLAN
--    DisplayServices
--    IOBluetooth
--    MediaRemote
--    OpenCL
--    SystemConfiguration
--    darwin.moltenvk
--  ]);
--
--  cmakeFlags = [
--    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
--    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
--    (lib.cmakeBool "ENABLE_DRM" false)
--    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
--    (lib.cmakeBool "ENABLE_OSMESA" false)
--    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
--    (lib.cmakeBool "ENABLE_GLX" x11Support)
--    (lib.cmakeBool "ENABLE_RPM" rpmSupport)
--    (lib.cmakeBool "ENABLE_VULKAN" x11Support)
--    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
--    (lib.cmakeBool "ENABLE_X11" x11Support)
--    (lib.cmakeBool "ENABLE_XCB" x11Support)
--    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
--    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
--    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
--  ];
--
--  postInstall = ''
--    wrapProgram $out/bin/fastfetch \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
--    wrapProgram $out/bin/flashfetch \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
+-  postUnpack = lib.optional cavaSupport ''
+-    pushd "$sourceRoot"
+-    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.10.1
+-    patchShebangs .
+-    popd
 -  '';
 -
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      command = "fastfetch -v | cut -d '(' -f 1";
--      version = "fastfetch ${finalAttrs.version}";
--    };
--  };
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    scdoc
+-    wrapGAppsHook
+-  ] ++ lib.optional withMediaPlayer gobject-introspection;
+-
+-  propagatedBuildInputs = lib.optionals withMediaPlayer [
+-    glib
+-    playerctl
+-    python3.pkgs.pygobject3
+-  ];
+-
+-  strictDeps = false;
+-
+-  buildInputs = [
+-    gtk-layer-shell
+-    gtkmm3
+-    howard-hinnant-date
+-    jsoncpp
+-    libsigcxx
+-    libxkbcommon
+-    spdlog
+-    wayland
+-  ]
+-  ++ lib.optionals cavaSupport [
+-    SDL2
+-    alsa-lib
+-    fftw
+-    iniparser
+-    ncurses
+-    portaudio
+-  ]
+-  ++ lib.optional evdevSupport libevdev
+-  ++ lib.optional hyprlandSupport hyprland
+-  ++ lib.optional inputSupport libinput
+-  ++ lib.optional jackSupport libjack2
+-  ++ lib.optional mpdSupport libmpdclient
+-  ++ lib.optional mprisSupport playerctl
+-  ++ lib.optional nlSupport libnl
+-  ++ lib.optional pulseSupport libpulseaudio
+-  ++ lib.optional sndioSupport sndio
+-  ++ lib.optional swaySupport sway
+-  ++ lib.optional traySupport libdbusmenu-gtk3
+-  ++ lib.optional udevSupport udev
+-  ++ lib.optional upowerSupport upower
+-  ++ lib.optional wireplumberSupport wireplumber_0_4
+-  ++ lib.optional (cavaSupport || pipewireSupport) pipewire
+-  ++ lib.optional (!stdenv.isLinux) libinotify-kqueue;
+-
+-  nativeCheckInputs = [ catch2_3 ];
+-  doCheck = runTests;
+-
+-  mesonFlags = (lib.mapAttrsToList lib.mesonEnable {
+-    "cava" = cavaSupport;
+-    "dbusmenu-gtk" = traySupport;
+-    "jack" = jackSupport;
+-    "libinput" = inputSupport;
+-    "libnl" = nlSupport;
+-    "libudev" = udevSupport;
+-    "man-pages" = true;
+-    "mpd" = mpdSupport;
+-    "mpris" = mprisSupport;
+-    "pipewire" = pipewireSupport;
+-    "pulseaudio" = pulseSupport;
+-    "rfkill" = rfkillSupport;
+-    "sndio" = sndioSupport;
+-    "systemd" = false;
+-    "tests" = runTests;
+-    "upower_glib" = upowerSupport;
+-    "wireplumber" = wireplumberSupport;
+-  }) ++ lib.optional experimentalPatches (lib.mesonBool "experimental" true);
+-
+-  postPatch = ''
+-    substituteInPlace include/util/command.hpp \
+-      --replace-fail /bin/sh ${lib.getExe' bash "sh"}
+-  '';
+-
+-  preFixup = lib.optionalString withMediaPlayer ''
+-    cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
+-
+-    wrapProgram $out/bin/waybar-mediaplayer.py \
+-      --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Like neofetch, but much faster because written in C";
--    homepage = "https://github.com/fastfetch-cli/fastfetch";
+-    homepage = "https://github.com/alexays/waybar";
+-    description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+-    changelog = "https://github.com/alexays/waybar/releases/tag/${finalAttrs.version}";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ gerg-l khaneliman federicoschonborn ];
--    platforms = lib.platforms.all;
--    mainProgram = "fastfetch";
+-    mainProgram = "waybar";
+-    maintainers = with lib.maintainers; [
+-      FlorianFranzen
+-      lovesegfault
+-      minijackson
+-      rodrgz
+-      synthetica
+-      khaneliman
+-    ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
+diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+new file mode 100644
+index 000000000000..d4122e6571d9
+--- /dev/null
++++ b/pkgs/by-name/wa/waybar/package.nix
+@@ -0,0 +1,211 @@
++{ lib
++, stdenv
++, bash
++, fetchFromGitHub
++, fetchFromGitLab
++, SDL2
++, alsa-lib
++, catch2_3
++, fftw
++, glib
++, gobject-introspection
++, gtk-layer-shell
++, gtkmm3
++, howard-hinnant-date
++, hyprland
++, iniparser
++, jsoncpp
++, libdbusmenu-gtk3
++, libevdev
++, libinotify-kqueue
++, libinput
++, libjack2
++, libmpdclient
++, libnl
++, libpulseaudio
++, libsigcxx
++, libxkbcommon
++, meson
++, ncurses
++, ninja
++, pipewire
++, pkg-config
++, playerctl
++, portaudio
++, python3
++, scdoc
++, sndio
++, spdlog
++, sway
++, udev
++, upower
++, wayland
++, wireplumber
++, wrapGAppsHook
++
++, cavaSupport ? true
++, evdevSupport ? true
++, experimentalPatches ? true
++, hyprlandSupport ? true
++, inputSupport ? true
++, jackSupport ? true
++, mpdSupport ? true
++, mprisSupport ? stdenv.isLinux
++, nlSupport ? true
++, pipewireSupport ? true
++, pulseSupport ? true
++, rfkillSupport ? true
++, runTests ? true
++, sndioSupport ? true
++, swaySupport ? true
++, traySupport ? true
++, udevSupport ? true
++, upowerSupport ? true
++, wireplumberSupport ? true
++, withMediaPlayer ? mprisSupport && false
++, nix-update-script
++}:
++
++let
++  # Derived from subprojects/cava.wrap
++  libcava.src = fetchFromGitHub {
++    owner = "LukashonakV";
++    repo = "cava";
++    rev = "0.10.1";
++    hash = "sha256-iIYKvpOWafPJB5XhDOSIW9Mb4I3A4pcgIIPQdQYEqUw=";
++  };
++
++  wireplumber_0_4 = wireplumber.overrideAttrs (attrs: rec {
++    version = "0.4.17";
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      owner = "pipewire";
++      repo = "wireplumber";
++      rev = version;
++      hash = "sha256-vhpQT67+849WV1SFthQdUeFnYe/okudTQJoL3y+wXwI=";
++    };
++  });
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "waybar";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "Alexays";
++    repo = "Waybar";
++    rev = finalAttrs.version;
++    hash = "sha256-p1VRrKT2kTDy48gDXPMHlLbfcokAOFeTZXGzTeO1SAE=";
++  };
++
++  postUnpack = lib.optional cavaSupport ''
++    pushd "$sourceRoot"
++    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.10.1
++    patchShebangs .
++    popd
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wrapGAppsHook
++  ] ++ lib.optional withMediaPlayer gobject-introspection;
++
++  propagatedBuildInputs = lib.optionals withMediaPlayer [
++    glib
++    playerctl
++    python3.pkgs.pygobject3
++  ];
++
++  strictDeps = false;
++
++  buildInputs = [
++    gtk-layer-shell
++    gtkmm3
++    howard-hinnant-date
++    jsoncpp
++    libsigcxx
++    libxkbcommon
++    spdlog
++    wayland
++  ]
++  ++ lib.optionals cavaSupport [
++    SDL2
++    alsa-lib
++    fftw
++    iniparser
++    ncurses
++    portaudio
++  ]
++  ++ lib.optional evdevSupport libevdev
++  ++ lib.optional hyprlandSupport hyprland
++  ++ lib.optional inputSupport libinput
++  ++ lib.optional jackSupport libjack2
++  ++ lib.optional mpdSupport libmpdclient
++  ++ lib.optional mprisSupport playerctl
++  ++ lib.optional nlSupport libnl
++  ++ lib.optional pulseSupport libpulseaudio
++  ++ lib.optional sndioSupport sndio
++  ++ lib.optional swaySupport sway
++  ++ lib.optional traySupport libdbusmenu-gtk3
++  ++ lib.optional udevSupport udev
++  ++ lib.optional upowerSupport upower
++  ++ lib.optional wireplumberSupport wireplumber_0_4
++  ++ lib.optional (cavaSupport || pipewireSupport) pipewire
++  ++ lib.optional (!stdenv.isLinux) libinotify-kqueue;
++
++  nativeCheckInputs = [ catch2_3 ];
++  doCheck = runTests;
++
++  mesonFlags = (lib.mapAttrsToList lib.mesonEnable {
++    "cava" = cavaSupport;
++    "dbusmenu-gtk" = traySupport;
++    "jack" = jackSupport;
++    "libinput" = inputSupport;
++    "libnl" = nlSupport;
++    "libudev" = udevSupport;
++    "man-pages" = true;
++    "mpd" = mpdSupport;
++    "mpris" = mprisSupport;
++    "pipewire" = pipewireSupport;
++    "pulseaudio" = pulseSupport;
++    "rfkill" = rfkillSupport;
++    "sndio" = sndioSupport;
++    "systemd" = false;
++    "tests" = runTests;
++    "upower_glib" = upowerSupport;
++    "wireplumber" = wireplumberSupport;
++  }) ++ lib.optional experimentalPatches (lib.mesonBool "experimental" true);
++
++  postPatch = ''
++    substituteInPlace include/util/command.hpp \
++      --replace-fail /bin/sh ${lib.getExe' bash "sh"}
++  '';
++
++  preFixup = lib.optionalString withMediaPlayer ''
++    cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
++
++    wrapProgram $out/bin/waybar-mediaplayer.py \
++      --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/alexays/waybar";
++    description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
++    changelog = "https://github.com/alexays/waybar/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "waybar";
++    maintainers = with lib.maintainers; [
++      FlorianFranzen
++      lovesegfault
++      minijackson
++      rodrgz
++      synthetica
++      khaneliman
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c4133eafc6e..38d3748e3886 100644
+index 38d3748e3886..c43bbd280c44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1779,10 +1779,6 @@ with pkgs;
+@@ -31951,8 +31951,6 @@ with pkgs;
  
-   dysk = callPackage ../tools/filesystems/dysk { };
+   rootbar = callPackage ../applications/misc/rootbar { };
  
--  fastfetch = callPackage ../tools/misc/fastfetch {
--    stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
--  };
+-  waybar = callPackage ../applications/misc/waybar { };
 -
-   fscan = callPackage ../tools/security/fscan { };
+   waycorner = callPackage ../applications/misc/waycorner { };
  
-   copier = callPackage ../tools/misc/copier { };
+   waylock = callPackage ../applications/misc/waylock { };

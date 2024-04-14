@@ -1,18 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.2.3 -> 4.2.4
-Date: Sun, 14 Apr 2024 19:37:14 +0000
-Message-ID: <304008.c2054163999@nixpkgs.nixlore.dev>
-In-Reply-To: <304008@nixpkgs.nixlore.dev>
-References: <304008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: fix path to onvif wsdl files
+Date: Sun, 14 Apr 2024 19:52:31 +0000
+Message-ID: <303731.merged.1713124351@nixpkgs.nixlore.dev>
+In-Reply-To: <303731@nixpkgs.nixlore.dev>
+References: <303731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304008#issuecomment-2054163999
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303731
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://nvd.nist.gov/vuln/detail/CVE-2024-2955
-> https://www.wireshark.org/security/wnpa-sec-2024-06.html
-
-Shouldn't this info be in the commit message?
+Merged into master as dc6d23fe09c2a3e53bcf3707b531cc0ecc83b173.

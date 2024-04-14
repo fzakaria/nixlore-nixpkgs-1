@@ -1,19 +1,38 @@
-From: "luizribeiro" <luizribeiro@users.noreply.github.com>
+From: "x-zvf" <x-zvf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapyrtlsdr: change dependency rtl-sdr -> rtl-sdr-osmocom
-Date: Sun, 14 Apr 2024 13:03:42 +0000
-Message-ID: <304002.r1999657754@nixpkgs.nixlore.dev>
-In-Reply-To: <304002@nixpkgs.nixlore.dev>
-References: <304002@nixpkgs.nixlore.dev>
+Subject: build-managers/redo: Tarball source website is gone
+Date: Sun, 14 Apr 2024 13:04:04 +0000
+Message-ID: <304024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304002#pullrequestreview-1999657754
-X-GitHub-Login: luizribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304024
+X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+The redo build manager may no longer work: The source is pulled from https://jdebp.eu./ , a domain which is no longer registered, therefore the tarball is no longer available.
 
-Looks good. Thank you for the thorough description!
+### Steps To Reproduce
+N/A
 
-Reviewed-by: luizribeiro <luizribeiro@users.noreply.github.com>
+### Expected behavior
+N/A
+
+### Screenshots
+N/A
+
+### Additional context
+The source is available on github: https://github.com/jdebp/redo , we should consider pulling it from there (alternatively consider removing abandonware from nixpgks, if nothing depends on this)
+
+### Notify maintainers
+@vrthra  <-- seems inactive
+@Stunkymonkey  <-- probably not your fault
+
+I am not sure who to tag here, so: @ryantm
+
+### Metadata
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304024

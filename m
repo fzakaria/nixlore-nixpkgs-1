@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kittysay: init at 0.5.0
-Date: Sun, 14 Apr 2024 15:46:29 +0000
-Message-ID: <303823.rc1564784022@nixpkgs.nixlore.dev>
-In-Reply-To: <303823.patch.05ee93256b10@nixpkgs.nixlore.dev>
-References: <303823@nixpkgs.nixlore.dev> <303823.patch.05ee93256b10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabby-terminal: init at 1.0.207
+Date: Sun, 14 Apr 2024 15:47:53 +0000
+Message-ID: <303924.rc1564784598@nixpkgs.nixlore.dev>
+In-Reply-To: <303924.rc1564483095@nixpkgs.nixlore.dev>
+References: <303924@nixpkgs.nixlore.dev> <303924.rc1564483095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303823#discussion_r1564784022
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303924#discussion_r1564784598
+X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kittysay/package.nix b/pkgs/by-name/ki/kittysay/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/terminal-emulators/tabby/default.nix b/pkgs/applications/terminal-emulators/tabby/default.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    };
-> +
-> +    cargoHash = "sha256-dVgPp5jY3ii8mO/HLTDESQzQyZXzqut8Bjm2KfWD0+U=";
-> +
-> +    meta = {
-> +      description = "cowsay, but with a cute kitty :3";
-> +      homepage = "https://github.com/uncenter/kittysay";
-> +      license = lib.licenses.gpl3;
+> +    libxkbcommon
+> +    mesa
+> +    expat
+> +    xorg.libxcb
+> +    alsaLib
+> +    libGL
+> +    libsecret
+> +    musl
 
-```suggestion
-      license = lib.licenses.gpl3Only;
-```
+I removed `glibc` and it still works, so `musl` is the only one needed out of the two

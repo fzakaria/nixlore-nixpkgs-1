@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pulsar: 3.4.0 -> 3.5.0
-Date: Sun, 14 Apr 2024 02:21:45 +0000
-Message-ID: <303950.patch.678a6d658403@nixpkgs.nixlore.dev>
-In-Reply-To: <303950@nixpkgs.nixlore.dev>
-References: <303950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedv: 1.9.8 -> 1.9.9.1
+Date: Sun, 14 Apr 2024 02:25:41 +0000
+Message-ID: <303931.c2053860690@nixpkgs.nixlore.dev>
+In-Reply-To: <303931@nixpkgs.nixlore.dev>
+References: <303931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303950/commits/678a6d658403b59209131fd33fd69f7d06873165
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303931#issuecomment-2053860690
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulsar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 303931` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pulsar/default.nix b/pkgs/development/python-modules/pulsar/default.nix
-index 472b9cb0527a..b6dfde67706b 100644
---- a/pkgs/development/python-modules/pulsar/default.nix
-+++ b/pkgs/development/python-modules/pulsar/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pulsar";
--  version = "3.4.0";
-+  version = "3.5.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "pulsar-client-python";
--    rev = "v${version}";
--    hash = "sha256-WcD88s8V4AT/juW0qmYHdtYzrS3hWeom/4r8TETlmFE=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-2Ahv0lfeHuBhGIYhiTjKegEKsJqHkpK3Qu6xBnjsanI=";
-   };
- 
-   disabled = pythonOlder "3.7";
+  1 package built:
+
+- freedv

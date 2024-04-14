@@ -1,50 +1,50 @@
-From: "Niklas Gollenstede" <niklas.gollenstede@web.de>
+From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.onnxruntime: fix build with cudaSupport
-Date: Sun, 14 Apr 2024 17:03:16 +0000
-Message-ID: <304069.patch.05dedd387f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] onnxruntime: do not build unnecessary tests
+Date: Sun, 14 Apr 2024 17:03:17 +0000
+Message-ID: <304069.patch.852af4a5dc40@nixpkgs.nixlore.dev>
 In-Reply-To: <304069@nixpkgs.nixlore.dev>
 References: <304069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304069/commits/05dedd387f3e8f40f1e9470a1eab51d67aea4ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304069/commits/852af4a5dc40a885080edf9361c659b5eefc749e
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/onnxruntime/default.nix      | 1 +
- pkgs/development/python-modules/onnxruntime/default.nix | 8 +++++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/onnxruntime/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 4ece5feea365..b5e7a9830087 100644
+index b5e7a9830087..4745dcc6d0c7 100644
 --- a/pkgs/development/libraries/onnxruntime/default.nix
 +++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -224,6 +224,7 @@ effectiveStdenv.mkDerivation rec {
-   '';
+@@ -133,7 +133,6 @@ effectiveStdenv.mkDerivation rec {
+     nlohmann_json
+     microsoft-gsl
+   ] ++ lib.optionals pythonSupport (with python3Packages; [
+-    gtest
+     numpy
+     pybind11
+     packaging
+@@ -150,7 +149,9 @@ effectiveStdenv.mkDerivation rec {
+     cuda_cudart
+   ]);
  
-   passthru = {
-+    inherit cudaSupport cudaPackages; # for the python module
-     protobuf = protobuf_21;
-     tests = lib.optionalAttrs pythonSupport {
-       python = python3Packages.onnxruntime;
-diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-index 8fea2e6d9117..0982a12c4572 100644
---- a/pkgs/development/python-modules/onnxruntime/default.nix
-+++ b/pkgs/development/python-modules/onnxruntime/default.nix
-@@ -53,7 +53,13 @@ buildPythonPackage {
-     oneDNN
-     re2
-     onnxruntime.protobuf
--  ];
-+  ] ++ lib.optionals onnxruntime.passthru.cudaSupport (with onnxruntime.passthru.cudaPackages; [
-+    libcublas # libcublasLt.so.XX libcublas.so.XX
-+    libcurand # libcurand.so.XX
-+    libcufft # libcufft.so.XX
-+    cudnn # libcudnn.soXX
-+    cuda_cudart # libcudart.so.XX
-+  ]);
- 
-   propagatedBuildInputs = [
-     coloredlogs
+-  nativeCheckInputs = lib.optionals pythonSupport (with python3Packages; [
++  nativeCheckInputs = [
++    gtest
++  ] ++ lib.optionals pythonSupport (with python3Packages; [
+     pytest
+     sympy
+     onnx
+@@ -179,7 +180,7 @@ effectiveStdenv.mkDerivation rec {
+     "-DFETCHCONTENT_SOURCE_DIR_SAFEINT=${safeint}"
+     "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
+     "-Donnxruntime_BUILD_SHARED_LIB=ON"
+-    "-Donnxruntime_BUILD_UNIT_TESTS=ON"
++    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" doCheck)
+     "-Donnxruntime_ENABLE_LTO=ON"
+     "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
+     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)

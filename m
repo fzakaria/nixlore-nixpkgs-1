@@ -1,33 +1,22 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fluxcd: convert hashes to SRI
-Date: Mon, 15 Apr 2024 16:24:11 +0000
-Message-ID: <304318.patch.7801483ab9e2@nixpkgs.nixlore.dev>
-In-Reply-To: <304318@nixpkgs.nixlore.dev>
-References: <304318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: add mdDoc back in to provide proper warning; set explicit timeline for removal
+Date: Mon, 15 Apr 2024 16:26:06 +0000
+Message-ID: <304277.rc1566081372@nixpkgs.nixlore.dev>
+In-Reply-To: <304277.patch.bb4e822d1f71@nixpkgs.nixlore.dev>
+References: <304277@nixpkgs.nixlore.dev> <304277.patch.bb4e822d1f71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304318/commits/7801483ab9e2587bdeef6cc5d7da7e7e499851e1
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304277#discussion_r1566081372
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/default.nix b/lib/default.nix
+> @@ -146,7 +146,7 @@ let
+>        scrubOptionValue literalExpression literalExample
+>        showOption showOptionWithDefLocs showFiles
+>        unknownModule mkOption mkPackageOption mkPackageOptionMD
+> -      literalMD;
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 709ab087d26a..3f3b08f39814 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -8,8 +8,8 @@
- 
- let
-   version = "2.2.3";
--  sha256 = "12rrai56hl86213lsi8i4qrah0v7a36nks38g5373imyl9g497ym";
--  manifestsSha256 = "1hmzmzijpx49hh2ykv7vw3jp02dxr4qn3r1dma56g7b4nbk7aa8x";
-+  sha256 = "sha256-1Z9EXqK+xnFGeWjoac1QZwOoMiYRRU1HEAZRaEpUOYs=";
-+  manifestsSha256 = "sha256-HSl15rJknWeKqi3kYTHJvQlw5eD77OkFhIn0K+Ovv8I=";
- 
-   manifests = fetchzip {
-     url =
+You didn't pull it from `self.misc`, so this code will break.

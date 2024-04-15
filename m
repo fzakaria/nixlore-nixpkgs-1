@@ -1,19 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.12 -> 0.0.1-rc.14
-Date: Mon, 15 Apr 2024 18:19:17 +0000
-Message-ID: <304336.c2057536201@nixpkgs.nixlore.dev>
-In-Reply-To: <304336@nixpkgs.nixlore.dev>
-References: <304336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: add mdDoc back in to provide proper warning; set explicit timeline for removal
+Date: Mon, 15 Apr 2024 18:19:56 +0000
+Message-ID: <304277.r2001870348@nixpkgs.nixlore.dev>
+In-Reply-To: <304277@nixpkgs.nixlore.dev>
+References: <304277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304336#issuecomment-2057536201
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304277#pullrequestreview-2001870348
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304336` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- inshellisense
+Reviewed-by: roberth <roberth@users.noreply.github.com>

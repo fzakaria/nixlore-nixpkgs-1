@@ -1,15 +1,15 @@
-From: "500InternalError" <500InternalError@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asusctl: 5.0.7 -> 5.0.10
-Date: Mon, 15 Apr 2024 03:03:54 +0000
-Message-ID: <302242.c2054599625@nixpkgs.nixlore.dev>
-In-Reply-To: <302242@nixpkgs.nixlore.dev>
-References: <302242@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.owee:_0.6_=E2=86=92_0.7?=
+Date: Mon, 15 Apr 2024 03:51:22 +0000
+Message-ID: <302515.merged.1713153082@nixpkgs.nixlore.dev>
+In-Reply-To: <302515@nixpkgs.nixlore.dev>
+References: <302515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302242#issuecomment-2054599625
-X-GitHub-Login: 500InternalError
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302515
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can this be merged now?
+Merged into master as e91467c3ac90158d56bed52c43ac6c0cdc7a88bc.

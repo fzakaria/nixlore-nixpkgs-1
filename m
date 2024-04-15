@@ -1,12 +1,12 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] virtualbox & virtualboxGuestAdditions: cleanup
-Date: Mon, 15 Apr 2024 13:57:25 +0000
-Message-ID: <303790.rc1565845677@nixpkgs.nixlore.dev>
-In-Reply-To: <303790.patch.9496bd2687ed@nixpkgs.nixlore.dev>
-References: <303790@nixpkgs.nixlore.dev> <303790.patch.9496bd2687ed@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 13:59:36 +0000
+Message-ID: <303790.rc1565848966@nixpkgs.nixlore.dev>
+In-Reply-To: <303790.rc1565845677@nixpkgs.nixlore.dev>
+References: <303790@nixpkgs.nixlore.dev> <303790.rc1565845677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303790#discussion_r1565845677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303790#discussion_r1565848966
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    glib nasm alsa-lib makeself pam libXmu libXrandr linuxHeaders openssl libpulseaudio xorg.xorgserver ];
 > +  nativeBuildInputs = [ patchelf pkg-config which yasm makeself nasm xorg.xorgserver openssl linuxHeaders xz ] ++ kernel.moduleBuildDependencies;
 
-Does it really need yasm _and_ nasm? Usually one of them is fine.
+Shouldn't `xz`, `openssl`, `linuxHeaders` be in `buildInputs`?

@@ -1,114 +1,63 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/systemd-stage-1: Support systemd-resolved
-Date: Mon, 15 Apr 2024 16:51:00 +0000
-Message-ID: <304322.patch.072054ccb5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests: systemd-resolved in stage 1
+Date: Mon, 15 Apr 2024 16:51:01 +0000
+Message-ID: <304322.patch.bfdba4d0812c@nixpkgs.nixlore.dev>
 In-Reply-To: <304322@nixpkgs.nixlore.dev>
 References: <304322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304322/commits/072054ccb5d8c73ee0cc75d37b3e5d16c33d2de4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304322/commits/bfdba4d0812c080fc5d4667377e5d4afee88ba88
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/resolved.nix | 64 ++++++++++++++++++++------
- 1 file changed, 51 insertions(+), 13 deletions(-)
+ nixos/tests/systemd-resolved.nix | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 2c9a7ddee4f6..b658a7a2dc05 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -7,6 +7,20 @@ let
-   dnsmasqResolve = config.services.dnsmasq.enable &&
-                    config.services.dnsmasq.resolveLocalQueries;
- 
-+  resolvedConf = ''
-+    [Resolve]
-+    ${optionalString (config.networking.nameservers != [])
-+      "DNS=${concatStringsSep " " config.networking.nameservers}"}
-+    ${optionalString (cfg.fallbackDns != null)
-+      "FallbackDNS=${concatStringsSep " " cfg.fallbackDns}"}
-+    ${optionalString (cfg.domains != [])
-+      "Domains=${concatStringsSep " " cfg.domains}"}
-+    LLMNR=${cfg.llmnr}
-+    DNSSEC=${cfg.dnssec}
-+    DNSOverTLS=${cfg.dnsovertls}
-+    ${config.services.resolved.extraConfig}
-+  '';
+diff --git a/nixos/tests/systemd-resolved.nix b/nixos/tests/systemd-resolved.nix
+index 64630b3e9909..3eedc17f4b34 100644
+--- a/nixos/tests/systemd-resolved.nix
++++ b/nixos/tests/systemd-resolved.nix
+@@ -41,6 +41,14 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     networking.useNetworkd = true;
+     networking.useDHCP = false;
+     systemd.network.networks."40-eth0".enable = false;
 +
- in
- {
- 
-@@ -126,6 +140,15 @@ in
-       '';
-     };
- 
-+    boot.initrd.services.resolved.enable = mkOption {
-+      default = config.boot.initrd.systemd.network.enable;
-+      defaultText = "config.boot.initrd.systemd.network.enable";
-+      description = ''
-+        Whether to enable resolved for stage 1 networking.
-+        Uses the toplevel 'services.resolved' options for 'resolved.conf'
-+      '';
++    testing.initrdBackdoor = true;
++    boot.initrd = {
++      systemd.enable = true;
++      systemd.initrdBin = [ pkgs.iputils ];
++      network.enable = true;
++      services.resolved.enable = true;
 +    };
-+
    };
  
-   config = mkMerge [
-@@ -155,19 +178,7 @@ in
-       };
+   testScript = { nodes, ... }: let
+@@ -49,12 +57,19 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+   in ''
+     start_all()
+     server.wait_for_unit("multi-user.target")
+-    client.wait_for_unit("multi-user.target")
  
-       environment.etc = {
--        "systemd/resolved.conf".text = ''
--          [Resolve]
--          ${optionalString (config.networking.nameservers != [])
--            "DNS=${concatStringsSep " " config.networking.nameservers}"}
--          ${optionalString (cfg.fallbackDns != null)
--            "FallbackDNS=${concatStringsSep " " cfg.fallbackDns}"}
--          ${optionalString (cfg.domains != [])
--            "Domains=${concatStringsSep " " cfg.domains}"}
--          LLMNR=${cfg.llmnr}
--          DNSSEC=${cfg.dnssec}
--          DNSOverTLS=${cfg.dnsovertls}
--          ${config.services.resolved.extraConfig}
--        '';
-+        "systemd/resolved.conf".text = resolvedConf;
- 
-         # symlink the dynamic stub resolver of resolv.conf as recommended by upstream:
-         # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
-@@ -183,6 +194,33 @@ in
- 
-     })
- 
-+    (mkIf config.boot.initrd.services.resolved.enable {
+-    query = client.succeed("resolvectl query example.com")
+-    assert "${address4}" in query
+-    assert "${address6}" in query
+-    client.succeed("ping -4 -c 1 example.com")
+-    client.succeed("ping -6 -c 1 example.com")
++    def test_client():
++        query = client.succeed("resolvectl query example.com")
++        assert "${address4}" in query
++        assert "${address6}" in query
++        client.succeed("ping -4 -c 1 example.com")
++        client.succeed("ping -6 -c 1 example.com")
 +
-+      assertions = [
-+        {
-+          assertion = config.boot.initrd.systemd.enable;
-+          message = "'boot.initrd.services.resolved.enable' can only be enabled with systemd stage 1.";
-+        }
-+      ];
++    client.wait_for_unit("initrd.target")
++    test_client()
++    client.switch_root()
 +
-+      boot.initrd.systemd = {
-+        contents = {
-+          "/etc/tmpfiles.d/resolv.conf".text =
-+            "L /etc/resolv.conf - - - - /run/systemd/resolve/stub-resolv.conf";
-+          "/etc/systemd/resolved.conf".text = resolvedConf;
-+        };
-+
-+        additionalUpstreamUnits = ["systemd-resolved.service"];
-+        users.systemd-resolve = {};
-+        groups.systemd-resolve = {};
-+        storePaths = ["${config.boot.initrd.systemd.package}/lib/systemd/systemd-resolved"];
-+        services.systemd-resolved = {
-+          wantedBy = ["sysinit.target"];
-+          aliases = [ "dbus-org.freedesktop.resolve1.service" ];
-+        };
-+      };
-+
-+    })
-   ];
- 
- }
++    client.wait_for_unit("multi-user.target")
++    test_client()
+   '';
+ })

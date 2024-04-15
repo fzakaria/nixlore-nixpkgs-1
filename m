@@ -1,49 +1,75 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rs: fix darwin
-Date: Mon, 15 Apr 2024 00:26:38 +0000
-Message-ID: <304129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rs: fix darwin
+Date: Mon, 15 Apr 2024 00:26:39 +0000
+Message-ID: <304129.patch.057c8ca96d28@nixpkgs.nixlore.dev>
+In-Reply-To: <304129@nixpkgs.nixlore.dev>
+References: <304129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304129/commits/057c8ca96d28d8c20c48a46648e61eb3784fd343
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix the darwin build by providing a missing function from openbsd
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rs/rs/macos-reallocarray.patch | 26 +++++++++++++++++++++
+ pkgs/by-name/rs/rs/package.nix              |  6 +++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/rs/rs/macos-reallocarray.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304129
-base-commit: 47f6e1ae8be3cf27068b81a25eb8afeb22c629e8
+diff --git a/pkgs/by-name/rs/rs/macos-reallocarray.patch b/pkgs/by-name/rs/rs/macos-reallocarray.patch
+new file mode 100644
+index 000000000000..ca89cc4c4894
+--- /dev/null
++++ b/pkgs/by-name/rs/rs/macos-reallocarray.patch
+@@ -0,0 +1,26 @@
++Original from OpenBSD src/lib/libc/stdlib/reallocarray.c
++
++--- a/rs.c	2024-04-15 10:13:41
+++++ b/rs.c	2024-04-15 10:15:20
++@@ -103,6 +103,21 @@
++ 		ep = getptrs(ep);	\
++ } while(0)
++ 
+++#ifdef __APPLE__
+++#define MUL_NO_OVERFLOW	((size_t)1 << (sizeof(size_t) * 4))
+++
+++void *
+++reallocarray(void *optr, size_t nmemb, size_t size)
+++{
+++	if ((nmemb >= MUL_NO_OVERFLOW || size >= MUL_NO_OVERFLOW) &&
+++	   nmemb > 0 && SIZE_MAX / nmemb < size) {
+++		errno = ENOMEM;
+++		return NULL;
+++	}
+++	return realloc(optr, size * nmemb);
+++}
+++#endif
+++
++ int
++ main(int argc, char *argv[])
++ {
+diff --git a/pkgs/by-name/rs/rs/package.nix b/pkgs/by-name/rs/rs/package.nix
+index 1b369eec9b34..9361ca564dc6 100644
+--- a/pkgs/by-name/rs/rs/package.nix
++++ b/pkgs/by-name/rs/rs/package.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  patches = [
++    # add an implementation of reallocarray() from openbsd (not available on darwin)
++    ./macos-reallocarray.patch
++  ];
++
+   buildInputs = [ libbsd ];
+ 
+   buildPhase = ''
+@@ -63,5 +68,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    broken = stdenv.isx86_64 && stdenv.isDarwin; # missing strtonum()
+   };
+ }

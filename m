@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.05.01 -> 6.7
-Date: Mon, 15 Apr 2024 17:07:22 +0000
-Message-ID: <300797.c2057415667@nixpkgs.nixlore.dev>
-In-Reply-To: <300797@nixpkgs.nixlore.dev>
-References: <300797@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
+Date: Mon, 15 Apr 2024 20:29:27 +0000
+Message-ID: <300735.c2057749194@nixpkgs.nixlore.dev>
+In-Reply-To: <300735@nixpkgs.nixlore.dev>
+References: <300735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300797#issuecomment-2057415667
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2057749194
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the failure.
+ah sorry for the breakage everyone — I added that warning assuming it would be fine, but missed that `mdDoc` was only exposed via an `inherit` into `lib.mdDoc` (which of course got automatically removed along with all the other inherits).

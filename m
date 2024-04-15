@@ -1,28 +1,42 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] WIP memos: 0.13.2 -> 0.21.0
-Date: Mon, 15 Apr 2024 12:46:46 +0000
-Message-ID: <304264.patch.0711739b89c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Possible fix, but some other error arises again
+Date: Mon, 15 Apr 2024 12:46:47 +0000
+Message-ID: <304264.patch.dbc6a36ac85b@nixpkgs.nixlore.dev>
 In-Reply-To: <304264@nixpkgs.nixlore.dev>
 References: <304264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304264/commits/0711739b89c30004659357919095349593719ed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304264/commits/dbc6a36ac85b5155bf3ee36c0dea908bebfc27d9
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/memos/default.nix       |    8 +-
- pkgs/servers/memos/package-lock.json | 6218 ++++++++++++++++++--------
- pkgs/servers/memos/package.json      |   69 +
- 3 files changed, 4528 insertions(+), 1767 deletions(-)
- create mode 100644 pkgs/servers/memos/package.json
-
-[nixlore: this patch is 342325 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/servers/memos/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/memos/default.nix b/pkgs/servers/memos/default.nix
-diff --git a/pkgs/servers/memos/package-lock.json b/pkgs/servers/memos/package-lock.json
-diff --git a/pkgs/servers/memos/package.json b/pkgs/servers/memos/package.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0711739b89c30004659357919095349593719ed5.patch
+index 7ad471306158..af2e3b7f1b72 100644
+--- a/pkgs/servers/memos/default.nix
++++ b/pkgs/servers/memos/default.nix
+@@ -13,15 +13,18 @@ let
+     pname = "memos-web";
+     inherit version;
+ 
+-    src = "${src}/web";
++    src = "${src}";
+ 
+     npmDepsHash = "sha256-uZwFgpAdD3xnXaimu5zGcKWSco4S4Z08+y1e3kPRGf4=";
+ 
+     postPatch = ''
++      cd web
+       cp ${./package-lock.json} package-lock.json
++      cp ${./package.json} package.json
+     '';
+ 
+     installPhase = ''
++      cd web
+       cp -r dist $out
+     '';
+   };

@@ -1,50 +1,90 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "Slava Gorbunov" <slava@fizlesh.org.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: build fixes for ghcjs platform
-Date: Mon, 15 Apr 2024 16:58:34 +0000
-Message-ID: <304325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: build fixes for ghcjs platform
+Date: Mon, 15 Apr 2024 16:58:35 +0000
+Message-ID: <304325.patch.e9a9a3adfe2f@nixpkgs.nixlore.dev>
+In-Reply-To: <304325@nixpkgs.nixlore.dev>
+References: <304325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304325/commits/e9a9a3adfe2f151662b74f05f62fc145e8e4592e
 X-GitHub-Login: sgrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix building of haskell packages for ghcjs platform that include c sources, by compiling them with emscripten. May be the fix is not complete, but at least it fixes building of many packages (paricularly, some reflex-dom dependencies), which fail to compile on clean master.
-
-The approach with compiling c-sources with emscripten seems to be approved by ghc developers (according to [this page](https://gitlab.haskell.org/ghc/ghc/-/wikis/javascript-backend))
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Provide correct EM_CACHE value
+- Use emcc to compile c sources instead of gcc
 ---
+ .../haskell-modules/generic-builder.nix           | 15 +++++++++++----
+ .../haskell-modules/make-package-set.nix          |  1 +
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304325
-base-commit: 8c874a0735e71c30fdfc4438dd42481c877a1df2
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index cda49e0f8752..1c68dd23e9a0 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -1,10 +1,12 @@
+ { lib, stdenv, buildPackages, buildHaskellPackages, ghc
+-, jailbreak-cabal, hscolour, cpphs, nodejs
++, jailbreak-cabal, hscolour, cpphs, nodejs, emscripten
+ , ghcWithHoogle, ghcWithPackages
+ }:
+ 
+ let
+   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
++  cc = if stdenv.hasCC then "$CC"
++       else if stdenv.hostPlatform.isGhcjs then "${emscripten}/bin/emcc" else "$CC_FOR_BUILD";
+   inherit (buildPackages)
+     fetchurl removeReferencesTo
+     pkg-config coreutils gnugrep glibcLocales;
+@@ -40,7 +42,7 @@ in
+ , enableSharedExecutables ? false
+ , enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false)
+ , enableDeadCodeElimination ? (!stdenv.isDarwin)  # TODO: use -dead_strip for darwin
+-, enableStaticLibraries ? !(stdenv.hostPlatform.isWindows or stdenv.hostPlatform.isWasm)
++, enableStaticLibraries ? !(stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isWasm || stdenv.hostPlatform.isGhcjs)
+ , enableHsc2hsViaAsm ? stdenv.hostPlatform.isWindows
+ , extraLibraries ? [], librarySystemDepends ? [], executableSystemDepends ? []
+ # On macOS, statically linking against system frameworks is not supported;
+@@ -191,7 +193,7 @@ let
+     # Pass the "wrong" C compiler rather than none at all so packages that just
+     # use the C preproccessor still work, see
+     # https://github.com/haskell/cabal/issues/6466 for details.
+-    "--with-gcc=${if stdenv.hasCC then "$CC" else "$CC_FOR_BUILD"}"
++    "--with-gcc=${cc}"
+   ] ++ optionals stdenv.hasCC [
+     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
+     "--with-ar=${stdenv.cc.bintools.targetPrefix}ar"
+@@ -315,7 +317,7 @@ let
+     optionals doBenchmark benchmarkToolDepends;
+   nativeBuildInputs =
+     [ ghc removeReferencesTo ] ++ optional (allPkgconfigDepends != []) (assert pkg-config != null; pkg-config) ++
+-    setupHaskellDepends ++ collectedToolDepends;
++    setupHaskellDepends ++ collectedToolDepends ++ optional stdenv.hostPlatform.isGhcjs nodejs;
+   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends ++ libraryFrameworkDepends;
+   otherBuildInputsHaskell =
+     optionals doCheck (testDepends ++ testHaskellDepends) ++
+@@ -442,6 +444,11 @@ stdenv.mkDerivation ({
+   '' + ''
+     done
+   ''
++  + (optionalString stdenv.hostPlatform.isGhcjs ''
++    export EM_CACHE="$(realpath $(mktemp -d emcache.XXXXXXXXXX))"
++    cp -Lr ${emscripten}/share/emscripten/cache/* "$EM_CACHE/"
++    chmod u+rwX -R "$EM_CACHE"
++  '')
+   # only use the links hack if we're actually building dylibs. otherwise, the
+   # "dynamic-library-dirs" point to nonexistent paths, and the ln command becomes
+   # "ln -s $out/lib/links", which tries to recreate the links dir and fails
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 52d0af869cec..5f180ecbf39b 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -50,6 +50,7 @@ let
+   mkDerivationImpl = pkgs.callPackage ./generic-builder.nix {
+     inherit stdenv;
+     nodejs = buildPackages.nodejs-slim;
++    inherit (buildPackages) emscripten;
+     inherit (self) buildHaskellPackages ghc ghcWithHoogle ghcWithPackages;
+     inherit (self.buildHaskellPackages) jailbreak-cabal;
+     hscolour = overrideCabal (drv: {

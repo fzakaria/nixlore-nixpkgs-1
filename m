@@ -1,15 +1,15 @@
-From: "jdek" <jdek@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed: 2022.08.11 -> 2024.02.22
-Date: Mon, 15 Apr 2024 15:09:50 +0000
-Message-ID: <298840.c2057094987@nixpkgs.nixlore.dev>
-In-Reply-To: <298840@nixpkgs.nixlore.dev>
-References: <298840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
+Date: Mon, 15 Apr 2024 15:50:36 +0000
+Message-ID: <298641.c2057185014@nixpkgs.nixlore.dev>
+In-Reply-To: <298641@nixpkgs.nixlore.dev>
+References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840#issuecomment-2057094987
-X-GitHub-Login: jdek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2057185014
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds yeah, I think this should just exclude aarch64 entirely. Will update it later this week.
+@wmertens Can you consider asking before force pushing someone's else PR? :) Thank you for your patch nonetheless.

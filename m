@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.microsoft-kiota-serialization-json: 1.1.0 -> 1.2.0
-Date: Mon, 15 Apr 2024 14:40:48 +0000
-Message-ID: <304297.patch.a39dae037893@nixpkgs.nixlore.dev>
-In-Reply-To: <304297@nixpkgs.nixlore.dev>
-References: <304297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs=5Funstable:_2.2.3-unstable-2024-04-09_?= =?utf-8?q?=E2=86=92_2.2.3-unstable-2024-04-12?=
+Date: Mon, 15 Apr 2024 14:46:32 +0000
+Message-ID: <304174.c2057040983@nixpkgs.nixlore.dev>
+In-Reply-To: <304174@nixpkgs.nixlore.dev>
+References: <304174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304297/commits/a39dae03789394d60eea13b9251cfd1a2a4d103f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304174#issuecomment-2057040983
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-serialization-json/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-index a9bf517e06ba..56bb4f5f8670 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-json";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "kiota-serialization-json-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-igMqwoKArfQ37pzdjUICgXY795dfg/MX65iwTVe0sLM=";
-+    hash = "sha256-/Bar1tQ3w8kfC53OuKxTlS+Dq4sX47lev7fjJeo6JJ0=";
-   };
- 
-   build-system = [ flit-core ];
+Nah. I don’t know anything about ZFS or how to diagnose issues. In the nearing future, I will likely be moving over to bcachefs anyhow (which requires using like testing kernels for all the incoming patches, which requires ZFS is unstable, hence trying to get frequent bumps). It still requires maintainers to merge anyhow.
+-- 
+toastal ไข่ดาว | https://toast.al
+PGP: 7944 74b7 d236 dab9 c9ef  e7f9 5cce 6f14 66d4 7c9e

@@ -1,28 +1,15 @@
-From: "Hrishikesh Barman" <oss@geekodour.org>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! goose: update test skip list with newer tests
-Date: Mon, 15 Apr 2024 10:52:12 +0000
-Message-ID: <304240.patch.43487d0f4b75@nixpkgs.nixlore.dev>
-In-Reply-To: <304240@nixpkgs.nixlore.dev>
-References: <304240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-redis-exporter: allow `AF_UNIX`
+Date: Mon, 15 Apr 2024 10:55:46 +0000
+Message-ID: <304205.c2056545366@nixpkgs.nixlore.dev>
+In-Reply-To: <304205@nixpkgs.nixlore.dev>
+References: <304205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304240/commits/43487d0f4b75e94fdb7a6da6083d4a7fc2655c53
-X-GitHub-Login: geekodour
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304205#issuecomment-2056545366
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goose/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
-index 4113e539dc1e..aec189dc528c 100644
---- a/pkgs/tools/misc/goose/default.nix
-+++ b/pkgs/tools/misc/goose/default.nix
-@@ -48,5 +48,3 @@ buildGoModule rec {
-     mainProgram = "goose";
-   };
- }
--
--
+Draft until https://github.com/cafkafk/nixpkgs/commit/be3d47bf8a77541015e8c94c39a1d2af9dfca6a8#r140964608 addressed

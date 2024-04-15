@@ -1,37 +1,22 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: add missing dependencies
-Date: Mon, 15 Apr 2024 12:10:37 +0000
-Message-ID: <304223.c2056684279@nixpkgs.nixlore.dev>
-In-Reply-To: <304223@nixpkgs.nixlore.dev>
-References: <304223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bump elm node packages
+Date: Mon, 15 Apr 2024 12:11:48 +0000
+Message-ID: <304198.c2056688307@nixpkgs.nixlore.dev>
+In-Reply-To: <304198@nixpkgs.nixlore.dev>
+References: <304198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304223#issuecomment-2056684279
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304198#issuecomment-2056688307
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ReSharper engine isn't working very well, but this builds at least. The legacy engine seems alright.
+I did not try to investigate it but my first guess from:
 
 ```
-/nix/store/4ngf4igp41ckys8jgrwf8aj43x6l8xip-clion-with-plugins-2024.1/clion/plugins/clion-radler/DotFiles/linux-x64/Rider.Backend --runtimeconfig /nix/store/4ngf4igp41ckys8jgrwf8aj43x6l8xip-clion-with-plugins-2024.1/clion/plugins/clion-radler/DotFiles/Rider.Backend.netcore.runtimeconfig.json --Port=41795
-Process terminated. Couldn't find a valid ICU package installed on the system. Please install libicu (or icu-libs) using your package manager and try again. Alternatively you can set the configuration flag System.Globalization.Invariant to true if you want to run with no globalization support. Please see https://aka.ms/dotnet-missing-libicu for more information.
-   at System.Environment.FailFast(System.String)
-   at System.Globalization.GlobalizationMode+Settings..cctor()
-   at System.Globalization.CultureData.CreateCultureWithInvariantData()
-   at System.Globalization.CultureData.get_Invariant()
-   at System.Globalization.CultureInfo..cctor()
-   at System.Globalization.CultureInfo.get_CurrentCulture()
-   at System.String.StartsWith(System.String, System.StringComparison)
-   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.ConvertToLibC(System.String)
-   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo(System.IO.Stream)
-   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo(System.String)
-   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo()
-   at JetBrains.HabitatDetector.Impl.Helper..cctor()
-   at JetBrains.HabitatDetector.HabitatInfo.get_ClrImplementation()
-   at JetBrains.Util.PlatformUtil.get_IsRunningOnCore()
-   at JetBrains.Util.PlatformUtil..cctor()
-   at JetBrains.Util.Concurrency.JetThreadApartment.STAThread()
-   at JetBrains.Rider.Backend.Product.RiderBackendProgram.Main()
+       > npm ERR! [esbuild] Trying to download "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.20.2.tgz"
+       > npm ERR! [esbuild] Failed to download "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.20.2.tgz": getaddrinfo EAI_AGAIN registry.npmjs.org
 ```
+
+is that npm install (or post-install or so) tries to download the tgz from the internet which fails in the sandbox. I'm not sure why it needs to download it or what initiates that download. Maybe it could avoided. If not I think we can try to fetch this using nix and put them into the node_modules in patchPhase which might be enough for npm to skip trying to fetch these cowboy-style. Likely these are invisible to node2nix since npm allows any sort of user defined effect in the install phase.

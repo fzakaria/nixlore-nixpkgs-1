@@ -1,22 +1,57 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: add coreutils, gnugrep in wrapper for some scripts of firejail
-Date: Mon, 15 Apr 2024 15:20:20 +0000
-Message-ID: <304254.rc1565972322@nixpkgs.nixlore.dev>
-In-Reply-To: <304254.rc1565952053@nixpkgs.nixlore.dev>
-References: <304254@nixpkgs.nixlore.dev> <304254.rc1565952053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Mon, 15 Apr 2024 15:20:42 +0000
+Message-ID: <304312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304254#discussion_r1565972322
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304312
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
-> @@ -32,6 +34,7 @@ let
->      "--prefix" "XDG_DATA_DIRS" ":" "${hicolor-icon-theme}/share"
->      "--prefix" "GST_PLUGIN_SYSTEM_PATH_1_0" ":"
->        "${lib.makeSearchPath "lib/girepository-1.0" unwrapped.gst_packages}"
-> +    "--suffix" "PATH" ":" "${lib.makeBinPath [ coreutils ]}"
+## Description of changes
 
-Thanks!
+Bump rev from 0.4.0 to [0.6.0](https://github.com/FauconFan/mdbook-cmdrun/commit/d1fef67f100563c2a433b1f5dd5a71810db6b90d).
+
+The upstream is releasing with proper version numbers, but for some reason does not tag the release, so I hope I'm understanding [our naming scheme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming) correctly here.
+
+I also fixed the `checkPhase` since it was simply missing dependencies. We now have clear conclusion for FauconFan/mdbook-cmdrun#2.
+
+I ran `nixpkgs-fmt` on this file and now my comments are not aligned :/
+
+Tested with `` in `mdbook serve`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304312
+base-commit: c65021a7b2ddfd5889886a9f59d03122c06d3201

@@ -1,43 +1,40 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: =?utf-8?b?UMOpdGVyIEJvaG5lciAoeHp2Zik=?= <peter@bohner.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkg-pferd: 3.5.1 -> 3.5.2
-Date: Mon, 15 Apr 2024 06:44:59 +0000
-Message-ID: <304197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkg-pferd: 3.5.1 -> 3.5.2
+Date: Mon, 15 Apr 2024 06:45:00 +0000
+Message-ID: <304197.patch.e5f757e73a11@nixpkgs.nixlore.dev>
+In-Reply-To: <304197@nixpkgs.nixlore.dev>
+References: <304197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304197/commits/e5f757e73a11d16a1df10e080bf69c1a245a0b56
 X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This change is necessary for PFERD to work with ILIAS v8.
-
-## Description of changes
-Update PFERD to latest release v3.5.2.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/304197
-base-commit: fed6f67bd912263f2d99aa9a924835502f5776e8
+ pkgs/tools/misc/pferd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
+index 5875035955ec..260ba3de5650 100644
+--- a/pkgs/tools/misc/pferd/default.nix
++++ b/pkgs/tools/misc/pferd/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pferd";
+-  version = "3.5.1";
++  version = "3.5.2";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Garmelon";
+     repo = "PFERD";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-NNQ7yB0JPVDSWMNxkpvEK/meLa3Db78qxUDDTJa6YgM=";
++    sha256 = "sha256-qN4GtQhiQpXZIagtphcn+oSYXroA9kk7E34IKoKMu7c=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [

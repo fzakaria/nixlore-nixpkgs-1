@@ -1,19 +1,17 @@
-From: "phijor" <phijor@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cornelis: init at 2024-04-08
-Date: Mon, 15 Apr 2024 19:39:41 +0000
-Message-ID: <304335.c2057669449@nixpkgs.nixlore.dev>
-In-Reply-To: <304335@nixpkgs.nixlore.dev>
-References: <304335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.12.56 -> 2.13.2
+Date: Mon, 15 Apr 2024 19:39:59 +0000
+Message-ID: <304324.r2002011258@nixpkgs.nixlore.dev>
+In-Reply-To: <304324@nixpkgs.nixlore.dev>
+References: <304324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304335#issuecomment-2057669449
-X-GitHub-Login: phijor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304324#pullrequestreview-2002011258
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cornelis
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

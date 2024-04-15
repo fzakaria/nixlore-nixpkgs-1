@@ -1,63 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python311Packages.trio-asyncio: 0.14.0 -> 0.14.1
-Date: Mon, 15 Apr 2024 06:29:25 +0000
-Message-ID: <304192.patch.74853751b10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python311Packages.trio: refactor
+Date: Mon, 15 Apr 2024 06:29:26 +0000
+Message-ID: <304192.patch.d5c379320847@nixpkgs.nixlore.dev>
 In-Reply-To: <304192@nixpkgs.nixlore.dev>
 References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/74853751b10c66911d37e77d6a71b67aff36138c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/d5c3793208471ac2c2c85a64f25d0aacccda92bd
 X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-trio/trio-asyncio/compare/refs/tags/v0.14.0...v0.14.1
-
-Changelog: https://github.com/python-trio/trio-asyncio/blob/v0.14.1/docs/source/history.rst
 ---
- .../python-modules/trio-asyncio/default.nix   | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ .../python-modules/trio/default.nix           | 24 +++++++------------
+ 1 file changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trio-asyncio/default.nix b/pkgs/development/python-modules/trio-asyncio/default.nix
-index a74b3889facd..258bb61b66e8 100644
---- a/pkgs/development/python-modules/trio-asyncio/default.nix
-+++ b/pkgs/development/python-modules/trio-asyncio/default.nix
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index 1b6d15ae8f2f..84215b5122a6 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
 @@ -1,6 +1,6 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
 +, fetchFromGitHub
- , setuptools
- , greenlet
- , trio
-@@ -14,27 +14,28 @@
+ , pythonOlder
+ , stdenv
  
- buildPythonPackage rec {
-   pname = "trio-asyncio";
--  version = "0.14.0";
-+  version = "0.14.1";
-   pyproject = true;
+@@ -42,21 +42,18 @@ buildPythonPackage rec {
  
    disabled = pythonOlder "3.8";
  
 -  src = fetchPypi {
--    pname = "trio_asyncio";
--    inherit version;
--    hash = "sha256-msSKQ8vhZxtBIh7HNq4M2qc0yKOErGNiCWLBXXse3WQ=";
+-    inherit pname version;
+-    hash = "sha256-m0H1mTrSwOX2LQrMoyDsZX/bayosIrjHrtbK8VRHXE4=";
 +  src = fetchFromGitHub {
 +    owner = "python-trio";
-+    repo = "trio-asyncio";
++    repo = "trio";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-634fcYAn5J1WW71J/USAMkJaZI8JmKoQneQEhz2gYFc=";
++    hash = "sha256-JQ493U4WINOG6ob4IzfNQt5Lgs3DmEM2BDwbae7Bvsw=";
    };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace '"pytest-runner"' ""
-+      --replace-fail '"pytest-runner"' ""
-   '';
- 
+-  postPatch = ''
+-    substituteInPlace src/trio/_tests/test_subprocess.py \
+-      --replace "/bin/sleep" "${coreutils}/bin/sleep"
+-  '';
+-
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
@@ -65,29 +54,19 @@ index a74b3889facd..258bb61b66e8 100644
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     greenlet
-     trio
+     attrs
+     idna
      outcome
-@@ -43,18 +44,16 @@ buildPythonPackage rec {
-     exceptiongroup
+@@ -103,11 +100,8 @@ buildPythonPackage rec {
+     "src/trio/_tests/tools/test_gen_exports.py"
    ];
  
--  # RuntimeWarning: Can't run the Python asyncio tests because they're not installed. On a Debian/Ubuntu system, you might need to install the libpython3.11-testsuite package.
--  doCheck = false;
-+  pytestFlagsArray = [
-+    # RuntimeWarning: Can't run the Python asyncio tests because they're not installed
-+    "-W" "ignore::RuntimeWarning"
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-trio
-     pytestCheckHook
-   ];
- 
--  disabledTestPaths = [
--    "tests/python" # tries to import internal API test.test_asyncio
+-  pytestFlagsArray = [
+-    "-W" "ignore::DeprecationWarning"
 -  ];
 -
-   pythonImportsCheck = [
-     "trio_asyncio"
-   ];
+   meta = {
++    changelog = "https://github.com/python-trio/trio/blob/v${version}/docs/source/history.rst";
+     description = "An async/await-native I/O library for humans and snake people";
+     homepage = "https://github.com/python-trio/trio";
+     license = with lib.licenses; [ mit asl20 ];

@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: add option "trust-ad" when `useLocalResolver` is enabled
-Date: Fri, 12 Apr 2024 19:54:24 +0000
-Message-ID: <296584.merged.1712951664@nixpkgs.nixlore.dev>
-In-Reply-To: <296584@nixpkgs.nixlore.dev>
-References: <296584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-unstable: unstable-2024-10-26 -> unstable-2024-03-16
+Date: Mon, 15 Apr 2024 23:51:12 +0000
+Message-ID: <296664.c2057998903@nixpkgs.nixlore.dev>
+In-Reply-To: <296664@nixpkgs.nixlore.dev>
+References: <296664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296584
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296664#issuecomment-2057998903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf696414816154fc0034ca3948d5a4367f1bafd5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3792

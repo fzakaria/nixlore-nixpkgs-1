@@ -1,88 +1,98 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] mpv: 0.37.0 -> 0.38.0
-Date: Mon, 15 Apr 2024 19:32:06 +0000
-Message-ID: <304349.patch.bb5d71826cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] mpv: move wrapper under mpv-unwrapped.passthru
+Date: Mon, 15 Apr 2024 19:32:07 +0000
+Message-ID: <304349.patch.cc419c014813@nixpkgs.nixlore.dev>
 In-Reply-To: <304349@nixpkgs.nixlore.dev>
 References: <304349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349/commits/bb5d71826cc7a17f7983af43117a4335706f29ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349/commits/cc419c0148131cf229b218a51d13e7cd0d764fe9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/darwin-sigtool-no-deep.patch          | 13 -------------
- pkgs/applications/video/mpv/default.nix             | 10 ++++------
- 2 files changed, 4 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
+And refactor to fit.
 
-diff --git a/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch b/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
-deleted file mode 100644
-index 74ab97db4e54..000000000000
---- a/pkgs/applications/video/mpv/darwin-sigtool-no-deep.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/TOOLS/osxbundle.py b/TOOLS/osxbundle.py
--index 98699e478b..d02ecf610e 100755
----- a/TOOLS/osxbundle.py
--+++ b/TOOLS/osxbundle.py
--@@ -39,7 +39,7 @@ def apply_plist_template(plist_file, version):
--         print(line.rstrip().replace('${VERSION}', version))
-- 
-- def sign_bundle(binary_name):
---    sh('codesign --force --deep -s - ' + bundle_path(binary_name))
--+    sh('rcodesign sign ' + bundle_path(binary_name))
-- 
-- def bundle_version():
--     if os.path.exists('VERSION'):
+wrapper
+---
+ pkgs/applications/video/mpv/default.nix |  3 +++
+ pkgs/applications/video/mpv/wrapper.nix | 18 ++++++++++--------
+ pkgs/top-level/all-packages.nix         |  7 +++----
+ 3 files changed, 16 insertions(+), 12 deletions(-)
+
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index ec2acb9656bb..5fd6a8955465 100644
+index 5fd6a8955465..2e0ed7e1f92c 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  { lib
-+, buildPackages
+ , buildPackages
++, callPackage
  , config
  , stdenv
  , fetchFromGitHub
-@@ -19,7 +20,6 @@
- , libuchardet
- , libiconv
- , xcbuild
--, rcodesign
- 
- , waylandSupport ? stdenv.isLinux
-   , wayland
-@@ -99,7 +99,7 @@ let
-     else stdenv;
- in stdenv'.mkDerivation (finalAttrs: {
-   pname = "mpv";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   outputs = [ "out" "dev" "doc" "man" ];
- 
-@@ -107,11 +107,9 @@ in stdenv'.mkDerivation (finalAttrs: {
-     owner = "mpv-player";
-     repo = "mpv";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-izAz9Iiam7tJAWIQkmn2cKOfoaog8oPKq4sOUtp1nvU=";
-+    hash = "sha256-dFajnCpGlNqUv33A8eFEn8kjtzIPkcBY5j0gNVlaiIY=";
+@@ -256,6 +257,8 @@ in stdenv'.mkDerivation (finalAttrs: {
+     vapoursynthSupport
+     vapoursynth
+     ;
++
++    wrapper = callPackage ./wrapper.nix { };
    };
  
--  patches = [ ./darwin-sigtool-no-deep.patch ];
+   meta = {
+diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
+index b427318121ef..533ede74f874 100644
+--- a/pkgs/applications/video/mpv/wrapper.nix
++++ b/pkgs/applications/video/mpv/wrapper.nix
+@@ -7,21 +7,23 @@
+ , symlinkJoin
+ , writeTextDir
+ , yt-dlp
++# the unwrapped mpv derivation
++, mpv
+ }:
+ 
+-# the unwrapped mpv derivation - 1st argument to `wrapMpv`
+-mpv:
 -
-   postPatch = lib.concatStringsSep "\n" [
-     # Don't reference compile time dependencies or create a build outputs cycle
-     # between out and dev
-@@ -162,7 +160,7 @@ in stdenv'.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-   ]
--  ++ lib.optionals stdenv.isDarwin [ xcbuild.xcrun rcodesign ]
-+  ++ lib.optionals stdenv.isDarwin [ buildPackages.darwin.sigtool xcbuild.xcrun ]
-   ++ lib.optionals swiftSupport [ swift ]
-   ++ lib.optionals waylandSupport [ wayland-scanner ];
+ let
+-  # arguments to the function (exposed as `wrapMpv` in all-packages.nix)
++  # arguments to the function (exposed as `mpv-unwrapped.wrapper` in top-level)
+   wrapper = {
++    mpv,
+     extraMakeWrapperArgs ? [],
+     youtubeSupport ? true,
+-    # a set of derivations (probably from `mpvScripts`) where each is
+-    # expected to have a `scriptName` passthru attribute that points to the
+-    # name of the script that would reside in the script's derivation's
++    # a set of derivations (probably from `mpvScripts`) where each is expected
++    # to have a `scriptName` passthru attribute that points to the name of the
++    # script that would reside in the script's derivation's
+     # `$out/share/mpv/scripts/`.
+-    # A script can optionally also provide an `extraWrapperArgs` passthru attribute.
++    #
++    # A script can optionally also provide `passthru.extraWrapperArgs`
++    # attribute.
+     scripts ? [],
+     extraUmpvWrapperArgs ? []
+   }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32774b726b66..175aab8601a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32942,11 +32942,10 @@ with pkgs;
+     inherit lua;
+   };
+ 
+-  shaka-packager = callPackage ../applications/video/shaka-packager { };
++  # Wrap avoiding rebuild
++  mpv = mpv-unwrapped.wrapper { mpv = mpv-unwrapped; };
+ 
+-  # Wraps without triggering a rebuild
+-  wrapMpv = callPackage ../applications/video/mpv/wrapper.nix { };
+-  mpv = wrapMpv mpv-unwrapped { };
++  shaka-packager = callPackage ../applications/video/shaka-packager { };
+ 
+   mpvpaper = callPackage ../tools/wayland/mpvpaper { };
  

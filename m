@@ -1,34 +1,31 @@
 From: "Toast" <39011842+toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add toast
-Date: Mon, 15 Apr 2024 21:31:29 +0000
-Message-ID: <304377.patch.bfa3d5d347d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] handheld-daemon: add toast to maintainers
+Date: Mon, 15 Apr 2024 21:31:30 +0000
+Message-ID: <304377.patch.8af7d4fcb8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <304377@nixpkgs.nixlore.dev>
 References: <304377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304377/commits/bfa3d5d347d31a2fec86f963a55d7e079ded1239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304377/commits/8af7d4fcb8a35f67eb94b632361e80654410f505
 X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ha/handheld-daemon/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 38b8896c1883..964c636bf3bc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20259,6 +20259,11 @@
-     githubId = 9853194;
-     name = "Philipp Bartsch";
+diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+index bb0c9d65bfe1..89f4e6e6e04b 100644
+--- a/pkgs/by-name/ha/handheld-daemon/package.nix
++++ b/pkgs/by-name/ha/handheld-daemon/package.nix
+@@ -48,7 +48,7 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Linux support for handheld gaming devices like the Legion Go, ROG Ally, and GPD Win";
+     platforms = platforms.linux;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ appsforartists ];
++    maintainers = with maintainers; [ appsforartists toast ];
+     mainProgram = "hhd";
    };
-+  toast = {
-+    name = "Toast";
-+    github = "toast003";
-+    githubId = 39011842;
-+  };
-   toastal = {
-     email = "toastal+nix@posteo.net";
-     matrix = "@toastal:mozilla.org";
+ }

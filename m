@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Lomiri shell package, modules & tests: init
-Date: Sun, 14 Apr 2024 20:45:19 +0000
-Message-ID: <292872.merged.1713127519@nixpkgs.nixlore.dev>
-In-Reply-To: <292872@nixpkgs.nixlore.dev>
-References: <292872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: nuke sycoca on activation
+Date: Mon, 15 Apr 2024 21:08:02 +0000
+Message-ID: <292748.c2057812044@nixpkgs.nixlore.dev>
+In-Reply-To: <292748@nixpkgs.nixlore.dev>
+References: <292748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292748#issuecomment-2057812044
+X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f9dfce316689cc96c48be5b28ee7d5eb1381e8c.
+> This should improve with the kservice changes in the next unstable update.
+
+I just updated and tested it.
+
+It does fix the majority of icons, however for some reason the `org.kde.dolphin.desktop` icon shows up as blank.
+
+If I click on it though, the icon comes up just fine. Close it, and it's back to the blank icon again.

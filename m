@@ -1,51 +1,181 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] iredis: 1.14.1 -> 1.15.0
-Date: Mon, 15 Apr 2024 13:37:41 +0000
-Message-ID: <304279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] iredis: migrate to by-name
+Date: Mon, 15 Apr 2024 13:37:42 +0000
+Message-ID: <304279.patch.5b07b1005bde@nixpkgs.nixlore.dev>
+In-Reply-To: <304279@nixpkgs.nixlore.dev>
+References: <304279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304279/commits/5b07b1005bde41926e4645645fb3302a733ccbfc
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/laixintao/iredis/compare/v1.14.1...v1.15.0
-
-Changelog: https://github.com/laixintao/iredis/raw/v1.15.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ir/iredis/package.nix  | 67 +++++++++++++++++++++++++++++
+ pkgs/tools/admin/iredis/default.nix | 67 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 -
+ 3 files changed, 67 insertions(+), 69 deletions(-)
+ create mode 100644 pkgs/by-name/ir/iredis/package.nix
+ delete mode 100644 pkgs/tools/admin/iredis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304279
-base-commit: 2436aaf8fad634ee66a6280fb82a19c1771c173f
+diff --git a/pkgs/by-name/ir/iredis/package.nix b/pkgs/by-name/ir/iredis/package.nix
+new file mode 100644
+index 000000000000..2c57aa166978
+--- /dev/null
++++ b/pkgs/by-name/ir/iredis/package.nix
+@@ -0,0 +1,67 @@
++{ lib
++, stdenv
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "iredis";
++  version = "1.14.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "laixintao";
++    repo = "iredis";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ojS2wtxggZPp73n9SjPRAzBlnF1ScK/pNVGvAYKmQ5Y=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'wcwidth = "0.1.9"' 'wcwidth = "*"'
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pygments
++    click
++    configobj
++    mistune
++    packaging
++    pendulum
++    prompt-toolkit
++    redis
++    wcwidth
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    pexpect
++  ];
++
++  pytestFlagsArray = [
++    # Fails on sandbox
++    "--ignore=tests/unittests/test_client.py"
++    "--deselect=tests/unittests/test_render_functions.py::test_render_unixtime_config_raw"
++    "--deselect=tests/unittests/test_render_functions.py::test_render_time"
++    # Only execute unittests, because cli tests require a running Redis
++    "tests/unittests/"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Flaky test
++    "--deselect=tests/unittests/test_utils.py::test_timer"
++  ];
++
++  pythonImportsCheck = [ "iredis" ];
++
++  meta = with lib; {
++    description = "A Terminal Client for Redis with AutoCompletion and Syntax Highlighting";
++    changelog = "https://github.com/laixintao/iredis/raw/${src.rev}/CHANGELOG.md";
++    homepage = "https://iredis.io/";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ marsam ];
++    mainProgram = "iredis";
++  };
++}
+diff --git a/pkgs/tools/admin/iredis/default.nix b/pkgs/tools/admin/iredis/default.nix
+deleted file mode 100644
+index 2c57aa166978..000000000000
+--- a/pkgs/tools/admin/iredis/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ lib
+-, stdenv
+-, python3
+-, fetchFromGitHub
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "iredis";
+-  version = "1.14.1";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "laixintao";
+-    repo = "iredis";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-ojS2wtxggZPp73n9SjPRAzBlnF1ScK/pNVGvAYKmQ5Y=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'wcwidth = "0.1.9"' 'wcwidth = "*"'
+-  '';
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    poetry-core
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    pygments
+-    click
+-    configobj
+-    mistune
+-    packaging
+-    pendulum
+-    prompt-toolkit
+-    redis
+-    wcwidth
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-    pexpect
+-  ];
+-
+-  pytestFlagsArray = [
+-    # Fails on sandbox
+-    "--ignore=tests/unittests/test_client.py"
+-    "--deselect=tests/unittests/test_render_functions.py::test_render_unixtime_config_raw"
+-    "--deselect=tests/unittests/test_render_functions.py::test_render_time"
+-    # Only execute unittests, because cli tests require a running Redis
+-    "tests/unittests/"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Flaky test
+-    "--deselect=tests/unittests/test_utils.py::test_timer"
+-  ];
+-
+-  pythonImportsCheck = [ "iredis" ];
+-
+-  meta = with lib; {
+-    description = "A Terminal Client for Redis with AutoCompletion and Syntax Highlighting";
+-    changelog = "https://github.com/laixintao/iredis/raw/${src.rev}/CHANGELOG.md";
+-    homepage = "https://iredis.io/";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ marsam ];
+-    mainProgram = "iredis";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc561f15417a..f74071049959 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10231,8 +10231,6 @@ with pkgs;
+ 
+   ktailctl = kdePackages.callPackage ../applications/networking/ktailctl {};
+ 
+-  iredis = callPackage ../tools/admin/iredis { };
+-
+   ispell = callPackage ../tools/text/ispell { };
+ 
+   iodash = callPackage ../development/libraries/iodash { };

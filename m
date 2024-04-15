@@ -1,53 +1,100 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] palemoon-bin: 33.0.0 -> 33.0.2, add meta.updateScript
-Date: Mon, 15 Apr 2024 13:10:05 +0000
-Message-ID: <304269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] palemoon-bin: Add meta.updateScript
+Date: Mon, 15 Apr 2024 13:10:06 +0000
+Message-ID: <304269.patch.35aa61baf167@nixpkgs.nixlore.dev>
+In-Reply-To: <304269@nixpkgs.nixlore.dev>
+References: <304269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304269/commits/35aa61baf1671b8aabf95cfe222d9f7040a8192c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now I remember why this kept falling behind, I forgot to port the updateScript when we dropped our source-built `palemoon` :sweat:
-
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/f379e0e9-1850-4df0-b851-598623e0de7f)
-
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/8a8f04d2-3c6e-4e5e-9aee-7165abb41fea)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/palemoon/bin.nix      | 57 +++++++++++++++----
+ 1 file changed, 45 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304269
-base-commit: 51af928dececa60ead6a811e1899e4974b90e8b7
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index bc4235d82795..1e993ddbb5b5 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -14,6 +14,7 @@
+ , libpulseaudio
+ , makeDesktopItem
+ , wrapGAppsHook
++, writeScript
+ , testers
+ }:
+ 
+@@ -21,16 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+   version = "33.0.0";
+ 
+-  src = fetchzip {
+-    urls = [
+-      "https://rm-eu.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+-      "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+-    ];
+-    hash = if withGTK3 then
+-      "sha256-qZX23dsKNg5AOIaBAAmTWT6VDEl3OGz3kb3idtvJElw="
+-    else
+-      "sha256-Lz1+5I8Rj0GrBUBTJoRsatpyzkqVHZuWbKARkuWFs5U=";
+-  };
++  src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+   preferLocalBuild = true;
+ 
+@@ -155,8 +147,49 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGApp $out/lib/palemoon/palemoon
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = finalAttrs.finalPackage;
++  passthru = {
++    sources = let
++      urlRegionVariants = buildVariant: map
++        (region: "https://rm-${region}.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-${buildVariant}.tar.xz")
++        [
++          "eu"
++          "us"
++        ];
++    in {
++      gtk3 = fetchzip {
++        urls = urlRegionVariants "gtk3";
++        hash = "sha256-qZX23dsKNg5AOIaBAAmTWT6VDEl3OGz3kb3idtvJElw=";
++      };
++      gtk2 = fetchzip {
++        urls = urlRegionVariants "gtk2";
++        hash = "sha256-Lz1+5I8Rj0GrBUBTJoRsatpyzkqVHZuWbKARkuWFs5U=";
++      };
++    };
++
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
++
++    updateScript = writeScript "update-palemoon-bin" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts curl libxml2
++
++      set -eu -o pipefail
++
++      # Only release note announcement == finalized release
++      version="$(
++        curl -s 'http://www.palemoon.org/releasenotes.shtml' |
++        xmllint --html --xpath 'html/body/table/tbody/tr/td/h3/text()' - 2>/dev/null | head -n1 |
++        sed 's/v\(\S*\).*/\1/'
++      )"
++
++      for variant in gtk3 gtk2; do
++        # The script will not perform an update when the version attribute is up to date from previous platform run
++        # We need to clear it before each run
++        update-source-version palemoon-bin 0 "${lib.fakeHash}" --source-key="sources.$variant"
++        update-source-version palemoon-bin "$version" --source-key="sources.$variant"
++      done
++    '';
+   };
+ 
+   meta = with lib; {

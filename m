@@ -1,19 +1,22 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add mdDoc back in to provide proper warning; set explicit timeline for removal
-Date: Mon, 15 Apr 2024 16:14:36 +0000
-Message-ID: <304277.c2057233599@nixpkgs.nixlore.dev>
-In-Reply-To: <304277@nixpkgs.nixlore.dev>
-References: <304277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: remove `python` from dependencies
+Date: Mon, 15 Apr 2024 16:15:03 +0000
+Message-ID: <304313.rc1566047612@nixpkgs.nixlore.dev>
+In-Reply-To: <304313.rc1566020900@nixpkgs.nixlore.dev>
+References: <304313@nixpkgs.nixlore.dev> <304313.rc1566020900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304277#issuecomment-2057233599
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304313#discussion_r1566047612
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does that mean we should move the impl from `options.nix` to `deprecated.nix` as well?
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -306,40 +291,6 @@ let
+>      };
+>  
+>      passthru = {
+> -      shellPath = "/bin/fish";
 
-I think so? After that, pulling that impl into options.nix through `inherit (lib.misc) mdDoc` or similar. For some reason, the filename is `deprecated.nix` but the exported name is `misc`. 🤔 
-
-Personally I'm fine to merge as-is, just putting the thought out there about the general "how do things in `lib` get deprecated?" question.
+Fixed.

@@ -1,17 +1,17 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: make inputDerivation never fixed-output
-Date: Mon, 15 Apr 2024 11:12:03 +0000
-Message-ID: <304213.r2000788199@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 11:12:32 +0000
+Message-ID: <304213.c2056573573@nixpkgs.nixlore.dev>
 In-Reply-To: <304213@nixpkgs.nixlore.dev>
 References: <304213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304213#pullrequestreview-2000788199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304213#issuecomment-2056573573
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> this code is almost not used at all
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+That's fine. No reason not to fix it!

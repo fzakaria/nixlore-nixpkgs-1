@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cloudflared_2024.2.1_=E2=86=92_2024.3.0?=
-Date: Sun, 14 Apr 2024 08:04:20 +0000
-Message-ID: <298625.closed.1713081860@nixpkgs.nixlore.dev>
-In-Reply-To: <298625@nixpkgs.nixlore.dev>
-References: <298625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/attrsets: add mapCartesianProduct function
+Date: Mon, 15 Apr 2024 09:27:24 +0000
+Message-ID: <298680.c2056369013@nixpkgs.nixlore.dev>
+In-Reply-To: <298680@nixpkgs.nixlore.dev>
+References: <298680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298625
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680#issuecomment-2056369013
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@infinisil could you have a look at the remaining open questions when you get a chance? Thanks

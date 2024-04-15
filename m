@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
-Date: Mon, 15 Apr 2024 16:03:20 +0000
-Message-ID: <302269.rc1566030960@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 16:04:25 +0000
+Message-ID: <302269.rc1566032708@nixpkgs.nixlore.dev>
 In-Reply-To: <302269.rc1565965868@nixpkgs.nixlore.dev>
 References: <302269@nixpkgs.nixlore.dev> <302269.rc1565965868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1566030960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1566032708
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildPhase = ''
 
-If upstream supports building with clang, it should probably be substituting `$(CC)` for GCC instead of using the path to GCC. Also, substituting a dependency directly into the build phase probably breaks cross-compilation and definitely prevents `overrideSDK` from working should it be needed in the future.
+This should also probably be overriding `postPatch`, so it can use the `buildPhase` for `make`.

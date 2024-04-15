@@ -1,42 +1,28 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Possible fix, but some other error arises again
-Date: Mon, 15 Apr 2024 12:46:47 +0000
-Message-ID: <304264.patch.dbc6a36ac85b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memos: 0.13.2 -> 0.21.0
+Date: Mon, 15 Apr 2024 12:47:57 +0000
+Message-ID: <304264.c2056774118@nixpkgs.nixlore.dev>
 In-Reply-To: <304264@nixpkgs.nixlore.dev>
 References: <304264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304264/commits/dbc6a36ac85b5155bf3ee36c0dea908bebfc27d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304264#issuecomment-2056774118
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/memos/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Pinging maintainers: @5aaee9 who added the package. Whenever I try to build the package it seems to fail with error. 
 
-diff --git a/pkgs/servers/memos/default.nix b/pkgs/servers/memos/default.nix
-index 7ad471306158..af2e3b7f1b72 100644
---- a/pkgs/servers/memos/default.nix
-+++ b/pkgs/servers/memos/default.nix
-@@ -13,15 +13,18 @@ let
-     pname = "memos-web";
-     inherit version;
- 
--    src = "${src}/web";
-+    src = "${src}";
- 
-     npmDepsHash = "sha256-uZwFgpAdD3xnXaimu5zGcKWSco4S4Z08+y1e3kPRGf4=";
- 
-     postPatch = ''
-+      cd web
-       cp ${./package-lock.json} package-lock.json
-+      cp ${./package.json} package.json
-     '';
- 
-     installPhase = ''
-+      cd web
-       cp -r dist $out
-     '';
-   };
+```
+memos-web> npm ERR! code 1
+memos-web> npm ERR! path /build/web
+memos-web> npm ERR! command failed
+memos-web> npm ERR! command sh -c cd ../proto && buf generate
+memos-web> npm ERR! sh: line 1: cd: ../proto: No such file or directory
+memos-web> 
+memos-web> npm ERR! Log files were not written due to an error writing to the directory: /nix/store/mpwbrmbc2hhvi7d37va614c0ik4gjq0m-memos-web-0.21.0-npm-deps/_logs
+memos-web> npm ERR! You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+```
+
+Any help would be appreciated

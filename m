@@ -1,35 +1,15 @@
-From: "ners" <ners@gmx.ch>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.clion: add missing dependencies
-Date: Mon, 15 Apr 2024 09:12:32 +0000
-Message-ID: <304223.patch.e7e99e2e219a@nixpkgs.nixlore.dev>
-In-Reply-To: <304223@nixpkgs.nixlore.dev>
-References: <304223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.49.0 -> 0.50.0
+Date: Mon, 15 Apr 2024 09:13:24 +0000
+Message-ID: <304134.c2056332446@nixpkgs.nixlore.dev>
+In-Reply-To: <304134@nixpkgs.nixlore.dev>
+References: <304134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304223/commits/e7e99e2e219a74753ff8aa14ed57231597ad6b75
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304134#issuecomment-2056332446
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fa055bd83050..4c53a5bbe59e 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -100,10 +100,12 @@ rec {
-   clion = (mkJetBrainsProduct {
-     pname = "clion";
-     extraBuildInputs = lib.optionals (stdenv.isLinux) [
-+      fontconfig
-       python3
-       stdenv.cc.cc
-       openssl
-       libxcrypt-legacy
-+      lttng-ust_2_12
-       musl
-     ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-       expat
+Thanks for merging this so quickly, @marsam, 🙂👍

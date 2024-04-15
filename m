@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro.mame: unstable-2024-04-05 -> unstable-2024-04-10
-Date: Mon, 15 Apr 2024 08:54:38 +0000
-Message-ID: <304217.r2000390076@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 08:54:52 +0000
+Message-ID: <304217.c2056284293@nixpkgs.nixlore.dev>
 In-Reply-To: <304217@nixpkgs.nixlore.dev>
 References: <304217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304217#pullrequestreview-2000390076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304217#issuecomment-2056284293
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+@ofborg eval

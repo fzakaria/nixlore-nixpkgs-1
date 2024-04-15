@@ -1,27 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jrl-cmakemodules: init at 0-unstable-2024-04-12
-Date: Mon, 15 Apr 2024 06:21:05 +0000
-Message-ID: <303339.rc1565231096@nixpkgs.nixlore.dev>
-In-Reply-To: <303339.rc1565014044@nixpkgs.nixlore.dev>
-References: <303339@nixpkgs.nixlore.dev> <303339.rc1565014044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: 0.8.4 -> 0.8.5
+Date: Mon, 15 Apr 2024 07:00:49 +0000
+Message-ID: <303203.merged.1713164449@nixpkgs.nixlore.dev>
+In-Reply-To: <303203@nixpkgs.nixlore.dev>
+References: <303203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303339#discussion_r1565231096
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303203
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "jrl-cmakemodules";
-> +  version = "unstable-2024-04-12";
-
-Ok, thanks !
+Merged into staging as 66908d28adf8830ad8bd8e0101f6ab78cc15fb5b.

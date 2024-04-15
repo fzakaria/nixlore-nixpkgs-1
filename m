@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
-Date: Mon, 15 Apr 2024 16:05:30 +0000
-Message-ID: <302269.rc1566034457@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 16:07:24 +0000
+Message-ID: <302269.rc1566037313@nixpkgs.nixlore.dev>
 In-Reply-To: <302269.rc1565965868@nixpkgs.nixlore.dev>
 References: <302269@nixpkgs.nixlore.dev> <302269.rc1565965868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1566034457
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1566037313
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildPhase = ''
 
-And `--replace-fail` instead of `--replace` in case the `Makefile` changes and the substitution stops happening.
+And if it doesn't support building with clang, do the same as @reckenrode said, but use gccStdenv instead of stdenv. You should not use stdenvNoCC here in any case.

@@ -1,29 +1,27 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Mon, 15 Apr 2024 16:03:13 +0000
-Message-ID: <302136.rc1566030789@nixpkgs.nixlore.dev>
-In-Reply-To: <302136.rc1564725613@nixpkgs.nixlore.dev>
-References: <302136@nixpkgs.nixlore.dev> <302136.rc1564725613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
+Date: Mon, 15 Apr 2024 16:03:20 +0000
+Message-ID: <302269.rc1566030960@nixpkgs.nixlore.dev>
+In-Reply-To: <302269.rc1565965868@nixpkgs.nixlore.dev>
+References: <302269@nixpkgs.nixlore.dev> <302269.rc1565965868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1566030789
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1566030960
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-> @@ -0,0 +1,356 @@
+> diff --git a/pkgs/by-name/th/thc-secure-delete/package.nix b/pkgs/by-name/th/thc-secure-delete/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  artisan = "${cfg.package}/artisan";
+> +    repo = "thc-secure-delete";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-hvWuxFkzhOSCplPtyjRtn36bIk6KdPBcpr3lAmiAyfE=";
+> +  };
 > +
-> +  env-file-values = filterAttrs (n: v: hasSuffix "_FILE" n) cfg.settings;
-> +  env-nonfile-values = filterAttrs (n: v: ! hasSuffix "_FILE" n) cfg.settings;
+> +  build-systems = [ pkg-config gcc ];
 > +
-> +  fileenv-func = ''
-> +    ${concatLines (mapAttrsToList
-> +      (n: v: "export ${n}=\"${toString v}\"")
+> +  buildPhase = ''
 
-Changed this too. The entire env file is a mess anyway, so changed the approach to use `lib.strings.toShellVar` instead and then just used plain bash loops to do everything else.
-
-Edit: Ended up being closer to what you suggested.
+If upstream supports building with clang, it should probably be substituting `$(CC)` for GCC instead of using the path to GCC. Also, substituting a dependency directly into the build phase probably breaks cross-compilation and definitely prevents `overrideSDK` from working should it be needed in the future.

@@ -1,20 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sh hx` fails
-Date: Mon, 15 Apr 2024 06:57:59 +0000
-Message-ID: <304186.c2055706109@nixpkgs.nixlore.dev>
-In-Reply-To: <304186@nixpkgs.nixlore.dev>
-References: <304186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.34 -> 0.4.35
+Date: Mon, 15 Apr 2024 06:58:00 +0000
+Message-ID: <304158.r2000151084@nixpkgs.nixlore.dev>
+In-Reply-To: <304158@nixpkgs.nixlore.dev>
+References: <304158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304186#issuecomment-2055706109
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304158#pullrequestreview-2000151084
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you run `hx` or `sh hx` in kitty manually?
+Approved.
 
-```
-❯  sh hx                        
-sh: hx: No such file or directory
-```
+Reviewed-by: shyim <shyim@users.noreply.github.com>

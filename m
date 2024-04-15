@@ -1,42 +1,54 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dotslash: 0.3.0 -> 0.4.1
-Date: Mon, 15 Apr 2024 20:52:05 +0000
-Message-ID: <304366.patch.285c0d50e368@nixpkgs.nixlore.dev>
-In-Reply-To: <304366@nixpkgs.nixlore.dev>
-References: <304366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] python311Packages.blosc2: add patches for CVE-2024-3203 & CVE-2024-3204
+Date: Mon, 15 Apr 2024 20:52:56 +0000
+Message-ID: <304367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304366/commits/285c0d50e3687662d929ac79e4ab5bc854f7f3ac
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304367
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
-Change-Id: I36fa2860f7cc1cbf590707b0a313ca5dcadac2ac
----
- pkgs/by-name/do/dotslash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/do/dotslash/package.nix b/pkgs/by-name/do/dotslash/package.nix
-index 66726384b23f..90bfc0a7b7a1 100644
---- a/pkgs/by-name/do/dotslash/package.nix
-+++ b/pkgs/by-name/do/dotslash/package.nix
-@@ -4,14 +4,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotslash";
--  version = "0.3.0";
-+  version = "0.4.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-rgcvpr6/Xss4zDR7IRXL2THAtUQL6WE8Mv9XuM9unBI=";
-+    hash = "sha256-d9ig6YO5kx4Qd8Ut70U4X+t8a9+MUyzPoDF/y7avP38=";
-   };
- 
--  cargoHash = "sha256-WkC+8epqCJWIU1f5kCLsqgGiSvWZH1mbZabQUnGVwB4=";
-+  cargoHash = "sha256-URZ6HfyfY2Fh4iVMoG4OkQFFuLIRV7s5hlZLUFzeUvA=";
-   doCheck = false; # http tests
- 
-   passthru = {
+https://nvd.nist.gov/vuln/detail/CVE-2024-3203
+https://nvd.nist.gov/vuln/detail/CVE-2024-3204
+
+23.11's `python3Packages.blosc2` still uses the bundled c-blosc2, whereas unstable uses the "system" c-blosc2 (which 23.11 doesn't even have) that has been independently bumped past this problem.
+
+Have only done `nixpkgs-review` up to `sfepy` because life's too short to run `sfepy`'s test suite.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304367
+base-commit: 69be1d097dd9a8422cfc4e89811304fb40f22626

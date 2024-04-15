@@ -1,59 +1,63 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] frr: 9.1 -> 10.0
-Date: Mon, 15 Apr 2024 10:23:51 +0000
-Message-ID: <304232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] frr: 9.1 -> 10.0
+Date: Mon, 15 Apr 2024 10:23:52 +0000
+Message-ID: <304232.patch.0b2fd04c0cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <304232@nixpkgs.nixlore.dev>
+References: <304232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232/commits/0b2fd04c0cc55211a5ada9221a2a0e9bac275c78
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Release notes:
+https://github.com/FRRouting/frr/releases/tag/frr-10.0
 
-Release notes: https://github.com/FRRouting/frr/releases/tag/frr-10.0
+Breaking changes relevant for NixOS:
+- bgpd: Enable enforce-first-as by default for BGP -> may disable for RR
 
-Breaking changes:
+Some Notable changes:
+- BGP RPKI VRF support
+- Introduce local host routes
 
-- per-daemon config files no longer supported -> only when writing, not possible with configs in read-only store paths
-- noprefixroute flag for interface prefixes with NetworkManager -> routes with noprefixroute set no longer inserted into advertised set, should be no real issue
-- -n is required for mgmtd -> currently netns-based VRFs are not supported in the module. I'd ignore this until someone needs it explicitely.
-- Enable enforce-first-as by default for BGP -> likely breaks Route Reflector/Route Server Setups -> mention in release notes?
-- Deprecate ConfD -> confd is deprecated by its developing company tail-f
+Notable fixes:
+- Fix crash in OSPF TE parsing
 
-Currently WIP, opened for possible discussion.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
+ pkgs/servers/frr/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304232
-base-commit: 5b0e7d51711c70bbb146dd04d9af310691248542
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index d4adb5ed34fa..ba1f46414f6a 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -86,24 +86,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+ 
+ stdenv.mkDerivation rec {
+   pname = "frr";
+-  version = "9.1";
++  version = "10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "FRRouting";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-oDPr51vI+tlT1IiUPufmZh/UE0TNKWrn4RqpnGoGxNo=";
++    hash = "sha256-vvh9z2hmjvAA7OXgrUmlcrrTE5MRedZzfmhX5FEDKwE=";
+   };
+ 
+-  patches = [
+-    # fixes crash in OSPF TE parsing
+-    (fetchpatch {
+-      name = "CVE-2024-27913.patch";
+-      url = "https://github.com/FRRouting/frr/commit/541503eecd302d2cc8456167d130014cd2cf1134.patch";
+-      hash = "sha256-7NxPlQK/6lbLs/NqNi4OZ2uBWfXw99SiXDR6okNvJlg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-04-12
-Date: Mon, 15 Apr 2024 09:43:27 +0000
-Message-ID: <303527.c2056400406@nixpkgs.nixlore.dev>
-In-Reply-To: <303527@nixpkgs.nixlore.dev>
-References: <303527@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_webkitgtk:_2.44.0_?= =?utf-8?q?=E2=86=92_2.44.1?=
+Date: Mon, 15 Apr 2024 11:34:28 +0000
+Message-ID: <303534.merged.1713180868@nixpkgs.nixlore.dev>
+In-Reply-To: <303534@nixpkgs.nixlore.dev>
+References: <303534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527#issuecomment-2056400406
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303534
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened upstream issue for `toolz` test failure: https://github.com/pytoolz/toolz/issues/577 We can disable that test with a proper comment if they don't reply quickly.
+Merged into release-23.11 as 140546acf30a8212a03a88ded8506413fa3b5d21.

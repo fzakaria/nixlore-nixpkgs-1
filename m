@@ -1,19 +1,16 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils 2.41 -> 2.42
-Date: Mon, 15 Apr 2024 11:18:24 +0000
-Message-ID: <304035.c2056583590@nixpkgs.nixlore.dev>
-In-Reply-To: <304035@nixpkgs.nixlore.dev>
-References: <304035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.37.94 -> 4.37.101
+Date: Mon, 15 Apr 2024 11:30:12 +0000
+Message-ID: <303792.c2056604497@nixpkgs.nixlore.dev>
+In-Reply-To: <303792@nixpkgs.nixlore.dev>
+References: <303792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304035#issuecomment-2056583590
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303792#issuecomment-2056604497
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase the PR by following the instructions in the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-
-I built a bunch of packages and a couple failed:
-- `kexec-tools`: [fix is in upstream](https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/commit/?id=328de8e00e298f00d7ba6b25dc3950147e9642e6) repo and will be included in the next release.
-- `python311Packages.curio`: This is a new one. Has already been [reported upstream](https://github.com/dabeaz/curio/issues/368).
+Successfully created backport PR for `release-23.11`:
+- #304244

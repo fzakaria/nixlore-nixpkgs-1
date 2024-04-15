@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-gtk-theme: new tweak: everforest
-Date: Mon, 15 Apr 2024 10:07:20 +0000
-Message-ID: <304102.merged.1713175640@nixpkgs.nixlore.dev>
-In-Reply-To: <304102@nixpkgs.nixlore.dev>
-References: <304102@nixpkgs.nixlore.dev>
+Subject: Re: BUG: KFENCE: use-after-free read in amdgpu_bo_move+0x1ce/0x710 [amdgpu]
+Date: Mon, 15 Apr 2024 10:17:53 +0000
+Message-ID: <304090.c2056467564@nixpkgs.nixlore.dev>
+In-Reply-To: <304090@nixpkgs.nixlore.dev>
+References: <304090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304102
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304090#issuecomment-2056467564
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89e7f485103b9c41eb091b06f82d9b405939fd2.
+You'll probably need to apply the patch on your current kernel to fix the issue or wait until the 6.9/6.10 kernel is released.
+
+https://lists.freedesktop.org/archives/amd-gfx/2024-March/105680.html

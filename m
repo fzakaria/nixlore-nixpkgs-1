@@ -1,17 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: use sri hash in updateScript
-Date: Mon, 15 Apr 2024 16:10:22 +0000
-Message-ID: <304314.r2001528516@nixpkgs.nixlore.dev>
-In-Reply-To: <304314@nixpkgs.nixlore.dev>
-References: <304314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] linuxPackages.mwprocapture: 1.3.0.4373 -> 1.3.0.4390
+Date: Mon, 15 Apr 2024 16:13:31 +0000
+Message-ID: <304317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304314#pullrequestreview-2001528516
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304317
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #302797.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304317
+base-commit: ff44be4d8ff33f797ff3e3f87153d4f3b6a85ffb

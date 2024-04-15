@@ -1,17 +1,27 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Mon, 15 Apr 2024 17:57:30 +0000
-Message-ID: <297434.r2001832162@nixpkgs.nixlore.dev>
-In-Reply-To: <297434@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: add cloudHypervisorSupport
+Date: Mon, 15 Apr 2024 23:11:24 +0000
+Message-ID: <297475.rc1566528390@nixpkgs.nixlore.dev>
+In-Reply-To: <297475.rc1565865827@nixpkgs.nixlore.dev>
+References: <297475@nixpkgs.nixlore.dev> <297475.rc1565865827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#pullrequestreview-2001832162
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297475#discussion_r1566528390
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -24,41 +24,36 @@
+> [...]
+>  # doing.
+>  , sourceDebug ? false
+> +, projectDscPath ? {
+> +    i686 = "OvmfPkg/OvmfPkgIa32.dsc";
+> +    x86_64 = "OvmfPkg/OvmfPkgX64.dsc";
+> +    aarch64 = "ArmVirtPkg/ArmVirtQemu.dsc";
+> +    riscv64 = "OvmfPkg/RiscVVirt/RiscVVirtQemu.dsc";
+> +  }.${stdenv.hostPlatform.parsed.cpu.name}
 
-Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
+Good ideas. Thanks!

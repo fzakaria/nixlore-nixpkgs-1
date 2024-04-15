@@ -1,17 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-infra jitsi prep
-Date: Sun, 14 Apr 2024 19:41:25 +0000
-Message-ID: <297809.r1999732776@nixpkgs.nixlore.dev>
-In-Reply-To: <297809@nixpkgs.nixlore.dev>
-References: <297809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: reduce closure size when using extra components
+Date: Mon, 15 Apr 2024 23:42:33 +0000
+Message-ID: <297933.r2002349764@nixpkgs.nixlore.dev>
+In-Reply-To: <297933@nixpkgs.nixlore.dev>
+References: <297933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297809#pullrequestreview-1999732776
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297933#pullrequestreview-2002349764
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I'm not sure it's a good idea to add more technical debt in the Jitsi module to fix the fact that the Prosody module doesn't use a nice user-facing API. OTOH, I also use neither of those modules, so it would be nice to get active users / maintainers for this software to weigh in.
+Ah, thank you!
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>

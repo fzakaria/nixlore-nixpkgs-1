@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shaka-packager: 2.6.1 -> 3.2.0
-Date: Mon, 15 Apr 2024 18:47:32 +0000
-Message-ID: <301846.r2001916912@nixpkgs.nixlore.dev>
-In-Reply-To: <301846@nixpkgs.nixlore.dev>
-References: <301846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitg: 41 -> 44
+Date: Mon, 15 Apr 2024 20:21:16 +0000
+Message-ID: <301869.c2057735791@nixpkgs.nixlore.dev>
+In-Reply-To: <301869@nixpkgs.nixlore.dev>
+References: <301869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#pullrequestreview-2001916912
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301869#issuecomment-2057735791
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'll make a note to drop the commit from gnome-46 during next rebase.

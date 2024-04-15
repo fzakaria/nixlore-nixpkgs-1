@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.aarch64-multiplatform.python311Packages.tpm2-pytss
-Date: Mon, 15 Apr 2024 16:48:45 +0000
-Message-ID: <302878.closed.1713199725@nixpkgs.nixlore.dev>
-In-Reply-To: <302878@nixpkgs.nixlore.dev>
-References: <302878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add beforeApply option attribute
+Date: Mon, 15 Apr 2024 17:54:44 +0000
+Message-ID: <302905.rc1566231379@nixpkgs.nixlore.dev>
+In-Reply-To: <302905.rc1558340087@nixpkgs.nixlore.dev>
+References: <302905@nixpkgs.nixlore.dev> <302905.rc1558340087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302878
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302905#discussion_r1566231379
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -807,6 +807,9 @@ let
+>  
+>      in warnDeprecation opt //
+>        { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+> +        # The merged value before applying the options `apply` function to it.
+> +        # In general though, `apply` should not be used, it's an anti-pattern.
+> +        beforeApply = res.mergedValue;
+
+Hmm, I might have overreacted.
+
+Bloat argument still stands though, or are we betting on _replacing_ `evalModules` in the foreseeable future?
+I like the idea of having time to do that... :)

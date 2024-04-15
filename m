@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Aegisub: refactor
-Date: Mon, 15 Apr 2024 22:25:07 +0000
-Message-ID: <304345.rc1566499919@nixpkgs.nixlore.dev>
-In-Reply-To: <304345.rc1566496069@nixpkgs.nixlore.dev>
-References: <304345@nixpkgs.nixlore.dev> <304345.rc1566496069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: add explicit SSL cert path
+Date: Mon, 15 Apr 2024 22:25:32 +0000
+Message-ID: <304330.r2002277006@nixpkgs.nixlore.dev>
+In-Reply-To: <304330@nixpkgs.nixlore.dev>
+References: <304330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304345#discussion_r1566499919
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304330#pullrequestreview-2002277006
+X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +    libiconv
-> +    libuchardet
-> +    pcre
-> +    wxGTK
-> +    zlib
-> +  ]
-> +  ++ lib.optionals alsaSupport [ alsa-lib ]
-> +  ++ lib.optionals openalSupport [ openal ]
+Approved.
 
-I solved it using another conditional.
+Reviewed-by: mahmoudk1000 <mahmoudk1000@users.noreply.github.com>

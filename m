@@ -1,17 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Mon, 15 Apr 2024 14:19:18 +0000
-Message-ID: <302300.c2056977582@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
+Date: Mon, 15 Apr 2024 15:15:52 +0000
+Message-ID: <302269.rc1565965868@nixpkgs.nixlore.dev>
+In-Reply-To: <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
+References: <302269@nixpkgs.nixlore.dev> <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2056977582
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1565965868
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see https://bugs.archlinux.org/task/78892 from the Archlinux folks, some numbers are in there and compare xz. I understood this PR as a way to avoid the xz dependency, due to the recent events.
+> diff --git a/pkgs/by-name/th/thc-secure-delete/package.nix b/pkgs/by-name/th/thc-secure-delete/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    repo = "thc-secure-delete";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-hvWuxFkzhOSCplPtyjRtn36bIk6KdPBcpr3lAmiAyfE=";
+> +  };
+> +
+> +  build-systems = [ pkg-config gcc ];
+> +
+> +  buildPhase = ''
 
-zstd has the (security?) advantage of being maintained by a large company.
+I don't think this is valid.
+
+Maybe ask @NixOS/darwin-maintainers ?

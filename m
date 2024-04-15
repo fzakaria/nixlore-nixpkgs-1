@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Mon, 15 Apr 2024 17:26:31 +0000
-Message-ID: <304141.c2057449498@nixpkgs.nixlore.dev>
-In-Reply-To: <304141@nixpkgs.nixlore.dev>
-References: <304141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan: 3.3.0 -> 3.4.0
+Date: Mon, 15 Apr 2024 17:26:51 +0000
+Message-ID: <304220.r2001775502@nixpkgs.nixlore.dev>
+In-Reply-To: <304220@nixpkgs.nixlore.dev>
+References: <304220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2057449498
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304220#pullrequestreview-2001775502
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build llvmPackages_git.clang
+Approved.
+
+👍
+
+Reviewed-by: afh <afh@users.noreply.github.com>

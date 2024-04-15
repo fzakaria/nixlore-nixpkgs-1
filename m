@@ -1,183 +1,47 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdrant: add patch for CVE-2024-3078
-Date: Mon, 15 Apr 2024 23:25:49 +0000
-Message-ID: <304387.patch.2666e17d3ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <304387@nixpkgs.nixlore.dev>
-References: <304387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcsh: remove AndersonTorres from maintainers
+Date: Mon, 15 Apr 2024 23:40:48 +0000
+Message-ID: <304388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304387/commits/2666e17d3ff7d456d5af3defd1ec7a8ea909d4ba
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304388
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../search/qdrant/1.7.4-CVE-2024-3078.patch   | 142 ++++++++++++++++++
- pkgs/servers/search/qdrant/default.nix        |   4 +
- 2 files changed, 146 insertions(+)
- create mode 100644 pkgs/servers/search/qdrant/1.7.4-CVE-2024-3078.patch
+## Description of changes
 
-diff --git a/pkgs/servers/search/qdrant/1.7.4-CVE-2024-3078.patch b/pkgs/servers/search/qdrant/1.7.4-CVE-2024-3078.patch
-new file mode 100644
-index 000000000000..b12b43834287
---- /dev/null
-+++ b/pkgs/servers/search/qdrant/1.7.4-CVE-2024-3078.patch
-@@ -0,0 +1,142 @@
-+Based on upstream 3ab5172e9c8f14fa1f7b24e7147eac74e2412b62 with minor
-+adjustments to apply to 1.7.4
-+
-+diff --git a/lib/collection/src/collection/snapshots.rs b/lib/collection/src/collection/snapshots.rs
-+index e5a8be9c..ca48fb9e 100644
-+--- a/lib/collection/src/collection/snapshots.rs
-++++ b/lib/collection/src/collection/snapshots.rs
-+@@ -241,35 +241,35 @@ impl Collection {
-+             .await
-+     }
-+ 
-++    /// Get full file path for a collection snapshot by name
-++    ///
-++    /// This enforces the file to be inside the snapshots directory
-+     pub async fn get_snapshot_path(&self, snapshot_name: &str) -> CollectionResult<PathBuf> {
-+-        let snapshot_path = self.snapshots_path.join(snapshot_name);
-+-
-+-        let absolute_snapshot_path =
-+-            snapshot_path
-+-                .canonicalize()
-+-                .map_err(|_| CollectionError::NotFound {
-+-                    what: format!("Snapshot {snapshot_name}"),
-+-                })?;
-+-
-+-        let absolute_snapshot_dir =
-+-            self.snapshots_path
-+-                .canonicalize()
-+-                .map_err(|_| CollectionError::NotFound {
-+-                    what: format!("Snapshot directory: {}", self.snapshots_path.display()),
-+-                })?;
-++        let absolute_snapshot_dir = self.snapshots_path.canonicalize().map_err(|_| {
-++            CollectionError::not_found(format!(
-++                "Snapshot directory: {}",
-++                self.snapshots_path.display()
-++            ))
-++        })?;
-++
-++        let absolute_snapshot_path = absolute_snapshot_dir
-++            .join(snapshot_name)
-++            .canonicalize()
-++            .map_err(|_| CollectionError::not_found(format!("Snapshot {snapshot_name}")))?;
-+ 
-+         if !absolute_snapshot_path.starts_with(absolute_snapshot_dir) {
-+-            return Err(CollectionError::NotFound {
-+-                what: format!("Snapshot {snapshot_name}"),
-+-            });
-++            return Err(CollectionError::not_found(format!(
-++                "Snapshot {snapshot_name}"
-++            )));
-+         }
-+ 
-+-        if !snapshot_path.exists() {
-+-            return Err(CollectionError::NotFound {
-+-                what: format!("Snapshot {snapshot_name}"),
-+-            });
-++        if !absolute_snapshot_path.exists() {
-++            return Err(CollectionError::not_found(format!(
-++                "Snapshot {snapshot_name}"
-++            )));
-+         }
-+-        Ok(snapshot_path)
-++
-++        Ok(absolute_snapshot_path)
-+     }
-+ 
-+     pub async fn list_shard_snapshots(
-+diff --git a/lib/collection/src/operations/types.rs b/lib/collection/src/operations/types.rs
-+index afc38d0f..63eae16e 100644
-+--- a/lib/collection/src/operations/types.rs
-++++ b/lib/collection/src/operations/types.rs
-+@@ -906,6 +906,10 @@ impl CollectionError {
-+         CollectionError::BadInput { description }
-+     }
-+ 
-++    pub fn not_found(what: impl Into<String>) -> CollectionError {
-++        CollectionError::NotFound { what: what.into() }
-++    }
-++
-+     pub fn bad_request(description: String) -> CollectionError {
-+         CollectionError::BadRequest { description }
-+     }
-+diff --git a/lib/storage/src/content_manager/errors.rs b/lib/storage/src/content_manager/errors.rs
-+index 1ad8d413..4528e485 100644
-+--- a/lib/storage/src/content_manager/errors.rs
-++++ b/lib/storage/src/content_manager/errors.rs
-+@@ -46,6 +46,12 @@ impl StorageError {
-+         }
-+     }
-+ 
-++    pub fn not_found(description: impl Into<String>) -> StorageError {
-++        StorageError::NotFound {
-++            description: description.into(),
-++        }
-++    }
-++
-+     /// Used to override the `description` field of the resulting `StorageError`
-+     pub fn from_inconsistent_shard_failure(
-+         err: CollectionError,
-+diff --git a/lib/storage/src/content_manager/snapshots/mod.rs b/lib/storage/src/content_manager/snapshots/mod.rs
-+index 8a417377..9965006a 100644
-+--- a/lib/storage/src/content_manager/snapshots/mod.rs
-++++ b/lib/storage/src/content_manager/snapshots/mod.rs
-+@@ -24,17 +24,33 @@ pub struct SnapshotConfig {
-+     pub collections_aliases: HashMap<String, String>,
-+ }
-+ 
-++/// Get full file path for a full snapshot by name
-++///
-++/// This enforces the file to be inside the snapshots directory
-+ pub async fn get_full_snapshot_path(
-+     toc: &TableOfContent,
-+     snapshot_name: &str,
-+ ) -> Result<PathBuf, StorageError> {
-+-    let snapshot_path = Path::new(toc.snapshots_path()).join(snapshot_name);
-+-    if !snapshot_path.exists() {
-+-        return Err(StorageError::NotFound {
-+-            description: format!("Full storage snapshot {snapshot_name} not found"),
-+-        });
-++    let snapshots_path = toc.snapshots_path();
-++
-++    let absolute_snapshot_dir = Path::new(snapshots_path)
-++        .canonicalize()
-++        .map_err(|_| StorageError::not_found(format!("Snapshot directory: {snapshots_path}")))?;
-++
-++    let absolute_snapshot_path = absolute_snapshot_dir
-++        .join(snapshot_name)
-++        .canonicalize()
-++        .map_err(|_| StorageError::not_found(format!("Snapshot {snapshot_name}")))?;
-++
-++    if !absolute_snapshot_path.starts_with(absolute_snapshot_dir) {
-++        return Err(StorageError::not_found(format!("Snapshot {snapshot_name}")));
-+     }
-+-    Ok(snapshot_path)
-++
-++    if !absolute_snapshot_path.exists() {
-++        return Err(StorageError::not_found(format!("Snapshot {snapshot_name}")));
-++    }
-++
-++    Ok(absolute_snapshot_path)
-+ }
-+ 
-+ pub async fn do_delete_full_snapshot(
-diff --git a/pkgs/servers/search/qdrant/default.nix b/pkgs/servers/search/qdrant/default.nix
-index eb6fc6c71943..801887103ec4 100644
---- a/pkgs/servers/search/qdrant/default.nix
-+++ b/pkgs/servers/search/qdrant/default.nix
-@@ -22,6 +22,10 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-BgsLmE50mGmB5fcUjov8wcAHRTKMYaoyoXjSUyIddlc=";
-   };
- 
-+  patches = [
-+    ./1.7.4-CVE-2024-3078.patch
-+  ];
-+
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304388
+base-commit: 17458e698a1b975aeaf9dfcb783fe1644b497b60

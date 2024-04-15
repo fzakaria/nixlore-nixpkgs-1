@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gitui:_0.25.2_=E2=86=92_0.26.1?=
-Date: Mon, 15 Apr 2024 11:37:00 +0000
-Message-ID: <304225.r2000822002@nixpkgs.nixlore.dev>
-In-Reply-To: <304225@nixpkgs.nixlore.dev>
-References: <304225@nixpkgs.nixlore.dev>
+Subject: Re: `sh hx` fails
+Date: Mon, 15 Apr 2024 11:37:45 +0000
+Message-ID: <304186.c2056617845@nixpkgs.nixlore.dev>
+In-Reply-To: <304186@nixpkgs.nixlore.dev>
+References: <304186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304225#pullrequestreview-2000822002
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304186#issuecomment-2056617845
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work, @sikmir! Overall this is heading in the right direction. What are your thoughts on the suggestions below?
+Note: this is related to #302623, which removed wrapper of `helix`.

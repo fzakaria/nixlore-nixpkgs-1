@@ -1,25 +1,19 @@
 From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Sun, 14 Apr 2024 20:44:47 +0000
-Message-ID: <300051.rc1564917231@nixpkgs.nixlore.dev>
-In-Reply-To: <300051.patch.65380e038b18@nixpkgs.nixlore.dev>
-References: <300051@nixpkgs.nixlore.dev> <300051.patch.65380e038b18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs/kde-pim: init
+Date: Mon, 15 Apr 2024 04:50:14 +0000
+Message-ID: <299599.r2000009269@nixpkgs.nixlore.dev>
+In-Reply-To: <299599@nixpkgs.nixlore.dev>
+References: <299599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1564917231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#pullrequestreview-2000009269
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vd/vdhcoapp/package.nix b/pkgs/by-name/vd/vdhcoapp/package.nix
-> @@ -0,0 +1,84 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, buildNpmPackage
-> +, toml2json
+Approved.
 
-```suggestion
-, jq
-, toml2json
-```
+running that on my system since some days with `kde-pim.enable` and `kde-pim.kmail`, seems to work fine, so lgtm
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

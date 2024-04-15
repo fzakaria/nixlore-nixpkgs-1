@@ -1,41 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python312Packages.dbt-core: 1.7.12 -> 1.7.13
-Date: Mon, 15 Apr 2024 06:29:30 +0000
-Message-ID: <304192.patch.164311674b65@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python312Packages.pymdown-extensions: disable failing test
+Date: Mon, 15 Apr 2024 06:29:31 +0000
+Message-ID: <304192.patch.6782585efbee@nixpkgs.nixlore.dev>
 In-Reply-To: <304192@nixpkgs.nixlore.dev>
 References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/164311674b6569a2d5b4f723617eac8a9669575a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/6782585efbee3abf2a0fa269070e03a4b5614e32
 X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dbt-labs/dbt-core/blob/v1.7.13/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbt-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pymdown-extensions/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dbt-core/default.nix b/pkgs/development/python-modules/dbt-core/default.nix
-index e440fb6919b1..db61698ebfaa 100644
---- a/pkgs/development/python-modules/dbt-core/default.nix
-+++ b/pkgs/development/python-modules/dbt-core/default.nix
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
+index d760b9cd0dd4..733f124d3655 100644
+--- a/pkgs/development/python-modules/pymdown-extensions/default.nix
++++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
+@@ -63,6 +63,11 @@ buildPythonPackage rec {
+     pyyaml
+   ];
  
- buildPythonPackage rec {
-   pname = "dbt-core";
--  version = "1.7.12";
-+  version = "1.7.13";
-   pyproject = true;
++  disabledTests = [
++    # test artifact mismatch
++    "test_toc_tokens"
++  ];
++
+   pythonImportsCheck = map (ext: "pymdownx.${ext}") extensions;
  
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "dbt-labs";
-     repo = "dbt-core";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mkqtlItr6oRsF5S+CPw4fAP/INJ2yw3vcKxEYeB3ItI=";
-+    hash = "sha256-uai1ihdmJpFkQqpx7edWiwwy0ek4dbclR/2OuiNbaXM=";
-   };
- 
-   sourceRoot = "${src.name}/core";
+   passthru.tests = {

@@ -1,19 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.immunotation: cache external URLs
-Date: Mon, 15 Apr 2024 15:20:44 +0000
-Message-ID: <303724.r2001409824@nixpkgs.nixlore.dev>
-In-Reply-To: <303724@nixpkgs.nixlore.dev>
-References: <303724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: add update script
+Date: Mon, 15 Apr 2024 15:25:31 +0000
+Message-ID: <303885.c2057130829@nixpkgs.nixlore.dev>
+In-Reply-To: <303885@nixpkgs.nixlore.dev>
+References: <303885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303724#pullrequestreview-2001409824
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303885#issuecomment-2057130829
+X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@superherointj seems like the build failed: https://r.ryantm.com/log/coder/2024-04-14.log
 
-builds and loads on aarch64-linux
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+I'm unsure what to do in this situation; it looks like something infrastructure-related. I'd appreciate any help!

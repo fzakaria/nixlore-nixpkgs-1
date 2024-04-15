@@ -1,31 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Cephian" <Cephian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/knot: use module system to combine settings option
-Date: Mon, 15 Apr 2024 21:20:37 +0000
-Message-ID: <304373.patch.490ba58dd7a5@nixpkgs.nixlore.dev>
-In-Reply-To: <304373@nixpkgs.nixlore.dev>
-References: <304373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: add explicit SSL cert path
+Date: Mon, 15 Apr 2024 21:22:26 +0000
+Message-ID: <304330.rc1566454361@nixpkgs.nixlore.dev>
+In-Reply-To: <304330.rc1566424279@nixpkgs.nixlore.dev>
+References: <304330@nixpkgs.nixlore.dev> <304330.rc1566424279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304373/commits/490ba58dd7a5687a5cde953161a5bcb198261012
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304330#discussion_r1566454361
+X-GitHub-Login: Cephian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/knot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
+> @@ -63,6 +63,7 @@ let
+>      targetPkgs = pkgs: (with pkgs; [ xorg.libxkbfile xcb-util-cursor-HEAD krb5 zstd ]);
+>  
+>      runScript = writeShellScript "anki-wrapper.sh" ''
+> +      export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
 
-diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-index 6488a159b3b7..89d3ea5e9626 100644
---- a/nixos/modules/services/networking/knot.nix
-+++ b/nixos/modules/services/networking/knot.nix
-@@ -226,7 +226,7 @@ in {
-       };
- 
-       settings = mkOption {
--        type = types.attrs;
-+        type = types.submodule { freeformType = types.attrs; };
-         default = {};
-         description = ''
-           Extra configuration as nix values.
+Thanks, just pushed this change + retested

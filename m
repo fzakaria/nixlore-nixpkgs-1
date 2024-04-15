@@ -1,25 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.40.3 -> 0.40.4
-Date: Mon, 15 Apr 2024 19:46:55 +0000
-Message-ID: <303643.c2057680515@nixpkgs.nixlore.dev>
-In-Reply-To: <303643@nixpkgs.nixlore.dev>
-References: <303643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl_433: change dependency rtl-sdr -> rtl-sdr-osmocom
+Date: Mon, 15 Apr 2024 19:49:42 +0000
+Message-ID: <304001.c2057684662@nixpkgs.nixlore.dev>
+In-Reply-To: <304001@nixpkgs.nixlore.dev>
+References: <304001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303643#issuecomment-2057680515
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304001#issuecomment-2057684662
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From their announcement posts and banner on their website it looks like it will reach EOL after October 31, 2025.
-
-Yeah, though I assume there won't be any new development there, only bugfixes/maintenance.
-
-> I might pick that up.
-
-Thanks!
-
-> Would you like to maintain Alloy as well?
-
-Yes, feel free to add me there, too :-)
+I think that https://github.com/NixOS/nixpkgs/pull/304063#pullrequestreview-2001819003 makes this unnecessary, as it changes the default version of rtl-sdr to a version almost indentical to the osmocom sources.

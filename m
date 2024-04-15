@@ -1,55 +1,53 @@
-From: "phijor" <phijor@users.noreply.github.com>
+From: "Philipp Joram" <nixpkgs@phijor.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cornelis: init at 2024-04-08
-Date: Mon, 15 Apr 2024 18:00:38 +0000
-Message-ID: <304335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.cornelis: Add malo and phijor as maintainers
+Date: Mon, 15 Apr 2024 18:00:39 +0000
+Message-ID: <304335.patch.14ec6c7b8628@nixpkgs.nixlore.dev>
+In-Reply-To: <304335@nixpkgs.nixlore.dev>
+References: <304335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304335/commits/14ec6c7b8628c4c5e4d2fdb70c43f93a0e56bb42
 X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a package containing the binary of [Cornelis](https://github.com/isovector/cornelis), which provides editor-integration for Agda in Neovim.
-
-This is a Haskell package, but it is not available on hackage. It therefore includes an update-script to generate the derivation with `cabal2nix`.
-
-The upstream repository includes a Neovim plugin which should be packaged in a future PR.  I personally do not configure Neovim through Nix, so any help with that would be appreciated.
-
-_Edit:_ I packaged a first iteration of the vim plugin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 ++++
+ pkgs/development/haskell-modules/hackage-packages.nix         | 1 +
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304335
-base-commit: ec2f5e1cb9f8ceda3529e03807eec41fbeabace3
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 2294abaea138..36a457de5fc0 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -254,6 +254,8 @@ package-maintainers:
+     - Unique
+   libjared:
+     - sensei
++  malo:
++    - cornelis
+   maralorn:
+     - bluefin
+     - cabal-fmt
+@@ -322,6 +324,8 @@ package-maintainers:
+     - titlecase
+     - xmonad
+     - xmonad-contrib
++  phijor:
++    - cornelis
+   poscat:
+     - hinit
+   psibi:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index b8e04d8d8650..dddf66298aad 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -75512,6 +75512,7 @@ self: {
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+        mainProgram = "cornelis";
++       maintainers = [ lib.maintainers.malo lib.maintainers.phijor ];
+        broken = true;
+      }) {};
+ 

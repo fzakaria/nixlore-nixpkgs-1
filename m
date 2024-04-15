@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixi: 0.17.1 -> 0.19.1
-Date: Mon, 15 Apr 2024 07:31:45 +0000
-Message-ID: <303095.c2055860568@nixpkgs.nixlore.dev>
-In-Reply-To: <303095@nixpkgs.nixlore.dev>
-References: <303095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: 1.4.1 -> 1.5.2
+Date: Mon, 15 Apr 2024 07:50:11 +0000
+Message-ID: <303308.c2055973654@nixpkgs.nixlore.dev>
+In-Reply-To: <303308@nixpkgs.nixlore.dev>
+References: <303308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303095#issuecomment-2055860568
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303308#issuecomment-2055973654
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 303308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3790
+  1 package built:
+
+- devilutionx

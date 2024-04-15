@@ -1,71 +1,53 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ja1den" <ja1den@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.pix: Build without webkit2gtk-4.0
-Date: Mon, 15 Apr 2024 01:07:36 +0000
-Message-ID: <304139.patch.de86acc95510@nixpkgs.nixlore.dev>
-In-Reply-To: <304139@nixpkgs.nixlore.dev>
-References: <304139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rtl88xxau-aircrack: unstable-02-05-2023 -> unstable-2024-04-09
+Date: Mon, 15 Apr 2024 01:08:48 +0000
+Message-ID: <304140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304139/commits/de86acc95510242100e16dac30fd1ba083c69c2b
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304140
+X-GitHub-Login: ja1den
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes webkit2gtk-4.0 from cinnamon closure.
+## Description of changes
 
-ref: https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
-ref: https://salsa.debian.org/debian/gthumb/-/commit/a19d4c2b0a42073d7e4dc743f33d92af0a188836
+This PR updates `rtl88xxau-aircrack` to the latest version.
+The source repository is [here](https://github.com/aircrack-ng/rtl8812au).
+
+There is no release, so the version is based on the commit date.
+The previous version is formatted incorrectly according to the [guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming), so the new version is in the correct order.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/cinnamon/pix/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
-index d1272f431389..1264ca82fc8b 100644
---- a/pkgs/desktops/cinnamon/pix/default.nix
-+++ b/pkgs/desktops/cinnamon/pix/default.nix
-@@ -10,15 +10,12 @@
- , libtiff
- , gst_all_1
- , libraw
--, libsoup
- , libsecret
- , glib
- , gtk3
- , gsettings-desktop-schemas
- , librsvg
- , libwebp
--, json-glib
--, webkitgtk
- , lcms2
- , bison
- , flex
-@@ -65,17 +62,14 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-ugly
-     gtk3
--    json-glib
-     lcms2
-     libheif
-     libjpeg
-     libraw
-     librsvg
-     libsecret
--    libsoup
-     libtiff
-     libwebp
--    webkitgtk
-     xapp
-   ];
- 
-@@ -89,6 +83,10 @@ stdenv.mkDerivation rec {
-       pix/make-authors-tab.py
-   '';
- 
-+  # Avoid direct dependency on webkit2gtk-4.0
-+  # https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
-+  mesonFlags = [ "-Dwebservices=false" ];
-+
-   preFixup = ''
-     gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304140
+base-commit: 3e3a00c1f369ef88d4aa0338263bfcd1c4bf6ec1

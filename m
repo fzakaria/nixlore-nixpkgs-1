@@ -1,53 +1,41 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] yubico-piv-tool: remove `with lib;`, use `--replace-fail`
-Date: Mon, 15 Apr 2024 14:57:50 +0000
-Message-ID: <304303.patch.3801a6e450de@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] yubico-piv-tool: move check to nativeCheckInputs
+Date: Mon, 15 Apr 2024 14:57:51 +0000
+Message-ID: <304303.patch.e4d2291c0e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <304303@nixpkgs.nixlore.dev>
 References: <304303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303/commits/3801a6e450de7b086e2e60cdeda8a04e334b9c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303/commits/e4d2291c0e5d781de277e578bbb7c051ef0c3eba
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubico-piv-tool/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/yubico-piv-tool/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
-index c45bebccaf84..01f1e969891f 100644
+index 01f1e969891f..2901fe331894 100644
 --- a/pkgs/tools/misc/yubico-piv-tool/default.nix
 +++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   postPatch = ''
--    substituteInPlace CMakeLists.txt --replace "-Werror" ""
-+    substituteInPlace CMakeLists.txt --replace-fail "-Werror" ""
-   '';
+   buildInputs = [
+     openssl
+-    check
+     zlib.dev
+   ]
+   ++ (if withApplePCSC then [ PCSC ] else [ pcsclite ]);
+@@ -56,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
+   configureFlags = [ "--with-backend=${if withApplePCSC then "macscard" else "pcsc"}" ];
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://developers.yubico.com/yubico-piv-tool/";
-     changelog = "https://developers.yubico.com/yubico-piv-tool/Release_Notes.html";
-     description = ''
-@@ -83,9 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
-       certificates, and create certificate requests, and other operations.
-       A shared library and a command-line tool is included.
-     '';
--    license = licenses.bsd2;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ viraptor anthonyroussel ];
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ viraptor anthonyroussel ];
-     mainProgram = "yubico-piv-tool";
-     pkgConfigModules = [ "ykcs11" "ykpiv" ];
-   };
++  doCheck = true;
++
++  nativeCheckInputs = [ check ];
++
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [ "--version-regex" "yubico-piv-tool-([0-9.]+)$" ];

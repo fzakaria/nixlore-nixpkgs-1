@@ -1,79 +1,41 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_099/100]_gobject-introspection:_1.78.1_=E2=86=92_1.80.1?=
-Date: Mon, 15 Apr 2024 06:30:58 +0000
-Message-ID: <304192.patch.ba69532efcec@nixpkgs.nixlore.dev>
-In-Reply-To: <304192@nixpkgs.nixlore.dev>
-References: <304192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.soco: 0.30.2 -> 0.30.3
+Date: Mon, 15 Apr 2024 06:30:59 +0000
+Message-ID: <304189.c2055582264@nixpkgs.nixlore.dev>
+In-Reply-To: <304189@nixpkgs.nixlore.dev>
+References: <304189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/ba69532efcec53e3f6243837b364174ad9d840a6
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304189#issuecomment-2055582264
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gobject-introspection/-/compare/1.78.1...1.80.1
+Result of `nixpkgs-review pr 304189` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
----
- pkgs/development/libraries/glib/default.nix                | 7 +++++--
- .../libraries/gobject-introspection/default.nix            | 7 ++++---
- 2 files changed, 9 insertions(+), 5 deletions(-)
+  23 packages built:
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 91dd9ebd90f5..efab152ebde5 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -49,8 +49,11 @@ let
-     ln -sr -t "''${!outputInclude}/include/" "''${!outputInclude}"/lib/*/include/* 2>/dev/null || true
-   '';
- 
--  # Avoid introducing cairo, which enables gobjectSupport by default.
--  gobject-introspection' = buildPackages.gobject-introspection.override { x11Support = false; };
-+  gobject-introspection' = buildPackages.gobject-introspection.override {
-+    propagateFullGlib = false;
-+    # Avoid introducing cairo, which enables gobjectSupport by default.
-+    x11Support = false;
-+  };
- 
-   librarySuffix = if (stdenv.targetPlatform.extensions.library == ".so") then "2.0.so.0"
-                   else if (stdenv.targetPlatform.extensions.library == ".dylib") then "2.0.0.dylib"
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 9da8d339bcf3..23f1e2262d12 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -22,6 +22,7 @@
- , nixStoreDir ? builtins.storeDir
- , x11Support ? true
- , testers
-+, propagateFullGlib ? true
- }:
- 
- # now that gobject-introspection creates large .gir files (eg gtk3 case)
-@@ -39,7 +40,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gobject-introspection";
--  version = "1.78.1";
-+  version = "1.80.1";
- 
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-   # by pygobject3 (and maybe others), but it's only searched in $out
-@@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gobject-introspection/${lib.versions.majorMinor finalAttrs.version}/gobject-introspection-${finalAttrs.version}.tar.xz";
--    sha256 = "vXur2Zr3JY52gZ5Fukprw5lgj+di2D/ePKwDPFCEG7Q=";
-+    hash = "sha256-od98Qk4VvaGrY5wA6QUbmt9c6hqeUS+KYDtTzRmbxtg=";
-   };
- 
-   patches = [
-@@ -95,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   propagatedBuildInputs = [
-     libffi
--    glib'
-+    (if propagateFullGlib then glib else glib')
-   ];
- 
-   mesonFlags = [
+- beets
+- beets-unstable
+- beets-unstable.dist
+- beets-unstable.doc
+- beets-unstable.man
+- beets.dist
+- beets.doc
+- beets.man
+- home-assistant-component-tests.sonos
+- mkchromecast
+- mkchromecast.dist
+- python311Packages.soco
+- python311Packages.soco.dist
+- python312Packages.soco
+- python312Packages.soco.dist
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- soco-cli
+- soco-cli.dist

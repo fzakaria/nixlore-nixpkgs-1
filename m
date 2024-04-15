@@ -1,32 +1,17 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: remove GNOME 46 extensions from the default set
-Date: Mon, 15 Apr 2024 11:32:07 +0000
-Message-ID: <304245.patch.feb7efae1291@nixpkgs.nixlore.dev>
-In-Reply-To: <304245@nixpkgs.nixlore.dev>
-References: <304245@nixpkgs.nixlore.dev>
+Subject: Re: `sh hx` fails
+Date: Mon, 15 Apr 2024 11:32:30 +0000
+Message-ID: <304186.c2056608925@nixpkgs.nixlore.dev>
+In-Reply-To: <304186@nixpkgs.nixlore.dev>
+References: <304186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304245/commits/feb7efae12911e0aaf9492466311341369b446ef
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304186#issuecomment-2056608925
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #304236
----
- pkgs/desktops/gnome/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`kitty bash -c hx` - executes hx as a command, not as a shell script. Binary files can be executed only "as a command".
 
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index 85b4fc5fca00..e6aac226f531 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -67,7 +67,7 @@ in rec {
-   gnome46Extensions = mapUuidNames (produceExtensionsList "46");
- 
-   # Keep the last three versions in here
--  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions // gnome46Extensions) [
-+  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions) [
-     (v: builtins.removeAttrs v [ "__attrsFailEvaluation" ])
-     # Apply some custom patches for automatically packaged extensions
-     (callPackage ./extensionOverrides.nix {})
+Programs like google-chrome, discord, however utilise a "wrapper" .sh script to launch the actual binary. So you can execute them like `bash google-chrome-stable`.

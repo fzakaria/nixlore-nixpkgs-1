@@ -1,27 +1,25 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
-Date: Mon, 15 Apr 2024 19:37:36 +0000
-Message-ID: <303846.rc1566339282@nixpkgs.nixlore.dev>
-In-Reply-To: <303846.rc1566338686@nixpkgs.nixlore.dev>
-References: <303846@nixpkgs.nixlore.dev> <303846.rc1566338686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.40.3 -> 0.40.4
+Date: Mon, 15 Apr 2024 19:46:55 +0000
+Message-ID: <303643.c2057680515@nixpkgs.nixlore.dev>
+In-Reply-To: <303643@nixpkgs.nixlore.dev>
+References: <303643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1566339282
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303643#issuecomment-2057680515
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -26,17 +26,22 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->    postPatch = ''
-> +    # handheld-daemon contains a fork of the python module `hid`, so this hook
-> +    # is borrowed from the `hid` derivation.
->      hidapi=${ hidapi }/lib/
->      test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
->      sed -i -e "s|libhidapi|$hidapi/libhidapi|" src/hhd/controller/lib/hid.py
-> +
-> +    # The generated udev rules point to /bin/chroot, which does not exist in NixOS
+> From their announcement posts and banner on their website it looks like it will reach EOL after October 31, 2025.
 
-chmod, not sure why I wrote chroot there
+Yeah, though I assume there won't be any new development there, only bugfixes/maintenance.
+
+> I might pick that up.
+
+Thanks!
+
+> Would you like to maintain Alloy as well?
+
+Yes, feel free to add me there, too :-)

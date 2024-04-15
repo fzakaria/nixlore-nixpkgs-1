@@ -1,19 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stag: fix compiling with clang
-Date: Mon, 15 Apr 2024 05:11:54 +0000
-Message-ID: <304152.r2000025690@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 05:14:54 +0000
+Message-ID: <304152.c2055234719@nixpkgs.nixlore.dev>
 In-Reply-To: <304152@nixpkgs.nixlore.dev>
 References: <304152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304152#pullrequestreview-2000025690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304152#issuecomment-2055234719
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 304152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The project was not touched in the last 9 years, so it probably won't work to wait until there's a new release, right? :laughing:
+  1 package built:
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+- stag

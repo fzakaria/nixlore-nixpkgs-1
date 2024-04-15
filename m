@@ -1,91 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python312Packages.hypercorn: 0.14.3 -> 0.16.0
-Date: Mon, 15 Apr 2024 06:29:23 +0000
-Message-ID: <304192.patch.77f1f19ded9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python312Packages.dulwich: disable failing test
+Date: Mon, 15 Apr 2024 06:29:24 +0000
+Message-ID: <304192.patch.48e9da634f96@nixpkgs.nixlore.dev>
 In-Reply-To: <304192@nixpkgs.nixlore.dev>
 References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/77f1f19ded9aea6efad83a0c48ffa51b5fce7125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/48e9da634f96ba306030ebcebf6fa74ea51672ab
 X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pgjones/hypercorn/blob/0.16.0/CHANGELOG.rst
 ---
- .../python-modules/hypercorn/default.nix      | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/dulwich/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
-index 57d56fa417ca..b7add0e1a997 100644
---- a/pkgs/development/python-modules/hypercorn/default.nix
-+++ b/pkgs/development/python-modules/hypercorn/default.nix
-@@ -2,12 +2,11 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
--, typing-extensions
--, wsproto
--, toml
-+, exceptiongroup
-+, h11
- , h2
- , priority
--, mock
-+, wsproto
- , poetry-core
- , pytest-asyncio
- , pytest-trio
-@@ -16,33 +15,44 @@
- 
- buildPythonPackage rec {
-   pname = "hypercorn";
--  version = "0.14.3";
--  disabled = pythonOlder "3.7";
-+  version = "0.16.0";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.11"; # missing taskgroup dependency
-+
-   src = fetchFromGitHub {
-     owner = "pgjones";
-     repo = "Hypercorn";
-     rev = version;
--    hash = "sha256-ECREs8UwqTWUweUrwnUwpVotCII2v4Bz7ZCk3DSAd8I=";
-+    hash = "sha256-pIUZCQmC3c6FiV0iMMwJGs9TMi6B/YM+vaSx//sAmKE=";
-   };
- 
-   postPatch = ''
-     sed -i "/^addopts/d" pyproject.toml
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 97b27d14bd35..8c6a37875f94 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -69,6 +69,8 @@ buildPythonPackage rec {
+     "test_cyrillic"
+     # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/tmpfseetobk/test/\xc0'
+     "test_commit_no_encode_decode"
++    # https://github.com/jelmer/dulwich/issues/1279
++    "test_init_connector"
    ];
  
--  propagatedBuildInputs = [ wsproto toml h2 priority ]
--    ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-+  dependencies = [
-+    exceptiongroup
-+    h11
-+    h2
-+    priority
-+    wsproto
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-trio
-     pytestCheckHook
--  ] ++ lib.optionals (pythonOlder "3.8") [ mock ];
-+  ];
-+
-+  disabledTests = [
-+    # https://github.com/pgjones/hypercorn/issues/217
-+    "test_startup_failure"
-+  ];
- 
-   pythonImportsCheck = [ "hypercorn" ];
- 
+   disabledTestPaths = [

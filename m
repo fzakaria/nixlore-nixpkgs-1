@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compose-android-packages does not support aarch64-darwin (or any arm systems?)
-Date: Mon, 15 Apr 2024 13:17:13 +0000
-Message-ID: <303968.c2056833304@nixpkgs.nixlore.dev>
-In-Reply-To: <303968@nixpkgs.nixlore.dev>
-References: <303968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/slock: add .package option (for those wishing to override it)
+Date: Mon, 15 Apr 2024 13:20:15 +0000
+Message-ID: <303990.merged.1713187215@nixpkgs.nixlore.dev>
+In-Reply-To: <303990@nixpkgs.nixlore.dev>
+References: <303990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303968#issuecomment-2056833304
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303990
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit unrelated, but whoever takes a look at this, would it be possible to have `android-studio` supported on other platforms? Right now it only supports `x86_64-linux`.
+Merged into master as 2436aaf8fad634ee66a6280fb82a19c1771c173f.

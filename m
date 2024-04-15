@@ -1,19 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 0.22.2 -> 0.23.0
-Date: Mon, 15 Apr 2024 23:18:39 +0000
-Message-ID: <304252.r2002325460@nixpkgs.nixlore.dev>
-In-Reply-To: <304252@nixpkgs.nixlore.dev>
-References: <304252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crunchy-cli: 3.3.4 -> 3.4.3
+Date: Mon, 15 Apr 2024 23:20:11 +0000
+Message-ID: <304224.merged.1713223211@nixpkgs.nixlore.dev>
+In-Reply-To: <304224@nixpkgs.nixlore.dev>
+References: <304224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304252#pullrequestreview-2002325460
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304224
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested with AMD + Wayland, worked as expected. Thanks for beating me to it!
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Merged into master as 6d6d9f7002da4fe8576eeb5f29c1fdb91a00e7b4.

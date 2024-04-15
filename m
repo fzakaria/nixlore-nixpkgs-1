@@ -1,16 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: add missing patch
+Subject: =?utf-8?q?[PATCH_026/100]_libadwaita:_1.4.4_=E2=86=92_1.5.0?=
 Date: Mon, 15 Apr 2024 06:29:45 +0000
-Message-ID: <304096.c2055577045@nixpkgs.nixlore.dev>
-In-Reply-To: <304096@nixpkgs.nixlore.dev>
-References: <304096@nixpkgs.nixlore.dev>
+Message-ID: <304192.patch.8dcf9b1fdbcf@nixpkgs.nixlore.dev>
+In-Reply-To: <304192@nixpkgs.nixlore.dev>
+References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304096#issuecomment-2055577045
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/8dcf9b1fdbcfba8143aa36b845f893f12c862d8b
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #304193
+https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.4...1.5.0
+https://blogs.gnome.org/alicem/2024/03/15/libadwaita-1-5/
+
+Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+---
+ pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index bb520e7c2274..1301f9fe923d 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libadwaita";
+-  version = "1.4.4";
++  version = "1.5.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "libadwaita";
+     rev = finalAttrs.version;
+-    hash = "sha256-AZP5OH/LIroBeKioe7AIVx0FvFdTpWJ1INdRPZcjmHQ=";
++    hash = "sha256-uEaBI2jHlMdVprMGRZe/8HszO3nEBUJaJtvJjrMOjE4=";
+   };
+ 
+   depsBuildBuild = [

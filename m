@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruapu: init at 0.1.0
-Date: Mon, 15 Apr 2024 05:24:41 +0000
-Message-ID: <304057.merged.1713158681@nixpkgs.nixlore.dev>
-In-Reply-To: <304057@nixpkgs.nixlore.dev>
-References: <304057@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_jasmin-compiler:_2023.?= =?utf-8?q?06.2_=E2=86=92_2023.06.3?=
+Date: Mon, 15 Apr 2024 05:25:20 +0000
+Message-ID: <304181.merged.1713158720@nixpkgs.nixlore.dev>
+In-Reply-To: <304181@nixpkgs.nixlore.dev>
+References: <304181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304057
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304181
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f5334508bd4698f24ce415a959ac0598818ad0.
+Merged into release-23.11 as 6503c38cf0d34cd9dd0f8eaa7ff5e2c8d20570be.

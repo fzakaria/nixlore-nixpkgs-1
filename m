@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix.tests.compareEval
-Date: Mon, 15 Apr 2024 18:22:10 +0000
-Message-ID: <304332.c2057540931@nixpkgs.nixlore.dev>
-In-Reply-To: <304332@nixpkgs.nixlore.dev>
-References: <304332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] less: apply patch for security issue when opening files with \n in paths
+Date: Mon, 15 Apr 2024 18:33:56 +0000
+Message-ID: <304188.merged.1713206036@nixpkgs.nixlore.dev>
+In-Reply-To: <304188@nixpkgs.nixlore.dev>
+References: <304188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304332#issuecomment-2057540931
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304188
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without having reviewed it yet, I want to say that I very much appreciate this change!
+Merged into release-23.11 as cd69dcb7dfcf30215e1b0c797bfcdf99ea47af71.

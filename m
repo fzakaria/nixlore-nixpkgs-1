@@ -1,36 +1,21 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "antheas" <antheas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
-Date: Mon, 15 Apr 2024 18:17:00 +0000
-Message-ID: <303846.rc1566254485@nixpkgs.nixlore.dev>
-In-Reply-To: <303846.rc1566239418@nixpkgs.nixlore.dev>
-References: <303846@nixpkgs.nixlore.dev> <303846.rc1566239418@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 18:18:12 +0000
+Message-ID: <303846.c2057534331@nixpkgs.nixlore.dev>
+In-Reply-To: <303846@nixpkgs.nixlore.dev>
+References: <303846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1566254485
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#issuecomment-2057534331
+X-GitHub-Login: antheas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -37,6 +38,10 @@ python3.pkgs.buildPythonApplication rec {
->      hidapi=${ hidapi }/lib/
+@appsforartists the color of the leds no longer changes due to the playstation driver, the top buttons of the ally are start select
 
-Ahh no, I meant the other way. 🙃 
+@pbek hhd fixes the bottom buttons of the ally to be guide and xbox + a in legacy mode (which opens the side menu in steam). However in the new version if you launch gamescope, it will detect that and connect to the X11 socket and send the command to open the side menu directly.
 
-Leave your comment where it is and move my comment inside the block:
+As for controlling the leds, if steam launches in the Deck UI, it will take control of them and change their colors, also allow setting them in the settings. In the legion go, the leds persist across reboots, in other devices they reset every boot. So if steam is not running you lose LED control for now.
 
-
-```nix
-postPatch = ''
-  # handheld-daemon contains a fork of the python module `hid`, so this hook
-  # is borrowed from the `hid` derivation.
-  hidapi=${ hidapi }/lib/
-  test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
-  sed -i -e "s|libhidapi|$hidapi/libhidapi|" src/hhd/controller/lib/hid.py
-
-  # The generated udev rules point to /bin/chroot, which does not exist in NixOS
-  chmod=${ toybox }/bin/chmod
-  sed -i -e "s|/bin/chmod|$chmod|" src/hhd/controller/lib/hide.py
-'';
-```
+A UI for the LEDs is planned.

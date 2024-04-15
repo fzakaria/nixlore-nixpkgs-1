@@ -1,15 +1,15 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: Switch to fetching source git instead of source tarball
-Date: Mon, 15 Apr 2024 08:42:24 +0000
-Message-ID: <304116.c2056224564@nixpkgs.nixlore.dev>
-In-Reply-To: <304116@nixpkgs.nixlore.dev>
-References: <304116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlint: 3.6.1 -> 3.6.2
+Date: Mon, 15 Apr 2024 08:42:47 +0000
+Message-ID: <304161.merged.1713170567@nixpkgs.nixlore.dev>
+In-Reply-To: <304161@nixpkgs.nixlore.dev>
+References: <304161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304116#issuecomment-2056224564
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304161
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we don't use LFS, I could just add the respositories needed - looking at arch [pkgbuild](https://gitlab.archlinux.org/archlinux/packaging/packages/blender/-/blob/80254b9abc0123fa0664ebe7c0da9716fc375627/PKGBUILD), there's three additional repos to include.
+Merged into master as 3d46997d88d1302573ebe8af00f58a822eb609c1.

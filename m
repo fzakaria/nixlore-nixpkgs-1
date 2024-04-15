@@ -1,15 +1,17 @@
-From: "kylecarbs" <kylecarbs@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/coder: add environment.extra and environment.file
-Date: Mon, 15 Apr 2024 16:46:44 +0000
-Message-ID: <264808.c2057353095@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 16:51:07 +0000
+Message-ID: <264808.r2001689460@nixpkgs.nixlore.dev>
 In-Reply-To: <264808@nixpkgs.nixlore.dev>
 References: <264808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264808#issuecomment-2057353095
-X-GitHub-Login: kylecarbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264808#pullrequestreview-2001689460
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj any chance you could merge?
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

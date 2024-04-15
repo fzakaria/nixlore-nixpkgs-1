@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Thu, 11 Apr 2024 21:12:24 +0000
-Message-ID: <289642.merged.1712869944@nixpkgs.nixlore.dev>
-In-Reply-To: <289642@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] power-profiles-daemon: 0.13 -> 0.20
+Date: Mon, 15 Apr 2024 02:41:26 +0000
+Message-ID: <289748.c2054492162@nixpkgs.nixlore.dev>
+In-Reply-To: <289748@nixpkgs.nixlore.dev>
+References: <289748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289748#issuecomment-2054492162
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 865ce9d50798d46d125fd9f8113e7aea8972ff81.
+I actually want to report I may have encountered very weird issues, but it may be my hardware, I've reverted to 0.13, due to the laptop shutting down randomly while being plugged to an power supply source.
+
+I haven't checked if there is an issue upstream open for this weird behavior. But my hardware may have just overheated.
+
+Hardware : AMD Framework Laptop 13th

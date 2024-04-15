@@ -1,13 +1,13 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.2.0, build from sources
-Date: Mon, 15 Apr 2024 21:03:45 +0000
-Message-ID: <296686.rc1566436484@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 21:17:43 +0000
+Message-ID: <296686.rc1566450231@nixpkgs.nixlore.dev>
 In-Reply-To: <296686.rc1566047620@nixpkgs.nixlore.dev>
 References: <296686@nixpkgs.nixlore.dev> <296686.rc1566047620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296686#discussion_r1566436484
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296686#discussion_r1566450231
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -        { root = "${cfg.package}/public";
 > +        { root = "${cfg.package}/share/php/grocy/public";
 
->  it should be merged in two days, if I understand correctly; see #303285)
-
-quite sure that grocy is not [release critical](https://nixos.github.io/release-wiki/Release-Critical-Packages.html), so should be okay till 1st of may then.
+@Shawn8901 I interpreted that line of the schedule as "only release critical packages can have breaking changes now", which obviously doesn't make any sense 😅
+Thank you for clarifying! It seems like we have some more time to get this ready then :)

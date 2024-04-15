@@ -1,52 +1,16 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_025/100]_gtksourceview5:_5.10.0_=E2=86=92_5.12.0?=
-Date: Mon, 15 Apr 2024 06:29:44 +0000
-Message-ID: <304192.patch.1df6938bdea3@nixpkgs.nixlore.dev>
-In-Reply-To: <304192@nixpkgs.nixlore.dev>
-References: <304192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81: add missing patch
+Date: Mon, 15 Apr 2024 06:29:45 +0000
+Message-ID: <304096.c2055577045@nixpkgs.nixlore.dev>
+In-Reply-To: <304096@nixpkgs.nixlore.dev>
+References: <304096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/1df6938bdea375bd5db7fdaac9388ac1b9ed117d
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304096#issuecomment-2055577045
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.10.0...5.12.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
----
- pkgs/development/libraries/gtksourceview/5.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
-index ee2d694c18ff..4a5132c7f238 100644
---- a/pkgs/development/libraries/gtksourceview/5.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/5.x.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtksourceview";
--  version = "5.10.0";
-+  version = "5.12.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version;
-   in fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "s4owEMNPWeE7BRdenSDKAqMRBEP+wrHldHQTgBvJwj8=";
-+    hash = "sha256-2vMv9dMVDWOFkX01A6hbngR7oViysDB5MUycAIE/oB8=";
-   };
- 
-   patches = [
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    "-Dgtk_doc=true"
-+    "-Ddocumentation=true"
-   ];
- 
-   doCheck = stdenv.isLinux;
+Successfully created backport PR for `release-23.11`:
+- #304193

@@ -1,26 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rasterio: 1.3.9 -> 1.3.10
-Date: Mon, 15 Apr 2024 20:49:55 +0000
-Message-ID: <304358.c2057783365@nixpkgs.nixlore.dev>
-In-Reply-To: <304358@nixpkgs.nixlore.dev>
-References: <304358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl-sdr: refactor, add rtl-sdr-blog and set it as default
+Date: Mon, 15 Apr 2024 20:51:15 +0000
+Message-ID: <304063.r2002145379@nixpkgs.nixlore.dev>
+In-Reply-To: <304063@nixpkgs.nixlore.dev>
+References: <304063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304358#issuecomment-2057783365
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304063#pullrequestreview-2002145379
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+I think I am okay with this. The rtl-sdr blog puts in a lot of effort into the topic, so it is probably the most up-to-date option.
 
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

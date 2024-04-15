@@ -1,41 +1,16 @@
-From: "Niko Strijbol" <strijbol.niko@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdepim-runtime: use XOAUTH2 SASL plugin from libkgapi
-Date: Mon, 15 Apr 2024 12:04:49 +0000
-Message-ID: <304251.patch.6a8ead5e3e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <304251@nixpkgs.nixlore.dev>
-References: <304251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rs: fix darwin
+Date: Mon, 15 Apr 2024 12:10:17 +0000
+Message-ID: <304129.c2056683691@nixpkgs.nixlore.dev>
+In-Reply-To: <304129@nixpkgs.nixlore.dev>
+References: <304129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304251/commits/6a8ead5e3e3d8d60edc6160eb7d74c30f9a2edbd
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304129#issuecomment-2056683691
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applies the changes from #177410 and #190502 to Plasma 6.
----
- pkgs/kde/gear/kdepim-runtime/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/kde/gear/kdepim-runtime/default.nix b/pkgs/kde/gear/kdepim-runtime/default.nix
-index 75c0d927ce80..bbbe74e07fdb 100644
---- a/pkgs/kde/gear/kdepim-runtime/default.nix
-+++ b/pkgs/kde/gear/kdepim-runtime/default.nix
-@@ -5,6 +5,8 @@
-   qtspeech,
-   qtwebengine,
-   cyrus_sasl,
-+  lib,
-+  libkgapi
- }:
- mkKdeDerivation {
-   pname = "kdepim-runtime";
-@@ -12,4 +14,8 @@ mkKdeDerivation {
-   extraNativeBuildInputs = [shared-mime-info];
-   # FIXME: libkolabxml, libetebase
-   extraBuildInputs = [qtnetworkauth qtspeech qtwebengine cyrus_sasl];
-+
-+  qtWrapperArgs = [
-+    "--prefix SASL_PATH : ${lib.makeSearchPath "lib/sasl2" [ cyrus_sasl.out libkgapi ]}"
-+  ];
- }
+Correct. And it's common to use a patch which doesn't require a conditional in nixpkgs as long as it's possible across all systems. There's no hard rule as far as I've seen.
+I'll patch up intel-darwin before merging though.

@@ -1,33 +1,26 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-redis-exporter: allow `AF_UNIX`
-Date: Mon, 15 Apr 2024 07:26:04 +0000
-Message-ID: <304205.patch.1dcf30f141f6@nixpkgs.nixlore.dev>
-In-Reply-To: <304205@nixpkgs.nixlore.dev>
-References: <304205@nixpkgs.nixlore.dev>
+Subject: Re: `sh hx` fails
+Date: Mon, 15 Apr 2024 07:26:24 +0000
+Message-ID: <304186.c2055835243@nixpkgs.nixlore.dev>
+In-Reply-To: <304186@nixpkgs.nixlore.dev>
+References: <304186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304205/commits/1dcf30f141f60da0c540d9972fa41b54011888c3
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304186#issuecomment-2055835243
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #271851
+I can run `hx` in kitty just fine, it works normally. Running `kitty hx` works as well (my user shell is `nushell`), just as `kitty sh hx` did before (`sh` should be bash on my system).
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- nixos/modules/services/monitoring/prometheus/exporters/redis.nix | 1 +
- 1 file changed, 1 insertion(+)
+I didn't think of running the following in an already open kitty window:
+```
+$ sh hx                                                                                                                                      
+/run/current-system/sw/bin/hx: /run/current-system/sw/bin/hx: cannot execute binary file
+```
+Other programs work however, like `kitty sh aerc`.
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/redis.nix b/nixos/modules/services/monitoring/prometheus/exporters/redis.nix
-index 71f94a700efd..ee7d87e8e615 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/redis.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/redis.nix
-@@ -9,6 +9,7 @@ in
-   port = 9121;
-   serviceOpts = {
-     serviceConfig = {
-+      RestrictAddressFamilies = [ "AF_UNIX" ];
-       ExecStart = ''
-         ${pkgs.prometheus-redis-exporter}/bin/redis_exporter \
-           -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+If i run `bash` and then `hx` in kitty, it also works without a problem. So i'm confused.
+
+So is this a problem with the `helix` package? @danth @yusdacra @zowoq

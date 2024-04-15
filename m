@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "alejandro-colomar" <alejandro-colomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
-Date: Mon, 15 Apr 2024 21:17:40 +0000
-Message-ID: <300735.c2057825715@nixpkgs.nixlore.dev>
-In-Reply-To: <300735@nixpkgs.nixlore.dev>
-References: <300735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.05.01 -> 6.7
+Date: Mon, 15 Apr 2024 22:01:20 +0000
+Message-ID: <300797.c2057885211@nixpkgs.nixlore.dev>
+In-Reply-To: <300797@nixpkgs.nixlore.dev>
+References: <300797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2057825715
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300797#issuecomment-2057885211
+X-GitHub-Login: alejandro-colomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, it'll be fixed soon enough. Thanks for the original PR; maybe this will get HM to remove the usages sooner too ;)
+Huh!  I'm quite surprised that this is the only issue you experience in Darwin.  Since the fix seems easy for the man-pages project, I'll fix it.  I'll try to have a release soon, so that you don't need to be patching it.

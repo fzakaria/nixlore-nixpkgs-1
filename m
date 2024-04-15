@@ -1,60 +1,31 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_7: dvd reading support
-Date: Mon, 15 Apr 2024 05:35:20 +0000
-Message-ID: <304183.patch.68cb245ca1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <304183@nixpkgs.nixlore.dev>
-References: <304183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: Switch to fetching source git instead of source tarball
+Date: Mon, 15 Apr 2024 05:35:47 +0000
+Message-ID: <304116.rc1565200148@nixpkgs.nixlore.dev>
+In-Reply-To: <304116.rc1565125710@nixpkgs.nixlore.dev>
+References: <304116@nixpkgs.nixlore.dev> <304116.rc1565125710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304183/commits/68cb245ca1addf7804a46ec244bf0cee484832de
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304116#discussion_r1565200148
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -101,11 +101,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    owner = "blender";
+> +    repo = "blender-addons";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-cFsiGpJszW2DTYKmMsgaTCV0xOYjppHQ3s3DM/Lw78s=";
+> +
+> +    postFetch = ''
+> +      patch -p3 -d $out < ${./draco-addon.patch}
+> +    '';
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 85214a79e2d3..a15c41f100b5 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -48,6 +48,8 @@
- , withDav1d ? withHeadlessDeps # AV1 decoder (focused on speed and correctness)
- , withDc1394 ? withFullDeps && !stdenv.isDarwin # IIDC-1394 grabbing (ieee 1394)
- , withDrm ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # libdrm support
-+, withDvdnav ? withFullDeps && withGPL && lib.versionAtLeast version "7" # needed for DVD demuxing
-+, withDvdread ? withFullDeps && withGPL && lib.versionAtLeast version "7" # needed for DVD demuxing
- , withFdkAac ? withFullDeps && (!withGPL || withUnfree) # Fraunhofer FDK AAC de/encoder
- , withFlite ? withFullDeps # Voice Synthesis
- , withFontconfig ? withHeadlessDeps # Needed for drawtext filter
-@@ -228,6 +230,8 @@
- , libcaca
- , libdc1394
- , libdrm
-+, libdvdnav
-+, libdvdread
- , libGL
- , libGLU
- , libiconv
-@@ -522,6 +526,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withDav1d "libdav1d")
-     (enableFeature withDc1394 "libdc1394")
-     (enableFeature withDrm "libdrm")
-+  ] ++ optionals (versionAtLeast version "7") [
-+    (enableFeature withDvdnav "libdvdnav")
-+    (enableFeature withDvdread "libdvdread")
-+  ] ++ [
-     (enableFeature withFdkAac "libfdk-aac")
-     (enableFeature withFlite "libflite")
-     (enableFeature withFontconfig "fontconfig")
-@@ -654,6 +662,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withDav1d [ dav1d ]
-   ++ optionals withDc1394 [ libdc1394 libraw1394 ]
-   ++ optionals withDrm [ libdrm ]
-+  ++ optionals withDvdnav [ libdvdnav ]
-+  ++ optionals withDvdread [ libdvdread ]
-   ++ optionals withFdkAac [ fdk_aac ]
-   ++ optionals withFlite [ flite ]
-   ++ optionals withFontconfig [ fontconfig ]
+I added `--no-preserve=all` just to see what happens
+
+It worked
+
+I thought `--no-preserve=all` is default behaviour for cp?

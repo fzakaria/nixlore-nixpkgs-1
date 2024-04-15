@@ -1,79 +1,52 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] twitch-dl: 2.1.4 -> 2.2.0
-Date: Mon, 15 Apr 2024 12:46:13 +0000
-Message-ID: <304263.patch.5385c6eec1f7@nixpkgs.nixlore.dev>
-In-Reply-To: <304263@nixpkgs.nixlore.dev>
-References: <304263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] memos: 0.13.2 -> 0.21.0
+Date: Mon, 15 Apr 2024 12:46:45 +0000
+Message-ID: <304264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304263/commits/5385c6eec1f73abfa9f0c48719df0dfe7440f218
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304264
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ihabunek/twitch-dl/compare/refs/tags/2.1.4...2.2.0
+## Description of changes
+Update memos: 0.13.2 -> 0.21.0
+Changelog: https://github.com/usememos/memos/compare/v0.13.2...v0.21.0
+Still WIP
 
-Changelog: https://github.com/ihabunek/twitch-dl/blob/refs/tags/2.2.0/CHANGELOG.md
+Closes https://github.com/NixOS/nixpkgs/issues/257131
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/tw/twitch-dl/package.nix | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/tw/twitch-dl/package.nix b/pkgs/by-name/tw/twitch-dl/package.nix
-index 15a3e262e575..29340a7f06c6 100644
---- a/pkgs/by-name/tw/twitch-dl/package.nix
-+++ b/pkgs/by-name/tw/twitch-dl/package.nix
-@@ -7,28 +7,38 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "twitch-dl";
--  version = "2.1.4";
--
--  format = "setuptools";
-+  version = "2.2.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ihabunek";
-     repo = "twitch-dl";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0mITsNQQWG6lVQSxnDdU4ta548AR9q+zs/E96uwtG/U=";
-+    hash = "sha256-H2SxZgEjVdj/GRguJ2v/WWUrh0VTrwFV9mZVn/EYyPg=";
-   };
- 
--  nativeCheckInputs = [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'm3u8>=1.0.0,<4.0.0' 'm3u8>=1.0.0'
-+  '';
-+
-+  nativeBuildInputs = [
-+    python3Packages.setuptools
-+    python3Packages.setuptools-scm
-     installShellFiles
--    python3Packages.pytestCheckHook
-     scdoc
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-+    click
-     httpx
-     m3u8
-   ];
- 
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
-+  ];
-+
-   disabledTestPaths = [
-     # Requires network access
-     "tests/test_api.py"
-@@ -46,7 +56,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     description = "CLI tool for downloading videos from Twitch";
-     homepage = "https://github.com/ihabunek/twitch-dl";
--    changelog = "https://github.com/ihabunek/twitch-dl/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/ihabunek/twitch-dl/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ marsam ];
-     mainProgram = "twitch-dl";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304264
+base-commit: 26c7dc31d209e10f9e9f0e724ce3a349be9a0160

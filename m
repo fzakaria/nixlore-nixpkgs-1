@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Sun, 14 Apr 2024 23:51:59 +0000
-Message-ID: <303817.r1999772221@nixpkgs.nixlore.dev>
-In-Reply-To: <303817@nixpkgs.nixlore.dev>
-References: <303817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] python313: 3.13.0a5 -> 3.13.0a6
+Date: Mon, 15 Apr 2024 00:32:32 +0000
+Message-ID: <303992.r1999783995@nixpkgs.nixlore.dev>
+In-Reply-To: <303992@nixpkgs.nixlore.dev>
+References: <303992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817#pullrequestreview-1999772221
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303992#pullrequestreview-1999783995
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Lgtm, just some tangential things.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

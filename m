@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add mdDoc back in to provide proper warning; set explicit timeline for removal
-Date: Mon, 15 Apr 2024 18:40:50 +0000
-Message-ID: <304277.r2001908587@nixpkgs.nixlore.dev>
-In-Reply-To: <304277@nixpkgs.nixlore.dev>
-References: <304277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose: update test skip list with newer tests
+Date: Mon, 15 Apr 2024 18:41:43 +0000
+Message-ID: <304240.r2001910088@nixpkgs.nixlore.dev>
+In-Reply-To: <304240@nixpkgs.nixlore.dev>
+References: <304240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304277#pullrequestreview-2001908587
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304240#pullrequestreview-2001910088
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I still wonder about a coherent deprecation policy for `lib`. As originally noted, I'm fine deprecating in place.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>

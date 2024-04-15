@@ -1,44 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81: add missing patch
-Date: Mon, 15 Apr 2024 06:29:46 +0000
-Message-ID: <304193.patch.bcdd55da0413@nixpkgs.nixlore.dev>
-In-Reply-To: <304193@nixpkgs.nixlore.dev>
-References: <304193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_028/100]_xdg-desktop-portal-gnome:_45.1_=E2=86=92_46.0?=
+Date: Mon, 15 Apr 2024 06:29:47 +0000
+Message-ID: <304192.patch.c204c234d947@nixpkgs.nixlore.dev>
+In-Reply-To: <304192@nixpkgs.nixlore.dev>
+References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304193/commits/bcdd55da04135d68339480dd35ce6cee5fc15646
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192/commits/c204c234d947ca4681585ef11b29be6446603e86
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix broken hydra build: https://hydra.nixos.org/build/256263019/nixlog/2
+https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/45.1...46.0
 
-(cherry picked from commit 8cc90d43b4ba6290a6cc11a00697b751adaefe5f)
+Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/interpreters/php/8.1.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../libraries/xdg-desktop-portal-gnome/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index a8141d278600..b31d08fbda3a 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -1,9 +1,17 @@
--{ callPackage, ... }@_args:
-+{ callPackage, fetchpatch, ... }@_args:
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+index 966109fa0086..5a5f9b655667 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-gnome/default.nix
+@@ -21,11 +21,11 @@
  
- let
-   base = callPackage ./generic.nix ((removeAttrs _args [ "fetchpatch" ]) // {
-     version = "8.1.28";
-     hash = "sha256-i+RQCW4BU8R9dThOfdWVzIl/HVPOAGBwjOlYm8wxQe4=";
-+    extraPatches = [
-+      # Fix build with libxml 2.12+.
-+      # Patch from https://github.com/php/php-src/commit/0a39890c967aa57225bb6bdf4821aff7a3a3c082
-+      (fetchpatch {
-+        url = "https://github.com/php/php-src/commit/0a39890c967aa57225bb6bdf4821aff7a3a3c082.patch";
-+        hash = "sha256-HvpTL7aXO9gr4glFdhqUWQPrG8TYTlvbNINq33M3zS0=";
-+      })
-+    ];
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-gnome";
+-  version = "45.1";
++  version = "46.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "PpyoIQRABfs3vWjr5K0Zb8PQcoNVgUZ6IqSHnax7X90=";
++    hash = "sha256-XS1TNZfSgLc3C490+qQAl7KSsANtvVkWbhMSIwUAu4s=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fish: remove `python` from dependencies
-Date: Mon, 15 Apr 2024 16:15:03 +0000
-Message-ID: <304313.rc1566047612@nixpkgs.nixlore.dev>
-In-Reply-To: <304313.rc1566020900@nixpkgs.nixlore.dev>
-References: <304313@nixpkgs.nixlore.dev> <304313.rc1566020900@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 16:15:09 +0000
+Message-ID: <304313.rc1566047724@nixpkgs.nixlore.dev>
+In-Reply-To: <304313.rc1566021208@nixpkgs.nixlore.dev>
+References: <304313@nixpkgs.nixlore.dev> <304313.rc1566021208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304313#discussion_r1566047612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304313#discussion_r1566047724
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,7 @@ Content-Transfer-Encoding: 8bit
 >  
 >      passthru = {
 > -      shellPath = "/bin/fish";
+> -      tests = {
+> -        nixos = lib.optionalAttrs stdenv.isLinux nixosTests.fish;
 
-Fixed.
+Restored.

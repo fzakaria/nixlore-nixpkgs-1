@@ -1,27 +1,28 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Mon, 15 Apr 2024 03:21:21 +0000
-Message-ID: <303817.rc1565140443@nixpkgs.nixlore.dev>
-In-Reply-To: <303817.rc1564989933@nixpkgs.nixlore.dev>
-References: <303817@nixpkgs.nixlore.dev> <303817.rc1564989933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openttd: 13.4 -> 14.1
+Date: Mon, 15 Apr 2024 03:54:00 +0000
+Message-ID: <303969.rc1565152517@nixpkgs.nixlore.dev>
+In-Reply-To: <303969.rc1564942475@nixpkgs.nixlore.dev>
+References: <303969@nixpkgs.nixlore.dev> <303969.rc1564942475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817#discussion_r1565140443
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303969#discussion_r1565152517
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fork-cleaner/package.nix b/pkgs/by-name/fo/fork-cleaner/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      description = "Quickly clean up unused forks on your github account";
-> +      homepage = "https://github.com/caarlos0/fork-cleaner";
-> +      changelog = "https://github.com/caarlos0/fork-cleaner/releases/tag/${version}";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [isabelroses];
-> +      mainProgram = "fork-cleaner";
-> +    };
-> +  }
+> diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+> @@ -32,11 +32,11 @@ let
+>  in
+>  stdenv.mkDerivation rec {
+>    pname = "openttd";
+> -  version = "13.4";
+> +  version = "14.0";
+>  
+> -  src = fetchurl {
+> +  src = fetchzip {
 
-Ah, I see. @isabelroses: feel free to ignore this, I'll approve it regardless of what you do with this specific comment.
+I'd recommend fetchFromGitHub as it should be fetched from GitHub releases.
+Anyways, please squash the commits into one.
+By `git rebase --interactive HEAD~3`, set the newer two commits from `pick` to `squash`. Then force push the changes using `git push --force-with-lease`.

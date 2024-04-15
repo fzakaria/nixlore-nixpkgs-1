@@ -1,19 +1,17 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scalafix: 0.10.0 -> 0.12.0
-Date: Mon, 15 Apr 2024 08:52:52 +0000
-Message-ID: <301909.r2000386226@nixpkgs.nixlore.dev>
-In-Reply-To: <301909@nixpkgs.nixlore.dev>
-References: <301909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tart: 2.7.2 -> 2.10.0
+Date: Mon, 15 Apr 2024 10:09:32 +0000
+Message-ID: <302028.c2056452411@nixpkgs.nixlore.dev>
+In-Reply-To: <302028@nixpkgs.nixlore.dev>
+References: <302028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301909#pullrequestreview-2000386226
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302028#issuecomment-2056452411
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Would you please squash this into one "2.7.2 -> 2.8.1" commit
 
-Tested on nixos.
-
-Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>
+Can't you use the "Squash and Merge" feature from GitHub?

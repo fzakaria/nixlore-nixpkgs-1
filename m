@@ -1,17 +1,46 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.2.0, build from sources
-Date: Mon, 15 Apr 2024 16:50:31 +0000
-Message-ID: <296686.r2001538690@nixpkgs.nixlore.dev>
-In-Reply-To: <296686@nixpkgs.nixlore.dev>
-References: <296686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpadneo: 0.9.6 -> 0.9.6-unstable-2024-03-10
+Date: Mon, 15 Apr 2024 16:52:00 +0000
+Message-ID: <296702.c2057374156@nixpkgs.nixlore.dev>
+In-Reply-To: <296702@nixpkgs.nixlore.dev>
+References: <296702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296686#pullrequestreview-2001538690
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296702#issuecomment-2057374156
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've successfully built the package and ran the corresponding tests (x86_64 linux).
-Additionally, I've ran the tests interactively and can validate that everything seems to be working visually as well:
-![image](https://github.com/NixOS/nixpkgs/assets/7467891/ff4b5187-6300-4fd1-bb39-a538225b94e8)
+This actually seemingly works!
+
+```nix
+    nixpkgs.overlays = [
+      (final: prev: {
+        linux_xanmod_latest_snowflake_packages = final.linux_xanmod_latest_snowflake.extend (self: super: {
+          xpadneo = super.xpadneo.overrideAttrs (o: rec {
+            src = final.fetchFromGitHub {
+              owner = "atar-axis";
+              repo = "xpadneo";
+              rev = "be25f7ba836fba99def5d7bc85fcf26696a2fbf9";
+              hash = "sha256-l8O6rNbA7xn/zZWaccyr2M4ZkcSHxPH1ohptW+UFgxo=";
+            };
+          });
+        });
+        linux_xanmod_latest_snowflake = prev.pkgs.linuxPackagesFor
+          (prev.pkgs.linux_xanmod_latest.override (old:
+            with prev.lib; {
+              ignoreConfigErrors = true;
+              suffix = "xanmod1";
+              version = "6.6.25";
+              modDirVersion = "6.6.25-xanmod1";
+              src = pkgs.fetchFromGitHub {
+                owner = "xanmod";
+                repo = "linux";
+                rev = "df32b000046c82c315edc9420daa399341b2efb3";
+                hash = "sha256-f375jX0BTlccJoeEFDQ2ZaVWQhcnWqcSNYHzGjS2DQo=";
+              };
+            }));
+      })
+    ];
+```

@@ -1,23 +1,21 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] draft: treewide: dotnet reorg: dotnet-sdk -> dotnet
-Date: Mon, 15 Apr 2024 13:33:56 +0000
-Message-ID: <286134.c2056871692@nixpkgs.nixlore.dev>
+Date: Mon, 15 Apr 2024 13:48:42 +0000
+Message-ID: <286134.c2056909108@nixpkgs.nixlore.dev>
 In-Reply-To: <286134@nixpkgs.nixlore.dev>
 References: <286134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#issuecomment-2056871692
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286134#issuecomment-2056909108
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it worth the trouble? I don't know. Maybe there's a fundamentally better way of doing all this that doesn't involve looking at what got downloaded during a restore.
+> I suggested this before, but I think we could use the NuGet packages to get information from the packages that are in the project and manage them in a smarter way.
 
-I suggested this before, but I think we could use the NuGet packages to get information from the packages that are in the project and manage them in a smarter way.
-However this *would* involve having to rewrite nuget-to-nix.
- 
-> Do we want all SDKs to support cross targeting to all RIDs like the binary ones do?
+Yeah, that would be great if possible.  However I've seen some pretty crazy shit in msbuild projects (mostly sdk/runtime related ones to be fair) where nuget is called from custom targets in order to restore specific packages, etc.
 
-Yes, at least I develop windows tools in Linux and I believe other people would want to be able to develop for all RIDs.
-If it's something we offer in the binary releases, we should have feature parity with it for the source build in my opinion.
+> If it's something we offer in the binary releases, we should have feature parity with it for the source build in my opinion.
+
+So that means we need to build `Microsoft.NETCore.App.Runtime.win-x64` et al from source on all nix platforms.  I'll give the cross build another try at some point.

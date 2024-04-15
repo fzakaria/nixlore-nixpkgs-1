@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] odin: dev-2024-03 -> dev-2024-04a
-Date: Mon, 15 Apr 2024 13:31:39 +0000
-Message-ID: <304278.patch.dae37baba2b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ols: 0-unstable-2024-02-09 -> 0-unstable-2024-04-15
+Date: Mon, 15 Apr 2024 13:31:40 +0000
+Message-ID: <304278.patch.224137f1ab59@nixpkgs.nixlore.dev>
 In-Reply-To: <304278@nixpkgs.nixlore.dev>
 References: <304278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304278/commits/dae37baba2b57066953ab2a28a2b3e01fd8015c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304278/commits/224137f1ab595ee1614a424c4fcfaa0d628a0dfc
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/odin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/ols/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
-index 6d4ddf61da31..9168ad485e27 100644
---- a/pkgs/development/compilers/odin/default.nix
-+++ b/pkgs/development/compilers/odin/default.nix
-@@ -12,13 +12,13 @@ let
-   inherit (llvmPackages) stdenv;
- in stdenv.mkDerivation rec {
-   pname = "odin";
--  version = "dev-2024-03";
-+  version = "dev-2024-04a";
+diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
+index 05839dcdcba7..963fbaef560e 100644
+--- a/pkgs/development/tools/ols/default.nix
++++ b/pkgs/development/tools/ols/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "ols";
+-  version = "0-unstable-2024-02-09";
++  version = "0-unstable-2024-04-15";
  
    src = fetchFromGitHub {
-     owner = "odin-lang";
-     repo = "Odin";
-     rev = version;
--    hash = "sha256-oK5OcWAZy9NVH19oep6QU4d5qaiO0p+d9FvxDIrzFLU=";
-+    hash = "sha256-jFENpWUosNNTctYiHdKqDg7ENAoEtigz87pTfYJDj5Q=";
+     owner = "DanielGavin";
+     repo = "ols";
+-    rev = "3eb1e0e60a66a4fc7347fb77837ff45ccbe1cabb";
+-    hash = "sha256-qPcSZjvlBmFf3M98GrwIu8SGO2VbgdqBKzyFpGSEtrI=";
++    rev = "aa1aabda1cce68a6038c48429cc759f09ad2ebab";
++    hash = "sha256-yM+Syx8hWiSZatWfFFGz8lUJTOCozkZWPdPUhRW0/Ow=";
    };
  
    nativeBuildInputs = [

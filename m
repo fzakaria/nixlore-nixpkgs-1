@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "johnhamelink" <johnhamelink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.12 -> 0.0.1-rc.14
-Date: Mon, 15 Apr 2024 18:17:51 +0000
-Message-ID: <304336.c2057533729@nixpkgs.nixlore.dev>
-In-Reply-To: <304336@nixpkgs.nixlore.dev>
-References: <304336@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-ipython-8.23.0
+Date: Mon, 15 Apr 2024 18:18:36 +0000
+Message-ID: <304268.c2057535019@nixpkgs.nixlore.dev>
+In-Reply-To: <304268@nixpkgs.nixlore.dev>
+References: <304268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304336#issuecomment-2057533729
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304268#issuecomment-2057535019
+X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304336` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- inshellisense
+@bjornfor seems to have resolved itself now - I'm having compile issues with django-4.2.1, but I'll file another issue for that. Thanks :)

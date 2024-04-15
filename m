@@ -1,96 +1,48 @@
-From: "YashSonawane04" <YashSonawane04@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MPD not running
-Date: Mon, 15 Apr 2024 13:47:09 +0000
-Message-ID: <304282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ols: 0-unstable-2024-02-09 -> 0-unstable-2024-04-15
+Date: Mon, 15 Apr 2024 13:48:06 +0000
+Message-ID: <304283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304282
-X-GitHub-Login: YashSonawane04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304283
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I tried setting up MPD using pipewire. NixOS got rebuilt without any issues but mpd.service doesn't start. I had Fedora 39 before NixOS and had the exact same problem.
+## Description of changes
+ols update
 
-## Technical details
+## Things done
 
-Result of  **systemctl  status mpd.service**
-
-mpd.service - Music Player Daemon
-     Loaded: loaded (/etc/systemd/system/mpd.service; linked; preset: enabled)
-    Drop-In: /nix/store/lq1g4cpwg7hsg2v3az77j1yhnn2dhfji-system-units/mpd.service.d
-             └─overrides.conf
-     Active: failed (Result: exit-code) since Mon 2024-04-15 18:57:04 IST; 11s ago
-TriggeredBy: ● mpd.socket
-       Docs: man:mpd(1)
-             man:mpd.conf(5)
-    Process: 11182 ExecStartPre=/nix/store/1wqb7pw4j87fkf4hyydwbzzggdbylhrz-unit-script-mpd-pre-start/bin/mpd-pre-start (code=exited, status=217/USER)
-         IP: 0B in, 0B out
-        CPU: 526us
-Apr 15 18:57:04 nixos systemd[1]: Starting Music Player Daemon...
-Apr 15 18:57:04 nixos systemd[1]: mpd.service: Control process exited, code=exited, status=217/USER
-Apr 15 18:57:04 nixos systemd[1]: mpd.service: Failed with result 'exit-code'.
-Apr 15 18:57:05 nixos systemd[1]: Failed to start Music Player Daemon.`
-
-Result of  **journalctl -xeu mpd.service**
-
-Apr 15 18:57:04 nixos systemd[1]: mpd.service: Failed with result 'exit-code'.
-░░ Subject: Unit failed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ The unit mpd.service has entered the 'failed' state with result 'exit-code'.
-Apr 15 18:57:05 nixos systemd[1]: Failed to start Music Player Daemon.
-░░ Subject: A start job for unit mpd.service has failed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ A start job for unit mpd.service has finished with a failure.
-░░ 
-░░ The job identifier is 4019 and the job result is failed.
-Apr 15 19:03:08 nixos systemd[1]: Starting Music Player Daemon...
-░░ Subject: A start job for unit mpd.service has begun execution
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ A start job for unit mpd.service has begun execution.
-░░ 
-░░ The job identifier is 4147.
-Apr 15 19:03:08 nixos (re-start)[11353]: mpd.service: Failed to determine user credentials: No such process
-Apr 15 19:03:08 nixos (re-start)[11353]: mpd.service: Failed at step USER spawning
-/nix/store/1wqb7pw4j87fkf4hyydwbzzggdbylhrz-unit-script-mpd-pre-start/bin/mpd-pre-start: No such process
-░░ Subject: Process /nix/store/1wqb7pw4j87fkf4hyydwbzzggdbylhrz-unit-script-mpd-pre-start/bin/mpd-pre-start
-could not be executed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ The process /nix/store/1wqb7pw4j87fkf4hyydwbzzggdbylhrz-unit-script-mpd-pre-start/bin/mpd-pre-start could
-not be executed and failed.
-░░ 
-░░ The error number returned by this process is ERRNO.
-Apr 15 19:03:08 nixos systemd[1]: mpd.service: Control process exited, code=exited, status=217/USER
-░░ Subject: Unit process exited
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ An ExecStartPre= process belonging to unit mpd.service has exited.
-░░ 
-░░ The process' exit code is 'exited' and its exit status is 217.
-Apr 15 19:03:08 nixos systemd[1]: mpd.service: Failed with result 'exit-code'.
-░░ Subject: Unit failed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ The unit mpd.service has entered the 'failed' state with result 'exit-code'.
-Apr 15 19:03:08 nixos systemd[1]: Failed to start Music Player Daemon.
-░░ Subject: A start job for unit mpd.service has failed
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ A start job for unit mpd.service has finished with a failure.
-░░ 
-░░ The job identifier is 4147 and the job result is failed.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304282
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304283
+base-commit: 42007a71c3a308f5b2b8f18fcf9d88fecfa76a5a

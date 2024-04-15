@@ -1,15 +1,17 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sh hx` fails
-Date: Mon, 15 Apr 2024 11:39:42 +0000
-Message-ID: <304186.closed.1713181182@nixpkgs.nixlore.dev>
-In-Reply-To: <304186@nixpkgs.nixlore.dev>
-References: <304186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxp: 1.45.0 -> 1.46.0
+Date: Mon, 15 Apr 2024 11:39:52 +0000
+Message-ID: <304243.r2000843870@nixpkgs.nixlore.dev>
+In-Reply-To: <304243@nixpkgs.nixlore.dev>
+References: <304243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304186
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304243#pullrequestreview-2000843870
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

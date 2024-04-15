@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xf86_input_wacom: 1.2.1 -> 1.2.2
-Date: Mon, 15 Apr 2024 15:10:47 +0000
-Message-ID: <304306.patch.5ceb5cedb1c0@nixpkgs.nixlore.dev>
-In-Reply-To: <304306@nixpkgs.nixlore.dev>
-References: <304306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: move note on configuring Nixpkgs in NixOS to the NixOS manual
+Date: Mon, 15 Apr 2024 15:10:49 +0000
+Message-ID: <304307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304306/commits/5ceb5cedb1c01e9ce5ab31b0869c1ad8e02569f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304307
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/xf86-input-wacom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+that NixOS manual section talks a lot about Nixpkgs package
+configuration, which really should not be there but rather in the
+Nixpkgs manual itself. but this is a rabbit hole for another time.
 
-diff --git a/pkgs/os-specific/linux/xf86-input-wacom/default.nix b/pkgs/os-specific/linux/xf86-input-wacom/default.nix
-index eb5a5eae8032..1a872b758aca 100644
---- a/pkgs/os-specific/linux/xf86-input-wacom/default.nix
-+++ b/pkgs/os-specific/linux/xf86-input-wacom/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xf86-input-wacom";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxwacom";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-ldPNGa1ACjLivs2CVtkvKLsBZSzRuOM8Q7bvMdx0EWA=";
-+    sha256 = "sha256-3w12OjjMdu03BhUVEjkyj1ngDFnp0Cp66L0nn3LuU8Q=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Related: https://github.com/NixOS/nixpkgs/issues/265058
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304307
+base-commit: 4ebca4f72e149f48527f50e2d0c266206b84851e

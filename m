@@ -1,20 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neverest: init at 1.0.0-beta
-Date: Mon, 15 Apr 2024 21:11:09 +0000
-Message-ID: <304281.c2057816367@nixpkgs.nixlore.dev>
-In-Reply-To: <304281@nixpkgs.nixlore.dev>
-References: <304281@nixpkgs.nixlore.dev>
+Subject: Re: mastodon-streaming systemd unit templating
+Date: Mon, 15 Apr 2024 21:13:47 +0000
+Message-ID: <304368.c2057820077@nixpkgs.nixlore.dev>
+In-Reply-To: <304368@nixpkgs.nixlore.dev>
+References: <304368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304281#issuecomment-2057816367
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304368#issuecomment-2057820077
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good!
+> What kind of additional benefits would you draw from the template unit over the current solution
 
-Just as a nit maybe adding as a comment the available feature could help.
-In the code you can see notmuch is available, but knowing the other potential values would be nice.
+I separate all my web applications into their own virtual machines to provide security boundaries between them - in addition to my frontend webservers - so it's impossible for me to use a Unix socket for the streaming API (as the webserver requires a TCP connection for the reverse proxy).
 
-Take this more as a suggestion, happy to skip it.
+Or to put it a different way: if you were given an entire datacenter rack of machines tomorrow - how would you separate the different components of Mastodon onto them? Because right now - everyone seems focused on deploying everything on a single box.

@@ -1,41 +1,55 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] yubico-piv-tool: move check to nativeCheckInputs
-Date: Mon, 15 Apr 2024 14:57:51 +0000
-Message-ID: <304303.patch.e4d2291c0e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] yubico-piv-tool: use lib.cmakeFeature, lib.cmakeBool
+Date: Mon, 15 Apr 2024 14:57:52 +0000
+Message-ID: <304303.patch.ecb29e46676b@nixpkgs.nixlore.dev>
 In-Reply-To: <304303@nixpkgs.nixlore.dev>
 References: <304303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303/commits/e4d2291c0e5d781de277e578bbb7c051ef0c3eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303/commits/ecb29e46676b21fa3dcd5ce6779b15cb32ce202c
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubico-piv-tool/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/yubico-piv-tool/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
-index 01f1e969891f..2901fe331894 100644
+index 2901fe331894..d573a43c422e 100644
 --- a/pkgs/tools/misc/yubico-piv-tool/default.nix
 +++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -10,9 +10,9 @@
+ , help2man
+ , cmake
+ , zlib
+-, withApplePCSC ? stdenv.isDarwin
+ , nix-update-script
+ , testers
++, withApplePCSC ? stdenv.isDarwin
+ }:
  
-   buildInputs = [
-     openssl
--    check
-     zlib.dev
-   ]
+ stdenv.mkDerivation (finalAttrs: {
+@@ -46,15 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
    ++ (if withApplePCSC then [ PCSC ] else [ pcsclite ]);
-@@ -56,6 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-   configureFlags = [ "--with-backend=${if withApplePCSC then "macscard" else "pcsc"}" ];
+   cmakeFlags = [
+-    "-DGENERATE_MAN_PAGES=ON"
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_MANDIR=share/man"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeBool "GENERATE_MAN_PAGES" true)
++    (lib.cmakeFeature "BACKEND" (if withApplePCSC then "macscard" else "pcsc"))
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_MANDIR" "share/man")
+   ];
  
-+  doCheck = true;
-+
-+  nativeCheckInputs = [ check ];
-+
-   passthru = {
-     updateScript = nix-update-script {
-       extraArgs = [ "--version-regex" "yubico-piv-tool-([0-9.]+)$" ];
+-  configureFlags = [ "--with-backend=${if withApplePCSC then "macscard" else "pcsc"}" ];
+-
+   doCheck = true;
+ 
+   nativeCheckInputs = [ check ];

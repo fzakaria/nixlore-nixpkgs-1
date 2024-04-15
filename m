@@ -1,49 +1,89 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-your-shell: Move to pkgs/by-name
-Date: Mon, 15 Apr 2024 21:42:51 +0000
-Message-ID: <304379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-your-shell: Move to pkgs/by-name
+Date: Mon, 15 Apr 2024 21:42:52 +0000
+Message-ID: <304379.patch.2266c24d81d5@nixpkgs.nixlore.dev>
+In-Reply-To: <304379@nixpkgs.nixlore.dev>
+References: <304379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304379/commits/2266c24d81d56f2875f487c3a1741bdfd4c32377
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Moves `nix-your-shell` into the `pkgs/by-name` hierarchy. This finishes migrating all the packages I maintain into the new `pkgs/by-name` system.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-your-shell/package.nix | 28 ++++++++++++++++++++++
+ pkgs/shells/nix-your-shell/default.nix     | 28 ----------------------
+ 2 files changed, 28 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nix-your-shell/package.nix
+ delete mode 100644 pkgs/shells/nix-your-shell/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304379
-base-commit: 2b80ce7707aedcb79be09e412b6dd6c15c578ab2
+diff --git a/pkgs/by-name/ni/nix-your-shell/package.nix b/pkgs/by-name/ni/nix-your-shell/package.nix
+new file mode 100644
+index 000000000000..f40f7d43cc32
+--- /dev/null
++++ b/pkgs/by-name/ni/nix-your-shell/package.nix
+@@ -0,0 +1,28 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, nix-update-script
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "nix-your-shell";
++  version = "1.4.5";
++
++  src = fetchFromGitHub {
++    owner = "MercuryTechnologies";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-gjOvAy15y4WJ4LMmiF17nuY6aAsC1V7/zZ+nt+xDh24=";
++  };
++
++  cargoHash = "sha256-EyE/Sv8cY/e8uf4b/7M3kJhd/l+dZS62np58xICF77U=";
++
++  meta = with lib; {
++    mainProgram = "nix-your-shell";
++    description = "A `nix` and `nix-shell` wrapper for shells other than `bash`";
++    homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers._9999years ];
++  };
++
++  passthru.updateScript = nix-update-script { };
++}
+diff --git a/pkgs/shells/nix-your-shell/default.nix b/pkgs/shells/nix-your-shell/default.nix
+deleted file mode 100644
+index f40f7d43cc32..000000000000
+--- a/pkgs/shells/nix-your-shell/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, nix-update-script
+-}:
+-rustPlatform.buildRustPackage rec {
+-  pname = "nix-your-shell";
+-  version = "1.4.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "MercuryTechnologies";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-gjOvAy15y4WJ4LMmiF17nuY6aAsC1V7/zZ+nt+xDh24=";
+-  };
+-
+-  cargoHash = "sha256-EyE/Sv8cY/e8uf4b/7M3kJhd/l+dZS62np58xICF77U=";
+-
+-  meta = with lib; {
+-    mainProgram = "nix-your-shell";
+-    description = "A `nix` and `nix-shell` wrapper for shells other than `bash`";
+-    homepage = "https://github.com/MercuryTechnologies/nix-your-shell";
+-    license = [ licenses.mit ];
+-    maintainers = [ maintainers._9999years ];
+-  };
+-
+-  passthru.updateScript = nix-update-script { };
+-}

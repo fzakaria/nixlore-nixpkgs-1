@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] slack: 4.37.94 -> 4.37.101
-Date: Mon, 15 Apr 2024 14:02:41 +0000
-Message-ID: <304244.merged.1713189761@nixpkgs.nixlore.dev>
-In-Reply-To: <304244@nixpkgs.nixlore.dev>
-References: <304244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.36.2 -> 1.37.0
+Date: Mon, 15 Apr 2024 14:03:43 +0000
+Message-ID: <304230.r2001214188@nixpkgs.nixlore.dev>
+In-Reply-To: <304230@nixpkgs.nixlore.dev>
+References: <304230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304230#pullrequestreview-2001214188
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as ff44be4d8ff33f797ff3e3f87153d4f3b6a85ffb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

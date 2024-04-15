@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: init at 24.4.0
-Date: Mon, 15 Apr 2024 06:16:34 +0000
-Message-ID: <303993.merged.1713161794@nixpkgs.nixlore.dev>
-In-Reply-To: <303993@nixpkgs.nixlore.dev>
-References: <303993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvas-scanner: init at 23.0.1
+Date: Mon, 15 Apr 2024 06:16:43 +0000
+Message-ID: <303991.merged.1713161803@nixpkgs.nixlore.dev>
+In-Reply-To: <303991@nixpkgs.nixlore.dev>
+References: <303991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303991
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9427f6729604339f96c203e7cc8ea55d68bff16f.
+Merged into master as c092112f4d6492e3f9e101fd0708f5b7d2058001.

@@ -1,54 +1,48 @@
-From: "Kenny MacDermid" <kenny@macdermid.ca>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espanso: add bash to allow Shell Extension matches
-Date: Mon, 15 Apr 2024 20:35:17 +0000
-Message-ID: <304360.patch.f8fb7d3f34f6@nixpkgs.nixlore.dev>
-In-Reply-To: <304360@nixpkgs.nixlore.dev>
-References: <304360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ffmpeg_7: libtorch dnn backend support
+Date: Mon, 15 Apr 2024 20:36:06 +0000
+Message-ID: <304361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304360/commits/f8fb7d3f34f6c4884054d6308ceef45244d67136
-X-GitHub-Login: KenMacD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304361
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Matches in Espanso can run shell commands. While these commands
-work when Espanso is started manually, they fail when Espanso is
-run as a service because bash is not included in the PATH. Adding
-bash as a dependency allows shell commands to work in services.
----
- pkgs/by-name/es/espanso/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Description of changes
+Did not test if this actually works yet.
 
-diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
-index 636bec07ee1e..769f977fa74b 100644
---- a/pkgs/by-name/es/espanso/package.nix
-+++ b/pkgs/by-name/es/espanso/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   rustPlatform,
-   pkg-config,
-+  bash,
-   extra-cmake-modules,
-   dbus,
-   libX11,
-@@ -73,6 +74,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs =
-     [
-+      bash
-       wxGTK32
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [
-@@ -120,7 +122,10 @@ rustPlatform.buildRustPackage rec {
-         wrapProgram $out/bin/espanso \
-           --prefix PATH : ${
-             lib.makeBinPath (
--              lib.optionals stdenv.hostPlatform.isLinux [
-+              [
-+                bash
-+              ]
-+              ++ lib.optionals stdenv.hostPlatform.isLinux [
-                 libnotify
-                 setxkbmap
-               ]
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304361
+base-commit: 51b1a06c971d633d6b77c3e894f8deaadddd5cfb

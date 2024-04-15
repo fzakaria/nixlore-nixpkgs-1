@@ -1,27 +1,21 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "dakota-marshall" <dakota-marshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shaka-packager: 2.6.1 -> 3.2.0
-Date: Mon, 15 Apr 2024 21:16:30 +0000
-Message-ID: <301846.rc1566449175@nixpkgs.nixlore.dev>
-In-Reply-To: <301846.rc1566287028@nixpkgs.nixlore.dev>
-References: <301846@nixpkgs.nixlore.dev> <301846.rc1566287028@nixpkgs.nixlore.dev>
+Subject: Re: Hyprland crashes on startup
+Date: Mon, 15 Apr 2024 22:02:11 +0000
+Message-ID: <301892.c2057886448@nixpkgs.nixlore.dev>
+In-Reply-To: <301892@nixpkgs.nixlore.dev>
+References: <301892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#discussion_r1566449175
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2057886448
+X-GitHub-Login: dakota-marshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/shaka-packager/default.nix b/pkgs/applications/video/shaka-packager/default.nix
-> @@ -1,62 +1,59 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "shaka-project";
-> +    repo = finalAttrs.pname;
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-SR5sFcpSbhk1W/epeXMnLfEc/pypuNAieDCzZk4DhEY=";
-> +    # dependencies are vendored as git submodules
-> +    fetchSubmodules = true;
+> > I had a similar problem, i fixed it by allowing read/write/execute to `/user/share`
+> 
+> Did you put `777` on that or some other rule?
+> 
+> edit: put 777 for now, and now Hyprland works just fine.
 
-Nonetheless, I'm trying my best!
+Can you provide an example of what you did here? My system doesnt have a `/user/share` directory, so I am a little confused

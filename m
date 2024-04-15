@@ -1,15 +1,22 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.1.0 -> 18.2.0
-Date: Mon, 15 Apr 2024 15:53:14 +0000
-Message-ID: <304292.c2057190347@nixpkgs.nixlore.dev>
-In-Reply-To: <304292@nixpkgs.nixlore.dev>
-References: <304292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: remove `python` from dependencies
+Date: Mon, 15 Apr 2024 15:56:04 +0000
+Message-ID: <304313.rc1566020900@nixpkgs.nixlore.dev>
+In-Reply-To: <304313.patch.9d5b57fde3e1@nixpkgs.nixlore.dev>
+References: <304313@nixpkgs.nixlore.dev> <304313.patch.9d5b57fde3e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304292#issuecomment-2057190347
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304313#discussion_r1566020900
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build atuin
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -306,40 +291,6 @@ let
+>      };
+>  
+>      passthru = {
+> -      shellPath = "/bin/fish";
+
+Shells must have `shellPath` or they will not be recognized by NixOS!

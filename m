@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.asyncstdlib: 3.12.2 -> 3.12.3
-Date: Mon, 15 Apr 2024 14:19:17 +0000
-Message-ID: <304290.patch.99ae272a9aae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.asyncstdlib: format with nixfmt
+Date: Mon, 15 Apr 2024 14:19:18 +0000
+Message-ID: <304290.patch.4e96fb5b2333@nixpkgs.nixlore.dev>
 In-Reply-To: <304290@nixpkgs.nixlore.dev>
 References: <304290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304290/commits/99ae272a9aae807ee5e1bbbde87ee2de15dbb0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304290/commits/4e96fb5b233359ce2aedb33e3ad57e114f3e2610
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/asyncstdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/asyncstdlib/default.nix    | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
-index c31beceb1496..ce03b6ac4bfd 100644
+index ce03b6ac4bfd..d44de866d323 100644
 --- a/pkgs/development/python-modules/asyncstdlib/default.nix
 +++ b/pkgs/development/python-modules/asyncstdlib/default.nix
-@@ -8,7 +8,7 @@
+@@ -1,9 +1,10 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, flit-core
+-, pytestCheckHook
+-, pythonOlder
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pytestCheckHook,
++  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "asyncstdlib";
--  version = "3.12.2";
-+  version = "3.12.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "maxfischer2781";
-     repo = "asyncstdlib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5DQM8m3aeCZAXOi+Rm+iM409juBBYdZDNqBAbhyTm/M=";
-+    hash = "sha256-OLb4+7FFeVDW0ePyVJW8aaosouxlU/4Uq2ktvVLpDFY=";
+@@ -20,17 +21,11 @@ buildPythonPackage rec {
+     hash = "sha256-OLb4+7FFeVDW0ePyVJW8aaosouxlU/4Uq2ktvVLpDFY=";
    };
  
-   build-system = [
+-  build-system = [
+-    flit-core
+-  ];
++  build-system = [ flit-core ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "asyncstdlib"
+-  ];
++  pythonImportsCheck = [ "asyncstdlib" ];
+ 
+   meta = with lib; {
+     description = "Python library that extends the Python asyncio standard library";

@@ -1,17 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rasterio: ignore tests failing on PytestRemovedIn8Warning
-Date: Mon, 15 Apr 2024 20:47:24 +0000
-Message-ID: <301834.c2057779558@nixpkgs.nixlore.dev>
-In-Reply-To: <301834@nixpkgs.nixlore.dev>
-References: <301834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shaka-packager: 2.6.1 -> 3.2.0
+Date: Mon, 15 Apr 2024 21:16:11 +0000
+Message-ID: <301846.rc1566448871@nixpkgs.nixlore.dev>
+In-Reply-To: <301846.rc1566287028@nixpkgs.nixlore.dev>
+References: <301846@nixpkgs.nixlore.dev> <301846.rc1566287028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301834#issuecomment-2057779558
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301846#discussion_r1566448871
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has this been reported/fixed upstream? It doesn't seem to be the subject of any [upstream issues](https://github.com/search?q=repo%3Arasterio%2Frasterio+PytestRemovedIn8Warning&type=issues)/PRs.
+> diff --git a/pkgs/applications/video/shaka-packager/default.nix b/pkgs/applications/video/shaka-packager/default.nix
+> @@ -1,62 +1,59 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "shaka-project";
+> +    repo = finalAttrs.pname;
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-SR5sFcpSbhk1W/epeXMnLfEc/pypuNAieDCzZk4DhEY=";
+> +    # dependencies are vendored as git submodules
+> +    fetchSubmodules = true;
 
-Looks like this is not a problem anymore with rasterio 1.3.10 (https://github.com/NixOS/nixpkgs/pull/304358)
+This will take some time and quite a bit of patching CMakeLists unfortunately, as upstream shaka-packager is set up to produce a mostly static binary (besides glibc).

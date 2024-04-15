@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 15 Apr 2024 16:59:51 +0000
-Message-ID: <303286.c2057400256@nixpkgs.nixlore.dev>
-In-Reply-To: <303286@nixpkgs.nixlore.dev>
-References: <303286@nixpkgs.nixlore.dev>
+Subject: Re: Discord fails to start
+Date: Mon, 15 Apr 2024 21:24:57 +0000
+Message-ID: <303157.c2057836008@nixpkgs.nixlore.dev>
+In-Reply-To: <303157@nixpkgs.nixlore.dev>
+References: <303157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2057400256
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303157#issuecomment-2057836008
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think this is a good idea personally, nix releases historically need time to bake, perhaps like a month of being the unstable to knock out the regressions not caught by people running the development branch (does anyone do that?), and it's too late in the release cycle to make that happen imo.
+I'm having the same issue. I tried deleting my `.config/discord` folder and it worked, but only the first launch. If i restart discord the issue comes back.
 
-Agreed, I was thinking of updating the default LLVM version but it was decided to not do that until after 24.05 for a similar reason. We don't want sudden regressions before a release. Maybe after a release and it isn't backported then that would be fine.
+NVIDIA 535 on Hyprland

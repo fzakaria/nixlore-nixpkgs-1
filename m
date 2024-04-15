@@ -1,32 +1,23 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: Skip df/total-verify test
-Date: Mon, 15 Apr 2024 16:52:46 +0000
-Message-ID: <304323.patch.61aef5404ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <304323@nixpkgs.nixlore.dev>
-References: <304323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: remove `python` from dependencies
+Date: Mon, 15 Apr 2024 16:54:40 +0000
+Message-ID: <304313.c2057385774@nixpkgs.nixlore.dev>
+In-Reply-To: <304313@nixpkgs.nixlore.dev>
+References: <304313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304323/commits/61aef5404ebb5fd1bfe762a15232b14c92091eba
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304313#issuecomment-2057385774
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+With `python3Minimal`:
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 388dcd428c71..7c9608782ccb 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
-     sed '2i echo Skipping rm deep-2 test && exit 77' -i ./tests/rm/deep-2.sh
-     sed '2i echo Skipping du long-from-unreadable test && exit 77' -i ./tests/du/long-from-unreadable.sh
- 
-+    # The test tends to fail on cephfs
-+    sed '2i echo Skipping df total-verify test && exit 77' -i ./tests/df/total-verify.sh
-+
-     # Some target platforms, especially when building inside a container have
-     # issues with the inotify test.
-     sed '2i echo Skipping tail inotify dir recreate test && exit 77' -i ./tests/tail/inotify-dir-recreate.sh
+```
+/nix/store/alhc12yiq632b0v72wr16akkbcjm171p-fish-3.7.1                    14.6M  119.7M
+```
+
+Which is already much better.
+
+Are we all OK to use `python3Minimal`?

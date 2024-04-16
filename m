@@ -1,17 +1,26 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.04.02.08.02.stable_01 -> 0.2024.04.16.08.02.stable_00
-Date: Tue, 16 Apr 2024 04:13:35 +0000
-Message-ID: <303998.r2002543077@nixpkgs.nixlore.dev>
-In-Reply-To: <303998@nixpkgs.nixlore.dev>
-References: <303998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stats: add passthru.updateScript
+Date: Tue, 16 Apr 2024 04:16:25 +0000
+Message-ID: <304047.rc1566684008@nixpkgs.nixlore.dev>
+In-Reply-To: <304047.patch.a359b46f7f72@nixpkgs.nixlore.dev>
+References: <304047@nixpkgs.nixlore.dev> <304047.patch.a359b46f7f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303998#pullrequestreview-2002543077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304047#discussion_r1566684008
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+> @@ -25,12 +30,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = lib.getExe (writeShellApplication {
+> +    name = "stats-update-script";
+> +    runtimeInputs = [ curl jq common-updater-scripts ];
+> +    text = ''
+> +      set -eo pipefail
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+-euo (and double quote the $(...) below)

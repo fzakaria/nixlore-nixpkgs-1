@@ -1,15 +1,15 @@
-From: "nealfennimore" <nealfennimore@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wazuh
-Date: Mon, 15 Apr 2024 14:50:51 +0000
-Message-ID: <274913.c2057050862@nixpkgs.nixlore.dev>
-In-Reply-To: <274913@nixpkgs.nixlore.dev>
-References: <274913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-extensions.pkief.material-{icon-theme,product-icons}: bump versions
+Date: Tue, 16 Apr 2024 15:44:47 +0000
+Message-ID: <274852.c2059402444@nixpkgs.nixlore.dev>
+In-Reply-To: <274852@nixpkgs.nixlore.dev>
+References: <274852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274913#issuecomment-2057050862
-X-GitHub-Login: nealfennimore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274852#issuecomment-2059402444
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The agent is in development with #230623. As for the management server, I have a working [dockerized configuration](https://neal.codes/blog/2024-03-28-nixos-and-wazuh/), but I'll work on getting a non-dockerized version into a nix service.
+@eclairevoyant Can you rebase this?

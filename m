@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ex_doc: 0.32.0 -> 0.32.1
-Date: Tue, 16 Apr 2024 01:44:35 +0000
-Message-ID: <304402.patch.2413c03a8951@nixpkgs.nixlore.dev>
-In-Reply-To: <304402@nixpkgs.nixlore.dev>
-References: <304402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rasterio: 1.3.9 -> 1.3.10
+Date: Tue, 16 Apr 2024 01:56:14 +0000
+Message-ID: <304358.r2002442355@nixpkgs.nixlore.dev>
+In-Reply-To: <304358@nixpkgs.nixlore.dev>
+References: <304358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304402/commits/2413c03a8951329142ecf07e4ecaacf4fa7d33ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304358#pullrequestreview-2002442355
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/ex_doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
-index 0bbb71dcd6f5..7693364c2fc3 100644
---- a/pkgs/development/beam-modules/ex_doc/default.nix
-+++ b/pkgs/development/beam-modules/ex_doc/default.nix
-@@ -3,12 +3,12 @@
- 
- let
-   pname = "ex_doc";
--  version = "0.32.0";
-+  version = "0.32.1";
-   src = fetchFromGitHub {
-     owner = "elixir-lang";
-     repo = "${pname}";
-     rev = "v${version}";
--    hash = "sha256-JLtMoPuXFKcjXaeVv1PdMzb6rZItTkXDAs4hXqTY/vw=";
-+    hash = "sha256-nNUSx2Ywj04vgT/7BQEwoNtTl1NGmbvuIS4KbvUFYzs=";
-   };
- in
- mixRelease {
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

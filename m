@@ -1,145 +1,49 @@
-From: "Vinny Meller" <vinnymeller@proton.me>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quick-serve: init at 0.2.0
-Date: Tue, 16 Apr 2024 19:52:23 +0000
-Message-ID: <304618.patch.9abf7af52a35@nixpkgs.nixlore.dev>
-In-Reply-To: <304618@nixpkgs.nixlore.dev>
-References: <304618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.SICtools: fix build
+Date: Tue, 16 Apr 2024 19:54:07 +0000
+Message-ID: <304619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304618/commits/9abf7af52a35beb759145de975f75397b37b5a67
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304619
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quick-serve/package.nix       | 101 ++++++++++++++++++
- .../qu/quick-serve/remove-e2e-test-path.patch |  11 ++
- 2 files changed, 112 insertions(+)
- create mode 100644 pkgs/by-name/qu/quick-serve/package.nix
- create mode 100644 pkgs/by-name/qu/quick-serve/remove-e2e-test-path.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/qu/quick-serve/package.nix b/pkgs/by-name/qu/quick-serve/package.nix
-new file mode 100644
-index 000000000000..ccc9a85c8191
---- /dev/null
-+++ b/pkgs/by-name/qu/quick-serve/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  makeBinaryWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  libxkbcommon,
-+  vulkan-loader,
-+  zstd,
-+  stdenv,
-+  darwin,
-+  wayland,
-+  gtk3,
-+  libGL,
-+  wget,
-+  tftp-hpa,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "quick-serve";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "joaofl";
-+    repo = "quick-serve";
-+    rev = "v${version}";
-+    hash = "sha256-yO2D3w+aURLX8caFuadzRPdQDlI37ZB4CFzvO4J/zq8=";
-+  };
-+
-+  cargoHash = "sha256-Cogt3eS97CM0Ym0k1C74NfIzNeC3ajIWdTsvwZtRL0U=";
-+
-+  patches = [ ./remove-e2e-test-path.patch ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+    copyDesktopItems
-+  ];
-+
-+  nativeCheckInputs = [
-+    wget
-+    tftp-hpa
-+  ];
-+
-+  buildInputs =
-+    [
-+      libxkbcommon
-+      vulkan-loader
-+      zstd
-+      gtk3
-+      libGL
-+    ]
-+    ++ lib.optionals stdenv.isDarwin (
-+      with darwin.apple_sdk.frameworks;
-+      [
-+        CoreGraphics
-+        Foundation
-+        Metal
-+        QuartzCore
-+        Security
-+      ]
-+    )
-+    ++ lib.optionals stdenv.isLinux [ wayland ];
-+
-+  runtimeDependencies = [
-+    libxkbcommon
-+    libGL
-+  ] ++ lib.optionals stdenv.isLinux [ wayland ];
-+
-+  env = {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/quick-serve \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDependencies}"
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Quick Serve";
-+      exec = "quick-serve";
-+      desktopName = "Quick Serve";
-+      comment = "Standalone server for a prompt file serving";
-+      categories = [
-+        "Network"
-+        "Utility"
-+      ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Zero-config, multi-platform, multi-protocol standalone server for a prompt file serving";
-+    homepage = "https://github.com/joaofl/quick-serve";
-+    changelog = "https://github.com/joaofl/quick-serve/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.vinnymeller ];
-+    mainProgram = "quick-serve";
-+  };
-+}
-diff --git a/pkgs/by-name/qu/quick-serve/remove-e2e-test-path.patch b/pkgs/by-name/qu/quick-serve/remove-e2e-test-path.patch
-new file mode 100644
-index 000000000000..7b1ffec97ec1
---- /dev/null
-+++ b/pkgs/by-name/qu/quick-serve/remove-e2e-test-path.patch
-@@ -0,0 +1,11 @@
-+--- a/src/tests/common.rs
-++++ b/src/tests/common.rs
-+@@ -74,7 +74,6 @@ pub mod tests {
-+             cmd.timeout(Duration::from_secs(3));
-+             cmd.arg("-c");
-+             cmd.arg(&dl_cmd);
-+-            cmd.env("PATH", "/bin");
-+             cmd.unwrap()
-+         });
-+
-+
+Format warnings converted to errors caused the build to fail.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304619
+base-commit: 1c4d20bdb67f56f93c268cdca4b1bfc76096687d

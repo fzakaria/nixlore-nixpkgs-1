@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libproxy: 0.4.18 -> 0.5.3
-Date: Mon, 15 Apr 2024 12:16:47 +0000
-Message-ID: <272353.c2056709657@nixpkgs.nixlore.dev>
-In-Reply-To: <272353@nixpkgs.nixlore.dev>
-References: <272353@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine nvenc error `Cannot load libcuda.so.1`, defaulting to software encoding
+Date: Tue, 16 Apr 2024 12:29:52 +0000
+Message-ID: <272221.c2058975470@nixpkgs.nixlore.dev>
+In-Reply-To: <272221@nixpkgs.nixlore.dev>
+References: <272221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272353#issuecomment-2056709657
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272221#issuecomment-2058975470
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, pushed as 3a48b904830e8015863d604ea63debc00651f590
+> Hello, I'm just letting you know that the Stdenv fix still results in libcuda not being loaded.
+
+Please elaborate: describe how to reproduce your configuration, attach the logs with `LD_DEBUG=libs`

@@ -1,82 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.rfc8785: init at 0.1.3
-Date: Tue, 16 Apr 2024 20:16:45 +0000
-Message-ID: <304626.patch.78a3e85f90fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.sigstore: 2.1.5 -> 3.0.0
+Date: Tue, 16 Apr 2024 20:16:46 +0000
+Message-ID: <304626.patch.1a2ceb8558de@nixpkgs.nixlore.dev>
 In-Reply-To: <304626@nixpkgs.nixlore.dev>
 References: <304626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304626/commits/78a3e85f90fcc1a6a03b24bfaf38dd0414f35f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304626/commits/1a2ceb8558de24178b876b9a81102af261c3b18a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for RFC8785 (JSON Canonicalization Scheme)
+Diff: https://github.com/sigstore/sigstore-python/compare/refs/tags/v2.1.5...v3.0.0
 
-https://github.com/trailofbits/rfc8785.py
+Changelog: https://github.com/sigstore/sigstore-python/blob/3.0.0/CHANGELOG.md
 ---
- .../python-modules/rfc8785/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/rfc8785/default.nix
+ .../python-modules/sigstore/default.nix          | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rfc8785/default.nix b/pkgs/development/python-modules/rfc8785/default.nix
-new file mode 100644
-index 000000000000..c3505ebc460e
---- /dev/null
-+++ b/pkgs/development/python-modules/rfc8785/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, flit-core
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "rfc8785";
-+  version = "0.1.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "trailofbits";
-+    repo = "rfc8785.py";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hMH//DpxgNoNLZJ8XL8SikcTfj0w0FvlBMfnPCkqzZ4=";
-+  };
-+
-+  build-system = [
-+    flit-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "rfc8785" ];
-+
-+  meta = with lib; {
-+    description = "Module for RFC8785 (JSON Canonicalization Scheme)";
-+    homepage = "https://github.com/trailofbits/rfc8785.py";
-+    changelog = "https://github.com/trailofbits/rfc8785.py/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 340825d1867a..a1d726515961 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13403,6 +13403,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
+index 56d7ecd6c5e9..90627a31b05a 100644
+--- a/pkgs/development/python-modules/sigstore/default.nix
++++ b/pkgs/development/python-modules/sigstore/default.nix
+@@ -7,13 +7,16 @@
+   flit-core,
+   id,
+   importlib-resources,
++  platformdirs,
+   pretend,
++  pyasn1,
+   pydantic,
+   pyjwt,
+   pyopenssl,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
++  rfc8785,
+   rich,
+   securesystemslib,
+   sigstore-protobuf-specs,
+@@ -23,7 +26,7 @@
  
-   rfc7464 = callPackage ../development/python-modules/rfc7464 { };
+ buildPythonPackage rec {
+   pname = "sigstore-python";
+-  version = "2.1.5";
++  version = "3.0.0";
+   pyproject = true;
  
-+  rfc8785 = callPackage ../development/python-modules/rfc8785 { };
-+
-   rfcat = callPackage ../development/python-modules/rfcat { };
+   disabled = pythonOlder "3.8";
+@@ -32,7 +35,7 @@ buildPythonPackage rec {
+     owner = "sigstore";
+     repo = "sigstore-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lqmrM4r1yPVCcvWNC9CKYMyryuIyliI2Y+TAYgAwA1Y=";
++    hash = "sha256-AL1YXlgXRxA4tobPdSDfDGTYWhs/BS4bVrYBVQ9P6yM=";
+   };
  
-   rflink = callPackage ../development/python-modules/rflink { };
+   build-system = [ flit-core ];
+@@ -42,16 +45,19 @@ buildPythonPackage rec {
+     cryptography
+     id
+     importlib-resources
++    platformdirs
++    pyasn1
+     pydantic
+     pyjwt
+     pyopenssl
+     requests
++    rfc8785
+     rich
+     securesystemslib
+     sigstore-protobuf-specs
+     sigstore-rekor-types
+     tuf
+-  ];
++  ] ++ lib.optionals (pythonOlder "3.11") [ importlib-resources ];
+ 
+   nativeCheckInputs = [
+     pretend
+@@ -72,7 +78,11 @@ buildPythonPackage rec {
+     "test_init_url"
+     "test_production"
+     "test_sct_verify_keyring"
++    "test_sign_dsse"
++    "test_sign_prehashed"
+     "test_sign_rekor_entry_consistent"
++    "test_store_reads_root_json"
++    "test_store_reads_targets_json"
+     "test_verification_materials_retrieves_rekor_entry"
+     "test_verifier"
+   ];

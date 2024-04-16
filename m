@@ -1,22 +1,58 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neverest: init at 1.0.0-beta
-Date: Tue, 16 Apr 2024 09:10:22 +0000
-Message-ID: <304281.c2058612142@nixpkgs.nixlore.dev>
-In-Reply-To: <304281@nixpkgs.nixlore.dev>
-References: <304281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aliyun-python-sdk-core: 2.15.0 -> 2.15.1
+Date: Tue, 16 Apr 2024 09:14:34 +0000
+Message-ID: <304498.c2058620744@nixpkgs.nixlore.dev>
+In-Reply-To: <304498@nixpkgs.nixlore.dev>
+References: <304498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304281#issuecomment-2058612142
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304498#issuecomment-2058620744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems there is a flaky test
-ofborg fails with
+Result of `nixpkgs-review pr 304498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-failures:
-       >     config::wizard::test::pretty_serialize
-       >
-       > test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-       >
+  40 packages built:
+
+- python311Packages.aiooss2
+- python311Packages.aiooss2.dist
+- python311Packages.aliyun-python-sdk-cdn
+- python311Packages.aliyun-python-sdk-cdn.dist
+- python311Packages.aliyun-python-sdk-config
+- python311Packages.aliyun-python-sdk-config.dist
+- python311Packages.aliyun-python-sdk-core
+- python311Packages.aliyun-python-sdk-core.dist
+- python311Packages.aliyun-python-sdk-dbfs
+- python311Packages.aliyun-python-sdk-dbfs.dist
+- python311Packages.aliyun-python-sdk-iot
+- python311Packages.aliyun-python-sdk-iot.dist
+- python311Packages.aliyun-python-sdk-kms
+- python311Packages.aliyun-python-sdk-kms.dist
+- python311Packages.aliyun-python-sdk-sts
+- python311Packages.aliyun-python-sdk-sts.dist
+- python311Packages.oss2
+- python311Packages.oss2.dist
+- python311Packages.ossfs
+- python311Packages.ossfs.dist
+- python312Packages.aiooss2
+- python312Packages.aiooss2.dist
+- python312Packages.aliyun-python-sdk-cdn
+- python312Packages.aliyun-python-sdk-cdn.dist
+- python312Packages.aliyun-python-sdk-config
+- python312Packages.aliyun-python-sdk-config.dist
+- python312Packages.aliyun-python-sdk-core
+- python312Packages.aliyun-python-sdk-core.dist
+- python312Packages.aliyun-python-sdk-dbfs
+- python312Packages.aliyun-python-sdk-dbfs.dist
+- python312Packages.aliyun-python-sdk-iot
+- python312Packages.aliyun-python-sdk-iot.dist
+- python312Packages.aliyun-python-sdk-kms
+- python312Packages.aliyun-python-sdk-kms.dist
+- python312Packages.aliyun-python-sdk-sts
+- python312Packages.aliyun-python-sdk-sts.dist
+- python312Packages.oss2
+- python312Packages.oss2.dist
+- python312Packages.ossfs
+- python312Packages.ossfs.dist

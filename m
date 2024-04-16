@@ -1,55 +1,55 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akkoma: make options work for 23.11 state
-Date: Tue, 16 Apr 2024 12:58:18 +0000
-Message-ID: <304547.patch.8a1dbedde5d5@nixpkgs.nixlore.dev>
-In-Reply-To: <304547@nixpkgs.nixlore.dev>
-References: <304547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mautrix-meta:_0.2.0_=E2=86=92_0.3.0?=
+Date: Tue, 16 Apr 2024 13:06:19 +0000
+Message-ID: <304548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304547/commits/8a1dbedde5d596103cf7929b7286a2ba3535d8ea
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304548
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- nixos/modules/services/web-apps/akkoma.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+This contains many improvements, some notable changes:
 
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index 3eebf340f9b2..eca498549df3 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -772,6 +772,11 @@ in {
-                     default = if lib.versionOlder config.system.stateVersion "24.05"
-                               then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}/media/"
-                               else null;
-+                    defaultText = literalExpression ''
-+                      if lib.versionOlder config.system.stateVersion "24.05"
-+                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}/media/"
-+                      else null;
-+                    '';
-                     description = ''
-                       Base path which uploads will be stored at.
-                       Whilst this can just be set to a subdirectory of the main domain, it is now recommended to use a different subdomain.
-@@ -804,6 +809,7 @@ in {
-                 enabled = mkOption {
-                     type = types.bool;
-                     default = false;
-+                    defaultText = literalExpression "false";
-                     description = ''
-                       Whether to enable proxying of remote media through the instance's proxy.
-                     '';
-@@ -813,6 +819,11 @@ in {
-                     default = if lib.versionOlder config.system.stateVersion "24.05"
-                               then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}/media/"
-                               else null;
-+                    defaultText = literalExpression ''
-+                      if lib.versionOlder config.system.stateVersion "24.05"
-+                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}/media/"
-+                      else null;
-+                    '';
-                     description = ''
-                       Base path for the media proxy.
-                       Whilst this can just be set to a subdirectory of the main domain, it is now recommended to use a different subdomain.
+- A handful of backfill improvements.
+- Memory usage improvements for video download.
+- Support for more event types.
+
+See full list: https://github.com/mautrix/meta/compare/v0.2.0...v0.3.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304548
+base-commit: c65021a7b2ddfd5889886a9f59d03122c06d3201

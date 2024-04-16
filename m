@@ -1,42 +1,39 @@
-From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fzf: fix bash with `fuzzyCompletion`
-Date: Tue, 16 Apr 2024 19:07:49 +0000
-Message-ID: <304608.patch.dd64d6285889@nixpkgs.nixlore.dev>
-In-Reply-To: <304608@nixpkgs.nixlore.dev>
-References: <304608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eigenpy: clean & fix hash
+Date: Tue, 16 Apr 2024 19:09:59 +0000
+Message-ID: <304607.c2059759268@nixpkgs.nixlore.dev>
+In-Reply-To: <304607@nixpkgs.nixlore.dev>
+References: <304607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304608/commits/dd64d6285889b4d22a2a0c916558488e5d43dbf8
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304607#issuecomment-2059759268
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-put all of fzf initialization after the bash-completions initialization
-in bashrc, as the upstream project suggests in
-https://github.com/junegunn/fzf/issues/72
+Result of `nixpkgs-review pr 304607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: #303195
----
- nixos/modules/programs/fzf.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+  12 packages failed to build:
 
-diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
-index 0e7e519f0436..66ad7d418de6 100644
---- a/nixos/modules/programs/fzf.nix
-+++ b/nixos/modules/programs/fzf.nix
-@@ -15,11 +15,12 @@ in
-     environment.systemPackages = lib.mkIf (cfg.keybindings || cfg.fuzzyCompletion) [ pkgs.fzf ];
- 
-     programs = {
--      bash.interactiveShellInit = lib.optionalString cfg.fuzzyCompletion ''
-+      # load after programs.bash.enableCompletion
-+      bash.promptPluginInit = lib.mkAfter (lib.optionalString cfg.fuzzyCompletion ''
-         source ${pkgs.fzf}/share/fzf/completion.bash
-       '' + lib.optionalString cfg.keybindings ''
-         source ${pkgs.fzf}/share/fzf/key-bindings.bash
--      '';
-+      '');
- 
-       zsh = {
-         interactiveShellInit = lib.optionalString (!config.programs.zsh.ohMyZsh.enable)
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.hpp-fcl
+- python311Packages.hpp-fcl.dev
+- python311Packages.hpp-fcl.doc
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.hpp-fcl
+- python312Packages.hpp-fcl.dev
+- python312Packages.hpp-fcl.doc
+- python312Packages.pinocchio
+
+  6 packages built:
+
+- python311Packages.eigenpy
+- python311Packages.eigenpy.dev
+- python311Packages.eigenpy.doc
+- python312Packages.eigenpy
+- python312Packages.eigenpy.dev
+- python312Packages.eigenpy.doc

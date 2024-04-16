@@ -1,31 +1,29 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eigenpy: fix hash
-Date: Tue, 16 Apr 2024 19:01:20 +0000
-Message-ID: <304607.patch.c7aae499f8e3@nixpkgs.nixlore.dev>
-In-Reply-To: <304607@nixpkgs.nixlore.dev>
-References: <304607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: Adding sparse protocol
+Date: Tue, 16 Apr 2024 19:05:28 +0000
+Message-ID: <304583.rc1567825763@nixpkgs.nixlore.dev>
+In-Reply-To: <304583.patch.e6dc0fb1a1e4@nixpkgs.nixlore.dev>
+References: <304583@nixpkgs.nixlore.dev> <304583.patch.e6dc0fb1a1e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304607/commits/c7aae499f8e3698f171d2f4a1cdcf6521c2dcd95
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304583#discussion_r1567825763
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eigenpy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -117,9 +119,13 @@ let
+>        gitParts = parseGit pkg.source;
+>        registryIndexUrl = lib.removePrefix "registry+" pkg.source;
+>      in
+> -      if lib.hasPrefix "registry+" pkg.source && builtins.hasAttr registryIndexUrl registries then
+> +      if ( lib.hasPrefix "registry+" pkg.source && builtins.hasAttr registryIndexUrl registries )
+> +        || ( lib.hasPrefix "sparse+" pkg.source && builtins.hasAttr pkg.source registries ) then
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index bf727c7d1302..2f2920eb5683 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "stack-of-tasks";
-     repo = "eigenpy";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/k5eltoeUW05FTjvStAOw+tguWLUaUced8TArrk4UDI=";
-+    hash = "sha256-ar7KmlvWD2qoOonaH8YhVssZhpbTdHNvxY7rzvmhzc0=";
-   };
- 
-   outputs = [
+This is definitely a nit, but I'm not sure about the formatting of the parentheses here, maybe it should be this? Not really too big of a deal though, as `if (` hasn't been used anywhere in this file before. Will let others weigh in.
+
+```suggestion
+      if (lib.hasPrefix "registry+" pkg.source && builtins.hasAttr registryIndexUrl registries)
+        || (lib.hasPrefix "sparse+" pkg.source && builtins.hasAttr pkg.source registries) then
+```

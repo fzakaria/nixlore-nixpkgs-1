@@ -1,17 +1,17 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freshrss: fix startup when authType = "none"
-Date: Tue, 16 Apr 2024 21:49:50 +0000
-Message-ID: <304052.rc1567977635@nixpkgs.nixlore.dev>
-In-Reply-To: <304052.rc1567842305@nixpkgs.nixlore.dev>
-References: <304052@nixpkgs.nixlore.dev> <304052.rc1567842305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
+Date: Tue, 16 Apr 2024 21:54:06 +0000
+Message-ID: <303846.c2059980565@nixpkgs.nixlore.dev>
+In-Reply-To: <303846@nixpkgs.nixlore.dev>
+References: <303846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304052#discussion_r1567977635
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#issuecomment-2059980565
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/freshrss-none-auth.nix b/nixos/tests/freshrss-none-auth.nix
+> @NickCao, would you be amenable to merging this as it originally was with `sed`
 
-Done, thanks for the feedback!
+Fine.

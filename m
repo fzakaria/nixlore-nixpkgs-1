@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 1.5.15 -> 1.5.17
-Date: Tue, 16 Apr 2024 22:34:27 +0000
-Message-ID: <304598.merged.1713306867@nixpkgs.nixlore.dev>
-In-Reply-To: <304598@nixpkgs.nixlore.dev>
-References: <304598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plandex: server init at 0.8.4, client init at 0.8.3, nixos/plandex-server module
+Date: Tue, 16 Apr 2024 22:36:34 +0000
+Message-ID: <304645.c2060023143@nixpkgs.nixlore.dev>
+In-Reply-To: <304645@nixpkgs.nixlore.dev>
+References: <304645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304598
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304645#issuecomment-2060023143
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c688818dfb87779f17caf62be8debfc337d7e366.
+LGTM visually. I not test yet.

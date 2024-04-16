@@ -1,53 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redo: fix src
-Date: Tue, 16 Apr 2024 19:54:25 +0000
-Message-ID: <304620.patch.463eae1a17a7@nixpkgs.nixlore.dev>
-In-Reply-To: <304620@nixpkgs.nixlore.dev>
-References: <304620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-serve: init at 0.2.0
+Date: Tue, 16 Apr 2024 19:57:47 +0000
+Message-ID: <304618.c2059827203@nixpkgs.nixlore.dev>
+In-Reply-To: <304618@nixpkgs.nixlore.dev>
+References: <304618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304620/commits/463eae1a17a776b50c5b67c042c084c2c58463a5
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304618#issuecomment-2059827203
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/redo/default.nix        | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/build-managers/redo/default.nix b/pkgs/development/tools/build-managers/redo/default.nix
-index f16e91d3bfb1..594a0f8c2c43 100644
---- a/pkgs/development/tools/build-managers/redo/default.nix
-+++ b/pkgs/development/tools/build-managers/redo/default.nix
-@@ -1,22 +1,22 @@
--{lib, stdenv, fetchurl, perl }:
-+{lib, stdenv, fetchFromGitHub, perl }:
- 
- stdenv.mkDerivation rec {
-   pname = "redo";
-   version = "1.4";
--  src = fetchurl {
--    url = "https://jdebp.eu./Repository/freebsd/${pname}-${version}.tar.gz";
--    sha256 = "1c8gr5h77v4fw78zkhbm9z9adqs3kd7xvxwnmci2zvlf4bqqk4jv";
-+  src = fetchFromGitHub {
-+    owner = "jdebp";
-+    repo = "redo";
-+    rev = "91f5462339ef6373f9ac80902cfae2b614e2902b";
-+    hash = "sha256-cA8UN4aQnJ8VyMW3mDOIPna4Ucw1kp8CirZTDhSoCpU=";
-   };
- 
-   nativeBuildInputs = [ perl /* for pod2man */ ];
- 
--  sourceRoot = ".";
--
-   buildPhase = ''
--    ./package/compile
-+    package/compile
-   '';
-   installPhase = ''
--    ./package/export $out/
-+    package/export $out/
-   '';
- 
-   meta = {
+  1 package built:
+
+- quick-serve

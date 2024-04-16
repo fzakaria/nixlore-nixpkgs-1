@@ -1,26 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rasterio: 1.3.9 -> 1.3.10
-Date: Tue, 16 Apr 2024 14:26:03 +0000
-Message-ID: <304358.c2059228238@nixpkgs.nixlore.dev>
-In-Reply-To: <304358@nixpkgs.nixlore.dev>
-References: <304358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
+Date: Tue, 16 Apr 2024 14:27:13 +0000
+Message-ID: <304385.c2059230797@nixpkgs.nixlore.dev>
+In-Reply-To: <304385@nixpkgs.nixlore.dev>
+References: <304385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304358#issuecomment-2059228238
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385#issuecomment-2059230797
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304358` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Strange. I had no problem running `$(nix-build -A garnet.fetch-deps)`. `fetch-deps` isn't run in a pure environment, so maybe it's something system specific?
 
-  8 packages built:
-
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
+It might've been, it was interesting that the issue was in msbuild trying to get the current working directory, so I have no idea what was going wrong 😓

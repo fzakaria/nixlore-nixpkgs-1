@@ -1,15 +1,25 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusb: add doc output
-Date: Tue, 16 Apr 2024 06:39:51 +0000
-Message-ID: <304403.c2058343056@nixpkgs.nixlore.dev>
-In-Reply-To: <304403@nixpkgs.nixlore.dev>
-References: <304403@nixpkgs.nixlore.dev>
+Subject: Package request: junest
+Date: Tue, 16 Apr 2024 06:41:59 +0000
+Message-ID: <304461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304403#issuecomment-2058343056
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use lib.optionals with a list instead of lib.optional
+**Project description**
+
+JuNest (Jailed User Nest) is a lightweight Arch Linux based distro that runs, without root privileges, on top of any other Linux distro. It allows the creation of disposable and partially isolated GNU/Linux environments.
+
+**Metadata**
+
+* homepage URL: https://github.com/fsquillace/junest
+* source URL: https://github.com/fsquillace/junest
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304461

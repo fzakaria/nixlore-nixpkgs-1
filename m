@@ -1,34 +1,36 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] earlyoom: migrate to by-name
-Date: Tue, 16 Apr 2024 11:23:30 +0000
-Message-ID: <304527.patch.0bd067ca3947@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] earlyoom: refactor and adopt
+Date: Tue, 16 Apr 2024 11:23:31 +0000
+Message-ID: <304527.patch.1b123a1cf340@nixpkgs.nixlore.dev>
 In-Reply-To: <304527@nixpkgs.nixlore.dev>
 References: <304527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304527/commits/0bd067ca39471cfec4ee11bd62cfbfe2f623e3ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304527/commits/1b123a1cf340bb8bb3f1f63bbf59e9e528b3f004
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- rewrite input argset
+- finalAttrs
+- split outputs
+- runHooks everywhere
+- get rid of nested with
+- meta.longDescription
 ---
- pkgs/by-name/ea/earlyoom/fix-dbus-path.patch  | 11 ++++++
- pkgs/by-name/ea/earlyoom/package.nix          | 38 +++++++++++++++++++
- pkgs/os-specific/linux/earlyoom/default.nix   | 38 -------------------
- .../linux/earlyoom/fix-dbus-path.patch        | 11 ------
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 49 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
- create mode 100644 pkgs/by-name/ea/earlyoom/package.nix
- delete mode 100644 pkgs/os-specific/linux/earlyoom/default.nix
- delete mode 100644 pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+ .../ea/earlyoom/0000-fix-dbus-path.patch      | 11 ++++
+ pkgs/by-name/ea/earlyoom/fix-dbus-path.patch  | 11 ----
+ pkgs/by-name/ea/earlyoom/package.nix          | 52 ++++++++++++++-----
+ 3 files changed, 50 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/by-name/ea/earlyoom/0000-fix-dbus-path.patch
+ delete mode 100644 pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
 
-diff --git a/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch b/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
+diff --git a/pkgs/by-name/ea/earlyoom/0000-fix-dbus-path.patch b/pkgs/by-name/ea/earlyoom/0000-fix-dbus-path.patch
 new file mode 100644
 index 000000000000..e1c10cf82f96
 --- /dev/null
-+++ b/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
++++ b/pkgs/by-name/ea/earlyoom/0000-fix-dbus-path.patch
 @@ -0,0 +1,11 @@
 +--- a/kill.c
 ++++ b/kill.c
@@ -41,98 +43,10 @@ index 000000000000..e1c10cf82f96
 +         summary2, body2, NULL);
 +     warn("notify: exec failed: %s\n", strerror(errno));
 +     exit(1);
-diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
-new file mode 100644
-index 000000000000..d1d95b4d3f95
---- /dev/null
-+++ b/pkgs/by-name/ea/earlyoom/package.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchFromGitHub, pandoc, installShellFiles, withManpage ? false, nixosTests }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "earlyoom";
-+  version = "1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "rfjakob";
-+    repo = "earlyoom";
-+    rev = "v${version}";
-+    sha256 = "sha256-8YcT1TTlAet7F1U9Ginda4IApNqkudegOXqm8rnRGfc=";
-+  };
-+
-+  nativeBuildInputs = lib.optionals withManpage [ pandoc installShellFiles ];
-+
-+  patches = [ ./fix-dbus-path.patch ];
-+
-+  makeFlags = [ "VERSION=${version}" ];
-+
-+  installPhase = ''
-+    install -D earlyoom $out/bin/earlyoom
-+  '' + lib.optionalString withManpage ''
-+    installManPage earlyoom.1
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) earlyoom;
-+  };
-+
-+  meta = with lib; {
-+    description = "Early OOM Daemon for Linux";
-+    mainProgram = "earlyoom";
-+    homepage = "https://github.com/rfjakob/earlyoom";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-deleted file mode 100644
-index d1d95b4d3f95..000000000000
---- a/pkgs/os-specific/linux/earlyoom/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, pandoc, installShellFiles, withManpage ? false, nixosTests }:
--
--stdenv.mkDerivation rec {
--  pname = "earlyoom";
--  version = "1.7";
--
--  src = fetchFromGitHub {
--    owner = "rfjakob";
--    repo = "earlyoom";
--    rev = "v${version}";
--    sha256 = "sha256-8YcT1TTlAet7F1U9Ginda4IApNqkudegOXqm8rnRGfc=";
--  };
--
--  nativeBuildInputs = lib.optionals withManpage [ pandoc installShellFiles ];
--
--  patches = [ ./fix-dbus-path.patch ];
--
--  makeFlags = [ "VERSION=${version}" ];
--
--  installPhase = ''
--    install -D earlyoom $out/bin/earlyoom
--  '' + lib.optionalString withManpage ''
--    installManPage earlyoom.1
--  '';
--
--  passthru.tests = {
--    inherit (nixosTests) earlyoom;
--  };
--
--  meta = with lib; {
--    description = "Early OOM Daemon for Linux";
--    mainProgram = "earlyoom";
--    homepage = "https://github.com/rfjakob/earlyoom";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [];
--  };
--}
-diff --git a/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch b/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+diff --git a/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch b/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
 deleted file mode 100644
 index e1c10cf82f96..000000000000
---- a/pkgs/os-specific/linux/earlyoom/fix-dbus-path.patch
+--- a/pkgs/by-name/ea/earlyoom/fix-dbus-path.patch
 +++ /dev/null
 @@ -1,11 +0,0 @@
 ---- a/kill.c
@@ -146,16 +60,85 @@ index e1c10cf82f96..000000000000
 -         summary2, body2, NULL);
 -     warn("notify: exec failed: %s\n", strerror(errno));
 -     exit(1);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e13755dc7f04..5375529d44ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5130,8 +5130,6 @@ with pkgs;
+diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+index d1d95b4d3f95..c8cb744c3fcf 100644
+--- a/pkgs/by-name/ea/earlyoom/package.nix
++++ b/pkgs/by-name/ea/earlyoom/package.nix
+@@ -1,38 +1,64 @@
+-{ lib, stdenv, fetchFromGitHub, pandoc, installShellFiles, withManpage ? false, nixosTests }:
++{
++  lib,
++  fetchFromGitHub,
++  installShellFiles,
++  pandoc,
++  stdenv,
++  nixosTests,
++  # Boolean flags
++  withManpage ? true,
++}:
  
-   earlybird = callPackage ../tools/security/earlybird { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "earlyoom";
+   version = "1.7";
  
--  earlyoom = callPackage ../os-specific/linux/earlyoom { };
--
-   easyabc = callPackage ../applications/audio/easyabc { };
+   src = fetchFromGitHub {
+     owner = "rfjakob";
+     repo = "earlyoom";
+-    rev = "v${version}";
+-    sha256 = "sha256-8YcT1TTlAet7F1U9Ginda4IApNqkudegOXqm8rnRGfc=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-8YcT1TTlAet7F1U9Ginda4IApNqkudegOXqm8rnRGfc=";
+   };
  
-   easycrypt = callPackage ../applications/science/logic/easycrypt {
+-  nativeBuildInputs = lib.optionals withManpage [ pandoc installShellFiles ];
++  outputs = [ "out" ] ++ lib.optionals withManpage [ "man" ];
+ 
+-  patches = [ ./fix-dbus-path.patch ];
++  patches = [ ./0000-fix-dbus-path.patch ];
+ 
+-  makeFlags = [ "VERSION=${version}" ];
++  nativeBuildInputs = lib.optionals withManpage [
++    installShellFiles
++    pandoc
++  ];
++
++  makeFlags = [
++    "VERSION=${finalAttrs.version}"
++  ];
+ 
+   installPhase = ''
++    runHook preInstall
+     install -D earlyoom $out/bin/earlyoom
+   '' + lib.optionalString withManpage ''
+     installManPage earlyoom.1
++  '' + ''
++    runHook postInstall
+   '';
+ 
+   passthru.tests = {
+     inherit (nixosTests) earlyoom;
+   };
+ 
+-  meta = with lib; {
++  meta = {
++    homepage = "https://github.com/rfjakob/earlyoom";
+     description = "Early OOM Daemon for Linux";
++    longDescription = ''
++      earlyoom checks the amount of available memory and free swap up to 10
++      times a second (less often if there is a lot of free memory). By default
++      if both are below 10%, it will kill the largest process (highest
++      oom_score). The percentage value is configurable via command line
++      arguments.
++    '';
++    license = lib.licenses.mit;
+     mainProgram = "earlyoom";
+-    homepage = "https://github.com/rfjakob/earlyoom";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

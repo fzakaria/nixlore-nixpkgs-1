@@ -1,18 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyprland crashes on startup
-Date: Tue, 16 Apr 2024 15:46:34 +0000
-Message-ID: <301892.c2059407655@nixpkgs.nixlore.dev>
-In-Reply-To: <301892@nixpkgs.nixlore.dev>
-References: <301892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ki: init at 0-unstable-2023-11-08
+Date: Tue, 16 Apr 2024 17:34:15 +0000
+Message-ID: <301701.c2059596790@nixpkgs.nixlore.dev>
+In-Reply-To: <301701@nixpkgs.nixlore.dev>
+References: <301701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2059407655
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301701#issuecomment-2059596790
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> Folder name is actually `/usr/share` if you don't have it you can create as root
-
-Just out of curiosity, are you using a common home partition for multiple OSs? NixOS and Arch for example.
+Is there anything I should do like rebase on top of the main branch or should I just be patient?

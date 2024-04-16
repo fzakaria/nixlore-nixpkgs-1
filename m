@@ -1,32 +1,32 @@
-From: "AronGahagan" <AronGahagan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: zenmap
-Date: Tue, 16 Apr 2024 12:00:11 +0000
-Message-ID: <304535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.botocore-stubs: 1.34.69 -> 1.34.84
+Date: Tue, 16 Apr 2024 12:07:04 +0000
+Message-ID: <304532.c2058933429@nixpkgs.nixlore.dev>
+In-Reply-To: <304532@nixpkgs.nixlore.dev>
+References: <304532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304535
-X-GitHub-Login: AronGahagan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304532#issuecomment-2058933429
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 304532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From the website: Zenmap is the official Nmap Security Scanner GUI. It is a multi-platform (Linux, Windows, Mac OS X, BSD, etc.) free and open source application which aims to make Nmap easy for beginners to use while providing advanced features for experienced Nmap users. Frequently used scans can be saved as profiles to make them easy to run repeatedly. A command creator allows interactive creation of Nmap command lines. Scan results can be saved and viewed later. Saved scan results can be compared with one another to see how they differ. The results of recent scans are stored in a searchable database. 
+  14 packages built:
 
-**Metadata**
-
-* homepage URL: https://nmap.org/zenmap/
-* source URL: https://nmap.org/download#linux-rpm
-* license: Nmap is distributed with source code under [custom license terms](https://nmap.org/npsl/) similar to (and derived from) the GNU General Public License, as noted in the [copyright page](https://nmap.org/book/man-legal.html).
-* platforms: unix, linux, darwin, windows, etc.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/304535
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

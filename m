@@ -1,53 +1,51 @@
-From: "RemcoSchrijver" <remco.schrijver@hotmail.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.aqua: init at 2024.1
-Date: Tue, 16 Apr 2024 09:44:03 +0000
-Message-ID: <304506.patch.ba6371aec152@nixpkgs.nixlore.dev>
-In-Reply-To: <304506@nixpkgs.nixlore.dev>
-References: <304506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tinymist: 0.11.3 -> 0.11.4
+Date: Tue, 16 Apr 2024 09:45:06 +0000
+Message-ID: <304507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304506/commits/ba6371aec152470ac63b196b024fe203f09b2b06
-X-GitHub-Login: RemcoSchrijver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304507
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on request: https://github.com/NixOS/nixpkgs/issues/302799
----
- pkgs/applications/editors/jetbrains/bin/ides.json | 11 +++++++++++
- pkgs/applications/editors/jetbrains/default.nix   |  2 ++
- 2 files changed, 13 insertions(+)
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/v0.11.3...v0.11.4
 
-diff --git a/pkgs/applications/editors/jetbrains/bin/ides.json b/pkgs/applications/editors/jetbrains/bin/ides.json
-index b503a7c6759c..fb3fd56149e4 100644
---- a/pkgs/applications/editors/jetbrains/bin/ides.json
-+++ b/pkgs/applications/editors/jetbrains/bin/ides.json
-@@ -1,4 +1,15 @@
- {
-+  "aqua": {
-+    "product": "Aqua",
-+    "wmClass": "jetbrains-aqua",
-+    "meta": {
-+      "isOpenSource": false,
-+      "description": "Test automation IDE from JetBrains",
-+      "maintainers": [ "remcoschrijver" ],
-+      "longDescription": "Aqua is a test automation IDE from jetbrains that can deal with many languages and frameworks to improve your test workflows. Has support for popular testing frameworks like Selenium, Cypress, and Playwright.",
-+      "homepage": "https://www.jetbrains.com/aqua/"
-+    }
-+  },
-   "clion": {
-     "product": "CLion",
-     "wmClass": "jetbrains-clion",
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fa055bd83050..10d30c53de59 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -97,6 +97,8 @@ in
- rec {
-   # Sorted alphabetically
- 
-+  aqua = mkJetBrainsProduct { pname = "aqua"; extraBuildInputs = [ stdenv.cc.cc lldb ]; };
-+
-   clion = (mkJetBrainsProduct {
-     pname = "clion";
-     extraBuildInputs = lib.optionals (stdenv.isLinux) [
+Changelog: https://github.com/Myriad-Dreamin/tinymist/blob/v0.11.4/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304507
+base-commit: 30b424fd784f4f88d61e99fca924792f4e49dde1

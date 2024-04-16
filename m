@@ -1,51 +1,76 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "Matt Christ" <matt@christ.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] plandex: server init at 0.8.4, client init at 0.8.3, nixos/plandex-server module
-Date: Tue, 16 Apr 2024 22:02:35 +0000
-Message-ID: <304645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plandex-server: init at 0.8.4
+Date: Tue, 16 Apr 2024 22:02:36 +0000
+Message-ID: <304645.patch.18568047a1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <304645@nixpkgs.nixlore.dev>
+References: <304645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304645/commits/18568047a1ea6dd26eabdbeda9da104a5b13341a
 X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds packages for plandex cli and server, and a NixOS module for it.
-
-Upstream project: https://github.com/plandex-ai/plandex
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pl/plandex-server/package.nix | 51 ++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plandex-server/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304645
-base-commit: ed08e70048b068f1b864a25c5784e1efd3275713
+diff --git a/pkgs/by-name/pl/plandex-server/package.nix b/pkgs/by-name/pl/plandex-server/package.nix
+new file mode 100644
+index 000000000000..16a99f7ea0ae
+--- /dev/null
++++ b/pkgs/by-name/pl/plandex-server/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, runCommand
++, git
++, nix-update-script
++,
++}:
++buildGoModule rec {
++  pname = "plandex";
++  version = "0.8.4";
++  hash = "sha256-k9SwH+oYAd9Zr5cq0HKv5Up5j+9WiSofnKUDkBsdMWk=";
++
++  src = fetchFromGitHub {
++    owner = "plandex-ai";
++    repo = "plandex";
++    rev = "refs/tags/server/v${version}";
++    hash = hash;
++  };
++  sourceRoot = "source/app/server";
++
++  vendorHash = "sha256-JYL/NLp4ucyqPPfE45P+QQsQKSsRqkv1T13IMQYA2MY=";
++
++  nativeCheckInputs = [
++    git
++  ];
++
++  postPatch = ''
++    substituteInPlace db/db.go \
++      --replace "file://migrations" "file://${placeholder "out"}/share/plandex/migrations"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/plandex
++    cp -a $src/app/server/migrations $out/share/plandex/
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "An open source, terminal-based AI coding engine for complex tasks.";
++    changelog = "https://github.com/plandex-ai/plandex/releases/tag/server/v${version}";
++    homepage = "https://plandex.ai/";
++    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [
++      mattchrist
++    ];
++    mainProgram = "plandex-server";
++  };
++}

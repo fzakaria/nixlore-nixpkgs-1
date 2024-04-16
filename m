@@ -1,80 +1,49 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "ekisu" <ekisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos tests fails on macOS, even with a remote builder configured
-Date: Tue, 16 Apr 2024 16:17:18 +0000
-Message-ID: <304580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koreader: add `openssl_1_1` dependency
+Date: Tue, 16 Apr 2024 16:30:28 +0000
+Message-ID: <304581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304580
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304581
+X-GitHub-Login: ekisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running nixos tests fails in on darwin with a "package xyz is not available on the requested hostPlatform" error.
+## Description of changes
 
-### Steps To Reproduce
-Set up a [darwin linux builder](https://nixos.org/manual/nixpkgs/stable/#sec-darwin-builder).
+Adds `openssl_1_1` as a dependency of KOReader. Fixes #301975.
 
-Then run one of the nixos tests in nixpkgs.  For example:
+## Things done
 
-```
-nix build -L  nixpkgs#nixosTests.k3s.single-node.k3s_1_29
-```
-
-I get the following output:
-
-```
-❯ nix build -L --rebuild nixpkgs\#nixosTests.k3s.single-node.k3s_1_26
-error:
-       … while evaluating the attribute 'drvPath'
-
-         at /nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source/lib/customisation.nix:365:7:
-
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          366|       outPath = assert condition; drv.outPath;
-
-       … while calling the 'derivationStrict' builtin
-
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘k3s-1.26.15+k3s1’ in /nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source/pkgs/applications/networking/cluster/k3s/builder.nix:83 is not available on the requested hostPlatform:
-         hostPlatform.config = "aarch64-apple-darwin"
-...
-```
-### Expected behavior
-The test runs successfully.
-
-### Additional context
-I've got a Linux builder set up via nix-darwin, and am able to build Linux packages and run NixOS VMs, as long as I set `virtualisation.host.pkgs` correctly.  And I'm able to run the [example here](https://discourse.nixos.org/t/macos-support-for-running-nixos-tests/40801).  But I cannot successfully run any of the tests in nixpkgs.
-
-### Notify maintainers
-@Gabriella439 
-
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.6.0, macOS 13.6.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304580
+GitHub: https://github.com/NixOS/nixpkgs/pull/304581
+base-commit: 2b6ee326ad047870526d9a3ae88dfd0197da898d

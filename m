@@ -1,55 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.tuf: 3.1.1 -> 5.0.0
-Date: Tue, 16 Apr 2024 20:16:42 +0000
-Message-ID: <304626.patch.06065ac875cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.sigstore-rekor-types: 0.0.11 -> 0.0.13
+Date: Tue, 16 Apr 2024 20:16:43 +0000
+Message-ID: <304626.patch.8359f2a941bf@nixpkgs.nixlore.dev>
 In-Reply-To: <304626@nixpkgs.nixlore.dev>
 References: <304626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304626/commits/06065ac875cd1c5e6058828908040bf73fc135d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304626/commits/8359f2a941bff19a2e408aa343fedc7f458c5440
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/theupdateframework/python-tuf/compare/refs/tags/v3.1.1...v5.0.0
+Diff: https://github.com/trailofbits/sigstore-rekor-types/compare/refs/tags/v0.0.11...v0.0.13
 
-Changelog: https://github.com/theupdateframework/python-tuf/blob/v5.0.0/docs/CHANGELOG.md
+Changelog: https://github.com/trailofbits/sigstore-rekor-types/releases/tag/v0.0.13
 ---
- pkgs/development/python-modules/tuf/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ .../python-modules/sigstore-rekor-types/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
-index 984bd6f54c4b..6f2c78201dac 100644
---- a/pkgs/development/python-modules/tuf/default.nix
-+++ b/pkgs/development/python-modules/tuf/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
+index 7498a29ee104..9aafd726976e 100644
+--- a/pkgs/development/python-modules/sigstore-rekor-types/default.nix
++++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "tuf";
--  version = "3.1.1";
-+  version = "5.0.0";
+   pname = "sigstore-rekor-types";
+-  version = "0.0.11";
++  version = "0.0.13";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,17 +21,12 @@ buildPythonPackage rec {
-     owner = "theupdateframework";
-     repo = "python-tuf";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "trailofbits";
+     repo = "sigstore-rekor-types";
      rev = "refs/tags/v${version}";
--    hash = "sha256-HiF/b6aOhDhhQqYx/bjMXHABxmAJY4vkLlTheiL8zEo=";
-+    hash = "sha256-dzFnPfZ5uT+o7efDTpDpXZI+jWg/pvXCReuLQH/oOxQ=";
+-    hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
++    hash = "sha256-vZNzNu0Ks0Xp/v406jVqPV9FuHgXORMa7NzmXeWoa+Q=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==" "hatchling>="
--  '';
--
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     requests
-     securesystemslib
-   ] ++ securesystemslib.optional-dependencies.pynacl ++ securesystemslib.optional-dependencies.crypto;
+   build-system = [ flit-core ];

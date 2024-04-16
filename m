@@ -1,13 +1,13 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.openai: 1.17.0 -> 1.20.0
-Date: Tue, 16 Apr 2024 21:55:36 +0000
-Message-ID: <304363.rc1567981825@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 22:00:39 +0000
+Message-ID: <304363.rc1567985296@nixpkgs.nixlore.dev>
 In-Reply-To: <304363.rc1567331823@nixpkgs.nixlore.dev>
 References: <304363@nixpkgs.nixlore.dev> <304363.rc1567331823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304363#discussion_r1567981825
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304363#discussion_r1567985296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,14 @@ Content-Transfer-Encoding: 8bit
 > -        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
 > +        hash = "sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=";
 
-FWIW, the hash I updated to, is the same has the hash [reported](https://pypi.org/project/pulsar-client/3.4.0/#copy-hash-modal-a0783d68-9339-4e46-b025-340783370db3) on PiPy (after converting from base64 to hex encoding).
+That hash was never correct. 
+
+I can reproduce it on the aarch64-darwin community builder.
+
+```bash
+error: build of '/nix/store/2sxwrknkxw34z2p3s9a7007rjzwnvafh-pulsar_client-3.4.0-cp312-cp312-macosx_10_15_universal2.whl.drv' on 'ssh://fab@darwin-build-box.nix-community.org' failed: hash mismatch in fixed-output derivation '/nix/store/2sxwrknkxw34z2p3s9a7007rjzwnvafh-pulsar_client-3.4.0-cp312-cp312-macosx_10_15_universal2.whl.drv':
+         specified: sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=
+            got:    sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=
+```
+
+Hmmm, we have `pulsar-client` and `pulsar`. Looks like that renaming `pulsar` to `pulsar-client` would help to get rid of the wheel stuff as `pulsar` is using the source. I will try to get in touch with @gaelreyrol about this topic.

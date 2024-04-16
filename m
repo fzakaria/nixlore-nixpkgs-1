@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "code-asher" <code-asher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb2-cli: 2.7.3 -> 2.7.4
-Date: Tue, 16 Apr 2024 02:58:34 +0000
-Message-ID: <304414.patch.1ddb4d18316a@nixpkgs.nixlore.dev>
-In-Reply-To: <304414@nixpkgs.nixlore.dev>
-References: <304414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-server: 4.19.1 -> 4.23.1
+Date: Tue, 16 Apr 2024 03:01:13 +0000
+Message-ID: <304415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304414/commits/1ddb4d18316a585b7d32f9869f2209becb9872ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304415
+X-GitHub-Login: code-asher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb2/cli.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In addition to the version bump, I did some refactoring because there were a few issues:
 
-diff --git a/pkgs/servers/nosql/influxdb2/cli.nix b/pkgs/servers/nosql/influxdb2/cli.nix
-index 10a3278c101b..0627afed1051 100644
---- a/pkgs/servers/nosql/influxdb2/cli.nix
-+++ b/pkgs/servers/nosql/influxdb2/cli.nix
-@@ -4,13 +4,13 @@
- }:
- 
- let
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influx-cli";
-     rev = "v${version}";
--    sha256 = "sha256-hRv7f2NeURsgLQ1zNgAhZvTjS0ei4+5lqokIu0iN+aI=";
-+    sha256 = "sha256-g/3hakOTRjRA6DU0DT5A+ChUF6ED/sdg3p4ZB5nbbU0=";
-   };
- 
- in buildGoModule {
-@@ -18,7 +18,7 @@ in buildGoModule {
-   version = version;
-   inherit src;
- 
--  vendorHash = "sha256-QNhL5RPkNLTXoQ0NqcZuKec3ZBc3CDTc/XTWvjy55wk=";
-+  vendorHash = "sha256-Ov0TPoMm0qi7kkWUUni677sCP1LwkT9+n3KHcAlQkDA=";
-   subPackages = [ "cmd/influx" ];
- 
-   ldflags = [ "-X main.commit=v${version}" "-X main.version=${version}" ];
+1. Downloading NPM dependencies during install phase does not work. Instead, copy them over from the build phase.
+2. Native modules in lib/vscode were not being installed/built at all.
+3. Kerberos module will not build (a new issue that appeared as a consequence of fixing the previous issue).  Remove it for now.
+4. Increase max-old-space-size from the default (I was running out of memory).
+
+There are still some issues to look over (file watcher does not work, at least not on x86_64-linux) but they are not new (as far as I can tell) so these changes are at least an improvement over the status quo.
+
+Builds off of and supersedes https://github.com/NixOS/nixpkgs/pull/296105
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304415
+base-commit: 4ecb0da63187851fa9f2e4b4d1c3b73e940f9a30

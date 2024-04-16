@@ -1,15 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
-Date: Tue, 16 Apr 2024 10:04:22 +0000
-Message-ID: <304385.c2058716419@nixpkgs.nixlore.dev>
-In-Reply-To: <304385@nixpkgs.nixlore.dev>
-References: <304385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.15.2 -> 0.15.3
+Date: Tue, 16 Apr 2024 10:09:55 +0000
+Message-ID: <304504.r2003210934@nixpkgs.nixlore.dev>
+In-Reply-To: <304504@nixpkgs.nixlore.dev>
+References: <304504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385#issuecomment-2058716419
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304504#pullrequestreview-2003210934
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into why garnet is failing to build. @getchoo could you help us look into it as well?
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

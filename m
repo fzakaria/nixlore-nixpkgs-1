@@ -1,17 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
-Date: Tue, 16 Apr 2024 19:59:59 +0000
-Message-ID: <303846.c2059830482@nixpkgs.nixlore.dev>
-In-Reply-To: <303846@nixpkgs.nixlore.dev>
-References: <303846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] mbedtls_2: 2.28.7 -> 2.28.8, mbedtls: add patch for CVE-2024-28755
+Date: Tue, 16 Apr 2024 20:01:24 +0000
+Message-ID: <303874.merged.1713297684@nixpkgs.nixlore.dev>
+In-Reply-To: <303874@nixpkgs.nixlore.dev>
+References: <303874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#issuecomment-2059830482
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303874
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I misunderstood - I was reading that as a nix variable, not a bash one.
-
-I do think we should change `hid` and this in sync, so the hooks continue to match, but I really don't like scope creep.
+Merged into release-23.11 as 1c75acb15643be8e75c4dbaeafbbe8fdcaee44e6.

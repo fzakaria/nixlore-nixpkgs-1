@@ -1,32 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gonic: 0.15.2 -> 0.16.4
-Date: Tue, 16 Apr 2024 20:50:12 +0000
-Message-ID: <299762.rc1567927181@nixpkgs.nixlore.dev>
-In-Reply-To: <299762.patch.0e78517af1ba@nixpkgs.nixlore.dev>
-References: <299762@nixpkgs.nixlore.dev> <299762.patch.0e78517af1ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Tue, 16 Apr 2024 22:09:22 +0000
+Message-ID: <300051.c2059997948@nixpkgs.nixlore.dev>
+In-Reply-To: <300051@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299762#discussion_r1567927181
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2059997948
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
-> @@ -39,6 +39,14 @@ buildGoModule rec {
-> [...]
-> +  '' + ''
-> +    for f in server/ctrlsubsonic/testdata/test*; do
-> +      substituteInPlace \
-> +        $f \
-> +        --replace \
-> +        '"audio/flac"' \
-> +        '"audio/x-flac"'
-> +    done
-
-```suggestion
-    substituteInPlace server/ctrlsubsonic/testdata/test* \
-      --replace \
-        '"audio/flac"' \
-        '"audio/x-flac"'
-```
+@HannesGitH Im pretty new, so maybe i missed something, but when i test it with nixpkgs-review, the companion app is not detected by default. I have to run `vdhcoapp install` by hand to register it. 
+Maybe that is happening automatically if its installed in a nixos config, but if not thats something that should be changed before merging this. Users shouldnt have to run a command by hand to have the software they installed be setup properly.

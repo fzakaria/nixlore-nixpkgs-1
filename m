@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sjcp7" <sjcp7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes/23.05: fix link to alice-lg
-Date: Tue, 16 Apr 2024 20:24:21 +0000
-Message-ID: <291137.merged.1713299061@nixpkgs.nixlore.dev>
-In-Reply-To: <291137@nixpkgs.nixlore.dev>
-References: <291137@nixpkgs.nixlore.dev>
+Subject: Re: Cisco Packet Tracer 8 install broken
+Date: Tue, 16 Apr 2024 20:51:44 +0000
+Message-ID: <291445.c2059903722@nixpkgs.nixlore.dev>
+In-Reply-To: <291445@nixpkgs.nixlore.dev>
+References: <291445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291137
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291445#issuecomment-2059903722
+X-GitHub-Login: sjcp7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9e743e7347a038fa648568bb5f272c77cdc85bb.
+@lucasew I also came across this issue. The program generally works, except for IoT things. Whenever I try to configure an IoT registration server, the application crashes.

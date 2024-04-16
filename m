@@ -1,27 +1,27 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
-Date: Tue, 16 Apr 2024 18:06:52 +0000
-Message-ID: <303846.rc1567763754@nixpkgs.nixlore.dev>
-In-Reply-To: <303846.rc1567690342@nixpkgs.nixlore.dev>
-References: <303846@nixpkgs.nixlore.dev> <303846.rc1567690342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `electron_27-bin`, `electron_28-bin`, `electron_29-bin` updates
+Date: Tue, 16 Apr 2024 18:18:21 +0000
+Message-ID: <303726.r2004328513@nixpkgs.nixlore.dev>
+In-Reply-To: <303726@nixpkgs.nixlore.dev>
+References: <303726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1567763754
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303726#pullrequestreview-2004328513
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -26,17 +26,22 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +    # is borrowed from the `hid` derivation.
->      hidapi=${ hidapi }/lib/
->      test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
->      sed -i -e "s|libhidapi|$hidapi/libhidapi|" src/hhd/controller/lib/hid.py
-> +
-> +    # The generated udev rules point to /bin/chmod, which does not exist in NixOS
-> +    chmod=${ toybox }/bin/chmod
-> +    sed -i -e "s|/bin/chmod|$chmod|" src/hhd/controller/lib/hide.py
+Approved.
 
-cc @AndersonTorres for https://github.com/NixOS/nixpkgs/blob/787303bccb23278777342e927d3844e4f7187ee6/pkgs/development/python-modules/hid/default.nix
+nixpkgs-review happy on Linux x86_64, all variants start correctly.
+
+Result of `nixpkgs-review pr 303726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- electron-bin (electron_29-bin)
+- electron_27-bin
+- electron_28-bin
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

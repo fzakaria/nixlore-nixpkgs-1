@@ -1,36 +1,51 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lisp modules - removal of previous variants
-Date: Tue, 16 Apr 2024 23:14:41 +0000
-Message-ID: <304656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-desktop: 4.16.7 -> 4.16.8
+Date: Tue, 16 Apr 2024 23:24:05 +0000
+Message-ID: <304657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304656
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304657
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NixOS/lisp .
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.16.7...v4.16.8
 
-The proposal is the following: to remove both `pkgs/development/lisp-modules-obsolete` and `pkgs/development/lisp-modules-new-obsolete`.
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.16.8
 
-Code in `pkgs/development/lisp-modules-obsolete` contains a packaging framework based on a `common-lisp.sh` wrapper. It's available as the `lispPackages` attribute, among others. It was marked for removal in version 23.05 "Stoat", because another framework was accepted (see thread: https://github.com/NixOS/nixpkgs/pull/218870). That one uses `makeWrapper` and added a chapter to the nixpkgs manual. It's available as `sbcl.pkgs` and `sbcl.withPackages`, among others. Code in `pkgs/development/lisp-modules-new-obsolete` is a leftover prototype of that (see thread: https://github.com/NixOS/nixpkgs/pull/170149).
+## Description of changes
 
-Removing these should decrease the size of nixpgks tarball by 497 KiB, which was measured by comparing these two tarballs: [first](https://github.com/uthar/nixpkgs/archive/lisp-remove-old-variants.tar.gz), [second](https://github.com/uthar/nixpkgs/archive/master.tar.gz). On the other hand, removal will break current setups. Also, the deprecation notice can be considered "hidden" deep inside of 23.05 release notes (there was no explicit section for deprecations as in e.g. 23.11). It was also not specific about what exactly will be removed, and use of the deprecated attributes did not start printing warnings.
+## Things done
 
-Please comment if you agree that these should be removed. If so, below are three possible ways to achieve that. Do you see other approaches? 
-
-1. Replace the lispPackages and similar attributes with a runtime warning - schedule removal step for a future release.
-
-   (Reason to do that is to communicate the deprecation better than in 23.05. On the other hand, if there is zero users, it's not necessary.)
-
-2. Remove lisp-modules-obsolete and lisp-modules-new-obsolete directories. Replace the lispPackages and similar attributes with a runtime error.
-
-   (Reason to do that is to communicate (in addition to the release note) what should be used instead of the removed attributes.)
-
-3. Remove lisp-modules-obsolete and lisp-modules-new-obsolete directories. Entirely remove the lispPackages and similar attributes from all-packages.nix.
-
-   (Reason to do that is to remove as much code as possible.)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304656
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304657
+base-commit: 21822fa571f50bc611775184c920adfa366df77a

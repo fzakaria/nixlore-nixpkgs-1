@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcsh: remove AndersonTorres from maintainers
-Date: Tue, 16 Apr 2024 08:40:12 +0000
-Message-ID: <304388.merged.1713256812@nixpkgs.nixlore.dev>
-In-Reply-To: <304388@nixpkgs.nixlore.dev>
-References: <304388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.clion: add missing dependencies
+Date: Tue, 16 Apr 2024 08:42:53 +0000
+Message-ID: <304223.c2058558429@nixpkgs.nixlore.dev>
+In-Reply-To: <304223@nixpkgs.nixlore.dev>
+References: <304223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304388
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304223#issuecomment-2058558429
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06504fbdcf9dcb49516ffd6939383b8fb28faed1.
+Aren't these missing dependencies related to `plugins/clion-radler/DotFiles/linux-x64/dotnet` ?
+There was a similar problem in rider, with workaround among these lines:
+```bash
+for dir in lib/ReSharperHost/linux-*; do
+    rm -rf $dir/dotnet
+    ln -s ${dotnet-sdk_7} $dir/dotnet
+done
+```
+Isn't it better to just replace stuff completely, like
+```bash
+rm -rf plugins/clion-radler/DotFiles/linux-x64/dotnet
+ln -s ${dotnet-sdk_8} plugins/clion-radler/DotFiles/linux-x64/dotnet
+ ```

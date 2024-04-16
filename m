@@ -1,13 +1,13 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] supermodel: init at 0-unstable-2024-04-05
-Date: Tue, 16 Apr 2024 11:15:51 +0000
-Message-ID: <302417.rc1567177349@nixpkgs.nixlore.dev>
-In-Reply-To: <302417.patch.2cf2146e6493@nixpkgs.nixlore.dev>
-References: <302417@nixpkgs.nixlore.dev> <302417.patch.2cf2146e6493@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 11:21:19 +0000
+Message-ID: <302417.rc1567183546@nixpkgs.nixlore.dev>
+In-Reply-To: <302417.rc1567177349@nixpkgs.nixlore.dev>
+References: <302417@nixpkgs.nixlore.dev> <302417.rc1567177349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302417#discussion_r1567177349
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302417#discussion_r1567183546
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      Then the emulator can be started with:
 > +      `supermodel -game-xml-file=$out/share/supermodel/Config/Games.xml /path/to/romset`.
 
-Could the `-game-xml-file` flag be added as a wrapper? Looks like it is always required, and point into the derivation, so the path is already known at build time.
+The file passed here is an examplary file from Supermodel, which I ship within the closure for convenience. Some games may require custom files, which is why I'd vouch against wrapping it

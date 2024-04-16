@@ -1,103 +1,60 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.openrazer: 3.7.0 -> 3.8.0
-Date: Tue, 16 Apr 2024 22:06:46 +0000
-Message-ID: <304648.patch.1dca4de14b08@nixpkgs.nixlore.dev>
-In-Reply-To: <304648@nixpkgs.nixlore.dev>
-References: <304648@nixpkgs.nixlore.dev>
+Subject: Build failure: firefox 125.0
+Date: Tue, 16 Apr 2024 22:07:05 +0000
+Message-ID: <304649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304648/commits/1dca4de14b0869dd0faded346056f7a8eb2edbaf
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304649
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openrazer/common.nix | 6 +++---
- pkgs/development/python-modules/openrazer/daemon.nix | 9 ++++-----
- pkgs/development/python-modules/openrazer/pylib.nix  | 3 +++
- 3 files changed, 10 insertions(+), 8 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/openrazer/common.nix b/pkgs/development/python-modules/openrazer/common.nix
-index 3e801b582797..e263f07e0d02 100644
---- a/pkgs/development/python-modules/openrazer/common.nix
-+++ b/pkgs/development/python-modules/openrazer/common.nix
-@@ -1,14 +1,14 @@
- { lib
- , fetchFromGitHub
- }: rec {
--  version = "3.7.0";
--  format = "setuptools";
-+  version = "3.8.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openrazer";
-     repo = "openrazer";
-     rev = "v${version}";
--    hash = "sha256-tjVWvJxcZ2maR99VRwMGCa+IK+1CjCc7jxAj4XkDUEw=";
-+    hash = "sha256-eV5xDFRQi0m95pL6e2phvblUbh5GEJ1ru1a62TnbGNk=";
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
-index bf2005d06e5d..317d36b30576 100644
---- a/pkgs/development/python-modules/openrazer/daemon.nix
-+++ b/pkgs/development/python-modules/openrazer/daemon.nix
-@@ -1,6 +1,5 @@
- { lib
- , buildPythonPackage
--, isPy3k
- , daemonize
- , dbus-python
- , fetchFromGitHub
-@@ -10,6 +9,7 @@
- , pygobject3
- , pyudev
- , setproctitle
-+, setuptools
- , wrapGAppsHook
- , notify2
- }:
-@@ -20,17 +20,16 @@ in
- buildPythonPackage (common // {
-   pname = "openrazer-daemon";
- 
--  disabled = !isPy3k;
--
-   outputs = [ "out" "man" ];
- 
-   sourceRoot = "${common.src.name}/daemon";
- 
-   postPatch = ''
--    substituteInPlace openrazer_daemon/daemon.py --replace "plugdev" "openrazer"
-+    substituteInPlace openrazer_daemon/daemon.py \
-+      --replace-fail "plugdev" "openrazer"
-   '';
- 
--  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
-+  nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
-     daemonize
-diff --git a/pkgs/development/python-modules/openrazer/pylib.nix b/pkgs/development/python-modules/openrazer/pylib.nix
-index 13e7a870b00c..d4da892c3058 100644
---- a/pkgs/development/python-modules/openrazer/pylib.nix
-+++ b/pkgs/development/python-modules/openrazer/pylib.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , numpy
- , openrazer-daemon
-+, setuptools
- }:
- 
- let
-@@ -14,6 +15,8 @@ buildPythonPackage (common // {
- 
-   sourceRoot = "${common.src.name}/pylib";
- 
-+  nativeBuildInputs = [ setuptools ];
-+
-   propagatedBuildInputs = [
-     dbus-python
-     numpy
+Steps to reproduce the behavior:
+1. build *firefox*
+
+### Build log
+```sh
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/66ly7cabpqk4556ygmxibgaiyds5kgvy-firefox-125.0.tar.bz2.drv^*'
+
+trying https://archive.mozilla.org/pub/firefox/releases/125.0/linux-x86_64/en-US/firefox-125.0.tar.bz2
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   146    0     0    >
+curl: (22) The requested URL returned error: 404
+error: cannot download firefox-125.0.tar.bz2 from any mirror```
+### Additional context
+
+125.0.1 was released with a critical bugfix.
+
+### Notify maintainers
+
+@lovesegfault @hexa @jopejoe1
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.26, NixOS, 24.05 (Uakari), 24.05.20240410.1042fd8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - channels(sec): `""`
+ - nixpkgs: `/nix/store/r1g09wfd968168f6drdl7agfaf3msik4-source`
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304649

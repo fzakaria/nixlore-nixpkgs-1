@@ -1,187 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.validator-collection: init at 1.5.0
-Date: Tue, 16 Apr 2024 05:25:34 +0000
-Message-ID: <304443.patch.4ad3bba1b6de@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.jsonfeed: init at 0.0.1
+Date: Tue, 16 Apr 2024 05:25:35 +0000
+Message-ID: <304443.patch.b46e2fb0fb4f@nixpkgs.nixlore.dev>
 In-Reply-To: <304443@nixpkgs.nixlore.dev>
 References: <304443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304443/commits/4ad3bba1b6de5d51ff3185bacecf51ab9cff413c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304443/commits/b46e2fb0fb4f1a5a44cda051c5816bb5bdebc94c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python library of 60+ commonly-used validator functions
-
-https://github.com/insightindustry/validator-collection/
+https://github.com/jibaku/jsonfeed
 ---
- .../validator-collection/default.nix          | 145 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 147 insertions(+)
- create mode 100644 pkgs/development/python-modules/validator-collection/default.nix
+ .../python-modules/jsonfeed/default.nix       | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jsonfeed/default.nix
 
-diff --git a/pkgs/development/python-modules/validator-collection/default.nix b/pkgs/development/python-modules/validator-collection/default.nix
+diff --git a/pkgs/development/python-modules/jsonfeed/default.nix b/pkgs/development/python-modules/jsonfeed/default.nix
 new file mode 100644
-index 000000000000..8625956d7754
+index 000000000000..8cde64656acc
 --- /dev/null
-+++ b/pkgs/development/python-modules/validator-collection/default.nix
-@@ -0,0 +1,145 @@
++++ b/pkgs/development/python-modules/jsonfeed/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
-+  wheel,
-+  alabaster,
-+  attrs,
-+  babel,
-+  certifi,
-+  cffi,
-+  chardet,
-+  codecov,
-+  colorama,
-+  coverage,
-+  docutils,
-+  filelock,
-+  html5lib,
-+  idna,
-+  imagesize,
-+  isort,
-+  jinja2,
-+  jsonschema,
-+  lazy-object-proxy,
-+  markupsafe,
-+  mccabe,
-+  more-itertools,
-+  packaging,
-+  pkginfo,
-+  pluggy,
-+  py,
-+  py-cpuinfo,
-+  pycparser,
-+  pyfakefs,
-+  pygments,
-+  pyparsing,
-+  pytest,
-+  pytest-benchmark,
-+  pytest-cov,
-+  pytz,
-+  readme-renderer,
-+  requests,
-+  requests-toolbelt,
-+  restview,
-+  six,
-+  snowballstemmer,
-+  sphinx,
-+  sphinx-rtd-theme,
-+  sphinx-tabs,
-+  sphinxcontrib-websupport,
-+  toml,
-+  pytestCheckHook,
-+  tox,
-+  tqdm,
-+  twine,
-+  urllib3,
-+  virtualenv,
-+  webencodings,
-+  wrapt,
 +  pythonOlder,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "validator-collection";
-+  version = "1.5.0";
++  pname = "jsonfeed";
++  version = "0.0.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
-+  src = fetchFromGitHub {
-+    owner = "insightindustry";
-+    repo = "validator-collection";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-CDPfIkZZRpl1rAzNpLKJfaBEGWUl71coic2jOHIgi6o=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Etfi59oOCrLHavLRMQo3HASFnydrBnsyEtGUgcsv1aQ=";
 +  };
++
++  postPatch = ''
++    # Mixing of dev and runtime requirements
++    substituteInPlace setup.py \
++      --replace-fail "install_requires=install_requires," "install_requires=[],"
++  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    alabaster
-+    attrs
-+    babel
-+    certifi
-+    cffi
-+    chardet
-+    codecov
-+    colorama
-+    coverage
-+    docutils
-+    filelock
-+    html5lib
-+    idna
-+    imagesize
-+    isort
-+    jinja2
-+    jsonschema
-+    lazy-object-proxy
-+    markupsafe
-+    mccabe
-+    more-itertools
-+    packaging
-+    pkginfo
-+    pluggy
-+    py
-+    py-cpuinfo
-+    pycparser
-+    pyfakefs
-+    pygments
-+    pyparsing
-+    pytest
-+    pytest-benchmark
-+    pytest-cov
-+    pytz
-+    readme-renderer
-+    requests
-+    requests-toolbelt
-+    restview
-+    six
-+    snowballstemmer
-+    sphinx
-+    sphinx-rtd-theme
-+    sphinx-tabs
-+    sphinxcontrib-websupport
-+    toml
-+    tox
-+    tqdm
-+    twine
-+    urllib3
-+    virtualenv
-+    webencodings
-+    wrapt
-+  ];
++  dependencies = [ requests ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # Module has no tests, only a placeholder
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "validator_collection" ];
++  pythonImportsCheck = [ "jsonfeed" ];
 +
 +  meta = with lib; {
-+    description = "Python library of 60+ commonly-used validator functions";
-+    homepage = "https://github.com/insightindustry/validator-collection/";
-+    changelog = "https://github.com/insightindustry/validator-collection/blob/${src.rev}/CHANGES.rst";
-+    license = licenses.mit;
++    description = "Module to process json feed";
++    homepage = "https://pypi.org/project/jsonfeed/";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b12de730281..f729ec98616b 100644
+index f729ec98616b..2bd53eb687f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16418,6 +16418,8 @@ self: super: with self; {
+@@ -6079,6 +6079,8 @@ self: super: with self; {
  
-   validate-email = callPackage ../development/python-modules/validate-email { };
+   jsondiff = callPackage ../development/python-modules/jsondiff { };
  
-+  validator-collection = callPackage ../development/python-modules/validator-collection { };
++  jsonfeed = callPackage ../development/python-modules/jsonfeed { };
 +
-   validators = callPackage ../development/python-modules/validators { };
+   jsonfield = callPackage ../development/python-modules/jsonfield { };
  
-   validobj = callPackage ../development/python-modules/validobj { };
+   jsonlines = callPackage ../development/python-modules/jsonlines { };

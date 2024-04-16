@@ -1,27 +1,22 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gauge: add plugin support
-Date: Tue, 16 Apr 2024 07:28:04 +0000
-Message-ID: <295283.rc1566855928@nixpkgs.nixlore.dev>
-In-Reply-To: <295283.rc1566041198@nixpkgs.nixlore.dev>
-References: <295283@nixpkgs.nixlore.dev> <295283.rc1566041198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {copier,corallium,ctt}: make copier a package, add ctt and dependencies
+Date: Tue, 16 Apr 2024 07:33:04 +0000
+Message-ID: <295245.rc1566862442@nixpkgs.nixlore.dev>
+In-Reply-To: <295245.rc1565976065@nixpkgs.nixlore.dev>
+References: <295245@nixpkgs.nixlore.dev> <295245.rc1565976065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283#discussion_r1566855928
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295245#discussion_r1566862442
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gauge/plugins/xml-report/default.nix b/pkgs/development/tools/gauge/plugins/xml-report/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +}:
-> +makeGaugePlugin {
-> +  name = "xml-report";
-> +  data = lib.importJSON ./data.json;
-> +
-> +  repo = "getgauge/xml-report";
-> +  releasePrefix = "xml-report-";
-> +  systemMap = {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1782,8 +1782,6 @@ with pkgs;
+>  
+>    fscan = callPackage ../tools/security/fscan { };
+>  
+> -  copier = callPackage ../tools/misc/copier { };
 
-This map is mostly used by the updater script, but I think I could move the mapping into the makeGaugePlugin function and derive the information from meta.platforms
+Thanks, done.

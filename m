@@ -1,23 +1,29 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python-qt: 3.4.2 -> 3.5.1
-Date: Tue, 16 Apr 2024 12:21:45 +0000
-Message-ID: <302361.rc1567262901@nixpkgs.nixlore.dev>
-In-Reply-To: <302361.rc1567254089@nixpkgs.nixlore.dev>
-References: <302361@nixpkgs.nixlore.dev> <302361.rc1567254089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/prometheus-dnssec-exporter: init
+Date: Tue, 16 Apr 2024 12:24:22 +0000
+Message-ID: <302375.rc1567266855@nixpkgs.nixlore.dev>
+In-Reply-To: <302375.patch.33d6119bc9bd@nixpkgs.nixlore.dev>
+References: <302375@nixpkgs.nixlore.dev> <302375.patch.33d6119bc9bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361#discussion_r1567262901
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302375#discussion_r1567266855
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/python-qt/default.nix b/pkgs/development/libraries/python-qt/default.nix
-> @@ -42,11 +60,20 @@ stdenv.mkDerivation rec {
->      cp -r ./extensions $out/include/PythonQt
->    '';
->  
-> +  fixupPhase = lib.optionalString stdenv.isDarwin ''
+> diff --git a/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix b/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "chrj";
+> +    repo = "prometheus-dnssec-exporter";
+> +    rev = "b638685ed8d5919a88b45e85b3aec702f0fcc393";
+> +    hash = "sha256-SGoQKSgTRfSyA65xEZ9P7Z956sLMhB88h3HaXmFywiQ=";
+> +  };
+> +
+> +  vendorHash = "sha256-u7X8v7h1aL8B1el4jFzGRKHvnaK+Rz0OCitaC6xgyjw=";
+> +
 
-ok, thanks !
- I guess I should have used `postFixup` anyway.
+```suggestion
+  enableParallelBuilding = true;
+```

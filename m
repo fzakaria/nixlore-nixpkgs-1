@@ -1,13 +1,13 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
-Date: Tue, 16 Apr 2024 17:48:42 +0000
-Message-ID: <303846.rc1567743958@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 17:50:48 +0000
+Message-ID: <303846.rc1567746198@nixpkgs.nixlore.dev>
 In-Reply-To: <303846.rc1567690886@nixpkgs.nixlore.dev>
 References: <303846@nixpkgs.nixlore.dev> <303846.rc1567690886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1567743958
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1567746198
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # is borrowed from the `hid` derivation.
 >      hidapi=${ hidapi }/lib/
 
-Ok
+> Is nixpkgs-fmt not developed anymore?
 
-Is nixpkgs-fmt not developed anymore?
+Maybe not? But nixfmt has been ratified as the official formatter for nixpkgs: https://github.com/NixOS/rfcs/pull/166.

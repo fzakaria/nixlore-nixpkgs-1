@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotosocial: 0.14.2 -> 0.15.0
-Date: Tue, 16 Apr 2024 12:47:39 +0000
-Message-ID: <303321.c2059011557@nixpkgs.nixlore.dev>
-In-Reply-To: <303321@nixpkgs.nixlore.dev>
-References: <303321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmenu: 1.2.0 -> 1.2.1
+Date: Tue, 16 Apr 2024 13:09:52 +0000
+Message-ID: <303304.r2003592372@nixpkgs.nixlore.dev>
+In-Reply-To: <303304@nixpkgs.nixlore.dev>
+References: <303304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303321#issuecomment-2059011557
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303304#pullrequestreview-2003592372
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay, so should I disable all tests for now in this PR?
+Approved.
 
-Yes, please
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handheld-daemon: add toast to maintainers
-Date: Tue, 16 Apr 2024 02:13:55 +0000
-Message-ID: <304377.r2002461373@nixpkgs.nixlore.dev>
-In-Reply-To: <304377@nixpkgs.nixlore.dev>
-References: <304377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1248 -> 1.1.1281
+Date: Tue, 16 Apr 2024 02:21:06 +0000
+Message-ID: <304392.c2058115200@nixpkgs.nixlore.dev>
+In-Reply-To: <304392@nixpkgs.nixlore.dev>
+References: <304392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304377#pullrequestreview-2002461373
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304392#issuecomment-2058115200
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approval to join `handheld-daemon` maintainers.
-
-Reviewed-by: appsforartists <appsforartists@users.noreply.github.com>
+Now that the udev fixes are upstream it works well

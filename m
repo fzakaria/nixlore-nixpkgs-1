@@ -1,36 +1,20 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eigenpy: clean & fix hash
-Date: Tue, 16 Apr 2024 20:34:43 +0000
-Message-ID: <304607.c2059879969@nixpkgs.nixlore.dev>
-In-Reply-To: <304607@nixpkgs.nixlore.dev>
-References: <304607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gitlab: 16.10.2 -> 16.10.3
+Date: Tue, 16 Apr 2024 20:37:59 +0000
+Message-ID: <304631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304607#issuecomment-2059879969
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304631
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #304381.
 
-  18 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.crocoddyl
-- python311Packages.eigenpy
-- python311Packages.eigenpy.dev
-- python311Packages.eigenpy.doc
-- python311Packages.example-robot-data
-- python311Packages.hpp-fcl
-- python311Packages.hpp-fcl.dev
-- python311Packages.hpp-fcl.doc
-- python311Packages.pinocchio
-- python312Packages.crocoddyl
-- python312Packages.eigenpy
-- python312Packages.eigenpy.dev
-- python312Packages.eigenpy.doc
-- python312Packages.example-robot-data
-- python312Packages.hpp-fcl
-- python312Packages.hpp-fcl.dev
-- python312Packages.hpp-fcl.doc
-- python312Packages.pinocchio
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304631
+base-commit: c00b9fd9b6c8a5e52a3a57d342b370795849fdf6

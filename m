@@ -1,16 +1,15 @@
-From: "neodix42" <neodix42@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
-Date: Tue, 16 Apr 2024 19:28:23 +0000
-Message-ID: <288624.c2059786719@nixpkgs.nixlore.dev>
-In-Reply-To: <288624@nixpkgs.nixlore.dev>
-References: <288624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix python3Packages.wavefile patch
+Date: Tue, 16 Apr 2024 20:46:33 +0000
+Message-ID: <288721.merged.1713300393@nixpkgs.nixlore.dev>
+In-Reply-To: <288721@nixpkgs.nixlore.dev>
+References: <288721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2059786719
-X-GitHub-Login: neodix42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288721
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I always build a shared version natively with clang + ninja. 
-Now tried your simplified nix script with pkgs.callPackage and the whole project was built successfully.
+Merged into master as e4c62bd902156c13b2b4b480cdd94d9ea1be8f75.

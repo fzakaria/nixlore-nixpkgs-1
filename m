@@ -1,30 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
-Date: Tue, 16 Apr 2024 23:17:25 +0000
-Message-ID: <304476.rc1568030935@nixpkgs.nixlore.dev>
-In-Reply-To: <304476.patch.87861b98b3ae@nixpkgs.nixlore.dev>
-References: <304476@nixpkgs.nixlore.dev> <304476.patch.87861b98b3ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
+Date: Tue, 16 Apr 2024 23:23:26 +0000
+Message-ID: <304385.merged.1713309806@nixpkgs.nixlore.dev>
+In-Reply-To: <304385@nixpkgs.nixlore.dev>
+References: <304385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1568030935
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-> @@ -1,48 +1,55 @@
-> [...]
-> +  wrapGAppsHook,
-> +  wxGTK,
-> +  python3,
-> +  gettext,
-> +
-> +  boost,
-> +  expat,
-> +  ffmpeg_4,
-
-I prefer to set this at all-packages.nix
-```suggestion
-  ffmpeg,
-```
+Merged into master as 73a08d2d7154f935d7ce9e02cedcd77187513bcd.

@@ -1,63 +1,44 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] putty: add desktop item
-Date: Tue, 16 Apr 2024 07:11:19 +0000
-Message-ID: <304468.patch.e4f0abecad64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] putty: 0.80 -> 0.81
+Date: Tue, 16 Apr 2024 07:11:20 +0000
+Message-ID: <304468.patch.0ed44412dea9@nixpkgs.nixlore.dev>
 In-Reply-To: <304468@nixpkgs.nixlore.dev>
 References: <304468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304468/commits/e4f0abecad64efb716587619ac9197c2f62d2a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304468/commits/0ed44412dea962292afee3d0d547937688b331e1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73145ca8948a6c2adf4e1f1d436b2926d998dfae)
+https://www.openwall.com/lists/oss-security/2024/04/15/6
+
+Fixes: CVE-2024-31497
+(cherry picked from commit 8ebb85b3342a716ff9f8f42c83a7386c4ca14b0c)
 ---
- .../networking/remote/putty/default.nix       | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/remote/putty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 99a698cf9db0..512a396fd0b7 100644
+index 512a396fd0b7..df95f5b9d6f7 100644
 --- a/pkgs/applications/networking/remote/putty/default.nix
 +++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, cmake, perl, pkg-config
--, gtk3, ncurses, darwin
-+, gtk3, ncurses, darwin, copyDesktopItems, makeDesktopItem
+@@ -3,7 +3,7 @@
  }:
  
  stdenv.mkDerivation rec {
-@@ -14,12 +14,31 @@ stdenv.mkDerivation rec {
-     hash = "sha256-IBPIOnIbF1NSnpCQ98ODDo/kyAoHDMznZFObrbP2cIE=";
+-  version = "0.80";
++  version = "0.81";
+   pname = "putty";
+ 
+   src = fetchurl {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+       "https://the.earth.li/~sgtatham/putty/${version}/${pname}-${version}.tar.gz"
+       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${pname}-${version}.tar.gz"
+     ];
+-    hash = "sha256-IBPIOnIbF1NSnpCQ98ODDo/kyAoHDMznZFObrbP2cIE=";
++    hash = "sha256-y4sAqU9FNJTjRaPfKB16PtJrsN1+NiZPFFIG+IV2Of4=";
    };
  
--  nativeBuildInputs = [ cmake perl pkg-config ];
-+  nativeBuildInputs = [ cmake perl pkg-config copyDesktopItems ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isUnix [
-     gtk3 ncurses
-   ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.libs.utmp;
-   enableParallelBuilding = true;
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "PuTTY SSH Client";
-+      exec = "putty";
-+      icon = "putty";
-+      desktopName = "PuTTY";
-+      comment = "Connect to an SSH server with PuTTY";
-+      categories = [ "GTK" "Network" ];
-+    })
-+    (makeDesktopItem {
-+      name = "PuTTY Terminal Emulator";
-+      exec = "pterm";
-+      icon = "pterm";
-+      desktopName = "Pterm";
-+      comment = "Start a PuTTY terminal session";
-+      categories = [ "GTK" "System" "Utility" "TerminalEmulator" ];
-+    })
-+  ];
-+
-   meta = with lib; {
-     description = "A Free Telnet/SSH Client";
-     longDescription = ''
+   nativeBuildInputs = [ cmake perl pkg-config copyDesktopItems ];

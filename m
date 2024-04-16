@@ -1,46 +1,19 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tio: 2.7 -> 2.8
-Date: Tue, 16 Apr 2024 13:40:04 +0000
-Message-ID: <304557.patch.c3729d328fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <304557@nixpkgs.nixlore.dev>
-References: <304557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma: make options work for 23.11 state
+Date: Tue, 16 Apr 2024 13:42:30 +0000
+Message-ID: <304556.r2003695659@nixpkgs.nixlore.dev>
+In-Reply-To: <304556@nixpkgs.nixlore.dev>
+References: <304556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304557/commits/c3729d328fe8fa8008feec2878b431c8fe57470f
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304556#pullrequestreview-2003695659
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/tio/default.nix b/pkgs/tools/misc/tio/default.nix
-index d5dd656e4e41..8f8c39126ae9 100644
---- a/pkgs/tools/misc/tio/default.nix
-+++ b/pkgs/tools/misc/tio/default.nix
-@@ -1,19 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, inih, bash-completion, darwin }:
-+{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, inih, lua, bash-completion, darwin }:
- 
- stdenv.mkDerivation rec {
-   pname = "tio";
--  version = "2.7";
-+  version = "2.8";
- 
-   src = fetchFromGitHub {
-     owner = "tio";
-     repo = "tio";
-     rev = "v${version}";
--    hash = "sha256-SGOxy0gyR2RQn5sj28RPhDNmESd7LhNj9nlOoCZSEJs=";
-+    hash = "sha256-BBfLmRhbDeymXXlYp71XTwbAab7h7gJ842fzZJNb6kU=";
-   };
- 
-   strictDeps = true;
- 
--  buildInputs = [ inih ]
-+  buildInputs = [ inih lua ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
- 
-   nativeBuildInputs = [ meson ninja pkg-config bash-completion ];
+Fixes the build, looks OK at a glance.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

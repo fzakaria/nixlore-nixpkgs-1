@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] postgresql: more cleanup
-Date: Mon, 15 Apr 2024 20:56:27 +0000
-Message-ID: <293996.c2057792587@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 07:04:05 +0000
+Message-ID: <293996.c2058379212@nixpkgs.nixlore.dev>
 In-Reply-To: <293996@nixpkgs.nixlore.dev>
 References: <293996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#issuecomment-2057792587
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#issuecomment-2058379212
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good. Would like to run a few tests on my own with it before approving and merging.
+> Btw cc @yu-re-ka would you mind taking a look at the musl-related patches?
 
-Btw cc @yu-re-ka would you mind taking a look at the musl-related patches?
-
-Nice work!
+We already had a discussion about the icu related patches here: https://github.com/NixOS/nixpkgs/pull/228349#discussion_r1527173982

@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libfilezilla: 0.46.0 -> 0.47.0
-Date: Tue, 16 Apr 2024 04:31:35 +0000
-Message-ID: <304427.patch.7d3f57309e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] filezilla: 3.66.5 -> 3.67.0
+Date: Tue, 16 Apr 2024 04:31:36 +0000
+Message-ID: <304427.patch.10be08cf77a3@nixpkgs.nixlore.dev>
 In-Reply-To: <304427@nixpkgs.nixlore.dev>
 References: <304427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304427/commits/7d3f57309e790c79f4fcd0d4e908fc7f78a2f6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304427/commits/10be08cf77a3c714e1dcf6ba7c01e2006198735a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99ea32212d231039859bcdc26bb73c785da646ba)
+(cherry picked from commit a6677d9f6ced90de61031ac65e0ba1188c868d6f)
 ---
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
+ pkgs/applications/networking/ftp/filezilla/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 7e90a05fb5b0..9024be0f259c 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index 23dfae71080a..351fafc136ff 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -22,11 +22,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.46.0";
-+  version = "0.47.0";
+   pname = "filezilla";
+-  version = "3.66.5";
++  version = "3.67.0";
  
    src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-OHr1xNSENIKl+/GD0B3ZYZtLha+g1olcXuyzpgEvrCE=";
-+    hash = "sha256-YYpYa2E773EKYzxCv92mFmbLsPyKkq1JA2HQvJHFg0E=";
+     url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.xz";
+-    hash = "sha256-khIoGbrmNBBwuktuy0V+ZzC0bn3ImUKZCQPymJA9Gzs=";
++    hash = "sha256-5drcgH25mc60ZJhPl00+9ZtWLFlUZlgFfpsgEYOtr5o=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   configureFlags = [

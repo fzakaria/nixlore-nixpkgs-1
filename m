@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.15.0 -> 0.16.0
-Date: Tue, 16 Apr 2024 11:02:18 +0000
-Message-ID: <304467.merged.1713265338@nixpkgs.nixlore.dev>
-In-Reply-To: <304467@nixpkgs.nixlore.dev>
-References: <304467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinymist: 0.11.3 -> 0.11.4
+Date: Tue, 16 Apr 2024 11:02:38 +0000
+Message-ID: <304507.r2003311253@nixpkgs.nixlore.dev>
+In-Reply-To: <304507@nixpkgs.nixlore.dev>
+References: <304507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304467
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304507#pullrequestreview-2003311253
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79407dff310c2d8aac8ff5507268ccef58983ac6.
+Approved.
+
+LGTM - Let's wait for the CI before merging.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

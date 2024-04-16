@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpacks: 1.21.2 -> 1.21.3
-Date: Tue, 16 Apr 2024 03:53:57 +0000
-Message-ID: <304421.patch.50a64fdc66ad@nixpkgs.nixlore.dev>
-In-Reply-To: <304421@nixpkgs.nixlore.dev>
-References: <304421@nixpkgs.nixlore.dev>
+Subject: make `nixos-install` get along with root on ramfs
+Date: Tue, 16 Apr 2024 03:56:59 +0000
+Message-ID: <304422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304421/commits/50a64fdc66ad67c21b6e7887f5f27a7ffa77997d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304422
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/nixpacks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/7f1c8f1b9071c77b81b62e3be62ef5e3d0c578ad/nixos/modules/installer/tools/nixos-install.sh#L138
 
-diff --git a/pkgs/applications/virtualization/nixpacks/default.nix b/pkgs/applications/virtualization/nixpacks/default.nix
-index acf7456c76ab..5bbb8b217525 100644
---- a/pkgs/applications/virtualization/nixpacks/default.nix
-+++ b/pkgs/applications/virtualization/nixpacks/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nixpacks";
--  version = "1.21.2";
-+  version = "1.21.3";
- 
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GY5fwmwr2FAJB9SjTaghlC4GD6ECnect21VInTXseRE=";
-+    sha256 = "sha256-niEuOsSOjHDP4KEax/OqQfxWC3XmTRUKB8k0DQ3Ybq0=";
-   };
- 
--  cargoHash = "sha256-kXfNWAloMwpykv6zJS5g6ng8RGn+NBNgYJmUg/I7dBg=";
-+  cargoHash = "sha256-LMVYrxYpkwM9rdGkKaeLFKB+B2HI+AEDwrdBCAFLpJQ=";
- 
-   # skip test due FHS dependency
-   doCheck = false;
+This will create dir `tmp.RANDOM` under `/mnt` (which is the default mount point), since it contains random str, it could not be predicted and mounted. root on tmpfs users may mount it on `none` or `tmpfs` (as the default behavior `disko` does), and may cause some building phases ran out the memory.
+
+Maybe adding a `nixos-install` cmd line arg to customize the `tmpdir`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304422

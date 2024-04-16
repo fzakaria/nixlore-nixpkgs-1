@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "filenine" <filenine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpoases: init at 3.2.1
-Date: Tue, 16 Apr 2024 05:54:50 +0000
-Message-ID: <298325.merged.1713246890@nixpkgs.nixlore.dev>
-In-Reply-To: <298325@nixpkgs.nixlore.dev>
-References: <298325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2023.6 -> 2024.1
+Date: Tue, 16 Apr 2024 08:30:43 +0000
+Message-ID: <298436.c2058535218@nixpkgs.nixlore.dev>
+In-Reply-To: <298436@nixpkgs.nixlore.dev>
+References: <298436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298325
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298436#issuecomment-2058535218
+X-GitHub-Login: filenine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866de347dbe9258ade9b692dbcc9dfa9d8cb99b9.
+mullvad-vpn 2023.6 is out of date and no longer works. Can version 2024.1 be backported to channel 23.11?

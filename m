@@ -1,17 +1,20 @@
-From: "silvanshade" <silvanshade@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceStdenv ignores all stdenvAdapters and stdenv overrides
-Date: Tue, 16 Apr 2024 05:03:09 +0000
-Message-ID: <300579.c2058232781@nixpkgs.nixlore.dev>
-In-Reply-To: <300579@nixpkgs.nixlore.dev>
-References: <300579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photini: init at 2024.2.1
+Date: Tue, 16 Apr 2024 07:12:22 +0000
+Message-ID: <300749.r2002788106@nixpkgs.nixlore.dev>
+In-Reply-To: <300749@nixpkgs.nixlore.dev>
+References: <300749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300579#issuecomment-2058232781
-X-GitHub-Login: silvanshade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300749#pullrequestreview-2002788106
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Not exactly. Due to other related issues I'd been working on, I wasn't sure the way I originally described the problem was the best way to characterize it.
+Approved.
 
-I can re-open it if other people are having the same issue and think it needs to be resolved still.
+I see pyproject things were fixed, i don't see more issues myself now.
+I can't quite tell why ofborg is mad about "This PR does not cleanly list package outputs after merging", and if someone does know whats going on here do tell.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

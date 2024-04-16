@@ -1,44 +1,68 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tests/lomiri: Add test for keyboard indicator
-Date: Tue, 16 Apr 2024 19:41:34 +0000
-Message-ID: <304614.patch.16cfd0ebee71@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ayatana-indicator-keyboard: 24.7.0 -> 24.7.0-unstable-2024-11-09, apply patch to fix segfault loop in greeter
+Date: Tue, 16 Apr 2024 19:41:35 +0000
+Message-ID: <304614.patch.d123a3675c6c@nixpkgs.nixlore.dev>
 In-Reply-To: <304614@nixpkgs.nixlore.dev>
 References: <304614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304614/commits/16cfd0ebee71c8c21c1c3388038b251975edcf2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304614/commits/d123a3675c6c2cb4be332f77c4772e21221e6aef
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/lomiri.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../ay/ayatana-indicator-keyboard/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 4e400ccf121e..e1640e350cb6 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -611,11 +611,19 @@ in
-           # There's a test app we could use that also displays their contents, but it's abit inconsistent.
-           with subtest("ayatana indicators work"):
-               mouse_click(735, 0) # the cog in the top-right, for the session indicator
--              wait_for_text(r"(Notifications|Rotation|Battery|Sound|Time|Date|System)")
-+              wait_for_text(r"(Notifications|Rotation|Battery|Sound|Time|Date|System|Keyboard)")
-               machine.screenshot("indicators_open")
+diff --git a/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix b/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
+index 557afcecdb68..06c358c2bc79 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
+@@ -2,7 +2,8 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  gitUpdater,
++  fetchpatch,
++  unstableGitUpdater,
+   nixosTests,
+   accountsservice,
+   cmake,
+@@ -20,15 +21,23 @@
  
-               # Indicator order within the menus *should* be fixed based on per-indicator order setting
--              # Session is the one we clicked, but the last we should test (logout). Go as far left as we can test.
-+              # Keyboard is the one we clicked, the last one we should test is to the left of it (logout).
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ayatana-indicator-keyboard";
+-  version = "24.7.0";
++  version = "24.7.0-unstable-2024-11-09";
+ 
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = "ayatana-indicator-keyboard";
+-    rev = finalAttrs.version;
+-    hash = "sha256-W7AvSU2k1vCz6drnm7MDTUNC1irljXjgnFsprYxKAg0=";
++    rev = "270798fbb77775a01fa339622a16c365acb57d67";
++    hash = "sha256-3mjOvjtF9a3NK/IawWGwqiw/dkRkW6MISMDyoSlYylc=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "0001-ayatana-indicator-keyboard-Never-crash-when-getting-system-layouts.patch";
++      url = "https://github.com/AyatanaIndicators/ayatana-indicator-keyboard/commit/f4aba7e7e809b6c72971142a63aac233df5e1391.patch";
++      hash = "sha256-ypiIn8vpxWjOqt6RoUnyW4LR2R0fsfP+qip991iSSu8=";
++    })
++  ];
 +
-+              with subtest("ayatana indicator keyboard works"):
-+                  # We start on this, don't go right
-+                  wait_for_text("English")
-+                  machine.screenshot("indicators_keyboard")
-+
-+              # Now go as far left as we can test.
-+              machine.send_key("left")
-               machine.send_key("left")
-               machine.send_key("left")
-               machine.send_key("left")
+   postPatch = ''
+     substituteInPlace data/CMakeLists.txt \
+       --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
+@@ -75,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ];
+     };
+     tests.vm = nixosTests.ayatana-indicators;
+-    updateScript = gitUpdater { };
++    updateScript = unstableGitUpdater { };
+   };
+ 
+   meta = {

@@ -1,19 +1,21 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
-Date: Tue, 16 Apr 2024 12:49:33 +0000
-Message-ID: <304385.c2059015270@nixpkgs.nixlore.dev>
-In-Reply-To: <304385@nixpkgs.nixlore.dev>
-References: <304385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.2.6 -> 0.3.0
+Date: Tue, 16 Apr 2024 12:54:27 +0000
+Message-ID: <304545.c2059024822@nixpkgs.nixlore.dev>
+In-Reply-To: <304545@nixpkgs.nixlore.dev>
+References: <304545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385#issuecomment-2059015270
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304545#issuecomment-2059024822
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GGG-KILLER sorry if I'm duplicating your work, but I just added a commit that switches `garnet` to a 6/7/8 composite sdk.
+Result of `nixpkgs-review pr 304545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh nice! You didn't, the method I was going for was just doing `-p:TargetFramework=net8.0` since it'll run with the .NET 8 runtime there's no need to build the other TFMs.
+  3 packages built:
 
-I was having issues with running `fetch-deps` as it causes a native exception and the restore just dies without doing anything.
+- river
+- river.man
+- rivercarro

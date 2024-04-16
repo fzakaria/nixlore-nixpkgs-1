@@ -1,19 +1,19 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-serve: init at 0.2.0
-Date: Tue, 16 Apr 2024 19:57:47 +0000
-Message-ID: <304618.c2059827203@nixpkgs.nixlore.dev>
-In-Reply-To: <304618@nixpkgs.nixlore.dev>
-References: <304618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] palemoon-bin: 33.0.0 -> 33.0.2, add meta.updateScript
+Date: Tue, 16 Apr 2024 19:59:42 +0000
+Message-ID: <304594.r2004497360@nixpkgs.nixlore.dev>
+In-Reply-To: <304594@nixpkgs.nixlore.dev>
+References: <304594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304618#issuecomment-2059827203
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304594#pullrequestreview-2004497360
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Looks good, browsing seems fine.
 
-- quick-serve
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

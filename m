@@ -1,87 +1,94 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.timing-asgi: init at 0.3.1
-Date: Tue, 16 Apr 2024 22:04:21 +0000
-Message-ID: <304646.patch.30de55fe83a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.cloudevents: init at 1.10.1
+Date: Tue, 16 Apr 2024 22:04:22 +0000
+Message-ID: <304646.patch.fb13727a2522@nixpkgs.nixlore.dev>
 In-Reply-To: <304646@nixpkgs.nixlore.dev>
 References: <304646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304646/commits/30de55fe83a54f0d35ee50aa2479c86987114ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304646/commits/fb13727a2522b03c48556e7b67f50e158cdef590
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/timing-asgi/default.nix    | 48 +++++++++++++++++++
+ .../python-modules/cloudevents/default.nix    | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/timing-asgi/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cloudevents/default.nix
 
-diff --git a/pkgs/development/python-modules/timing-asgi/default.nix b/pkgs/development/python-modules/timing-asgi/default.nix
+diff --git a/pkgs/development/python-modules/cloudevents/default.nix b/pkgs/development/python-modules/cloudevents/default.nix
 new file mode 100644
-index 000000000000..d1dc1ccc81b4
+index 000000000000..d54b20975ca3
 --- /dev/null
-+++ b/pkgs/development/python-modules/timing-asgi/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/cloudevents/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, asynctest
++, setuptools
++, wheel
++, deprecation
++, flask
++, pydantic
 +, pytestCheckHook
++, requests
++, sanic
++, sanic-testing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "timing-asgi";
-+  version = "0.3.1";
++  pname = "cloudevents";
++  version = "1.10.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "steinnes";
-+    repo = "timing-asgi";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oEDesmy9t2m51Zd6Zg87qoYbfbDnejfrbjyBkZ3hF58=";
++    owner = "cloudevents";
++    repo = "sdk-python";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YIvEAofWmnUblRd4jV3Zi3VdfocOnD05CMVm/abngyg=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+    --replace-fail poetry.masonry.api poetry.core.masonry.api \
-+    --replace-fail "poetry>=" "poetry-core>="
-+  '';
-+
 +  build-system = [
-+    poetry-core
++    setuptools
++    wheel
 +  ];
 +
-+  pythonImportsCheck = [ "timing_asgi" ];
-+
-+  # Tests rely on asynctest which is not supported by python 3.11
-+  doCheck = false;
++  pythonImportsCheck = [ "cloudevents" ];
 +
 +  nativeCheckInputs = [
-+    # asynctest-0.13.0 not supported for interpreter python3.11
-+    # asynctest
++    deprecation
++    flask
++    pydantic
 +    pytestCheckHook
++    requests
++    sanic
++    sanic-testing
++  ];
++
++  disabledTestPaths = [
++    "samples/http-image-cloudevents/image_sample_test.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "ASGI middleware to emit timing metrics with something like statsd";
-+    homepage = "https://pypi.org/project/timing-asgi";
-+    license = licenses.mit;
++    description = "Python SDK for CloudEvents";
++    homepage = "https://github.com/cloudevents/sdk-python";
++    changelog = "https://github.com/cloudevents/sdk-python/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19f6b9209cab..ffc49941dd29 100644
+index ffc49941dd29..936613089668 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15053,6 +15053,8 @@ self: super: with self; {
+@@ -2264,6 +2264,8 @@ self: super: with self; {
  
-   timezonefinder = callPackage ../development/python-modules/timezonefinder { };
+   clldutils = callPackage ../development/python-modules/clldutils { };
  
-+  timing-asgi = callPackage ../development/python-modules/timing-asgi { };
++  cloudevents = callPackage ../development/python-modules/cloudevents { };
 +
-   timm = callPackage ../development/python-modules/timm { };
+   cloudflare = callPackage ../development/python-modules/cloudflare { };
  
-   tiny-cuda-nn = toPythonModule (pkgs.tiny-cuda-nn.override {
+   cloudpathlib = callPackage ../development/python-modules/cloudpathlib { };

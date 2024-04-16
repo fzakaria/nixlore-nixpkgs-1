@@ -1,17 +1,17 @@
-From: "0z13" <0z13@users.noreply.github.com>
+From: "betalars" <betalars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy: add oidc-issuer-url flag
-Date: Tue, 16 Apr 2024 18:31:35 +0000
-Message-ID: <303224.c2059702318@nixpkgs.nixlore.dev>
-In-Reply-To: <303224@nixpkgs.nixlore.dev>
-References: <303224@nixpkgs.nixlore.dev>
+Subject: Re: nixos: unstable fails to load luks encrypted btrfs drive
+Date: Tue, 16 Apr 2024 18:55:15 +0000
+Message-ID: <303246.c2059737557@nixpkgs.nixlore.dev>
+In-Reply-To: <303246@nixpkgs.nixlore.dev>
+References: <303246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303224#issuecomment-2059702318
-X-GitHub-Login: 0z13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303246#issuecomment-2059737557
+X-GitHub-Login: betalars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry i was being careless, that's not my intention. :sweat_smile: 
+Sorry, I did not make the connection that your flake would also include the hardware config.
 
-Added a default value. Thanks for catching this.
+at this point i unfortunately have to say it works for me and I am in way over my head.

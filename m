@@ -1,44 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.15.2 -> 0.15.3
-Date: Tue, 16 Apr 2024 09:37:53 +0000
-Message-ID: <304504.patch.2fef78ea9b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <304504@nixpkgs.nixlore.dev>
-References: <304504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Tue, 16 Apr 2024 09:38:19 +0000
+Message-ID: <304312.rc1567058993@nixpkgs.nixlore.dev>
+In-Reply-To: <304312.patch.3a76473d0df5@nixpkgs.nixlore.dev>
+References: <304312@nixpkgs.nixlore.dev> <304312.patch.3a76473d0df5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304504/commits/2fef78ea9b4e99ad8967762ba87763530da629d8
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304312#discussion_r1567058993
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.15.3
----
- pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
+> @@ -1,21 +1,31 @@
+> [...]
+> -  # Tests are outdated currently, application works fine
+> -  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
+> -  doCheck = false;
+> +  nativeBuildInputs = [
+> +    mdbook # used by tests/book.rs
+> +    nodePackages.nodejs # used by tests/regression/inline_call/input.md
+> +    python3 # used by tests/regression/py_*
+> +    util-linux # used by tests/regression/shell/input.md
 
-diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
-index 509eb290c2e8..b489f0ba8f6f 100644
---- a/pkgs/development/tools/language-servers/gopls/default.nix
-+++ b/pkgs/development/tools/language-servers/gopls/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "gopls";
--  version = "0.15.2";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "tools";
-     rev = "gopls/v${version}";
--    hash = "sha256-GgJ92nj94jRX3GnrOozG43wl8K/+UPOCbmp7Wt5E96U=";
-+    hash = "sha256-JUqw2qJFxiuZyXgrmirrOuwG9mtcW1e1+SS0CaZY8VA=";
-   };
- 
-   modRoot = "gopls";
--  vendorHash = "sha256-q7vWiXJAX4u8B4RyFc7kg1BvMCPaTBFOVkWXeE78Emo=";
-+  vendorHash = "sha256-j2jMkVvsZ6UjcziSKtxGfwr7eRiTlEPW7LQCaEIa3I0=";
- 
-   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-   ldflags = [ "-X main.version=v${version}" ];
+Shouldn't this use `nativeCheckInputs`? 
+https://nixos.org/manual/nixpkgs/stable/#var-stdenv-nativeCheckInputs

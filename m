@@ -1,20 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: remove lib.mdDoc
-Date: Tue, 16 Apr 2024 14:43:38 +0000
-Message-ID: <303841.c2059268349@nixpkgs.nixlore.dev>
-In-Reply-To: <303841@nixpkgs.nixlore.dev>
-References: <303841@nixpkgs.nixlore.dev>
+Subject: Re: Enable OPENSSL_NO_VENDOR by default for rustPlatform (or in-tree rust packages?)
+Date: Tue, 16 Apr 2024 14:57:54 +0000
+Message-ID: <303975.c2059301009@nixpkgs.nixlore.dev>
+In-Reply-To: <303975@nixpkgs.nixlore.dev>
+References: <303975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303841#issuecomment-2059268349
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303975#issuecomment-2059301009
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this broke nix-darwin, then they need to remove their usage of `lib.mdDoc`, that should be all.
+https://github.com/sfackler/rust-openssl/blob/83b3186f5f0c82c28339c2b235b3bb4e5d324b7b/openssl-sys/build/main.rs#L50-L54
 
-We try to have a friendly deprecation cycle in `lib` so that this kind of thing is at most a warning that can be ignored by users and acted on by maintainers.
-Unfortunately, this PR was merged hastily, understandably.
-Solution in
-- https://github.com/NixOS/nixpkgs/pull/304277
+https://docs.rs/openssl/latest/openssl/#manual

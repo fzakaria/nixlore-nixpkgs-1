@@ -1,40 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/41] haskellPackages: update stackage and hackage
-Date: Tue, 16 Apr 2024 21:44:24 +0000
-Message-ID: <304640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/41]_haskell.compiler.ghc981:_build_stage_2_compiler_f?= =?utf-8?q?or_=E2=80=9Cnative_cross=E2=80=9D?=
+Date: Tue, 16 Apr 2024 21:44:25 +0000
+Message-ID: <304640.patch.1dc7345389a2@nixpkgs.nixlore.dev>
+In-Reply-To: <304640@nixpkgs.nixlore.dev>
+References: <304640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304640/commits/1dc7345389a2baced186589cab9824cec3dc0281
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+When we are building compiler for a platform we can execute ourselves,
+we can build a proper stage2 compiler which unlocks some features that
+are interesting for e.g. pkgsStatic.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
-More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
-
+The resulting compiler is technically a native compiler that's prefixed.
 ---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-This is the follow-up to #302932. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304640
-base-commit: 9f72f5d2a78025eadf1fab1bed0389af3e8369c7
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 079bbefbae4c..522bcb10222b 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -116,8 +116,11 @@
+     -- no way to set this via the command line
+     finalStage :: Stage
+     finalStage = ${
+-      if stdenv.hostPlatform == stdenv.targetPlatform
+-      then "Stage2" # native compiler
++      # Always build the stage 2 compiler if possible. Note we can currently
++      # assume hostPlatform == buildPlatform.
++      # TODO(@sternenseemann): improve this condition when we can cross-compile GHC
++      if stdenv.hostPlatform.canExecute stdenv.targetPlatform
++      then "Stage2" # native compiler or “native” cross e.g. pkgsStatic
+       else "Stage1" # cross compiler
+     }
+ 

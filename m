@@ -1,20 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord crashes after some time - GPU process exited unexpectedly: exit_code=134
-Date: Tue, 16 Apr 2024 05:06:02 +0000
-Message-ID: <304214.c2058235329@nixpkgs.nixlore.dev>
-In-Reply-To: <304214@nixpkgs.nixlore.dev>
-References: <304214@nixpkgs.nixlore.dev>
+Subject: Re: Development shell (nix develop) using clangStdenv sets CC to gcc
+Date: Tue, 16 Apr 2024 05:06:37 +0000
+Message-ID: <304311.c2058235816@nixpkgs.nixlore.dev>
+In-Reply-To: <304311@nixpkgs.nixlore.dev>
+References: <304311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304214#issuecomment-2058235329
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304311#issuecomment-2058235816
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thlr1 let me know if you can run discord like so : 
-`discord --in-process-gpu --use-gl=desktop` 
-or 
-`discord --disable-gpu`
-
-And provide the logs output if it fails to run.
+related (?): #277564

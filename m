@@ -1,47 +1,167 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "nawordar" <nawordar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-cov: don't use leaveDotGit
-Date: Tue, 16 Apr 2024 08:20:50 +0000
-Message-ID: <304482.patch.89708930c4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <304482@nixpkgs.nixlore.dev>
-References: <304482@nixpkgs.nixlore.dev>
+Subject: `fetchCargoTarball` fails with MITM proxy
+Date: Tue, 16 Apr 2024 08:21:13 +0000
+Message-ID: <304483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304482/commits/89708930c4e2bfc038fc9cc4532c3e2aa416bf13
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304483
+X-GitHub-Login: nawordar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+### Describe the bug
+I am trying to use poetry2nix with Ruff 0.2.2 (last version supported on `master`) and `fetchCargoTarball` fails with this error message:
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index a9a45c48a5e6..da2ed090392e 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -55,8 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-mNpZj8c+IHcW0StFzRPt7wcysADh01eLFcIK6fX/2KQ=";
--    leaveDotGit = true;
-+    sha256 = "sha256-fZrYmsulKOvgW/WtsYL7r4Cby+m9ShgXozxj1ZQ5ZAY=";
-   };
- 
-   # Upstream doesn't include the lockfile so we need to add it back
-@@ -75,11 +74,10 @@ rustPlatform.buildRustPackage {
-     git
-   ];
- 
-+  # `cargo-llvm-cov` tests rely on `git ls-files.
-   preCheck = ''
--    # `cargo-llvm-cov`'s tests rely on `git ls-files` so the staging area needs
--    # to not have everything staged as deleted, which is how `leaveDotGit` in
--    # `fetchFromGitHub` leaves the staging area for reproducibility reasons.
--    git restore --staged .
-+    git init -b main
-+    git add .
-   '';
- 
-   meta = {
+Error message
+```
+$ nix build
+error: builder for '/nix/store/ka5nw3sp8kjaqbg803jm8a3l9ss7jq9a-ruff-0.2.2-cargo-deps-vendor.tar.gz.drv' failed with exit code 101;
+       last 25 log lines:
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       >     Updating crates.io index
+       > error: failed to sync
+       >
+       > Caused by:
+       >   failed to load pkg lockfile
+       >
+       > Caused by:
+       >   failed to get `anyhow` as a dependency of package `ruff v0.2.2 (/build/source/crates/ruff)`
+       >
+       > Caused by:
+       >   failed to query replaced source registry `crates-io`
+       >
+       > Caused by:
+       >   download of config.json failed
+       >
+       > Caused by:
+       >   failed to download from `https://index.crates.io/config.json`
+       >
+       > Caused by:
+       >   [60] SSL peer certificate or SSH remote key was not OK (SSL certificate problem: unable to get local issuer certificate)
+       For full logs, run 'nix-store -l /nix/store/ka5nw3sp8kjaqbg803jm8a3l9ss7jq9a-ruff-0.2.2-cargo-deps-vendor.tar.gz.drv'.
+error: 1 dependencies of derivation '/nix/store/786i3yx267181f8sg39wagvdp7ans5g9-python3.11-ruff-0.2.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1yb22hm4kpjgb4xi914jg9m2cc2a3ih1-python3.11-mre-0.1.0.drv' failed to build
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set up a MITM proxy and trust the certificate in the system
+2. Copy the following files somewhere
+3. Run `nix build`
+
+flake.nix
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+    poetry2nix = {
+      url = "github:nix-community/poetry2nix";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = {
+    self,
+    nixpkgs,
+    flake-utils,
+    poetry2nix,
+  }:
+    flake-utils.lib.eachDefaultSystem (system: let
+      pkgs = import nixpkgs {inherit system;};
+      myPoetry2nix = poetry2nix.lib.mkPoetry2Nix {inherit pkgs;};
+    in {
+      packages.default = myPoetry2nix.mkPoetryApplication {
+        projectDir = ./.;
+      };
+    });
+}
+```
+pyproject.toml
+```toml
+[tool.poetry]
+name = "mre"
+version = "0.1.0"
+description = "Minimum Reproducible Example"
+authors = []
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "0.2.2"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+```
+poetry.lock
+```toml
+# This file is automatically @generated by Poetry 1.8.2 and should not be changed by hand.
+
+[[package]]
+name = "ruff"
+version = "0.2.2"
+description = "An extremely fast Python linter and code formatter, written in Rust."
+optional = false
+python-versions = ">=3.7"
+files = [
+    {file = "ruff-0.2.2-py3-none-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:0a9efb032855ffb3c21f6405751d5e147b0c6b631e3ca3f6b20f917572b97eb6"},
+    {file = "ruff-0.2.2-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:d450b7fbff85913f866a5384d8912710936e2b96da74541c82c1b458472ddb39"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ecd46e3106850a5c26aee114e562c329f9a1fbe9e4821b008c4404f64ff9ce73"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:5e22676a5b875bd72acd3d11d5fa9075d3a5f53b877fe7b4793e4673499318ba"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:1695700d1e25a99d28f7a1636d85bafcc5030bba9d0578c0781ba1790dbcf51c"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_ppc64.manylinux2014_ppc64.whl", hash = "sha256:b0c232af3d0bd8f521806223723456ffebf8e323bd1e4e82b0befb20ba18388e"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:f63d96494eeec2fc70d909393bcd76c69f35334cdbd9e20d089fb3f0640216ca"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:6a61ea0ff048e06de273b2e45bd72629f470f5da8f71daf09fe481278b175001"},
+    {file = "ruff-0.2.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5e1439c8f407e4f356470e54cdecdca1bd5439a0673792dbe34a2b0a551a2fe3"},
+    {file = "ruff-0.2.2-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:940de32dc8853eba0f67f7198b3e79bc6ba95c2edbfdfac2144c8235114d6726"},
+    {file = "ruff-0.2.2-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:0c126da55c38dd917621552ab430213bdb3273bb10ddb67bc4b761989210eb6e"},
+    {file = "ruff-0.2.2-py3-none-musllinux_1_2_i686.whl", hash = "sha256:3b65494f7e4bed2e74110dac1f0d17dc8e1f42faaa784e7c58a98e335ec83d7e"},
+    {file = "ruff-0.2.2-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:1ec49be4fe6ddac0503833f3ed8930528e26d1e60ad35c2446da372d16651ce9"},
+    {file = "ruff-0.2.2-py3-none-win32.whl", hash = "sha256:d920499b576f6c68295bc04e7b17b6544d9d05f196bb3aac4358792ef6f34325"},
+    {file = "ruff-0.2.2-py3-none-win_amd64.whl", hash = "sha256:cc9a91ae137d687f43a44c900e5d95e9617cb37d4c989e462980ba27039d239d"},
+    {file = "ruff-0.2.2-py3-none-win_arm64.whl", hash = "sha256:c9d15fc41e6054bfc7200478720570078f0b41c9ae4f010bcc16bd6f4d1aacdd"},
+    {file = "ruff-0.2.2.tar.gz", hash = "sha256:e62ed7f36b3068a30ba39193a14274cd706bc486fad521276458022f7bccb31d"},
+]
+
+[metadata]
+lock-version = "2.0"
+python-versions = "^3.11"
+content-hash = "a71d5fc0356d9d321240a105bf2b86148d633f7f0f352f370c3ef686fb28b2c8"
+```
+### Expected behavior
+Project gets built.
+
+### Additional context
+This is similar to #89526, but the error message is slightly different. Moreover, I am using Nix on Manjaro, not NixOS, so I think it is a different issue. I tried setting all of the environment variables mentioned by reporter of the previous ticket, but it didn't help.
+
+### Notify maintainers
+
+@figsoda @zowoq
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.84-1-MANJARO, Manjaro Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.2`
+ - nixpkgs: `/home/cezdro/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304483

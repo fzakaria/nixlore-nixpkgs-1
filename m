@@ -1,59 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jugendhacker" <jugendhacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ifconfig-parser: format with nixfmt
-Date: Tue, 16 Apr 2024 09:48:36 +0000
-Message-ID: <304510.patch.287c7aea9909@nixpkgs.nixlore.dev>
-In-Reply-To: <304510@nixpkgs.nixlore.dev>
-References: <304510@nixpkgs.nixlore.dev>
+Subject: `lazy-options.json` build failed
+Date: Tue, 16 Apr 2024 09:49:11 +0000
+Message-ID: <304511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304510/commits/287c7aea9909bf2e01fd9f0e2318b0bfc46339db
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304511
+X-GitHub-Login: jugendhacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ifconfig-parser/default.nix               | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/ifconfig-parser/default.nix b/pkgs/development/python-modules/ifconfig-parser/default.nix
-index cea85adb05e4..29241983c4c7 100644
---- a/pkgs/development/python-modules/ifconfig-parser/default.nix
-+++ b/pkgs/development/python-modules/ifconfig-parser/default.nix
-@@ -1,8 +1,9 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, setuptools
--, pythonOlder
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -19,19 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-TXa7oQ8AyTIdaSK4SH+RN2bDPtVqNvofPvlqHPKaCx4=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
--
-+  build-system = [ setuptools ];
- 
-   checkPhase = ''
-     export PYTHONPATH=$PYTHONPATH:$(pwd)/ifconfigparser:$(pwd)/ifconfigparser/tests
-     python -m unittest -v test_ifconfig_parser.TestIfconfigParser
-   '';
- 
--  pythonImportsCheck = [
--    "ifconfigparser"
--  ];
-+  pythonImportsCheck = [ "ifconfigparser" ];
- 
-   meta = with lib; {
-     description = "Module for parsing raw output of ifconfig";
+Seems like #300343 introduced a dependency on `config.system.stateVersion` inside the default of `base_url`, which make `lazy-options.json` fail to build with:
+
+```
+Cacheable portion of option doc build failed.
+Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to build a `nixpkgs.lib.nixosSystem` based on `nixpkgs.url = "github:nixos/nixpkgs/release-23.11"`
+
+### Expected behavior
+
+System builds fine
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@tcmal @illdefined 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304511

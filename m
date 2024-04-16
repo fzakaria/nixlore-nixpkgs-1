@@ -1,77 +1,47 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-passbolt-cli: init at 0.3.1
-Date: Tue, 16 Apr 2024 08:08:10 +0000
-Message-ID: <304480.patch.286e12521862@nixpkgs.nixlore.dev>
-In-Reply-To: <304480@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zellij: 0.39.2 -> 0.40.0
+Date: Tue, 16 Apr 2024 08:11:07 +0000
+Message-ID: <304481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480/commits/286e12521862488664e4cd3c6002c4ec8294aa83
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304481
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-passbolt-cli/package.nix | 52 +++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/go/go-passbolt-cli/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-new file mode 100644
-index 000000000000..e774769ae45e
---- /dev/null
-+++ b/pkgs/by-name/go/go-passbolt-cli/package.nix
-@@ -0,0 +1,52 @@
-+{ buildGoModule, fetchFromGitHub, installShellFiles, lib, stdenv }:
-+
-+buildGoModule rec {
-+  pname = "go-passbolt-cli";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "passbolt";
-+    repo = "go-passbolt-cli";
-+    rev = "v${version}";
-+    hash = "sha256-I+niNUowKTFDMa7yOnRToMFPzO/CbnjXHJr5nAhhHcg=";
-+  };
-+
-+  vendorHash = "sha256-XRHGq3Qeq7VWHzw5WWVv4x5orQu740lttGVreiu7qP4=";
-+
-+  ldflags = [
-+    "-X=main.version=${version}"
-+    "-X=main.commit=${src.rev}"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-+  ];
-+
-+  subPackages = [ "." ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D $GOPATH/bin/go-passbolt-cli $out/bin/passbolt
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd passbolt \
-+      --bash <($out/bin/passbolt completion bash) \
-+      --fish <($out/bin/passbolt completion fish) \
-+      --zsh <($out/bin/passbolt completion zsh)
-+
-+    export tmpDir=$(mktemp -d)
-+    cd $tmpDir && mkdir man && $out/bin/passbolt gendoc --type man && installManPage man/*
-+  '';
-+
-+  meta = with lib; {
-+    description = "CLI tool to interact with Passbolt, an open source password manager for teams";
-+    homepage = "https://github.com/passbolt/go-passbolt-cli";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pbek ];
-+    mainProgram = "passbolt";
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304481
+base-commit: 2fd19c8be2551a61c1ddc3d9f86d748f4db94f00

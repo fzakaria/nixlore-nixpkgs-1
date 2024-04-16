@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 4.0.2 -> 4.1.1
-Date: Tue, 16 Apr 2024 04:00:29 +0000
-Message-ID: <304413.c2058185193@nixpkgs.nixlore.dev>
-In-Reply-To: <304413@nixpkgs.nixlore.dev>
-References: <304413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-therapist-original: 41.2.2 -> 42.1.5
+Date: Tue, 16 Apr 2024 04:01:06 +0000
+Message-ID: <304249.c2058185677@nixpkgs.nixlore.dev>
+In-Reply-To: <304249@nixpkgs.nixlore.dev>
+References: <304249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304413#issuecomment-2058185193
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304249#issuecomment-2058185677
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ahirner can you add link to releasenotes and/or diff to commit mesage, something like cbb6e81fff98b891f45087e8f664035859ef7aa9
+Superseded by #300402

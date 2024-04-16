@@ -1,90 +1,63 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] putty: 0.76 -> 0.80
-Date: Tue, 16 Apr 2024 07:11:18 +0000
-Message-ID: <304468.patch.a76f70c38045@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] putty: add desktop item
+Date: Tue, 16 Apr 2024 07:11:19 +0000
+Message-ID: <304468.patch.e4f0abecad64@nixpkgs.nixlore.dev>
 In-Reply-To: <304468@nixpkgs.nixlore.dev>
 References: <304468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304468/commits/a76f70c38045bb9d66cfd7b839e08194ac9797ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304468/commits/e4f0abecad64efb716587619ac9197c2f62d2a94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes the mitigation for CVE-2023-48795 (Terrapin attack).
-
-https://www.chiark.greenend.org.uk/~sgtatham/putty/changes.html
-(cherry picked from commit b6a6bca17cb482c832dcf339a0be3b8da357d8e6)
+(cherry picked from commit 73145ca8948a6c2adf4e1f1d436b2926d998dfae)
 ---
- .../networking/remote/putty/default.nix       | 33 ++++---------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 7 insertions(+), 28 deletions(-)
+ .../networking/remote/putty/default.nix       | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-index 4d8c1ee9dc40..99a698cf9db0 100644
+index 99a698cf9db0..512a396fd0b7 100644
 --- a/pkgs/applications/networking/remote/putty/default.nix
 +++ b/pkgs/applications/networking/remote/putty/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, lib, fetchurl, autoconf, automake, pkg-config, libtool
--, gtk2, halibut, ncurses, perl, darwin
-+{ stdenv, lib, fetchurl, cmake, perl, pkg-config
-+, gtk3, ncurses, darwin
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, cmake, perl, pkg-config
+-, gtk3, ncurses, darwin
++, gtk3, ncurses, darwin, copyDesktopItems, makeDesktopItem
  }:
  
  stdenv.mkDerivation rec {
--  version = "0.76";
-+  version = "0.80";
-   pname = "putty";
- 
-   src = fetchurl {
-@@ -11,33 +11,12 @@ stdenv.mkDerivation rec {
-       "https://the.earth.li/~sgtatham/putty/${version}/${pname}-${version}.tar.gz"
-       "ftp://ftp.wayne.edu/putty/putty-website-mirror/${version}/${pname}-${version}.tar.gz"
-     ];
--    sha256 = "0gvi8phabszqksj2by5jrjmshm7bpirhgavz0dqyz1xaimxdjz2l";
-+    hash = "sha256-IBPIOnIbF1NSnpCQ98ODDo/kyAoHDMznZFObrbP2cIE=";
+@@ -14,12 +14,31 @@ stdenv.mkDerivation rec {
+     hash = "sha256-IBPIOnIbF1NSnpCQ98ODDo/kyAoHDMznZFObrbP2cIE=";
    };
  
--  # glib-2.62 deprecations
--  env.NIX_CFLAGS_COMPILE = "-DGLIB_DISABLE_DEPRECATION_WARNINGS";
--
--  preConfigure = lib.optionalString stdenv.hostPlatform.isUnix ''
--    perl mkfiles.pl
--    ( cd doc ; make );
--    ./mkauto.sh
--    cd unix
--  '' + lib.optionalString stdenv.hostPlatform.isWindows ''
--    cd windows
--  '';
--
--  TOOLPATH = stdenv.cc.targetPrefix;
--  makefile = if stdenv.hostPlatform.isWindows then "Makefile.mgw" else null;
--
--  installPhase = if stdenv.hostPlatform.isWindows then ''
--    for exe in *.exe; do
--       install -D $exe $out/bin/$exe
--    done
--  '' else null;
--
--  nativeBuildInputs = [ autoconf automake halibut libtool perl pkg-config ];
-+  nativeBuildInputs = [ cmake perl pkg-config ];
+-  nativeBuildInputs = [ cmake perl pkg-config ];
++  nativeBuildInputs = [ cmake perl pkg-config copyDesktopItems ];
    buildInputs = lib.optionals stdenv.hostPlatform.isUnix [
--    gtk2 ncurses
-+    gtk3 ncurses
+     gtk3 ncurses
    ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.libs.utmp;
    enableParallelBuilding = true;
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 880329a0b9d8..3ee24997221b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41009,7 +41009,7 @@ with pkgs;
-   pwntools = with python3Packages; toPythonApplication pwntools;
- 
-   putty = callPackage ../applications/networking/remote/putty {
--    gtk2 = gtk2-x11;
-+    gtk3 = if stdenv.isDarwin then gtk3-x11 else gtk3;
-   };
- 
-   qMasterPassword = libsForQt5.callPackage ../applications/misc/qMasterPassword { };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "PuTTY SSH Client";
++      exec = "putty";
++      icon = "putty";
++      desktopName = "PuTTY";
++      comment = "Connect to an SSH server with PuTTY";
++      categories = [ "GTK" "Network" ];
++    })
++    (makeDesktopItem {
++      name = "PuTTY Terminal Emulator";
++      exec = "pterm";
++      icon = "pterm";
++      desktopName = "Pterm";
++      comment = "Start a PuTTY terminal session";
++      categories = [ "GTK" "System" "Utility" "TerminalEmulator" ];
++    })
++  ];
++
+   meta = with lib; {
+     description = "A Free Telnet/SSH Client";
+     longDescription = ''

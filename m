@@ -1,51 +1,61 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: allow for resolving IPv6 addresses only
-Date: Tue, 16 Apr 2024 21:50:00 +0000
-Message-ID: <304642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: allow for resolving IPv6 addresses only
+Date: Tue, 16 Apr 2024 21:50:01 +0000
+Message-ID: <304642.patch.d6e8934f38e1@nixpkgs.nixlore.dev>
+In-Reply-To: <304642@nixpkgs.nixlore.dev>
+References: <304642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304642/commits/d6e8934f38e194dae97044454c49958b342f4481
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The NixOS module correctly implements `ipv6=off` for the resolver, but not the `ipv4=off` option that is [also supported](https://nginx.org/en/docs/http/ngx_http_upstream_module.html).
-
-In my case I'd need this to make sure that the IPv6 address of a `proxyPass` URL is chosen.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/web-servers/nginx/default.nix     | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304642
-base-commit: bf363ff5fc08578d297607ba939c67336949f368
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 3d1a00ccde7c..40470f535bf6 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -164,7 +164,7 @@ let
+       ${commonHttpConfig}
+ 
+       ${optionalString (cfg.resolver.addresses != []) ''
+-        resolver ${toString cfg.resolver.addresses} ${optionalString (cfg.resolver.valid != "") "valid=${cfg.resolver.valid}"} ${optionalString (!cfg.resolver.ipv6) "ipv6=off"};
++        resolver ${toString cfg.resolver.addresses} ${optionalString (cfg.resolver.valid != "") "valid=${cfg.resolver.valid}"} ${optionalString (!cfg.resolver.ipv4) "ipv4=off"} ${optionalString (!cfg.resolver.ipv6) "ipv6=off"};
+       ''}
+       ${upstreamConfig}
+ 
+@@ -978,6 +978,15 @@ in
+                 An optional valid parameter allows overriding it
+               '';
+             };
++            ipv4 = mkOption {
++              type = types.bool;
++              default = true;
++              description = ''
++                By default, nginx will look up both IPv4 and IPv6 addresses while resolving.
++                If looking up of IPv4 addresses is not desired, the ipv4=off parameter can be
++                specified.
++              '';
++            };
+             ipv6 = mkOption {
+               type = types.bool;
+               default = true;
+@@ -1179,6 +1188,13 @@ in
+           to answer to ACME requests.
+         '';
+       }
++
++      {
++        assertion = cfg.resolver.ipv4 || cfg.resolver.ipv6;
++        message = ''
++          At least one of services.nginx.resolver.ipv4 and services.nginx.resolver.ipv6 must be true.
++        '';
++      }
+     ] ++ map (name: mkCertOwnershipAssertion {
+       inherit (cfg) group user;
+       cert = config.security.acme.certs.${name};

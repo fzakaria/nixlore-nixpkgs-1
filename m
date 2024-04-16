@@ -1,28 +1,31 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron: Add libnotify, pipewire, and several other runtime dependencies to RPATH; fixes desktop notifications and screenshare
-Date: Tue, 16 Apr 2024 08:19:20 +0000
-Message-ID: <303590.c2058514155@nixpkgs.nixlore.dev>
-In-Reply-To: <303590@nixpkgs.nixlore.dev>
-References: <303590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadowsocks: ensure password be set
+Date: Tue, 16 Apr 2024 08:47:20 +0000
+Message-ID: <303890.rc1566985617@nixpkgs.nixlore.dev>
+In-Reply-To: <303890.patch.c2c632ff310b@nixpkgs.nixlore.dev>
+References: <303890@nixpkgs.nixlore.dev> <303890.patch.c2c632ff310b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303590#issuecomment-2058514155
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303890#discussion_r1566985617
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leaving this here in case it's helpful for the future reader. According to this [stackoverflow](https://stackoverflow.com/questions/34361327/is-there-a-reliable-way-to-know-what-libraries-could-be-dlopened-in-an-elf-bin?rq=3), `strings` can also be used to find needed dependencies that are loaded via `dlopen(3)`.
+> diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
+> @@ -136,10 +136,16 @@ in
+> [...]
+> -        message = "Cannot use both password and passwordFile for shadowsocks-libev";
+> -      };
+> +    assertions = [
+> +      {
+> +        # xor, make sure either password or passwordFile be set.
+> +        # shadowsocks-libev not support plain/none encryption method
+> +        # which indicated that password must set.
+> +        assertion = let noPasswd = cfg.password == null; noPasswdFile = cfg.passwordFile != null;
 
+This should be:
+```suggestion
+        assertion = let noPasswd = cfg.password == null; noPasswdFile = cfg.passwordFile == null;
 ```
-❯ strings /nix/store/2glr7zkcs1nmxyrwia3a51vk42d1v13y-electron-unwrapped-29.2.0/libexec/electron/electron | grep -i -E '(libpulse|libsecret.*|libnotify|libpipewire.*|libspeechd)(\.so\.)'
-libnotify.so.5
-libnotify.so.4
-libspeechd.so.2
-libnotify.so.1
-libpulse.so.0
-libsecret-1.so.0
-Could not load libsecret-1.so.0:
-libpipewire-0.3.so.0
-libpulse.so.0
-```
+right?

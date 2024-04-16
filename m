@@ -1,97 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] release-haskell.nix/mergeable: include darwin again
-Date: Tue, 16 Apr 2024 21:53:55 +0000
-Message-ID: <304643.patch.097153c44506@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] release-haskell.nix/mergeable: include shellcheck
+Date: Tue, 16 Apr 2024 21:53:56 +0000
+Message-ID: <304643.patch.3a0e5f15bbaf@nixpkgs.nixlore.dev>
 In-Reply-To: <304643@nixpkgs.nixlore.dev>
 References: <304643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304643/commits/097153c44506683cc627823e564d394ab1f8fe99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304643/commits/3a0e5f15bbaf01f8ec007e43796ca2ba74df0515
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, some of these packages block the NixOS/nixpkgs channels
-so they also need to work on darwin. I'd say for the future we can be
-liberal in moving packages (that don't block the channel) out of
-mergeable, but stuff like cachix needs to work everywhere.
+pkgs.shellcheck is (indirectly via nix-info-tested) a channel blocker.
 ---
- pkgs/top-level/release-haskell.nix | 64 +++++++++++++-----------------
- 1 file changed, 28 insertions(+), 36 deletions(-)
+ pkgs/top-level/release-haskell.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index ed1d3240d1cf..4f922ab67ac3 100644
+index 4f922ab67ac3..40e27ab7810e 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -594,42 +594,34 @@ let
-           maintainers = lib.teams.haskell.members;
-         };
-         constituents =
--          let
--            # Filter out all Darwin derivations.  We don't want flakey Darwin
--            # derivations and flakey Hydra Darwin builders to block the
--            # mergeable job from successfully building.
--            filterInLinux =
--              lib.filter (drv: drv.system == "x86_64-linux" || drv.system == "aarch64-linux");
--          in
--          filterInLinux
--            (accumulateDerivations [
--              # haskell specific tests
--              jobs.tests.haskell
--              # important top-level packages
--              jobs.cabal-install
--              jobs.cabal2nix
--              jobs.cachix
--              jobs.darcs
--              jobs.haskell-language-server
--              jobs.hledger
--              jobs.hledger-ui
--              jobs.hpack
--              jobs.niv
--              jobs.pandoc
--              jobs.stack
--              jobs.stylish-haskell
--              # important haskell (library) packages
--              jobs.haskellPackages.cabal-plan
--              jobs.haskellPackages.distribution-nixpkgs
--              jobs.haskellPackages.hackage-db
--              jobs.haskellPackages.xmonad
--              jobs.haskellPackages.xmonad-contrib
--              # haskell packages maintained by @peti
--              # imported from the old hydra jobset
--              jobs.haskellPackages.hopenssl
--              jobs.haskellPackages.hsemail
--              jobs.haskellPackages.hsyslog
--            ]);
-+          accumulateDerivations [
-+            # haskell specific tests
-+            jobs.tests.haskell
-+            # important top-level packages
-+            jobs.cabal-install
-+            jobs.cabal2nix
-+            jobs.cachix
-+            jobs.darcs
-+            jobs.haskell-language-server
-+            jobs.hledger
-+            jobs.hledger-ui
-+            jobs.hpack
-+            jobs.niv
-+            jobs.pandoc
-+            jobs.stack
-+            jobs.stylish-haskell
-+            # important haskell (library) packages
-+            jobs.haskellPackages.cabal-plan
-+            jobs.haskellPackages.distribution-nixpkgs
-+            jobs.haskellPackages.hackage-db
-+            jobs.haskellPackages.xmonad
-+            jobs.haskellPackages.xmonad-contrib
-+            # haskell packages maintained by @peti
-+            # imported from the old hydra jobset
-+            jobs.haskellPackages.hopenssl
-+            jobs.haskellPackages.hsemail
-+            jobs.haskellPackages.hsyslog
-+           ];
-       };
-       maintained = pkgs.releaseTools.aggregate {
-         name = "maintained-haskell-packages";
+@@ -610,6 +610,7 @@ let
+             jobs.pandoc
+             jobs.stack
+             jobs.stylish-haskell
++            jobs.shellcheck
+             # important haskell (library) packages
+             jobs.haskellPackages.cabal-plan
+             jobs.haskellPackages.distribution-nixpkgs

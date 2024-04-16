@@ -1,47 +1,408 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bsd-finger: refactor
-Date: Tue, 16 Apr 2024 02:05:29 +0000
-Message-ID: <304404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bsd-finger: adopt and refactor
+Date: Tue, 16 Apr 2024 02:05:30 +0000
+Message-ID: <304404.patch.5b8ea55650ef@nixpkgs.nixlore.dev>
+In-Reply-To: <304404@nixpkgs.nixlore.dev>
+References: <304404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304404/commits/5b8ea55650ef114588dcf18c036904e5198f0a45
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- migrate to by-name
+- convert to finalAttrs design pattern
+- get rid of fetchDebianPatch
+- set mainProgram according to buildProduct
+- adopted by AndersonTorres
 ---
+ pkgs/by-name/bs/bsd-finger/package.nix       | 176 ++++++++++++++++++
+ pkgs/tools/networking/bsd-finger/default.nix | 177 -------------------
+ pkgs/top-level/all-packages.nix              |   5 +-
+ 3 files changed, 179 insertions(+), 179 deletions(-)
+ create mode 100644 pkgs/by-name/bs/bsd-finger/package.nix
+ delete mode 100644 pkgs/tools/networking/bsd-finger/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304404
-base-commit: 4c9c9a8004d7d6d82a2f5555766d772b84df7a7b
+diff --git a/pkgs/by-name/bs/bsd-finger/package.nix b/pkgs/by-name/bs/bsd-finger/package.nix
+new file mode 100644
+index 000000000000..68a3371089e3
+--- /dev/null
++++ b/pkgs/by-name/bs/bsd-finger/package.nix
+@@ -0,0 +1,176 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  buildProduct ? "client", # can be "client" or "daemon"
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bsd-finger" + lib.optionalString (buildProduct == "daemon") "d";
++  version = "0.17";
++
++  src = fetchurl {
++    url = "http://ftp.de.debian.org/debian/pool/main/b/bsd-finger/bsd-finger_${finalAttrs.version}.orig.tar.bz2";
++    hash = "sha256-KLNNYF0j6mh9eeD8SMA1q+gPiNnBVH56pGeW0QgcA2M=";
++  };
++
++  patches =
++    let
++      debianRevision = "17";
++      generateUrl = patchName:
++        "https://sources.debian.org/data/main/b/bsd-finger/${finalAttrs.version}-${debianRevision}/debian/patches/${patchName}.patch";
++    in [
++      # Patches original finger sources to make the programs more robust and
++      # compatible
++      (fetchpatch {
++        url = generateUrl "01-legacy";
++        hash = "sha256-84znJLXez4w6WB2nOW+PHK/0srE0iG9nGAjO1/AGczw=";
++      })
++
++      # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=518559
++      #
++      # Doesn't work with a non-iterable nsswitch source
++      #
++      # Currently, "finger tabbott" works by iterating through the list of users
++      # on the system using getpwent and checking if any of them match
++      # "tabbott".
++      #
++      # Some nsswitch backends (including Hesiod and LDAP[1]) do not support
++      # iterating through the complete list of users.  These nsswitch backends
++      # instead only fully support looking up a user's information by username
++      # or uid.
++      #
++      # So, if tabbott is a user whose nsswitch information comes from LDAP,
++      # then "finger tabbott" will incorrectly report "finger: tabbott: no such
++      # user."  "finger -m tabbott" does work correctly, however, because it
++      # looks up the matching username using getpwnam.
++      #
++      # A fix for this is to always look up an argument to finger for a username
++      # match, and having -m only control whether finger searches the entire
++      # user database for real name matches.  Patch attached.
++      #
++      # This patch has the advantageous side effect that if there are some real
++      # name matches and a username match, finger will always display the
++      # username match first (rather than in some random place in the list).
++      #
++      #     -Tim Abbott
++      #
++      # [1] with LDAP, it is typically the case that one can iterate through
++      # only the first 100 results from a query.
++      (fetchpatch {
++        url = generateUrl "02-518559-nsswitch-sources";
++        hash = "sha256-oBXJ/kr/czevWk0TcsutGINNwCoHnEStRT8Jfgp/lbM=";
++      })
++
++      # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=468454
++      # Implement IPv6 capacity for the server Fingerd.
++      (fetchpatch {
++        url = generateUrl "03-468454-fingerd-ipv6";
++        hash = "sha256-a5+qoy2UKa2nCJrwrfJ5VPZoACFXFQ1j/rweoMYW1Z0=";
++      })
++
++      # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=468454
++      # Implement IPv6 capability for the client Finger.
++      (fetchpatch {
++        url = generateUrl "04-468454-finger-ipv6";
++        hash = "sha256-cg93NL02lJm/5Freegb3EbjDAQVkurLEEJifcyQRRfk=";
++      })
++
++      # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=547014
++      # From: "Matthew A. Dunford" <mdunford@lbl.gov>
++      #
++      # finger segfaults when it comes across a netgroup entry in /etc/passwd.
++      # A netgroup entry doesn't include many of the fields in a normal passwd
++      # entry, so pw->pw_gecos is set to NULL, which causes finger to core dump.
++      #
++      # Here is part of a /etc/passwd file with a netgroup entry:
++      #
++      # nobody:x:65534:65534:nobody:/nonexistent:/bin/sh +@operator
++      #
++      # This patch sidesteps what finger considers a malformed passwd entry:
++      (fetchpatch {
++        url = generateUrl "05-547014-netgroup";
++        hash = "sha256-d+ufp7nPZwW+t+EWASzHrXT/O6zSzt6OOV12cKVo3P0=";
++      })
++
++      # Decrease timeout length during connect().
++      # In cases where a name server is answering with A as well as AAAA
++      # records, but the system to be queried has lost a corresponding address,
++      # the TCP handshake timeout will cause a long delay before allowing the
++      # query of the next address family, or the next address in general.
++      #  .
++      # The use of a trivial signal handler for SIGALRM allows the reduction of
++      # this timeout, thus producing better responsiveness for the interactive
++      # user of the Finger service.
++      # Author: Mats Erik Andersson <debian@gisladisker.se>
++      (fetchpatch {
++        url = generateUrl "06-572211-decrease-timeout";
++        hash = "sha256-KtNGU5mmX1nnxQc7XnYoUuVW4We2cF81+x6EQrHF7g0=";
++      })
++
++      # Use cmake as build system
++      (fetchpatch {
++        url = generateUrl "use-cmake-as-buildsystem";
++        hash ="sha256-YOmkF6Oxowy15mCE1pCvHKnLEXglijWFG6eydnZJFhM=";
++      })
++
++      # Debian-specific changes to the cmake build system (that NixOS will also
++      # benefit from)
++      # Adds -D_GNU_SOURCE, which will enable many C extensions that finger
++      # benefits from
++      (fetchpatch {
++        url = generateUrl "use-cmake-as-buildsystem-debian-extras";
++        hash = "sha256-T3DWpyyz15JCiVJ41RrJEhsmicei8G3OaKpxvzOCcBU=";
++      })
++
++      # Fix typo at fingerd man page (Josue Ortega <josue@debian.org>)
++      (fetchpatch {
++        url = generateUrl "fix-fingerd-man-typo";
++        hash = "sha256-f59osGi0a8Tkm2Vxg2+H2brH8WproCDvbPf4jXwi6ag=";
++      })
++    ];
++
++  env.NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
++
++  preBuild = let
++    subdir = {
++      "client" = "finger";
++      "daemon" = "fingerd";
++    }.${buildProduct};
++  in ''
++    cd ${subdir}
++  '';
++
++  preInstall = let
++    bindir = {
++      "client" = "bin";
++      "daemon" = "sbin";
++    }.${buildProduct};
++
++    mandir = {
++      "client" = "man1";
++      "daemon" = "man8";
++    }.${buildProduct};
++  in ''
++    mkdir -p $out/${bindir} $out/man/${mandir}
++  '';
++
++  postInstall = lib.optionals (buildProduct == "daemon") ''
++    ln -s $out/bin/in.fingerd $out/bin/fingerd
++  '';
++
++  meta = {
++    description = {
++      "client" = "User information lookup program";
++      "daemon" = "Remote user information server";
++    }.${buildProduct};
++    license = lib.licenses.bsdOriginal;
++    mainProgram = {
++      "client" = "finger";
++      "daemon" = "fingerd";
++    }.${buildProduct};
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/tools/networking/bsd-finger/default.nix b/pkgs/tools/networking/bsd-finger/default.nix
+deleted file mode 100644
+index b8eda1bc216f..000000000000
+--- a/pkgs/tools/networking/bsd-finger/default.nix
++++ /dev/null
+@@ -1,177 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  fetchDebianPatch,
+-  buildClient ? true,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  srcName = "bsd-finger";
+-  pname = srcName + lib.optionalString (!buildClient) "d";
+-  version = "0.17";
+-
+-  src = fetchurl {
+-    url = "http://ftp.de.debian.org/debian/pool/main/b/bsd-finger/bsd-finger_${version}.orig.tar.bz2";
+-    hash = "sha256-KLNNYF0j6mh9eeD8SMA1q+gPiNnBVH56pGeW0QgcA2M=";
+-  };
+-
+-  debianRevision = "17";
+-
+-  # outputs = [ "out" "man" ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-D_GNU_SOURCE";
+-
+-  patches = [
+-    # Patches original finger sources to make the programs more robust and compatible
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "01-legacy.patch";
+-      hash = "sha256-84znJLXez4w6WB2nOW+PHK/0srE0iG9nGAjO1/AGczw=";
+-    })
+-
+-    # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=518559
+-    #
+-    # Doesn't work with a non-iterable nsswitch source
+-    #
+-    # Currently, "finger tabbott" works by iterating through the list of users
+-    # on the system using getpwent and checking if any of them match "tabbott".
+-    #
+-    # Some nsswitch backends (including Hesiod and LDAP[1]) do not support
+-    # iterating through the complete list of users.  These nsswitch backends
+-    # instead only fully support looking up a user's information by username or
+-    # uid.
+-    #
+-    # So, if tabbott is a user whose nsswitch information comes from LDAP, then
+-    # "finger tabbott" will incorrectly report "finger: tabbott: no such user."
+-    # "finger -m tabbott" does work correctly, however, because it looks up the
+-    # matching username using getpwnam.
+-    #
+-    # A fix for this is to always look up an argument to finger for a username
+-    # match, and having -m only control whether finger searches the entire user
+-    # database for real name matches.  Patch attached.
+-    #
+-    # This patch has the advantageous side effect that if there are some real
+-    # name matches and a username match, finger will always display the username
+-    # match first (rather than in some random place in the list).
+-    #
+-    #     -Tim Abbott
+-    #
+-    # [1] with LDAP, it is typically the case that one can iterate through only
+-    # the first 100 results from a query.
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "02-518559-nsswitch-sources.patch";
+-      hash = "sha256-oBXJ/kr/czevWk0TcsutGINNwCoHnEStRT8Jfgp/lbM=";
+-    })
+-
+-    # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=468454
+-    # Implement IPv6 capacity for the server Fingerd.
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "03-468454-fingerd-ipv6.patch";
+-      hash = "sha256-a5+qoy2UKa2nCJrwrfJ5VPZoACFXFQ1j/rweoMYW1Z0=";
+-    })
+-
+-    # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=468454
+-    # Implement IPv6 capability for the client Finger.
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "04-468454-finger-ipv6.patch";
+-      hash = "sha256-cg93NL02lJm/5Freegb3EbjDAQVkurLEEJifcyQRRfk=";
+-    })
+-
+-    # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=547014
+-    # From: "Matthew A. Dunford" <mdunford@lbl.gov>
+-    #
+-    # finger segfaults when it comes across a netgroup entry in /etc/passwd.
+-    # A netgroup entry doesn't include many of the fields in a normal passwd
+-    # entry, so pw->pw_gecos is set to NULL, which causes finger to core
+-    # dump.
+-    #
+-    # Here is part of a /etc/passwd file with a netgroup entry:
+-    #
+-    # nobody:x:65534:65534:nobody:/nonexistent:/bin/sh
+-    # +@operator
+-    #
+-    # This patch sidesteps what finger considers a malformed passwd entry:
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "05-547014-netgroup.patch";
+-      hash = "sha256-d+ufp7nPZwW+t+EWASzHrXT/O6zSzt6OOV12cKVo3P0=";
+-    })
+-
+-    # Decrease timeout length during connect().
+-    # In cases where a name server is answering with A as well as AAAA records,
+-    # but the system to be queried has lost a corresponding address, the TCP
+-    # handshake timeout will cause a long delay before allowing the query of
+-    # the next address family, or the next address in general.
+-    #  .
+-    # The use of a trivial signal handler for SIGALRM allows the reduction
+-    # of this timeout, thus producing better responsiveness for the interactive
+-    # user of the Finger service.
+-    # Author: Mats Erik Andersson <debian@gisladisker.se>
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "06-572211-decrease-timeout.patch";
+-      hash = "sha256-KtNGU5mmX1nnxQc7XnYoUuVW4We2cF81+x6EQrHF7g0=";
+-    })
+-
+-    # Use cmake as build system
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "use-cmake-as-buildsystem.patch";
+-      hash = "sha256-YOmkF6Oxowy15mCE1pCvHKnLEXglijWFG6eydnZJFhM=";
+-    })
+-
+-    # Debian-specific changes to the cmake build system (that NixOS will also benefit from)
+-    # Adds -D_GNU_SOURCE, which will enable many C extensions that finger benefits from
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "use-cmake-as-buildsystem-debian-extras.patch";
+-      hash = "sha256-T3DWpyyz15JCiVJ41RrJEhsmicei8G3OaKpxvzOCcBU=";
+-    })
+-
+-    # Fix typo at fingerd man page (Josue Ortega <josue@debian.org>)
+-    (fetchDebianPatch {
+-      pname = srcName;
+-      inherit version debianRevision;
+-      patch = "fix-fingerd-man-typo.patch";
+-      hash = "sha256-f59osGi0a8Tkm2Vxg2+H2brH8WproCDvbPf4jXwi6ag=";
+-    })
+-  ];
+-
+-  preBuild =
+-    let
+-      srcdir = if buildClient then "finger" else "fingerd";
+-    in
+-    ''
+-      cd ${srcdir}
+-    '';
+-
+-  preInstall =
+-    let
+-      bindir = if buildClient then "bin" else "sbin";
+-      mandir = if buildClient then "man/man1" else "man/man8";
+-    in
+-    ''
+-      mkdir -p $out/${bindir} $out/${mandir}
+-    '';
+-
+-  meta = with lib; {
+-    description =
+-      if buildClient then "User information lookup program" else "Remote user information server";
+-    platforms = platforms.linux;
+-    license = licenses.bsdOriginal;
+-    mainProgram = "finger";
+-  };
+-}
+-# TODO: multiple outputs (manpage)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eca464c1d4ab..f0cdbe078ec4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7949,8 +7949,9 @@ with pkgs;
+ 
+   fingerprintx = callPackage ../tools/security/fingerprintx { };
+ 
+-  bsd-finger = callPackage ../tools/networking/bsd-finger { };
+-  bsd-fingerd = bsd-finger.override({ buildClient = false; });
++  bsd-fingerd = bsd-finger.override({
++    buildProduct = "daemon";
++  });
+ 
+   iprange = callPackage ../applications/networking/firehol/iprange.nix { };
+ 

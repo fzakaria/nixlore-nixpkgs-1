@@ -2,14 +2,14 @@ From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] embree: 3.13.5 -> 4.3.1
 Date: Tue, 16 Apr 2024 20:29:23 +0000
-Message-ID: <298963.c2059872430@nixpkgs.nixlore.dev>
+Message-ID: <298963.closed.1713299363@nixpkgs.nixlore.dev>
 In-Reply-To: <298963@nixpkgs.nixlore.dev>
 References: <298963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298963#issuecomment-2059872430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298963
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can focus on #299049
+Closed without merging.

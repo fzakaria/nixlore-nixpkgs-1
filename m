@@ -1,49 +1,66 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boxes: 1.3 -> 2.3.0
-Date: Tue, 16 Apr 2024 09:51:13 +0000
-Message-ID: <304512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boxes: 1.3 -> 2.3.0
+Date: Tue, 16 Apr 2024 09:51:14 +0000
+Message-ID: <304512.patch.139a823010b2@nixpkgs.nixlore.dev>
+In-Reply-To: <304512@nixpkgs.nixlore.dev>
+References: <304512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304512/commits/139a823010b2458ea911f9815f3668fd912b0a0a
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the version and fix darwin build at the same time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/boxes/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304512
-base-commit: f66faca8f4fbff1feed546ac7f227b0c15907e92
+diff --git a/pkgs/tools/text/boxes/default.nix b/pkgs/tools/text/boxes/default.nix
+index fe78492b36a0..37980719a274 100644
+--- a/pkgs/tools/text/boxes/default.nix
++++ b/pkgs/tools/text/boxes/default.nix
+@@ -1,34 +1,36 @@
+-{ lib, stdenv, fetchFromGitHub, bison, flex }:
++{ lib, gccStdenv, fetchFromGitHub, bison, flex, pcre2, libunistring, ncurses }:
+ 
+-stdenv.mkDerivation rec {
++gccStdenv.mkDerivation rec {
+   pname = "boxes";
+-  version = "1.3";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ascii-boxes";
+     repo = "boxes";
+     rev = "v${version}";
+-    sha256 = "0b12rsynrmkldlwcb62drk33kk0aqwbj10mq5y5x3hjf626gjwsi";
++    hash = "sha256-/gc/5vDflmEwOtQbtLwRcchyr22rLQcWqs5GrwRxY70=";
+   };
+ 
+   # Building instructions:
+   # https://boxes.thomasjensen.com/build.html#building-on-linux--unix
+   nativeBuildInputs = [ bison flex ];
+ 
++  buildInputs = [ pcre2 libunistring ncurses ];
++
+   dontConfigure = true;
+ 
+   # Makefile references a system wide config file in '/usr/share'. Instead, we
+   # move it within the store by default.
+   preBuild = ''
+     substituteInPlace Makefile \
+-      --replace "GLOBALCONF = /usr/share/boxes" \
++      --replace-fail "GLOBALCONF = /usr/share/boxes" \
+                 "GLOBALCONF=${placeholder "out"}/share/boxes/boxes-config"
+   '';
+ 
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
++  makeFlags = [ "CC=${gccStdenv.cc.targetPrefix}cc" ];
+ 
+   installPhase = ''
+-    install -Dm755 -t $out/bin src/boxes
++    install -Dm755 -t $out/bin out/boxes
+     install -Dm644 -t $out/share/boxes boxes-config
+     install -Dm644 -t $out/share/man/man1 doc/boxes.1
+   '';

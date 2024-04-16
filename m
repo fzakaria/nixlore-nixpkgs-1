@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipe-it: 6.3.3 -> 6.3.4
-Date: Tue, 16 Apr 2024 20:39:47 +0000
-Message-ID: <304346.c2059887082@nixpkgs.nixlore.dev>
-In-Reply-To: <304346@nixpkgs.nixlore.dev>
-References: <304346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pslib: fix build on darwin
+Date: Tue, 16 Apr 2024 20:42:24 +0000
+Message-ID: <304146.r2004564039@nixpkgs.nixlore.dev>
+In-Reply-To: <304146@nixpkgs.nixlore.dev>
+References: <304146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304346#issuecomment-2059887082
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304146#pullrequestreview-2004564039
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #304632
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

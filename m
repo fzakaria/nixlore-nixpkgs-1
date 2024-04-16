@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "eriedaberrie" <eriedaberrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: fix extraframework dependencies on case-sensitive APFS
-Date: Mon, 15 Apr 2024 19:55:56 +0000
-Message-ID: <301366.c2057695590@nixpkgs.nixlore.dev>
-In-Reply-To: <301366@nixpkgs.nixlore.dev>
-References: <301366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncyomi: init at 0.3.8
+Date: Tue, 16 Apr 2024 07:06:09 +0000
+Message-ID: <301155.closed.1713251169@nixpkgs.nixlore.dev>
+In-Reply-To: <301155@nixpkgs.nixlore.dev>
+References: <301155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301366#issuecomment-2057695590
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301155
+X-GitHub-Login: eriedaberrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest staging, which had a merge conflict.
+Closed without merging.

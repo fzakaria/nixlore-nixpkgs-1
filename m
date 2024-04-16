@@ -1,15 +1,23 @@
-From: "YaroKasear" <YaroKasear@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.33.1 -> 0.34.0
-Date: Tue, 16 Apr 2024 17:58:06 +0000
-Message-ID: <304261.c2059652880@nixpkgs.nixlore.dev>
-In-Reply-To: <304261@nixpkgs.nixlore.dev>
-References: <304261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openai: 1.17.0 -> 1.20.0
+Date: Tue, 16 Apr 2024 18:03:03 +0000
+Message-ID: <304363.rc1567759903@nixpkgs.nixlore.dev>
+In-Reply-To: <304363.rc1567331823@nixpkgs.nixlore.dev>
+References: <304363@nixpkgs.nixlore.dev> <304363.rc1567331823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304261#issuecomment-2059652880
-X-GitHub-Login: YaroKasear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304363#discussion_r1567759903
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be segfaulting on Hyprland for me. I don't know if I should open a bug report for this or not.
+> diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+> @@ -93,12 +93,12 @@ let
+>        "3.12-aarch64-darwin" = getSrcFromPypi {
+>          platform = "macosx_10_15_universal2";
+>          dist = "cp312";
+> -        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
+> +        hash = "sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=";
+
+@fabaff Do you know?

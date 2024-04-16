@@ -1,29 +1,86 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix.tests.compareEval
-Date: Tue, 16 Apr 2024 11:55:00 +0000
-Message-ID: <304332.rc1567228690@nixpkgs.nixlore.dev>
-In-Reply-To: <304332.rc1567213489@nixpkgs.nixlore.dev>
-References: <304332@nixpkgs.nixlore.dev> <304332.rc1567213489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
+Date: Tue, 16 Apr 2024 11:55:07 +0000
+Message-ID: <304480.c2058912964@nixpkgs.nixlore.dev>
+In-Reply-To: <304480@nixpkgs.nixlore.dev>
+References: <304480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304332#discussion_r1567228690
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#issuecomment-2058912964
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/tests/compareEval.nix b/pkgs/tools/package-management/nix/tests/compareEval.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +    "nixos-install-tools" = "KNOWN-UNREPRODUCIBLE";
-> +    # same options.json
-> +    "tests.nixos-functions.nixos-test" = "KNOWN-UNREPRODUCIBLE";
-> +  };
-> +
-> +  evalAllAttributes = nix: mask: import ../../../../test/eval/all-attributes.nix { inherit pkgs nix mask; };
-> +
-> +  referenceNix = nixVersions.nix_2_13.overrideAttrs (o: {
+@speatzle
 
-Nix 2.3 had different logic for printing floats, and it's the only currently packaged Nix that has the old behavior.
-By making 2.13 the reference version, we can check all attributes without making any exceptions (`knownIssues`).
-Updates of 2.3 will be tested against 2.13, and vice versa (although that is highly unlikely to happen, because both are EOL and 2.13 doesn't receive the attention that 2.3 still does).
+Man-page:
+
+```
+➜ batman passbolt
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+PASSBOLT(1)                                                                                                                                                                         PASSBOLT(1)
+
+NAME
+       passbolt - A CLI tool to interact with Passbolt.
+
+SYNOPSIS
+       passbolt [flags]
+
+DESCRIPTION
+       A CLI tool to interact with Passbolt.
+
+OPTIONS
+       --config=""      Config File
+
+       --debug[=false]      Enable Debug Logging
+
+       -h, --help[=false]      help for passbolt
+
+       --mfaDelay=10s      Delay between MFA Attempts, only used in noninteractive modes
+
+       --mfaMode="interactive-totp"      How to Handle MFA, the following Modes exist: none, interactive-totp and noninteractive-totp
+
+       --mfaRetrys=3      How often to retry TOTP Auth, only used in nointeractive modes
+
+       --mfaTotpOffset=0s      TOTP Generation offset only used in noninteractive-totp mode
+
+       --mfaTotpToken=""      Token to generate TOTP's, only used in nointeractive-totp mode
+
+       --serverAddress=""      Passbolt Server Address (https://passbolt.example.com)
+
+       --timeout=1m0s      Timeout for the Context
+
+       --userPassword=""      Passbolt User Password
+
+       --userPrivateKey=""      Passbolt User Private Key
+
+       --userPrivateKeyFile=""      Passbolt User Private Key File, if set then the userPrivateKey will be Overwritten with the File Content
+
+SEE ALSO
+       passbolt-configure(1), passbolt-create(1), passbolt-delete(1), passbolt-export(1), passbolt-get(1), passbolt-list(1), passbolt-move(1), passbolt-share(1), passbolt-update(1), passbolt-
+       verify(1)
+
+                                                                                            Jan 1980                                                                                PASSBOLT(1)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+```
+
+Shell completion
+
+```
+➜ passbolt --
+--config                                                                                                           (Config File)
+--debug                                                                                                   (Enable Debug Logging)
+--help                                                                                                       (help for passbolt)
+--mfaDelay                                                       (Delay between MFA Attempts, only used in noninteractive modes)
+--mfaMode                         (How to Handle MFA, the following Modes exist: none, interactive-totp and noninteractive-totp)
+--mfaRetrys                                                     (How often to retry TOTP Auth, only used in nointeractive modes)
+--mfaTotpOffset                                                   (TOTP Generation offset only used in noninteractive-totp mode)
+--mfaTotpToken                                                  (Token to generate TOTP's, only used in nointeractive-totp mode)
+--serverAddress                                                         (Passbolt Server Address (https://passbolt.example.com))
+--timeout                                                                                              (Timeout for the Context)
+--userPassword                                                                                          (Passbolt User Password)
+--userPrivateKey                                                                                     (Passbolt User Private Key)
+--userPrivateKeyFile  (Passbolt User Private Key File, if set then the userPrivateKey will be Overwritten with the File Content)
+--version                                                                                                 (version for passbolt)
+```

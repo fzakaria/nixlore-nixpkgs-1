@@ -1,27 +1,44 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: init at 1.38.0-48670
+Subject: [PATCH 1/1] gopls: 0.15.2 -> 0.15.3
 Date: Tue, 16 Apr 2024 09:37:53 +0000
-Message-ID: <304337.rc1567058429@nixpkgs.nixlore.dev>
-In-Reply-To: <304337.rc1566962163@nixpkgs.nixlore.dev>
-References: <304337@nixpkgs.nixlore.dev> <304337.rc1566962163@nixpkgs.nixlore.dev>
+Message-ID: <304504.patch.2fef78ea9b4e@nixpkgs.nixlore.dev>
+In-Reply-To: <304504@nixpkgs.nixlore.dev>
+References: <304504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304337#discussion_r1567058429
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304504/commits/2fef78ea9b4e99ad8967762ba87763530da629d8
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
-> +    hash = "sha256-6LJEIkr1NA8HHxbLWtd/OTlPPErh05UTjVhjuZVcmTg=";
-> +  };
-> +
-> +  dontPatch = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  dontFixup = true;
+Changelog: https://github.com/golang/tools/releases/tag/gopls/v0.15.3
+---
+ pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I'm little bit confused... Are you asking me to remove lines 19-21?
+diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
+index 509eb290c2e8..b489f0ba8f6f 100644
+--- a/pkgs/development/tools/language-servers/gopls/default.nix
++++ b/pkgs/development/tools/language-servers/gopls/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.15.2";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     rev = "gopls/v${version}";
+-    hash = "sha256-GgJ92nj94jRX3GnrOozG43wl8K/+UPOCbmp7Wt5E96U=";
++    hash = "sha256-JUqw2qJFxiuZyXgrmirrOuwG9mtcW1e1+SS0CaZY8VA=";
+   };
+ 
+   modRoot = "gopls";
+-  vendorHash = "sha256-q7vWiXJAX4u8B4RyFc7kg1BvMCPaTBFOVkWXeE78Emo=";
++  vendorHash = "sha256-j2jMkVvsZ6UjcziSKtxGfwr7eRiTlEPW7LQCaEIa3I0=";
+ 
+   # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
+   ldflags = [ "-X main.version=v${version}" ];

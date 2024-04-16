@@ -1,63 +1,66 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "ahirner" <a.hirner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edgedb: 4.0.2 -> 4.1.1
-Date: Tue, 16 Apr 2024 02:58:00 +0000
-Message-ID: <304413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edgedb: 4.0.2 -> 4.1.1
+Date: Tue, 16 Apr 2024 02:58:01 +0000
+Message-ID: <304413.patch.53144cb7ce1b@nixpkgs.nixlore.dev>
+In-Reply-To: <304413@nixpkgs.nixlore.dev>
+References: <304413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304413/commits/53144cb7ce1b7c8b9f210a34c9b23b54abaa0842
 X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump src and re-vendor `Cargo.lock`.
-
-## Things done
-
-How to test:
-```
-nix shell .#edgedb
-edgedb -V
-edgedb project init
-# ...
-edgedb
-select "foo";
-# {'foo'}
-\quit
-edgedb instance destroy -I nixpkgs --force
-rm -rf dbschema
-rm edgedb.toml
-```
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Diff: https://github.com/edgedb/edgedb-cli/compare/v4.0.2...v4.1.1
+* No curated changelog available (some QoL features and bugfixes)
 ---
+ pkgs/tools/networking/edgedb/Cargo.lock  | 6 +++---
+ pkgs/tools/networking/edgedb/default.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304413
-base-commit: 7f1c8f1b9071c77b81b62e3be62ef5e3d0c578ad
+diff --git a/pkgs/tools/networking/edgedb/Cargo.lock b/pkgs/tools/networking/edgedb/Cargo.lock
+index 5372163a7ee7..42213f27d667 100644
+--- a/pkgs/tools/networking/edgedb/Cargo.lock
++++ b/pkgs/tools/networking/edgedb/Cargo.lock
+@@ -998,7 +998,7 @@ checksum = "9ea835d29036a4087793836fa931b08837ad5e957da9e23886b29586fb9b6650"
+ 
+ [[package]]
+ name = "edgedb-cli"
+-version = "4.0.2"
++version = "4.1.1"
+ dependencies = [
+  "ansi-escapes",
+  "anyhow",
+@@ -2642,9 +2642,9 @@ checksum = "dc375e1527247fe1a97d8b7156678dfe7c1af2fc075c9a4db3690ecd2a148068"
+ 
+ [[package]]
+ name = "proc-macro2"
+-version = "1.0.59"
++version = "1.0.78"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6aeca18b86b413c660b781aa319e4e2648a3e6f9eadc9b47e9038e6fe9f3451b"
++checksum = "e2422ad645d89c99f8f3e6b88a9fdeca7fabeac836b1002371c4367c8f984aae"
+ dependencies = [
+  "unicode-ident",
+ ]
+diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
+index c78548833754..bcc62b79d194 100644
+--- a/pkgs/tools/networking/edgedb/default.nix
++++ b/pkgs/tools/networking/edgedb/default.nix
+@@ -19,13 +19,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "edgedb";
+-  version = "4.0.2";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "edgedb";
+     repo = "edgedb-cli";
+     rev = "v${version}";
+-    hash = "sha256-uilotat61U6jW1NLh7fVHOujkzUSFRdpeOx+ECGsByY=";
++    hash = "sha256-PHtjm3xlGwkDskH3A9/QQrmzt2Xi+sqnQAQV6WG7a6M=";
+     fetchSubmodules = true;
+   };
+ 

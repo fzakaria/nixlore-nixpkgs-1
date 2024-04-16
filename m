@@ -1,19 +1,23 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawterm: unstable-2024-03-31 -> unstable-2024-04-05
-Date: Tue, 16 Apr 2024 14:49:05 +0000
-Message-ID: <303396.r2003878317@nixpkgs.nixlore.dev>
-In-Reply-To: <303396@nixpkgs.nixlore.dev>
-References: <303396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi: 20.5 -> 21.0
+Date: Tue, 16 Apr 2024 15:00:43 +0000
+Message-ID: <303497.c2059307589@nixpkgs.nixlore.dev>
+In-Reply-To: <303497@nixpkgs.nixlore.dev>
+References: <303497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303396#pullrequestreview-2003878317
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303497#issuecomment-2059307589
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Maybe we should keep the regular ffmpeg variant here, "full" doesn't seem to provide any additional value.
+> 
+> i'm not sure about that... i see a couple things which could be desirable, including bluray support
+> 
+> then again, we don't currently use `-full` so i guess that belongs in a separate PR if someone else wanted to pursue that
+> 
+> thanks for mentioning, i made the change 👍
 
-Only change is for the haiku port, no functional change for us.
-
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+I've noticed the bluray too, and samba, for example. But kodi seems to use other libraries for those features, `libbluray` and `samba` respectively. Thus shouldn't be a problem at least for these two.

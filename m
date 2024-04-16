@@ -1,16 +1,17 @@
-From: "pixelb" <pixelb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.05.01 -> 6.7
-Date: Tue, 16 Apr 2024 11:32:42 +0000
-Message-ID: <300797.c2058874684@nixpkgs.nixlore.dev>
-In-Reply-To: <300797@nixpkgs.nixlore.dev>
-References: <300797@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
+Date: Tue, 16 Apr 2024 13:34:08 +0000
+Message-ID: <300735.c2059108781@nixpkgs.nixlore.dev>
+In-Reply-To: <300735@nixpkgs.nixlore.dev>
+References: <300735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300797#issuecomment-2058874684
-X-GitHub-Login: pixelb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2059108781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What version of darwin is this? I can't repro on Darwin 21.6.0 (MacOSX 12.6).
-The issue is that /dev/stdin returns a varying inode which GNU install(1) doesn't like
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-darwin-is-broken/43497/2

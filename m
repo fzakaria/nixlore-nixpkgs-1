@@ -1,16 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ydotool: refactor ; nixos/ydotool: init module & nixosTest
-Date: Tue, 16 Apr 2024 21:43:45 +0000
-Message-ID: <303745.c2059968852@nixpkgs.nixlore.dev>
-In-Reply-To: <303745@nixpkgs.nixlore.dev>
-References: <303745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/freshrss: fix startup when authType = "none"
+Date: Tue, 16 Apr 2024 21:49:50 +0000
+Message-ID: <304052.rc1567977635@nixpkgs.nixlore.dev>
+In-Reply-To: <304052.rc1567842305@nixpkgs.nixlore.dev>
+References: <304052@nixpkgs.nixlore.dev> <304052.rc1567842305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303745#issuecomment-2059968852
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304052#discussion_r1567977635
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 do you have an idea how i could check ydotools keypresses reliably?
-i tried using showkey, but the output is unreliable and random.
+> diff --git a/nixos/tests/freshrss-none-auth.nix b/nixos/tests/freshrss-none-auth.nix
+
+Done, thanks for the feedback!

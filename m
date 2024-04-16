@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wordpress: 6.5 -> 6.5.2
-Date: Tue, 16 Apr 2024 22:21:37 +0000
-Message-ID: <304519.merged.1713306097@nixpkgs.nixlore.dev>
-In-Reply-To: <304519@nixpkgs.nixlore.dev>
-References: <304519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] qdrant: add patch for CVE-2024-3078
+Date: Tue, 16 Apr 2024 22:25:43 +0000
+Message-ID: <304371.r2004647131@nixpkgs.nixlore.dev>
+In-Reply-To: <304371@nixpkgs.nixlore.dev>
+References: <304371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304519
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304371#pullrequestreview-2004647131
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300e0610554ca7bdedbd341b57ea0682266a5ad2.
+Changes requested.
+
+Patch looks good, built and started on Linux x86_64 and aarch64.

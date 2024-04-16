@@ -1,15 +1,15 @@
-From: "etrigan63" <etrigan63@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wavebox_10.120.10-2_=E2=86=92_10.123.5-2-1?=
-Date: Sun, 14 Apr 2024 15:41:12 +0000
-Message-ID: <293162.c2054101627@nixpkgs.nixlore.dev>
-In-Reply-To: <293162@nixpkgs.nixlore.dev>
-References: <293162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable P2P DMA, NVMe Target Passthrough, Fabrics In-Band Auth and TCP TLS.
+Date: Tue, 16 Apr 2024 12:45:46 +0000
+Message-ID: <293302.c2059007878@nixpkgs.nixlore.dev>
+In-Reply-To: <293302@nixpkgs.nixlore.dev>
+References: <293302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293162#issuecomment-2054101627
-X-GitHub-Login: etrigan63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293302#issuecomment-2059007878
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even further behind now.
+We can retarget this to master, kernel updates are a bit special, so we can get this in with the next batch.

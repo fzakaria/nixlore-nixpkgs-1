@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pslib: fix build on darwin
-Date: Tue, 16 Apr 2024 20:42:24 +0000
-Message-ID: <304146.r2004564039@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 20:42:32 +0000
+Message-ID: <304146.merged.1713300152@nixpkgs.nixlore.dev>
 In-Reply-To: <304146@nixpkgs.nixlore.dev>
 References: <304146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304146#pullrequestreview-2004564039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304146
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 10eb3b41151e68559bc14ecfad4a304a93d6ad8a.

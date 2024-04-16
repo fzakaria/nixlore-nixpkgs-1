@@ -1,51 +1,27 @@
-From: "ErrorNoInternet" <errornointernet@envs.net>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirt: add option to autostart default networks
-Date: Tue, 16 Apr 2024 06:43:59 +0000
-Message-ID: <304463.patch.f49fe1dc3b57@nixpkgs.nixlore.dev>
-In-Reply-To: <304463@nixpkgs.nixlore.dev>
-References: <304463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.1.0 -> 18.2.0
+Date: Tue, 16 Apr 2024 06:46:01 +0000
+Message-ID: <304292.rc1566803442@nixpkgs.nixlore.dev>
+In-Reply-To: <304292.patch.e17fe7b7ea22@nixpkgs.nixlore.dev>
+References: <304292@nixpkgs.nixlore.dev> <304292.patch.e17fe7b7ea22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304463/commits/f49fe1dc3b57649f803f38a6bfe7b4b083e79172
-X-GitHub-Login: ErrorNoInternet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304292#discussion_r1566803442
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow users to automatically start the `default` network without
-imperatively symlinking in /var/lib/libvirt/qemu/networks or running
-`sudo virsh net-start default` on startup.
+> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+> @@ -10,20 +10,16 @@
+> [...]
+>    };
+>  
+> -  # TODO: unify this to one hash because updater do not support this
+> -  cargoHash =
+> -    if stdenv.isLinux
+> -    then "sha256-LKHBXm9ZThX96JjxJb8d7cRdhWL1t/3aG3Qq1TYBC74="
+> -    else "sha256-RSkC062XB5zy3lmI0OQhJfJ6FqFWXhpMPNIIqbrrlso=";
+> +  cargoHash = "sha256-KMH19Op7uyb3Z/cjT6bdmO+JEp1o2n6rWRNYmn1+0hE=";
 
-Related PR: https://github.com/NixOS/nixpkgs/pull/186358
----
- nixos/modules/virtualisation/libvirtd.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 226ece817670..5d82a7a4a84b 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -125,6 +125,14 @@ let
-           Packages containing out-of-tree vhost-user drivers.
-         '';
-       };
-+
-+      autostartDefaultNetworks = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Automatically start the default libvirtd qemu networks.
-+        '';
-+      };
-     };
-   };
- 
-@@ -390,7 +398,7 @@ in
-         # Copy default libvirt network config .xml files to /var/lib
-         # Files modified by the user will not be overwritten
-         for i in $(cd ${cfg.package}/var/lib && echo \
--            libvirt/qemu/networks/*.xml \
-+            libvirt/qemu/networks/*.xml ${optionalString cfg.qemu.autostartDefaultNetworks "libvirt/qemu/networks/autostart/*.xml"} \
-             libvirt/nwfilter/*.xml );
-         do
-             mkdir -p /var/lib/$(dirname $i) -m 755
+darwin hash is ´sha256-mBOyo6bKipMfmsowQujeUpog12jXAiqx5CtkwCxquRU=´

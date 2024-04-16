@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets-unstable: unstable-2024-10-26 -> unstable-2024-03-16
-Date: Mon, 15 Apr 2024 23:51:12 +0000
-Message-ID: <296664.c2057998903@nixpkgs.nixlore.dev>
-In-Reply-To: <296664@nixpkgs.nixlore.dev>
-References: <296664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pymc: 5.10.4 -> 5.13.0
+Date: Tue, 16 Apr 2024 08:54:22 +0000
+Message-ID: <296665.c2058580372@nixpkgs.nixlore.dev>
+In-Reply-To: <296665@nixpkgs.nixlore.dev>
+References: <296665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296664#issuecomment-2057998903
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296665#issuecomment-2058580372
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3792
+going to bump pymc to the latest 5.13, this will require a release for https://github.com/NixOS/nixpkgs/blob/b987e0c6ad592b74332c4e3c25874a17bcfdc451/pkgs/development/python-modules/bambi/default.nix#L18
+CC @tomicapretto

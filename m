@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lite-xl: 2.1.3 -> 2.1.4
+Subject: [PATCH 1/2] mautrix-signal: 0.5.1 -> 0.6.0
 Date: Tue, 16 Apr 2024 14:14:07 +0000
-Message-ID: <304560.patch.0056deee0cff@nixpkgs.nixlore.dev>
-In-Reply-To: <304560@nixpkgs.nixlore.dev>
-References: <304560@nixpkgs.nixlore.dev>
+Message-ID: <304561.patch.2ad1f745c121@nixpkgs.nixlore.dev>
+In-Reply-To: <304561@nixpkgs.nixlore.dev>
+References: <304561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304560/commits/0056deee0cffbc59e0f3caf5169c592335684ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304561/commits/2ad1f745c1217a063c7e0a4a06c3f304435e1e97
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/lite-xl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-signal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
-index 51b82f266d7a..33c0c2926fa8 100644
---- a/pkgs/applications/editors/lite-xl/default.nix
-+++ b/pkgs/applications/editors/lite-xl/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index 26f5156e31ab..7e9c27d38d22 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "lite-xl";
--  version = "2.1.3";
-+  version = "2.1.4";
+ buildGoModule rec {
+   pname = "mautrix-signal";
+-  version = "0.5.1";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
-     owner = "lite-xl";
-     repo = "lite-xl";
+     owner = "mautrix";
+     repo = "signal";
      rev = "v${version}";
--    hash = "sha256-4ykUdcNwJ4r/4u9H+c8pgupY3BaPi2y69X6yaDjCjac=";
-+    hash = "sha256-TqrFI5TFb2hnnlHYUjLDUTDK3/Wgg1gOxIP8owLi/yo=";
+-    hash = "sha256-juem0enwwY5HOgci9Am2xcAsJK0F48DtpU7J/Osqd9k=";
++    hash = "sha256-T5w5k9fuAq5s6Y6pkGoDHSUHCf+kyURBLY0TtzgO85o=";
    };
  
-   nativeBuildInputs = [ meson ninja pkg-config ];
+   buildInputs = [
+@@ -18,7 +18,7 @@ buildGoModule rec {
+     libsignal-ffi
+   ];
+ 
+-  vendorHash = "sha256-CnuRzDiUVJt4PrU8u7UmT1ejrdpsohmDv8M0qfFb0Ac=";
++  vendorHash = "sha256-NuPctTEdj2BjCKqmzASYTlip7cimSff0OuhVIxlh1I8=";
+ 
+   doCheck = false;
+ 

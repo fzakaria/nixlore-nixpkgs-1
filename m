@@ -1,15 +1,19 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.15.0 -> 0.16.0
-Date: Tue, 16 Apr 2024 07:06:51 +0000
-Message-ID: <304401.closed.1713251211@nixpkgs.nixlore.dev>
-In-Reply-To: <304401@nixpkgs.nixlore.dev>
-References: <304401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.griffe: 0.42.1 -> 0.42.2
+Date: Tue, 16 Apr 2024 07:08:12 +0000
+Message-ID: <304437.r2002780428@nixpkgs.nixlore.dev>
+In-Reply-To: <304437@nixpkgs.nixlore.dev>
+References: <304437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304401
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304437#pullrequestreview-2002780428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyquil: 4.8.0 -> 4.9.0
-Date: Tue, 16 Apr 2024 05:37:20 +0000
-Message-ID: <304448.patch.87eb4aa07a07@nixpkgs.nixlore.dev>
-In-Reply-To: <304448@nixpkgs.nixlore.dev>
-References: <304448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: 18.1.0 -> 18.2.0
+Date: Tue, 16 Apr 2024 05:42:29 +0000
+Message-ID: <304292.c2058271765@nixpkgs.nixlore.dev>
+In-Reply-To: <304292@nixpkgs.nixlore.dev>
+References: <304292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304448/commits/87eb4aa07a078ac88c49f5420220fabaed4b09f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304292#issuecomment-2058271765
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyquil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since this release fixes some annoying breaking change with nu shell I put this overlay in my flake setup until this is is live and it works great.
+Just in case anybody else wants to use this, here you go:
+```nix
+    atuin = prev.atuin.overrideAttrs (oldAttrs: rec {
+      version = "18.2.0";
+      
+      src = prev.fetchFromGitHub {
+        owner = "atuinsh";
+        repo = "atuin";
+        rev = "v${version}";
+        hash = "sha256-TTQ2XLqng7TMLnRsLDb/50yyHYuMSPZJ4H+7CEFWQQ0=";
+      };
 
-diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index dc718777af70..5cd1825e5665 100644
---- a/pkgs/development/python-modules/pyquil/default.nix
-+++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyquil";
--  version = "4.8.0";
-+  version = "4.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "rigetti";
-     repo = "pyquil";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MGI+R3oteqDWsXP+SlAGSRGiQiAj44YG6V7o90A4Krc=";
-+    hash = "sha256-nyl5CWLOBs1kjHAV2UsCl1JUbPDtzimrn2A1iPMCUqw=";
-   };
- 
-   pythonRelaxDeps = [
+      cargoDeps = oldAttrs.cargoDeps.overrideAttrs (prev.lib.const {
+        name = "atuin-${version}-vendor.tar.gz";
+        inherit src;
+        outputHash = "sha256-KMH19Op7uyb3Z/cjT6bdmO+JEp1o2n6rWRNYmn1+0hE=";
+      });
+
+      checkFlags = [
+        # tries to make a network access
+        "--skip=registration"
+        # No such file or directory (os error 2)
+        "--skip=sync"
+        # PermissionDenied (Operation not permitted)
+        "--skip=change_password"
+        "--skip=multi_user_test"
+        # Tries to touch files
+        "--skip=build_aliases"
+      ];
+    });
+```

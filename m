@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textpieces: apply patch to fix build
-Date: Tue, 16 Apr 2024 13:59:55 +0000
-Message-ID: <298722.merged.1713275995@nixpkgs.nixlore.dev>
-In-Reply-To: <298722@nixpkgs.nixlore.dev>
-References: <298722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpdevil 1.11.1 -> plattenalbum 2.0.1
+Date: Tue, 16 Apr 2024 16:26:01 +0000
+Message-ID: <298658.r2000824538@nixpkgs.nixlore.dev>
+In-Reply-To: <298658@nixpkgs.nixlore.dev>
+References: <298658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298722
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298658#pullrequestreview-2000824538
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34acb287a72a668909af1ce116b09ea359e7a072.
+Changes requested.
+
+Tested, plattenalbum builds and works. Some of the listed dependencies are not needed anymore, but this PR looks good to me otherwise.

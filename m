@@ -1,86 +1,49 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Tue, 16 Apr 2024 11:55:07 +0000
-Message-ID: <304480.c2058912964@nixpkgs.nixlore.dev>
-In-Reply-To: <304480@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mo: init at 3.5.0
+Date: Tue, 16 Apr 2024 11:57:17 +0000
+Message-ID: <304534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#issuecomment-2058912964
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304534
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@speatzle
+## Description of changes
 
-Man-page:
+Adds the `mo` utility for bash. Mo implementes mustache templates in plain and pure bash and conveniently allows using environment variables as a source of the template values. https://github.com/tests-always-included/mo
 
-```
-➜ batman passbolt
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-PASSBOLT(1)                                                                                                                                                                         PASSBOLT(1)
+## Things done
 
-NAME
-       passbolt - A CLI tool to interact with Passbolt.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-SYNOPSIS
-       passbolt [flags]
+---
 
-DESCRIPTION
-       A CLI tool to interact with Passbolt.
+Add a :+1: [reaction] to [pull requests you find important].
 
-OPTIONS
-       --config=""      Config File
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-       --debug[=false]      Enable Debug Logging
-
-       -h, --help[=false]      help for passbolt
-
-       --mfaDelay=10s      Delay between MFA Attempts, only used in noninteractive modes
-
-       --mfaMode="interactive-totp"      How to Handle MFA, the following Modes exist: none, interactive-totp and noninteractive-totp
-
-       --mfaRetrys=3      How often to retry TOTP Auth, only used in nointeractive modes
-
-       --mfaTotpOffset=0s      TOTP Generation offset only used in noninteractive-totp mode
-
-       --mfaTotpToken=""      Token to generate TOTP's, only used in nointeractive-totp mode
-
-       --serverAddress=""      Passbolt Server Address (https://passbolt.example.com)
-
-       --timeout=1m0s      Timeout for the Context
-
-       --userPassword=""      Passbolt User Password
-
-       --userPrivateKey=""      Passbolt User Private Key
-
-       --userPrivateKeyFile=""      Passbolt User Private Key File, if set then the userPrivateKey will be Overwritten with the File Content
-
-SEE ALSO
-       passbolt-configure(1), passbolt-create(1), passbolt-delete(1), passbolt-export(1), passbolt-get(1), passbolt-list(1), passbolt-move(1), passbolt-share(1), passbolt-update(1), passbolt-
-       verify(1)
-
-                                                                                            Jan 1980                                                                                PASSBOLT(1)
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-```
-
-Shell completion
-
-```
-➜ passbolt --
---config                                                                                                           (Config File)
---debug                                                                                                   (Enable Debug Logging)
---help                                                                                                       (help for passbolt)
---mfaDelay                                                       (Delay between MFA Attempts, only used in noninteractive modes)
---mfaMode                         (How to Handle MFA, the following Modes exist: none, interactive-totp and noninteractive-totp)
---mfaRetrys                                                     (How often to retry TOTP Auth, only used in nointeractive modes)
---mfaTotpOffset                                                   (TOTP Generation offset only used in noninteractive-totp mode)
---mfaTotpToken                                                  (Token to generate TOTP's, only used in nointeractive-totp mode)
---serverAddress                                                         (Passbolt Server Address (https://passbolt.example.com))
---timeout                                                                                              (Timeout for the Context)
---userPassword                                                                                          (Passbolt User Password)
---userPrivateKey                                                                                     (Passbolt User Private Key)
---userPrivateKeyFile  (Passbolt User Private Key File, if set then the userPrivateKey will be Overwritten with the File Content)
---version                                                                                                 (version for passbolt)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304534
+base-commit: 0d661da33c2ff636f4cbc4aa1d6859280e359b0f

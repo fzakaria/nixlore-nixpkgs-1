@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
-Date: Tue, 16 Apr 2024 12:46:39 +0000
-Message-ID: <304385.c2059009480@nixpkgs.nixlore.dev>
-In-Reply-To: <304385@nixpkgs.nixlore.dev>
-References: <304385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopls: 0.15.2 -> 0.15.3
+Date: Tue, 16 Apr 2024 12:46:46 +0000
+Message-ID: <304504.merged.1713271606@nixpkgs.nixlore.dev>
+In-Reply-To: <304504@nixpkgs.nixlore.dev>
+References: <304504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385#issuecomment-2059009480
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304504
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GGG-KILLER sorry if I'm duplicating your work, but I just added a commit that switches `garnet` to a 6/7/8 composite sdk.
-
-It didn't even build before this change.  I think what happened is that it was merged shortly after the march dotnet upgrade, so the deps were wrong from the start.
-
-I checked that it builds before with both the old and new dotnet versions.
+Merged into master as 587b27b7a8c70d8e2964ce0fc3a90122c939e0fc.

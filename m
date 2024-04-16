@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] treewide: remove lib.mdDoc
-Date: Tue, 16 Apr 2024 13:34:09 +0000
-Message-ID: <303841.c2059108807@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 13:56:28 +0000
+Message-ID: <303841.c2059161083@nixpkgs.nixlore.dev>
 In-Reply-To: <303841@nixpkgs.nixlore.dev>
 References: <303841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303841#issuecomment-2059108807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303841#issuecomment-2059161083
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/nix-darwin-is-broken/43497/2
+https://discourse.nixos.org/t/nix-darwin-is-broken/43497/3

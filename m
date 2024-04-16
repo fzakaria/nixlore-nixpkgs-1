@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroku: 8.11.1 -> 8.11.2
-Date: Tue, 16 Apr 2024 13:25:53 +0000
-Message-ID: <304554.patch.f6560d060be9@nixpkgs.nixlore.dev>
-In-Reply-To: <304554@nixpkgs.nixlore.dev>
-References: <304554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Tue, 16 Apr 2024 13:26:14 +0000
+Message-ID: <304312.rc1567360359@nixpkgs.nixlore.dev>
+In-Reply-To: <304312.rc1567058993@nixpkgs.nixlore.dev>
+References: <304312@nixpkgs.nixlore.dev> <304312.rc1567058993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304554/commits/f6560d060be96046ed47979406dc235e193735fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304312#discussion_r1567360359
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/heroku/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
+> @@ -1,21 +1,31 @@
+> [...]
+> -  # Tests are outdated currently, application works fine
+> -  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
+> -  doCheck = false;
+> +  nativeBuildInputs = [
+> +    mdbook # used by tests/book.rs
+> +    nodePackages.nodejs # used by tests/regression/inline_call/input.md
+> +    python3 # used by tests/regression/py_*
+> +    util-linux # used by tests/regression/shell/input.md
 
-diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-index aa9cc6b7eb75..3f14b469211a 100644
---- a/pkgs/development/tools/heroku/default.nix
-+++ b/pkgs/development/tools/heroku/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation {
-   pname = "heroku";
--  version = "8.11.1";
-+  version = "8.11.2";
- 
-   src = fetchzip {
--    url = "https://cli-assets.heroku.com/versions/8.11.1/6dbf5e0/heroku-v8.11.1-6dbf5e0-linux-x64.tar.xz";
--    hash = "sha256-/gZnVxnWqxz1vp+FXpTnlqF8Z8mdkNbh/eUsJcIq+II=";
-+    url = "https://cli-assets.heroku.com/versions/8.11.2/6a1a730/heroku-v8.11.2-6a1a730-linux-x64.tar.xz";
-+    hash = "sha256-dQNe4zhCp0ouSjKwfccXcODO1ZShFntewmp/jD8l1Fs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I was not aware of this variable but that does sounds like the better one to use. I'll fix this now.

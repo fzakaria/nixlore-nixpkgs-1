@@ -1,31 +1,22 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: add missing dependencies
-Date: Tue, 16 Apr 2024 08:54:17 +0000
-Message-ID: <304223.c2058580237@nixpkgs.nixlore.dev>
-In-Reply-To: <304223@nixpkgs.nixlore.dev>
-References: <304223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.google-cloud-bigtable: 2.23.0 -> 2.23.1
+Date: Tue, 16 Apr 2024 08:54:56 +0000
+Message-ID: <304475.c2058581548@nixpkgs.nixlore.dev>
+In-Reply-To: <304475@nixpkgs.nixlore.dev>
+References: <304475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304223#issuecomment-2058580237
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304475#issuecomment-2058581548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Aren't these missing dependencies related to `plugins/clion-radler/DotFiles/linux-x64/dotnet` ? There was a similar problem in rider, with workaround among these lines:
-> 
-> ```shell
-> for dir in lib/ReSharperHost/linux-*; do
->     rm -rf $dir/dotnet
->     ln -s ${dotnet-sdk_7} $dir/dotnet
-> done
-> ```
-> 
-> Isn't it better to just replace stuff completely, like
-> 
-> ```shell
-> rm -rf plugins/clion-radler/DotFiles/linux-x64/dotnet
-> ln -s ${dotnet-sdk_8} plugins/clion-radler/DotFiles/linux-x64/dotnet
-> ```
+Result of `nixpkgs-review pr 304475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The missing dependencies are due to other libraries. The .NET substitution is still required for runtime functionality, though - see #304266.
+  4 packages built:
+
+- python311Packages.google-cloud-bigtable
+- python311Packages.google-cloud-bigtable.dist
+- python312Packages.google-cloud-bigtable
+- python312Packages.google-cloud-bigtable.dist

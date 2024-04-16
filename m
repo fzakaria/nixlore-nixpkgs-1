@@ -1,19 +1,27 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: fix shell completions
-Date: Tue, 16 Apr 2024 22:01:12 +0000
-Message-ID: <303871.c2059988665@nixpkgs.nixlore.dev>
-In-Reply-To: <303871@nixpkgs.nixlore.dev>
-References: <303871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castero: init at 0.9.5
+Date: Tue, 16 Apr 2024 22:05:25 +0000
+Message-ID: <303771.rc1567988450@nixpkgs.nixlore.dev>
+In-Reply-To: <303771.rc1565215560@nixpkgs.nixlore.dev>
+References: <303771@nixpkgs.nixlore.dev> <303771.rc1565215560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303871#issuecomment-2059988665
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303771#discussion_r1567988450
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @drupol for the review, that failure does not look related to my change, I don't think `moto` and `pdm` depend on each other in any way, could that be a dependency of the CI? I have rebased on `master`, let's see if that fixes it
+> diff --git a/pkgs/by-name/ca/castero/package.nix b/pkgs/by-name/ca/castero/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    mainProgram = "castero";
+> +    description = "TUI podcast client for the terminal";
+> +    homepage = "https://github.com/xgi/castero";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ keto ];
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.303871&attempt_id=91327838-f177-4517-b19f-d6a53ad21897
-
-Edit: These tests were already failing on #300953 for the same reason
+~~I'm also trying to run tests (since the repository has them), how do I go about doing that? `pytestFlagsArray` doesn't seem to do the trick~~ I figured it out, nevermind

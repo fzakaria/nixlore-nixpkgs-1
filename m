@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proto: 0.32.2 -> 0.34.3
-Date: Tue, 16 Apr 2024 11:27:50 +0000
-Message-ID: <303305.merged.1713266870@nixpkgs.nixlore.dev>
-In-Reply-To: <303305@nixpkgs.nixlore.dev>
-References: <303305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotosocial: 0.14.2 -> 0.15.0
+Date: Tue, 16 Apr 2024 12:47:39 +0000
+Message-ID: <303321.c2059011557@nixpkgs.nixlore.dev>
+In-Reply-To: <303321@nixpkgs.nixlore.dev>
+References: <303321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303305
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303321#issuecomment-2059011557
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c901f1a7cf9c8fdc1ee007e28f03cd7409bc229b.
+> Okay, so should I disable all tests for now in this PR?
+
+Yes, please

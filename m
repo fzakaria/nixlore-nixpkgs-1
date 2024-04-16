@@ -1,65 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schilytools: init at 2024-03-21
-Date: Tue, 16 Apr 2024 20:24:37 +0000
-Message-ID: <304628.patch.e54b016d636b@nixpkgs.nixlore.dev>
-In-Reply-To: <304628@nixpkgs.nixlore.dev>
-References: <304628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 12.5a15 -> 12.9a3
+Date: Tue, 16 Apr 2024 20:25:14 +0000
+Message-ID: <304621.rc1567903078@nixpkgs.nixlore.dev>
+In-Reply-To: <304621.patch.4be3af3783a7@nixpkgs.nixlore.dev>
+References: <304621@nixpkgs.nixlore.dev> <304621.patch.4be3af3783a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304628/commits/e54b016d636ba40a1d5733fa0b78d935b12af49a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304621#discussion_r1567903078
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schilytools/package.nix | 40 +++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/sc/schilytools/package.nix
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -17,9 +18,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +      sha256 = "sha256-/erUVYjpTuyaQaCSzSxwKgNocxijc1uNaUjnrJEMa6g=";
+> +    })
+> +  ];
+> +
+> +
+>    postUnpack = ''
+> -    tar xf Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
+> +    tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" version)}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
 
-diff --git a/pkgs/by-name/sc/schilytools/package.nix b/pkgs/by-name/sc/schilytools/package.nix
-new file mode 100644
-index 000000000000..22fdc5529cee
---- /dev/null
-+++ b/pkgs/by-name/sc/schilytools/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "schilytools";
-+  version = "2024-03-21";
-+
-+  src = fetchurl {
-+    url = "https://codeberg.org/schilytools/schilytools/releases/download/${finalAttrs.version}/schily-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-dtsCLkUMF5GgDml4C1XRii4/w5tf+HCZZDP4cxIDICQ=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace RULES/rules.prg \
-+      --replace-fail "/bin/" ""
-+  '';
-+
-+  dontConfigure = true;
-+
-+  makeFlags = [
-+    # TODO: Try to unset DESTDIR, according to #65718
-+    "DESTDIR=${placeholder "out"}"
-+    "INS_BASE=/"
-+  ];
-+
-+  meta = {
-+    description = "Collection of tools written or formerly managed by Jörg Schilling";
-+    homepage = "https://codeberg.org/schilytools/schilytools";
-+    license = with lib.licenses; [
-+      cddl
-+      lgpl21Only
-+      gpl2Only
-+    ];
-+    maintainers = with lib.maintainers; [ wegank ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+possibly extract the uname stuff to a let statement with separate variable for it, to improve clarity here.

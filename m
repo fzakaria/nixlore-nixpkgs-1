@@ -1,12 +1,12 @@
 From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Littlenavmap
-Date: Tue, 16 Apr 2024 15:30:23 +0000
-Message-ID: <303912.rc1567565219@nixpkgs.nixlore.dev>
-In-Reply-To: <303912.patch.cc20f5549c89@nixpkgs.nixlore.dev>
-References: <303912@nixpkgs.nixlore.dev> <303912.patch.cc20f5549c89@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 15:32:17 +0000
+Message-ID: <303912.rc1567569868@nixpkgs.nixlore.dev>
+In-Reply-To: <303912.rc1567565219@nixpkgs.nixlore.dev>
+References: <303912@nixpkgs.nixlore.dev> <303912.rc1567565219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#discussion_r1567565219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#discussion_r1567569868
 X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.asl20;
 > +    platforms = platforms.linux;
 
-have you tried making ofborg compile for other platforms? why only linux?
+(same for littlenavmap)

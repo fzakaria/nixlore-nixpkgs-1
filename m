@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite3-to-mysql: 2.1.7 -> 2.1.8
-Date: Tue, 16 Apr 2024 19:11:38 +0000
-Message-ID: <304610.patch.23eb2d6a0050@nixpkgs.nixlore.dev>
-In-Reply-To: <304610@nixpkgs.nixlore.dev>
-References: <304610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: Adding sparse protocol
+Date: Tue, 16 Apr 2024 19:12:31 +0000
+Message-ID: <304583.r2004410848@nixpkgs.nixlore.dev>
+In-Reply-To: <304583@nixpkgs.nixlore.dev>
+References: <304583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304610/commits/23eb2d6a0050fdb144aa545e1b4ba2be68e20a59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304583#pullrequestreview-2004410848
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sqlite3-to-mysql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Overall, this looks good, thank you so much! I haven't been keeping up with the progress of the sparse registry -- I had thought that it wouldn't actually change the lock file, but looks like I'm wrong there.
 
-diff --git a/pkgs/tools/misc/sqlite3-to-mysql/default.nix b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-index a4947eb6c8bd..ece36f82f325 100644
---- a/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-+++ b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-@@ -9,7 +9,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sqlite3-to-mysql";
--  version = "2.1.7";
-+  version = "2.1.8";
-   format = "pyproject";
- 
-   disabled = python3Packages.pythonOlder "3.8";
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "techouse";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TglHny0HgVth3o73GQYddh9sdyQ0L+4J4dJBAeJToiM=";
-+    hash = "sha256-j9AjgLwEqt+PI4LKc3gPjXW95zAKmRjIzPFnOB0n6MM=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Could you add a small test for it? See `pkgs/build-support/rust/test/import-cargo-lock`. My first instinct would be to just add it to `basic`, but depending on how things work with lockfile generation, might be best just to add a new test.
+
+> Commit message should be updated to follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
+
+Beat me to it, thanks! +1, please do this.

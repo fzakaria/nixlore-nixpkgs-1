@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.base64io: 1.0.3 -> 1.0.3-unstable-2023-10-30
-Date: Tue, 16 Apr 2024 17:25:41 +0000
-Message-ID: <296018.rc1567718753@nixpkgs.nixlore.dev>
-In-Reply-To: <296018.patch.39d09da9cb35@nixpkgs.nixlore.dev>
-References: <296018@nixpkgs.nixlore.dev> <296018.patch.39d09da9cb35@nixpkgs.nixlore.dev>
+Date: Tue, 16 Apr 2024 18:10:31 +0000
+Message-ID: <296018.rc1567767595@nixpkgs.nixlore.dev>
+In-Reply-To: <296018.rc1567718753@nixpkgs.nixlore.dev>
+References: <296018@nixpkgs.nixlore.dev> <296018.rc1567718753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296018#discussion_r1567718753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296018#discussion_r1567767595
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "1.0.3-unstable-2023-10-30";
 >    format = "setuptools";
 
-Can we change that to pyproject = true?
+Sure, thanks for the review :)

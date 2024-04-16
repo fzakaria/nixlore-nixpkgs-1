@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
-Date: Tue, 16 Apr 2024 13:34:08 +0000
-Message-ID: <300735.c2059108781@nixpkgs.nixlore.dev>
-In-Reply-To: <300735@nixpkgs.nixlore.dev>
-References: <300735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.k--kato.intellij-idea-keybindings: init at 1.7.0
+Date: Tue, 16 Apr 2024 15:26:00 +0000
+Message-ID: <300768.rc1567557268@nixpkgs.nixlore.dev>
+In-Reply-To: <300768.patch.57142a23e778@nixpkgs.nixlore.dev>
+References: <300768@nixpkgs.nixlore.dev> <300768.patch.57142a23e778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2059108781
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300768#discussion_r1567557268
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -2464,6 +2464,22 @@ let
+>          };
+>        };
+>  
+> +      k--kato.intellij-idea-keybindings = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "intellij-idea-keybindings";
+> +          publisher = "k--kato";
+> +          version = "1.6.1";
 
-https://discourse.nixos.org/t/nix-darwin-is-broken/43497/2
+```suggestion
+          version = "1.7.0";
+```
+A new version is out.

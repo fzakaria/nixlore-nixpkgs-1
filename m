@@ -1,16 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.21.10 -> 1.21.11
-Date: Tue, 16 Apr 2024 09:00:15 +0000
-Message-ID: <304494.c2058591980@nixpkgs.nixlore.dev>
-In-Reply-To: <304494@nixpkgs.nixlore.dev>
-References: <304494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghunt: add missing dependencies
+Date: Tue, 16 Apr 2024 09:01:20 +0000
+Message-ID: <304315.rc1567006568@nixpkgs.nixlore.dev>
+In-Reply-To: <304315.patch.419771a5ef12@nixpkgs.nixlore.dev>
+References: <304315@nixpkgs.nixlore.dev> <304315.patch.419771a5ef12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304494#issuecomment-2058591980
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304315#discussion_r1567006568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the security label as a precaution, not sure what to think of https://github.com/go-gitea/gitea/pull/30315 though.
-cc @techknowlogick is that worth a backport to 1.20/23.11?
+> diff --git a/pkgs/by-name/gh/ghunt/package.nix b/pkgs/by-name/gh/ghunt/package.nix
+> @@ -38,6 +38,8 @@ python3.pkgs.buildPythonApplication rec {
+>      python-dateutil
+>      rich
+>      trio
+> +    packaging
+> +    h2
+>    ];
+
+`h2` is an extra dep of [`httpx`](https://github.com/mxrch/GHunt/blob/master/requirements.txt#L2C7-L2C12).
+
+```suggestion
+    packaging
+  ] ++ httpx.optional-dependencies.http2;
+```

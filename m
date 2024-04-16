@@ -1,71 +1,23 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_mautrix-meta:_0.2.0_=E2=86=92_0.3.0?=
-Date: Tue, 16 Apr 2024 13:06:20 +0000
-Message-ID: <304548.patch.5f569a8c231b@nixpkgs.nixlore.dev>
-In-Reply-To: <304548@nixpkgs.nixlore.dev>
-References: <304548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openai: 1.17.0 -> 1.20.0
+Date: Tue, 16 Apr 2024 13:08:48 +0000
+Message-ID: <304363.rc1567331823@nixpkgs.nixlore.dev>
+In-Reply-To: <304363.patch.5fd2a2067ec3@nixpkgs.nixlore.dev>
+References: <304363@nixpkgs.nixlore.dev> <304363.patch.5fd2a2067ec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304548/commits/5f569a8c231bb9e87fef0b93a7f49303bf94c02c
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304363#discussion_r1567331823
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains many improvements, some notable changes:
+> diff --git a/pkgs/development/python-modules/pulsar-client/default.nix b/pkgs/development/python-modules/pulsar-client/default.nix
+> @@ -93,12 +93,12 @@ let
+>        "3.12-aarch64-darwin" = getSrcFromPypi {
+>          platform = "macosx_10_15_universal2";
+>          dist = "cp312";
+> -        hash = "sha256-9/jw/wr1oUD9pOadVAaMRL081iVMUXwVgnUMcG1UNvE=";
+> +        hash = "sha256-Hgd6SDm+Pq094/BbTCRCadyi3wf0fOoLkFRMfp3BZC8=";
 
-- A handful of backfill improvements.
-- Memory usage improvements for video download.
-- Support for more event types.
-
-See full list: https://github.com/mautrix/meta/compare/v0.2.0...v0.3.0
----
- pkgs/by-name/ma/mautrix-meta/package.nix | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index 198890a4b35a..7de21ab0233c 100644
---- a/pkgs/by-name/ma/mautrix-meta/package.nix
-+++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -1,8 +1,14 @@
--{ lib, buildGoModule, fetchFromGitHub, olm, config }:
-+{ buildGoModule
-+, config
-+, fetchFromGitHub
-+, lib
-+, nixosTests
-+, olm
-+}:
- 
- buildGoModule rec {
-   pname = "mautrix-meta";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   subPackages = [ "." ];
- 
-@@ -10,14 +16,21 @@ buildGoModule rec {
-     owner = "mautrix";
-     repo = "meta";
-     rev = "v${version}";
--    hash = "sha256-n0FpEHgnMdg6W5wahIT5HaF9AP/QYlLuUWJS+VrElgg=";
-+    hash = "sha256-QyVcy9rqj1n1Nn/+gBufd57LyEaXPyu0KQhAUTgNmBA=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-GkgIang3/1u0ybznHgK1l84bEiCj6u4qf8G+HgLGr90=";
-+  vendorHash = "sha256-oQSjP1WY0LuxrMtIrvyKhize91wXJxTzWeH0Y3MsEL4=";
- 
--  doCheck = false;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        mautrix-meta-postgres
-+        mautrix-meta-sqlite
-+        ;
-+    };
-+  };
- 
-   meta = {
-     homepage = "https://github.com/mautrix/meta";
+How come we have to update this despite the version not changing?

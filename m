@@ -1,58 +1,50 @@
-From: "TimoVerbrugghe" <TimoVerbrugghe@users.noreply.github.com>
+From: "MaeIsBad" <MaeIsBad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PPSSPP - Consider not using system ffmpeg (USE_SYSTEM_FFMPEG = false)
-Date: Tue, 16 Apr 2024 19:49:02 +0000
-Message-ID: <304616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak: fix config location
+Date: Tue, 16 Apr 2024 19:49:30 +0000
+Message-ID: <304617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304616
-X-GitHub-Login: TimoVerbrugghe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304617
+X-GitHub-Login: MaeIsBad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When adding the ppsspp package (or any of its derivates such as ppsspp-sdl-wayland) and running a game, I would get very severe graphical glitches during cutscene or video playback. After reaching out to the PPSSPP team, they mentioned that building with the USE_SYSTEM_FFMPEG flag set to true can cause these issues and is not recommended.
+## Description of changes
 
-After locally building PPSSPP using the package.nix file from this repo modified to have USE_SYSTEM_FFMPEG = false (and removing the ffmpeg_4 build inputs), I can confirm that the games that I used to have graphical glitches on, now work perfectly.
+By default the build system sets the config location to $prefix/etc/flatpak, which(due to the immutability of the nix store) prevents the user from changing any configuration options.
 
-I can create a pull request for this but this is my first time working with packaging in nix and wanted to see if there was a specific reason why USE_SYSTEM_FFMPEG is used (or if it's maybe against design principles of nix to use bundled ffmpeg libraries in apps)
+This moves the config file to /etc/flatpak.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install package ppsspp as normal -> you get behaviour similar to the before screenshot
-2. Install package ppsspp using modified package.nix that has USE_SYSTEM_FFMPEG = false -> you get behaviour similar to the after screenshot
+## Things done
 
-### Expected behavior
-The after behaviour is expected.
-
-### Screenshots
-Before:
-https://github.com/NixOS/nixpkgs/assets/7707120/de327bb9-0f0c-4a17-8c81-06a44984836c
-https://github.com/NixOS/nixpkgs/assets/7707120/a6a0e175-274e-4419-a5d6-af5dde5c0829
-
-After:
-![Screenshot_20240416_214353](https://github.com/NixOS/nixpkgs/assets/7707120/ae1ef696-78ba-48b4-803c-c7652d395940)
-
-### Notify maintainers
-@AndersonTorres
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-[root@gamer:~]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.6, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304616
+GitHub: https://github.com/NixOS/nixpkgs/pull/304617
+base-commit: 947baf4f60aa516a0635c96083c3f21c8e5f2ac1

@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "eflanagan0" <eflanagan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.k--kato.intellij-idea-keybindings: init at 1.7.0
-Date: Tue, 16 Apr 2024 15:29:06 +0000
-Message-ID: <300768.rc1567563203@nixpkgs.nixlore.dev>
-In-Reply-To: <300768.patch.57142a23e778@nixpkgs.nixlore.dev>
-References: <300768@nixpkgs.nixlore.dev> <300768.patch.57142a23e778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modsecurity_standalone: point to owasp-modsecurity
+Date: Tue, 16 Apr 2024 15:51:03 +0000
+Message-ID: <301050.c2059416658@nixpkgs.nixlore.dev>
+In-Reply-To: <301050@nixpkgs.nixlore.dev>
+References: <301050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300768#discussion_r1567563203
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301050#issuecomment-2059416658
+X-GitHub-Login: eflanagan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2464,6 +2464,22 @@ let
-> [...]
->        };
->  
-> +      k--kato.intellij-idea-keybindings = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "intellij-idea-keybindings";
-> +          publisher = "k--kato";
-> +          version = "1.6.1";
-> +          sha256 = "X+jMqn8R6DxIjTb4v5HTRTYMmWmZiBRXdXOxCb0wwGU=";
-
-Please replace `sha256` with `hash`. And use SRI Hash.
+@LeSuisse @leona-ya 👋 would y'all mind reviewing and merging if acceptable? Thanks!

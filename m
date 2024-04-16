@@ -1,49 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TimoVerbrugghe" <TimoVerbrugghe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 123.0.2420.81 -> 123.0.2420.97
-Date: Tue, 16 Apr 2024 19:43:22 +0000
-Message-ID: <304615.patch.ec78b73f6902@nixpkgs.nixlore.dev>
-In-Reply-To: <304615@nixpkgs.nixlore.dev>
-References: <304615@nixpkgs.nixlore.dev>
+Subject: PPSSPP - Consider not using system ffmpeg (USE_SYSTEM_FFMPEG = false)
+Date: Tue, 16 Apr 2024 19:49:02 +0000
+Message-ID: <304616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304615/commits/ec78b73f6902899a91c57edfbc8ac1ac2ba800c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304616
+X-GitHub-Login: TimoVerbrugghe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
+When adding the ppsspp package (or any of its derivates such as ppsspp-sdl-wayland) and running a game, I would get very severe graphical glitches during cutscene or video playback. After reaching out to the PPSSPP team, they mentioned that building with the USE_SYSTEM_FFMPEG flag set to true can cause these issues and is not recommended.
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 263169fff80a..b898cd823b35 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "124.0.2478.19";
-+    version = "124.0.2478.39";
-     revision = "1";
--    hash = "sha256-+CanF7AadFQJj3t8OnZyoxPG2f2KO2e+EVBofKG3slg=";
-+    hash = "sha256-0KQU/JS6hlv2SLMB8RKyITUiodByBUstrhcwIefn3Yw=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "125.0.2492.1";
-+    version = "125.0.2518.0";
-     revision = "1";
--    hash = "sha256-S6DfXJfxR8FsHyRtCcvUialaVYP/1rPivjRVSm9XAtg=";
-+    hash = "sha256-q4TVpO0SxSSLMv/NtmJIOzClT2WqUss2qfE5vgj4O7E=";
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "123.0.2420.81";
-+    version = "123.0.2420.97";
-     revision = "1";
--    hash = "sha256-3c4DHs0p2YDW17nzCXB+O6PR9wTMb9h98EvN11imvsM=";
-+    hash = "sha256-q7Pcbi0JQr/wvKIrgueD9f2Z6v1DMoD2bcRJKGqDYjs=";
-   };
- }
+After locally building PPSSPP using the package.nix file from this repo modified to have USE_SYSTEM_FFMPEG = false (and removing the ffmpeg_4 build inputs), I can confirm that the games that I used to have graphical glitches on, now work perfectly.
+
+I can create a pull request for this but this is my first time working with packaging in nix and wanted to see if there was a specific reason why USE_SYSTEM_FFMPEG is used (or if it's maybe against design principles of nix to use bundled ffmpeg libraries in apps)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install package ppsspp as normal -> you get behaviour similar to the before screenshot
+2. Install package ppsspp using modified package.nix that has USE_SYSTEM_FFMPEG = false -> you get behaviour similar to the after screenshot
+
+### Expected behavior
+The after behaviour is expected.
+
+### Screenshots
+Before:
+https://github.com/NixOS/nixpkgs/assets/7707120/de327bb9-0f0c-4a17-8c81-06a44984836c
+https://github.com/NixOS/nixpkgs/assets/7707120/a6a0e175-274e-4419-a5d6-af5dde5c0829
+
+After:
+![Screenshot_20240416_214353](https://github.com/NixOS/nixpkgs/assets/7707120/ae1ef696-78ba-48b4-803c-c7652d395940)
+
+### Notify maintainers
+@AndersonTorres
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+[root@gamer:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.6, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304616

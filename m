@@ -1,83 +1,111 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.jsonfeed: init at 0.0.1
-Date: Tue, 16 Apr 2024 05:25:35 +0000
-Message-ID: <304443.patch.b46e2fb0fb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.mkdocs-rss-plugin: init at 1.12.1
+Date: Tue, 16 Apr 2024 05:25:36 +0000
+Message-ID: <304443.patch.c24a03c95c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <304443@nixpkgs.nixlore.dev>
 References: <304443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304443/commits/b46e2fb0fb4f1a5a44cda051c5816bb5bdebc94c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304443/commits/c24a03c95c3aa08ed3503ec725e14cb08c4e8ed0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jibaku/jsonfeed
----
- .../python-modules/jsonfeed/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonfeed/default.nix
+MkDocs plugin to generate a RSS feeds for created and updated pages
 
-diff --git a/pkgs/development/python-modules/jsonfeed/default.nix b/pkgs/development/python-modules/jsonfeed/default.nix
+https://github.com/Guts/mkdocs-rss-plugin
+---
+ .../mkdocs-rss-plugin/default.nix             | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
+
+diff --git a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
 new file mode 100644
-index 000000000000..8cde64656acc
+index 000000000000..5328c196c31e
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonfeed/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
++  feedparser,
++  fetchFromGitHub,
++  gitpython,
++  jsonfeed,
++  mkdocs,
++  pytestCheckHook,
 +  pythonOlder,
-+  requests,
++  setuptools,
++  validator-collection,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jsonfeed";
-+  version = "0.0.1";
++  pname = "mkdocs-rss-plugin";
++  version = "1.12.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Etfi59oOCrLHavLRMQo3HASFnydrBnsyEtGUgcsv1aQ=";
++  src = fetchFromGitHub {
++    owner = "Guts";
++    repo = "mkdocs-rss-plugin";
++    rev = "refs/tags/${version}";
++    hash = "sha256-cLQfhMYW/9Eb+IamQIC7fZRTm/ORD8xbcrmKkSkUrMs=";
 +  };
 +
 +  postPatch = ''
-+    # Mixing of dev and runtime requirements
-+    substituteInPlace setup.py \
-+      --replace-fail "install_requires=install_requires," "install_requires=[],"
++    sed -i "/--cov/d" setup.cfg
 +  '';
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ requests ];
++  dependencies = [
++    gitpython
++    mkdocs
++  ];
 +
-+  # Module has no tests, only a placeholder
-+  doCheck = false;
++  nativeCheckInputs = [
++    feedparser
++    jsonfeed
++    pytestCheckHook
++    validator-collection
++  ];
 +
-+  pythonImportsCheck = [ "jsonfeed" ];
++  pythonImportsCheck = [ "mkdocs_rss_plugin" ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_plugin_config_through_mkdocs"
++    "test_remote_image_ok"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/test_integrations_material_social_cards.py"
++    "tests/test_build_no_git.py"
++    "tests/test_build.py"
++  ];
 +
 +  meta = with lib; {
-+    description = "Module to process json feed";
-+    homepage = "https://pypi.org/project/jsonfeed/";
-+    license = licenses.bsd2;
++    description = "MkDocs plugin to generate a RSS feeds for created and updated pages, using git log and YAML frontmatter";
++    homepage = "https://github.com/Guts/mkdocs-rss-plugin";
++    changelog = "https://github.com/Guts/mkdocs-rss-plugin/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f729ec98616b..2bd53eb687f7 100644
+index 2bd53eb687f7..f3f1258af8bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6079,6 +6079,8 @@ self: super: with self; {
+@@ -7456,6 +7456,8 @@ self: super: with self; {
  
-   jsondiff = callPackage ../development/python-modules/jsondiff { };
+   mkdocs-mermaid2-plugin = callPackage ../development/python-modules/mkdocs-mermaid2-plugin { };
  
-+  jsonfeed = callPackage ../development/python-modules/jsonfeed { };
++  mkdocs-rss-plugin = callPackage ../development/python-modules/mkdocs-rss-plugin { };
 +
-   jsonfield = callPackage ../development/python-modules/jsonfield { };
+   mkl-service = callPackage ../development/python-modules/mkl-service { };
  
-   jsonlines = callPackage ../development/python-modules/jsonlines { };
+   ml-collections = callPackage ../development/python-modules/ml-collections { };

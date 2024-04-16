@@ -1,61 +1,134 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ayatana-indicator-keyboard: init at 24.7.0-unstable-2024-11-09
-Date: Tue, 16 Apr 2024 19:41:31 +0000
-Message-ID: <304614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ayatana-indicator-keyboard: init at 24.7.0
+Date: Tue, 16 Apr 2024 19:41:32 +0000
+Message-ID: <304614.patch.017e9cca9db6@nixpkgs.nixlore.dev>
+In-Reply-To: <304614@nixpkgs.nixlore.dev>
+References: <304614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304614/commits/017e9cca9db6193348848367c29185f85302bee2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-WIP
-
-##### Greeter:
-- Indicator not synced to actual keymap used by Lomiri (presumably, indicator only shows a generic keyboard icon)
-- Has all the keymaps configured via `services.xserver.xkb.layout`, because it parses `/etc/X11/xorg.conf.d/00-keyboard.conf`
-- Attempts to shell out to `setxkbmap -layout ... -variant ...` to set keymap on switch, not sure if that works for Wayland?
-
-##### Session:
-- Indicator not synced to actual keymap used by Lomiri (stuck at English, even if keybind to change Lomiri keymap is pressed)
-- Only has English, presumably because it checks the GSetting `org.gnome.desktop.input-sources` for the keymaps that are in use
-- Haven't tried to add a different keymap via settings app, Lomiri is painful to navigate in our VM setup
-
-This might need some stronger patching to be useful.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/ayatana-indicators.nix            |  1 +
+ .../ay/ayatana-indicator-keyboard/package.nix | 96 +++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304614
-base-commit: 99a6ba429978bbabbc3072bb4457dc6d343f0ff5
+diff --git a/nixos/tests/ayatana-indicators.nix b/nixos/tests/ayatana-indicators.nix
+index 12223e52a0c5..dc8b8a378622 100644
+--- a/nixos/tests/ayatana-indicators.nix
++++ b/nixos/tests/ayatana-indicators.nix
+@@ -36,6 +36,7 @@ in
+             ayatana-indicator-bluetooth
+             ayatana-indicator-datetime
+             ayatana-indicator-display
++            ayatana-indicator-keyboard
+             ayatana-indicator-messages
+             ayatana-indicator-power
+             ayatana-indicator-session
+diff --git a/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix b/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
+new file mode 100644
+index 000000000000..557afcecdb68
+--- /dev/null
++++ b/pkgs/by-name/ay/ayatana-indicator-keyboard/package.nix
+@@ -0,0 +1,96 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  nixosTests,
++  accountsservice,
++  cmake,
++  glib,
++  intltool,
++  libayatana-common,
++  libX11,
++  libxkbcommon,
++  libxklavier,
++  lomiri,
++  pkg-config,
++  systemd,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ayatana-indicator-keyboard";
++  version = "24.7.0";
++
++  src = fetchFromGitHub {
++    owner = "AyatanaIndicators";
++    repo = "ayatana-indicator-keyboard";
++    rev = finalAttrs.version;
++    hash = "sha256-W7AvSU2k1vCz6drnm7MDTUNC1irljXjgnFsprYxKAg0=";
++  };
++
++  postPatch = ''
++    substituteInPlace data/CMakeLists.txt \
++      --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
++      --replace-fail 'XDG_AUTOSTART_DIR "/etc' 'XDG_AUTOSTART_DIR "''${CMAKE_INSTALL_FULL_SYSCONFDIR}'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    intltool
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    accountsservice
++    lomiri.cmake-extras
++    glib
++    libayatana-common
++    libX11
++    libxkbcommon
++    libxklavier
++    systemd
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "GSETTINGS_COMPILE" true)
++  ];
++
++  # dlopens different libraries for DE-specific behaviour
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "$out/lib"
++    )
++  '';
++
++  passthru = {
++    ayatana-indicators = {
++      ayatana-indicator-keyboard = [
++        "ayatana"
++        "lomiri"
++      ];
++    };
++    tests.vm = nixosTests.ayatana-indicators;
++    updateScript = gitUpdater { };
++  };
++
++  meta = {
++    description = "Ayatana Indicator Keyboard Applet";
++    longDescription = ''
++      A keyboard indicator, which should show as an
++      icon in the top panel of indicator-aware desktop environments.
++
++      It can be used to switch key layouts or languages, and helps the user
++      identifying which layouts are currently in use.
++    '';
++    homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-keyboard";
++    changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-keyboard/blob/${finalAttrs.version}/ChangeLog";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ OPNA2608 ];
++    platforms = lib.platforms.linux;
++  };
++})

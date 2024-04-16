@@ -1,15 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
-Date: Tue, 16 Apr 2024 07:10:41 +0000
-Message-ID: <298641.c2058389322@nixpkgs.nixlore.dev>
-In-Reply-To: <298641@nixpkgs.nixlore.dev>
-References: <298641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpdevil 1.11.1 -> plattenalbum 2.0.1
+Date: Tue, 16 Apr 2024 10:53:23 +0000
+Message-ID: <298658.rc1567151731@nixpkgs.nixlore.dev>
+In-Reply-To: <298658.patch.dd535df3aab6@nixpkgs.nixlore.dev>
+References: <298658@nixpkgs.nixlore.dev> <298658.patch.dd535df3aab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2058389322
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298658#discussion_r1567151731
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be working well for me, I'd say the only blocker is the use without cloud, which needs the web interface not to open v2?
+> diff --git a/pkgs/by-name/pl/plattenalbum/package.nix b/pkgs/by-name/pl/plattenalbum/package.nix
+> @@ -1,33 +1,57 @@
+> [...]
+> +    gdk-pixbuf
+> +    glib
+> +    libnotify
+>    ];
+>  
+>    propagatedBuildInputs = with python3Packages; [
+> -    beautifulsoup4 distutils-extra mpd2 notify-py pygobject3 requests
+> +    beautifulsoup4
+
+`beautifulsoup4` is not used by plattenalbum anymore. The program runs fine without it and I did not find any references to it in the source code.
+
+Please remove the dependency on `beautifulsoup4`

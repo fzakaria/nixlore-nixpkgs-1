@@ -1,15 +1,21 @@
-From: "ziasquinn" <ziasquinn@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue: Installing Lightworks creates no entry in the apps menu.
-Date: Sun, 14 Apr 2024 16:04:53 +0000
-Message-ID: <281676.c2054107698@nixpkgs.nixlore.dev>
-In-Reply-To: <281676@nixpkgs.nixlore.dev>
-References: <281676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fixup-yarn-lock: split out from prefetch-yarn-deps
+Date: Tue, 16 Apr 2024 18:21:39 +0000
+Message-ID: <281902.r2004334111@nixpkgs.nixlore.dev>
+In-Reply-To: <281902@nixpkgs.nixlore.dev>
+References: <281902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281676#issuecomment-2054107698
-X-GitHub-Login: ziasquinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281902#pullrequestreview-2004334111
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here. Plasma6, rebooting, relogging doesn't fix it
+Approved.
+
+Ideally common.js and yarn-lockfile.js could come from a common derivation, but I don't have the spoons to properly review this right and having it is strictly still better than not due to the mentioned closure issues
+
+So I'll approve this. If you've ensured no build regressions or recent introductions of fixup-yarn-lock usage since last rebase that would need updating, then feel free to send this
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

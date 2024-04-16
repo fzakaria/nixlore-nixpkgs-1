@@ -1,21 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wordpress: 6.5 -> 6.5.2
-Date: Tue, 16 Apr 2024 22:20:03 +0000
-Message-ID: <304519.c2060008202@nixpkgs.nixlore.dev>
-In-Reply-To: <304519@nixpkgs.nixlore.dev>
-References: <304519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openai: 1.17.0 -> 1.20.0
+Date: Tue, 16 Apr 2024 22:21:22 +0000
+Message-ID: <304363.merged.1713306082@nixpkgs.nixlore.dev>
+In-Reply-To: <304363@nixpkgs.nixlore.dev>
+References: <304363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304519#issuecomment-2060008202
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304363
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304519` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- wordpress (wordpress6_5)
-- wordpress6_3
-- wordpress6_4
+Merged into master as 288907e083dbbaf7792a40333117304a581fe7fa.

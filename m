@@ -1,32 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "meirisoda" <meirisoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib2geom: remove overrideLibcxx
-Date: Tue, 16 Apr 2024 23:51:46 +0000
-Message-ID: <304661.patch.0906ab17c50d@nixpkgs.nixlore.dev>
-In-Reply-To: <304661@nixpkgs.nixlore.dev>
-References: <304661@nixpkgs.nixlore.dev>
+Subject: kitty 0.34.0 causing segfault on Hyprland (unstable)
+Date: Tue, 16 Apr 2024 23:53:28 +0000
+Message-ID: <304662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304661/commits/0906ab17c50d5654b805540d002796ad9dbcc226
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304662
+X-GitHub-Login: meirisoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-overrideLibcxx is no longer necessary since libcxxabi was merged into libcxx earlier this year.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+After updating my system, launching kitty results in:
+` [1]    4976 segmentation fault (core dumped)  kitty`
+Updated to kitty 0.34.0 #304261 
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8b06297b285..18d7ed5bebe0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21899,7 +21899,7 @@ with pkgs;
-   lerc = callPackage ../development/libraries/lerc { };
- 
-   lib2geom = callPackage ../development/libraries/lib2geom {
--    stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_13.stdenv else stdenv;
-+    stdenv = if stdenv.cc.isClang then llvmPackages_13.stdenv else stdenv;
-   };
- 
-   lib3ds = callPackage ../development/libraries/lib3ds { };
+Also mentioned in PR above:
+> This seems to be segfaulting on Hyprland for me. I don't know if I should open a bug report for this or not.
+
+_Originally posted by @YaroKasear in https://github.com/NixOS/nixpkgs/issues/304261#issuecomment-2059652880_
+            
+**_Edit:_
+I am using nixpkgs's Hyprland, which is v0.38.1**
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Be on unstable branch. 
+2. Update packages/flake.  
+3. Launch kitty. 
+
+### Expected behavior
+kitty should launch. 
+
+### Notify maintainers
+@tex 
+@rvolosatovs 
+@Luflosi 
+@adamcstephens 
+@kashw2
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - host os: `Linux 6.8.6, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304662

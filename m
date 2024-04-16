@@ -1,39 +1,34 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: update dotnet 6/7/8 with april 2024 updates
-Date: Tue, 16 Apr 2024 12:55:51 +0000
-Message-ID: <304385.c2059027643@nixpkgs.nixlore.dev>
-In-Reply-To: <304385@nixpkgs.nixlore.dev>
-References: <304385@nixpkgs.nixlore.dev>
+Subject: Package request: cuberite
+Date: Tue, 16 Apr 2024 12:56:51 +0000
+Message-ID: <304546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304385#issuecomment-2059027643
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304546
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh nice! You didn't, the method I was going for was just doing -p:TargetFramework=net8.0 since it'll run with the .NET 8 runtime there's no need to build the other TFMs.
+**Project description**
 
-This seems like a good change for another PR if you can make it work.
+A lightweight, fast and extensible game server for Minecraft
 
-> I was having issues with running fetch-deps as it causes a native exception and the restore just dies without doing anything.
+I tried packaging it but I cannot figure out build errors, what I got so far: https://fars.ee/VMt5
 
-Strange.  I had no problem running `$(nix-build -A garnet.fetch-deps)`.  `fetch-deps` isn't run in a pure environment, so maybe it's something system specific?
+**Metadata**
 
-I had it in mind to look into changing what it currently does:
+* homepage URL: https://github.com/cuberite/cuberite
+* source URL: https://github.com/cuberite/cuberite
+* license: asl20
+* platforms: Windows, Unix, Android
 
-```
-      writeShellScript "fetch-${pname}-deps" ''
-        set -euo pipefail
+---
 
-        export PATH="${lib.makeBinPath [ coreutils runtimeShellPackage dotnet-sdk (nuget-to-nix.override { inherit dotnet-sdk; }) ]}"
-```
+Add a :+1: [reaction] to [issues you find important].
 
-to something more like the VMR:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-```
-in writeScript "update-dotnet-vmr.sh" ''
-  #! ${nix}/bin/nix-shell
-  #! nix-shell -i ${runtimeShell} --pure ${drv}
-  set -euo pipefail
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304546

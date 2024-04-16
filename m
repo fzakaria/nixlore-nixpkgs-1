@@ -1,78 +1,49 @@
-From: "chermnyx" <chermnyx@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma 6 packages do not handle webp or avif image formats
-Date: Tue, 16 Apr 2024 11:12:45 +0000
-Message-ID: <304523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc965: init at 9.6.5
+Date: Tue, 16 Apr 2024 11:13:07 +0000
+Message-ID: <304524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304523
-X-GitHub-Login: chermnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304524
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+https://www.haskell.org/ghc/blog/20240416-ghc-9.6.5-released.html
 
-Multiple Plasma 6 packages cannot use webp or avif images
+## Description of changes
 
-So far I've found the following problems:
-- Dolphin does not show previews for webp images
-- Cannot use a webp or avif image as a wallpaper
-- Spectacle offers an option to save image as a webp image or avif image; but selecting this options results in error in Spectacle 
+## Things done
 
-Probably there are other packages affected by the same issue
-
-The problem is similar to https://github.com/NixOS/nixpkgs/issues/292375
-
-### Expected behavior
-Plasma 6 apps should handle supported image formats other than .jpg and .png
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/27727194/c7d7a447-4a45-4fc3-81bb-83a50e7e7e5a)
-
-
-### Notify maintainers
-
-@k900
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.4-zen1, NixOS, 24.05 (Uakari), 24.05.20240412.cfd6b5f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/yy5l09gfsagkv8rswblknmsjc2gyr20d-source`
-```
-
-nixpkgs from `flakes.lock`: 
-```json
-"nixpkgs": {
-  "locked": {
-    "lastModified": 1712963716,
-    "narHash": "sha256-WKm9CvgCldeIVvRz87iOMi8CFVB1apJlkUT4GGvA0iM=",
-    "owner": "nixos",
-    "repo": "nixpkgs",
-    "rev": "cfd6b5fc90b15709b780a5a1619695a88505a176",
-    "type": "github"
-  },
-  "original": {
-    "owner": "nixos",
-    "ref": "nixos-unstable",
-    "repo": "nixpkgs",
-    "type": "github"
-  }
-},
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304523
+GitHub: https://github.com/NixOS/nixpkgs/pull/304524
+base-commit: 4a04be9a3cb62d6e6f70d08b34a04b7890ba2084

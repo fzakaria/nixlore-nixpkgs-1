@@ -1,15 +1,27 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Littlenavmap
-Date: Tue, 16 Apr 2024 16:57:45 +0000
-Message-ID: <303912.c2059538899@nixpkgs.nixlore.dev>
-In-Reply-To: <303912@nixpkgs.nixlore.dev>
-References: <303912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] handheld-daemon: 1.1.0 -> 2.6.4
+Date: Tue, 16 Apr 2024 16:59:55 +0000
+Message-ID: <303846.rc1567690342@nixpkgs.nixlore.dev>
+In-Reply-To: <303846.patch.d9b487ae609a@nixpkgs.nixlore.dev>
+References: <303846@nixpkgs.nixlore.dev> <303846.patch.d9b487ae609a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#issuecomment-2059538899
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303846#discussion_r1567690342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-uhh… there's a bunch of non-executable stuff in `$out/bin` which shouldn't be there. is the program exprecting these files in the same directory and subdirectories?
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -26,17 +26,22 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +    # is borrowed from the `hid` derivation.
+>      hidapi=${ hidapi }/lib/
+>      test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
+>      sed -i -e "s|libhidapi|$hidapi/libhidapi|" src/hhd/controller/lib/hid.py
+> +
+> +    # The generated udev rules point to /bin/chmod, which does not exist in NixOS
+> +    chmod=${ toybox }/bin/chmod
+> +    sed -i -e "s|/bin/chmod|$chmod|" src/hhd/controller/lib/hide.py
+
+Use `substituteInPlace` if possible.

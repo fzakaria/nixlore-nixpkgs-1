@@ -1,42 +1,26 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] floorp: 11.11.2 -> 11.12.0
-Date: Tue, 16 Apr 2024 09:32:58 +0000
-Message-ID: <304503.patch.5dd39c58c70b@nixpkgs.nixlore.dev>
-In-Reply-To: <304503@nixpkgs.nixlore.dev>
-References: <304503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.validate-email: refactor, python312Packages.toggl-cli: 2.4.3 -> 2.4.4
+Date: Tue, 16 Apr 2024 09:34:09 +0000
+Message-ID: <304499.c2058659726@nixpkgs.nixlore.dev>
+In-Reply-To: <304499@nixpkgs.nixlore.dev>
+References: <304499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304503/commits/5dd39c58c70b5efc4bdd9bede9e91a9b86bd7764
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304499#issuecomment-2058659726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit a75d3b45744c085229dfdbe5cefdf5f94f133688)
----
- pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 304499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index e862f15b126e..9bbbe1faadf6 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -7,7 +7,7 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.11.2";
-+  packageVersion = "11.12.0";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
-@@ -20,7 +20,7 @@
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-a9f4+t2w8aOOLNaKkr+FuY0ENa/Nkukg9pvJTiUMfWk=";
-+    hash = "sha256-9mJW8VFYClQ3D8/nPtlCVaVULvEICS+RQhz1dLujn6Q=";
-   };
- 
-   extraConfigureFlags = [
+  8 packages built:
+
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.validate-email
+- python311Packages.validate-email.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python312Packages.validate-email
+- python312Packages.validate-email.dist

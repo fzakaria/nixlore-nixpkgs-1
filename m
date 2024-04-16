@@ -1,49 +1,62 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "Scott Zhu Reeves" <327943+star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove star-szr
-Date: Tue, 16 Apr 2024 18:59:26 +0000
-Message-ID: <304606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove star-szr
+Date: Tue, 16 Apr 2024 18:59:27 +0000
+Message-ID: <304606.patch.49716578cc6c@nixpkgs.nixlore.dev>
+In-Reply-To: <304606@nixpkgs.nixlore.dev>
+References: <304606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304606/commits/49716578cc6c546048a945d9af168a48d28975df
 X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I might be back some day, but I currently don't have NixOS or Nixpkgs installed anywhere that I am using day-to-day and won't be able to keep maintaining these packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                   | 6 ------
+ pkgs/applications/virtualization/ddev/default.nix | 2 +-
+ pkgs/shells/carapace/default.nix                  | 2 +-
+ 3 files changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304606
-base-commit: 608072151ba6978a86f0ea69d21c4f43d0c78ba4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8297754124c4..66f9c5734074 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19037,12 +19037,6 @@
+     githubId = 2798728;
+     name = "Filip Czaplicki";
+   };
+-  star-szr = {
+-    email = "nixpkgs@szr.fastmail.com";
+-    github = "star-szr";
+-    githubId = 327943;
+-    name = "Scott Zhu Reeves";
+-  };
+   starzation = {
+     email = "nixpkgs@starzation.net";
+     github = "starzation";
+diff --git a/pkgs/applications/virtualization/ddev/default.nix b/pkgs/applications/virtualization/ddev/default.nix
+index cf4a13dee031..fdfafda6acff 100644
+--- a/pkgs/applications/virtualization/ddev/default.nix
++++ b/pkgs/applications/virtualization/ddev/default.nix
+@@ -38,6 +38,6 @@ buildGoModule rec {
+     license = licenses.asl20;
+     platforms = platforms.unix;
+     mainProgram = "ddev";
+-    maintainers = with maintainers; [ star-szr ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
+index 0e462149e67a..813e7b49f9bd 100644
+--- a/pkgs/shells/carapace/default.nix
++++ b/pkgs/shells/carapace/default.nix
+@@ -32,7 +32,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Multi-shell multi-command argument completer";
+     homepage = "https://rsteube.github.io/carapace-bin/";
+-    maintainers = with maintainers; [ star-szr ];
++    maintainers = with maintainers; [ ];
+     license = licenses.mit;
+     mainProgram = "carapace";
+   };

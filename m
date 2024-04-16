@@ -1,167 +1,51 @@
-From: "nawordar" <nawordar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `fetchCargoTarball` fails with MITM proxy
-Date: Tue, 16 Apr 2024 08:21:13 +0000
-Message-ID: <304483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 3.2.60 -> 3.2.66
+Date: Tue, 16 Apr 2024 08:23:06 +0000
+Message-ID: <304484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304483
-X-GitHub-Login: nawordar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304484
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am trying to use poetry2nix with Ruff 0.2.2 (last version supported on `master`) and `fetchCargoTarball` fails with this error message:
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.60...3.2.66
 
-Error message
-```
-$ nix build
-error: builder for '/nix/store/ka5nw3sp8kjaqbg803jm8a3l9ss7jq9a-ruff-0.2.2-cargo-deps-vendor.tar.gz.drv' failed with exit code 101;
-       last 25 log lines:
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       >     Updating crates.io index
-       > error: failed to sync
-       >
-       > Caused by:
-       >   failed to load pkg lockfile
-       >
-       > Caused by:
-       >   failed to get `anyhow` as a dependency of package `ruff v0.2.2 (/build/source/crates/ruff)`
-       >
-       > Caused by:
-       >   failed to query replaced source registry `crates-io`
-       >
-       > Caused by:
-       >   download of config.json failed
-       >
-       > Caused by:
-       >   failed to download from `https://index.crates.io/config.json`
-       >
-       > Caused by:
-       >   [60] SSL peer certificate or SSH remote key was not OK (SSL certificate problem: unable to get local issuer certificate)
-       For full logs, run 'nix-store -l /nix/store/ka5nw3sp8kjaqbg803jm8a3l9ss7jq9a-ruff-0.2.2-cargo-deps-vendor.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/786i3yx267181f8sg39wagvdp7ans5g9-python3.11-ruff-0.2.2.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1yb22hm4kpjgb4xi914jg9m2cc2a3ih1-python3.11-mre-0.1.0.drv' failed to build
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up a MITM proxy and trust the certificate in the system
-2. Copy the following files somewhere
-3. Run `nix build`
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.66
 
-flake.nix
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-    poetry2nix = {
-      url = "github:nix-community/poetry2nix";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+## Description of changes
 
-  outputs = {
-    self,
-    nixpkgs,
-    flake-utils,
-    poetry2nix,
-  }:
-    flake-utils.lib.eachDefaultSystem (system: let
-      pkgs = import nixpkgs {inherit system;};
-      myPoetry2nix = poetry2nix.lib.mkPoetry2Nix {inherit pkgs;};
-    in {
-      packages.default = myPoetry2nix.mkPoetryApplication {
-        projectDir = ./.;
-      };
-    });
-}
-```
-pyproject.toml
-```toml
-[tool.poetry]
-name = "mre"
-version = "0.1.0"
-description = "Minimum Reproducible Example"
-authors = []
+## Things done
 
-[tool.poetry.dependencies]
-python = "^3.11"
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[tool.poetry.group.dev.dependencies]
-ruff = "0.2.2"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
-```
-poetry.lock
-```toml
-# This file is automatically @generated by Poetry 1.8.2 and should not be changed by hand.
-
-[[package]]
-name = "ruff"
-version = "0.2.2"
-description = "An extremely fast Python linter and code formatter, written in Rust."
-optional = false
-python-versions = ">=3.7"
-files = [
-    {file = "ruff-0.2.2-py3-none-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:0a9efb032855ffb3c21f6405751d5e147b0c6b631e3ca3f6b20f917572b97eb6"},
-    {file = "ruff-0.2.2-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:d450b7fbff85913f866a5384d8912710936e2b96da74541c82c1b458472ddb39"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ecd46e3106850a5c26aee114e562c329f9a1fbe9e4821b008c4404f64ff9ce73"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:5e22676a5b875bd72acd3d11d5fa9075d3a5f53b877fe7b4793e4673499318ba"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:1695700d1e25a99d28f7a1636d85bafcc5030bba9d0578c0781ba1790dbcf51c"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_ppc64.manylinux2014_ppc64.whl", hash = "sha256:b0c232af3d0bd8f521806223723456ffebf8e323bd1e4e82b0befb20ba18388e"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:f63d96494eeec2fc70d909393bcd76c69f35334cdbd9e20d089fb3f0640216ca"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:6a61ea0ff048e06de273b2e45bd72629f470f5da8f71daf09fe481278b175001"},
-    {file = "ruff-0.2.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5e1439c8f407e4f356470e54cdecdca1bd5439a0673792dbe34a2b0a551a2fe3"},
-    {file = "ruff-0.2.2-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:940de32dc8853eba0f67f7198b3e79bc6ba95c2edbfdfac2144c8235114d6726"},
-    {file = "ruff-0.2.2-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:0c126da55c38dd917621552ab430213bdb3273bb10ddb67bc4b761989210eb6e"},
-    {file = "ruff-0.2.2-py3-none-musllinux_1_2_i686.whl", hash = "sha256:3b65494f7e4bed2e74110dac1f0d17dc8e1f42faaa784e7c58a98e335ec83d7e"},
-    {file = "ruff-0.2.2-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:1ec49be4fe6ddac0503833f3ed8930528e26d1e60ad35c2446da372d16651ce9"},
-    {file = "ruff-0.2.2-py3-none-win32.whl", hash = "sha256:d920499b576f6c68295bc04e7b17b6544d9d05f196bb3aac4358792ef6f34325"},
-    {file = "ruff-0.2.2-py3-none-win_amd64.whl", hash = "sha256:cc9a91ae137d687f43a44c900e5d95e9617cb37d4c989e462980ba27039d239d"},
-    {file = "ruff-0.2.2-py3-none-win_arm64.whl", hash = "sha256:c9d15fc41e6054bfc7200478720570078f0b41c9ae4f010bcc16bd6f4d1aacdd"},
-    {file = "ruff-0.2.2.tar.gz", hash = "sha256:e62ed7f36b3068a30ba39193a14274cd706bc486fad521276458022f7bccb31d"},
-]
-
-[metadata]
-lock-version = "2.0"
-python-versions = "^3.11"
-content-hash = "a71d5fc0356d9d321240a105bf2b86148d633f7f0f352f370c3ef686fb28b2c8"
-```
-### Expected behavior
-Project gets built.
-
-### Additional context
-This is similar to #89526, but the error message is slightly different. Moreover, I am using Nix on Manjaro, not NixOS, so I think it is a different issue. I tried setting all of the environment variables mentioned by reporter of the previous ticket, but it didn't help.
-
-### Notify maintainers
-
-@figsoda @zowoq
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.84-1-MANJARO, Manjaro Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/home/cezdro/.nix-defexpr/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304483
+GitHub: https://github.com/NixOS/nixpkgs/pull/304484
+base-commit: d4d0ea65ee86e57237db1a2252b880d4ae62e6a1

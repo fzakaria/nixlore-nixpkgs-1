@@ -1,46 +1,19 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.1.0 -> 18.2.0
-Date: Tue, 16 Apr 2024 05:42:29 +0000
-Message-ID: <304292.c2058271765@nixpkgs.nixlore.dev>
-In-Reply-To: <304292@nixpkgs.nixlore.dev>
-References: <304292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: add coreutils, gnugrep in wrapper for some scripts of firejail
+Date: Tue, 16 Apr 2024 05:44:28 +0000
+Message-ID: <304254.r2002621924@nixpkgs.nixlore.dev>
+In-Reply-To: <304254@nixpkgs.nixlore.dev>
+References: <304254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304292#issuecomment-2058271765
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304254#pullrequestreview-2002621924
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this release fixes some annoying breaking change with nu shell I put this overlay in my flake setup until this is is live and it works great.
-Just in case anybody else wants to use this, here you go:
-```nix
-    atuin = prev.atuin.overrideAttrs (oldAttrs: rec {
-      version = "18.2.0";
-      
-      src = prev.fetchFromGitHub {
-        owner = "atuinsh";
-        repo = "atuin";
-        rev = "v${version}";
-        hash = "sha256-TTQ2XLqng7TMLnRsLDb/50yyHYuMSPZJ4H+7CEFWQQ0=";
-      };
+Approved.
 
-      cargoDeps = oldAttrs.cargoDeps.overrideAttrs (prev.lib.const {
-        name = "atuin-${version}-vendor.tar.gz";
-        inherit src;
-        outputHash = "sha256-KMH19Op7uyb3Z/cjT6bdmO+JEp1o2n6rWRNYmn1+0hE=";
-      });
+Changes looks good, built libreoffice-fresh and it starts as expected.
 
-      checkFlags = [
-        # tries to make a network access
-        "--skip=registration"
-        # No such file or directory (os error 2)
-        "--skip=sync"
-        # PermissionDenied (Operation not permitted)
-        "--skip=change_password"
-        "--skip=multi_user_test"
-        # Tries to touch files
-        "--skip=build_aliases"
-      ];
-    });
-```
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

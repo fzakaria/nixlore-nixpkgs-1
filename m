@@ -1,36 +1,23 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eigenpy: clean & fix hash
-Date: Tue, 16 Apr 2024 20:07:27 +0000
-Message-ID: <304607.c2059841789@nixpkgs.nixlore.dev>
-In-Reply-To: <304607@nixpkgs.nixlore.dev>
-References: <304607@nixpkgs.nixlore.dev>
+Subject: Re: PPSSPP - Consider not using system ffmpeg (USE_SYSTEM_FFMPEG = false)
+Date: Tue, 16 Apr 2024 20:07:45 +0000
+Message-ID: <304616.c2059842256@nixpkgs.nixlore.dev>
+In-Reply-To: <304616@nixpkgs.nixlore.dev>
+References: <304616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304607#issuecomment-2059841789
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304616#issuecomment-2059842256
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304607` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+By default we prefer to use system libraries, in order to avoid duplication and increase "cache hits" from Hydra.
 
-  18 packages built:
+Further, I particularly subscribe to some recommendations from Gentoo team:
 
-- python311Packages.crocoddyl
-- python311Packages.eigenpy
-- python311Packages.eigenpy.dev
-- python311Packages.eigenpy.doc
-- python311Packages.example-robot-data
-- python311Packages.hpp-fcl
-- python311Packages.hpp-fcl.dev
-- python311Packages.hpp-fcl.doc
-- python311Packages.pinocchio
-- python312Packages.crocoddyl
-- python312Packages.eigenpy
-- python312Packages.eigenpy.dev
-- python312Packages.eigenpy.doc
-- python312Packages.example-robot-data
-- python312Packages.hpp-fcl
-- python312Packages.hpp-fcl.dev
-- python312Packages.hpp-fcl.doc
-- python312Packages.pinocchio
+https://blogs.gentoo.org/mgorny/2021/02/19/the-modern-packagers-security-nightmare/
+
+https://wiki.gentoo.org/wiki/Why_not_bundle_dependencies
+
+Nonetheless I will verify this issue tomorrow or asap

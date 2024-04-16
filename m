@@ -1,27 +1,15 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusb: add doc output
-Date: Tue, 16 Apr 2024 10:48:51 +0000
-Message-ID: <304403.rc1567145732@nixpkgs.nixlore.dev>
-In-Reply-To: <304403.rc1567141281@nixpkgs.nixlore.dev>
-References: <304403@nixpkgs.nixlore.dev> <304403.rc1567141281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.libquotient: 0.8.1.2 -> 0.8.2
+Date: Tue, 16 Apr 2024 10:50:19 +0000
+Message-ID: <304418.merged.1713264619@nixpkgs.nixlore.dev>
+In-Reply-To: <304418@nixpkgs.nixlore.dev>
+References: <304418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304403#discussion_r1567145732
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304418
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -24,9 +26,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  outputs = [ "out" "dev" ];
-> +  outputs = [ "out" "dev" ] ++ lib.optionals withDocs [ "doc" ];
->  
-> -  nativeBuildInputs = [ pkg-config autoreconfHook ];
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoreconfHook
-> +  ] ++ lib.optional withDocs doxygen;
-
-Whoops, sorry for missing this one; fixed!
+Merged into master as b5e2b8e8c54c5ea69d9f0c87a5244d665ae38969.

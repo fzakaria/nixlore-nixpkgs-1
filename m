@@ -1,49 +1,56 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akkoma: make options work for 23.11 state
-Date: Tue, 16 Apr 2024 13:30:07 +0000
-Message-ID: <304556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akkoma: make options work for 23.11 state
+Date: Tue, 16 Apr 2024 13:30:08 +0000
+Message-ID: <304556.patch.dce7d5c321f1@nixpkgs.nixlore.dev>
+In-Reply-To: <304556@nixpkgs.nixlore.dev>
+References: <304556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304556/commits/dce7d5c321f1bc624b6264e38e6ab0e492181c62
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See #304547
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
+(cherry picked from commit 8a1dbedde5d596103cf7929b7286a2ba3535d8ea)
 ---
+ nixos/modules/services/web-apps/akkoma.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304556
-base-commit: 69be1d097dd9a8422cfc4e89811304fb40f22626
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+index b2b2c53f2fce..6cc93194961c 100644
+--- a/nixos/modules/services/web-apps/akkoma.nix
++++ b/nixos/modules/services/web-apps/akkoma.nix
+@@ -777,6 +777,11 @@ in {
+                     default = if lib.versionOlder config.system.stateVersion "24.05"
+                               then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}/media/"
+                               else null;
++                    defaultText = literalExpression ''
++                      if lib.versionOlder config.system.stateVersion "24.05"
++                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}/media/"
++                      else null;
++                    '';
+                     description = mdDoc ''
+                       Base path which uploads will be stored at.
+                       Whilst this can just be set to a subdirectory of the main domain, it is now recommended to use a different subdomain.
+@@ -809,6 +814,7 @@ in {
+                 enabled = mkOption {
+                     type = types.bool;
+                     default = false;
++                    defaultText = literalExpression "false";
+                     description = mdDoc ''
+                       Whether to enable proxying of remote media through the instance's proxy.
+                     '';
+@@ -818,6 +824,11 @@ in {
+                     default = if lib.versionOlder config.system.stateVersion "24.05"
+                               then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}/media/"
+                               else null;
++                    defaultText = literalExpression ''
++                      if lib.versionOlder config.system.stateVersion "24.05"
++                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}/media/"
++                      else null;
++                    '';
+                     description = mdDoc ''
+                       Base path for the media proxy.
+                       Whilst this can just be set to a subdirectory of the main domain, it is now recommended to use a different subdomain.

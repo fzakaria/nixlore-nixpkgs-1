@@ -1,77 +1,43 @@
-From: "Simon Struck" <simon@simonscode.org>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aphorme: init at 0.1.19
-Date: Tue, 16 Apr 2024 18:37:48 +0000
-Message-ID: <304603.patch.b81e02613c57@nixpkgs.nixlore.dev>
-In-Reply-To: <304603@nixpkgs.nixlore.dev>
-References: <304603@nixpkgs.nixlore.dev>
+Subject: Documentation for akkoma fails to build, failing the entire NixOS system
+Date: Tue, 16 Apr 2024 18:39:23 +0000
+Message-ID: <304604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304603/commits/b81e02613c57c2edd91065ae14f1786597bb76aa
-X-GitHub-Login: AnyTimeTraveler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304604
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aphorme/package.nix | 52 +++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ap/aphorme/package.nix
+### Describe the bug
+On NixOS 23.11 (rev 69be1d097dd9a8422cfc4e89811304fb40f22626), documentation fails to evaluate available options for Akkoma, failing the build.
 
-diff --git a/pkgs/by-name/ap/aphorme/package.nix b/pkgs/by-name/ap/aphorme/package.nix
-new file mode 100644
-index 000000000000..b46dceef6506
---- /dev/null
-+++ b/pkgs/by-name/ap/aphorme/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, wayland
-+, libxkbcommon
-+, libGL
-+, stdenv
-+, testers
-+, aphorme
-+, autoPatchelfHook
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "aphorme";
-+  version = "0.1.19";
-+
-+  src = fetchFromGitHub {
-+    owner = "Iaphetes";
-+    repo = "aphorme_launcher";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-p1ZIMMDyQWVzoeyHb3sbeV6XQwbIDoQwJU8ynI8hGUI=";
-+  };
-+
-+  cargoHash = "sha256-aFoy5KTapx+5aIzvDwMfjxZQ6WKQtvX3h7rNX4LBeN8=";
-+
-+  # No tests exist
-+  doCheck = false;
-+
-+  buildInputs = [ stdenv.cc.cc.lib ];
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  runtimeDependencies = [
-+    wayland
-+    libGL
-+    libxkbcommon
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = aphorme;
-+    command = "aphorme --version";
-+    version = "aphorme ${version}";
-+  };
-+
-+  meta = {
-+    description = "A program launcher for window managers, written in Rust";
-+    mainProgram = "aphorme";
-+    homepage = "https://github.com/Iaphetes/aphorme_launcher";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ anytimetraveler ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix repl`
+2. `:lf github:nixos/nixpkgs/69be1d097dd9a8422cfc4e89811304fb40f22626`
+3. `nixos = lib.nixosSystem { system = builtins.currentSystem; modules = [ ({ config, pkgs, lib, ... }: { fileSystems."/" = { device = "/dev/sda1"; fsType = "btrfs"; }; boot.loader.grub.device = "/dev/sda"; }) ]; }`
+4. `:b nixos.config.system.build.toplevel`
+
+### Expected behavior
+System should build.
+
+### Screenshots
+n/a
+
+### Additional context
+It's a bit strange to see this on the stable branch. Perhaps a botched backport? A bisection would be nice to do. Rev 73844014f48f8f968f98366b33bbdcf693d6d407 doesn't seem to exhibit this problem, so it's a nice starting point for a bisection.
+
+### Notify maintainers
+Akkoma maintainers: @illdefined @tcmal
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304604

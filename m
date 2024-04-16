@@ -1,48 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.validate-email: refactor, python312Packages.toggl-cli: 2.4.3 -> 2.4.4
-Date: Tue, 16 Apr 2024 09:15:51 +0000
-Message-ID: <304499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.validate-email: refactor
+Date: Tue, 16 Apr 2024 09:15:52 +0000
+Message-ID: <304499.patch.faaddd164167@nixpkgs.nixlore.dev>
+In-Reply-To: <304499@nixpkgs.nixlore.dev>
+References: <304499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304499/commits/faaddd164167bf2ab2dd9a8ebe872657d5ac13ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/255180742)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/validate-email/default.nix | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304499
-base-commit: eaa25eab0a8b15abc339dab6ca3fd2ce82242837
+diff --git a/pkgs/development/python-modules/validate-email/default.nix b/pkgs/development/python-modules/validate-email/default.nix
+index 1c8e8d3c384a..8975ab1984cc 100644
+--- a/pkgs/development/python-modules/validate-email/default.nix
++++ b/pkgs/development/python-modules/validate-email/default.nix
+@@ -1,23 +1,38 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "validate-email";
+   version = "1.3";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "validate_email";
+-    sha256 = "1bxffaf5yz2cph8ki55vdvdypbwkvn2xr1firlcy62vqbzf1jivq";
++    hash = "sha256-eEcZ3F94C+MZzdGF3IXdk6/r2267lDgRvEx8X5xyrq8=";
+   };
+ 
++  build-system = [
++    setuptools
++  ];
++
+   # No tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "validate_email"
++  ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/syrusakbary/validate_email";
+     description = "Verify if an email address is valid and really exists";
++    homepage = "https://github.com/syrusakbary/validate_email";
+     license = licenses.lgpl3Plus;
+-    maintainers = [ maintainers.mmahut ];
++    maintainers = with maintainers; [ mmahut ];
+   };
+ }

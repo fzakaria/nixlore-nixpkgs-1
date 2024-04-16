@@ -1,17 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable OPENSSL_NO_VENDOR by default for rustPlatform (or in-tree rust packages?)
-Date: Tue, 16 Apr 2024 14:57:54 +0000
-Message-ID: <303975.c2059301009@nixpkgs.nixlore.dev>
-In-Reply-To: <303975@nixpkgs.nixlore.dev>
-References: <303975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Littlenavmap
+Date: Tue, 16 Apr 2024 15:23:16 +0000
+Message-ID: <303912.rc1567552787@nixpkgs.nixlore.dev>
+In-Reply-To: <303912.patch.dcd4ee4bf968@nixpkgs.nixlore.dev>
+References: <303912@nixpkgs.nixlore.dev> <303912.patch.dcd4ee4bf968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303975#issuecomment-2059301009
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#discussion_r1567552787
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sfackler/rust-openssl/blob/83b3186f5f0c82c28339c2b235b3bb4e5d324b7b/openssl-sys/build/main.rs#L50-L54
+> diff --git a/pkgs/by-name/li/littlenavmap/package.nix b/pkgs/by-name/li/littlenavmap/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://albar965.github.io/index.html";
+> +    description = "A free open source flight planner, navigation tool, moving map, airport search and airport information system";
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ nayala];
 
-https://docs.rs/openssl/latest/openssl/#manual
+```suggestion
+    maintainers = with maintainers; [ nayala ];
+```

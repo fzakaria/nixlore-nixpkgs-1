@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Wed, 17 Apr 2024 17:50:41 +0000
-Message-ID: <304480.rc1569239185@nixpkgs.nixlore.dev>
-In-Reply-To: <304480.rc1569208369@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev> <304480.rc1569208369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libwebp: 1.3.2 -> 1.4.0
+Date: Wed, 17 Apr 2024 17:50:51 +0000
+Message-ID: <304280.merged.1713376251@nixpkgs.nixlore.dev>
+In-Reply-To: <304280@nixpkgs.nixlore.dev>
+References: <304280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1569239185
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304280
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
-> +    "-X=main.date=1970-01-01T00:00:00Z"
-> +  ];
-> +
-> +  doCheck = false;
-
-It is normally not needed, until you see check failures you will know what to do...
+Merged into staging as ac22f215ac4916aa880802017182a8bbb9d3585b.

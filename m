@@ -1,41 +1,51 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: `system.autoUpgrade` Git signature verification.
-Date: Wed, 17 Apr 2024 10:40:48 +0000
-Message-ID: <304764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.orjson: 3.9.15 -> 3.10.1
+Date: Wed, 17 Apr 2024 10:58:33 +0000
+Message-ID: <304765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304764
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304765
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS is already committed to using Git, and signature (GPG/PGP/SSH) verification is one of the features of Git. Simplest case: when an attacker gets access to the repository, he can push malicious changes to all the hosts that have autoupgrade enabled.
+Diff: https://github.com/ijl/orjson/compare/refs/tags/3.9.15...3.10.1
 
-Currently `system.autoUpgrade` does not implement signature verification option. Right now I use a simple custom systemd service that performs checks before switching:
-```nix
-pushd /tmp
-rm -rf ./nixos
-${lib.getExe pkgs.git} clone --depth=1 --single-branch --branch=main ${const.url} ./nixos
-pushd ./nixos
-${lib.getExe pkgs.git} verify-commit HEAD || { # <- Verification happens here.
-	echo "Verification failed."
-	exit 1
-};
-${lib.getExe pkgs.gnumake} switch
-```
-In the example above I already have a git configured system-wide to use my public key for verification. As a possibility, new option should allow specifying and checking public key instead of relying on system-wide configuration.
+Changelog: https://github.com/ijl/orjson/blob/3.10.1/CHANGELOG.md
 
-This allows to block any unsigned automatic changes to the hosts. In the worst case of losing the key it is still possible to access the host by other means to run a switch manually.
+## Description of changes
 
-Feel free to ask me any questions.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304764
+GitHub: https://github.com/NixOS/nixpkgs/pull/304765
+base-commit: d9d11ed1d2f98d3159238871c08cff07987b9424

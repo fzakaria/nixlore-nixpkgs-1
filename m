@@ -1,27 +1,19 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "dltompki" <dltompki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sarif-tools: init at 2.0.0
-Date: Mon, 15 Apr 2024 21:29:25 +0000
-Message-ID: <283208.rc1566460340@nixpkgs.nixlore.dev>
-In-Reply-To: <283208.rc1564950010@nixpkgs.nixlore.dev>
-References: <283208@nixpkgs.nixlore.dev> <283208.rc1564950010@nixpkgs.nixlore.dev>
+Subject: Re: SDDM does not accept password
+Date: Wed, 17 Apr 2024 05:33:48 +0000
+Message-ID: <283135.c2060387364@nixpkgs.nixlore.dev>
+In-Reply-To: <283135@nixpkgs.nixlore.dev>
+References: <283135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283208#discussion_r1566460340
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283135#issuecomment-2060387364
+X-GitHub-Login: dltompki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sarif-tools/default.nix b/pkgs/development/python-modules/sarif-tools/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A set of command line tools and Python library for working with SARIF files";
-> +    homepage = "https://github.com/microsoft/sarif-tools";
-> +    changelog = "https://github.com/microsoft/sarif-tools/releases/tag/v${version}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ puzzlewolf ];
-> +    platforms = platforms.all;
+As you may guess by the above commit, I am also having this problem. 
 
-Ah, right. I didn't see the note in the [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function).
+Note that setting `services.displayManager.sddm.wayland.enable = false` did not solve the problem.
+
+Also note that I recently had to downgrade my sddm theme to qt5, otherwise only the default theme would load. Could this be related? https://github.com/dylantompkins/nixos-flake/commit/988f688b1f323463279b8859106aef6420a1f6b0

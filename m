@@ -1,51 +1,32 @@
-From: "crayor1" <crayor1@users.noreply.github.com>
+From: "crayor1" <126188437+crayor1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: fix a typo in option-declarations.section.md
-Date: Wed, 17 Apr 2024 07:04:50 +0000
-Message-ID: <304733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix option-declarations.section.md
+Date: Wed, 17 Apr 2024 07:04:51 +0000
+Message-ID: <304733.patch.a8c9725db52b@nixpkgs.nixlore.dev>
+In-Reply-To: <304733@nixpkgs.nixlore.dev>
+References: <304733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304733/commits/a8c9725db52b154f1178b993839fd531bd20d17e
 X-GitHub-Login: crayor1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix a typo
-
-## Description of changes
-
-Fix grammar
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/development/option-declarations.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304733
-base-commit: 75b5594c0e66c0f99c854fb2e27fb595049066ec
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+index 325f4d11cb08..ee4540d0cf6f 100644
+--- a/nixos/doc/manual/development/option-declarations.section.md
++++ b/nixos/doc/manual/development/option-declarations.section.md
+@@ -173,7 +173,7 @@ lib.mkOption {
+ 
+ ## Extensible Option Types {#sec-option-declarations-eot}
+ 
+-Extensible option types is a feature that allow to extend certain types
++Extensible option types is a feature that allows to extend certain types
+ declaration through multiple module files. This feature only work with a
+ restricted set of types, namely `enum` and `submodules` and any composed
+ forms of them.

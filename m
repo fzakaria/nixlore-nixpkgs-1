@@ -1,15 +1,22 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pdfpc
-Date: Wed, 17 Apr 2024 19:59:32 +0000
-Message-ID: <304729.c2062116196@nixpkgs.nixlore.dev>
-In-Reply-To: <304729@nixpkgs.nixlore.dev>
-References: <304729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jenkinsapi: support new pytest
+Date: Wed, 17 Apr 2024 20:07:25 +0000
+Message-ID: <304651.rc1569458541@nixpkgs.nixlore.dev>
+In-Reply-To: <304651.rc1568009071@nixpkgs.nixlore.dev>
+References: <304651@nixpkgs.nixlore.dev> <304651.rc1568009071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304729#issuecomment-2062116196
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304651#discussion_r1569458541
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put together a fix. See #304885 and https://github.com/pdfpc/pdfpc/pull/716.
+> diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
+> @@ -29,6 +34,7 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [
+>      pytz
+>      requests
+> +    setuptools
+
+of course, i forgot about pkg_resources! I have a stale pr (#257527) which in effect primarily deals with that

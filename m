@@ -1,57 +1,116 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] firefoxpwa: fix libEGL detection
-Date: Wed, 17 Apr 2024 13:16:14 +0000
-Message-ID: <304785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] firefoxpwa: apply nixfmt, sort lists
+Date: Wed, 17 Apr 2024 13:16:15 +0000
+Message-ID: <304785.patch.1bcf9527353a@nixpkgs.nixlore.dev>
+In-Reply-To: <304785@nixpkgs.nixlore.dev>
+References: <304785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304785/commits/1bcf9527353a701312f86b22b6a3e3022f1abd5c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes libEGL detection, ensuring hardware acceleration.
-
-Previously:
-```
-[GFX1-]: glxtest: libEGL missing
-[GFX1-]: glxtest: EGL test failed
-[GFX1-]: No GPUs detected via PCI
-```
-Also added myself as a maintainer, and applied formatting. I'm willing to remove the formatting if requested.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/firefoxpwa/package.nix | 69 ++++++++++++++++++--------
+ 1 file changed, 47 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304785
-base-commit: a46ad3766ff7a2cbc3a43ff051ba256478d19019
+diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
+index 971d5ac16fde..1329b4171014 100644
+--- a/pkgs/by-name/fi/firefoxpwa/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa/package.nix
+@@ -1,22 +1,25 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, makeWrapper
+-, pkg-config
+-, installShellFiles
+-, firefox-unwrapped
+-, openssl
+-, stdenv
+-, udev
+-, libva
+-, mesa
+-, libnotify
+-, xorg
+-, cups
+-, pciutils
+-, libcanberra-gtk3
+-, extraLibs ? [ ]
+-, nixosTests
++{
++  extraLibs ? [ ],
++
++  lib,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  rustPlatform,
++
++  cups,
++  firefox-unwrapped,
++  libcanberra-gtk3,
++  libnotify,
++  libva,
++  mesa,
++  nixosTests,
++  openssl,
++  pciutils,
++  pkg-config,
++  stdenv,
++  udev,
++  xorg,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -47,7 +50,11 @@ rustPlatform.buildRustPackage rec {
+     sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${version}\';' userchrome/profile/chrome/pwa/chrome.jsm
+   '';
+ 
+-  nativeBuildInputs = [ makeWrapper pkg-config installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++    pkg-config
++  ];
+   buildInputs = [ openssl ];
+ 
+   FFPWA_EXECUTABLES = ""; # .desktop entries generated without any store path references
+@@ -55,7 +62,22 @@ rustPlatform.buildRustPackage rec {
+   completions = "target/${stdenv.targetPlatform.config}/release/completions";
+ 
+   gtk_modules = map (x: x + x.gtkModule) [ libcanberra-gtk3 ];
+-  libs = let libs = lib.optionals stdenv.isLinux [ udev libva mesa libnotify xorg.libXScrnSaver cups pciutils ] ++ gtk_modules ++ extraLibs; in lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
++  libs =
++    let
++      libs =
++        lib.optionals stdenv.isLinux [
++          cups
++          libnotify
++          libva
++          mesa
++          pciutils
++          udev
++          xorg.libXScrnSaver
++        ]
++        ++ gtk_modules
++        ++ extraLibs;
++    in
++    lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
+ 
+   postInstall = ''
+     # Runtime
+@@ -127,7 +149,10 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${version}";
+     license = licenses.mpl20;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ camillemndn pasqui23 ];
++    maintainers = with maintainers; [
++      camillemndn
++      pasqui23
++    ];
+     mainProgram = "firefoxpwa";
+   };
+ }

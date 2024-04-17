@@ -1,66 +1,50 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars: Add earthfile
-Date: Wed, 17 Apr 2024 19:25:43 +0000
-Message-ID: <304876.patch.fd74d0d49ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <304876@nixpkgs.nixlore.dev>
-References: <304876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.39-5 -> 2.39-31
+Date: Wed, 17 Apr 2024 19:27:51 +0000
+Message-ID: <304877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304876/commits/fd74d0d49ac082ffba5c733bbc9d3fea3abd2a7f
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304877
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
- .../tree-sitter/grammars/tree-sitter-earthfile.json  | 12 ++++++++++++
- .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-earthfile.json
+## Description of changes
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 53c06662793c..97e825bfe390 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -18,6 +18,7 @@
-   tree-sitter-devicetree = lib.importJSON ./tree-sitter-devicetree.json;
-   tree-sitter-dockerfile = lib.importJSON ./tree-sitter-dockerfile.json;
-   tree-sitter-dot = lib.importJSON ./tree-sitter-dot.json;
-+  tree-sitter-earthfile = lib.importJSON ./tree-sitter-earthfile.json;
-   tree-sitter-eex = lib.importJSON ./tree-sitter-eex.json;
-   tree-sitter-elisp = lib.importJSON ./tree-sitter-elisp.json;
-   tree-sitter-elixir = lib.importJSON ./tree-sitter-elixir.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-earthfile.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-earthfile.json
-new file mode 100644
-index 000000000000..10a75441a466
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-earthfile.json
-@@ -0,0 +1,12 @@
-+{
-+  "url": "https://github.com/glehmann/tree-sitter-earthfile",
-+  "rev": "9badbe4b107647672f627e7d6bddc8a0b61d1f50",
-+  "date": "2024-04-17T16:28:53+02:00",
-+  "path": "/nix/store/n7jprqmy1r5xgr0bl5d7rsz4xi10m9rf-tree-sitter-earthfile",
-+  "sha256": "0yslldcxpmi2hdgja1ygz3grsaj2jj52xm1dqdwlv296ahx5wqkh",
-+  "hash": "sha256-cGJeOlQmiU15wy3ULoqUQiqd3/jPByVfgyLW21mjVHs=",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index c4d64cbd25aa..d2c0eb7b0b6f 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -421,6 +421,10 @@ let
-       orga = "mtoohey31";
-       repo = "tree-sitter-koka";
-     };
-+    "tree-sitter-earthfile" = {
-+      orga = "glehmann";
-+      repo = "tree-sitter-earthfile";
-+    };
-   };
- 
-   allGrammars =
+Fixes GLIBC-SA-2024-0004 (CVE-2024-2961).
+https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2024-0004;h=23a8115d63218b5e8985ecdfcc471632e347b225;hb=refs/heads/master
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304877
+base-commit: d94833deff1700f6cde7a366464abee650cb25c0

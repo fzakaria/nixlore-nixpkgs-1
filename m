@@ -1,85 +1,49 @@
-From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] labelle: init at 1.1.0
-Date: Wed, 17 Apr 2024 09:32:30 +0000
-Message-ID: <304756.patch.6e1ec9985c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] microsoft-edge: 123.0.2420.81 -> 123.0.2420.97
+Date: Wed, 17 Apr 2024 09:32:31 +0000
+Message-ID: <304756.patch.ec78b73f6902@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/6e1ec9985c6ecbf9ce0ee60b6fc48596b3576c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/ec78b73f6902899a91c57edfbc8ac1ac2ba800c6
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/labelle/package.nix | 60 +++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/la/labelle/package.nix
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/la/labelle/package.nix b/pkgs/by-name/la/labelle/package.nix
-new file mode 100644
-index 000000000000..39d4a1f76a6b
---- /dev/null
-+++ b/pkgs/by-name/la/labelle/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  qt6,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "labelle";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "labelle-org";
-+    repo = "labelle";
-+    rev = "v${version}";
-+    hash = "sha256-JnV5A3/toTCHCEb0dygouR9MZfk2kdmsKVscwYI2y/Y=";
-+  };
-+
-+  postPatch = ''
-+    sed -i 's/hatch-vcs >=0.3.0,<0.4/hatch-vcs >=0.3.0/' pyproject.toml
-+  '';
-+
-+  buildInputs = [ qt6.qtwayland ];
-+
-+  nativeBuildInputs = [
-+    qt6.wrapQtAppsHook
-+    python3Packages.hatchling
-+    python3Packages.hatch-vcs
-+    copyDesktopItems
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    darkdetect
-+    pillow
-+    platformdirs
-+    pyqrcode
-+    pyqt6
-+    python-barcode
-+    pyusb
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "labelle GUI";
-+      exec = "labelle-gui";
-+      desktopName = "labelle GUI";
-+    })
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/labelle-org/labelle/releases/tag/${src.rev}";
-+    description = "Print labels with LabelManager PnP from Dymo";
-+    homepage = "https://github.com/labelle-org/labelle";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fabianrig ];
-+    mainProgram = "labelle";
-+  };
-+}
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index 263169fff80a..b898cd823b35 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "124.0.2478.19";
++    version = "124.0.2478.39";
+     revision = "1";
+-    hash = "sha256-+CanF7AadFQJj3t8OnZyoxPG2f2KO2e+EVBofKG3slg=";
++    hash = "sha256-0KQU/JS6hlv2SLMB8RKyITUiodByBUstrhcwIefn3Yw=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "125.0.2492.1";
++    version = "125.0.2518.0";
+     revision = "1";
+-    hash = "sha256-S6DfXJfxR8FsHyRtCcvUialaVYP/1rPivjRVSm9XAtg=";
++    hash = "sha256-q4TVpO0SxSSLMv/NtmJIOzClT2WqUss2qfE5vgj4O7E=";
+   };
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "123.0.2420.81";
++    version = "123.0.2420.97";
+     revision = "1";
+-    hash = "sha256-3c4DHs0p2YDW17nzCXB+O6PR9wTMb9h98EvN11imvsM=";
++    hash = "sha256-q7Pcbi0JQr/wvKIrgueD9f2Z6v1DMoD2bcRJKGqDYjs=";
+   };
+ }

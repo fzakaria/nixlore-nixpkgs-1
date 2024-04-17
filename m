@@ -1,47 +1,134 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: make buildNpmPackage git dep lockfile fixup fail gracefully when no lockfile exists and git deps forced
-Date: Wed, 17 Apr 2024 19:48:02 +0000
-Message-ID: <304883.patch.64d9a7bcd97f@nixpkgs.nixlore.dev>
-In-Reply-To: <304883@nixpkgs.nixlore.dev>
-References: <304883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.67 -> 550.76
+Date: Wed, 17 Apr 2024 19:51:29 +0000
+Message-ID: <304821.c2062100752@nixpkgs.nixlore.dev>
+In-Reply-To: <304821@nixpkgs.nixlore.dev>
+References: <304821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304883/commits/64d9a7bcd97f9bf904cbcc64c61079e786ec69c1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304821#issuecomment-2062100752
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some git dependencies with install scripts might genuinely have no
-declared dependencies of their own and thus theoretically should be able
-to build without a lockfile. Making the lockfile fixup fail gracefully
-instead of fatally when `forceGitDeps = true` is on allows those
-packages to work.
+Result of `nixpkgs-review pr 304821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit eab60c5c817fe550adbdadf5f4d6d9b34818b9b2)
----
- .../web/nodejs/node-npm-build-npm-package-logic.patch         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  10 packages failed to build:
 
-diff --git a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
-index a9ac6b0589ef..a24ab07a3d80 100644
---- a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
-+++ b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
-@@ -49,7 +49,7 @@ index 1fa8b1f96..a026bb50d 100644
- +      if (process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
- +        const spawn = require('@npmcli/promise-spawn')
- +
--+        const npmWithNixFlags = (args, cmd) => spawn('bash', ['-c', 'npm ' + args + ` $npm${cmd}Flags "$\{npm${cmd}FlagsArray[@]}" $npmFlags "$\{npmFlagsArray[@]}"`], { cwd: dir, env: { ...process.env, _PACOTE_NO_PREPARE_: noPrepare.join('\n') } }, { message: `\`npm ${args}\` failed` })
-++        const npmWithNixFlags = (args, cmd) => spawn('bash', ['-c', 'npm ' + args + ` $npm${cmd}Flags "$\{npm${cmd}FlagsArray[@]}" $npmFlags "$\{npmFlagsArray[@]}" || [ -n "$forceGitDeps" ]`], { cwd: dir, env: { ...process.env, _PACOTE_NO_PREPARE_: noPrepare.join('\n') } }, { message: `\`npm ${args}\` failed` })
- +        const patchShebangs = () => spawn('bash', ['-c', 'source $stdenv/setup; patchShebangs node_modules'], { cwd: dir })
- +
- +        // the DirFetcher will do its own preparation to run the prepare scripts
-@@ -57,7 +57,7 @@ index 1fa8b1f96..a026bb50d 100644
- +        //
- +        // We ignore this.npmConfig to maintain an environment that's as close
- +        // to the rest of the build as possible.
--+        return spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json'], { cwd: dir })
-++        return spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json || [ -n "$forceGitDeps" ]'], { cwd: dir })
- +        .then(() => npmWithNixFlags('ci --ignore-scripts', 'Install'))
- +        .then(patchShebangs)
- +        .then(() => npmWithNixFlags('rebuild', 'Rebuild'))
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
+
+  103 packages built:
+
+- bottles
+- bottles-unwrapped
+- gl-gsync-demo
+- gwe
+- heroic
+- libvibrant
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxKernel.packages.linux_4_19.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11
+- linuxKernel.packages.linux_6_6.nvidia_x11.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_6_8.nvidia_x11
+- linuxKernel.packages.linux_6_8.nvidia_x11.bin
+- linuxKernel.packages.linux_6_8.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_8.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_8.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- mangohud
+- mangohud.doc
+- mangohud.man
+- monitor
+- nvfancontrol
+- psensor
+- tuxclocker
+- tuxclocker-nvidia-plugin
+- tuxclocker-plugins-with-unfree
+- vibrantlinux
+- xpraWithNvenc
+- xpraWithNvenc.dist

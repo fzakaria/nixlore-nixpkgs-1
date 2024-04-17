@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-pandoc: init at 0.5.0
-Date: Wed, 17 Apr 2024 18:54:09 +0000
-Message-ID: <292105.r2006906523@nixpkgs.nixlore.dev>
-In-Reply-To: <292105@nixpkgs.nixlore.dev>
-References: <292105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
+Date: Wed, 17 Apr 2024 19:27:28 +0000
+Message-ID: <292472.r2006968375@nixpkgs.nixlore.dev>
+In-Reply-To: <292472@nixpkgs.nixlore.dev>
+References: <292472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292105#pullrequestreview-2006906523
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#pullrequestreview-2006968375
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Diff looks good to me! I see there is an open review comment about end-to-end DNS checks, but that can probably be done later in a follow-up so this PR can go ahead and get merged
+
+I'll merge it when ofborg is green
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

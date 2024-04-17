@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.influxdb-client: 1.41.0 -> 1.42.0
-Date: Wed, 17 Apr 2024 16:51:40 +0000
-Message-ID: <304839.patch.39f864ddfb0b@nixpkgs.nixlore.dev>
-In-Reply-To: <304839@nixpkgs.nixlore.dev>
-References: <304839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-23.11] Kernel updates for 2024-04-17
+Date: Wed, 17 Apr 2024 16:51:42 +0000
+Message-ID: <304840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304839/commits/39f864ddfb0b07d86b6d8423c6336bfa4c8e708e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/influxdb-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #304826.
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index d95aa2b2323a..b2480e4684b7 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.41.0";
-+  version = "1.42.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wrgbc8sMISJvXxefGl2PBsJ3d308BXVH7wYIeaFmdZ8=";
-+    hash = "sha256-PY0GpwO1OG4DKutMR3MF9HtTJbLFRCWypeoqVoiRD4o=";
-   };
- 
-   propagatedBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304840
+base-commit: 2a2ccc0c974d3bdb590597b77f35c454bbfa8a6a

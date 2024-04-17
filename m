@@ -1,17 +1,20 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make `npm`/`yarn` hooks not depend on `nix`
-Date: Wed, 17 Apr 2024 14:15:57 +0000
-Message-ID: <304779.c2061369721@nixpkgs.nixlore.dev>
-In-Reply-To: <304779@nixpkgs.nixlore.dev>
-References: <304779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] telegram-desktop: 4.16.7 -> 4.16.8
+Date: Wed, 17 Apr 2024 14:17:35 +0000
+Message-ID: <304797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304779#issuecomment-2061369721
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304797
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that's true, I missed that. For prefetch-npm-deps, we should make an unwrapped derivation and just split executables and do different wrapping for fixup and such I guess? But ugh...
+Bot-based backport to `release-23.11`, triggered by a label in #304657.
 
-I'll try to work on this over the next few days if I have time, but I'm very time-limited
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304797
+base-commit: 8bc628c7d96aa5cf767bad443091f39aed0cbad0

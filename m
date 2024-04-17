@@ -1,49 +1,57 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "LeixB" <abone9999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpris-notifier: init at 0.1.7
-Date: Wed, 17 Apr 2024 21:40:33 +0000
-Message-ID: <304901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpris-notifier: init at 0.1.7
+Date: Wed, 17 Apr 2024 21:40:34 +0000
+Message-ID: <304901.patch.89f6f01a7ee3@nixpkgs.nixlore.dev>
+In-Reply-To: <304901@nixpkgs.nixlore.dev>
+References: <304901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304901/commits/89f6f01a7ee351783f2a597e9d04e0ed19b5f678
 X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/l1na-forever/mpris-notifier
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mp/mpris-notifier/package.nix | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpris-notifier/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304901
-base-commit: 4ebca4f72e149f48527f50e2d0c266206b84851e
+diff --git a/pkgs/by-name/mp/mpris-notifier/package.nix b/pkgs/by-name/mp/mpris-notifier/package.nix
+new file mode 100644
+index 000000000000..43f455a37b18
+--- /dev/null
++++ b/pkgs/by-name/mp/mpris-notifier/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mpris-notifier";
++  version = "0.1.7";
++
++  src = fetchFromGitHub {
++    owner = "l1na-forever";
++    repo = "mpris-notifier";
++    rev = "v${version}";
++    hash = "sha256-B1nfVsn95oe2FlHFjb9O4tfL/EqsZZ4JGF0mbJcCg2Y=";
++  };
++
++  cargoHash = "sha256-8WzG712/soPgooyR35L8aFIRfPC2MvV3vCcPbkTgoF0=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  meta = with lib; {
++    description = "Dependency-light, highly-customizable, XDG desktop notification generator for MPRIS status changes";
++    homepage = "https://github.com/l1na-forever/mpris-notifier";
++    license = licenses.mit;
++    maintainers = with maintainers; [ leixb ];
++    mainProgram = "mpris-notifier";
++  };
++}

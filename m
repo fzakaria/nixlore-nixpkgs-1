@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.lsassy: 3.1.9 -> 3.1.10
-Date: Wed, 17 Apr 2024 16:48:35 +0000
-Message-ID: <304838.patch.9d2806509b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.lsassy: format with nixfmt
+Date: Wed, 17 Apr 2024 16:48:36 +0000
+Message-ID: <304838.patch.3a1b73777752@nixpkgs.nixlore.dev>
 In-Reply-To: <304838@nixpkgs.nixlore.dev>
 References: <304838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304838/commits/9d2806509b08f0cbd85989b6d2c441c80f0508d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304838/commits/3a1b737777524df383b42b050e9ecef05e6aad08
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lsassy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/lsassy/default.nix         | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
-index 9ab583acbeeb..533a9ac835d9 100644
+index 533a9ac835d9..a36a70f11bbd 100644
 --- a/pkgs/development/python-modules/lsassy/default.nix
 +++ b/pkgs/development/python-modules/lsassy/default.nix
-@@ -12,7 +12,7 @@
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, impacket
+-, netaddr
+-, poetry-core
+-, pypykatz
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, rich
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  impacket,
++  netaddr,
++  poetry-core,
++  pypykatz,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  rich,
+ }:
  
  buildPythonPackage rec {
-   pname = "lsassy";
--  version = "3.1.9";
-+  version = "3.1.10";
-   pyproject = true;
+@@ -30,13 +31,9 @@ buildPythonPackage rec {
+     "rich"
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Hackndo";
-     repo = "lsassy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VGLSVv/+UpgeSTHoOTjEfQSAYfXA3bAI+yKjcKBI1Z4=";
-+    hash = "sha256-Eqparqj1O0gK0MvR4BBkGVNji2WXEnMsdWvKiR6XHFk=";
-   };
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
-   pythonRelaxDeps = [
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     impacket
+@@ -48,9 +45,7 @@ buildPythonPackage rec {
+   # Tests require an active domain controller
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "lsassy"
+-  ];
++  pythonImportsCheck = [ "lsassy" ];
+ 
+   meta = with lib; {
+     description = "Python module to extract data from Local Security Authority Subsystem Service (LSASS)";

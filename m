@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodi: make overrideAttrs and withPackages composable
-Date: Wed, 17 Apr 2024 19:40:04 +0000
-Message-ID: <304097.r2006988614@nixpkgs.nixlore.dev>
-In-Reply-To: <304097@nixpkgs.nixlore.dev>
-References: <304097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: init at 1.38.0-48670
+Date: Wed, 17 Apr 2024 19:42:25 +0000
+Message-ID: <304337.rc1569416695@nixpkgs.nixlore.dev>
+In-Reply-To: <304337.rc1566962163@nixpkgs.nixlore.dev>
+References: <304337@nixpkgs.nixlore.dev> <304337.rc1566962163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304097#pullrequestreview-2006988614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304337#discussion_r1569416695
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+> +    hash = "sha256-6LJEIkr1NA8HHxbLWtd/OTlPPErh05UTjVhjuZVcmTg=";
+> +  };
+> +
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +  dontFixup = true;
 
-looks alright to me
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeswitch: 0.8.1 -> 0.9.0
-Date: Wed, 17 Apr 2024 14:48:03 +0000
-Message-ID: <304025.merged.1713365283@nixpkgs.nixlore.dev>
-In-Reply-To: <304025@nixpkgs.nixlore.dev>
-References: <304025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipman: 1.6.2 -> 1.6.3
+Date: Wed, 17 Apr 2024 15:18:49 +0000
+Message-ID: <303747.r2006347600@nixpkgs.nixlore.dev>
+In-Reply-To: <303747@nixpkgs.nixlore.dev>
+References: <303747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304025
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303747#pullrequestreview-2006347600
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 514b4f60b0ca87edb2a6fad44bcca230827b84d7.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

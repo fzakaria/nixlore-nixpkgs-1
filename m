@@ -1,12 +1,12 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.jenkinsapi: support new pytest
-Date: Wed, 17 Apr 2024 17:28:50 +0000
-Message-ID: <304651.rc1569208283@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 17:33:35 +0000
+Message-ID: <304651.rc1569214857@nixpkgs.nixlore.dev>
 In-Reply-To: <304651.rc1568009071@nixpkgs.nixlore.dev>
 References: <304651@nixpkgs.nixlore.dev> <304651.rc1568009071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304651#discussion_r1569208283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304651#discussion_r1569214857
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      requests
 > +    setuptools
 
-I added `setuptools` back to `propagatedBuildInputs`.
+I also added more to `pythonImportsCheck` to exercise the modules that rely on this.

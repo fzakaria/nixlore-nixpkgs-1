@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ovn: 23.09.1 -> 24.03.1, ovn-lts: 22.03.5 -> 22.03.7
-Date: Wed, 17 Apr 2024 13:48:17 +0000
-Message-ID: <294417.c2061307506@nixpkgs.nixlore.dev>
-In-Reply-To: <294417@nixpkgs.nixlore.dev>
-References: <294417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wike: 2.1.0 -> 3.0.0
+Date: Wed, 17 Apr 2024 15:25:37 +0000
+Message-ID: <294407.merged.1713367537@nixpkgs.nixlore.dev>
+In-Reply-To: <294407@nixpkgs.nixlore.dev>
+References: <294407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294417#issuecomment-2061307506
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294407
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, checks out!
+Merged into master as e29cb575fcb7fe72611e12c8dc8a30e74da006c4.

@@ -1,34 +1,42 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] fantomas: 6.3.1 -> 6.3.4
-Date: Wed, 17 Apr 2024 09:31:35 +0000
-Message-ID: <304756.patch.13fabc794762@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] qrtool: 0.10.7 -> 0.10.8
+Date: Wed, 17 Apr 2024 09:31:36 +0000
+Message-ID: <304756.patch.38a4ac5695dc@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/13fabc794762b6fbe1df56c98861e55eb5a11dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/38a4ac5695dc0568024a81f7785fb9ddc88098c0
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fantomas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/qr/qrtool/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
-index 379d24b6dbbd..ec24db25e11b 100644
---- a/pkgs/by-name/fa/fantomas/package.nix
-+++ b/pkgs/by-name/fa/fantomas/package.nix
-@@ -2,9 +2,9 @@
+diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+index 74d0ba6cf9e8..f35e6a0ef153 100644
+--- a/pkgs/by-name/qr/qrtool/package.nix
++++ b/pkgs/by-name/qr/qrtool/package.nix
+@@ -8,16 +8,16 @@
  
- buildDotnetGlobalTool {
-   pname = "fantomas";
--  version = "6.3.1";
-+  version = "6.3.4";
+ rustPlatform.buildRustPackage rec {
+   pname = "qrtool";
+-  version = "0.10.7";
++  version = "0.10.8";
  
--  nugetSha256 = "sha256-mPuY2OwVK6dLtI+L8SIK5i7545VQ0ChhUPdQwBlvcE4=";
-+  nugetSha256 = "sha256-1aWqZynBkQoznenGoP0sbf1PcUXAbcHiWyECuv89xa0=";
+   src = fetchFromGitHub {
+     owner = "sorairolake";
+     repo = "qrtool";
+     rev = "v${version}";
+-    sha256 = "sha256-IK+ltZIiJDzD5vPbAQrQlXjAT5+hPb9layzBjXC7yl4=";
++    sha256 = "sha256-YNA8LdqkgScBAoLyWsr4JIeFcU4KfNAYByXSvaccOoU=";
+   };
  
-   meta = with lib; {
-     description = "F# source code formatter";
+-  cargoHash = "sha256-ARKlbf2C6KYain9ET3kyzElXWk8SHM5M/RPUbYqLJ6o=";
++  cargoHash = "sha256-6yQVH15oW8dCjNKwL2Gb6IQKilVYokBs2j+M4fWLm+4=";
+ 
+   nativeBuildInputs = [ asciidoctor installShellFiles ];
+ 

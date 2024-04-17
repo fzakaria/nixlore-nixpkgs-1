@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediamtx: 1.5.1 -> 1.7.0
-Date: Wed, 17 Apr 2024 10:21:23 +0000
-Message-ID: <304182.merged.1713349283@nixpkgs.nixlore.dev>
-In-Reply-To: <304182@nixpkgs.nixlore.dev>
-References: <304182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: unstable-2024-04-10 -> unstable-2024-04-16
+Date: Wed, 17 Apr 2024 10:21:40 +0000
+Message-ID: <304469.c2060926710@nixpkgs.nixlore.dev>
+In-Reply-To: <304469@nixpkgs.nixlore.dev>
+References: <304469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304182
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304469#issuecomment-2060926710
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e359fb3162c85095409071d131e08252d91a14f.
+Result of `nixpkgs-review pr 304469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ananicy-rules-cachyos

@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
-Date: Mon, 15 Apr 2024 15:27:50 +0000
-Message-ID: <270372.rc1565982909@nixpkgs.nixlore.dev>
-In-Reply-To: <270372@nixpkgs.nixlore.dev>
-References: <270372@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 05:03:58 +0000
+Message-ID: <270372.rc1568218285@nixpkgs.nixlore.dev>
+In-Reply-To: <270372.rc1565982909@nixpkgs.nixlore.dev>
+References: <270372@nixpkgs.nixlore.dev> <270372.rc1565982909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#discussion_r1565982909
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#discussion_r1568218285
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}" ];
 
-Adding `"--argv0"` to the `makeWrapper` args [_might_](https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-2057107698) help fix the nxm handler desktop entry.
+I'm not entirely sure how to use it - adding `"--argv0 $out/bin/${nexus-mods-app.meta.mainProgram}"` to `makeWrapperArgs` didn't seem to fix `~/.local/share/applications/nexusmods-app-nxm.desktop`.

@@ -1,27 +1,15 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Wed, 17 Apr 2024 18:39:06 +0000
-Message-ID: <304480.rc1569306992@nixpkgs.nixlore.dev>
-In-Reply-To: <304480.rc1569208369@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev> <304480.rc1569208369@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 18:41:33 +0000
+Message-ID: <304480.c2061974932@nixpkgs.nixlore.dev>
+In-Reply-To: <304480@nixpkgs.nixlore.dev>
+References: <304480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1569306992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#issuecomment-2061974932
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
-> +    "-X=main.date=1970-01-01T00:00:00Z"
-> +  ];
-> +
-> +  doCheck = false;
-
-Went all right...
+@Aleksanaa, you seem to be quite the night owl. 😊 It seems to be very late in your timezone! Thank you for the late-night review!

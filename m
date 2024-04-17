@@ -1,22 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "meirisoda" <meirisoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jenkinsapi: support new pytest
-Date: Wed, 17 Apr 2024 15:23:02 +0000
-Message-ID: <304651.rc1569032171@nixpkgs.nixlore.dev>
-In-Reply-To: <304651.rc1568009071@nixpkgs.nixlore.dev>
-References: <304651@nixpkgs.nixlore.dev> <304651.rc1568009071@nixpkgs.nixlore.dev>
+Subject: Re: kitty 0.34.0 causing segfault on Hyprland (unstable)
+Date: Wed, 17 Apr 2024 15:36:26 +0000
+Message-ID: <304662.c2061578928@nixpkgs.nixlore.dev>
+In-Reply-To: <304662@nixpkgs.nixlore.dev>
+References: <304662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304651#discussion_r1569032171
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304662#issuecomment-2061578928
+X-GitHub-Login: meirisoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
-> @@ -29,6 +34,7 @@ buildPythonPackage rec {
->    propagatedBuildInputs = [
->      pytz
->      requests
-> +    setuptools
-
-Good idea to check that way! I've moved `setuptools` to `nativeCheckInputs`.
+I'm having a difficult time getting the flake to work using [this](https://wiki.hyprland.org/Nix/Hyprland-on-Home-Manager/) - my Hyprland config is in home-manager, and following the instructions on the link above returns `error: The option `wayland' does not exist. Definition values:`, referencing the Hyprland flake.nix. It seems there was another person with this issue but can't seem to find a way to resolve it smoothly.

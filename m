@@ -1,23 +1,15 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Nautilus not recognizing hardware keys for SFTP.
-Date: Wed, 17 Apr 2024 13:49:52 +0000
-Message-ID: <304647.c2061311105@nixpkgs.nixlore.dev>
-In-Reply-To: <304647@nixpkgs.nixlore.dev>
-References: <304647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.37.0 -> 0.37.1
+Date: Wed, 17 Apr 2024 13:50:48 +0000
+Message-ID: <304732.merged.1713361848@nixpkgs.nixlore.dev>
+In-Reply-To: <304732@nixpkgs.nixlore.dev>
+References: <304732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304647#issuecomment-2061311105
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304732
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> have you logged out and logged in after setting it? If so have you tried `ssh-add -K`?
-
-I rebooted. Now tried again with ssh-add -K and got this:
-```
-$ ssh-add -K                                                                                                                                                                                  │$ ssh home
-Enter PIN for authenticator:                                                                                                                                                                  │root@192.168.1.2: Permission denied (publickey).
-Provider "internal" returned failure -1                                                                                                                                                       │
-Unable to load resident keys: invalid format
-```
+Merged into master as bb4b6dc4170ece3f3b1f1c5634bc80958bd3cdbd.

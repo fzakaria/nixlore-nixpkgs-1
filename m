@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glfw: 3.3.10 -> 3.4
-Date: Wed, 17 Apr 2024 20:49:53 +0000
-Message-ID: <293296.rc1569529115@nixpkgs.nixlore.dev>
-In-Reply-To: <293296.patch.d9f0c7947673@nixpkgs.nixlore.dev>
-References: <293296@nixpkgs.nixlore.dev> <293296.patch.d9f0c7947673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.docformatter: fix disable failing tests
+Date: Wed, 17 Apr 2024 22:29:09 +0000
+Message-ID: <293284.rc1569618048@nixpkgs.nixlore.dev>
+In-Reply-To: <293284.patch.3bec5c694104@nixpkgs.nixlore.dev>
+References: <293284@nixpkgs.nixlore.dev> <293284.patch.3bec5c694104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293296#discussion_r1569529115
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293284#discussion_r1569618048
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1168,6 +1168,7 @@ mapAliases ({
->    virtmanager-qt = throw "'virtmanager-qt' has been renamed to/replaced by 'virt-manager-qt'"; # Converted to throw 2023-09-10
->    vivaldi-widevine = throw "'vivaldi-widevine' has been renamed to/replaced by 'widevine-cdm'"; # Added 2023-02-25
->    vkBasalt = vkbasalt; # Added 2022-11-22
-> +  vkdt-wayland = throw "'vkdt-wayland' has been replaced by 'vkdt'"; # Added 2024-03-31
+> diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
+> @@ -51,6 +51,12 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # Added until the tests are fixed upstream
 
-we can just alias this, too.
+```suggestion
+  # temporarily disable failing pinning tests https://github.com/PyCQA/docformatter/issues/274
+```

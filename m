@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] meshlab: 2022.02 -> 2023.12
-Date: Wed, 17 Apr 2024 09:06:33 +0000
-Message-ID: <299049.rc1568491518@nixpkgs.nixlore.dev>
-In-Reply-To: <299049.patch.e71d969ca7d0@nixpkgs.nixlore.dev>
-References: <299049@nixpkgs.nixlore.dev> <299049.patch.e71d969ca7d0@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 09:10:37 +0000
+Message-ID: <299049.rc1568497366@nixpkgs.nixlore.dev>
+In-Reply-To: <299049.rc1568491518@nixpkgs.nixlore.dev>
+References: <299049@nixpkgs.nixlore.dev> <299049.rc1568491518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299049#discussion_r1568491518
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299049#discussion_r1568497366
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo "install(TARGETS structure-synth)" >> CMakeLists.txt
 > +    echo 'install(FILES ''${HEADERS} TYPE INCLUDE)' >> CMakeLists.txt
 
-Not a blocker for merging but please open a PR upstream. It would also be nice to generate a `*Config.cmake` file
+Yes, will do, thanks for the reminder

@@ -1,15 +1,19 @@
-From: "meirisoda" <meirisoda@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty 0.34.0 causing segfault on Hyprland (unstable)
-Date: Wed, 17 Apr 2024 15:36:26 +0000
-Message-ID: <304662.c2061578928@nixpkgs.nixlore.dev>
-In-Reply-To: <304662@nixpkgs.nixlore.dev>
-References: <304662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aphorme: init at 0.1.19
+Date: Wed, 17 Apr 2024 15:40:01 +0000
+Message-ID: <304603.r2006409618@nixpkgs.nixlore.dev>
+In-Reply-To: <304603@nixpkgs.nixlore.dev>
+References: <304603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304662#issuecomment-2061578928
-X-GitHub-Login: meirisoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304603#pullrequestreview-2006409618
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having a difficult time getting the flake to work using [this](https://wiki.hyprland.org/Nix/Hyprland-on-Home-Manager/) - my Hyprland config is in home-manager, and following the instructions on the link above returns `error: The option `wayland' does not exist. Definition values:`, referencing the Hyprland flake.nix. It seems there was another person with this issue but can't seem to find a way to resolve it smoothly.
+Approved.
+
+Lgtm, thanks for this! (Might use this myself, seems useful 🙂)
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

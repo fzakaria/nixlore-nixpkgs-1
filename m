@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.3.3 -> 4.4.0
-Date: Wed, 17 Apr 2024 11:12:22 +0000
-Message-ID: <304766.c2061013930@nixpkgs.nixlore.dev>
-In-Reply-To: <304766@nixpkgs.nixlore.dev>
-References: <304766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] icu: Make static linking possible
+Date: Wed, 17 Apr 2024 11:20:00 +0000
+Message-ID: <304756.c2061028448@nixpkgs.nixlore.dev>
+In-Reply-To: <304756@nixpkgs.nixlore.dev>
+References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304766#issuecomment-2061013930
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756#issuecomment-2061028448
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304766` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.apache-beam
-- python311Packages.apache-beam.dist
-
-  8 packages built:
-
-- python311Packages.aio-pika
-- python311Packages.aio-pika.dist
-- python311Packages.testcontainers
-- python311Packages.testcontainers.dist
-- python312Packages.aio-pika
-- python312Packages.aio-pika.dist
-- python312Packages.testcontainers
-- python312Packages.testcontainers.dist
+This should go into `staging` instead of `master` due to the amount of rebuilds. See this guide: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging

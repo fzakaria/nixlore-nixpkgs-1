@@ -1,50 +1,57 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make `npm`/`yarn` hooks not depend on `nix`
-Date: Wed, 17 Apr 2024 12:50:30 +0000
-Message-ID: <304779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dotnet: fix --self-contained builds
+Date: Wed, 17 Apr 2024 12:51:09 +0000
+Message-ID: <304780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304779
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304780
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might not be a bug, but there is no "packaging improvement request" issue category, AFAIK. So I am filing this as a bug.
+## Description of changes
 
-I recently noticed that I was often rebuilding electron from source, despite not overriding anything "electron-related" in my config and tracking `nixos-unstable` which should have electron already pre-built.
+Builds using `--self-contained` (but not `PublishSingleFile`) would fail with
 
-After some investigation, I was able to narrow it down to the following dependency chains:
+> Process terminated. Couldn't find a valid ICU package installed on the system. Please install libicu (or icu-libs) using your package manager and try again. Alternatively you can set the configuration flag System.Globalization.Invariant to true if you want to run with no globalization support. Please see https://aka.ms/dotnet-missing-libicu for more information.
 
-- `electron` -> `electron-unwrapped` -> `prefetch-yarn-deps` -> `nix`
-- `electron` -> `electron-unwrapped` -> `npm-config-hook` -> `prefetch-npm-deps` -> `nix`
+This was due to `singlefilehost` being patched, but not `apphost`.
 
-I am overriding `nix` in my config, so that explains the rebuild. However, it's not immediately clear to me, why do the `prefetch-*` scripts have to depend on `nix`. A cursory glance at their code suggests that they use [`nix-hash`](https://github.com/NixOS/nixpkgs/blob/2e359fb3162c85095409071d131e08252d91a14f/pkgs/build-support/node/fetch-yarn-deps/index.js#L194) and [`nix hash`](https://github.com/NixOS/nixpkgs/blob/2e359fb3162c85095409071d131e08252d91a14f/pkgs/build-support/node/fetch-npm-deps/src/main.rs#L269) to compute the NAR hash of a path. `prefetch-yarn-deps` also depends on `nix` via `nix-prefetch-git` [used here](https://github.com/NixOS/nixpkgs/blob/2e359fb3162c85095409071d131e08252d91a14f/pkgs/build-support/node/fetch-yarn-deps/index.js#L52).
+This PR also adds a test for this build configuration, and sets `LANG` in all tests, to force ICU to be loaded.
 
-Unless I am misunderstanding something, the fact that these hooks depend on `nix` means that large parts (all?) of the js/node/npm/yarn/etc ecosystem will be getting rebuilt from scratch if the user wants to override/patch their `nix` version (despite the fact that there is no actual runtime dependency on `nix`). I think, that we should consider removing this dependency on `nix` if possible.
+FYI @NixOS/dotnet
 
-1) Unless I am misreading the code, it seems to me that the code paths that call `nix` are actually only used in update scripts and during interactive use. For example, `electron` [only uses the `fixup-yarn-lock` script](https://github.com/NixOS/nixpkgs/blob/2e359fb3162c85095409071d131e08252d91a14f/pkgs/development/tools/electron/common.nix#L115C7-L115C22) from `prefetch-yarn-deps` that doesn't seem to require `nix`. Similarly, `npm-config-hook` only uses `prefetch-npm-deps` with the [`--map-cache` and `--fixup-lockfile` options](https://github.com/NixOS/nixpkgs/blob/2e359fb3162c85095409071d131e08252d91a14f/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh#L69) which also don't appear to actually use `nix`.
+## Things done
 
-    - Is it possible to split the `prefetch-*` packages so that the `fixup` logic used during builds is in a separate package that doesn't depend on `nix`?
-
-    - Alternatively, the explicit dependency on `nix` can be removed, and the scripts can instead search for the `nix` binary on `PATH` only when it is actually needed (yeah, this might be a little bit impure, but it shouldn't really matter in this case, because `nix` is only used for hash computations here).
-
-2) Even if I missed some cases where `prefetch-yarn-deps` and `prefetch-npm-deps` actually do use `nix` during the build process, it might be desirable to decouple these scripts from the full `nix` binary and instead use a standalone implementation of the required hashing algorithm (AFAIK, NAR hashing is extremely unlikely to change in the future, so we don't have to worry about future nix versions hashing things differently).
-
-### Notify maintainers
-
-electron: @yu-re-ka
-
-prefetch-npm-deps: @lilyinstarlight @winterqt
-
-prefetch-yarn-deps: **??? doesn't have any listed maintainers ???**
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304779
+GitHub: https://github.com/NixOS/nixpkgs/pull/304780
+base-commit: 3b11cc57660b6db07b13a91c9338f33035072252

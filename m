@@ -1,252 +1,46 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfsprogs: 6.6.0 -> 6.8.0
-Date: Wed, 17 Apr 2024 10:21:10 +0000
-Message-ID: <304745.c2060925792@nixpkgs.nixlore.dev>
-In-Reply-To: <304745@nixpkgs.nixlore.dev>
-References: <304745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openrazer: 3.7.0 -> 3.8.0
+Date: Wed, 17 Apr 2024 10:22:18 +0000
+Message-ID: <304648.c2060927881@nixpkgs.nixlore.dev>
+In-Reply-To: <304648@nixpkgs.nixlore.dev>
+References: <304648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304745#issuecomment-2060925792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304648#issuecomment-2060927881
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 304648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages marked as broken and skipped:
+  2 packages failed to build:
 
-- gnomeExtensions.easyScreenCast
-- mailnagWithPlugins
-- mailnagWithPlugins.dist
-- rabbitvcs
-- rabbitvcs.cli
-- rabbitvcs.dist
-- redpanda-server
-- xmonad_log_applet
+- linuxPackages_latest-libre.openrazer (linuxKernel.packages.linux_latest_libre.openrazer)
+- linuxPackages-libre.openrazer (linuxKernel.packages.linux_libre.openrazer)
 
-  19 packages failed to build:
+  23 packages built:
 
-- ceph
-- ceph-client
-- ceph-csi
-- ceph.dev
-- ceph.doc
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man
-- eos-installer
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- samba4Full
-- samba4Full.dev
-- samba4Full.man
-- valent
-
-  201 packages built:
-
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcsys
-- adapta-gtk-theme
-- airlift
-- airlift.dist
-- almanah
-- apptainer
-- apptainer-overriden-nixos
-- ayatana-indicator-datetime
-- bubblemail
-- bubblemail.dist
-- budgie.budgie-control-center
-- budgie.budgie-control-center.debug
-- calls
-- calls.devdoc
-- cantata
-- charliecloud
-- chatty
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.nemo
-- cinnamon.nemo-fileroller
-- cinnamon.nemo-python
-- cinnamon.nemo-with-extensions
-- cinnamon.nemo.dev
-- clementine
-- deepin.dde-device-formatter
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- deepin.deepin-compressor
-- deepin.deepin-music
-- deepin.udisks2-qt5
-- deepin.util-dfm
-- devcontainer
-- docker
-- docker-gc
-- docker-sbom
-- docker_25
-- docker_26
-- endeavour
-- enlightenment.enlightenment
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- exaile
-- fn-cli
-- folks
-- folks.dev
-- folks.devdoc
-- gfbgraph
-- gfbgraph.dev
-- gfbgraph.devdoc
-- gitg
-- glusterfs
-- gnome-browser-connector
-- gnome-multi-writer
-- gnome-online-accounts
-- gnome-online-accounts.debug
-- gnome-online-accounts.dev
-- gnome-online-accounts.devdoc
-- gnome-online-accounts.man
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-recipes
-- gnome.cheese
-- gnome.cheese.devdoc
-- gnome.cheese.man
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-calendar
-- gnome.gnome-contacts
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-music
-- gnome.gnome-notes
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-panel-with-modules
-- gnome.gnome-panel.dev
-- gnome.gnome-panel.man
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gvfs
-- gnome.gvfs.debug
-- gnome.nixos-gsettings-overrides
-- gnome.totem
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- grilo-plugins
-- gvfs
-- gvfs.debug
-- kdePackages.kpmcore
-- kdePackages.kpmcore.debug
-- kdePackages.kpmcore.dev
-- kdePackages.partitionmanager
-- kdePackages.partitionmanager.debug
-- kdePackages.partitionmanager.dev
-- libgdata
-- libgdata.dev
-- libgdata.installedTests
-- libsForQt5.partitionmanager
-- libxfs (libxfs.bin ,libxfs.dev ,libxfs.doc ,xfsprogs.dev)
-- libzapojit
-- libzapojit.dev
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-security-privacy
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-- lomiri.mediascanner2
-- lomiri.mediascanner2.dev
-- mate.mate-control-center
-- mate.mate-panel-with-applets
-- mate.mate-settings-daemon-wrapped
-- mate.mate-utils
-- mediawriter
-- mojave-gtk-theme
-- monitor
-- nfs-ganesha
-- nfs-ganesha.tools
-- ns-usbloader
-- nvidia-docker
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
-- pipework
-- planify
-- plasticity
-- psensor
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- singularity
-- singularity-overriden-nixos
-- spaceFM
-- stratisd
-- stratisd.initrd
-- udiskie
-- udiskie.dist
-- udisks
-- udisks.dev
-- udisks.devdoc
-- udisks.man
-- udocker
-- udocker.dist
-- usbimager
-- usermount
-- ventoy-full
-- vifm-full
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- wipefreespace
-- xfsdump
-- xfsprogs
-- xfsprogs.bin
-- xfsprogs.doc
-- xfstests
+- linuxKernel.packages.linux_4_19.openrazer
+- linuxPackages_4_19_hardened.openrazer (linuxKernel.packages.linux_4_19_hardened.openrazer)
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxPackages_5_10_hardened.openrazer (linuxKernel.packages.linux_5_10_hardened.openrazer)
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxPackages_5_15_hardened.openrazer (linuxKernel.packages.linux_5_15_hardened.openrazer)
+- linuxKernel.packages.linux_5_4.openrazer
+- linuxPackages_5_4_hardened.openrazer (linuxKernel.packages.linux_5_4_hardened.openrazer)
+- linuxKernel.packages.linux_6_1.openrazer
+- linuxPackages_6_1_hardened.openrazer (linuxKernel.packages.linux_6_1_hardened.openrazer)
+- linuxPackages.openrazer (linuxKernel.packages.linux_6_6.openrazer)
+- linuxPackages_hardened.openrazer (linuxPackages_6_6_hardened.openrazer)
+- linuxPackages_latest.openrazer (linuxKernel.packages.linux_6_8.openrazer)
+- linuxPackages_lqx.openrazer (linuxKernel.packages.linux_lqx.openrazer)
+- linuxPackages_xanmod.openrazer (linuxKernel.packages.linux_xanmod.openrazer)
+- linuxPackages_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_latest.openrazer ,linuxPackages_xanmod_stable.openrazer)
+- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
+- openrazer-daemon (python311Packages.openrazer-daemon)
+- openrazer-daemon.dist (python311Packages.openrazer-daemon.dist)
+- openrazer-daemon.man (python311Packages.openrazer-daemon.man)
+- polychromatic
+- python311Packages.openrazer
+- python311Packages.openrazer.dist

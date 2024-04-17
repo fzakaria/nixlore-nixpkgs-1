@@ -1,31 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nvmd" <nvmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Wed, 17 Apr 2024 17:28:55 +0000
-Message-ID: <304480.rc1569208369@nixpkgs.nixlore.dev>
-In-Reply-To: <304480.patch.286e12521862@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev> <304480.patch.286e12521862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kodi: make overrideAttrs and withPackages composable
+Date: Wed, 17 Apr 2024 17:33:18 +0000
+Message-ID: <304097.c2061843924@nixpkgs.nixlore.dev>
+In-Reply-To: <304097@nixpkgs.nixlore.dev>
+References: <304097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1569208369
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304097#issuecomment-2061843924
+X-GitHub-Login: nvmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
-> +    "-X=main.date=1970-01-01T00:00:00Z"
-> +  ];
-> +
-> +  doCheck = false;
-
-```suggestion
-  doCheck = false;
-```
-
-Please add explanation comment here, such as `# requiring network access`
+Even though this has nothing to do with this PR, it now rather unfortunately weakly depends on #304845, because `apache-commons-text` suddenly is no longer at the source url and ofborg's compilation checks fail.

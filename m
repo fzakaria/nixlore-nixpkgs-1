@@ -1,39 +1,58 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/deconz: delay signalling service readiness until it's actually up
-Date: Wed, 17 Apr 2024 20:32:47 +0000
-Message-ID: <304889.patch.23af0841d066@nixpkgs.nixlore.dev>
-In-Reply-To: <304889@nixpkgs.nixlore.dev>
-References: <304889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Electron updates
+Date: Wed, 17 Apr 2024 20:56:44 +0000
+Message-ID: <304890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304889/commits/23af0841d06657e6221310213e798ec2a648bf7e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304890
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes test flakiness (`nix-build -A nixosTests.deconz`).
+## Description of changes
+- https://github.com/electron/electron/releases/tag/v27.3.11
+- https://github.com/electron/electron/releases/tag/v28.3.1
+- Fixes CVE-2024-1580
+- Fixes CVE-2024-3157
+- Fixes CVE-2024-3515
+- Fixes CVE-2024-3516
+- Fixes CVE-2024-3517
 
-(cherry picked from commit e99ef7b970bc0b75d96c9659cc547ba44aca49ea)
+This is the last release of Electron 27 before reaching end-of-life.
+
+Adding Electron 30 will be done in a separate PR.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/deconz.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/services/networking/deconz.nix b/nixos/modules/services/networking/deconz.nix
-index 05b724708777..eaa7759d0407 100644
---- a/nixos/modules/services/networking/deconz.nix
-+++ b/nixos/modules/services/networking/deconz.nix
-@@ -93,6 +93,13 @@ in
-         # be garbage collected. Ensure the file gets "refreshed" on every start.
-         rm -f ${stateDir}/.local/share/dresden-elektronik/deCONZ/zcldb.txt
-       '';
-+      postStart = ''
-+        # Delay signalling service readiness until it's actually up.
-+        while ! "${lib.getExe pkgs.curl}" -sSfl -o /dev/null "http://${cfg.listenAddress}:${toString cfg.httpPort}"; do
-+            echo "Waiting for TCP port ${toString cfg.httpPort} to be open..."
-+            sleep 1
-+        done
-+      '';
-       environment = {
-         HOME = stateDir;
-         XDG_RUNTIME_DIR = "/run/${name}";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304890
+base-commit: 38142559737cbcff539fcbcdbdba5281a870469d

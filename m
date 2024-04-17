@@ -1,49 +1,63 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ligo:_1.4.0_=E2=86=92_1.6.0?=
-Date: Wed, 17 Apr 2024 04:59:07 +0000
-Message-ID: <304720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.clap: init at 0.3.0
+Date: Wed, 17 Apr 2024 04:59:08 +0000
+Message-ID: <304720.patch.de1dec500261@nixpkgs.nixlore.dev>
+In-Reply-To: <304720@nixpkgs.nixlore.dev>
+References: <304720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304720/commits/de1dec5002614f330fbea6aa32188bfb779bf7b4
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This unlocks the update of a few OCaml packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/clap/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/clap/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304720
-base-commit: 2948912cdede361087742c672ff921cd80ac9ec2
+diff --git a/pkgs/development/ocaml-modules/clap/default.nix b/pkgs/development/ocaml-modules/clap/default.nix
+new file mode 100644
+index 000000000000..83d420c80f33
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/clap/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, fetchFromGitHub
++, buildDunePackage
++}:
++
++buildDunePackage rec {
++  pname = "clap";
++  version = "0.3.0";
++
++  minimalOCamlVersion = "4.07";
++
++  src = fetchFromGitHub {
++    owner = "rbardou";
++    repo = pname;
++    rev = version;
++    hash = "sha256-IEol27AVYs55ntvNprBxOk3/EsBKAdPkF3Td3w9qOJg=";
++  };
++
++  meta = {
++    description = "Command-Line Argument Parsing, imperative style with a consumption mechanism";
++    license = lib.licenses.mit;
++  };
++}
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 2403b1d57300..1c85a7d42712 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -192,6 +192,8 @@ let
+ 
+     cil = callPackage ../development/ocaml-modules/cil { };
+ 
++    clap = callPackage ../development/ocaml-modules/clap { };
++
+     class_group_vdf = callPackage ../development/ocaml-modules/class_group_vdf { };
+ 
+     cmarkit = callPackage ../development/ocaml-modules/cmarkit { };

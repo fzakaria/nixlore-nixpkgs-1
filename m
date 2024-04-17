@@ -1,17 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyclonedx-cli: init at 0.25.0; sbom-utility: init at 0.15.0
-Date: Wed, 17 Apr 2024 16:06:02 +0000
-Message-ID: <299753.r2006468565@nixpkgs.nixlore.dev>
-In-Reply-To: <299753@nixpkgs.nixlore.dev>
-References: <299753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] coreutils: 9.4 -> 9.5
+Date: Wed, 17 Apr 2024 17:53:56 +0000
+Message-ID: <299945.c2061888238@nixpkgs.nixlore.dev>
+In-Reply-To: <299945@nixpkgs.nixlore.dev>
+References: <299945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299753#pullrequestreview-2006468565
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299945#issuecomment-2061888238
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I confirm the issue, I thought I had built that before merging :thinking: 
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Anyway it is a known upstream bug, see #304856

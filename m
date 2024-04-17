@@ -1,38 +1,39 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] firefox-devedition-unwrapped: 125.0b3 -> 125.0b9
-Date: Wed, 17 Apr 2024 09:31:00 +0000
-Message-ID: <304756.patch.97b892e82098@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] drawterm: unstable-2024-03-31 -> unstable-2024-04-05
+Date: Wed, 17 Apr 2024 09:31:01 +0000
+Message-ID: <304756.patch.89bc906791f2@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/97b892e8209854936fbe993184b054867e97837e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/89bc906791f28daa87ca9e59c08d2122ee24adb7
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/drawterm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 3a4dfdba608f..58d53a88df37 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -62,13 +62,13 @@
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index b1e7acb3f8f5..e6d401ebc237 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -19,13 +19,13 @@
  
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "125.0b3";
-+    version = "125.0b9";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "9c452aa0358f227ec988058dc27cd4e3345dc2febea295fe1f061fa4a8d1d118c180e554836c647f4c82ab7a26a9ec9eeb8a73543ba1e23a511842b900ce56e5";
-+      sha512 = "a000d1ad29a6a83af6bb424d9b5099667b93907041ebcf8f18b22a2045f4d0f0292db3b331c33b30d142ee6feb58386cedcae356c79d2c5e31fc7a571af2b63c";
-     };
+ stdenv.mkDerivation {
+   pname = "drawterm";
+-  version = "unstable-2024-03-31";
++  version = "unstable-2024-04-05";
  
-     meta = {
+   src = fetchFrom9Front {
+     owner = "plan9front";
+     repo = "drawterm";
+-    rev = "401b33384215ea3f7e6a89e61f75e8acb35a3cc4";
+-    hash = "sha256-BJqZ4gf6PvGlpS3sab3pLqNxVFIM5nzLRrswrR/ehE4=";
++    rev = "c3d7782a0cbb0aee91edae9b2850d053f27a6f0e";
++    hash = "sha256-2Iluv/cRouAvKyH5W8llAJm+SrofFkE2N5WnnFf++EU=";
+   };
+ 
+   enableParallelBuilding = true;

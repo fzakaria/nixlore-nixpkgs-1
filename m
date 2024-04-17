@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stats: add passthru.updateScript
-Date: Wed, 17 Apr 2024 04:32:31 +0000
-Message-ID: <304047.r2004995319@nixpkgs.nixlore.dev>
-In-Reply-To: <304047@nixpkgs.nixlore.dev>
-References: <304047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.jsonfly-nvim: init at 2024-04-12
+Date: Wed, 17 Apr 2024 04:36:56 +0000
+Message-ID: <303898.c2060327829@nixpkgs.nixlore.dev>
+In-Reply-To: <303898@nixpkgs.nixlore.dev>
+References: <303898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304047#pullrequestreview-2004995319
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303898#issuecomment-2060327829
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3799

@@ -1,36 +1,19 @@
-From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: propagate pname and version through wrapper
-Date: Wed, 17 Apr 2024 14:11:35 +0000
-Message-ID: <304795.patch.492b340338ee@nixpkgs.nixlore.dev>
-In-Reply-To: <304795@nixpkgs.nixlore.dev>
-References: <304795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.45.0 -> 0.46.0
+Date: Wed, 17 Apr 2024 14:12:54 +0000
+Message-ID: <304786.c2061362809@nixpkgs.nixlore.dev>
+In-Reply-To: <304786@nixpkgs.nixlore.dev>
+References: <304786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304795/commits/492b340338eeb8031fcf2dd7154a42b53952c864
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304786#issuecomment-2061362809
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/wrapper.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 304786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-index 3ff760b21885..391bf102f749 100644
---- a/pkgs/applications/editors/neovim/wrapper.nix
-+++ b/pkgs/applications/editors/neovim/wrapper.nix
-@@ -83,8 +83,12 @@ let
-       ;
- 
-     perlEnv = perl.withPackages (p: [ p.NeovimExt p.Appcpanminus ]);
-+
-+    pname = "neovim";
-+    version = lib.getVersion neovim-unwrapped;
-   in {
--      name = "neovim-${lib.getVersion neovim-unwrapped}${extraName}";
-+      name = "${pname}-${version}${extraName}";
-+      inherit pname version;
- 
-       __structuredAttrs = true;
-       dontUnpack = true;
+  1 package built:
+
+- flix

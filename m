@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-aiobotocore: 2.12.2 -> 2.12.3
-Date: Wed, 17 Apr 2024 08:11:24 +0000
-Message-ID: <304520.merged.1713341484@nixpkgs.nixlore.dev>
-In-Reply-To: <304520@nixpkgs.nixlore.dev>
-References: <304520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neverest: init at 1.0.0-beta
+Date: Wed, 17 Apr 2024 08:25:04 +0000
+Message-ID: <304281.c2060689792@nixpkgs.nixlore.dev>
+In-Reply-To: <304281@nixpkgs.nixlore.dev>
+References: <304281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304520
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304281#issuecomment-2060689792
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be0104da0adb6d47cb2f9f59ed76628668b2db67.
+> It seems there is a flaky test
+
+Oops indeed, unit tests fail due to API change. I temporarily disable
+tests for this version, I will enabled them back for the next one.

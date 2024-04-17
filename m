@@ -1,69 +1,49 @@
-From: "kothavade" <kothavade@users.noreply.github.com>
+From: "buurro" <buurro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: texpresso
-Date: Wed, 17 Apr 2024 22:00:23 +0000
-Message-ID: <304909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] trak: init at 0.0.5
+Date: Wed, 17 Apr 2024 22:00:32 +0000
+Message-ID: <304910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304909
-X-GitHub-Login: kothavade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304910
+X-GitHub-Login: buurro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Attempt to install *texpresso* on macOS
-2. Get `gcc: command not found` error
+New package: https://github.com/lcfd/trak
 
-### Build log
-```
-error: builder for '/nix/store/3f8kdv51bq8lry3p51pkyr544nsjqiyy-texpresso-0-unstable-2024-03-26.drv' failed with exit code 2;
-       last 10 log lines:
-       > ./mupdf-config.sh: line 17: gcc: command not found
-       > ./mupdf-config.sh: line 17: gcc: command not found
-       > ./mupdf-config.sh: line 17: gcc: command not found
-       > echo >>Makefile.config "TECTONIC_ENV=PKG_CONFIG_PATH=/lib/pkgconfig"
-       > make[2]: Leaving directory '/private/tmp/nix-build-texpresso-0-unstable-2024-03-26.drv-0/source'
-       > gcc -O2 -ggdb -I. -fPIC -I/include -c -o ../build/objects/driver.o -Idvi/ driver.c
-       > /nix/store/crs76r1gifq0ay48v4kvws42fc59gmx5-bash-5.2p26/bin/bash: line 1: gcc: command not found
-       > make[1]: *** [Makefile:34: ../build/objects/driver.o] Error 127
-       > make[1]: Leaving directory '/private/tmp/nix-build-texpresso-0-unstable-2024-03-26.drv-0/source/src'
-       > make: *** [Makefile:8: texpresso] Error 2
-       For full logs, run 'nix log /nix/store/3f8kdv51bq8lry3p51pkyr544nsjqiyy-texpresso-0-unstable-2024-03-26.drv'.
-```
-### Additional context
+## Things done
 
-Was able to fix locally with:
-```nix
- texpresso = pkgs.texpresso.overrideAttrs (oldAttrs: {
-    nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [pkgs.gcc];
- });
-```
-Assuming it builds on Linux, adding `gcc` only on Darwin might work, but I'm not sure if there's better ways to manage dependencies on a C compiler.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@nickhu
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.3.0, macOS 14.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304909
+GitHub: https://github.com/NixOS/nixpkgs/pull/304910
+base-commit: 7e02555456a230b52d7a9b905453a0fc36525c99

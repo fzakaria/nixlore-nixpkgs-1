@@ -1,15 +1,15 @@
-From: "jonathan-conder" <jonathan-conder@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: enable pam_systemd_loadkey if available
-Date: Sun, 14 Apr 2024 08:59:49 +0000
-Message-ID: <286587.c2053973458@nixpkgs.nixlore.dev>
-In-Reply-To: <286587@nixpkgs.nixlore.dev>
-References: <286587@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_envoy_1.27.2_=E2=86=92_1.29.0?=
+Date: Wed, 17 Apr 2024 23:53:27 +0000
+Message-ID: <287027.c2062726122@nixpkgs.nixlore.dev>
+In-Reply-To: <287027@nixpkgs.nixlore.dev>
+References: <287027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286587#issuecomment-2053973458
-X-GitHub-Login: jonathan-conder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287027#issuecomment-2062726122
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed another discrepancy/omission in [`pam_systemd_loadkey(8)`](https://www.freedesktop.org/software/systemd/man/latest/pam_systemd_loadkey.html). Sometimes you have to use a different `keyname`, such as `fido2-pin`, `tpm2-pin` or `luks2-pin`. [This code](https://github.com/systemd/systemd/blob/ae9fd433d6e245677e6e916a3461be462362e7b8/src/cryptsetup/cryptsetup.c#L2391) has more details. I guess this PR should add an option for that.
+We're going to have to bump to 1.29.x before 24.05 drops, because otherwise we'll go EOL during the release cycle.

@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
-Date: Wed, 17 Apr 2024 03:53:33 +0000
-Message-ID: <303764.rc1568180895@nixpkgs.nixlore.dev>
-In-Reply-To: <303764.patch.ab78d0e4e131@nixpkgs.nixlore.dev>
-References: <303764@nixpkgs.nixlore.dev> <303764.patch.ab78d0e4e131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stats: add passthru.updateScript
+Date: Wed, 17 Apr 2024 04:32:25 +0000
+Message-ID: <304047.rc1568200782@nixpkgs.nixlore.dev>
+In-Reply-To: <304047.patch.a359b46f7f72@nixpkgs.nixlore.dev>
+References: <304047@nixpkgs.nixlore.dev> <304047.patch.a359b46f7f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1568180895
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304047#discussion_r1568200782
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nixos-needsreboot.nix b/nixos/modules/services/misc/nixos-needsreboot.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+> @@ -25,12 +30,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 > [...]
-> +      enable = lib.mkEnableOption "nixos-needsreboot, which determines if you need to reboot your NixOS machine";
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.nixos-needsreboot = {
-> +      description = "Determine if you need to reboot your NixOS machine";
-> +      requires = [ "nixos-upgrade.service" ];
+>  
+> +  passthru.updateScript = lib.getExe (writeShellApplication {
+> +    name = "stats-update-script";
+> +    runtimeInputs = [ curl jq common-updater-scripts ];
+> +    text = ''
+> +      set -euo pipefail
+> +      url="$(curl --silent "https://api.github.com/repos/exelban/stats/tags?per_page=1")"
+> +      version=$(echo "$url" | jq -r '.[0].name' | cut -c 2-)
 
-So we should probably add an assertion that `config.system.autoUpgrade.enable == true`.
+probbaly want to double quote this one too

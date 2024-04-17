@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.broadlink: 0.18.3 -> 0.19.0
-Date: Wed, 17 Apr 2024 16:39:45 +0000
-Message-ID: <304835.patch.5c639817f696@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.broadlink: refactor
+Date: Wed, 17 Apr 2024 16:39:46 +0000
+Message-ID: <304835.patch.c7c5b87f9610@nixpkgs.nixlore.dev>
 In-Reply-To: <304835@nixpkgs.nixlore.dev>
 References: <304835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304835/commits/5c639817f69684e629274df1f3faae4708956e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304835/commits/c7c5b87f9610924e3b9520c4c7348f58afc6df1b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/broadlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/broadlink/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/broadlink/default.nix b/pkgs/development/python-modules/broadlink/default.nix
-index 802fa6d23ba1..5e0600516386 100644
+index 5e0600516386..bfcd6350d5f8 100644
 --- a/pkgs/development/python-modules/broadlink/default.nix
 +++ b/pkgs/development/python-modules/broadlink/default.nix
-@@ -7,14 +7,14 @@
+@@ -3,12 +3,13 @@
+ , fetchPypi
+ , cryptography
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "broadlink";
--  version = "0.18.3";
-+  version = "0.19.0";
-   format = "setuptools";
+   version = "0.19.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3+WKuMbH79v2i4wurObKQZowCmFbVsxlQp3aSk+eelg=";
-+    hash = "sha256-ID5YpUjio68xChs6ZhTQBW995kqbmwsASRJKQ1a5M2U=";
+@@ -17,7 +18,11 @@ buildPythonPackage rec {
+     hash = "sha256-ID5YpUjio68xChs6ZhTQBW995kqbmwsASRJKQ1a5M2U=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     cryptography
+   ];
+ 

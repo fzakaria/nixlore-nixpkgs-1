@@ -1,30 +1,17 @@
-From: "danilosaft" <danilosaft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: bareos
-Date: Wed, 17 Apr 2024 08:45:35 +0000
-Message-ID: <304748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govulncheck: 1.0.4 -> 1.1.0
+Date: Wed, 17 Apr 2024 08:46:10 +0000
+Message-ID: <304680.r2005416171@nixpkgs.nixlore.dev>
+In-Reply-To: <304680@nixpkgs.nixlore.dev>
+References: <304680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304748
-X-GitHub-Login: danilosaft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304680#pullrequestreview-2005416171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-**Metadata**
-
-* homepage URL: https://www.bareos.com
-* source URL: https://aur.archlinux.org/bareos.git
-* license: unknown
-* platforms: ubuntu, arch, etc.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/304748
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

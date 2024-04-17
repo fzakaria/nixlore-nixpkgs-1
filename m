@@ -1,32 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bite: init at 0.2.1
-Date: Wed, 17 Apr 2024 16:40:42 +0000
-Message-ID: <304829.rc1569146903@nixpkgs.nixlore.dev>
-In-Reply-To: <304829.patch.1601b06d6305@nixpkgs.nixlore.dev>
-References: <304829@nixpkgs.nixlore.dev> <304829.patch.1601b06d6305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20230801_a -> 20240401_a; fix build on darwin
+Date: Wed, 17 Apr 2024 16:41:44 +0000
+Message-ID: <304813.c2061736515@nixpkgs.nixlore.dev>
+In-Reply-To: <304813@nixpkgs.nixlore.dev>
+References: <304813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304829#discussion_r1569146903
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304813#issuecomment-2061736515
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bite/package.nix b/pkgs/by-name/bi/bite/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    ]
-> +    ++ lib.optionals stdenv.isLinux [
-> +      wayland
-> +    ];
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/${pname}" \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
+Result of `nixpkgs-review pr 304813` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is strongly discouraged. Please try `runtimeDependencies` with `autoPatchelfHook`.
-https://nixos.org/manual/nixpkgs/unstable/#setup-hook-autopatchelfhook
+  1 package built:
 
-Also not all of `buildInputs` are needed in `LD_LIBRARY_PATH`? 
-
-Also don't wrap output binary two times :(
+- gildas

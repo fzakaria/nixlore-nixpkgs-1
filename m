@@ -1,16 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Wed, 17 Apr 2024 21:05:44 +0000
-Message-ID: <304747.c2062328848@nixpkgs.nixlore.dev>
-In-Reply-To: <304747@nixpkgs.nixlore.dev>
-References: <304747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushellPlugins: use rustPlatform.bindgenHook
+Date: Wed, 17 Apr 2024 21:46:29 +0000
+Message-ID: <304663.c2062463972@nixpkgs.nixlore.dev>
+In-Reply-To: <304663@nixpkgs.nixlore.dev>
+References: <304663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2062328848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304663#issuecomment-2062463972
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to break on darwin. I dont particularly care but im just letting you know in case you do.
-If you dont we are good to go.
+Unstable wasnt working yesterday. If you are not in a rush i would like to test on a darwin machine to see what is happening, on the last release a couple of weeks ago those were working. Im sure its not due to this PR, i would just like to get a chance to have a look.

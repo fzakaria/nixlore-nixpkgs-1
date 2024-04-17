@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pywlroots: 0.16.6 -> 0.16.7
-Date: Wed, 17 Apr 2024 17:22:31 +0000
-Message-ID: <304844.patch.5797f6fa05ca@nixpkgs.nixlore.dev>
-In-Reply-To: <304844@nixpkgs.nixlore.dev>
-References: <304844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: 0.15.1 -> 0.15.2
+Date: Wed, 17 Apr 2024 17:27:13 +0000
+Message-ID: <304800.merged.1713374833@nixpkgs.nixlore.dev>
+In-Reply-To: <304800@nixpkgs.nixlore.dev>
+References: <304800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304844/commits/5797f6fa05ca1349b01ea070dcba7475030bca46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304800
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywlroots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
-index 248af392f1fc..ec3936457391 100644
---- a/pkgs/development/python-modules/pywlroots/default.nix
-+++ b/pkgs/development/python-modules/pywlroots/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywlroots";
--  version = "0.16.6";
-+  version = "0.16.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ITf1uALQ0ZJMeZ4wbC7VqEL9LdoK67vqRpXD6LTWjUE=";
-+    hash = "sha256-zfjcXQCXysG+JMw00YES/GQk/yjHH9kCksb9SlZt9wo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as 8745ba347f0a8ef63470ebae2f1fe3e921210f9a.

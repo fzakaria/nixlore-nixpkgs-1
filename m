@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
-Date: Tue, 02 Apr 2024 07:38:59 +0000
-Message-ID: <266804.c2031287635@nixpkgs.nixlore.dev>
-In-Reply-To: <266804@nixpkgs.nixlore.dev>
-References: <266804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.bash-kernel: rename from bash_kernel
+Date: Wed, 17 Apr 2024 00:36:46 +0000
+Message-ID: <266657.c2060119814@nixpkgs.nixlore.dev>
+In-Reply-To: <266657@nixpkgs.nixlore.dev>
+References: <266657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2031287635
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266657#issuecomment-2060119814
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, plymouth deliberately refuses to use  simpledrm devices. You can use `plymouth.use-simpledrm` to override this, but I *think* this has the drawback that once `amdgpu` (or your equivalent) loads, the splash dies and never recovers. I'm not sure that's how that's working though.
+Hi all, I have a question here -- 
+
+Is there a reason this PR removed the patch `https://patch-diff.githubusercontent.com/raw/takluyver/bash_kernel/pull/69.diff` ?
+
+I see that some other patch was applied to the same area. (And there might have been some upstream changes there too.) But I'm experiencing a breaking with this package and I think it's because that patch was removed.

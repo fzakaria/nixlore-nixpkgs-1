@@ -1,17 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lboklin" <lboklin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
-Date: Wed, 17 Apr 2024 15:25:22 +0000
-Message-ID: <304809.c2061539292@nixpkgs.nixlore.dev>
-In-Reply-To: <304809@nixpkgs.nixlore.dev>
-References: <304809@nixpkgs.nixlore.dev>
+Subject: Package request: Syng
+Date: Wed, 17 Apr 2024 15:25:41 +0000
+Message-ID: <304814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809#issuecomment-2061539292
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304814
+X-GitHub-Login: lboklin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly I don't have a Mac to debug and fix this, sorry :(.
+**Project description**
 
-However, I'm gladly accepting sponsors so I can buy one, I'm lurking on the new Mac Mini M4 arriving at the end of this year.
+A free, open-source, cross-platform, Chinese-to-English dictionary.
+
+**Metadata**
+
+* homepage URL: https://www.getsyng.com/
+* source URL: https://github.com/sotch-pr35mac/syng
+* license: gpl3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304814

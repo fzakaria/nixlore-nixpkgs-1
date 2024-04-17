@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] tailscale: 1.64.0 -> 1.64.1
-Date: Wed, 17 Apr 2024 09:31:27 +0000
-Message-ID: <304756.patch.b95450cd1867@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] cargo-llvm-cov: don't use leaveDotGit
+Date: Wed, 17 Apr 2024 09:31:28 +0000
+Message-ID: <304756.patch.89708930c4e2@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/b95450cd1867f767b8673ec44a2e394b47ab585c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/89708930c4e2bfc038fc9cc4532c3e2aa416bf13
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index c2abec9d1f8e..98a24d2b909d 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  version = "1.64.0";
-+  version = "1.64.1";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -22,7 +22,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index a9a45c48a5e6..da2ed090392e 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -55,8 +55,7 @@ rustPlatform.buildRustPackage {
+     inherit owner;
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-qBZoiqhBMBNbeytDBH+sOxxsVjOcH6vnSgIufx+Op04=";
-+    hash = "sha256-4GA31P0UIUI33AMDSVweaEDflPtCV5ZHCqyIcXShTj0=";
+-    sha256 = "sha256-mNpZj8c+IHcW0StFzRPt7wcysADh01eLFcIK6fX/2KQ=";
+-    leaveDotGit = true;
++    sha256 = "sha256-fZrYmsulKOvgW/WtsYL7r4Cby+m9ShgXozxj1ZQ5ZAY=";
    };
-   vendorHash = "sha256-pYeHqYd2cCOVQlD1r2lh//KC+732H0lj1fPDBr+W8qA=";
  
+   # Upstream doesn't include the lockfile so we need to add it back
+@@ -75,11 +74,10 @@ rustPlatform.buildRustPackage {
+     git
+   ];
+ 
++  # `cargo-llvm-cov` tests rely on `git ls-files.
+   preCheck = ''
+-    # `cargo-llvm-cov`'s tests rely on `git ls-files` so the staging area needs
+-    # to not have everything staged as deleted, which is how `leaveDotGit` in
+-    # `fetchFromGitHub` leaves the staging area for reproducibility reasons.
+-    git restore --staged .
++    git init -b main
++    git add .
+   '';
+ 
+   meta = {

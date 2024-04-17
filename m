@@ -1,76 +1,42 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] sourcery: init at 1.16.0
-Date: Wed, 17 Apr 2024 09:32:36 +0000
-Message-ID: <304756.patch.a6aa2cfc68e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] firefox-unwrapped: 125.0 -> 125.0.1
+Date: Wed, 17 Apr 2024 09:32:37 +0000
+Message-ID: <304756.patch.283867bd9ac8@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/a6aa2cfc68e808042332239eae00b8dcba07b884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/283867bd9ac846d5051905c408aa5a8fd3163837
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sourcery-ai/sourcery/releases/tag/v1.16.0
----
- pkgs/by-name/so/sourcery/package.nix | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/so/sourcery/package.nix
+https://www.mozilla.org/en-US/firefox/125.0.1/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2024-18/
 
-diff --git a/pkgs/by-name/so/sourcery/package.nix b/pkgs/by-name/so/sourcery/package.nix
-new file mode 100644
-index 000000000000..342d0e918725
---- /dev/null
-+++ b/pkgs/by-name/so/sourcery/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchPypi,
-+  autoPatchelfHook,
-+  libxcrypt-legacy,
-+}:
-+
-+let
-+  platformInfos = {
-+    "x86_64-linux" = {
-+      platform = "manylinux1_x86_64";
-+      hash = "sha256-gr5z8VYkuCqgmcnyA01/Ez6aX9NrKR4MgA0Bc6IHnfs=";
-+    };
-+    "x86_64-darwin" = {
-+      platform = "macosx_10_9_universal2";
-+      hash = "sha256-5LsxeozPgInUC1QAxDSlr8NIfmRSl5BN+g9/ZYAxiRE=";
-+    };
-+  };
-+  platformInfo = platformInfos.${stdenv.system} or (throw "Unsupported platform ${stdenv.system}");
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "sourcery";
-+  version = "1.16.0";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    inherit pname version format;
-+    inherit (platformInfo) platform hash;
-+  };
-+
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+
-+  buildInputs = [ libxcrypt-legacy ];
-+
-+  meta = {
-+    changelog = "https://sourcery.ai/changelog/";
-+    description = "An AI-powered code review and pair programming tool for Python";
-+    downloadPage = "https://pypi.org/project/sourcery/";
-+    homepage = "https://sourcery.ai";
-+    license = lib.licenses.unfree;
-+    mainProgram = "sourcery";
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+    ];
-+  };
-+}
+Fixes: CVE-2024-3852, CVE-2024-3853, CVE-2024-3854, CVE-2024-3855,
+       CVE-2024-3856, CVE-2024-3857, CVE-2024-3858, CVE-2024-3859,
+       CVE-2024-3860, CVE-2024-3861, CVE-2024-3862, CVE-2024-3863,
+       CVE-2024-3302, CVE-2024-3864, CVE-2024-3865
+---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index c468c693bd3d..32a5fd905568 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "125.0";
++    version = "125.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "c520070e5a8872f3df4f5e35b9a605eef95f61254f6242040f02b2b68d6c8eef993885a18144353326a7488ac27115fa4ad2ef5615885e5155ab3f8194a61977";
++      sha512 = "6f2f336de8b0ec9cb19ba20c909407b7b88c0319ee3b2f1f3429133516b0c45b4c7846f287985a0cdb9f34acc7d5378ed14fb48e26bef113c8ac360501a30c4d";
+     };
+ 
+     extraPatches = [

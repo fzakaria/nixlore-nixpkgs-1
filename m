@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc/hadrian: Respect patches argument
-Date: Tue, 16 Apr 2024 22:55:56 +0000
-Message-ID: <283364.c2060040789@nixpkgs.nixlore.dev>
-In-Reply-To: <283364@nixpkgs.nixlore.dev>
-References: <283364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-server: use DynamicUser
+Date: Wed, 17 Apr 2024 08:18:10 +0000
+Message-ID: <283298.c2060676730@nixpkgs.nixlore.dev>
+In-Reply-To: <283298@nixpkgs.nixlore.dev>
+References: <283298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283364#issuecomment-2060040789
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283298#issuecomment-2060676730
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd support this use case via #304652 which I think simplifies all the involved expressions.
+I'd remove the comments.
+
+This apparently changes the state dir to `/var/lib/private/rustdesk`, is it a problem for users who already have data there (the keys!)? Some care might be necessary to move the files to the new location upon start-up.

@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.yfinance: 0.2.37 -> 0.2.38
-Date: Wed, 17 Apr 2024 06:33:34 +0000
-Message-ID: <304708.r2005156384@nixpkgs.nixlore.dev>
-In-Reply-To: <304708@nixpkgs.nixlore.dev>
-References: <304708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite, sqlite-analyzer: 3.45.2 -> 3.45.3
+Date: Wed, 17 Apr 2024 06:33:46 +0000
+Message-ID: <304633.c2060480028@nixpkgs.nixlore.dev>
+In-Reply-To: <304633@nixpkgs.nixlore.dev>
+References: <304633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304708#pullrequestreview-2005156384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304633#issuecomment-2060480028
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Might have broken `tracker`. Will investigate failures.

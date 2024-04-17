@@ -1,17 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.29.3 -> 1.29.4
-Date: Wed, 17 Apr 2024 06:28:44 +0000
-Message-ID: <304684.r2005149613@nixpkgs.nixlore.dev>
-In-Reply-To: <304684@nixpkgs.nixlore.dev>
-References: <304684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.yfinance: 0.2.37 -> 0.2.38
+Date: Wed, 17 Apr 2024 06:33:34 +0000
+Message-ID: <304708.r2005156384@nixpkgs.nixlore.dev>
+In-Reply-To: <304708@nixpkgs.nixlore.dev>
+References: <304708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304684#pullrequestreview-2005149613
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304708#pullrequestreview-2005156384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nwjs: 0.84.0 -> 0.85.0
-Date: Wed, 17 Apr 2024 20:03:51 +0000
-Message-ID: <304822.merged.1713384231@nixpkgs.nixlore.dev>
-In-Reply-To: <304822@nixpkgs.nixlore.dev>
-References: <304822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.13 -> 13.0.14
+Date: Wed, 17 Apr 2024 20:03:57 +0000
+Message-ID: <304873.r2007026931@nixpkgs.nixlore.dev>
+In-Reply-To: <304873@nixpkgs.nixlore.dev>
+References: <304873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304822
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304873#pullrequestreview-2007026931
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a05b1494621ad8515c191e0a847b7ca0a0436eae.
+Approved.
+
+Both browsers work as expected.
+
+Result of `nixpkgs-review pr 304873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mullvad-browser
+- tor-browser
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

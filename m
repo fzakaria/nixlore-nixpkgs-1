@@ -1,25 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkeybd: add HTTPS source URL
-Date: Wed, 17 Apr 2024 16:10:21 +0000
-Message-ID: <281697.rc1569105208@nixpkgs.nixlore.dev>
-In-Reply-To: <281697.patch.1c76a0d0f3e3@nixpkgs.nixlore.dev>
-References: <281697@nixpkgs.nixlore.dev> <281697.patch.1c76a0d0f3e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wljoywake: init at 0.3
+Date: Wed, 17 Apr 2024 17:09:20 +0000
+Message-ID: <281746.rc1569183221@nixpkgs.nixlore.dev>
+In-Reply-To: <281746.r2006658027@nixpkgs.nixlore.dev>
+References: <281746@nixpkgs.nixlore.dev> <281746.r2006658027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281697#discussion_r1569105208
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281746#discussion_r1569183221
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vkeybd/default.nix b/pkgs/applications/audio/vkeybd/default.nix
-> @@ -5,7 +5,10 @@ stdenv.mkDerivation  rec {
->    version = "0.1.18d";
->  
->    src = fetchurl {
-> -    url = "ftp://ftp.suse.com/pub/people/tiwai/vkeybd/${pname}-${version}.tar.bz2";
-> +    urls = [
-> +      "ftp://ftp.suse.com/pub/people/tiwai/vkeybd/${pname}-${version}.tar.bz2"
-> +      "https://mirrors.lug.mtu.edu/gentoo/distfiles/e6/${pname}-${version}.tar.bz2"
+> diff --git a/pkgs/tools/games/wljoywake/default.nix b/pkgs/tools/games/wljoywake/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Wayland tool for idle inhibit when using joysticks";
+> +    homepage = "https://github.com/nowrep/wljoywake";
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.jtrees ];
 
-is the /e6/ directory considered stable?
+```suggestion
+    maintainers = [ maintainers.jtrees ];
+    mainProgram = "wljoywake";
+```

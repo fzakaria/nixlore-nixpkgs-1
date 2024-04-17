@@ -1,51 +1,61 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] gitea: backport CSP patch in markdown renderer
-Date: Wed, 17 Apr 2024 15:37:37 +0000
-Message-ID: <304820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: backport CSP patch in markdown renderer
+Date: Wed, 17 Apr 2024 15:37:38 +0000
+Message-ID: <304820.patch.090016aa649b@nixpkgs.nixlore.dev>
+In-Reply-To: <304820@nixpkgs.nixlore.dev>
+References: <304820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304820/commits/090016aa649b6b5a547557ef5c010a7fca8d7b40
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/pull/304494#issuecomment-2059284122
-
-__Note:__ please await a review from @techknowlogick
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gitea/csp-early-1.21.11.patch             | 20 +++++++++++++++++++
+ .../version-management/gitea/default.nix      |  3 +++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/version-management/gitea/csp-early-1.21.11.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304820
-base-commit: 8bc628c7d96aa5cf767bad443091f39aed0cbad0
+diff --git a/pkgs/applications/version-management/gitea/csp-early-1.21.11.patch b/pkgs/applications/version-management/gitea/csp-early-1.21.11.patch
+new file mode 100644
+index 000000000000..2b479fb21cf7
+--- /dev/null
++++ b/pkgs/applications/version-management/gitea/csp-early-1.21.11.patch
+@@ -0,0 +1,20 @@
++diff --git a/routers/web/repo/render.go b/routers/web/repo/render.go
++index f07b4e8c11..1fcaa83c4f 100644
++--- a/routers/web/repo/render.go
+++++ b/routers/web/repo/render.go
++@@ -44,6 +44,7 @@ func RenderFile(ctx *context.Context) {
++ 	isTextFile := st.IsText()
++ 
++ 	rd := charset.ToUTF8WithFallbackReader(io.MultiReader(bytes.NewReader(buf), dataRc))
+++	ctx.Resp.Header().Add("Content-Security-Policy", "frame-src 'self'; sandbox allow-scripts")
++ 
++ 	if markupType := markup.Type(blob.Name()); markupType == "" {
++ 		if isTextFile {
++@@ -62,7 +63,6 @@ func RenderFile(ctx *context.Context) {
++ 		treeLink += "/" + util.PathEscapeSegments(ctx.Repo.TreePath)
++ 	}
++ 
++-	ctx.Resp.Header().Add("Content-Security-Policy", "frame-src 'self'; sandbox allow-scripts")
++ 	err = markup.Render(&markup.RenderContext{
++ 		Ctx:              ctx,
++ 		RelativePath:     ctx.Repo.TreePath,
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 9f452d73f46e..58f73aa4bc56 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -39,6 +39,9 @@ buildGoModule rec {
+       hash = "sha256-cThW3EnHR695thajbnmfNziVB/iBP9OPeDgWbszYIeg=";
+     })
+     ./XSS-vulnerabilities-1.21.6.patch
++
++    # Derived from https://github.com/go-gitea/gitea/pull/30136
++    ./csp-early-1.21.11.patch
+   ];
+ 
+   postPatch = ''

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-serve: init at 0.2.0
-Date: Wed, 17 Apr 2024 04:36:58 +0000
-Message-ID: <304618.c2060327846@nixpkgs.nixlore.dev>
-In-Reply-To: <304618@nixpkgs.nixlore.dev>
-References: <304618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] haskellPackages: update stackage and hackage
+Date: Wed, 17 Apr 2024 04:39:03 +0000
+Message-ID: <304640.c2060329485@nixpkgs.nixlore.dev>
+In-Reply-To: <304640@nixpkgs.nixlore.dev>
+References: <304640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304618#issuecomment-2060327846
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304640#issuecomment-2060329485
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3799
+I delayed the Hydra builds again, as I hope that `staging-next` #303527 will merge soon.

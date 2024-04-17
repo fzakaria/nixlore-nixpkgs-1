@@ -1,89 +1,71 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python311Packages.sigstore: format with nixfmt
-Date: Wed, 17 Apr 2024 09:32:00 +0000
-Message-ID: <304756.patch.5d6600423984@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] atac: init at 0.11.3
+Date: Wed, 17 Apr 2024 09:32:01 +0000
+Message-ID: <304756.patch.2620385789de@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/5d660042398435e5436fcc39857e7681b92d758a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/2620385789de6d2a2e97629b573bef7fbb0f0e25
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sigstore/default.nix       | 49 +++++++++----------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+ pkgs/by-name/at/atac/package.nix | 46 ++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/at/atac/package.nix
 
-diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
-index 0bdfb0e83af4..804e2fb69d89 100644
---- a/pkgs/development/python-modules/sigstore/default.nix
-+++ b/pkgs/development/python-modules/sigstore/default.nix
-@@ -1,23 +1,24 @@
--{ lib
--, appdirs
--, buildPythonPackage
--, cryptography
--, fetchFromGitHub
--, flit-core
--, id
--, importlib-resources
--, pretend
--, pydantic
--, pyjwt
--, pyopenssl
--, pytestCheckHook
--, pythonOlder
--, requests
--, rich
--, securesystemslib
--, sigstore-protobuf-specs
--, sigstore-rekor-types
--, tuf
+diff --git a/pkgs/by-name/at/atac/package.nix b/pkgs/by-name/at/atac/package.nix
+new file mode 100644
+index 000000000000..89d02729f434
+--- /dev/null
++++ b/pkgs/by-name/at/atac/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  appdirs,
-+  buildPythonPackage,
-+  cryptography,
++  rustPlatform,
 +  fetchFromGitHub,
-+  flit-core,
-+  id,
-+  importlib-resources,
-+  pretend,
-+  pydantic,
-+  pyjwt,
-+  pyopenssl,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
-+  rich,
-+  securesystemslib,
-+  sigstore-protobuf-specs,
-+  sigstore-rekor-types,
-+  tuf,
- }:
- 
- buildPythonPackage rec {
-@@ -34,9 +35,7 @@ buildPythonPackage rec {
-     hash = "sha256-lqmrM4r1yPVCcvWNC9CKYMyryuIyliI2Y+TAYgAwA1Y=";
-   };
- 
--  build-system = [
--    flit-core
--  ];
-+  build-system = [ flit-core ];
- 
-   dependencies = [
-     appdirs
-@@ -63,9 +62,7 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
--  pythonImportsCheck = [
--    "sigstore"
--  ];
-+  pythonImportsCheck = [ "sigstore" ];
- 
-   disabledTests = [
-     # Tests require network access
++  pkg-config,
++  oniguruma,
++  stdenv,
++  darwin,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "atac";
++  version = "0.11.3";
++
++  src = fetchFromGitHub {
++    owner = "Julien-cpsn";
++    repo = "ATAC";
++    rev = "v${version}";
++    hash = "sha256-nYPqj3Wa5itw83s08qsEu30v/2NwkLwGE0LlNY9Msok=";
++  };
++
++  cargoHash = "sha256-Beh5out4Ess+FP+Dg601ZqyXotEfujqNX16Vupp5WRc=";
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs =
++    [
++      oniguruma
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.Security
++    ];
++
++  env = {
++    RUSTONIG_SYSTEM_LIBONIG = true;
++  };
++
++  meta = with lib; {
++    description = "A simple API client (postman like) in your terminal";
++    homepage = "https://github.com/Julien-cpsn/ATAC";
++    license = licenses.mit;
++    maintainers = with maintainers; [vinnymeller];
++    mainProgram = "atac";
++  };
++}

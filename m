@@ -1,31 +1,31 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "vxld100" <vxld100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] homepage-dashboard: remove unused arguments
-Date: Wed, 17 Apr 2024 08:51:06 +0000
-Message-ID: <304750.patch.4a061aa69006@nixpkgs.nixlore.dev>
-In-Reply-To: <304750@nixpkgs.nixlore.dev>
-References: <304750@nixpkgs.nixlore.dev>
+Subject: Package request: vivaldi-ffmpeg-codecs on aarch64
+Date: Wed, 17 Apr 2024 08:55:39 +0000
+Message-ID: <304751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304750/commits/4a061aa690062c3ccd3bc1a9d7ea704e5fd9b01c
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304751
+X-GitHub-Login: vxld100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/homepage-dashboard/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index fcb2c27e7690..a3144a12866f 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -6,8 +6,6 @@
- , cctools
- , IOKit
- , lib
--, fetchpatch
--, makeBinaryWrapper
- , nixosTests
- , enableLocalIcons ? false
- , nix-update-script
+The [vivaldi browser](https://search.nixos.org/packages?channel=unstable&show=vivaldi&from=0&size=50&sort=relevance&type=packages&query=vivaldi) is packaged for aarch64, but the [proprietary video codecs](https://search.nixos.org/packages?channel=unstable&show=vivaldi-ffmpeg-codecs&from=0&size=50&sort=relevance&type=packages&query=vivaldi) are unfortunately only available on x86_64. This makes the browser very limited. Having them also available on the aarch64 side of linux would make the browser viable on this platform too.
+
+**Tag Maintainers**:
+
+@betaboon 
+@cawilliamson 
+@FPtje 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304751

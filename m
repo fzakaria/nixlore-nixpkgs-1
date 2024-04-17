@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atac: 0.11.3 -> 0.12.0
-Date: Wed, 17 Apr 2024 13:18:42 +0000
-Message-ID: <304775.c2061244176@nixpkgs.nixlore.dev>
-In-Reply-To: <304775@nixpkgs.nixlore.dev>
-References: <304775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 26.1 -> 27.0
+Date: Wed, 17 Apr 2024 13:21:58 +0000
+Message-ID: <304767.merged.1713360118@nixpkgs.nixlore.dev>
+In-Reply-To: <304767@nixpkgs.nixlore.dev>
+References: <304767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304775#issuecomment-2061244176
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304767
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- atac
+Merged into master as 7dedd63ddbfc80ad0bf36a7d1433a9f96ac7c34d.

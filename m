@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: realvnc-vnc-viewer
-Date: Wed, 17 Apr 2024 16:10:34 +0000
-Message-ID: <303675.closed.1713370234@nixpkgs.nixlore.dev>
-In-Reply-To: <303675@nixpkgs.nixlore.dev>
-References: <303675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
+Date: Wed, 17 Apr 2024 17:13:52 +0000
+Message-ID: <303758.rc1569188761@nixpkgs.nixlore.dev>
+In-Reply-To: <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev> <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303675
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1569188761
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "greenbone";
+> +    repo = "gvmd";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-Bxq6o98viMMwt2eoiZgPDTYqD/z6jRWYLgH/ZJvkpV4=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+
+Putting all the stuff into `nativeBuildInputs` is unwise and can break a lot of assumptions, not only cross compilation. Please add `strictDeps = true` to see which packages should go to `buildInputs`.

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vulcan-api: 2.3.2 -> 2.4.0
-Date: Wed, 17 Apr 2024 03:48:13 +0000
-Message-ID: <302863.r2004953698@nixpkgs.nixlore.dev>
-In-Reply-To: <302863@nixpkgs.nixlore.dev>
-References: <302863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskellPackages: update stackage and hackage
+Date: Wed, 17 Apr 2024 05:14:27 +0000
+Message-ID: <302932.c2060367536@nixpkgs.nixlore.dev>
+In-Reply-To: <302932@nixpkgs.nixlore.dev>
+References: <302932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302863#pullrequestreview-2004953698
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302932#issuecomment-2060367536
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`requests` can be removed
+Oh, OK, just flaky.  Certainly not a significant problem, though ideally we'd skip flaky test if it's not difficult.

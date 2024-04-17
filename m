@@ -1,42 +1,47 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/vaultwarden: use stronger wording for passing secrets using environmentFile
-Date: Wed, 17 Apr 2024 15:57:03 +0000
-Message-ID: <304825.patch.778b66fb7ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/vaultwarden: drop bogus ownership requirements for environmentFile
+Date: Wed, 17 Apr 2024 15:57:04 +0000
+Message-ID: <304825.patch.598be4741ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <304825@nixpkgs.nixlore.dev>
 References: <304825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304825/commits/778b66fb7ce332cf65ba8e68d70bae9c8ba36363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304825/commits/598be4741ebb14bc3f1e33a896e575c7d28d2b1c
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this patch changes the description of the `services.vaultwarden.environmentFile`
-to read
+systemd's EnvironmentFile (which the `services.vaultwarden.environmentFile`
+option uses) reads in the specified file path as the priviliged service
+mananger.
 
-> Secrets [...] should be passed to the service without adding them to the
-> world-readable Nix store.
+as such, contrary to what was previously documented in `environmentFile`'s
+description, the permissions do not need to be
 
-instead of
+> [ensured using] [...] e.g. `chown vaultwarden:vaultwarden /var/lib/vaultwarden.env`
 
-> Secrets [...] may be passed
-
-to encourage passing secrets properly.
+see https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#EnvironmentFile=
 ---
- nixos/modules/services/security/vaultwarden/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/security/vaultwarden/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-index b2920931f9a9..463752dba679 100644
+index 463752dba679..f7a7235d5386 100644
 --- a/nixos/modules/services/security/vaultwarden/default.nix
 +++ b/nixos/modules/services/security/vaultwarden/default.nix
-@@ -131,7 +131,7 @@ in {
-         Additional environment file as defined in {manpage}`systemd.exec(5)`.
+@@ -139,13 +139,7 @@ in {
+         As a concrete example, to make the Admin UI available
+         (from which new users can be invited initially),
+         the secret {env}`ADMIN_TOKEN` needs to be defined as described
+-        [here](https://github.com/dani-garcia/vaultwarden/wiki/Enabling-admin-page).
+-        Setting `environmentFile` to `/var/lib/vaultwarden.env`
+-        and ensuring permissions with e.g.
+-        `chown vaultwarden:vaultwarden /var/lib/vaultwarden.env`
+-        (the `vaultwarden` user will only exist after activating with
+-        `enable = true;` before this), we can set the contents of the file to have
+-        contents such as:
++        [here](https://github.com/dani-garcia/vaultwarden/wiki/Enabling-admin-page):
  
-         Secrets like {env}`ADMIN_TOKEN` and {env}`SMTP_PASSWORD`
--        may be passed to the service without adding them to the world-readable Nix store.
-+        should be passed to the service without adding them to the world-readable Nix store.
- 
-         Note that this file needs to be available on the host on which
-         `vaultwarden` is running.
+         ```
+         # Admin secret token, see

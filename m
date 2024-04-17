@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ejabberd_23.10_=E2=86=92_24.06?=
-Date: Tue, 16 Apr 2024 23:18:15 +0000
-Message-ID: <292110.c2060058697@nixpkgs.nixlore.dev>
-In-Reply-To: <292110@nixpkgs.nixlore.dev>
-References: <292110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gns3-server: fix ubridge_path
+Date: Wed, 17 Apr 2024 05:57:15 +0000
+Message-ID: <292095.c2060435974@nixpkgs.nixlore.dev>
+In-Reply-To: <292095@nixpkgs.nixlore.dev>
+References: <292095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292110#issuecomment-2060058697
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292095#issuecomment-2060435974
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry looking at the error I don't have any idea of what it could be. I hope you solve it though.
+Closing in favour of #303442

@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nco: 5.2.3 -> 5.2.4
-Date: Wed, 17 Apr 2024 15:17:26 +0000
-Message-ID: <304450.merged.1713367046@nixpkgs.nixlore.dev>
-In-Reply-To: <304450@nixpkgs.nixlore.dev>
-References: <304450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.outlines: 0.0.37 -> 0.0.38
+Date: Wed, 17 Apr 2024 15:17:39 +0000
+Message-ID: <304295.merged.1713367059@nixpkgs.nixlore.dev>
+In-Reply-To: <304295@nixpkgs.nixlore.dev>
+References: <304295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304295
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2180a762fbbff5769d857b6c57998717c82ee21d.
+Merged into master as 682622d356fc34bcf22b6251a6d5decd76d6e637.

@@ -1,36 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform: 1.8.0 -> 1.8.1
-Date: Wed, 17 Apr 2024 10:38:33 +0000
-Message-ID: <304763.patch.0afc47f3e71e@nixpkgs.nixlore.dev>
-In-Reply-To: <304763@nixpkgs.nixlore.dev>
-References: <304763@nixpkgs.nixlore.dev>
+Subject: Feature request: `system.autoUpgrade` Git signature verification.
+Date: Wed, 17 Apr 2024 10:40:48 +0000
+Message-ID: <304764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304763/commits/0afc47f3e71e98ce9be9e9f761790f87dd071e87
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304764
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/terraform/compare/v1.8.0...v1.8.1
+NixOS is already committed to using Git, and signature (GPG/PGP/SSH) verification is one of the features of Git. Simplest case: when an attacker gets access to the repository, he can push malicious changes to all the hosts that have autoupgrade enabled.
 
-Changelog: https://github.com/hashicorp/terraform/blob/v1.8.1/CHANGELOG.md
+Currently `system.autoUpgrade` does not implement signature verification option. Right now I use a simple custom systemd service that performs checks before switching:
+```nix
+pushd /tmp
+rm -rf ./nixos
+${lib.getExe pkgs.git} clone --depth=1 --single-branch --branch=main ${const.url} ./nixos
+pushd ./nixos
+${lib.getExe pkgs.git} verify-commit HEAD || { # <- Verification happens here.
+	echo "Verification failed."
+	exit 1
+};
+${lib.getExe pkgs.gnumake} switch
+```
+In the example above I already have a git configured system-wide to use my public key for verification. As a possibility, new option should allow specifying and checking public key instead of relying on system-wide configuration.
+
+This allows to block any unsigned automatic changes to the hosts. In the worst case of losing the key it is still possible to access the host by other means to run a switch manually.
+
+Feel free to ask me any questions.
+
 ---
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 73d1a8525131..f9e1dff0a8f7 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -167,8 +167,8 @@ rec {
-   mkTerraform = attrs: pluggable (generic attrs);
- 
-   terraform_1 = mkTerraform {
--    version = "1.8.0";
--    hash = "sha256-An/ElR1tXQSb9x26R5o9gcb4XKTeVxlv+72Whcrdeoc=";
-+    version = "1.8.1";
-+    hash = "sha256-q/r1KK0svdK/5Za4bqU6bGgTcWmG+YZFJUFRKqPAWSw=";
-     vendorHash = "sha256-xpgGceAA+kvwUp4T0m9rnbPoZ3uJHU2KIRsrcGr8dRo=";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304764

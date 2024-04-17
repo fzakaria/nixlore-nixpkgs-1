@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] popcorntime: 0.5.0 -> 0.5.1
-Date: Wed, 17 Apr 2024 01:38:53 +0000
-Message-ID: <304692.patch.66c40949206a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] popcorntime: update checksum
+Date: Wed, 17 Apr 2024 01:38:54 +0000
+Message-ID: <304692.patch.177a3227bbe2@nixpkgs.nixlore.dev>
 In-Reply-To: <304692@nixpkgs.nixlore.dev>
 References: <304692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304692/commits/66c40949206a8f5fa7c43ce25b1f93d56e1feeeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304692/commits/177a3227bbe2b6ba9ba792b1eb196b405a7fa139
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/popcorntime/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/popcorntime/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/po/popcorntime/package.nix b/pkgs/by-name/po/popcorntime/package.nix
-index 240836d60049..4947f020f0a7 100644
+index 4947f020f0a7..f69e497d5335 100644
 --- a/pkgs/by-name/po/popcorntime/package.nix
 +++ b/pkgs/by-name/po/popcorntime/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "popcorntime";
--  version = "0.5.0";
-+  version = "0.5.1";
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "https://github.com/popcorn-official/popcorn-desktop/releases/download/v${version}/Popcorn-Time-${version}-linux64.zip";
--    hash = "sha256-A5G66KkCQ1AiOOO02dZFAVz6dqvComrd5lXQ4Wc1S0s=";
-+    hash = "sha256-tbWk/uxvG+C2/XlnDXObwfYnNDeMdlljTS4VLlHaKbM=";
+-    hash = "sha256-tbWk/uxvG+C2/XlnDXObwfYnNDeMdlljTS4VLlHaKbM=";
++    hash = "sha256-lCsIioR252GWP/+wNwkTw5PLSal/M9x6mlR/EKOd/hs=";
    };
  
    nativeBuildInputs = [

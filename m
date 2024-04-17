@@ -1,21 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fixup-yarn-lock: split out from prefetch-yarn-deps
-Date: Tue, 16 Apr 2024 18:21:39 +0000
-Message-ID: <281902.r2004334111@nixpkgs.nixlore.dev>
-In-Reply-To: <281902@nixpkgs.nixlore.dev>
-References: <281902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wljoywake: init at 0.3
+Date: Wed, 17 Apr 2024 11:50:09 +0000
+Message-ID: <281746.c2061078468@nixpkgs.nixlore.dev>
+In-Reply-To: <281746@nixpkgs.nixlore.dev>
+References: <281746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281902#pullrequestreview-2004334111
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281746#issuecomment-2061078468
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ideally common.js and yarn-lockfile.js could come from a common derivation, but I don't have the spoons to properly review this right and having it is strictly still better than not due to the mentioned closure issues
-
-So I'll approve this. If you've ensured no build regressions or recent introductions of fixup-yarn-lock usage since last rebase that would need updating, then feel free to send this
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3801

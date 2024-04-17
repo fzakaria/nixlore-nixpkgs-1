@@ -1,27 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.base64io: 1.0.3 -> 1.0.3-unstable-2023-10-30
-Date: Tue, 16 Apr 2024 18:10:41 +0000
-Message-ID: <296018.rc1567767766@nixpkgs.nixlore.dev>
-In-Reply-To: <296018.rc1567718753@nixpkgs.nixlore.dev>
-References: <296018@nixpkgs.nixlore.dev> <296018.rc1567718753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simde: add riscv platforms
+Date: Wed, 17 Apr 2024 15:09:35 +0000
+Message-ID: <296011.merged.1713366575@nixpkgs.nixlore.dev>
+In-Reply-To: <296011@nixpkgs.nixlore.dev>
+References: <296011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296018#discussion_r1567767766
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296011
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/base64io/default.nix b/pkgs/development/python-modules/base64io/default.nix
-> @@ -1,25 +1,33 @@
-> [...]
-> +, unstableGitUpdater
->  }:
->  
->  buildPythonPackage rec {
->    pname = "base64io";
-> -  version = "1.0.3";
-> +  version = "1.0.3-unstable-2023-10-30";
->    format = "setuptools";
-
-Done
+Merged into master as cdb471ed7c872e67bb5e879e6306d6fc9d61ab04.

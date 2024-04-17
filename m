@@ -1,17 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ratarmount: 0.14.2 -> 0.15.0
-Date: Wed, 17 Apr 2024 15:18:52 +0000
-Message-ID: <303530.r2006347723@nixpkgs.nixlore.dev>
-In-Reply-To: <303530@nixpkgs.nixlore.dev>
-References: <303530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.97.0 -> 0.98.0
+Date: Wed, 17 Apr 2024 15:18:53 +0000
+Message-ID: <303363.c2061523636@nixpkgs.nixlore.dev>
+In-Reply-To: <303363@nixpkgs.nixlore.dev>
+References: <303363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303530#pullrequestreview-2006347723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303363#issuecomment-2061523636
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 303363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  1 package built:
+
+- opentelemetry-collector-contrib

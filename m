@@ -1,24 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python/hooks/python-imports-check-hook: use $python output if existing
-Date: Wed, 17 Apr 2024 08:01:14 +0000
-Message-ID: <304741.rc1568401002@nixpkgs.nixlore.dev>
-In-Reply-To: <304741.patch.d163f12f2c48@nixpkgs.nixlore.dev>
-References: <304741@nixpkgs.nixlore.dev> <304741.patch.d163f12f2c48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openwebrx: 1.2.0 -> 1.2.2
+Date: Wed, 17 Apr 2024 08:03:37 +0000
+Message-ID: <304660.r2005324185@nixpkgs.nixlore.dev>
+In-Reply-To: <304660@nixpkgs.nixlore.dev>
+References: <304660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304741#discussion_r1568401002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304660#pullrequestreview-2005324185
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-imports-check-hook.sh
-> @@ -6,8 +6,13 @@ pythonImportsCheckPhase () {
->  
->      if [ -n "$pythonImportsCheck" ]; then
->          echo "Check whether the following modules can be imported: $pythonImportsCheck"
-> -        export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
-> -        ( cd $out && eval "@pythonCheckInterpreter@ -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ[\"pythonImportsCheck\"].split()))'" )
-> +        checkPath=$out
+Approved.
 
-We should use something none generic to not overwrite potential other things from checkPhase. How about pythonImportsCheckOutput?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

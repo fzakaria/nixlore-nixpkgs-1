@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python312Packages.azure-keyvault-keys: 4.8.0 -> 4.9.0
-Date: Tue, 16 Apr 2024 20:11:58 +0000
-Message-ID: <296931.merged.1713298318@nixpkgs.nixlore.dev>
-In-Reply-To: <296931@nixpkgs.nixlore.dev>
-References: <296931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.2.0, build from sources
+Date: Wed, 17 Apr 2024 08:06:31 +0000
+Message-ID: <296686.rc1568407937@nixpkgs.nixlore.dev>
+In-Reply-To: <296686.patch.d6c7fa914e08@nixpkgs.nixlore.dev>
+References: <296686@nixpkgs.nixlore.dev> <296686.patch.d6c7fa914e08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296686#discussion_r1568407937
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7e20b2e091257b313982f25dd0ab59648174ca0.
+> diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
+> @@ -1,40 +1,72 @@
+> -{ lib, stdenv, fetchurl, unzip, nixosTests }:
+> +{ lib
+> +, stdenv
+
+nit: Unused binding `stdenv`
+```suggestion
+
+```

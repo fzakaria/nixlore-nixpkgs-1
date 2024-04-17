@@ -1,29 +1,34 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ligo:_1.4.0_=E2=86=92_1.6.0?=
-Date: Wed, 17 Apr 2024 09:16:35 +0000
-Message-ID: <304720.rc1568511267@nixpkgs.nixlore.dev>
-In-Reply-To: <304720.patch.4922992a0464@nixpkgs.nixlore.dev>
-References: <304720@nixpkgs.nixlore.dev> <304720.patch.4922992a0464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
+Date: Wed, 17 Apr 2024 09:21:14 +0000
+Message-ID: <304747.c2060804597@nixpkgs.nixlore.dev>
+In-Reply-To: <304747@nixpkgs.nixlore.dev>
+References: <304747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304720#discussion_r1568511267
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2060804597
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-> @@ -15,12 +15,12 @@
-> [...]
-> -  version = "1.4.0";
-> +  version = "1.6.0";
->    src = fetchFromGitLab {
->      owner = "ligolang";
->      repo = "ligo";
->      rev = version;
-> -    sha256 = "sha256-N2RkeKJ+lEyNJwpmF5sORmOkDhNmTYRYAgvyR7Pc5EI=";
-> +    sha256 = "sha256-ZPHOgozuUij9+4YXZTnn1koddQEQZe/yrpb+OPHO+nA=";
+> yes ideally, that is where the packages will be in the future.
 
-```suggestion
-    hash = "sha256-ZPHOgozuUij9+4YXZTnn1koddQEQZe/yrpb+OPHO+nA=";
-```
+I just moved it.
+
+> Very selfish question, how close are we to stable on this package ?
+> (just curiosity, I want to try it when it's stable, so no worries if
+> it takes time).
+
+There are few remaining issues for the final v1:
+
+- Replace `imap` crate by `imap-flow`
+
+- Improve local email support
+
+- Implement the thread view
+
+Also I need more users and more feedback, to see how the tool behaves in
+the real world. I would say that the core tool is stable and safe to
+use, except the sync feature which is still in beta. You can definitely
+use it to connect to your IMAP server and interact with it.

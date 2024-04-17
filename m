@@ -1,50 +1,191 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Wed, 17 Apr 2024 08:35:29 +0000
-Message-ID: <304747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
+Date: Wed, 17 Apr 2024 08:35:30 +0000
+Message-ID: <304747.patch.36fbcec3e032@nixpkgs.nixlore.dev>
+In-Reply-To: <304747@nixpkgs.nixlore.dev>
+References: <304747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747/commits/36fbcec3e0323a9a29e7a9a226a9cfdcee4ab614
 X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release note: https://github.com/soywod/himalaya/releases/tag/v1.0.0-beta.4
-Doc: https://pimalaya.org/himalaya/cli/v1.0.0-beta.4/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 +-
+ .../mailreaders/himalaya/default.nix          | 61 -----------------
+ pkgs/by-name/hi/himalaya/package.nix          | 67 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 4 files changed, 68 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/himalaya/default.nix
+ create mode 100644 pkgs/by-name/hi/himalaya/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304747
-base-commit: e7032a8c0c75b90c8e053f9aaa3e79ca63d4dfc7
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index a41a2944651c..9638896dbae5 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -177,7 +177,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `k3s`: was updated to version [v1.29](https://github.com/k3s-io/k3s/releases/tag/v1.29.1%2Bk3s2), all previous versions (k3s_1_26, k3s_1_27, k3s_1_28) will be removed. See [changelog and upgrade notes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.29.md#urgent-upgrade-notes) for more information.
+ 
+-- `himalaya` was updated to `v1.0.0-beta.3`, which introduces breaking changes. Check out the [release note](https://github.com/soywod/himalaya/releases/tag/v1.0.0-beta.3) for details.
++- `himalaya` was updated to `v1.0.0-beta.4`, which introduces breaking changes. Check out the [release note](https://github.com/soywod/himalaya/releases/tag/v1.0.0-beta.4) for details.
+ 
+ - The `power.ups` module now generates `upsd.conf`, `upsd.users` and `upsmon.conf` automatically from a set of new configuration options. This breaks compatibility with existing `power.ups` setups where these files were created manually. Back up these files before upgrading NixOS.
+ 
+diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+deleted file mode 100644
+index 7ab696685b52..000000000000
+--- a/pkgs/applications/networking/mailreaders/himalaya/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, stdenv
+-, pkg-config
+-, AppKit
+-, Cocoa
+-, Security
+-, installShellFiles
+-, installShellCompletions ? stdenv.hostPlatform == stdenv.buildPlatform
+-, installManPages ? stdenv.hostPlatform == stdenv.buildPlatform
+-, notmuch
+-, gpgme
+-, buildNoDefaultFeatures ? false
+-, buildFeatures ? []
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  inherit buildNoDefaultFeatures buildFeatures;
+-
+-  pname = "himalaya";
+-  version = "1.0.0-beta.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "soywod";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-B7eswDq4tKyg881i3pLd6h+HsObK0c2dQnYuvPAGJHk=";
+-  };
+-
+-  cargoSha256 = "jOzuCXsrtXp8dmJTBqrEq4nog6smEPbdsFAy+ruPtY8=";
+-
+-  nativeBuildInputs = [ ]
+-    ++ lib.optional (builtins.elem "pgp-gpg" buildFeatures) pkg-config
+-    ++ lib.optional (installManPages || installShellCompletions) installShellFiles;
+-
+-  buildInputs = [ ]
+-    ++ lib.optionals stdenv.isDarwin [ AppKit Cocoa Security ]
+-    ++ lib.optional (builtins.elem "notmuch" buildFeatures) notmuch
+-    ++ lib.optional (builtins.elem "pgp-gpg" buildFeatures) gpgme;
+-
+-  postInstall = lib.optionalString installManPages ''
+-    mkdir -p $out/man
+-    $out/bin/himalaya man $out/man
+-    installManPage $out/man/*
+-  '' + lib.optionalString installShellCompletions ''
+-    installShellCompletion --cmd himalaya \
+-      --bash <($out/bin/himalaya completion bash) \
+-      --fish <($out/bin/himalaya completion fish) \
+-      --zsh <($out/bin/himalaya completion zsh)
+-  '';
+-
+-  meta = with lib; {
+-    description = "CLI to manage emails";
+-    mainProgram = "himalaya";
+-    homepage = "https://pimalaya.org/himalaya/cli/latest/";
+-    changelog = "https://github.com/soywod/himalaya/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ soywod toastal yanganto ];
+-  };
+-}
+diff --git a/pkgs/by-name/hi/himalaya/package.nix b/pkgs/by-name/hi/himalaya/package.nix
+new file mode 100644
+index 000000000000..607bb775f8ff
+--- /dev/null
++++ b/pkgs/by-name/hi/himalaya/package.nix
+@@ -0,0 +1,67 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, pkg-config
++, darwin
++, installShellFiles
++, installShellCompletions ? stdenv.hostPlatform == stdenv.buildPlatform
++, installManPages ? stdenv.hostPlatform == stdenv.buildPlatform
++, notmuch
++, gpgme
++, buildNoDefaultFeatures ? false
++, buildFeatures ? []
++}:
++
++rustPlatform.buildRustPackage rec {
++  # Learn more about available cargo features at:
++  #  - <https://pimalaya.org/himalaya/cli/latest/installation.html#cargo>
++  inherit buildNoDefaultFeatures buildFeatures;
++
++  pname = "himalaya";
++  version = "1.0.0-beta.4";
++
++  src = fetchFromGitHub {
++    owner = "soywod";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-NrWBg0sjaz/uLsNs8/T4MkUgHOUvAWRix1O5usKsw6o=";
++  };
++
++  cargoSha256 = "YS8IamapvmdrOPptQh2Ef9Yold0IK1XIeGs0kDIQ5b8=";
++
++  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [
++    "-F${darwin.apple_sdk.frameworks.AppKit}/Library/Frameworks"
++    "-framework"
++    "AppKit"
++  ];
++
++  nativeBuildInputs = [ pkg-config ]
++    ++ lib.optional (builtins.elem "pgp-gpg" buildFeatures) pkg-config
++    ++ lib.optional (installManPages || installShellCompletions) installShellFiles;
++
++  buildInputs = [ ]
++    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ AppKit Cocoa Security ])
++    ++ lib.optional (builtins.elem "notmuch" buildFeatures) notmuch
++    ++ lib.optional (builtins.elem "pgp-gpg" buildFeatures) gpgme;
++
++  postInstall = lib.optionalString installManPages ''
++    mkdir -p $out/man
++    $out/bin/himalaya man $out/man
++    installManPage $out/man/*
++  '' + lib.optionalString installShellCompletions ''
++    installShellCompletion --cmd himalaya \
++      --bash <($out/bin/himalaya completion bash) \
++      --fish <($out/bin/himalaya completion fish) \
++      --zsh <($out/bin/himalaya completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "CLI to manage emails";
++    mainProgram = "himalaya";
++    homepage = "https://pimalaya.org/himalaya/cli/latest/";
++    changelog = "https://github.com/soywod/himalaya/blob/v${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ soywod toastal yanganto ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45ac70caa80e..be9edcff3dd1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31752,10 +31752,6 @@ with pkgs;
+ 
+   hexedit = callPackage ../applications/editors/hexedit { };
+ 
+-  himalaya = callPackage ../applications/networking/mailreaders/himalaya {
+-    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa Security;
+-  };
+-
+   hydrogen-web-unwrapped = callPackage ../applications/networking/instant-messengers/hydrogen-web/unwrapped.nix { };
+ 
+   hydrogen-web = callPackage ../applications/networking/instant-messengers/hydrogen-web/wrapper.nix {

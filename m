@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mahmoud-moursy" <mahmoud-moursy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.lua: remove patch that is already applied
-Date: Wed, 17 Apr 2024 09:38:00 +0000
-Message-ID: <304704.merged.1713346680@nixpkgs.nixlore.dev>
-In-Reply-To: <304704@nixpkgs.nixlore.dev>
-References: <304704@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: limine
+Date: Wed, 17 Apr 2024 09:41:07 +0000
+Message-ID: <304746.c2060843153@nixpkgs.nixlore.dev>
+In-Reply-To: <304746@nixpkgs.nixlore.dev>
+References: <304746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304704
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304746#issuecomment-2060843153
+X-GitHub-Login: mahmoud-moursy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e79a4cbd5cc5b3e2350c034251db10dbcf25727b.
+@48cf https://gist.github.com/T-O-R-U-S/bee8f950577be5f08fc0d351197f049f here it is

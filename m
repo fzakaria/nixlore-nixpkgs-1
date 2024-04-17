@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grandorgue: 3.14.0-1 -> 3.14.1-1
-Date: Wed, 17 Apr 2024 14:07:47 +0000
-Message-ID: <304790.r2006158801@nixpkgs.nixlore.dev>
-In-Reply-To: <304790@nixpkgs.nixlore.dev>
-References: <304790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fm-go: 1.0.0 -> 1.1.0
+Date: Wed, 17 Apr 2024 14:07:51 +0000
+Message-ID: <304791.r2006158947@nixpkgs.nixlore.dev>
+In-Reply-To: <304791@nixpkgs.nixlore.dev>
+References: <304791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304790#pullrequestreview-2006158801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304791#pullrequestreview-2006158947
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

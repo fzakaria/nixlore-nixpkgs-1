@@ -1,36 +1,36 @@
-From: "Morgan Jones" <me@numin.it>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] dwarf-fortress: dfhack: update to 50.12-r3
-Date: Wed, 17 Apr 2024 09:31:06 +0000
-Message-ID: <304756.patch.e683c1658d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] youtrack: 2024.1.26888 -> 2024.1.27971
+Date: Wed, 17 Apr 2024 09:31:07 +0000
+Message-ID: <304756.patch.59f0aeb71b56@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/e683c1658d06c145b342fb6e503f3d60f61069b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/59f0aeb71b56d67835a5ab9ead33e00be2f9f387
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/dwarf-fortress/dfhack/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/yo/youtrack/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-index 87e12211d9c7..156dac32c472 100644
---- a/pkgs/games/dwarf-fortress/dfhack/default.nix
-+++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
-@@ -85,10 +85,9 @@ let
-       needsPatches = true;
-     };
-     "50.12" = {
--      dfHackRelease = "50.12-r3rc1";
--      hash = "sha256-EcM/FLulGVJgaERFMpYi9O5i1QKZyFb0X4HQagVnO8k=";
--      xmlRev = "425bb89041565432bb5e9574baadbc15a7c5db0e";
--      prerelease = true;
-+      dfHackRelease = "50.12-r3";
-+      hash = "sha256-2mO8DpNmZRCV7IRY0arf3SMvlO4Pxs61Kxfh3q3k3HU=";
-+      xmlRev = "980b1af13acc31660dce632f913c968f52e2b275";
-     };
+diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
+index 73a7537498b4..564c86e2842c 100644
+--- a/pkgs/by-name/yo/youtrack/package.nix
++++ b/pkgs/by-name/yo/youtrack/package.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "youtrack";
+-  version = "2024.1.26888";
++  version = "2024.1.27971";
+ 
+   src = fetchzip {
+     url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.zip";
+-    hash = "sha256-RSqxL7w0Pd4MPpXx6FpZrxQkhhlZXwgy26eQIniE5FY=";
++    hash = "sha256-DropdHT3ZA4kuxyE8xyHB079OMzYH4zKPt38oW7XoFY=";
    };
  
+   nativeBuildInputs = [ makeBinaryWrapper ];

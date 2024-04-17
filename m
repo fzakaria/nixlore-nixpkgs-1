@@ -1,43 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python312Packages.zeroconf: 0.132.0 -> 0.132.2
-Date: Wed, 17 Apr 2024 09:31:17 +0000
-Message-ID: <304756.patch.ceb58ade832d@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pslib: fix build on darwin
+Date: Wed, 17 Apr 2024 09:31:18 +0000
+Message-ID: <304756.patch.79c288a84209@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/ceb58ade832d05e8e5124d5bd3e7e27d5083481b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/79c288a84209b7a6f8c87a7cdb2ef0765b58fc90
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.132.0...0.132.2
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.132.2
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pslib/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index a65afbbd3ffe..6ecbe58a996a 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/libraries/pslib/default.nix b/pkgs/development/libraries/pslib/default.nix
+index 94dead43a43e..98aaa5dcf335 100644
+--- a/pkgs/development/libraries/pslib/default.nix
++++ b/pkgs/development/libraries/pslib/default.nix
+@@ -14,13 +14,17 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ zlib libpng libjpeg giflib libtiff ];
  
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.132.0";
-+  version = "0.132.2";
-   pyproject = true;
++  env = lib.optionalAttrs stdenv.isDarwin {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  };
++
+   doCheck = true;
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-eHB+SkJU5aTQPF7QqRhYHMBJgN7EYZkwtk7gjxWxIno=";
-+    hash = "sha256-Jmz9zs//EVdBbEElq6OEfGZiOiMvjV5CJxZOM/lHvok=";
+   outputs = [ "out" "dev" "doc" ];
+ 
+   installPhase = ''
+     mkdir -p $out/lib
+-    for path in *.so *.so.* *.o *.o.*; do
++    for path in *.dylib *.so *.so.* *.o *.o.*; do
+       mv $path $out/lib/
+     done
+     mkdir -p $dev/include
+@@ -39,5 +43,6 @@ stdenv.mkDerivation rec {
+       "https://sourceforge.net/p/pslib/git/ci/master/tree/pslib/ChangeLog";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ ShamrockLee ];
++    platforms = platforms.unix;
    };
- 
-   postPatch = ''
+ }

@@ -1,31 +1,20 @@
-From: "Yaya" <github@uwu.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: set meta.mainProgram
-Date: Wed, 17 Apr 2024 13:58:31 +0000
-Message-ID: <304793.patch.c5dd9fac7532@nixpkgs.nixlore.dev>
-In-Reply-To: <304793@nixpkgs.nixlore.dev>
-References: <304793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] liberation-circuit: fix wrapper for non-gnome environments
+Date: Wed, 17 Apr 2024 14:01:48 +0000
+Message-ID: <304794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304793/commits/c5dd9fac75324df639cb6b08ada1f63198632013
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304794
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually applied from treewide commit ff1a94e523ae9fb272e0581f068baee5d1068476
----
- .../networking/instant-messengers/mattermost-desktop/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #285907.
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index f7b31021a80e..ac9d1b136934 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "Mattermost Desktop client";
-+    mainProgram = "mattermost-desktop";
-     homepage = "https://about.mattermost.com/";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.asl20;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304794
+base-commit: e402c3eb6d88384ca6c52ef1c53e61bdc9b84ddd

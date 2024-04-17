@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miraclecast: 1.0-20190403 -> 1.0-20231112
-Date: Sat, 13 Apr 2024 23:23:12 +0000
-Message-ID: <277656.merged.1713050592@nixpkgs.nixlore.dev>
-In-Reply-To: <277656@nixpkgs.nixlore.dev>
-References: <277656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vkcapture: 1.4.7 -> 1.5.0
+Date: Wed, 17 Apr 2024 13:12:47 +0000
+Message-ID: <277671.c2061232599@nixpkgs.nixlore.dev>
+In-Reply-To: <277671@nixpkgs.nixlore.dev>
+References: <277671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277656
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277671#issuecomment-2061232599
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e8bc41303b8d241b84c8a7d70db8822b4da0352.
+Superseded

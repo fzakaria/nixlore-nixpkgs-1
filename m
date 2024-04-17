@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2024.3.1 -> 2024.3.2
-Date: Wed, 17 Apr 2024 08:17:05 +0000
-Message-ID: <304668.merged.1713341825@nixpkgs.nixlore.dev>
-In-Reply-To: <304668@nixpkgs.nixlore.dev>
-References: <304668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: set service working directory to `home`
+Date: Wed, 17 Apr 2024 08:20:45 +0000
+Message-ID: <304737.merged.1713342045@nixpkgs.nixlore.dev>
+In-Reply-To: <304737@nixpkgs.nixlore.dev>
+References: <304737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304668
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304737
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe4dc191f54037435651b44cf94d2a194113f09.
+Merged into master as a844e1accb72598b2387a62b40224b92a32f84f2.

@@ -1,27 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: init at 1.38.0-48670
-Date: Wed, 17 Apr 2024 19:42:25 +0000
-Message-ID: <304337.rc1569416695@nixpkgs.nixlore.dev>
-In-Reply-To: <304337.rc1566962163@nixpkgs.nixlore.dev>
-References: <304337@nixpkgs.nixlore.dev> <304337.rc1566962163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjose: fix darwin build
+Date: Wed, 17 Apr 2024 19:58:11 +0000
+Message-ID: <304513.r2007017030@nixpkgs.nixlore.dev>
+In-Reply-To: <304513@nixpkgs.nixlore.dev>
+References: <304513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304337#discussion_r1569416695
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304513#pullrequestreview-2007017030
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
-> +    hash = "sha256-6LJEIkr1NA8HHxbLWtd/OTlPPErh05UTjVhjuZVcmTg=";
-> +  };
-> +
-> +  dontPatch = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  dontFixup = true;
+Approved.
 
-Done
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wljoywake: init at 0.3
-Date: Wed, 17 Apr 2024 11:50:09 +0000
-Message-ID: <281746.c2061078468@nixpkgs.nixlore.dev>
-In-Reply-To: <281746@nixpkgs.nixlore.dev>
-References: <281746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fixup-yarn-lock: split out from prefetch-yarn-deps
+Date: Wed, 17 Apr 2024 13:00:17 +0000
+Message-ID: <281902.c2061207559@nixpkgs.nixlore.dev>
+In-Reply-To: <281902@nixpkgs.nixlore.dev>
+References: <281902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281746#issuecomment-2061078468
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281902#issuecomment-2061207559
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3801
+Fyi, looks like this has a merge conflict now. If I get to testing at least no build regressions today, I'll push to this PR and merge it before it rots more

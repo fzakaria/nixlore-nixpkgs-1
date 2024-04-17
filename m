@@ -1,134 +1,140 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.67 -> 550.76
-Date: Wed, 17 Apr 2024 16:56:52 +0000
-Message-ID: <304821.c2061768944@nixpkgs.nixlore.dev>
-In-Reply-To: <304821@nixpkgs.nixlore.dev>
-References: <304821@nixpkgs.nixlore.dev>
+Subject: Build failure: apprise when cross-compiling x86_64 -> aarch64
+Date: Wed, 17 Apr 2024 17:04:29 +0000
+Message-ID: <304841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304821#issuecomment-2061768944
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304841
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  26 packages failed to build:
+Steps to reproduce the behavior:
+1. Cross-compile `apprise` to aarch64 on an x86_64 machine with the following command:
+   ```shell
+   $ nix-build \
+     -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz \
+     -E 'with import <nixpkgs> { crossSystem.config = "aarch64-unknown-linux-gnu"; }; python3.withPackages (packages: [ packages.apprise ])'
+   ```
+2. Note the build failure. The underlying error appears to be:
+   ```
+   /nix/store/gd3shnza1i50zn8zs04fa729ribr88m9-python3-3.11.8/bin/python3.11: No module named pip
+   ```
+### Build log
 
-- bottles
-- bottles-unwrapped
-- gl-gsync-demo
-- gwe
-- heroic
-- libvibrant
-- linuxPackages_latest-libre.nvidia_x11 (linuxKernel.packages.linux_latest_libre.nvidia_x11 ,linuxPackages_latest-libre.nvidia_x11_beta ,linuxPackages_latest-libre.nvidia_x11_production)
-- linuxPackages_latest-libre.nvidia_x11.bin (linuxKernel.packages.linux_latest_libre.nvidia_x11.bin ,linuxPackages_latest-libre.nvidia_x11_beta.bin ,linuxPackages_latest-libre.nvidia_x11_production.bin)
-- linuxPackages_latest-libre.nvidia_x11.firmware (linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware ,linuxPackages_latest-libre.nvidia_x11_beta.firmware ,linuxPackages_latest-libre.nvidia_x11_production.firmware)
-- linuxPackages_latest-libre.nvidia_x11.lib32 (linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32 ,linuxPackages_latest-libre.nvidia_x11_beta.lib32 ,linuxPackages_latest-libre.nvidia_x11_production.lib32)
-- linuxPackages_latest-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open ,linuxPackages_latest-libre.nvidia_x11_production_open ,linuxPackages_latest-libre.nvidia_x11_stable_open)
-- linuxPackages-libre.nvidia_x11 (linuxKernel.packages.linux_libre.nvidia_x11 ,linuxPackages-libre.nvidia_x11_beta ,linuxPackages-libre.nvidia_x11_production)
-- linuxPackages-libre.nvidia_x11.bin (linuxKernel.packages.linux_libre.nvidia_x11.bin ,linuxPackages-libre.nvidia_x11_beta.bin ,linuxPackages-libre.nvidia_x11_production.bin)
-- linuxPackages-libre.nvidia_x11.firmware (linuxKernel.packages.linux_libre.nvidia_x11.firmware ,linuxPackages-libre.nvidia_x11_beta.firmware ,linuxPackages-libre.nvidia_x11_production.firmware)
-- linuxPackages-libre.nvidia_x11.lib32 (linuxKernel.packages.linux_libre.nvidia_x11.lib32 ,linuxPackages-libre.nvidia_x11_beta.lib32 ,linuxPackages-libre.nvidia_x11_production.lib32)
-- linuxPackages-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_libre.nvidia_x11_beta_open ,linuxPackages-libre.nvidia_x11_production_open ,linuxPackages-libre.nvidia_x11_stable_open)
-- mangohud
-- mangohud.doc
-- mangohud.man
-- monitor
-- nvfancontrol
-- psensor
-- tuxclocker
-- tuxclocker-nvidia-plugin
-- tuxclocker-plugins-with-unfree
-- vibrantlinux
+Log
+```
+Sourcing python-remove-tests-dir-hook
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Using setuptoolsShellHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: unpackPhase
+unpacking source archive /nix/store/880a5x8hszpl5m40gcsxg5pvp9qshja2-apprise-1.7.6.tar.gz
+source root is apprise-1.7.6
+setting SOURCE_DATE_EPOCH to timestamp 1713053539 of file apprise-1.7.6/setup.cfg
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: configurePhase
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Running phase: buildPhase
+Executing setuptoolsBuildPhase
+/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/__init__.py:80: _DeprecatedInstaller: setuptools.installer and fetch_build_eggs are deprecated.
+!!
 
-  87 packages built:
+        ********************************************************************************
+        Requirements should be satisfied by a PEP 517 installer.
+        If you are using pip, you can try `pip install --use-pep517`.
+        ********************************************************************************
 
-- linuxKernel.packages.linux_4_19.nvidia_x11 (linuxKernel.packages.linux_4_19.nvidia_x11_beta ,linuxKernel.packages.linux_4_19.nvidia_x11_production)
-- linuxKernel.packages.linux_4_19.nvidia_x11.bin (linuxKernel.packages.linux_4_19.nvidia_x11_beta.bin ,linuxKernel.packages.linux_4_19.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_4_19.nvidia_x11.firmware (linuxKernel.packages.linux_4_19.nvidia_x11_beta.firmware ,linuxKernel.packages.linux_4_19.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_4_19.nvidia_x11.lib32 (linuxKernel.packages.linux_4_19.nvidia_x11_beta.lib32 ,linuxKernel.packages.linux_4_19.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open (linuxKernel.packages.linux_4_19.nvidia_x11_production_open ,linuxKernel.packages.linux_4_19.nvidia_x11_stable_open)
-- linuxPackages_4_19_hardened.nvidia_x11 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11 ,linuxPackages_4_19_hardened.nvidia_x11_beta ,linuxPackages_4_19_hardened.nvidia_x11_production)
-- linuxPackages_4_19_hardened.nvidia_x11.bin (linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin ,linuxPackages_4_19_hardened.nvidia_x11_beta.bin ,linuxPackages_4_19_hardened.nvidia_x11_production.bin)
-- linuxPackages_4_19_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware ,linuxPackages_4_19_hardened.nvidia_x11_beta.firmware ,linuxPackages_4_19_hardened.nvidia_x11_production.firmware)
-- linuxPackages_4_19_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32 ,linuxPackages_4_19_hardened.nvidia_x11_beta.lib32 ,linuxPackages_4_19_hardened.nvidia_x11_production.lib32)
-- linuxPackages_4_19_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open ,linuxPackages_4_19_hardened.nvidia_x11_production_open ,linuxPackages_4_19_hardened.nvidia_x11_stable_open)
-- linuxKernel.packages.linux_5_10.nvidia_x11 (linuxKernel.packages.linux_5_10.nvidia_x11_beta ,linuxKernel.packages.linux_5_10.nvidia_x11_production)
-- linuxKernel.packages.linux_5_10.nvidia_x11.bin (linuxKernel.packages.linux_5_10.nvidia_x11_beta.bin ,linuxKernel.packages.linux_5_10.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_5_10.nvidia_x11.firmware (linuxKernel.packages.linux_5_10.nvidia_x11_beta.firmware ,linuxKernel.packages.linux_5_10.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_5_10.nvidia_x11.lib32 (linuxKernel.packages.linux_5_10.nvidia_x11_beta.lib32 ,linuxKernel.packages.linux_5_10.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open (linuxKernel.packages.linux_5_10.nvidia_x11_production_open ,linuxKernel.packages.linux_5_10.nvidia_x11_stable_open)
-- linuxPackages_5_10_hardened.nvidia_x11 (linuxKernel.packages.linux_5_10_hardened.nvidia_x11 ,linuxPackages_5_10_hardened.nvidia_x11_beta ,linuxPackages_5_10_hardened.nvidia_x11_production)
-- linuxPackages_5_10_hardened.nvidia_x11.bin (linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin ,linuxPackages_5_10_hardened.nvidia_x11_beta.bin ,linuxPackages_5_10_hardened.nvidia_x11_production.bin)
-- linuxPackages_5_10_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware ,linuxPackages_5_10_hardened.nvidia_x11_beta.firmware ,linuxPackages_5_10_hardened.nvidia_x11_production.firmware)
-- linuxPackages_5_10_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32 ,linuxPackages_5_10_hardened.nvidia_x11_beta.lib32 ,linuxPackages_5_10_hardened.nvidia_x11_production.lib32)
-- linuxPackages_5_10_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open ,linuxPackages_5_10_hardened.nvidia_x11_production_open ,linuxPackages_5_10_hardened.nvidia_x11_stable_open)
-- linuxKernel.packages.linux_5_15.nvidia_x11 (linuxKernel.packages.linux_5_15.nvidia_x11_beta ,linuxKernel.packages.linux_5_15.nvidia_x11_production)
-- linuxKernel.packages.linux_5_15.nvidia_x11.bin (linuxKernel.packages.linux_5_15.nvidia_x11_beta.bin ,linuxKernel.packages.linux_5_15.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_5_15.nvidia_x11.firmware (linuxKernel.packages.linux_5_15.nvidia_x11_beta.firmware ,linuxKernel.packages.linux_5_15.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_5_15.nvidia_x11.lib32 (linuxKernel.packages.linux_5_15.nvidia_x11_beta.lib32 ,linuxKernel.packages.linux_5_15.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open (linuxKernel.packages.linux_5_15.nvidia_x11_production_open ,linuxKernel.packages.linux_5_15.nvidia_x11_stable_open)
-- linuxPackages_5_15_hardened.nvidia_x11 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11 ,linuxPackages_5_15_hardened.nvidia_x11_beta ,linuxPackages_5_15_hardened.nvidia_x11_production)
-- linuxPackages_5_15_hardened.nvidia_x11.bin (linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin ,linuxPackages_5_15_hardened.nvidia_x11_beta.bin ,linuxPackages_5_15_hardened.nvidia_x11_production.bin)
-- linuxPackages_5_15_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware ,linuxPackages_5_15_hardened.nvidia_x11_beta.firmware ,linuxPackages_5_15_hardened.nvidia_x11_production.firmware)
-- linuxPackages_5_15_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32 ,linuxPackages_5_15_hardened.nvidia_x11_beta.lib32 ,linuxPackages_5_15_hardened.nvidia_x11_production.lib32)
-- linuxPackages_5_15_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open ,linuxPackages_5_15_hardened.nvidia_x11_production_open ,linuxPackages_5_15_hardened.nvidia_x11_stable_open)
-- linuxKernel.packages.linux_5_4.nvidia_x11 (linuxKernel.packages.linux_5_4.nvidia_x11_beta ,linuxKernel.packages.linux_5_4.nvidia_x11_production)
-- linuxKernel.packages.linux_5_4.nvidia_x11.bin (linuxKernel.packages.linux_5_4.nvidia_x11_beta.bin ,linuxKernel.packages.linux_5_4.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_5_4.nvidia_x11.firmware (linuxKernel.packages.linux_5_4.nvidia_x11_beta.firmware ,linuxKernel.packages.linux_5_4.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_5_4.nvidia_x11.lib32 (linuxKernel.packages.linux_5_4.nvidia_x11_beta.lib32 ,linuxKernel.packages.linux_5_4.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open (linuxKernel.packages.linux_5_4.nvidia_x11_production_open ,linuxKernel.packages.linux_5_4.nvidia_x11_stable_open)
-- linuxPackages_5_4_hardened.nvidia_x11 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11 ,linuxPackages_5_4_hardened.nvidia_x11_beta ,linuxPackages_5_4_hardened.nvidia_x11_production)
-- linuxPackages_5_4_hardened.nvidia_x11.bin (linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin ,linuxPackages_5_4_hardened.nvidia_x11_beta.bin ,linuxPackages_5_4_hardened.nvidia_x11_production.bin)
-- linuxPackages_5_4_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware ,linuxPackages_5_4_hardened.nvidia_x11_beta.firmware ,linuxPackages_5_4_hardened.nvidia_x11_production.firmware)
-- linuxPackages_5_4_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32 ,linuxPackages_5_4_hardened.nvidia_x11_beta.lib32 ,linuxPackages_5_4_hardened.nvidia_x11_production.lib32)
-- linuxPackages_5_4_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open ,linuxPackages_5_4_hardened.nvidia_x11_production_open ,linuxPackages_5_4_hardened.nvidia_x11_stable_open)
-- linuxKernel.packages.linux_6_1.nvidia_x11 (linuxKernel.packages.linux_6_1.nvidia_x11_beta ,linuxKernel.packages.linux_6_1.nvidia_x11_production)
-- linuxKernel.packages.linux_6_1.nvidia_x11.bin (linuxKernel.packages.linux_6_1.nvidia_x11_beta.bin ,linuxKernel.packages.linux_6_1.nvidia_x11_production.bin)
-- linuxKernel.packages.linux_6_1.nvidia_x11.firmware (linuxKernel.packages.linux_6_1.nvidia_x11_beta.firmware ,linuxKernel.packages.linux_6_1.nvidia_x11_production.firmware)
-- linuxKernel.packages.linux_6_1.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1.nvidia_x11_beta.lib32 ,linuxKernel.packages.linux_6_1.nvidia_x11_production.lib32)
-- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1.nvidia_x11_production_open ,linuxKernel.packages.linux_6_1.nvidia_x11_stable_open)
-- linuxPackages_6_1_hardened.nvidia_x11 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11 ,linuxPackages_6_1_hardened.nvidia_x11_beta ,linuxPackages_6_1_hardened.nvidia_x11_production)
-- linuxPackages_6_1_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin ,linuxPackages_6_1_hardened.nvidia_x11_beta.bin ,linuxPackages_6_1_hardened.nvidia_x11_production.bin)
-- linuxPackages_6_1_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware ,linuxPackages_6_1_hardened.nvidia_x11_beta.firmware ,linuxPackages_6_1_hardened.nvidia_x11_production.firmware)
-- linuxPackages_6_1_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32 ,linuxPackages_6_1_hardened.nvidia_x11_beta.lib32 ,linuxPackages_6_1_hardened.nvidia_x11_production.lib32)
-- linuxPackages_6_1_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open ,linuxPackages_6_1_hardened.nvidia_x11_production_open ,linuxPackages_6_1_hardened.nvidia_x11_stable_open)
-- linuxPackages.nvidia_x11 (linuxKernel.packages.linux_6_6.nvidia_x11 ,linuxPackages.nvidia_x11_beta ,linuxPackages.nvidia_x11_production)
-- linuxPackages.nvidia_x11.bin (linuxKernel.packages.linux_6_6.nvidia_x11.bin ,linuxPackages.nvidia_x11_beta.bin ,linuxPackages.nvidia_x11_production.bin)
-- linuxPackages.nvidia_x11.firmware (linuxKernel.packages.linux_6_6.nvidia_x11.firmware ,linuxPackages.nvidia_x11_beta.firmware ,linuxPackages.nvidia_x11_production.firmware)
-- linuxPackages.nvidia_x11.lib32 (linuxKernel.packages.linux_6_6.nvidia_x11.lib32 ,linuxPackages.nvidia_x11_beta.lib32 ,linuxPackages.nvidia_x11_production.lib32)
-- linuxPackages.nvidia_x11_beta_open (linuxKernel.packages.linux_6_6.nvidia_x11_beta_open ,linuxPackages.nvidia_x11_production_open ,linuxPackages.nvidia_x11_stable_open)
-- linuxPackages_hardened.nvidia_x11 (linuxPackages_6_6_hardened.nvidia_x11 ,linuxPackages_hardened.nvidia_x11_beta ,linuxPackages_hardened.nvidia_x11_production)
-- linuxPackages_hardened.nvidia_x11.bin (linuxPackages_6_6_hardened.nvidia_x11.bin ,linuxPackages_hardened.nvidia_x11_beta.bin ,linuxPackages_hardened.nvidia_x11_production.bin)
-- linuxPackages_hardened.nvidia_x11.firmware (linuxPackages_6_6_hardened.nvidia_x11.firmware ,linuxPackages_hardened.nvidia_x11_beta.firmware ,linuxPackages_hardened.nvidia_x11_production.firmware)
-- linuxPackages_hardened.nvidia_x11.lib32 (linuxPackages_6_6_hardened.nvidia_x11.lib32 ,linuxPackages_hardened.nvidia_x11_beta.lib32 ,linuxPackages_hardened.nvidia_x11_production.lib32)
-- linuxPackages_hardened.nvidia_x11_beta_open (linuxPackages_6_6_hardened.nvidia_x11_beta_open ,linuxPackages_hardened.nvidia_x11_production_open ,linuxPackages_hardened.nvidia_x11_stable_open)
-- linuxPackages_latest.nvidia_x11 (linuxKernel.packages.linux_6_8.nvidia_x11 ,linuxPackages_latest.nvidia_x11_beta ,linuxPackages_latest.nvidia_x11_production)
-- linuxPackages_latest.nvidia_x11.bin (linuxKernel.packages.linux_6_8.nvidia_x11.bin ,linuxPackages_latest.nvidia_x11_beta.bin ,linuxPackages_latest.nvidia_x11_production.bin)
-- linuxPackages_latest.nvidia_x11.firmware (linuxKernel.packages.linux_6_8.nvidia_x11.firmware ,linuxPackages_latest.nvidia_x11_beta.firmware ,linuxPackages_latest.nvidia_x11_production.firmware)
-- linuxPackages_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_6_8.nvidia_x11.lib32 ,linuxPackages_latest.nvidia_x11_beta.lib32 ,linuxPackages_latest.nvidia_x11_production.lib32)
-- linuxPackages_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_6_8.nvidia_x11_beta_open ,linuxPackages_latest.nvidia_x11_production_open ,linuxPackages_latest.nvidia_x11_stable_open)
-- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11 ,linuxPackages_lqx.nvidia_x11_beta ,linuxPackages_lqx.nvidia_x11_production)
-- linuxPackages_lqx.nvidia_x11.bin (linuxKernel.packages.linux_lqx.nvidia_x11.bin ,linuxPackages_lqx.nvidia_x11_beta.bin ,linuxPackages_lqx.nvidia_x11_production.bin)
-- linuxPackages_lqx.nvidia_x11.firmware (linuxKernel.packages.linux_lqx.nvidia_x11.firmware ,linuxPackages_lqx.nvidia_x11_beta.firmware ,linuxPackages_lqx.nvidia_x11_production.firmware)
-- linuxPackages_lqx.nvidia_x11.lib32 (linuxKernel.packages.linux_lqx.nvidia_x11.lib32 ,linuxPackages_lqx.nvidia_x11_beta.lib32 ,linuxPackages_lqx.nvidia_x11_production.lib32)
-- linuxPackages_lqx.nvidia_x11_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_beta_open ,linuxPackages_lqx.nvidia_x11_production_open ,linuxPackages_lqx.nvidia_x11_stable_open)
-- linuxPackages_xanmod.nvidia_x11 (linuxKernel.packages.linux_xanmod.nvidia_x11 ,linuxPackages_xanmod.nvidia_x11_beta ,linuxPackages_xanmod.nvidia_x11_production)
-- linuxPackages_xanmod.nvidia_x11.bin (linuxKernel.packages.linux_xanmod.nvidia_x11.bin ,linuxPackages_xanmod.nvidia_x11_beta.bin ,linuxPackages_xanmod.nvidia_x11_production.bin)
-- linuxPackages_xanmod.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod.nvidia_x11.firmware ,linuxPackages_xanmod.nvidia_x11_beta.firmware ,linuxPackages_xanmod.nvidia_x11_production.firmware)
-- linuxPackages_xanmod.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod.nvidia_x11.lib32 ,linuxPackages_xanmod.nvidia_x11_beta.lib32 ,linuxPackages_xanmod.nvidia_x11_production.lib32)
-- linuxPackages_xanmod.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open ,linuxPackages_xanmod.nvidia_x11_production_open ,linuxPackages_xanmod.nvidia_x11_stable_open)
-- linuxPackages_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11 ,linuxPackages_xanmod_latest.nvidia_x11_beta ,linuxPackages_xanmod_latest.nvidia_x11_production ,linuxPackages_xanmod_stable.nvidia_x11 ,linuxPackages_xanmod_stable.nvidia_x11_beta ,linuxPackages_xanmod_stable.nvidia_x11_production)
-- linuxPackages_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin ,linuxPackages_xanmod_latest.nvidia_x11_beta.bin ,linuxPackages_xanmod_latest.nvidia_x11_production.bin ,linuxPackages_xanmod_stable.nvidia_x11.bin ,linuxPackages_xanmod_stable.nvidia_x11_beta.bin ,linuxPackages_xanmod_stable.nvidia_x11_production.bin)
-- linuxPackages_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware ,linuxPackages_xanmod_latest.nvidia_x11_beta.firmware ,linuxPackages_xanmod_latest.nvidia_x11_production.firmware ,linuxPackages_xanmod_stable.nvidia_x11.firmware ,linuxPackages_xanmod_stable.nvidia_x11_beta.firmware ,linuxPackages_xanmod_stable.nvidia_x11_production.firmware)
-- linuxPackages_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 ,linuxPackages_xanmod_latest.nvidia_x11_beta.lib32 ,linuxPackages_xanmod_latest.nvidia_x11_production.lib32 ,linuxPackages_xanmod_stable.nvidia_x11.lib32 ,linuxPackages_xanmod_stable.nvidia_x11_beta.lib32 ,linuxPackages_xanmod_stable.nvidia_x11_production.lib32)
-- linuxPackages_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open ,linuxPackages_xanmod_latest.nvidia_x11_production_open ,linuxPackages_xanmod_latest.nvidia_x11_stable_open ,linuxPackages_xanmod_stable.nvidia_x11_beta_open ,linuxPackages_xanmod_stable.nvidia_x11_production_open ,linuxPackages_xanmod_stable.nvidia_x11_stable_open)
-- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11 ,linuxPackages_zen.nvidia_x11_beta ,linuxPackages_zen.nvidia_x11_production)
-- linuxPackages_zen.nvidia_x11.bin (linuxKernel.packages.linux_zen.nvidia_x11.bin ,linuxPackages_zen.nvidia_x11_beta.bin ,linuxPackages_zen.nvidia_x11_production.bin)
-- linuxPackages_zen.nvidia_x11.firmware (linuxKernel.packages.linux_zen.nvidia_x11.firmware ,linuxPackages_zen.nvidia_x11_beta.firmware ,linuxPackages_zen.nvidia_x11_production.firmware)
-- linuxPackages_zen.nvidia_x11.lib32 (linuxKernel.packages.linux_zen.nvidia_x11.lib32 ,linuxPackages_zen.nvidia_x11_beta.lib32 ,linuxPackages_zen.nvidia_x11_production.lib32)
-- linuxPackages_zen.nvidia_x11_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_beta_open ,linuxPackages_zen.nvidia_x11_production_open ,linuxPackages_zen.nvidia_x11_stable_open)
-- xpraWithNvenc
-- xpraWithNvenc.dist
+!!
+  dist.fetch_build_eggs(dist.setup_requires)
+/nix/store/gd3shnza1i50zn8zs04fa729ribr88m9-python3-3.11.8/bin/python3.11: No module named pip
+Traceback (most recent call last):
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/installer.py", line 101, in _fetch_build_egg_no_warn
+    subprocess.check_call(cmd)
+  File "/nix/store/gd3shnza1i50zn8zs04fa729ribr88m9-python3-3.11.8/lib/python3.11/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/nix/store/gd3shnza1i50zn8zs04fa729ribr88m9-python3-3.11.8/bin/python3.11', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmp350z_faa', '--quiet', 'babel']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/build/apprise-1.7.6/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 63, in <module>
+    setup(
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/__init__.py", line 102, in setup
+    _install_setup_requires(attrs)
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/__init__.py", line 75, in _install_setup_requires
+    _fetch_build_eggs(dist)
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/__init__.py", line 80, in _fetch_build_eggs
+    dist.fetch_build_eggs(dist.setup_requires)
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/dist.py", line 636, in fetch_build_eggs
+    return _fetch_build_eggs(self, requires)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/installer.py", line 38, in _fetch_build_eggs
+    resolved_dists = pkg_resources.working_set.resolve(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/pkg_resources/__init__.py", line 813, in resolve
+    dist = self._resolve_dist(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/pkg_resources/__init__.py", line 849, in _resolve_dist
+    dist = best[req.key] = env.best_match(
+                           ^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/pkg_resources/__init__.py", line 1119, in best_match
+    return self.obtain(req, installer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/pkg_resources/__init__.py", line 1130, in obtain
+    return installer(requirement) if installer else None
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hfqiwpsw61l3vpvmafa0lqzz8gi2x44q-python3.11-setuptools-69.1.1-aarch64-unknown-linux-gnu/lib/python3.11/site-packages/setuptools/installer.py", line 103, in _fetch_build_egg_no_warn
+    raise DistutilsError(str(e)) from e
+distutils.errors.DistutilsError: Command '['/nix/store/gd3shnza1i50zn8zs04fa729ribr88m9-python3-3.11.8/bin/python3.11', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmp350z_faa', '--quiet', 'babel']' returned non-zero exit status 1.
+/nix/store/rn7lsr9nv8d15pwk5fq463bpq845siq4-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context   
+```
+### Additional context
+
+This doesn't happen when compiling for the current architecture.
+
+### Notify maintainers
+
+@marsam
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.27, NixOS, 24.05 (Uakari), 24.05.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(jack): `""`
+ - nixpkgs: `/nix/store/bf6y30fpqizajg6wn2yq8c8x8gx0wwip-source`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304841

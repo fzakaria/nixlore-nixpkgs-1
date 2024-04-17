@@ -1,38 +1,34 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] dotnet: add self-contained test
-Date: Wed, 17 Apr 2024 12:51:11 +0000
-Message-ID: <304780.patch.7150d7e203ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] dotnet: force ICU to be loaded during tests
+Date: Wed, 17 Apr 2024 12:51:12 +0000
+Message-ID: <304780.patch.81693c96bab6@nixpkgs.nixlore.dev>
 In-Reply-To: <304780@nixpkgs.nixlore.dev>
 References: <304780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304780/commits/7150d7e203ab92fb914e08a780d30b6493e6988d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304780/commits/81693c96bab62e166a9828a76533823370def2a8
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dotnet/common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/compilers/dotnet/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/dotnet/common.nix b/pkgs/development/compilers/dotnet/common.nix
-index a26617149837..7cd37975f988 100644
+index 7cd37975f988..49f3e3be4d77 100644
 --- a/pkgs/development/compilers/dotnet/common.nix
 +++ b/pkgs/development/compilers/dotnet/common.nix
-@@ -98,6 +98,15 @@
-         run = checkConsoleOutput "$src/test";
-       };
+@@ -71,8 +71,10 @@
+                 export DOTNET_ROOT=${runtime}
+               '' + run);
  
-+      self-contained = mkDotnetTest {
-+        name = "self-contained";
-+        template = "console";
-+        usePackageSource = true;
-+        build = "dotnet publish --use-current-runtime --sc -o $out";
-+        runtime = null;
-+        run = checkConsoleOutput "$src/test";
-+      };
-+
-       single-file = mkDotnetTest {
-         name = "single-file";
-         template = "console";
++      # Setting LANG to something other than 'C' forces the runtime to search
++      # for ICU, which will be required in most user environments.
+       checkConsoleOutput = command: ''
+-        output="$(${command})"
++        output="$(LANG=C.UTF-8 ${command})"
+         # yes, older SDKs omit the comma
+         [[ "$output" =~ Hello,?\ World! ]] && touch "$out"
+       '';

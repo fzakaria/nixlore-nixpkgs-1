@@ -1,35 +1,35 @@
-From: "ners" <ners@gmx.ch>
+From: "Stefan Hojer" <mail@stefanhojer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] jetbrains.clion: add missing dependencies
-Date: Wed, 17 Apr 2024 09:31:19 +0000
-Message-ID: <304756.patch.e7e99e2e219a@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] vendir: fix version number in binary
+Date: Wed, 17 Apr 2024 09:31:20 +0000
+Message-ID: <304756.patch.50af023d028f@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/e7e99e2e219a74753ff8aa14ed57231597ad6b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/50af023d028f15a3010742b263af89d83ad46b65
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is needed, so `minimumRequiredVersion` of vendir.yml works as
+expected.
 ---
- pkgs/applications/editors/jetbrains/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/vendir/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fa055bd83050..4c53a5bbe59e 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -100,10 +100,12 @@ rec {
-   clion = (mkJetBrainsProduct {
-     pname = "clion";
-     extraBuildInputs = lib.optionals (stdenv.isLinux) [
-+      fontconfig
-       python3
-       stdenv.cc.cc
-       openssl
-       libxcrypt-legacy
-+      lttng-ust_2_12
-       musl
-     ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-       expat
+diff --git a/pkgs/development/tools/vendir/default.nix b/pkgs/development/tools/vendir/default.nix
+index d7be7022a9d8..8d3a0668cf33 100644
+--- a/pkgs/development/tools/vendir/default.nix
++++ b/pkgs/development/tools/vendir/default.nix
+@@ -15,6 +15,10 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/vendir" ];
+ 
++  ldflags = [
++    "-X carvel.dev/vendir/pkg/vendir/version.Version=${version}"
++  ];
++
+   meta = with lib; {
+     description = "CLI tool to vendor portions of git repos, github releases, helm charts, docker image contents, etc. declaratively";
+     mainProgram = "vendir";

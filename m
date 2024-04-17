@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudfox: 1.13.4 -> 1.14.0
-Date: Wed, 17 Apr 2024 08:11:58 +0000
-Message-ID: <304674.merged.1713341518@nixpkgs.nixlore.dev>
-In-Reply-To: <304674@nixpkgs.nixlore.dev>
-References: <304674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.yfinance: 0.2.37 -> 0.2.38
+Date: Wed, 17 Apr 2024 08:12:10 +0000
+Message-ID: <304708.merged.1713341530@nixpkgs.nixlore.dev>
+In-Reply-To: <304708@nixpkgs.nixlore.dev>
+References: <304708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304708
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f76245e6cab4397bb138138ce9c3cd31334a91f6.
+Merged into master as 81df1d684efa3823729fbc8596970385fe7575af.

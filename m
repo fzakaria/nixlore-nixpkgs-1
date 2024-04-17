@@ -1,22 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.yfinance: 0.2.37 -> 0.2.38
-Date: Wed, 17 Apr 2024 06:38:11 +0000
-Message-ID: <304708.c2060485939@nixpkgs.nixlore.dev>
-In-Reply-To: <304708@nixpkgs.nixlore.dev>
-References: <304708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.kserve: init at 0.12.1
+Date: Wed, 17 Apr 2024 06:38:31 +0000
+Message-ID: <304646.c2060486387@nixpkgs.nixlore.dev>
+In-Reply-To: <304646@nixpkgs.nixlore.dev>
+References: <304646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304708#issuecomment-2060485939
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304646#issuecomment-2060486387
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304708` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 304646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  10 packages built:
 
-- python311Packages.yfinance
-- python311Packages.yfinance.dist
-- python312Packages.yfinance
-- python312Packages.yfinance.dist
+- python311Packages.cloudevents
+- python311Packages.cloudevents.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python311Packages.timing-asgi
+- python311Packages.timing-asgi.dist
+- python312Packages.cloudevents
+- python312Packages.cloudevents.dist
+- python312Packages.timing-asgi
+- python312Packages.timing-asgi.dist

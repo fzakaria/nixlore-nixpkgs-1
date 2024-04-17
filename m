@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pyprland: 2.2.3 -> 2.2.5
-Date: Wed, 17 Apr 2024 09:31:13 +0000
-Message-ID: <304756.patch.96614a06f441@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] containerlab: 0.49.0 -> 0.54.2
+Date: Wed, 17 Apr 2024 09:31:14 +0000
+Message-ID: <304756.patch.354a68270660@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/96614a06f441e860e44aa73fb952ea51b562e218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/354a6827066030b81fb0a6dbf9be4b949cd0ddb9
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyprland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/containerlab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index c5681e11db54..baa05e840c66 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+index a2fb4d8b59d4..9cf57276a2ea 100644
+--- a/pkgs/tools/networking/containerlab/default.nix
++++ b/pkgs/tools/networking/containerlab/default.nix
+@@ -6,18 +6,18 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "pyprland";
--  version = "2.2.3";
-+  version = "2.2.5";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "containerlab";
+-  version = "0.49.0";
++  version = "0.54.2";
  
-   disabled = python3Packages.pythonOlder "3.10";
-@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "hyprland-community";
-     repo = "pyprland";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WGLcrmKHti5Hu2Ed4/G1UgYGXPyGYHmkPK/yo4gdMNM=";
-+    hash = "sha256-ech+KqB0SyFYDWNP+luv+K2aDjJHZDWp72V6wkGBJJw=";
+   src = fetchFromGitHub {
+     owner = "srl-labs";
+     repo = "containerlab";
+     rev = "v${version}";
+-    hash = "sha256-dSy+4hsuigBSULDfsUW/kArcQByrtUeF3InMRuqFtu4=";
++    hash = "sha256-XRFSfMe08w69oudCDGfnJxROA7ycZEMNbAWP6zJKTN0=";
    };
  
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  vendorHash = "sha256-mm3D8WQtgWT9LCWlTZIV5GJ9rIyd3iX8b6zWIpqEwnk=";
++  vendorHash = "sha256-+buFaaUb4wCrlIBG+SwPXp/PqU/qvdfHTpEH4OrXsUs=";
+ 
+   ldflags = [
+     "-s"

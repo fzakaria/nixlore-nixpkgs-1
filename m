@@ -1,53 +1,47 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] expand-response-params: add description
-Date: Wed, 17 Apr 2024 18:21:03 +0000
-Message-ID: <304861.patch.b544fd9605ae@nixpkgs.nixlore.dev>
-In-Reply-To: <304861@nixpkgs.nixlore.dev>
-References: <304861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trust-dns: 0.24.0 -> 0.24.1
+Date: Wed, 17 Apr 2024 18:24:33 +0000
+Message-ID: <304862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304861/commits/b544fd9605ae011e851e30c1684b804cf05e1204
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304862
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the tool is exposed more prominently now, we should clear up what
-it is and note that it is to be considered unstable, i.e. we may change
-it if the necessity arises. (In practice it is probably going to be
-fairly stable though, as compiler interfaces tend to be quite stable.)
+## Description of changes
 
-Should we add a version?
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../expand-response-params/default.nix           | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/expand-response-params/default.nix b/pkgs/build-support/expand-response-params/default.nix
-index 7ce15e98c8d9..6868ab97d896 100644
---- a/pkgs/build-support/expand-response-params/default.nix
-+++ b/pkgs/build-support/expand-response-params/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv }:
-+{ stdenv, lib }:
- 
- # A "response file" is a sequence of arguments that is passed via a
- # file, rather than via argv[].
-@@ -25,4 +25,18 @@ stdenv.mkDerivation {
-     mkdir -p $prefix/bin
-     mv expand-response-params $prefix/bin/
-   '';
-+
-+  meta = {
-+    description = "Internal tool used by the nixpkgs wrapper scripts for processing response files";
-+    longDescription = ''
-+      expand-response-params is a tool that allows for obtaining a full list of all
-+      arguments passed in a given compiler command line including those passed via
-+      so-called response files. The nixpkgs wrapper scripts for bintools and C
-+      compilers use it for processing compiler flags. As it is developed in
-+      conjunction with the nixpkgs wrapper scripts, it should be considered as
-+      unstable and subject to change.
-+    '';
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+  };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304862
+base-commit: afa22faa294ba0d52a4b86217d1fefee8aea52a6

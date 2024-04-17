@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.16.7 -> 4.16.8
-Date: Wed, 17 Apr 2024 06:21:16 +0000
-Message-ID: <304657.r2005138663@nixpkgs.nixlore.dev>
-In-Reply-To: <304657@nixpkgs.nixlore.dev>
-References: <304657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.66 -> 3.2.68
+Date: Wed, 17 Apr 2024 06:24:43 +0000
+Message-ID: <304650.c2060468148@nixpkgs.nixlore.dev>
+In-Reply-To: <304650@nixpkgs.nixlore.dev>
+References: <304650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304657#pullrequestreview-2005138663
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304650#issuecomment-2060468148
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 304650` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  2 packages built:
+
+- checkov
+- checkov.dist

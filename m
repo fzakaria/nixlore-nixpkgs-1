@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: unstable-2024-04-10 -> unstable-2024-04-16
-Date: Wed, 17 Apr 2024 16:21:14 +0000
-Message-ID: <304469.merged.1713370874@nixpkgs.nixlore.dev>
-In-Reply-To: <304469@nixpkgs.nixlore.dev>
-References: <304469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kodi: make overrideAttrs and withPackages composable
+Date: Wed, 17 Apr 2024 16:36:23 +0000
+Message-ID: <304097.c2061727611@nixpkgs.nixlore.dev>
+In-Reply-To: <304097@nixpkgs.nixlore.dev>
+References: <304097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304469
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304097#issuecomment-2061727611
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9884c918e77633eeed17863ae5862254b3e502ab.
+@SuperSandro2000 - any chance you can take a look at this as well? :heart:

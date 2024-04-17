@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modules/programs/rio.nix: eval failure due to missing `lib.mdDoc`
-Date: Wed, 17 Apr 2024 17:58:12 +0000
-Message-ID: <304849.closed.1713376692@nixpkgs.nixlore.dev>
-In-Reply-To: <304849@nixpkgs.nixlore.dev>
-References: <304849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.editdistpy: 0.1.3 -> 0.1.4
+Date: Wed, 17 Apr 2024 18:01:36 +0000
+Message-ID: <304837.r2006735406@nixpkgs.nixlore.dev>
+In-Reply-To: <304837@nixpkgs.nixlore.dev>
+References: <304837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304849
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304837#pullrequestreview-2006735406
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>

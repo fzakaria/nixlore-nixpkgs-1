@@ -1,15 +1,15 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gns3-server: fix ubridge_path
-Date: Wed, 17 Apr 2024 05:57:15 +0000
-Message-ID: <292095.closed.1713333435@nixpkgs.nixlore.dev>
-In-Reply-To: <292095@nixpkgs.nixlore.dev>
-References: <292095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktlint: 1.1.1 -> 1.2.1
+Date: Wed, 17 Apr 2024 15:26:42 +0000
+Message-ID: <292145.merged.1713367602@nixpkgs.nixlore.dev>
+In-Reply-To: <292145@nixpkgs.nixlore.dev>
+References: <292145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292095
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292145
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bad6d5d22e7c6502d147f19b20bbbf759c5ee558.

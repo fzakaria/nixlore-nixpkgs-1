@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parole: "The stream is taking too much time to load"
-Date: Wed, 17 Apr 2024 05:33:35 +0000
-Message-ID: <304308.c2060387160@nixpkgs.nixlore.dev>
-In-Reply-To: <304308@nixpkgs.nixlore.dev>
-References: <304308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-redis-exporter: allow `AF_UNIX`
+Date: Wed, 17 Apr 2024 05:57:43 +0000
+Message-ID: <304205.merged.1713333463@nixpkgs.nixlore.dev>
+In-Reply-To: <304205@nixpkgs.nixlore.dev>
+References: <304205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304308#issuecomment-2060387160
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304205
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof. I'll send in a fix in a bit.
+Merged into master as ab7b278a52a5e09353341c72daaa8074b6ad4e90.

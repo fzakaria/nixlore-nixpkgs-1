@@ -1,13 +1,13 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "merspieler" <merspieler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Littlenavmap
-Date: Wed, 17 Apr 2024 13:28:15 +0000
-Message-ID: <303912.rc1568847235@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 13:39:07 +0000
+Message-ID: <303912.rc1568864258@nixpkgs.nixlore.dev>
 In-Reply-To: <303912.rc1567565219@nixpkgs.nixlore.dev>
 References: <303912@nixpkgs.nixlore.dev> <303912.rc1567565219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#discussion_r1568847235
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303912#discussion_r1568864258
+X-GitHub-Login: merspieler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.asl20;
 > +    platforms = platforms.linux;
 
-ofborg can compile on 4 platforms afaik
+yes, but how do I actually test if it works? it doesn't give me a VNC connection to actually sure it all works...

@@ -1,147 +1,55 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: fix --self-contained builds
-Date: Wed, 17 Apr 2024 23:04:46 +0000
-Message-ID: <304780.c2062624634@nixpkgs.nixlore.dev>
-In-Reply-To: <304780@nixpkgs.nixlore.dev>
-References: <304780@nixpkgs.nixlore.dev>
+Subject: Build failure: ollama (ROCm)
+Date: Wed, 17 Apr 2024 23:05:41 +0000
+Message-ID: <304924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304780#issuecomment-2062624634
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304924
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  129 packages built:
+Steps to reproduce the behavior:
+1. Enable ROCm in build
+2. build ollama 0.1.31 
 
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- am2rlauncher
-- audiobookshelf
-- avalonia-ilspy
-- azure-functions-core-tools
-- bicep
-- bililiverecorder
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore
-- dotnet-aspnetcore_7
-- dotnet-aspnetcore_8
-- dotnet-outdated
-- dotnet-runtime
-- dotnet-runtime_7
-- dotnet-runtime_8
-- dotnet-sdk
-- dotnet-sdk_7
-- dotnet-sdk_8
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_9_0
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- git-credential-manager
-- github-runner
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.rider
-- kavita
-- knossosnet
-- libation
-- lidarr
-- lubelogger
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- technitium-dns-server
-- tone
-- torrentstream
-- vintagestory
-- wasabibackend
-- xivlauncher
+### Build log
+
+https://gist.github.com/nonetrix/10fdd65e4e3e756a56b9053a96f9acf8
+
+### Additional context
+
+Using RX 6800
+
+### Notify maintainers
+
+@abysssol @dit7ya @elohmeier
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+~ 
+♥ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.5, NixOS, 24.05 (Uakari), 24.05.20240412.cfd6b5f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/yy5l09gfsagkv8rswblknmsjc2gyr20d-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304924

@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] drawterm: unstable-2024-03-31 -> unstable-2024-04-05
-Date: Wed, 17 Apr 2024 09:31:01 +0000
-Message-ID: <304756.patch.89bc906791f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] dwarf-fortress: update release notes
+Date: Wed, 17 Apr 2024 09:31:02 +0000
+Message-ID: <304756.patch.317757ab60e7@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/89bc906791f28daa87ca9e59c08d2122ee24adb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/317757ab60e79f22e21903d503a605fc116b3635
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/drawterm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
-index b1e7acb3f8f5..e6d401ebc237 100644
---- a/pkgs/tools/admin/drawterm/default.nix
-+++ b/pkgs/tools/admin/drawterm/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index a8cefa0da604..246213c77310 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -401,6 +401,14 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "unstable-2024-03-31";
-+  version = "unstable-2024-04-05";
+   - `nomad_1_4` has been removed, as it is now unsupported upstream.
  
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "401b33384215ea3f7e6a89e61f75e8acb35a3cc4";
--    hash = "sha256-BJqZ4gf6PvGlpS3sab3pLqNxVFIM5nzLRrswrR/ehE4=";
-+    rev = "c3d7782a0cbb0aee91edae9b2850d053f27a6f0e";
-+    hash = "sha256-2Iluv/cRouAvKyH5W8llAJm+SrofFkE2N5WnnFf++EU=";
-   };
- 
-   enableParallelBuilding = true;
++- Dwarf Fortress has been updated to version 50, and its derivations continue to menace with spikes of Nix and bash. Version 50 is identical to the version on Steam, but without the paid elements like tilepacks.
++  dfhack and Dwarf Therapist still work, and older versions are still packaged in case you'd like to roll back. Note that DF 50 saves will not be compatible with DF 0.47 and earlier.
++  See [Bay 12 Games](http://www.bay12games.com/dwarves/) for more details on what's new in Dwarf Fortress.
++
++  - Running an earlier version can be achieved through an override: `dwarf-fortress-packages.dwarf-fortress-full.override { dfVersion = "0.47.5"; }`
++
++  - Ruby plugin support has been disabled in DFHack. Many of the Ruby plugins have been converted to Lua, and support was removed upstream due to frequent crashes.
++
+ - The `livebook` package is now built as a `mix release` instead of an `escript`.
+   This means that configuration now has to be done using [environment variables](https://hexdocs.pm/livebook/readme.html#environment-variables) instead of command line arguments.
+   This has the further implication that the `livebook` service configuration has changed:

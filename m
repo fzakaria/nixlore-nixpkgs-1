@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.7 -> 2.1.8
-Date: Wed, 17 Apr 2024 14:08:58 +0000
-Message-ID: <304610.merged.1713362938@nixpkgs.nixlore.dev>
-In-Reply-To: <304610@nixpkgs.nixlore.dev>
-References: <304610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: fix compose-android-packages on non-x86_64 environments
+Date: Wed, 17 Apr 2024 14:09:19 +0000
+Message-ID: <304716.c2061355071@nixpkgs.nixlore.dev>
+In-Reply-To: <304716@nixpkgs.nixlore.dev>
+References: <304716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304610
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304716#issuecomment-2061355071
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0cbd08daebb6b12bdc20c303542192fd84de140.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3803

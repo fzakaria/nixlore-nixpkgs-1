@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable P2P DMA, NVMe Target Passthrough, Fabrics In-Band Auth and TCP TLS.
-Date: Wed, 17 Apr 2024 16:51:18 +0000
-Message-ID: <293302.merged.1713372678@nixpkgs.nixlore.dev>
-In-Reply-To: <293302@nixpkgs.nixlore.dev>
-References: <293302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glfw: 3.3.10 -> 3.4
+Date: Wed, 17 Apr 2024 20:48:19 +0000
+Message-ID: <293296.rc1569526581@nixpkgs.nixlore.dev>
+In-Reply-To: <293296.patch.c857877a3a22@nixpkgs.nixlore.dev>
+References: <293296@nixpkgs.nixlore.dev> <293296.patch.c857877a3a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293302
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293296#discussion_r1569526581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d205596f17d89a7205af1c7a9cd419be382d7557.
+> diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
+> @@ -29,16 +29,18 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs =
+>      lib.optionals stdenv.isDarwin [ Carbon Cocoa Kernel ]
+> -    ++ lib.optionals (stdenv.isLinux && waylandSupport) [ wayland wayland-protocols libxkbcommon ]
+> +    ++ lib.optionals (stdenv.isLinux && waylandSupport) [ wayland wayland-scanner wayland-protocols libxkbcommon ]
+
+wayland-scanner belongs into nativeBuildInputs

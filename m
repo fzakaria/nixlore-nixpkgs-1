@@ -1,55 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python312Packages.sigstore-rekor-types: refactor
-Date: Wed, 17 Apr 2024 09:31:58 +0000
-Message-ID: <304756.patch.428f5e5ae78f@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python311Packages.sigstore: 2.1.0 -> 2.1.5
+Date: Wed, 17 Apr 2024 09:31:59 +0000
+Message-ID: <304756.patch.c59ceae809fb@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/428f5e5ae78fa0a79967a88d6aa0359cd3ecffca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/c59ceae809fbdfc67b0db58b0fb661f3cbafe55c
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sigstore-rekor-types/default.nix          | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+Diff: https://github.com/sigstore/sigstore-python/compare/refs/tags/v2.1.0...v2.1.5
 
-diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-index a58595ed19a9..7498a29ee104 100644
---- a/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-+++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-@@ -1,9 +1,10 @@
--{ lib
+Changelog: https://github.com/sigstore/sigstore-python/blob/2.1.5/CHANGELOG.md
+---
+ pkgs/development/python-modules/sigstore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
+index 8e592a898931..0bdfb0e83af4 100644
+--- a/pkgs/development/python-modules/sigstore/default.nix
++++ b/pkgs/development/python-modules/sigstore/default.nix
+@@ -11,18 +11,18 @@
+ , pyjwt
+ , pyopenssl
+ , pytestCheckHook
++, pythonOlder
+ , requests
+ , rich
+ , securesystemslib
+ , sigstore-protobuf-specs
+ , sigstore-rekor-types
+ , tuf
 -, pythonOlder
--, pydantic
--, flit-core
--, fetchFromGitHub
--, buildPythonPackage
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  flit-core,
-+  pydantic,
-+  pythonOlder,
  }:
  
  buildPythonPackage rec {
-@@ -20,13 +21,9 @@ buildPythonPackage rec {
-     hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
+   pname = "sigstore-python";
+-  version = "2.1.0";
++  version = "2.1.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "sigstore";
+     repo = "sigstore-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WH6Pme8ZbfW5xqBT056eVJ3HZP1D/lAULtyN6k0uMaA=";
++    hash = "sha256-lqmrM4r1yPVCcvWNC9CKYMyryuIyliI2Y+TAYgAwA1Y=";
    };
  
--  nativeBuildInputs = [
--    flit-core
--  ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
--    pydantic
--  ] ++ pydantic.optional-dependencies.email;
-+  dependencies = [ pydantic ] ++ pydantic.optional-dependencies.email;
- 
-   # Module has no tests
-   doCheck = false;
+   build-system = [

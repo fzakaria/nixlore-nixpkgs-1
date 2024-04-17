@@ -1,40 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python311Packages.langchain-core: 0.1.42 -> 0.1.43
-Date: Wed, 17 Apr 2024 09:32:07 +0000
-Message-ID: <304756.patch.d9c68601a8f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] gleam: 1.0.0 -> 1.1.0
+Date: Wed, 17 Apr 2024 09:32:08 +0000
+Message-ID: <304756.patch.3fbb8ce546df@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/d9c68601a8f60e8bafbff2c38f0ef68cbbf49372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/3fbb8ce546df6b18dca86d8a232bd65369eb7212
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/gleam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index e7c3361e7158..bab510205cff 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index 5dc3976025a8..7e5fd44916b5 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -12,13 +12,13 @@
  
- buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.1.42";
-+  version = "0.1.43";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "1.0.0";
++  version = "1.1.0";
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_core";
-     inherit version;
--    hash = "sha256-QHUb9g6l2OKy7+ZSkNtDRxfuODSHDAAuQOKBHwnYFOY=";
-+    hash = "sha256-SZEz+two7899JDBiNlIVGAgLsQ/Yv290Jt5KK78q67U=";
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gPlRihwK+J7s1SeymfVdVo/KIV+eEqxlLVOgsDWW9yo";
++    hash = "sha256-3DlsqUBAKF3zgiS26YQY1MzymLg9GnVzH1HMpbYv5Dc=";
    };
  
-   pythonRelaxDeps = [
+   nativeBuildInputs = [ git pkg-config ];
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ] ++
+     lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 
+-  cargoHash = "sha256-ouu4Y1085dGSM7kGIWE+hBde6ZUOA1fO0AcHYXPOWzo=";
++  cargoHash = "sha256-KROGDBOsx1WTzv7IhJ3WWLJJ9zvrmZI5poJCr2tFcLY=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

@@ -1,29 +1,15 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update `toPythonApplication` section according to RFC 140
-Date: Wed, 17 Apr 2024 11:48:31 +0000
-Message-ID: <294988.rc1568713471@nixpkgs.nixlore.dev>
-In-Reply-To: <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
-References: <294988@nixpkgs.nixlore.dev> <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reactphysics3d: 0.9.0 -> 0.10.0
+Date: Wed, 17 Apr 2024 15:28:50 +0000
+Message-ID: <294743.merged.1713367730@nixpkgs.nixlore.dev>
+In-Reply-To: <294743@nixpkgs.nixlore.dev>
+References: <294743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988#discussion_r1568713471
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294743
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -336,21 +336,71 @@ Python versions or modules, which is why they don't go in `python3Packages`.
-> [...]
-> +```
-> +
-> +Sometimes, the top-level Python application requires a specific Python
-> +version. In such cases, do not hardcode it; instead, change the implicit default
-> +value of `python3Packages` to the desired Python package set, following the
-> +[pkgs/by-name](../../pkgs/by-name#changing-implicit-attribute-defaults)
-> +documentation. This ensures consistency in the
-> +[`<pkg>.override](#sec-pkg-override)] interface.
-
-```suggestion
-[`<pkg>.override](#sec-pkg-override) interface.
-```
+Merged into master as 5c73d72b6e7bb3d7d2f8de15e502166c44e88614.

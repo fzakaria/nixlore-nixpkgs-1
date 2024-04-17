@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Wed, 17 Apr 2024 14:20:53 +0000
-Message-ID: <300933.c2061380389@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] virtualbox: add symlink to localization files
+Date: Wed, 17 Apr 2024 15:46:32 +0000
+Message-ID: <300641.r2006425618@nixpkgs.nixlore.dev>
+In-Reply-To: <300641@nixpkgs.nixlore.dev>
+References: <300641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2061380389
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300641#pullrequestreview-2006425618
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the info! Is a more permanent fix being tracked somewhere that I can subscribe to?
+Approved.
 
-See https://bugreports.qt.io/browse/QTBUG-124450
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

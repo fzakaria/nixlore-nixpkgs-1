@@ -1,19 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow for resolving IPv6 addresses only
-Date: Wed, 17 Apr 2024 12:18:28 +0000
-Message-ID: <304642.r2005888100@nixpkgs.nixlore.dev>
-In-Reply-To: <304642@nixpkgs.nixlore.dev>
-References: <304642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: init at 0.3.72
+Date: Wed, 17 Apr 2024 12:20:24 +0000
+Message-ID: <304735.r2005892084@nixpkgs.nixlore.dev>
+In-Reply-To: <304735@nixpkgs.nixlore.dev>
+References: <304735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304642#pullrequestreview-2005888100
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304735#pullrequestreview-2005892084
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Ideally, I'd like to ask for a NixOS test with that, but it seems trivial enough that I can say: LGTM and we can move on.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Reviewed-by: msanft <msanft@users.noreply.github.com>

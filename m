@@ -1,22 +1,49 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: fix fallout from #293302
-Date: Wed, 17 Apr 2024 19:21:12 +0000
-Message-ID: <304850.r2006953344@nixpkgs.nixlore.dev>
-In-Reply-To: <304850@nixpkgs.nixlore.dev>
-References: <304850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zoom-us: use makeWrapper to link zoom.us.app into bin/
+Date: Wed, 17 Apr 2024 19:23:49 +0000
+Message-ID: <304874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304850#pullrequestreview-2006953344
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304874
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for fixing my mistakes.
+## Description of changes
 
-Mistakes made:
-- Trusting kernelconfig.io, which led me to believe [PCI_P2PDMA](https://www.kernelconfig.io/CONFIG_PCI_P2PDMA) is supported since 3.10, and [NVME_TARGET_PASSTHRU](https://www.kernelconfig.io/config_nvme_target_passthru) is supported since 5.1, both of which are *very wrong*.
-- Misstyping PASSTHRU as PASSTHROUGH, which, while the description, not the actual config key.
-- Not testing the earliest (4.19) and latest (6.8) kernels.
+Add `postFixup` for darwin to create `bin/zoom` wrapper, so that `mainProgram` exists and is an executable script, enabling use of `nix run nixpkgs#zoom-us` on darwin.
 
-I will learn from my mistakes and do better in the future. I'm sorry.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304874
+base-commit: 288f6637a3444a73bba0ed5fda2fab85f1aab1db

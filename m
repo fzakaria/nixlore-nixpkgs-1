@@ -1,17 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "danilosaft" <danilosaft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Wed, 17 Apr 2024 08:45:02 +0000
-Message-ID: <304747.c2060727303@nixpkgs.nixlore.dev>
-In-Reply-To: <304747@nixpkgs.nixlore.dev>
-References: <304747@nixpkgs.nixlore.dev>
+Subject: Package request: bareos
+Date: Wed, 17 Apr 2024 08:45:35 +0000
+Message-ID: <304748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2060727303
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304748
+X-GitHub-Login: danilosaft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes ideally, that is where the packages will be in the future.
+**Project description**
 
-Very selfish question, how close are we to stable on this package ? (just curiosity, I want to try it when it's stable, so no worries if it takes time).
+**Metadata**
+
+* homepage URL: https://www.bareos.com
+* source URL: https://aur.archlinux.org/bareos.git
+* license: unknown
+* platforms: ubuntu, arch, etc.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304748

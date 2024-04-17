@@ -1,26 +1,31 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Wed, 17 Apr 2024 19:32:26 +0000
-Message-ID: <292472.c2062068599@nixpkgs.nixlore.dev>
-In-Reply-To: <292472@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pandoc: init at 0.5.0
+Date: Wed, 17 Apr 2024 19:42:18 +0000
+Message-ID: <292105.rc1569416516@nixpkgs.nixlore.dev>
+In-Reply-To: <292105.rc1569333429@nixpkgs.nixlore.dev>
+References: <292105@nixpkgs.nixlore.dev> <292105.rc1569333429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#issuecomment-2062068599
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292105#discussion_r1569416516
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff looks good to me! I see there is an open review comment about end-to-end DNS checks, but that can probably be done later in a follow-up so this PR can go ahead and get merged
+> diff --git a/pkgs/by-name/md/mdbook-pandoc/package.nix b/pkgs/by-name/md/mdbook-pandoc/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  cargoHash = "sha256-oBS2QWQJM4QrYJz37+mldAxI5XOVYMuOKqNiRgAGICs=";
+> +
+> +  postPatch = ''
+> +    for pandocUser in src/{pandoc.rs,pandoc/renderer.rs}; do
+> +      substituteInPlace $pandocUser \
+> +        --replace-fail 'Command::new("pandoc")' 'Command::new("${pandoc}/bin/pandoc")'
+> +    done
+> +  '';
 
-yes, there is two open comments about more tests:
-- https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1543904457
-- https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1543899085
+I've added this, because mdbook-pandoc depends on pandoc being available at runtime. The tests also depend on pandoc being available.
 
-but I want to add them in another pr because I want to get this in before 24.05 branch-of (because of the NM module changes)
+I can of course remove this and add pandoc to `nativeCheckInputs`. Though that has the consequence, that a user installing only mdbook-pandoc, but not pandoc itself, would end up with a 'broken' mdbook-pandoc. 
 
-> I'll merge it when ofborg is green
-
-thank you <3
-you can also build `nix-build -A nixosTests.networking.*` if you want to be 100% sure (afaik ofborg only builds vm tests if a package with passthru.tests get's modified)
+This is the first time I'm packaging a program depending on other executables being in PATH at runtime, so this might also just be my expectations on how to do this being wrong.

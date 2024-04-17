@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodi: make overrideAttrs and withPackages composable
-Date: Wed, 17 Apr 2024 16:36:23 +0000
-Message-ID: <304097.c2061727611@nixpkgs.nixlore.dev>
-In-Reply-To: <304097@nixpkgs.nixlore.dev>
-References: <304097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.13.0 -> 0.14.0
+Date: Wed, 17 Apr 2024 16:41:47 +0000
+Message-ID: <304341.c2061736596@nixpkgs.nixlore.dev>
+In-Reply-To: <304341@nixpkgs.nixlore.dev>
+References: <304341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304097#issuecomment-2061727611
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304341#issuecomment-2061736596
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 - any chance you can take a look at this as well? :heart:
+> Nice, works for me on `x86-linux`
+
+Would you mind leaving a review for the PR, please?

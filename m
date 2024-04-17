@@ -1,15 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
-Date: Wed, 17 Apr 2024 03:34:09 +0000
-Message-ID: <299648.c2060282440@nixpkgs.nixlore.dev>
-In-Reply-To: <299648@nixpkgs.nixlore.dev>
-References: <299648@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.libxcrypt
+Date: Wed, 17 Apr 2024 04:05:44 +0000
+Message-ID: <299849.c2060304409@nixpkgs.nixlore.dev>
+In-Reply-To: <299849@nixpkgs.nixlore.dev>
+References: <299849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#issuecomment-2060282440
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299849#issuecomment-2060304409
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is not the first time someone has tried to add this package: #255374 #276788
+This has been identified as an upstream issue. https://github.com/besser82/libxcrypt/issues/181

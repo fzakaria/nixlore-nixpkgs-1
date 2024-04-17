@@ -1,17 +1,17 @@
-From: "48cf" <48cf@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: limine
-Date: Wed, 17 Apr 2024 08:43:28 +0000
-Message-ID: <304746.c2060724418@nixpkgs.nixlore.dev>
-In-Reply-To: <304746@nixpkgs.nixlore.dev>
-References: <304746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
+Date: Wed, 17 Apr 2024 08:45:02 +0000
+Message-ID: <304747.c2060727303@nixpkgs.nixlore.dev>
+In-Reply-To: <304747@nixpkgs.nixlore.dev>
+References: <304747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304746#issuecomment-2060724418
-X-GitHub-Login: 48cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2060727303
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the failure by running `nix-build https://github.com/NixOS/nixpkgs/archive/master.tar.gz --attr limine` on my x86-64 Linux virtual machine and I currently don't have an aarch64/risc-v Linux virtual machine set up to test it on. Perhaps it is related to you trying to build it on macOS? I can't test that very easily as I don't use Nix on macOS, but I will try building Limine manually. Could you also post the full output of `nix-store -l /nix/store/gf6cml15s4qqvm2j59pimda9ir727jgm-limine-7.3.1.drv` as suggested by the log?
+yes ideally, that is where the packages will be in the future.
 
-edit: I have no issues building Limine from a release tarball manually on my M1 MBA running macOS 14.0, llvm 17.0.6, nasm 2.16.02, GNU mtools 4.0.43 and GNU make 4.4.1
+Very selfish question, how close are we to stable on this package ? (just curiosity, I want to try it when it's stable, so no worries if it takes time).

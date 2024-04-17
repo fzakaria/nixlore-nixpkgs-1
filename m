@@ -1,31 +1,39 @@
-From: "Tungsten842" <886724vf@anonaddy.me>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] rtl-sdr: add myself as maintainer
-Date: Wed, 17 Apr 2024 09:32:27 +0000
-Message-ID: <304756.patch.608072151ba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] eigenpy: clean
+Date: Wed, 17 Apr 2024 09:32:28 +0000
+Message-ID: <304756.patch.1863e4a7bc21@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/608072151ba6978a86f0ea69d21c4f43d0c78ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/1863e4a7bc216c67ee85df927cbaa2929cad4b87
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/rtl-sdr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/eigenpy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
-index 1b08033f31bb..f0bbba9b0a3b 100644
---- a/pkgs/applications/radio/rtl-sdr/default.nix
-+++ b/pkgs/applications/radio/rtl-sdr/default.nix
-@@ -31,7 +31,7 @@ let
-         inherit (meta) longDescription homepage;
-         description = "Software to turn the RTL2832U into a SDR receiver";
-         license = licenses.gpl2Plus;
--        maintainers = with maintainers; [ bjornfor skovati ];
-+        maintainers = with maintainers; [ bjornfor skovati Tungsten842 ];
-         platforms = platforms.unix;
-         mainProgram = "rtl_sdr";
-       };
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index ccc0254c9997..bf727c7d1302 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [
+     "dev"
++    "doc"
+     "out"
+   ];
+ 
+@@ -54,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Bindings between Numpy and Eigen using Boost.Python";
+     homepage = "https://github.com/stack-of-tasks/eigenpy";
+-    changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${version}";
++    changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${finalAttrs.version}";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [
+       nim65s

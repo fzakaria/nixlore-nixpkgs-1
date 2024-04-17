@@ -1,15 +1,27 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "Hobr" <Hobr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh: 0.13.0 -> 0.14.0
-Date: Wed, 17 Apr 2024 03:43:22 +0000
-Message-ID: <304341.c2060288972@nixpkgs.nixlore.dev>
-In-Reply-To: <304341@nixpkgs.nixlore.dev>
-References: <304341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
+Date: Wed, 17 Apr 2024 05:01:18 +0000
+Message-ID: <304476.rc1568216796@nixpkgs.nixlore.dev>
+In-Reply-To: <304476.rc1568028024@nixpkgs.nixlore.dev>
+References: <304476@nixpkgs.nixlore.dev> <304476.rc1568028024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304341#issuecomment-2060288972
-X-GitHub-Login: cameronfyfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1568216796
+X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, works for me on `x86-linux`
+> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+> @@ -53,34 +60,74 @@ let
+> [...]
+> +    repo = "Aegisub";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-yEXDwne+wros0WjOwQbvMIXk0UXV5TOoV/72K12vi/c=";
+>    };
+>  
+>    nativeBuildInputs = [
+> +    meson
+>      cmake
+
+Yes, build avisynth requires cmake

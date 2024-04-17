@@ -1,48 +1,85 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.104.0 -> 1.105.0
-Date: Wed, 17 Apr 2024 17:34:29 +0000
-Message-ID: <304848.patch.98bea03ec70e@nixpkgs.nixlore.dev>
-In-Reply-To: <304848@nixpkgs.nixlore.dev>
-References: <304848@nixpkgs.nixlore.dev>
+Subject: modules/programs/rio.nix: eval failure due to missing `lib.mdDoc`
+Date: Wed, 17 Apr 2024 17:36:25 +0000
+Message-ID: <304849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304848/commits/98bea03ec70e70a94cc39da14a5a42f8b0b7c0c4
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304849
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.105.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I just attempted a nixos-rebuild on commit 2fd19c8be2551a61c1ddc3d9f86d748f4db94f00, and am getting the following eval error:
+```
+trace: warning: `overrideScope'` (from `lib.makeScope`) has been renamed to `overrideScope`.
+error:
+       … while calling the 'head' builtin
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 7507cb5fc827..edc4a139c76a 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -32,20 +32,20 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.104.0";
-+  version = "1.105.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-/P7EBtXSYygUrqKQ4niI8J5zkBPZDgHCW/j2rFxRlsY=";
-+    hash = "sha256-MydtP7jtTx9phmnoAajWvDI0sSqw+TScj+9n485L5qc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-0lCbIlEM4wIG7W5BXWIZWkS6c/BkEG13xtcnPm3LjgY=";
-+    hash = "sha256-yj3biat5znDqsen0mc8MNkXKhUftpb26VT7utWdpxvc=";
-   };
- 
-   postPatch = ''
+         at /nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source/lib/attrsets.nix:1541:11:
+
+         1540|         || pred here (elemAt values 1) (head values) then
+         1541|           head values
+             |           ^
+         1542|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/rbkcv82pwkdfksh3qq3v5w0ha1nlzm84-source/lib/modules.nix:809:9:
+
+          808|     in warnDeprecation opt //
+          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          810|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'mdDoc' missing
+
+       at /nix/store/9613fxrf433y10fz18ccixj4zpmdibzq-source/modules/programs/rio.nix:11:21:
+
+           10|     enable = lib.mkEnableOption null // {
+           11|       description = lib.mdDoc ''
+             |                     ^
+           12|         Enable Rio, a terminal built to run everywhere, as a native desktop applications by
+```
+
+### Steps To Reproduce
+n/a
+
+### Expected behavior
+eval to succeed
+
+### Screenshots
+n/a
+
+### Additional context
+n/a
+
+### Notify maintainers
+
+@otavio 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.22-linuxkit, Ubuntu, 24.04 (Noble Numbat), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.20.5`
+ - nixpkgs: `/nix/store/bjv2qk3gg1iv69rbama3q9aprcp6d9wp-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304849

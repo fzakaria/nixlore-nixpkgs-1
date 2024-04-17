@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioopenexchangerates: 0.4.10 -> 0.4.11
-Date: Wed, 17 Apr 2024 16:19:27 +0000
-Message-ID: <304831.patch.c4d149a8e8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <304831@nixpkgs.nixlore.dev>
-References: <304831@nixpkgs.nixlore.dev>
+Subject: Package request: RimSort
+Date: Wed, 17 Apr 2024 16:23:48 +0000
+Message-ID: <304832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304831/commits/c4d149a8e8e7a9cd0d21f66717ee9fe0a3dbb751
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304832
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioopenexchangerates/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+RimSort is an open source mod manager for the video game [RimWorld](https://store.steampowered.com/app/294100/RimWorld/).
 
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index 8b67a007b6b5..fc5eb933a98e 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.4.10";
-+  version = "0.4.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-keZebaqIs+xaGy5O1551w05fV301XHzJpPDwvY4Tjnk=";
-+    hash = "sha256-8AScYCDgv8Dkjt/0WJ4P2q2H9dykuq3w00qDDP8PiSs=";
-   };
- 
-   postPatch = ''
+**Metadata**
+
+* homepage URL: https://github.com/RimSort/RimSort
+* source URL: https://github.com/RimSort/RimSort
+* license: gpl3
+* platforms: linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304832

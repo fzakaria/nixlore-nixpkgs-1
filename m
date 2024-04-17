@@ -1,41 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Revert "python3Packages.sigstore-rekor-types: 0.0.11 -> 0.0.12"
-Date: Wed, 17 Apr 2024 09:31:57 +0000
-Message-ID: <304756.patch.63d75f2617fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.sigstore-rekor-types: refactor
+Date: Wed, 17 Apr 2024 09:31:58 +0000
+Message-ID: <304756.patch.428f5e5ae78f@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/63d75f2617fdfb0c63e8c1e9d55ead863554727e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/428f5e5ae78fa0a79967a88d6aa0359cd3ecffca
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 836157ed90c0b50bae7a4a3ef6de99423262622f.
 ---
- .../python-modules/sigstore-rekor-types/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sigstore-rekor-types/default.nix          | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-index b7d96f9ed10e..a58595ed19a9 100644
+index a58595ed19a9..7498a29ee104 100644
 --- a/pkgs/development/python-modules/sigstore-rekor-types/default.nix
 +++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
-@@ -8,7 +8,7 @@
+@@ -1,9 +1,10 @@
+-{ lib
+-, pythonOlder
+-, pydantic
+-, flit-core
+-, fetchFromGitHub
+-, buildPythonPackage
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pydantic,
++  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "sigstore-rekor-types";
--  version = "0.0.12";
-+  version = "0.0.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "trailofbits";
-     repo = "sigstore-rekor-types";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-B6u2YbtZtgjYJoWL2DfgP7LL20onNaaTTFbC6JIA4bE=";
-+    hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
+@@ -20,13 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
+-    flit-core
+-  ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [
+-    pydantic
+-  ] ++ pydantic.optional-dependencies.email;
++  dependencies = [ pydantic ] ++ pydantic.optional-dependencies.email;
+ 
+   # Module has no tests
+   doCheck = false;

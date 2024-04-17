@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: unstable-2024-03-24 -> unstable-2024-04-16
-Date: Wed, 17 Apr 2024 14:26:51 +0000
-Message-ID: <304742.merged.1713364011@nixpkgs.nixlore.dev>
-In-Reply-To: <304742@nixpkgs.nixlore.dev>
-References: <304742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homepage-dashboard: 0.8.11 -> 0.8.12
+Date: Wed, 17 Apr 2024 14:29:31 +0000
+Message-ID: <304750.c2061399864@nixpkgs.nixlore.dev>
+In-Reply-To: <304750@nixpkgs.nixlore.dev>
+References: <304750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304742
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304750#issuecomment-2061399864
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 266631acf52645984f05d563cbf693235ea2e219.
+The change seems fine, upstream hasn't changed the lockfile in between the releases, so I suppose npmDepsHash stays the same. borgo seems to be broken on x86_64-darwin for some unrelated reason; saw this error on some other PRs

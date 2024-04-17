@@ -1,12 +1,12 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Wed, 17 Apr 2024 17:44:50 +0000
-Message-ID: <304480.rc1569230916@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 17:45:44 +0000
+Message-ID: <304480.rc1569232119@nixpkgs.nixlore.dev>
 In-Reply-To: <304480.rc1569208369@nixpkgs.nixlore.dev>
 References: <304480@nixpkgs.nixlore.dev> <304480.rc1569208369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1569230916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1569232119
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-I'm sorry for my ignorance, what is `doCheck` actually doing?
-Maybe we can do checks...
+(And thanks a lot for the review!)

@@ -1,12 +1,12 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.rasterio: 1.3.9 -> 1.3.10
-Date: Wed, 17 Apr 2024 09:49:17 +0000
-Message-ID: <304358.c2060859017@nixpkgs.nixlore.dev>
+Date: Wed, 17 Apr 2024 09:52:33 +0000
+Message-ID: <304358.c2060864954@nixpkgs.nixlore.dev>
 In-Reply-To: <304358@nixpkgs.nixlore.dev>
 References: <304358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304358#issuecomment-2060859017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304358#issuecomment-2060864954
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,45 +21,12 @@ Content-Transfer-Encoding: 8bit
 >     from rasterio._version import gdal_version, get_geos_version, get_proj_version
 > ModuleNotFoundError: No module named 'rasterio._version'
 > ```
-@sikmir , I can't reproduce this error
+Also, `"${rasterio}/bin/rio --version"` is executed in `testVersion` and is passing as well.
 ```
-nix-build -A python3Packages.rasterio
-
-./result/bin/rio
-Usage: rio [OPTIONS] COMMAND [ARGS]...
-
-  Rasterio command line interface.
-
-Options:
-  -v, --verbose           Increase verbosity.
-  -q, --quiet             Decrease verbosity.
-  --aws-profile TEXT      Select a profile from the AWS credentials file
-  --aws-no-sign-requests  Make requests anonymously
-  --aws-requester-pays    Requester pays data transfer costs
-  --version               Show the version and exit.
-  --gdal-version
-  --show-versions         Show dependency versions
-  --help                  Show this message and exit.
-
-Commands:
-  blocks     Write dataset blocks as GeoJSON features.
-  bounds     Write bounding boxes to stdout as GeoJSON.
-  calc       Raster data calculator.
-  clip       Clip a raster to given bounds.
-  convert    Copy and convert raster dataset.
-  edit-info  Edit dataset metadata.
-  env        Print information about the Rasterio environment.
-  gcps       Print ground control points as GeoJSON.
-  info       Print information about a data file.
-  insp       Open a data file and start an interpreter.
-  mask       Mask in raster using features.
-  merge      Merge a stack of raster datasets.
-  overview   Construct overviews in an existing dataset.
-  rasterize  Rasterize features.
-  rm         Delete a dataset.
-  sample     Sample a dataset.
-  shapes     Write shapes extracted from bands or masks.
-  stack      Stack a number of bands into a multiband dataset.
-  transform  Transform coordinates.
-  warp       Warp a raster dataset.
+nix-build -A python3Packages.rasterio.tests
+this derivation will be built:
+  /nix/store/hfvcg6ngs3vyfi55wxqzwgm1fakdg9wx-python3.11-rasterio-1.3.10-test-version.drv
+building '/nix/store/hfvcg6ngs3vyfi55wxqzwgm1fakdg9wx-python3.11-rasterio-1.3.10-test-version.drv'...
+1.3.10
+/nix/store/cn4pkvmqgr3q1rakdfzgs76bns9labvy-python3.11-rasterio-1.3.10-test-version
 ```

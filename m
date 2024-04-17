@@ -1,121 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python311Packages.securesystemslib: format with nixfmt
-Date: Wed, 17 Apr 2024 09:31:47 +0000
-Message-ID: <304756.patch.a6a45ac1575b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python312Packages.grpclib: refactor
+Date: Wed, 17 Apr 2024 09:31:48 +0000
+Message-ID: <304756.patch.54dfe6624be6@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/a6a45ac1575bd42bcad685eab56933ac07c47432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/54dfe6624be6de7a9641cdff7f5fca9b67638a83
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../securesystemslib/default.nix              | 58 ++++++++-----------
- 1 file changed, 24 insertions(+), 34 deletions(-)
+ .../python-modules/grpclib/default.nix        | 37 +++++++++++--------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
-index ccc89a290035..21cff0dc498e 100644
---- a/pkgs/development/python-modules/securesystemslib/default.nix
-+++ b/pkgs/development/python-modules/securesystemslib/default.nix
-@@ -1,19 +1,20 @@
--{ lib
--, asn1crypto
--, azure-identity
--, azure-keyvault-keys
--, boto3
--, botocore
--, buildPythonPackage
--, cryptography
--, ed25519
--, fetchFromGitHub
--, google-cloud-kms
--, hatchling
--, pynacl
--, pyspx
--, pytestCheckHook
+diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
+index be31ef9c78c0..9e39bd0da58a 100644
+--- a/pkgs/development/python-modules/grpclib/default.nix
++++ b/pkgs/development/python-modules/grpclib/default.nix
+@@ -1,33 +1,37 @@
+-{ buildPythonPackage
++{ lib
++, async-timeout
++, buildPythonPackage
++, certifi
++, faker
+ , fetchFromGitHub
+-, lib
 -, pythonOlder
-+{
-+  lib,
-+  asn1crypto,
-+  azure-identity,
-+  azure-keyvault-keys,
-+  boto3,
-+  botocore,
-+  buildPythonPackage,
-+  cryptography,
-+  ed25519,
-+  fetchFromGitHub,
-+  google-cloud-kms,
-+  hatchling,
-+  pynacl,
-+  pyspx,
-+  pytestCheckHook,
-+  pythonOlder,
++, googleapis-common-protos
+ , h2
+ , multidict
+-, pytestCheckHook
+ , pytest-asyncio
+-, async-timeout
+-, faker
+-, googleapis-common-protos
+-, certifi
++, pytestCheckHook
++, pythonOlder
++, setuptools
  }:
+-let
++
++buildPythonPackage rec {
+   pname = "grpclib";
+   version = "0.4.4";
+-  format = "setuptools";
+-in
+-buildPythonPackage {
+-  inherit pname version;
++  pyproject = true;
++
+   disabled = pythonOlder "3.7";
  
- buildPythonPackage rec {
-@@ -32,17 +33,13 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "hatchling==1.18.0" "hatchling"
-+      --replace-fail "hatchling==1.18.0" "hatchling"
-   '';
- 
--  nativeBuildInputs = [
--    hatchling
--  ];
-+  nativeBuildInputs = [ hatchling ];
- 
-   passthru.optional-dependencies = {
--    PySPX = [
--      pyspx
--    ];
-+    PySPX = [ pyspx ];
-     awskms = [
-       boto3
-       botocore
-@@ -53,9 +50,7 @@ buildPythonPackage rec {
-       azure-keyvault-keys
-       cryptography
-     ];
--    crypto = [
--      cryptography
--    ];
-+    crypto = [ cryptography ];
-     gcpkms = [
-       cryptography
-       google-cloud-kms
-@@ -63,11 +58,9 @@ buildPythonPackage rec {
-     hsm = [
-       asn1crypto
-       cryptography
--    #   pykcs11
--    ];
--    pynacl = [
--      pynacl
-+      #   pykcs11
-     ];
-+    pynacl = [ pynacl ];
-     # Circular dependency
-     # sigstore = [
-     #   sigstore
-@@ -79,9 +72,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
--  pythonImportsCheck = [
--    "securesystemslib"
--  ];
-+  pythonImportsCheck = [ "securesystemslib" ];
- 
-   disabledTestPaths = [
-     # pykcs11 is not available
-@@ -98,4 +89,3 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ fab ];
+   src = fetchFromGitHub {
+     owner = "vmagamedov";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "grpclib";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-bCLyBfsNdIGdpz9l/r2iYIQ5TitKmsctekeOthIkXhw=";
    };
- }
--
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     h2
+     multidict
+   ];
+@@ -46,6 +50,7 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "Pure-Python gRPC implementation for asyncio";
+     homepage = "https://github.com/vmagamedov/grpclib";
++    changelog = "https://github.com/vmagamedov/grpclib/blob/v${version}/docs/changelog/index.rst";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ nikstur ];
+   };

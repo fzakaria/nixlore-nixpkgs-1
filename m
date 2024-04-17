@@ -1,17 +1,29 @@
 From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnav: 0.11.2 -> 0.12.1
-Date: Wed, 17 Apr 2024 11:23:41 +0000
-Message-ID: <304752.r2005780666@nixpkgs.nixlore.dev>
-In-Reply-To: <304752@nixpkgs.nixlore.dev>
-References: <304752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: init at 0.3.72
+Date: Wed, 17 Apr 2024 11:24:35 +0000
+Message-ID: <304735.rc1568686004@nixpkgs.nixlore.dev>
+In-Reply-To: <304735.patch.f85f6e2a9816@nixpkgs.nixlore.dev>
+References: <304735@nixpkgs.nixlore.dev> <304735.patch.f85f6e2a9816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304752#pullrequestreview-2005780666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304735#discussion_r1568686004
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/release-plz/package.nix b/pkgs/by-name/re/release-plz/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  postInstall = ''
+> +    installShellCompletion --cmd ${meta.mainProgram} \
+> +      --bash <($out/bin/${meta.mainProgram} generate-completions bash) \
+> +      --fish <($out/bin/${meta.mainProgram} generate-completions fish) \
+> +      --zsh <($out/bin/${meta.mainProgram} generate-completions zsh)
+> +  '';
+> +
+> +  meta = with lib; {
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+```suggestion
+  meta = {
+```

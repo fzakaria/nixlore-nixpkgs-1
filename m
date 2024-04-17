@@ -1,49 +1,46 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxModules.lua: remove patch that is already applied
-Date: Wed, 17 Apr 2024 03:21:46 +0000
-Message-ID: <304704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxModules.lua: remove patch that is already applied
+Date: Wed, 17 Apr 2024 03:21:47 +0000
+Message-ID: <304704.patch.99afffdc3a54@nixpkgs.nixlore.dev>
+In-Reply-To: <304704@nixpkgs.nixlore.dev>
+References: <304704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304704/commits/99afffdc3a54612249e17a15f387d70b7f13f84f
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This patch was causing nginx to fail whenever the `lua` module was included. That's because the module was applying a patch that is now already included in all versions of Nginx that Nixpkgs supports.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This module was applying a patch that is now included in all versions of Nginx that Nixpkgs supports.
 ---
+ pkgs/servers/http/nginx/modules.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304704
-base-commit: edd8117bfa116596c6b924ac7c8a10280d6c0981
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 978a1c854b38..9580696bf625 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -385,13 +385,7 @@ let self = {
+ 
+     inputs = [ luajit_openresty ];
+ 
+-    preConfigure = let
+-      # fix compilation against nginx 1.23.0
+-      nginx-1-23-patch = fetchpatch {
+-        url = "https://github.com/openresty/lua-nginx-module/commit/b6d167cf1a93c0c885c28db5a439f2404874cb26.patch";
+-        sha256 = "sha256-l7GHFNZXg+RG2SIBjYJO1JHdGUtthWnzLIqEORJUNr4=";
+-      };
+-    in ''
++    preConfigure = ''
+       export LUAJIT_LIB="${luajit_openresty}/lib"
+       export LUAJIT_INC="$(realpath ${luajit_openresty}/include/luajit-*)"
+ 
+@@ -399,7 +393,6 @@ let self = {
+       lua_src=$TMPDIR/lua-src
+       cp -r "${src}/" "$lua_src"
+       chmod -R +w "$lua_src"
+-      patch -p1 -d $lua_src -i ${nginx-1-23-patch}
+       export configureFlags="''${configureFlags//"${src}"/"$lua_src"}"
+       unset lua_src
+     '';

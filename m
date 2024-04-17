@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafka-cmak: init at 3.0.0.6
-Date: Tue, 16 Apr 2024 06:58:43 +0000
-Message-ID: <301475.c2058371617@nixpkgs.nixlore.dev>
-In-Reply-To: <301475@nixpkgs.nixlore.dev>
-References: <301475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.60.0 -> 1.61.0
+Date: Wed, 17 Apr 2024 15:40:47 +0000
+Message-ID: <301545.c2061593181@nixpkgs.nixlore.dev>
+In-Reply-To: <301545@nixpkgs.nixlore.dev>
+References: <301545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475#issuecomment-2058371617
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301545#issuecomment-2061593181
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and that was a mistake, I'm sorry. (posting here as well as in Matrix for clarity)
+@SuperSandro2000, it's been a while for me and I don't remember the process: when can I expect this to land in unstable? I know it causes _a lot_ of rebuilds (since `curl` depends on nghttp2) but I'm a little surprised that it's been 2 weeks since we merged...

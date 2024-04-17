@@ -1,34 +1,52 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
-Date: Wed, 17 Apr 2024 09:21:14 +0000
-Message-ID: <304747.c2060804597@nixpkgs.nixlore.dev>
-In-Reply-To: <304747@nixpkgs.nixlore.dev>
-References: <304747@nixpkgs.nixlore.dev>
+Subject: Jetbrains Pycharm Community version mismatch
+Date: Wed, 17 Apr 2024 09:24:15 +0000
+Message-ID: <304755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2060804597
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304755
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yes ideally, that is where the packages will be in the future.
+### Describe the bug
+Package `jetbrains.pycharm-community` claims to be version 2024.1, but actually is 2023.3 in branches master and nixos-unstable (other branches not checked)
 
-I just moved it.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  just run the package's binary, for example with 
+    - `nix run nixpkgs/nixos-unstable#jetbrains.pycharm-community`
+    - `nix run nixpkgs/master#jetbrains.pycharm-community`
 
-> Very selfish question, how close are we to stable on this package ?
-> (just curiosity, I want to try it when it's stable, so no worries if
-> it takes time).
+### Expected behavior
+expecting 2024.1 version of pycharm community to run, but actually 2023.3 version starts
 
-There are few remaining issues for the final v1:
+### Notify maintainers
 
-- Replace `imap` crate by `imap-flow`
+@GenericNerdyUsername 
+@tymscar 
 
-- Improve local email support
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-- Implement the thread view
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.20240405.72da83d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/8mk40j3mfrvndrnh89azngcgdgr1fidi-source`
+```
 
-Also I need more users and more feedback, to see how the tool behaves in
-the real world. I would say that the core tool is stable and safe to
-use, except the sync feature which is still in beta. You can definitely
-use it to connect to your IMAP server and interact with it.
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304755

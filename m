@@ -1,53 +1,50 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lxd-virtual-machine: enable CPU hotplug for x86 VMs
-Date: Wed, 17 Apr 2024 22:44:12 +0000
-Message-ID: <304919.patch.76c69af62466@nixpkgs.nixlore.dev>
-In-Reply-To: <304919@nixpkgs.nixlore.dev>
-References: <304919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.multicrispr: fix build
+Date: Wed, 17 Apr 2024 22:52:51 +0000
+Message-ID: <304920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304919/commits/76c69af624667a412e0afabdda43b9c3f0c7c649
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304920
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/lxd-virtual-machine.nix | 4 ++++
- nixos/tests/incus/virtual-machine.nix                | 9 +++++++++
- 2 files changed, 13 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/lxd-virtual-machine.nix b/nixos/modules/virtualisation/lxd-virtual-machine.nix
-index 92434cb9babf..2768e7c25966 100644
---- a/nixos/modules/virtualisation/lxd-virtual-machine.nix
-+++ b/nixos/modules/virtualisation/lxd-virtual-machine.nix
-@@ -45,6 +45,10 @@ in {
- 
-     boot.kernelParams = ["console=tty1" "console=${serialDevice}"];
- 
-+    services.udev.extraRules = ''
-+      SUBSYSTEM=="cpu", CONST{arch}=="x86-64", TEST=="online", ATTR{online}=="0", ATTR{online}="1"
-+    '';
-+
-     virtualisation.lxd.agent.enable = lib.mkDefault true;
-   };
- }
-diff --git a/nixos/tests/incus/virtual-machine.nix b/nixos/tests/incus/virtual-machine.nix
-index ab378c7b9490..48178aaed32c 100644
---- a/nixos/tests/incus/virtual-machine.nix
-+++ b/nixos/tests/incus/virtual-machine.nix
-@@ -57,5 +57,14 @@ in
- 
-     with subtest("lxd-agent has a valid path"):
-         machine.succeed("incus exec ${instance-name} -- bash -c 'true'")
-+
-+    with subtest("guest supports cpu hotplug"):
-+        machine.succeed("incus config set ${instance-name} limits.cpu=1")
-+        count = int(machine.succeed("incus exec ${instance-name} -- nproc").strip())
-+        assert count == 1, f"Wrong number of CPUs reported, want: 1, got: {count}"
-+
-+        machine.succeed("incus config set ${instance-name} limits.cpu=2")
-+        count = int(machine.succeed("incus exec ${instance-name} -- nproc").strip())
-+        assert count == 2, f"Wrong number of CPUs reported, want: 2, got: {count}"
-   '';
- })
+## Description of changes
+
+Pulled upstream fix from latest Bioconductor
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304920
+base-commit: 3b11cc57660b6db07b13a91c9338f33035072252

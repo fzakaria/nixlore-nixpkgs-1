@@ -1,35 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python312Packages.betterproto: disable flaky test
-Date: Wed, 17 Apr 2024 09:31:52 +0000
-Message-ID: <304756.patch.ed71d169badc@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python312Packages.betterproto: refactor
+Date: Wed, 17 Apr 2024 09:31:53 +0000
+Message-ID: <304756.patch.1c139576be6f@nixpkgs.nixlore.dev>
 In-Reply-To: <304756@nixpkgs.nixlore.dev>
 References: <304756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/ed71d169badcb759a041f7016512f9a4d263fd2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304756/commits/1c139576be6f5ec26e40d63e441686b867c3684d
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/betterproto/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/betterproto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
-index a35b24999230..28e810b74292 100644
+index 28e810b74292..c3a823169d46 100644
 --- a/pkgs/development/python-modules/betterproto/default.nix
 +++ b/pkgs/development/python-modules/betterproto/default.nix
-@@ -71,7 +71,11 @@ buildPythonPackage rec {
-     "tests/inputs/oneof/test_oneof.py"
-   ];
+@@ -33,9 +33,9 @@ buildPythonPackage rec {
+     hash = "sha256-ZuVq4WERXsRFUPNNTNp/eisWX1MyI7UtwqEI8X93wYI=";
+   };
  
--  disabledTests = [ "test_pydantic_no_value" ];
-+  disabledTests = [
-+    "test_pydantic_no_value"
-+    # Test is flaky
-+    "test_binary_compatibility"
-+  ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
-   meta = with lib; {
-     description = "Code generator & library for Protobuf 3 and async gRPC";
+-  propagatedBuildInputs = [
++  dependencies = [
+     grpclib
+     python-dateutil
+     typing-extensions

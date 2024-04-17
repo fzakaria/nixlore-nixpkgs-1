@@ -1,29 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.18.6 -> 2.20.0
-Date: Tue, 16 Apr 2024 14:09:12 +0000
-Message-ID: <294574.c2059189528@nixpkgs.nixlore.dev>
-In-Reply-To: <294574@nixpkgs.nixlore.dev>
-References: <294574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update `toPythonApplication` section according to RFC 140
+Date: Wed, 17 Apr 2024 11:48:14 +0000
+Message-ID: <294988.rc1568713161@nixpkgs.nixlore.dev>
+In-Reply-To: <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
+References: <294988@nixpkgs.nixlore.dev> <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294574#issuecomment-2059189528
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988#discussion_r1568713161
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -336,21 +336,71 @@ Python versions or modules, which is why they don't go in `python3Packages`.
+> [...]
+> +
+> +with python3Packages; toPythonApplication youtube-dl
+> +```
+> +
+> +Sometimes, the top-level Python application requires a specific Python
+> +version. In such cases, do not hardcode it; instead, change the implicit default
+> +value of `python3Packages` to the desired Python package set, following the
+> +[pkgs/by-name](../../pkgs/by-name#changing-implicit-attribute-defaults)
 
-  4 packages failed to build:
+Unfortunately, given the way the docs are generated, this will not create a proper link, you'll have to use the full url here instead:
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-
-  4 packages built:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+```suggestion
+[pkgs/by-name](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults)
+```

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.19.1 -> 4.22.1
-Date: Tue, 16 Apr 2024 20:33:36 +0000
-Message-ID: <296105.closed.1713299616@nixpkgs.nixlore.dev>
-In-Reply-To: <296105@nixpkgs.nixlore.dev>
-References: <296105@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut 24.02.29 from unstable cannot start
+Date: Wed, 17 Apr 2024 14:52:31 +0000
+Message-ID: <296172.c2061451397@nixpkgs.nixlore.dev>
+In-Reply-To: <296172@nixpkgs.nixlore.dev>
+References: <296172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296105
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296172#issuecomment-2061451397
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @woffs found it. It seems that it's just a missing qtwayland dependency. Works now. Anyway strange message from qt
+
+could you provide a pull request to fix wayland support for shotcut? just adding qtwayland? (I have no wayland here.)

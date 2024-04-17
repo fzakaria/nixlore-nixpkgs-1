@@ -1,103 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.google-api-python-client: 2.125.0 -> 2.126.0
-Date: Wed, 17 Apr 2024 06:53:39 +0000
-Message-ID: <304717.c2060508883@nixpkgs.nixlore.dev>
-In-Reply-To: <304717@nixpkgs.nixlore.dev>
-References: <304717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/top-level: split release-checks into a separate job
+Date: Wed, 17 Apr 2024 06:54:05 +0000
+Message-ID: <304730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304717#issuecomment-2060508883
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304730
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  3 packages failed to build:
+This should improve latency on channel updates.
 
-- gyb
-- parsedmarc (python311Packages.parsedmarc)
-- parsedmarc.dist (python311Packages.parsedmarc.dist)
+## Things done
 
-  79 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- beancount (python311Packages.beancount)
-- beancount.dist (python311Packages.beancount.dist)
-- certbot-full
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- fava
-- fava.dist
-- gam
-- gcalcli
-- gcalcli.dist
-- gcp-scanner
-- gcp-scanner.dist
-- git-annex-remote-googledrive
-- git-annex-remote-googledrive.dist
-- goobook (python311Packages.goobook)
-- goobook.dist (python311Packages.goobook.dist)
-- home-assistant-component-tests.google_generative_ai_conversation
-- home-assistant-component-tests.google_mail
-- home-assistant-component-tests.google_tasks
-- lbdb
-- ledger2beancount
-- lieer
-- lieer.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- prowler
-- prowler.dist
-- python311Packages.beancount-docverif
-- python311Packages.beancount-docverif.dist
-- python311Packages.certbot-dns-google
-- python311Packages.certbot-dns-google.dist
-- python311Packages.drivelib
-- python311Packages.drivelib.dist
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.gcsa
-- python311Packages.gcsa.dist
-- python311Packages.google-api-python-client
-- python311Packages.google-api-python-client.dist
-- python311Packages.google-generativeai
-- python311Packages.google-generativeai.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.pydrive2
-- python311Packages.pydrive2.dist
-- python311Packages.weboob
-- python311Packages.weboob.dist
-- python312Packages.beancount
-- python312Packages.beancount-docverif
-- python312Packages.beancount-docverif.dist
-- python312Packages.beancount.dist
-- python312Packages.certbot-dns-google
-- python312Packages.certbot-dns-google.dist
-- python312Packages.gcsa
-- python312Packages.gcsa.dist
-- python312Packages.goobook
-- python312Packages.goobook.dist
-- python312Packages.google-api-python-client
-- python312Packages.google-api-python-client.dist
-- python312Packages.google-generativeai
-- python312Packages.google-generativeai.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.pydrive2
-- python312Packages.pydrive2.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/304730
+base-commit: 78a41c6bb5a592ef2e3be87ad40013474bc61cc3

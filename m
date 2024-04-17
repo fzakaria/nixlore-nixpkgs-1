@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pillow: 10.2.0 -> 10.3.0
-Date: Tue, 16 Apr 2024 23:25:21 +0000
-Message-ID: <300677.merged.1713309921@nixpkgs.nixlore.dev>
-In-Reply-To: <300677@nixpkgs.nixlore.dev>
-References: <300677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mricron: init at 1.0.20190902
+Date: Wed, 17 Apr 2024 00:16:57 +0000
+Message-ID: <301030.c2060104572@nixpkgs.nixlore.dev>
+In-Reply-To: <301030@nixpkgs.nixlore.dev>
+References: <301030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300677
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030#issuecomment-2060104572
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fc96b9bbfa7c80debb6bb43b49a4e2d84eba391d.
+mricron is a mri data imaging application. The newest updates seem to be in mricrogl instead of mricron, but this does not require opengl, wich can be preferable.

@@ -1,38 +1,32 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdfpc: allow compiling with markdown3
-Date: Wed, 17 Apr 2024 19:57:33 +0000
-Message-ID: <304885.patch.2bbf89b92c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdfpc: convert to using lib.cmakeBool
+Date: Wed, 17 Apr 2024 19:57:34 +0000
+Message-ID: <304885.patch.27865166ef3e@nixpkgs.nixlore.dev>
 In-Reply-To: <304885@nixpkgs.nixlore.dev>
 References: <304885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304885/commits/2bbf89b92c5097d72c3c2fdae249a26da4f263ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304885/commits/27865166ef3e25db853a67ca98d3e4ef06981dc5
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-markdown3 was introduced recently in #289126.
-
-Fixes #304729
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/applications/misc/pdfpc/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/pdfpc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
-index 9e36bba66961..b80f7af41a0c 100644
+index b80f7af41a0c..7d46836b796e 100644
 --- a/pkgs/applications/misc/pdfpc/default.nix
 +++ b/pkgs/applications/misc/pdfpc/default.nix
-@@ -41,6 +41,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/pdfpc/pdfpc/commit/d38edfac63bec54173b4b31eae5c7fb46cd8f714.diff";
-       hash = "sha256-KC2oyzcwU2fUmxaed8qAsKcePwR5KcXgpVdstJg8KmU=";
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
      })
-+    # Allow compiling with markdown3
-+    # https://github.com/pdfpc/pdfpc/pull/716
-+    (fetchpatch {
-+      url = "https://github.com/pdfpc/pdfpc/commit/08e66b9d432e9598c1ee9a78b2355728036ae1a1.patch";
-+      hash = "sha256-SKH2GQ5/6Is36xOFmSs89Yw/w7Fnma3FrNqwjOlUQKM=";
-+    })
    ];
  
-   cmakeFlags = lib.optional stdenv.isDarwin "-DMOVIES=OFF";
+-  cmakeFlags = lib.optional stdenv.isDarwin "-DMOVIES=OFF";
++  cmakeFlags = lib.optional stdenv.isDarwin (lib.cmakeBool "MOVIES" false);
+ 
+   meta = with lib; {
+     description = "A presenter console with multi-monitor support for PDF files";

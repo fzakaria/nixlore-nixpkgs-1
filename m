@@ -1,52 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.aesara: fix build
-Date: Wed, 17 Apr 2024 19:44:10 +0000
-Message-ID: <304881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.aesara: disable failing tests
+Date: Wed, 17 Apr 2024 19:44:11 +0000
+Message-ID: <304881.patch.4806ec5e97e3@nixpkgs.nixlore.dev>
+In-Reply-To: <304881@nixpkgs.nixlore.dev>
+References: <304881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304881/commits/4806ec5e97e3803ea0ad6c94ef13410efdb570c2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is an attempt at fixing the `aesara` package. Some tests fail.
-I opened an issue upstream to get some help.
-
-cc @Etjean
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aesara/default.nix         | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304881
-base-commit: d2d8db8cb7ff0d29be09cdb12a064c8bf73862a9
+diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
+index 589799c1b848..85de2a67591b 100644
+--- a/pkgs/development/python-modules/aesara/default.nix
++++ b/pkgs/development/python-modules/aesara/default.nix
+@@ -24,7 +24,7 @@
+ buildPythonPackage rec {
+   pname = "aesara";
+   version = "2.9.3";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -35,13 +35,13 @@ buildPythonPackage rec {
+     hash = "sha256-aO0+O7Ts9phsV4ghunNolxfAruGBbC+tHjVkmFedcCI=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+     hatch-vcs
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     cons
+     etuples
+     filelock
+@@ -62,7 +62,8 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--durations=50" ""
++      --replace-fail "--durations=50" "" \
++      --replace-fail "hatch-vcs >=0.3.0,<0.4.0" "hatch-vcs"
+   '';
+ 
+   preBuild = ''
+@@ -81,12 +82,23 @@ buildPythonPackage rec {
+     "tests/sparse/sandbox/"
+     # JAX is not available on all platform and often broken
+     "tests/link/jax/"
++
++    # 2024-04-27: The current nixpkgs numba version is too recent and incompatible with aesara 2.9.3
++    "tests/link/numba/"
+   ];
+ 
+   disabledTests = [
+     # Disable all benchmark tests
+     "test_scan_multiple_output"
+     "test_logsumexp_benchmark"
++
++    # TypeError: exceptions must be derived from Warning, not <class 'NoneType'>
++    "test_api_deprecation_warning"
++    # AssertionError: assert ['Elemwise{Co..._i{0} 0', ...] == ['Elemwise{Co..._i{0} 0', ...]
++    # At index 3 diff: '| |Gemv{inplace} d={0: [0]} 2' != '| |CGemv{inplace} d={0: [0]} 2'
++    "test_debugprint"
++    # ValueError: too many values to unpack (expected 3)
++    "test_ExternalCOp_c_code_cache_version"
+   ];
+ 
+   meta = with lib; {

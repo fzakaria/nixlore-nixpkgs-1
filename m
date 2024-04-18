@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lsassy: 3.1.9 -> 3.1.10
-Date: Thu, 18 Apr 2024 07:04:25 +0000
-Message-ID: <304912.r2008024639@nixpkgs.nixlore.dev>
-In-Reply-To: <304912@nixpkgs.nixlore.dev>
-References: <304912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: fix cross-compiling
+Date: Thu, 18 Apr 2024 07:04:41 +0000
+Message-ID: <304810.merged.1713423881@nixpkgs.nixlore.dev>
+In-Reply-To: <304810@nixpkgs.nixlore.dev>
+References: <304810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304912#pullrequestreview-2008024639
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304810
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #304838
+Merged into master as 3bdc0e7715d93c3e5f153e67c0d56a3fdf107529.

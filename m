@@ -1,15 +1,20 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
-Date: Thu, 18 Apr 2024 09:24:36 +0000
-Message-ID: <305004.c2063424552@nixpkgs.nixlore.dev>
-In-Reply-To: <305004@nixpkgs.nixlore.dev>
-References: <305004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] perlPackages.FinanceQuote: 1.59 -> 1.60
+Date: Thu, 18 Apr 2024 09:27:21 +0000
+Message-ID: <305020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2063424552
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305020
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, but for some reason after adding `apply = toString` Nix didn't copy it to /nix/store. I have no idea why though
+Bot-based backport to `release-23.11`, triggered by a label in #304408.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305020
+base-commit: dce74fa706fde2fe58f8c57bc3dc24bc82dcdb77

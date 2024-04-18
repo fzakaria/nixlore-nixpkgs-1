@@ -1,135 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.celery: 5.3.6 -> 5.4.0
-Date: Thu, 18 Apr 2024 22:00:25 +0000
-Message-ID: <305152.patch.d90347f04072@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.click-didyoumean: 0.3.0 -> 0.3.1
+Date: Thu, 18 Apr 2024 22:00:26 +0000
+Message-ID: <305152.patch.da9ffc4605b1@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/d90347f0407254853525e9ed630663f95dc16cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/da9ffc4605b134ba549449aaa46b86cbf0d71ca1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/celery/celery/releases/tag/v5.4.0
 ---
- .../python-modules/celery/default.nix         | 65 ++++++++++++-------
- 1 file changed, 41 insertions(+), 24 deletions(-)
+ .../click-didyoumean/default.nix              | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index a787e1fce4ea..f62840490908 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -1,45 +1,57 @@
- { stdenv
- , lib
--, backports-zoneinfo
--, billiard
--, boto3
- , buildPythonPackage
--, case
-+, fetchPypi
-+, pythonOlder
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
-+, billiard
-+, kombu
-+, vine
- , click
- , click-didyoumean
--, click-plugins
- , click-repl
--, dnspython
--, fetchPypi
--, kombu
-+, click-plugins
-+, tzdata
-+, python-dateutil
-+
-+# optional-dependencies
-+, google-cloud-storage
- , moto
-+, msgpack
- , pymongo
-+, pyyaml
-+
-+# tests
- , pytest-celery
- , pytest-click
- , pytest-subtests
- , pytest-timeout
- , pytest-xdist
- , pytestCheckHook
--, python-dateutil
--, pythonOlder
--, tzdata
--, vine
- , nixosTests
+diff --git a/pkgs/development/python-modules/click-didyoumean/default.nix b/pkgs/development/python-modules/click-didyoumean/default.nix
+index 8c1bf6f26e94..110855c60a42 100644
+--- a/pkgs/development/python-modules/click-didyoumean/default.nix
++++ b/pkgs/development/python-modules/click-didyoumean/default.nix
+@@ -1,18 +1,29 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  click
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  click,
++  pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "celery";
--  version = "5.3.6";
+   pname = "click-didyoumean";
+-  version = "0.3.0";
 -  format = "setuptools";
-+  version = "5.4.0";
++  version = "0.3.1";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hwzHHXN8AgDDlykNcwNEzJkdE6BXU0NT0STJOAJnqrk=";
-+    hash = "sha256-UEoZFA6NMCnVrK2IMwxUHUw/ZMeJ2F+UdWdi2Lyn5wY=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f184f0d851d96b6d29297354ed981b7dd71df7ff500d82fa6d11f0856bee8035";
++  src = fetchFromGitHub {
++    owner = "click-contrib";
++    repo = "click-didyoumean";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-C8OrJUfBFiDM/Jnf1iJo8pGEd0tUhar1vu4fVIfGzq8=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
+-  propagatedBuildInputs = [ click ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [
-     billiard
-     click
-     click-didyoumean
-@@ -49,24 +61,29 @@ buildPythonPackage rec {
-     python-dateutil
-     tzdata
-     vine
--  ]
--  ++ lib.optionals (pythonOlder "3.9") [
--    backports-zoneinfo
-   ];
- 
-+  optional-dependencies = {
-+    gcs = [ google-cloud-storage ];
-+    mongodb = [ pymongo ];
-+    msgpack = [ msgpack ];
-+    yaml = [ pyyaml ];
-+  };
++  dependencies = [ click ];
 +
-   nativeCheckInputs = [
--    boto3
--    case
--    dnspython
-     moto
--    pymongo
-     pytest-celery
-     pytest-click
-     pytest-subtests
-     pytest-timeout
-     pytest-xdist
-     pytestCheckHook
--  ];
-+  ]
-+  # based on https://github.com/celery/celery/blob/main/requirements/test.txt
-+  ++ optional-dependencies.yaml
-+  ++ optional-dependencies.msgpack
-+  ++ optional-dependencies.mongodb
-+  ++ optional-dependencies.gcs;
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   disabledTestPaths = [
-     # test_eventlet touches network
+   meta = with lib; {
+     description = "Enable git-like did-you-mean feature in click";

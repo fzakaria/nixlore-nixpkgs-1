@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python312Packages.pdm-backend: 2.1.8 -> 2.2.1
-Date: Thu, 18 Apr 2024 21:59:44 +0000
-Message-ID: <305152.patch.00e5f2109602@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python312Packages.hypothesis: 6.99.12 -> 6.100.1
+Date: Thu, 18 Apr 2024 21:59:45 +0000
+Message-ID: <305152.patch.0a86ec622f14@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/00e5f21096021a60282bc883ce8ef637dfb83607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/0a86ec622f147dcfc25af0c9e17e3a45b733ac55
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.2.1
+https://hypothesis.readthedocs.io/en/latest/changes.html#v6-100-1
 ---
- pkgs/development/python-modules/pdm-backend/default.nix | 4 ++--
+ pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 0e1cc04f920b..8c199ffd8e8b 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 5cf3408c89b7..09de31843bba 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.1.8";
-+  version = "2.2.1";
-   format = "pyproject";
+   pname = "hypothesis";
+-  version = "6.99.12";
++  version = "6.100.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d8i+FvxNFPM18W7NmOwh9bqZnMUenF7eCPdcCw4BT7s=";
-+    hash = "sha256-WvRpZD486yGP9qqxZyiErfEuIyrULDbzKAoFwroV1KE=";
+   disabled = pythonOlder "3.7";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "HypothesisWorks";
+     repo = "hypothesis";
+     rev = "hypothesis-python-${version}";
+-    hash = "sha256-0nzjRDv4L3bxxnC0lBY5S7FP9CFhyzHzNchWXoX91Zg=";
++    hash = "sha256-3Mwa1nS6rvFBcU5QXLH4/wa38qCvDX9sRina1aJS1Rs=";
    };
  
-   env.PDM_BUILD_SCM_VERSION = version;
+   # I tried to package sphinx-selective-exclude, but it throws

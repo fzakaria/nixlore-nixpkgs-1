@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.reportlab: 4.1.0 -> 4.2.0
-Date: Thu, 18 Apr 2024 18:41:50 +0000
-Message-ID: <305117.patch.1632d65b5417@nixpkgs.nixlore.dev>
-In-Reply-To: <305117@nixpkgs.nixlore.dev>
-References: <305117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] godot_4: 4.2.1-stable -> 4.2.2-stable
+Date: Thu, 18 Apr 2024 18:42:23 +0000
+Message-ID: <305118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305117/commits/1632d65b5417d8273dd07ede7d440877b2056c12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305118
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reportlab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+godot_4: 4.2.1-stable -> 4.2.2-stable
 
-diff --git a/pkgs/development/python-modules/reportlab/default.nix b/pkgs/development/python-modules/reportlab/default.nix
-index ef0a575789e7..2024b2835a75 100644
---- a/pkgs/development/python-modules/reportlab/default.nix
-+++ b/pkgs/development/python-modules/reportlab/default.nix
-@@ -14,7 +14,7 @@ let
-   ft = freetype.overrideAttrs (oldArgs: { dontDisableStatic = true; });
- in buildPythonPackage rec {
-   pname = "reportlab";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   # See https://bitbucket.org/pypy/compatibility/wiki/reportlab%20toolkit
-@@ -22,7 +22,7 @@ in buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Opn69BJpEVnAaLP/AcFTB84v0s9rhgGZQ0h04AIECoQ=";
-+    hash = "sha256-R0+yjWNDGl1H11yQ1YA5MFDffUkaCceHffMpGi6fbQo=";
-   };
- 
-   postPatch = ''
+Release: https://github.com/godotengine/godot-builds/releases/tag/4.2.2-stable
+
+godot_4-export-templates: init 4.2.2-stable
+
+On `pkgs/by-name` check, I found weird to move this to `pkgs/by-name` because I was expecting this to exist at Godot 4 directory. Which also matches Godot 3 structure that already exists.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305118
+base-commit: 95d8be4d3c0cb6c1393a7b6c6d4cc962c9f8fd5e

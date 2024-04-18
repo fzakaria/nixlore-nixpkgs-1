@@ -1,46 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.consonance: unbreak
-Date: Thu, 18 Apr 2024 08:58:47 +0000
-Message-ID: <305012.patch.af731570c8de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.yowsup: unbreak with missing pyasyncore
+Date: Thu, 18 Apr 2024 08:58:48 +0000
+Message-ID: <305012.patch.84871db15f87@nixpkgs.nixlore.dev>
 In-Reply-To: <305012@nixpkgs.nixlore.dev>
 References: <305012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305012/commits/af731570c8dee8705cc98ae1933ed12dbf39d9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305012/commits/84871db15f87707aa564b458bd4099f38f9987ed
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/consonance/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/yowsup/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/consonance/default.nix b/pkgs/development/python-modules/consonance/default.nix
-index b14d965e5629..e13665cd5dc3 100644
---- a/pkgs/development/python-modules/consonance/default.nix
-+++ b/pkgs/development/python-modules/consonance/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/development/python-modules/yowsup/default.nix b/pkgs/development/python-modules/yowsup/default.nix
+index bc79ff51823f..a88a296944a5 100644
+--- a/pkgs/development/python-modules/yowsup/default.nix
++++ b/pkgs/development/python-modules/yowsup/default.nix
+@@ -1,5 +1,6 @@
  { lib
  , buildPythonPackage
++, pythonOlder
+ , isPy3k
  , fetchFromGitHub
-+, fetchpatch
- , dissononce
- , python-axolotl-curve25519
- , transitions
-@@ -23,6 +24,15 @@ buildPythonPackage rec {
-     hash = "sha256-BhgxLxjKZ4dSL7DqkaoS+wBPCd1SYZomRKrtDLdGmYQ=";
-   };
+ , appdirs
+@@ -7,6 +8,7 @@
+ , protobuf
+ , python-axolotl
+ , six
++, pyasyncore
+ , pytestCheckHook
+ }:
  
-+  patches = [
-+    # https://github.com/tgalal/consonance/pull/9
-+    (fetchpatch {
-+      name = "fix-type-error.patch";
-+      url = "https://github.com/tgalal/consonance/pull/9/commits/92fb78af98a18f0533ec8a286136968174fb0baf.patch";
-+      hash = "sha256-wVUGxZ4W2zPyrcQPQTc85LcRUtsLbTBVzS10NEolpQY=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     dissononce
-     python-axolotl-curve25519
+@@ -42,6 +44,9 @@ buildPythonPackage rec {
+     protobuf
+     python-axolotl
+     six
++  ]
++  ++ lib.optionals (!pythonOlder "3.12") [
++    pyasyncore
+   ];
+ 
+   meta = with lib; {

@@ -1,27 +1,17 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordpass: init at 5.19.3
-Date: Thu, 18 Apr 2024 16:21:36 +0000
-Message-ID: <304807.rc1571049915@nixpkgs.nixlore.dev>
-In-Reply-To: <304807.rc1571030600@nixpkgs.nixlore.dev>
-References: <304807@nixpkgs.nixlore.dev> <304807.rc1571030600@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: davinci-resolve
+Date: Thu, 18 Apr 2024 16:30:34 +0000
+Message-ID: <304997.c2064463194@nixpkgs.nixlore.dev>
+In-Reply-To: <304997@nixpkgs.nixlore.dev>
+References: <304997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304807#discussion_r1571049915
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304997#issuecomment-2064463194
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +  name = "nordpass";
-> +  targetPkgs = pkgs: (deps pkgs) ++ [ thisPackage ];
-> +  runScript = "nordpass";
-> +
-> +  extraInstallCommands = ''
-> +    mkdir -p "$out/share"
-> +    cp -r ${thisPackage}/share/* "$out/share/"
-> +  '';
+@ilovethensa This comment might help: https://github.com/NixOS/nixpkgs/issues/242091#issuecomment-1633339047
 
-I was wondering if this should have meta attributes! Thanks. will do.
+I wish that error was a bit clearer and maybe pointed users in the right direction to increase tmpfs

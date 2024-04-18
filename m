@@ -1,12 +1,12 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: fix Bioc packages requiring home
-Date: Thu, 18 Apr 2024 22:31:05 +0000
-Message-ID: <304100.c2065431942@nixpkgs.nixlore.dev>
-In-Reply-To: <304100@nixpkgs.nixlore.dev>
-References: <304100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: fix Bioc pkgs needing internet connection
+Date: Thu, 18 Apr 2024 22:31:27 +0000
+Message-ID: <304104.c2065432243@nixpkgs.nixlore.dev>
+In-Reply-To: <304104@nixpkgs.nixlore.dev>
+References: <304104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304100#issuecomment-2065431942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304104#issuecomment-2065432243
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

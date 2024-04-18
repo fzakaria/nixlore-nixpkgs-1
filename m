@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.2 -> 0.7.3
-Date: Thu, 18 Apr 2024 13:01:16 +0000
-Message-ID: <304758.merged.1713445276@nixpkgs.nixlore.dev>
-In-Reply-To: <304758@nixpkgs.nixlore.dev>
-References: <304758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Thu, 18 Apr 2024 13:03:16 +0000
+Message-ID: <305047.c2063819449@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304758
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2063819449
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7bed11d064bf5ff77386a8d252c47d9f11bad0e.
+Result of `nixpkgs-review pr 305047` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

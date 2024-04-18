@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.allure-python-commons-test: 2.13.4 -> 2.13.5
-Date: Thu, 18 Apr 2024 22:00:08 +0000
-Message-ID: <305152.patch.d184c29dd41b@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.astropy-healpix: 1.0.2 -> 1.0.3
+Date: Thu, 18 Apr 2024 22:00:09 +0000
+Message-ID: <305152.patch.b7b9bde887dc@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/d184c29dd41ba6be35f3eed5b6efa2d199d4a838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/b7b9bde887dcada0d6dd31f41e0778f3f46f0c0b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/allure-python-commons-test/default.nix     | 4 ++--
+ pkgs/development/python-modules/astropy-healpix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/allure-python-commons-test/default.nix b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-index 4a75e18835a4..da1d4a3dca4c 100644
---- a/pkgs/development/python-modules/allure-python-commons-test/default.nix
-+++ b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
+index 23db660f951b..fa04d6595e8b 100644
+--- a/pkgs/development/python-modules/astropy-healpix/default.nix
++++ b/pkgs/development/python-modules/astropy-healpix/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "allure-python-commons-test";
--  version = "2.13.4";
-+  version = "2.13.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.4";
+   pname = "astropy-healpix";
+-  version = "1.0.2";
++  version = "1.0.3";
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WPthxhyKlN6fGdKXJLrjh3nbQ8h6CacYToyadh/p49M=";
-+    hash = "sha256-pWkLVfBrLEhdhuTE95K3aqrhEY2wEyo5uRzuJC3ngjE=";
+     inherit version;
+     pname = lib.replaceStrings ["-"] ["_"] pname;
+-    hash = "sha256-BW+m7ZOWvtx3HTdNh3zeg9lGCj9ip4/gXb+boDlAMjo=";
++    hash = "sha256-3l0qfsl7FnBFBmlx8loVDR5AYfBxWb4jZJY02zbnl0Y=";
    };
  
    nativeBuildInputs = [

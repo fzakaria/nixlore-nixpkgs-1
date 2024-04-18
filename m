@@ -1,49 +1,54 @@
-From: "oceileachair" <oceileachair@users.noreply.github.com>
+From: "Fionn Kelleher" <fionn@daytona.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] daytona-bin: 0.9.0 -> 0.12.0
-Date: Thu, 18 Apr 2024 17:21:29 +0000
-Message-ID: <305098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] daytona-bin: 0.9.0 -> 0.12.0
+Date: Thu, 18 Apr 2024 17:21:30 +0000
+Message-ID: <305098.patch.f8788e21f477@nixpkgs.nixlore.dev>
+In-Reply-To: <305098@nixpkgs.nixlore.dev>
+References: <305098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305098/commits/f8788e21f4770f6468c98b83f4855a59a88f0b01
 X-GitHub-Login: oceileachair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump to the latest stable of Daytona (0.12.0). This PR also adds me as a maintainer of this package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/daytona-bin/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305098
-base-commit: 1f3ac32a1e19bae2d99aa382504501a8adb94266
+diff --git a/pkgs/by-name/da/daytona-bin/package.nix b/pkgs/by-name/da/daytona-bin/package.nix
+index 15965d2837ad..b55ce06cf425 100644
+--- a/pkgs/by-name/da/daytona-bin/package.nix
++++ b/pkgs/by-name/da/daytona-bin/package.nix
+@@ -6,26 +6,26 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "daytona-bin";
+-  version = "0.9.0";
++  version = "0.12.0";
+ 
+   src =
+     let
+       urls = {
+         "x86_64-linux" = {
+           url = "https://download.daytona.io/daytona/v${finalAttrs.version}/daytona-linux-amd64";
+-          hash = "sha256-vJVGFmaGP9oCCzdvhuAPsoTaxzGvdDKDupMYuepRUCA=";
++          hash = "sha256-5nUWeIAKUSrbEAzo1SCSrebKvt2DKB/f2JZZ9c2vjxA=";
+         };
+         "x86_64-darwin" = {
+           url = "https://download.daytona.io/daytona/v${finalAttrs.version}/daytona-darwin-amd64";
+-          hash = "sha256-R63AQVt5DudzJub+TYcJiHkBGVeOhjvgJZgnqvJb8t0=";
++          hash = "sha256-JAc9EbuZnRCX2v1UXPBF8mlqz478DtrVEk6XEICW7CU=";
+         };
+         "aarch64-linux" = {
+           url = "https://download.daytona.io/daytona/v${finalAttrs.version}/daytona-linux-arm64";
+-          hash = "sha256-98OEhJ1gakPTVO73M9WW0QuSDgR42gNjoioEkkNbf6w=";
++          hash = "sha256-1yy3S4JRtabQBK9LzepL+CVaj+3HPuG6oJe4YdbEi6E=";
+         };
+         "aarch64-darwin" = {
+           url = "https://download.daytona.io/daytona/v${finalAttrs.version}/daytona-darwin-arm64";
+-          hash = "sha256-YmLyioFueEfi/2Q+JwINDhkwo617/KUZrimz9CibdA8=";
++          hash = "sha256-x5RVx5X2PD1Yu0g0umf2ywRymqa+1EFCzuXFEVSQImw=";
+         };
+       };
+     in

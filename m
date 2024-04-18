@@ -1,25 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.writerside: init at 2023.3 EAP
-Date: Thu, 18 Apr 2024 23:34:38 +0000
-Message-ID: <304847.c2065487370@nixpkgs.nixlore.dev>
-In-Reply-To: <304847@nixpkgs.nixlore.dev>
-References: <304847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncspot: Adjust defaults to upstream
+Date: Thu, 18 Apr 2024 23:38:05 +0000
+Message-ID: <305038.rc1571514090@nixpkgs.nixlore.dev>
+In-Reply-To: <305038.patch.93c36c006ac8@nixpkgs.nixlore.dev>
+References: <305038@nixpkgs.nixlore.dev> <305038.patch.93c36c006ac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304847#issuecomment-2065487370
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305038#discussion_r1571514090
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+> @@ -6,12 +6,13 @@
+> [...]
+> +, withALSA ? false, alsa-lib
+>  , withClipboard ? true, libxcb, python3
+>  , withCover ? false, ueberzug
+> -, withPulseAudio ? false, libpulseaudio
+> +, withPulseAudio ? true, libpulseaudio
+>  , withPortAudio ? false, portaudio
+>  , withMPRIS ? true, withNotify ? true, dbus
+> +, withCross ? true
 
-  4 packages built:
-
-- jetbrains.datagrip
-- jetbrains.rider
-- jetbrains.webstorm
-- jetbrains.writerside
-
-Welcome to nixpkgs!
-Please reorder the commits to add yourself first, and avoid updating the other jetbrains suites that the commit doesn't mention
+Would you mind changing this to `withCrossterm`?
+Besides that, LGTM. Thanks!

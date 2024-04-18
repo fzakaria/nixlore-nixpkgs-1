@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opentelemetry: fix builds on Darwin
-Date: Thu, 18 Apr 2024 14:06:46 +0000
-Message-ID: <304986.c2063952413@nixpkgs.nixlore.dev>
-In-Reply-To: <304986@nixpkgs.nixlore.dev>
-References: <304986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] handheld-daemon-ui: init at 3.2.3
+Date: Thu, 18 Apr 2024 14:07:50 +0000
+Message-ID: <305027.rc1570840399@nixpkgs.nixlore.dev>
+In-Reply-To: <305027.patch.fb63f605c5a1@nixpkgs.nixlore.dev>
+References: <305027@nixpkgs.nixlore.dev> <305027.patch.fb63f605c5a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304986#issuecomment-2063952413
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1570840399
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelreyrol Are you OK to merge this "as-is" to unblock the current situation and improve the state in a next iteration PR ?
+> diff --git a/pkgs/by-name/ha/handheld-daemon-ui/package.nix b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    substitute ${extractedFiles}/hhd-ui.desktop \
+> +      $out/share/applications/hhd-ui.desktop \
+> +      --replace-fail "Exec=AppRun" "Exec=hhd-ui"
+> +    cp ${extractedFiles}/usr/share/icons $out/share -r
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "The main UI for the Handheld Daemon.";
+
+```suggestion
+    description = "The main UI for the Handheld Daemon";
+```

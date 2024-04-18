@@ -1,31 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyright: repackage using buildNpmPackage
-Date: Thu, 18 Apr 2024 13:35:48 +0000
-Message-ID: <302680.rc1570770638@nixpkgs.nixlore.dev>
-In-Reply-To: <302680.patch.3d95a24d44c3@nixpkgs.nixlore.dev>
-References: <302680@nixpkgs.nixlore.dev> <302680.patch.3d95a24d44c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
+Date: Thu, 18 Apr 2024 17:20:30 +0000
+Message-ID: <302570.rc1571121052@nixpkgs.nixlore.dev>
+In-Reply-To: <302570.patch.021a0ffe57d5@nixpkgs.nixlore.dev>
+References: <302570@nixpkgs.nixlore.dev> <302570.patch.021a0ffe57d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302680#discussion_r1570770638
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#discussion_r1571121052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyright/update.sh b/pkgs/by-name/py/pyright/update.sh
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/modules/services/networking/jotta-cli.nix b/nixos/modules/services/networking/jotta-cli.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    # Extract the current npmDepsHash for this sourceRoot
-> +    existing_hash=$(grep -A1 "$source_root_line" "$FILE_PATH" | grep 'npmDepsHash' | sed -e 's/^.*npmDepsHash = "\(.*\)";$/\1/')
 > +
-> +    # Call the function to download and update the hash
-> +    update_hash "$source_root_path" "$existing_hash"
-> +done < "$FILE_PATH"
+> +      enable = mkEnableOption "Jottacloud Command-line Tool";
 > +
-> +rm -r "$TEMP_DIR"
+> +      options = mkOption {
+> +        default = [ "stdoutlog" "datadir" "%h/.jottad/" ];
+> +        example = [ ];
+> +        type = with types; listOf str;
+> +        description = mdDoc "Command-line options passed to jottad.";
 
-It's good practice to use trap to guarantee execution. Like:
-
-> trap "rm -r $TEMP_DIR" EXIT
-
-`trap` should be executed at beginning before some command fails, such that clean-up will happen anyway. (At line 13, just after `mktemp -d` would be good enough.)
+```suggestion
+        description = "Command-line options passed to jottad.";
+```
+that got recently dropped

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 4.9.3 -> 5.0.1
-Date: Wed, 17 Apr 2024 20:00:17 +0000
-Message-ID: <301553.merged.1713384017@nixpkgs.nixlore.dev>
-In-Reply-To: <301553@nixpkgs.nixlore.dev>
-References: <301553@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 09:37:55 +0000
+Message-ID: <301553.rc1570373386@nixpkgs.nixlore.dev>
+In-Reply-To: <301553.rc1558056612@nixpkgs.nixlore.dev>
+References: <301553@nixpkgs.nixlore.dev> <301553.rc1558056612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#discussion_r1570373386
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9be31de1b7b5f3738f23a0c04a20bc524cab30c.
+> diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+> @@ -57,21 +58,27 @@ let
+> [...]
+> -    hash = "sha256-PdAXcXtc/Jl3ttWWB6TciiOwWescJ51Glhf2ZhOw550=";
+> +    hash = "sha256-XgLrPLswLmaB9FYXKEMLP+7KT/OY50z3JKz8DvMLrEE=";
+>    };
+>  
+>    patches = [
+> +    (substituteAll {
+> +      src = ./hardcode-paths.patch;
+> +      inherit crun runc gvisor youki conmon;
+
+Would it make sense to make these dependencies (`runc`, `gvisor`, `youki`) optional?

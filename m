@@ -1,15 +1,19 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: plasticity (bring it to stable)
-Date: Thu, 18 Apr 2024 15:07:45 +0000
-Message-ID: <305007.c2064155934@nixpkgs.nixlore.dev>
-In-Reply-To: <305007@nixpkgs.nixlore.dev>
-References: <305007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapCC, wrapBintools: correctly cross-compile if buildPlatform != hostPlatform
+Date: Thu, 18 Apr 2024 15:08:10 +0000
+Message-ID: <304861.r2009182105@nixpkgs.nixlore.dev>
+In-Reply-To: <304861@nixpkgs.nixlore.dev>
+References: <304861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305007#issuecomment-2064155934
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304861#pullrequestreview-2009182105
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting is probably not worth it since 24.05 is coming soon.
+Approved.
+
+Great work!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

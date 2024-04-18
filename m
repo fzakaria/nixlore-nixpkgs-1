@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.databricks-connect: 11.3.26 -> 11.3.33
-Date: Thu, 18 Apr 2024 22:00:31 +0000
-Message-ID: <305152.patch.a8e982fcef21@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.dbutils: 3.0.3 -> 3.1.0
+Date: Thu, 18 Apr 2024 22:00:32 +0000
+Message-ID: <305152.patch.605a7ad692a1@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/a8e982fcef21cac5682e63ca9a7d95719d79bb6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/605a7ad692a119e4bf015973e910e989fa26715c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/databricks-connect/default.nix | 4 ++--
+ pkgs/development/python-modules/dbutils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
-index 2e3132fb5b50..85e64fea7823 100644
---- a/pkgs/development/python-modules/databricks-connect/default.nix
-+++ b/pkgs/development/python-modules/databricks-connect/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/dbutils/default.nix b/pkgs/development/python-modules/dbutils/default.nix
+index 570f770e7777..6ad343870470 100644
+--- a/pkgs/development/python-modules/dbutils/default.nix
++++ b/pkgs/development/python-modules/dbutils/default.nix
+@@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "databricks-connect";
--  version = "11.3.26";
-+  version = "11.3.33";
+   pname = "dbutils";
+-  version = "3.0.3";
++  version = "3.1.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
+   disabled = pythonOlder "3.6";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YjUY4i8PtXc+fWcGjvnRbZkiINprKcS1K9HT5+86E8c=";
-+    hash = "sha256-KcqJ2B2df85H/VIx4ToX0pJ7rYbjDRp3eR7jAFW67do=";
+     inherit version;
+     pname = "DBUtils";
+-    hash = "sha256-jkhWWxKtK0sfIU3gKU3utLKFePWyq7QNaMKSS2TX4Ac=";
++    hash = "sha256-6lKLoRBjJA7qgjRevG98yTJMBuQulCCwC80kWpW/zCQ=";
    };
  
-   sourceRoot = ".";
+   nativeCheckInputs = [

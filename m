@@ -1,110 +1,57 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python312Packages.referencing: 0.33.0 -> 0.34.0
-Date: Thu, 18 Apr 2024 21:59:56 +0000
-Message-ID: <305152.patch.f518a64f67ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python311Packages.uvicorn: 0.27.1 -> 0.29.0
+Date: Thu, 18 Apr 2024 21:59:57 +0000
+Message-ID: <305152.patch.3a59ed7cc1dd@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/f518a64f67eedb0b6737cbe86ce8c42ce406a528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/3a59ed7cc1dd3400f3df56e6d8fcf5fb27d8e715
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-jsonschema/referencing/compare/refs/tags/v0.33.0...v0.34.0
+Diff: https://github.com/encode/uvicorn/compare/refs/tags/0.27.1...0.29.0
 
-Changelog: https://github.com/python-jsonschema/referencing/blob/0.34.0/CHANGELOG.rst
+Changelog: https://github.com/encode/uvicorn/blob/refs/tags/0.29.0/CHANGELOG.md
 ---
- .../python-modules/referencing/default.nix    | 46 +++++++++----------
- 1 file changed, 22 insertions(+), 24 deletions(-)
+ pkgs/development/python-modules/uvicorn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
-index 0113f23e4742..3e7063e42ecc 100644
---- a/pkgs/development/python-modules/referencing/default.nix
-+++ b/pkgs/development/python-modules/referencing/default.nix
-@@ -1,39 +1,39 @@
--{ lib
--, attrs
--, buildPythonPackage
--, fetchFromGitHub
--, hatch-vcs
--, hatchling
--, jsonschema
--, pytest-subtests
--, pytestCheckHook
--, pythonOlder
--, rpds-py
-+{
-+  lib,
-+  attrs,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  jsonschema,
-+  pytest-subtests,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rpds-py,
- }:
+diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+index 6201bb615726..2694880594b0 100644
+--- a/pkgs/development/python-modules/uvicorn/default.nix
++++ b/pkgs/development/python-modules/uvicorn/default.nix
+@@ -17,16 +17,16 @@
  
--
- let
-   self = buildPythonPackage rec {
-     pname = "referencing";
--    version = "0.33.0";
--    format = "pyproject";
-+    version = "0.34.0";
-+    pyproject = true;
+ buildPythonPackage rec {
+   pname = "uvicorn";
+-  version = "0.27.1";
++  version = "0.29.0";
+   disabled = pythonOlder "3.8";
  
--    disabled = pythonOlder "3.7";
-+    disabled = pythonOlder "3.8";
+   pyproject = true;
  
-     src = fetchFromGitHub {
-       owner = "python-jsonschema";
-       repo = "referencing";
-       rev = "refs/tags/v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-QP/F6UNiKHGNMhGphDJgEFZnpGU5izExcI/A9WJjA5Q=";
-+      hash = "sha256-Vx+WVgt09I04Z/sIYsLLtPCwuo5wW0Z2o2OTH2V17UY=";
-     };
- 
--    nativeBuildInputs = [
-+    build-system = [
-       hatch-vcs
-       hatchling
-     ];
- 
--    propagatedBuildInputs = [
-+    dependencies = [
-       attrs
-       rpds-py
-     ];
-@@ -44,22 +44,20 @@ let
-       pytestCheckHook
-     ];
- 
--    # avoid infinite recursion with jsonschema
-+    # Avoid infinite recursion with jsonschema
-     doCheck = false;
- 
-     passthru.tests.referencing = self.overridePythonAttrs { doCheck = true; };
- 
--    pythonImportsCheck = [
--      "referencing"
--    ];
-+    pythonImportsCheck = [ "referencing" ];
- 
-     meta = with lib; {
-       description = "Cross-specification JSON referencing";
-       homepage = "https://github.com/python-jsonschema/referencing";
--      changelog = "https://github.com/python-jsonschema/referencing/blob/${version}/CHANGELOG.rst";
-+      changelog = "https://github.com/python-jsonschema/referencing/releases/tag/v${version}";
-       license = licenses.mit;
-       maintainers = with maintainers; [ fab ];
-     };
+   src = fetchFromGitHub {
+     owner = "encode";
+-    repo = pname;
++    repo = "uvicorn";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-p0iPQE66RJfd811x6cnv7m3yvD/L9v7evBXlaIQSE0M=";
++    hash = "sha256-D0FdZxaDB+9N/7p73GF8qw0UwbXTQrKc1WOgy9UltxA=";
    };
- in
--  self
-+self
+ 
+   outputs = [
+@@ -34,9 +34,9 @@ buildPythonPackage rec {
+     "testsout"
+   ];
+ 
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     h11
+   ] ++ lib.optionals (pythonOlder "3.11") [

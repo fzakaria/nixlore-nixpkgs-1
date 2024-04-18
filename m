@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Mednafen refactors
-Date: Thu, 18 Apr 2024 04:10:32 +0000
-Message-ID: <304942.rc1569918563@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 04:11:17 +0000
+Message-ID: <304942.rc1569919097@nixpkgs.nixlore.dev>
 In-Reply-To: <304942.patch.78fddb998897@nixpkgs.nixlore.dev>
 References: <304942@nixpkgs.nixlore.dev> <304942.patch.78fddb998897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1569918563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1569919097
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/me/mednafen/package.nix b/pkgs/by-name/me/mednafen/package.nix
 > @@ -1,33 +1,39 @@
 > [...]
-> +  libsndfile,
-> +  pkg-config,
-> +  stdenv,
-> +  zlib,
->  }:
+>      hash = "sha256-2j+88Ch3+b4PAov6XRy1npU6QEm5D+fjk4ijOG2fNi4=";
+>    };
 >  
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
+> -  nativeBuildInputs = [ pkg-config ];
+> +  outputs = [ "out" "doc" ];
+> +
+> +  nativeBuildInputs = [
+> +    SDL2
 
-It was just fine with `rec` before. Why the change?
+Why is `SDL2` in `nativeBuildInputs` if it is in `buildInputs`?

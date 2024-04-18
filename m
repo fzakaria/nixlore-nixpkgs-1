@@ -1,48 +1,92 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knot-resolver: add luaPackages.psl
-Date: Thu, 18 Apr 2024 22:11:47 +0000
-Message-ID: <305154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.psl: init at 0.3
+Date: Thu, 18 Apr 2024 22:11:48 +0000
+Message-ID: <305154.patch.12a5234a61f8@nixpkgs.nixlore.dev>
+In-Reply-To: <305154@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154/commits/12a5234a61f82ec79ad76ce73fac741b41b21e96
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This basically adds support for ``policy.slice_randomize_psl()``
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 21 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 10 +++++++++
+ 3 files changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305154
-base-commit: 9a0eef506d8c0df444a8b7abbf8044cfc3601b68
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 0091e93b7d58..23497e6d80d7 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -112,6 +112,7 @@ nvim-nio,,,,,,mrcjkb
+ pathlib.nvim,,,,,,
+ penlight,,,,,,alerque
+ plenary.nvim,https://raw.githubusercontent.com/nvim-lua/plenary.nvim/master/plenary.nvim-scm-1.rockspec,,,,5.1,
++psl,,,,0.3,,
+ rapidjson,,,,,,
+ rest.nvim,,,,,5.1,teto
+ rocks.nvim,,,,,,mrcjkb
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 46f0d5310cfa..276ee7736325 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2662,6 +2662,27 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++psl = callPackage({ buildLuarocksPackage, fetchurl, fetchzip }:
++buildLuarocksPackage {
++  pname = "psl";
++  version = "0.3-0";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/psl-0.3-0.rockspec";
++    sha256 = "1x7sc8n780k67v31bvqqxhh6ihy0k91zmp6xcxmkifr0gd008x9z";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/daurnimator/lua-psl/archive/v0.3.zip";
++    sha256 = "1x9zskjn6fp9343w9314104128ik4lbk98pg6zfhl1v35107m1jx";
++  };
++
++
++  meta = {
++    homepage = "https://github.com/daurnimator/lua-psl";
++    description = "Bindings to libpsl, a C library that handles the Public Suffix List (PSL)";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ rapidjson = callPackage({ buildLuarocksPackage, cmake, fetchFromGitHub, fetchurl, luaOlder }:
+ buildLuarocksPackage {
+   pname = "rapidjson";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 7eea1ba9930c..3d784f476561 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -29,6 +29,7 @@
+ , libiconv
+ , libmpack
+ , libmysqlclient
++, libpsl
+ , libuuid
+ , libuv
+ , libxcrypt
+@@ -617,6 +618,15 @@ in
+     dontPatchShebangs = true;
+   });
+ 
++  psl = prev.psl.overrideAttrs (drv: {
++    buildInputs = drv.buildInputs or [ ] ++ [ libpsl ];
++
++    luarocksConfig.variables = drv.luarocksConfig.variables // {
++      PSL_INCDIR = lib.getDev libpsl + "/include";
++      PSL_DIR = lib.getLib libpsl;
++    };
++  });
++
+   rapidjson = prev.rapidjson.overrideAttrs (oa: {
+     preBuild = ''
+       sed -i '/set(CMAKE_CXX_FLAGS/d' CMakeLists.txt

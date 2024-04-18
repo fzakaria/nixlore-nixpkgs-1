@@ -1,24 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: add options to bypass sandboxing
-Date: Thu, 18 Apr 2024 19:32:15 +0000
-Message-ID: <305076.rc1571266217@nixpkgs.nixlore.dev>
-In-Reply-To: <305076.patch.552eb7596411@nixpkgs.nixlore.dev>
-References: <305076@nixpkgs.nixlore.dev> <305076.patch.552eb7596411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkjson: init at 0.4.0
+Date: Thu, 18 Apr 2024 19:35:02 +0000
+Message-ID: <305068.c2065082559@nixpkgs.nixlore.dev>
+In-Reply-To: <305068@nixpkgs.nixlore.dev>
+References: <305068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305076#discussion_r1571266217
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305068#issuecomment-2065082559
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -87,7 +120,8 @@ in
->          ExecStart = "${lib.getExe ollamaPackage} serve";
->          WorkingDirectory = cfg.home;
->          StateDirectory = [ "ollama" ];
-> -        DynamicUser = true;
-> +        DynamicUser = cfg.sandbox;
-> +        ReadWritePaths = cfg.writablePaths;
+> doesn't exist for Haskell packages at the moment
 
-This solves the problem with file system, but it seems like systemd also sandboxes away network. So you can't do, for example, `ollama pull`.
+Does `mkjson` have to be in `haskellPackages`, though? Seems like we could just have a top level binding for it.

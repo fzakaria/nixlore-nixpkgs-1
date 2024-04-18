@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-telegram-bot: 21.1 -> 21.1.1
-Date: Thu, 18 Apr 2024 03:37:19 +0000
-Message-ID: <304966.patch.b116207da777@nixpkgs.nixlore.dev>
-In-Reply-To: <304966@nixpkgs.nixlore.dev>
-References: <304966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cope: init at 0-unstable-2024-03-27
+Date: Thu, 18 Apr 2024 03:38:33 +0000
+Message-ID: <304918.c2062931947@nixpkgs.nixlore.dev>
+In-Reply-To: <304918@nixpkgs.nixlore.dev>
+References: <304918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304966/commits/b116207da777597f8a8e516ef1105e9bcd3b291e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304918#issuecomment-2062931947
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-telegram-bot/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> For me adding colour makes for a better terminal experience. I can instantly tell I have disk that's almost full or a packet that's lost by seeing something highlighted in yellow or red.
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index adb2fc81c977..a15e31941ecc 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "21.1";
-+  version = "21.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "python-telegram-bot";
-     repo = "python-telegram-bot";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-s5C3f17VP5ooH78/4JQMkzuV1byi7rFPTmVr3lZliFc=";
-+    hash = "sha256-BZrcYZxivrZIkHKqi+x9M4A9XE9dD//2PqzRwA3vuGU=";
-   };
- 
-   nativeBuildInputs = [
+Couldn't you just add cope to your own Flake or config?
+
+As stated in https://github.com/NixOS/nixpkgs/pull/303596:
+
+> `cope` upstream is a bunch of wrapper script, which require the same named binary to exist somewhere else in `PATH`.
+> 
+> This design barely works with nixpkgs, and fixing this would probably require a good amount of patching. It is also unclear if the nearly 10 year old wrappers still work for the modern variants of the wrapped tools.
+
+Considering @NobbZ's reasoning to the removal of `cope` originally is, it is very unlikely this PR will be merged. I personally would close it but I am leaving it to the discretion of NobbZ.

@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.faker: 24.0.0 -> 24.11.0
-Date: Thu, 18 Apr 2024 22:00:44 +0000
-Message-ID: <305152.patch.f5c3c9a317de@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python3Packages.filelock: 3.13.1 -> 3.13.4
+Date: Thu, 18 Apr 2024 22:00:45 +0000
+Message-ID: <305152.patch.dc065ebd194a@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/f5c3c9a317de8ccc8ab885c8cc7a2248c7a46c91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/dc065ebd194a3d90f6cd981cac1bc0dbf4037026
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tox-dev/py-filelock/releases/tag/3.13.4
 ---
- pkgs/development/python-modules/faker/default.nix | 4 ++--
+ pkgs/development/python-modules/filelock/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
-index ec667330a62b..c0944e473fe7 100644
---- a/pkgs/development/python-modules/faker/default.nix
-+++ b/pkgs/development/python-modules/faker/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+index b32335bb2475..5b739bcc8fda 100644
+--- a/pkgs/development/python-modules/filelock/default.nix
++++ b/pkgs/development/python-modules/filelock/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "faker";
--  version = "24.0.0";
-+  version = "24.11.0";
-   pyproject = true;
+   pname = "filelock";
+-  version = "3.13.1";
++  version = "3.13.4";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "Faker";
-     inherit version;
--    hash = "sha256-6m94TEBzDeD3cGfknnjN1ZDvsAvsPTP1d0kiYiBsF/w=";
-+    hash = "sha256-NLlHWBwrztNAw5s1+J2/rE81aTLP/4/ok73oVJA/Dm4=";
+     inherit pname version;
+-    hash = "sha256-Uh9fVsUPhCb14DrTsoG0kKh+8VvGxSbxaCkPDHFI1E4=";
++    hash = "sha256-0T9GZhi/3nK9LBglXiafclQsbnDnusg6AjLWscxcjPQ=";
    };
  
    nativeBuildInputs = [

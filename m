@@ -1,16 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "gotjoshua" <gotjoshua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
-Date: Thu, 18 Apr 2024 08:27:10 +0000
-Message-ID: <305004.c2063313893@nixpkgs.nixlore.dev>
-In-Reply-To: <305004@nixpkgs.nixlore.dev>
-References: <305004@nixpkgs.nixlore.dev>
+Subject: Re: xrdp only binding to ipv6 and not using port settings from ini
+Date: Thu, 18 Apr 2024 08:29:35 +0000
+Message-ID: <304855.c2063318358@nixpkgs.nixlore.dev>
+In-Reply-To: <304855@nixpkgs.nixlore.dev>
+References: <304855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2063313893
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304855#issuecomment-2063318358
+X-GitHub-Login: gotjoshua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like home-manager encouraged same problem
-https://github.com/nix-community/home-manager/commit/e6e49ad73c7d8cbd9f6622f0a3330ce7b71c8a86
+> I am not a xrdp maintainer
+
+sorry bout that, i went with the last three commits that touched the file...
+
+found this now
+https://search.nixos.org/packages?channel=23.11&show=xrdp&from=0&size=50&sort=relevance&type=packages&query=xrdp
+
+### Maintainers
+Charlotte Van Petegem <nixpkgs@cvpetegem.be>
+@chvp are you still an active maintainer?

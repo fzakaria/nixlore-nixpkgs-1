@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.immunotation: cache external URLs
-Date: Thu, 18 Apr 2024 19:19:31 +0000
-Message-ID: <303724.c2065025492@nixpkgs.nixlore.dev>
-In-Reply-To: <303724@nixpkgs.nixlore.dev>
-References: <303724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.httpcore: 1.0.4 -> 1.0.5
+Date: Thu, 18 Apr 2024 19:22:47 +0000
+Message-ID: <304050.merged.1713468167@nixpkgs.nixlore.dev>
+In-Reply-To: <304050@nixpkgs.nixlore.dev>
+References: <304050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303724#issuecomment-2065025492
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That could be an option, actually. Normally it is retrieved once, at install time, so it's not that different here. Other possibility could be to retrieve it in .onLoad() but that would require some  more excessive patching.
+Merged into python-updates as 71fb2f61daa42f56228631840fc20fe984f58877.

@@ -1,30 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kresd: add link to upstream doc
-Date: Thu, 18 Apr 2024 19:01:58 +0000
-Message-ID: <305124.patch.e55fd0c66d4a@nixpkgs.nixlore.dev>
-In-Reply-To: <305124@nixpkgs.nixlore.dev>
-References: <305124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] godot_4: 4.2.1-stable -> 4.2.2-stable
+Date: Thu, 18 Apr 2024 19:05:02 +0000
+Message-ID: <305118.c2064979133@nixpkgs.nixlore.dev>
+In-Reply-To: <305118@nixpkgs.nixlore.dev>
+References: <305118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305124/commits/e55fd0c66d4a8b17a8e8c2caf53d29cbcef28c4c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305118#issuecomment-2064979133
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/kresd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index d295e40f3922..3dbd5203094c 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -65,6 +65,7 @@ in {
-       default = "";
-       description = ''
-         Extra lines to be added verbatim to the generated configuration file.
-+        See upstream documentation <https://www.knot-resolver.cz/documentation/stable/config-overview.html> for more details.
-       '';
-     };
-     listenPlain = mkOption {
+Nice! I was having a [source-built](https://github.com/wegank/nur-packages/blob/main/pkgs/by-name/go/godot_4-export-templates/package.nix) `godot_4-export-templates` on my side, which is by no means universal...

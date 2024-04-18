@@ -1,82 +1,99 @@
 From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.steamfiles: init at 0-unstable-2020-10-24
-Date: Thu, 18 Apr 2024 01:32:19 +0000
-Message-ID: <304943.patch.05aa7993a01d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.steamworks: init at 0-unstable-2023-11-25
+Date: Thu, 18 Apr 2024 01:32:20 +0000
+Message-ID: <304943.patch.bb002ec813b8@nixpkgs.nixlore.dev>
 In-Reply-To: <304943@nixpkgs.nixlore.dev>
 References: <304943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304943/commits/05aa7993a01d2c382ec4715c47745e637d1560fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304943/commits/bb002ec813b87a31ee36c7cdc79acc4c7e49d41a
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/steamfiles/default.nix     | 43 +++++++++++++++++++
+ .../python-modules/steamworks/default.nix     | 43 +++++++++++++++++++
+ .../steamworks/fix-setup-version-finder.patch |  9 ++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/steamfiles/default.nix
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/steamworks/default.nix
+ create mode 100644 pkgs/development/python-modules/steamworks/fix-setup-version-finder.patch
 
-diff --git a/pkgs/development/python-modules/steamfiles/default.nix b/pkgs/development/python-modules/steamfiles/default.nix
+diff --git a/pkgs/development/python-modules/steamworks/default.nix b/pkgs/development/python-modules/steamworks/default.nix
 new file mode 100644
-index 000000000000..7b597864ebc4
+index 000000000000..e1a1842fa66e
 --- /dev/null
-+++ b/pkgs/development/python-modules/steamfiles/default.nix
++++ b/pkgs/development/python-modules/steamworks/default.nix
 @@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pytestCheckHook,
-+  protobuf,
-+  protobuf3-to-dict,
++  psutil,
 +}:
-+buildPythonPackage {
-+  pname = "steamfiles";
-+  version = "0-unstable-2020-10-26";
-+  pyproject = true;
++buildPythonPackage rec {
++  pname = "steamworks";
++  version = "0-unstable-2023-11-25";
 +
 +  src = fetchFromGitHub {
 +    owner = "twstagg";
-+    repo = "steamfiles";
-+    rev = "18bb08d5ff8b0e36d4cc14453deaf58d721339e4";
-+    hash = "sha256-CRzX4mKvBVYC0ayu2bq6aAzhAWPW0m737cw1gfBRj7U=";
++    repo = "SteamworksPy";
++    rev = "2b14087a0aac1cc589ae7c804567414a6cfdcf1c";
++    hash = "sha256-sL7AhpEiDGwIbpQcrnVGU2gLoICqJDYvd5V+FEdZ6So=";
 +  };
++
++  patches = [
++    ./fix-setup-version-finder.patch
++  ];
 +
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    protobuf
-+    protobuf3-to-dict
++    psutil
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # requires steam to be running for tests
++  doCheck = false;
 +
-+  pythonImportsCheck = ["steamfiles"];
++  pythonImportsCheck = ["steamworks"];
 +
 +  meta = with lib; {
-+    description = "Python library for parsing the most common Steam file formats";
-+    homepage = "https://github.com/twstagg/steamfiles";
++    description = "A working Python API system for Valve's Steamworks";
++    homepage = "https://github.com/twstagg/SteamworksPy";
++    changelog = "https://github.com/twstagg/SteamworksPy/blob/${src.rev}/CHANGES.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [vinnymeller];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/steamworks/fix-setup-version-finder.patch b/pkgs/development/python-modules/steamworks/fix-setup-version-finder.patch
+new file mode 100644
+index 000000000000..1e5bbcd13612
+--- /dev/null
++++ b/pkgs/development/python-modules/steamworks/fix-setup-version-finder.patch
+@@ -0,0 +1,9 @@
++--- a/setup.py
+++++ b/setup.py
++@@ -10,7 +10,7 @@ working_directory = path.abspath(path.dirname(__file__))
++ with open(path.join(working_directory, 'steamworks/__init__.py'), encoding = 'utf-8') as f:
++     for line in f.readlines():
++         if '__version__' in line:
++-            version = line.split("'")[1]
+++            version = line.split('"')[1]
++             break
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e93fde4eb474..ef1464b3ccba 100644
+index ef1464b3ccba..985406c55bab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14474,6 +14474,8 @@ self: super: with self; {
- 
-   steam = callPackage ../development/python-modules/steam { };
- 
-+  steamfiles = callPackage ../development/python-modules/steamfiles { };
-+
-   steamodd = callPackage ../development/python-modules/steamodd { };
+@@ -14480,6 +14480,8 @@ self: super: with self; {
  
    steamship = callPackage ../development/python-modules/steamship { };
+ 
++  steamworks = callPackage ../development/python-modules/steamworks { };
++
+   stem = callPackage ../development/python-modules/stem { };
+ 
+   stemming = callPackage ../development/python-modules/stemming { };

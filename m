@@ -1,21 +1,17 @@
-From: "ErinvanderVeen" <ErinvanderVeen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] myxer: init at 1.3.0
-Date: Thu, 18 Apr 2024 07:59:01 +0000
-Message-ID: <304576.c2063259084@nixpkgs.nixlore.dev>
-In-Reply-To: <304576@nixpkgs.nixlore.dev>
-References: <304576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: init at 0.5.1
+Date: Thu, 18 Apr 2024 08:15:06 +0000
+Message-ID: <304749.c2063293229@nixpkgs.nixlore.dev>
+In-Reply-To: <304749@nixpkgs.nixlore.dev>
+References: <304749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304576#issuecomment-2063259084
-X-GitHub-Login: ErinvanderVeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304749#issuecomment-2063293229
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No deprecation alias was found, what were they doing in last removal???
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The deprecation warning was absolutely there originally.
-
-https://github.com/NixOS/nixpkgs/pull/176847/files
-
-The deprecation warning must have been removed some time between the removal of the package and this PR.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/126

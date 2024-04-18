@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.albumentations: 1.4.2 -> 1.4.4
-Date: Thu, 18 Apr 2024 22:00:04 +0000
-Message-ID: <305152.patch.124e38e23dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.allure-behave: 2.13.2 -> 2.13.5
+Date: Thu, 18 Apr 2024 22:00:05 +0000
+Message-ID: <305152.patch.b5d9aaa3609f@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/124e38e23dfe2b15240282578e46424b5168f44e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/b5d9aaa3609f9d12c7c79e67657077b26d2e89e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/albumentations-team/albumentations/releases/tag/1.4.4
 ---
- pkgs/development/python-modules/albumentations/default.nix | 4 ++--
+ pkgs/development/python-modules/allure-behave/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-index 17e9c7fc7974..1de36e510197 100644
---- a/pkgs/development/python-modules/albumentations/default.nix
-+++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/allure-behave/default.nix b/pkgs/development/python-modules/allure-behave/default.nix
+index 8f39c1fb628e..ef9e8fc2bf20 100644
+--- a/pkgs/development/python-modules/allure-behave/default.nix
++++ b/pkgs/development/python-modules/allure-behave/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "albumentations";
--  version = "1.4.2";
-+  version = "1.4.4";
-   pyproject = true;
+   pname = "allure-behave";
+-  version = "2.13.2";
++  version = "2.13.5";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-lznWLJocXdfwnhAZ33V5ZdlFCAsNa0u/rjfkjmHBQOg=";
-+    hash = "sha256-VNpClOBdoaQOqU92Mm/Z5Q7P+fZzR+m43SFA9pSi1M0=";
+-    hash = "sha256-mxXb7+1tvf5EmVbD6eOmGfza9lAjbEVoxWZBSeZmPxQ=";
++    hash = "sha256-M4yizHOV0e491y9dfZLYkg8a3g4H3evGN7OOYeBtyNw=";
    };
  
    nativeBuildInputs = [

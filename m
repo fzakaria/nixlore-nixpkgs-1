@@ -1,43 +1,49 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3s: fix criteria for removing packages from unstable
-Date: Thu, 18 Apr 2024 16:25:14 +0000
-Message-ID: <305089.patch.fd349f082fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <305089@nixpkgs.nixlore.dev>
-References: <305089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.trimesh: 4.3.0 -> 4.3.1
+Date: Thu, 18 Apr 2024 16:36:31 +0000
+Message-ID: <305090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305089/commits/fd349f082fb2a3d9dacf55c0d2cd0b7c0c61a138
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305090
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formalizes discussion from #298479
----
- pkgs/applications/networking/cluster/k3s/README.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/mikedh/trimesh/releases/tag/4.3.1
 
-diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
-index 9e3c32623ac3..c01a9ceab817 100644
---- a/pkgs/applications/networking/cluster/k3s/README.md
-+++ b/pkgs/applications/networking/cluster/k3s/README.md
-@@ -75,11 +75,11 @@ This would allow someone to upgrade between those NixOS releases in a supported
- 
- ## K3s upkeep for nixpkgs maintainers
- 
--* A `nixos-stable` release triggers the need of re-setting K3s versions in `nixos-unstable` branch to a single K3s version. After every `nixos-stable` release, K3s maintainers should remove all K3s versions in `nixos-unstable` branch but the latest. While `nixos-stable` keeps the multiple K3s versions necessary for a smooth upgrade to `nixos-unstable`.
-+* After every nixos release, K3s maintainers should remove from `nixos-unstable` all K3s versions that exist in `nixos-stable` except the latest version (to allow decoupling system upgrade from k3s upgrade).
- 
- * Whenever adding a new major/minor K3s version to nixpkgs:
-   - update `k3s` alias to the latest version.
--  - add a NixOS release note scheduling the removal of all K3s packages but the latest
-+  - add a NixOS release note scheduling the removal of deprecated K3s packages
-   - include migration information from both Kubernetes and K3s projects
- 
- * For version patch upgrades, use the K3s update script.
-@@ -111,4 +111,4 @@ This would allow someone to upgrade between those NixOS releases in a supported
- 
-   - Read the nix build logs to check for anything unusual. (Obvious but underrated.)
- 
--* Thank you for reading the documentation and your continued contribution.
-+* Thanks for reading the documentation and your continued contribution.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305090
+base-commit: b9f2ef100ebd2fd6878e9a95d5c880ea990225af

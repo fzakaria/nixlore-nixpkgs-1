@@ -1,29 +1,32 @@
-From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
+From: "eriklovlie" <eriklovlie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ericw-tools_0.18.1_=E2=86=92_2.0.0-alpha8?=
-Date: Thu, 18 Apr 2024 06:50:55 +0000
-Message-ID: <304995@nixpkgs.nixlore.dev>
+Subject: libpng is missing static library
+Date: Thu, 18 Apr 2024 06:51:01 +0000
+Message-ID: <304996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304995
-X-GitHub-Login: lavenderdotpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304996
+X-GitHub-Login: eriklovlie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## this should likely only be updated on unstable
-- Package name:
-- Latest released version: [2.0.0-alpha8](https://github.com/ericwa/ericw-tools/releases/tag/2.0.0-alpha8)
-- Current version on the unstable channel: 0.18.1
-- Current version on the stable/release channel: 0.18.1
+### Describe the bug
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+The libpng package does not have the static library.
 
-**Notify maintainers**
-@astro
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
------
+1. Add libpng to buildInputs
+2. nix-shell
+3. run: libpng-config --static --L_opts
 
-Note for maintainers: Please tag this issue in your PR.
+### Expected behavior
+The path printed should have static libraries, not only shared objects.
+
+### Notify maintainers
+
+@vcunat you are listed as the maintainer, is it possible to add the static libraries also?
 
 ---
 
@@ -33,4 +36,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/304995
+GitHub: https://github.com/NixOS/nixpkgs/issues/304996

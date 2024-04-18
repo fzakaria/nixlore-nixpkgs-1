@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
-Date: Thu, 18 Apr 2024 04:54:43 +0000
-Message-ID: <304809.c2062991232@nixpkgs.nixlore.dev>
-In-Reply-To: <304809@nixpkgs.nixlore.dev>
-References: <304809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.0.16 -> 0.0.17
+Date: Thu, 18 Apr 2024 04:58:07 +0000
+Message-ID: <304979.c2062993911@nixpkgs.nixlore.dev>
+In-Reply-To: <304979@nixpkgs.nixlore.dev>
+References: <304979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809#issuecomment-2062991232
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304979#issuecomment-2062993911
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great! I will provide the fix before lunch then. I'll ping you when it's done.
+@NixOS/nixpkgs-merge-bot merge

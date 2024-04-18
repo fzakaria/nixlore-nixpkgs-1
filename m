@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PoSayDone" <PoSayDone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordpass: init at 5.19.3
-Date: Thu, 18 Apr 2024 16:08:24 +0000
-Message-ID: <304807.rc1571033656@nixpkgs.nixlore.dev>
-In-Reply-To: <304807.patch.1765ef023b4f@nixpkgs.nixlore.dev>
-References: <304807@nixpkgs.nixlore.dev> <304807.patch.1765ef023b4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.130.7 -> 0.131.6
+Date: Thu, 18 Apr 2024 16:09:25 +0000
+Message-ID: <304907.c2064387910@nixpkgs.nixlore.dev>
+In-Reply-To: <304907@nixpkgs.nixlore.dev>
+References: <304907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304807#discussion_r1571033656
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304907#issuecomment-2064387910
+X-GitHub-Login: PoSayDone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +    pname = "nordpass";
-> +
-> +    inherit version;
-> +
-> +    # determine from
-> +    # curl -H 'Snap-Device-Series: 16' http://api.snapcraft.io/v2/snaps/info/nordpass
-> +    src = fetchurl {
-> +      url = "https://api.snapcraft.io/api/v1/snaps/download/00CQ2MvSr0Ex7zwdGhCYTa0ZLMw3H6hf_178.snap";
+> I don't think anyone has really looked into those. I have overridden all language servers with paths to manually installed ones in my config. But yes, they mostly do not work (a few standalone static binaries happen to work, such as taplo).
 
-Is this "00CQ2MvSr0Ex7zwdGhCYTa0ZLMw3H6hf_178" reproducible?
+can you please share how you did it?

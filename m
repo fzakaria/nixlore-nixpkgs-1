@@ -1,22 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
-Date: Thu, 18 Apr 2024 13:03:16 +0000
-Message-ID: <305047.c2063819449@nixpkgs.nixlore.dev>
-In-Reply-To: <305047@nixpkgs.nixlore.dev>
-References: <305047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vencord: 1.7.4 -> 1.7.8
+Date: Thu, 18 Apr 2024 13:03:18 +0000
+Message-ID: <305032.r2008834422@nixpkgs.nixlore.dev>
+In-Reply-To: <305032@nixpkgs.nixlore.dev>
+References: <305032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2063819449
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305032#pullrequestreview-2008834422
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305047` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
+LGTM
 
-- python311Packages.devito
-- python311Packages.devito.dist
-- python312Packages.devito
-- python312Packages.devito.dist
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

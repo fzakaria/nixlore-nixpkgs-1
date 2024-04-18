@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost185: init at 1.85.0
-Date: Thu, 18 Apr 2024 08:13:09 +0000
-Message-ID: <304502.c2063289877@nixpkgs.nixlore.dev>
-In-Reply-To: <304502@nixpkgs.nixlore.dev>
-References: <304502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq: 3.2.3 -> 3.3.0
+Date: Thu, 18 Apr 2024 08:17:34 +0000
+Message-ID: <304074.c2063297532@nixpkgs.nixlore.dev>
+In-Reply-To: <304074@nixpkgs.nixlore.dev>
+References: <304074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304502#issuecomment-2063289877
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304074#issuecomment-2063297532
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Apparently upstream broke float parsing: https://github.com/kislyuk/yq/issues/187
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3806
+This made it to my system and broke my config lol.

@@ -1,27 +1,25 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Mednafen refactors
-Date: Thu, 18 Apr 2024 04:06:27 +0000
-Message-ID: <304942.rc1569915517@nixpkgs.nixlore.dev>
-In-Reply-To: <304942.patch.bd75a7b3cb26@nixpkgs.nixlore.dev>
-References: <304942@nixpkgs.nixlore.dev> <304942.patch.bd75a7b3cb26@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 04:07:27 +0000
+Message-ID: <304942.rc1569916200@nixpkgs.nixlore.dev>
+In-Reply-To: <304942.patch.8ef2b87e00c8@nixpkgs.nixlore.dev>
+References: <304942@nixpkgs.nixlore.dev> <304942.patch.8ef2b87e00c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1569915517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1569916200
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mednaffe/package.nix b/pkgs/by-name/me/mednaffe/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  gtk3,
-> +  mednafen,
-> +  pkg-config,
+> diff --git a/pkgs/by-name/me/mednafen-server/package.nix b/pkgs/by-name/me/mednafen-server/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  lib,
 > +  stdenv,
-> +  wrapGAppsHook,
+> +  fetchurl,
 > +}:
 > +
 > +stdenv.mkDerivation (finalAttrs: {
 
-Why `(finalAttrs: {` instead of just `rec {`?
+Same here. Why `(finalAttrs: {` instead of just `rec {`?

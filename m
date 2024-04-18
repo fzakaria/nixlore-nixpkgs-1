@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelorama: 0.11.3 -> 0.11.4
-Date: Thu, 18 Apr 2024 04:27:52 +0000
-Message-ID: <304976.patch.4c19d6042d71@nixpkgs.nixlore.dev>
-In-Reply-To: <304976@nixpkgs.nixlore.dev>
-References: <304976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swww: 0.9.1 -> 0.9.4
+Date: Thu, 18 Apr 2024 04:29:05 +0000
+Message-ID: <304842.rc1569935047@nixpkgs.nixlore.dev>
+In-Reply-To: <304842.patch.f5fa30df6564@nixpkgs.nixlore.dev>
+References: <304842@nixpkgs.nixlore.dev> <304842.patch.f5fa30df6564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304976/commits/4c19d6042d71cef3a2334a1c32bc6bf8b391cd27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304842#discussion_r1569935047
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/pixelorama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/swww/package.nix b/pkgs/by-name/sw/swww/package.nix
+> @@ -1,25 +1,29 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  lz4,
+> +  libxkbcommon,
+> +  installShellFiles,
+> +  scdoc,
 
-diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
-index f80e01e1e18e..b4719dcd4fbb 100644
---- a/pkgs/applications/editors/pixelorama/default.nix
-+++ b/pkgs/applications/editors/pixelorama/default.nix
-@@ -26,13 +26,13 @@ let
-     else throw "unsupported platform";
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "pixelorama";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "Orama-Interactive";
-     repo = "Pixelorama";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-+bQRUTEJluhcs5P87It9/oJOzrCcNFzDJVpixoQKXQc=";
-+    sha256 = "sha256-VEQjZ9kDqXz1hoT4PrsBtzoi1TYWyN+YcPMyf9qJMRE=";
-   };
- 
-   nativeBuildInputs = [
+Why change this?

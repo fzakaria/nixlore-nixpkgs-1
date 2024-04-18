@@ -1,41 +1,34 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{matchpy,uarray}: unbreak
-Date: Thu, 18 Apr 2024 20:33:15 +0000
-Message-ID: <305016.r2009833836@nixpkgs.nixlore.dev>
-In-Reply-To: <305016@nixpkgs.nixlore.dev>
-References: <305016@nixpkgs.nixlore.dev>
+Subject: Re: am2rlauncher: Fails to open up any .zip file
+Date: Thu, 18 Apr 2024 20:34:43 +0000
+Message-ID: <304963.c2065274501@nixpkgs.nixlore.dev>
+In-Reply-To: <304963@nixpkgs.nixlore.dev>
+References: <304963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305016#pullrequestreview-2009833836
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304963#issuecomment-2065274501
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry, I'm having trouble sending the image (network problems), so I'll copy the text from them. They are two dialog boxes with the caption of "GTK"
+```
+Unhandled Exception has occured in your Application.
+*****Stack Trace*****
 
-Result of `nixpkgs-review pr 305016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python311Packages.loopy
-- python311Packages.loopy.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-
-  12 packages built:
-
-- python311Packages.matchpy
-- python311Packages.matchpy.dist
-- python311Packages.pymbolic
-- python311Packages.pymbolic.dist
-- python311Packages.uarray
-- python311Packages.uarray.dist
-- python312Packages.matchpy
-- python312Packages.matchpy.dist
-- python312Packages.pymbolic
-- python312Packages.pymbolic.dist
-- python312Packages.uarray
-- python312Packages.uarray.dist
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+---> System.UriFormatException: Invalid URI: The URI is empty.
+  at System.Uri.CreateThis(String uri, Boolean dontEscape, UriKind uriKind , uriCreationOptions& creationOptions)
+  at System.Uri..ctor(String uriString)
+  at Eto.GtkSharp.Forms.Controls.WebViewHandler.get_URL()
+  at
+Eto.GtkSharp.Forms.Controls.WebViewHandler.WebViewHandler_LoadChanged(Object o, SignalArgs args)
+  --- End of inner exception stack trace ---
+  at System.RuntimeMethodHandle.InvokeMethod(Object target, Span`1& arguments, Signature sig, Boolean constructor, Boolean wrapExceptions)
+  at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)   at System.Delegate.DynamicInvokeImpl(Object[] args)   at System.Delegate.DynamicInvoke(Object[] args)
+  at GLib.Signal.ClosureInvokedCB(Object o, ClosureInvokedArgs args)
+  at GLib.SignalClosure.MarshalCallback(IntPtr raw_closure, IntPtr return_val, UInt32 n_param_vals, IntPtr param_values, IntPtr invocation_hint, IntPtr marshal_data)
+```
+(There might be spelling errors, I copied by hand)
+Both dialog boxes have identical text.

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orchard: 0.16.1 -> 0.17.0
-Date: Thu, 18 Apr 2024 14:32:54 +0000
-Message-ID: <304960.r2009088167@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 14:32:59 +0000
+Message-ID: <304960.merged.1713450779@nixpkgs.nixlore.dev>
 In-Reply-To: <304960@nixpkgs.nixlore.dev>
 References: <304960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304960#pullrequestreview-2009088167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304960
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3e66e63fde982d4cdf8ceb3f8bca76d20e898a99.

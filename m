@@ -1,39 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] aws-c-common: 0.9.14 -> 0.9.15
-Date: Thu, 18 Apr 2024 02:58:49 +0000
-Message-ID: <304961.patch.6430a5db8064@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] aws-c-io: 0.14.6 -> 0.14.7
+Date: Thu, 18 Apr 2024 02:58:50 +0000
+Message-ID: <304961.patch.9cf87a29ee14@nixpkgs.nixlore.dev>
 In-Reply-To: <304961@nixpkgs.nixlore.dev>
 References: <304961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304961/commits/6430a5db806464f384762da45109a51f9ddab7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304961/commits/9cf87a29ee14ca4680030b261aaae9f8f2e8b8a3
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-common/compare/v0.9.14...v0.9.15
+Diff: https://github.com/awslabs/aws-c-io/compare/v0.14.6...v0.14.7
 ---
- pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index 360b82b6c679..48b4e5ef11d3 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
+index 65b584389761..1bc0c731a9d7 100644
+--- a/pkgs/development/libraries/aws-c-io/default.nix
++++ b/pkgs/development/libraries/aws-c-io/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-common";
--  version = "0.9.14";
-+  version = "0.9.15";
+   pname = "aws-c-io";
+-  version = "0.14.6";
++  version = "0.14.7";
  
    src = fetchFromGitHub {
      owner = "awslabs";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-aeuIXqnO8divpguDpiPlYJHABYIqegpaDNGwqJ5TKZw=";
-+    hash = "sha256-x5bFBiFFcx6X+ZDtIkHe+ikMTrl2REK3QnqTaXExahM=";
+-    hash = "sha256-fekeGghqMKbUqKWIfpZg3a6dCpgxywhmXPoGz9y4Aos=";
++    hash = "sha256-Z4o1vv/8FWp3S7GfLDsV0a8ih+IdJIUC0DL4klOXjnw=";
    };
  
    nativeBuildInputs = [ cmake ];

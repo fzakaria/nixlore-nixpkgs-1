@@ -1,15 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-mahjongg: 3.40.0 -> 3.40.1
-Date: Thu, 18 Apr 2024 09:52:36 +0000
-Message-ID: <304925.merged.1713433956@nixpkgs.nixlore.dev>
-In-Reply-To: <304925@nixpkgs.nixlore.dev>
-References: <304925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gnome.gnome-mahjongg: 3.40.0 -> 3.40.1
+Date: Thu, 18 Apr 2024 09:53:12 +0000
+Message-ID: <305023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304925
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305023
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9262fa56921da42c88b1b6210201066e786905a9.
+Bot-based backport to `release-23.11`, triggered by a label in #304925.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305023
+base-commit: dce74fa706fde2fe58f8c57bc3dc24bc82dcdb77

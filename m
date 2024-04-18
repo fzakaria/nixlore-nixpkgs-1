@@ -1,31 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{matchpy,uarray}: unbreak
-Date: Thu, 18 Apr 2024 10:24:33 +0000
-Message-ID: <305016.rc1570442745@nixpkgs.nixlore.dev>
-In-Reply-To: <305016.patch.19777c0e96ab@nixpkgs.nixlore.dev>
-References: <305016@nixpkgs.nixlore.dev> <305016.patch.19777c0e96ab@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gimp-plugin-resynthesizer_2.0.3_=E2=86=92_g?= =?utf-8?q?imp-resynthesizer-scm?=
+Date: Thu, 18 Apr 2024 10:27:09 +0000
+Message-ID: <305017.c2063538827@nixpkgs.nixlore.dev>
+In-Reply-To: <305017@nixpkgs.nixlore.dev>
+References: <305017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305016#discussion_r1570442745
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305017#issuecomment-2063538827
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-> @@ -12,25 +14,17 @@
-> [...]
-> +  pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "Quansight-Labs";
->      repo = pname;
->      rev = version;
-> -    sha256 = "1x2jp7w2wmn2awyv05xs0frpq0fa0rprwcxyg72wgiss0bnzxnhm";
-> +    sha256 = "sha256-wTKqOw64b+/kdZpSYLwCJATOuo807BWCtVHB4pH58fY=";
+The stable version of GIMP does not support Python 3 either. And the Python version has a work in progress branch targetting GIMP and Python 3:
 
-```suggestion
-    hash = "sha256-wTKqOw64b+/kdZpSYLwCJATOuo807BWCtVHB4pH58fY=";
-```
+https://github.com/bootchk/resynthesizer/tree/resynthesizer3
 
-i know its annoying, but bit by bit
+**Edit:** Nevermind, forgot we already disabled it in https://github.com/NixOS/nixpkgs/commit/d3b71d535cb65381881df40e9d71c00644ba957a

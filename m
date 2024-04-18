@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-bench: 0.7.2 -> 0.7.3
-Date: Thu, 18 Apr 2024 14:47:11 +0000
-Message-ID: <305052.merged.1713451631@nixpkgs.nixlore.dev>
-In-Reply-To: <305052@nixpkgs.nixlore.dev>
-References: <305052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swww: 0.9.1 -> 0.9.4
+Date: Thu, 18 Apr 2024 14:47:57 +0000
+Message-ID: <304842.r2009129079@nixpkgs.nixlore.dev>
+In-Reply-To: <304842@nixpkgs.nixlore.dev>
+References: <304842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305052
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304842#pullrequestreview-2009129079
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ceafb832134cfa9dc4c7c3dc4736617e95bcb1d.
+Approved.
+
+Checked, cargo lock is the same as upstream
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

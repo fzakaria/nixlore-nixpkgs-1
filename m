@@ -1,15 +1,22 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_i3bar-river_0.1.6_=E2=86=92_0.1.7?=
-Date: Thu, 18 Apr 2024 13:26:39 +0000
-Message-ID: <305043.c2063866924@nixpkgs.nixlore.dev>
-In-Reply-To: <305043@nixpkgs.nixlore.dev>
-References: <305043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Thu, 18 Apr 2024 13:28:06 +0000
+Message-ID: <305047.c2063870041@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305043#issuecomment-2063866924
-X-GitHub-Login: nicegamer7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2063870041
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into this a couple days ago. The problem is that 0.1.7 makes use of a features introduced in Rust 1.77. NixOS isn't there yet, so I don't think this package can be updated just yet.
+Result of `nixpkgs-review pr 305047` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

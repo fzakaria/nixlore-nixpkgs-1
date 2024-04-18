@@ -1,38 +1,17 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syslogng: 4.6.0 -> 4.7.0
-Date: Thu, 18 Apr 2024 15:03:09 +0000
-Message-ID: <305075.patch.c008fc383601@nixpkgs.nixlore.dev>
-In-Reply-To: <305075@nixpkgs.nixlore.dev>
-References: <305075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkjson: init at 0.4.0
+Date: Thu, 18 Apr 2024 15:06:31 +0000
+Message-ID: <305068.c2064151289@nixpkgs.nixlore.dev>
+In-Reply-To: <305068@nixpkgs.nixlore.dev>
+References: <305068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305075/commits/c008fc38360183626778d95eb1824b15632aa0d7
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305068#issuecomment-2064151289
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syslogng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It is not updated often enough for a script to be useful.
 
-diff --git a/pkgs/by-name/sy/syslogng/package.nix b/pkgs/by-name/sy/syslogng/package.nix
-index afbf3b257eed..03713fcfd391 100644
---- a/pkgs/by-name/sy/syslogng/package.nix
-+++ b/pkgs/by-name/sy/syslogng/package.nix
-@@ -61,13 +61,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "syslog-ng";
--  version = "4.6.0";
-+  version = "4.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "syslog-ng";
-     repo = "syslog-ng";
-     rev = "syslog-ng-${version}";
--    hash = "sha256-B9s7mprPpS4xc7mfJbsDaq2hB1rjYmuOnOnpu+NnMRs=";
-+    hash = "sha256-V8ePOeVEfitBVGp6IqAU7vjwtofarSMuvluOYqgYmPU=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config which bison flex libxslt perl gperf python3Packages.setuptools ];
+I can put it in another directory. Which would be the right one?

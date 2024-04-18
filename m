@@ -1,49 +1,87 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coz: 0.2.1 -> 0.2.2
-Date: Thu, 18 Apr 2024 03:27:28 +0000
-Message-ID: <304964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coz: 0.2.1 -> 0.2.2
+Date: Thu, 18 Apr 2024 03:27:29 +0000
+Message-ID: <304964.patch.418df51a864e@nixpkgs.nixlore.dev>
+In-Reply-To: <304964@nixpkgs.nixlore.dev>
+References: <304964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304964/commits/418df51a864ea7c56814e6a903e95a22b7b8409c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/plasma-umass/coz/compare/0.2.1...0.2.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/coz/default.nix            | 36 +++++++------------
+ 1 file changed, 12 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304964
-base-commit: f6bbcf854c789db986429749d565376e66f2a839
+diff --git a/pkgs/development/tools/analysis/coz/default.nix b/pkgs/development/tools/analysis/coz/default.nix
+index 2938a60b46de..b6fd201c3653 100644
+--- a/pkgs/development/tools/analysis/coz/default.nix
++++ b/pkgs/development/tools/analysis/coz/default.nix
+@@ -1,51 +1,39 @@
+-{ lib, stdenv
++{ lib
++, stdenv
++, docutils
+ , fetchFromGitHub
+ , libelfin
+ , ncurses
++, pkg-config
+ , python3
+-, python3Packages
+-, makeWrapper
+ }:
+ stdenv.mkDerivation rec {
+   pname = "coz";
+-  version = "0.2.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "plasma-umass";
+     repo = "coz";
+     rev = version;
+-    sha256 = "0val36yw987b1558iiyk3nqg0yy5k9y5wh49v91zj3cs58mmfyhc";
++    hash = "sha256-tvFXInxjodB0jEgEKgnOGapiVPomBG1hvrhYtG2X5jI=";
+   };
+ 
+   postPatch = ''
+-    sed -i -e '/pid_t gettid/,+2d' libcoz/ccutil/thread.h
+-  '';
+-
+-  postConfigure = ''
+-    # This is currently hard-coded. Will be fixed in the next release.
+-    sed -e "s|/usr/lib/|$out/lib/|" -i ./coz
++    substituteInPlace coz --replace-warn "python2.7" "python3"
+   '';
+ 
+   nativeBuildInputs = [
+-    ncurses
+-    makeWrapper
+-    python3Packages.wrapPython
++    docutils
++    ncurses # tput
++    pkg-config
+   ];
+ 
+   buildInputs = [
+     libelfin
+-    (python3.withPackages (p: [ p.docutils ]))
++    python3
+   ];
+ 
+-  installPhase = ''
+-    mkdir -p $out/share/man/man1
+-    make install prefix=$out
+-
+-    # fix executable includes
+-    chmod -x $out/include/coz.h
+-
+-    wrapPythonPrograms
+-  '';
++  makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+   meta = {
+     homepage = "https://github.com/plasma-umass/coz";

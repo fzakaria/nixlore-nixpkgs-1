@@ -1,50 +1,69 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.yowsup: disable
-Date: Thu, 18 Apr 2024 04:32:17 +0000
-Message-ID: <304977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Deprecate yowsup for python version 3.12 and above as it is no longer maintained.
+Date: Thu, 18 Apr 2024 04:32:18 +0000
+Message-ID: <304977.patch.453484af8edb@nixpkgs.nixlore.dev>
+In-Reply-To: <304977@nixpkgs.nixlore.dev>
+References: <304977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304977/commits/453484af8edb40988c4acdcdb59ab36ea1458d72
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Disable yowsup for python version 3.12 and above as it is broken and no longer maintained.
-ZHF: https://github.com/NixOS/nixpkgs/issues/303285
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/yowsup/default.nix         | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304977
-base-commit: 2948912cdede361087742c672ff921cd80ac9ec2
+diff --git a/pkgs/development/python-modules/yowsup/default.nix b/pkgs/development/python-modules/yowsup/default.nix
+index bc79ff51823f..f12bee9bbed4 100644
+--- a/pkgs/development/python-modules/yowsup/default.nix
++++ b/pkgs/development/python-modules/yowsup/default.nix
+@@ -1,13 +1,15 @@
+-{ lib
+-, buildPythonPackage
+-, isPy3k
+-, fetchFromGitHub
+-, appdirs
+-, consonance
+-, protobuf
+-, python-axolotl
+-, six
+-, pytestCheckHook
++{
++  lib,
++  buildPythonPackage,
++  isPy3k,
++  fetchFromGitHub,
++  appdirs,
++  consonance,
++  protobuf,
++  python-axolotl,
++  six,
++  pytestCheckHook,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,7 +19,8 @@ buildPythonPackage rec {
+ 
+   # The Python 2.x support of this package is incompatible with `six==1.11`:
+   # https://github.com/tgalal/yowsup/issues/2416#issuecomment-365113486
+-  disabled = !isPy3k;
++  # broken with Python 3.12; source not updated since Dec 2021
++  disabled = !isPy3k || pythonAtLeast "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "tgalal";
+@@ -32,9 +35,7 @@ buildPythonPackage rec {
+       --replace "==" ">=" \
+   '';
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   propagatedBuildInputs = [
+     appdirs

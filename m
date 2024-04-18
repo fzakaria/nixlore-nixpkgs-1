@@ -1,33 +1,31 @@
 From: "Toast" <39011842+toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixos/handheld-daemon: replace mkIf with lib.optional
-Date: Thu, 18 Apr 2024 10:40:38 +0000
-Message-ID: <305027.patch.b70ac1d16444@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixos/handheld-daemon: add correct ui package to service path
+Date: Thu, 18 Apr 2024 10:40:39 +0000
+Message-ID: <305027.patch.ac8bb4e8ba11@nixpkgs.nixlore.dev>
 In-Reply-To: <305027@nixpkgs.nixlore.dev>
 References: <305027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027/commits/b70ac1d16444ae765c3273acb5a3bab27cdc06c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027/commits/ac8bb4e8ba115162e7140a47b55c0264ec8d830b
 X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- nixos/modules/services/hardware/handheld-daemon.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/hardware/handheld-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
-index d78bae5e9bc4..02684426b578 100644
+index 02684426b578..cb20682ec592 100644
 --- a/nixos/modules/services/hardware/handheld-daemon.nix
 +++ b/nixos/modules/services/hardware/handheld-daemon.nix
-@@ -28,8 +28,7 @@ in
-     services.handheld-daemon.ui.enable = mkDefault true;
-     environment.systemPackages = [
-       cfg.package
--      (mkIf cfg.ui.enable cfg.ui.package)
--    ];
-+    ] ++ lib.optional cfg.ui.enable cfg.ui.package;
-     services.udev.packages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
+@@ -40,7 +40,7 @@ in
+       restartIfChanged = true;
+ 
+       path = mkIf cfg.ui.enable [
+-        pkgs.handheld-daemon-ui
++        cfg.ui.package
+         pkgs.lsof
+       ];
  

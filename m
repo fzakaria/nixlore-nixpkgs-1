@@ -1,49 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.uuid: remove
-Date: Thu, 18 Apr 2024 15:44:21 +0000
-Message-ID: <305084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.uuid: remove
+Date: Thu, 18 Apr 2024 15:44:22 +0000
+Message-ID: <305084.patch.e3de724ae87e@nixpkgs.nixlore.dev>
+In-Reply-To: <305084@nixpkgs.nixlore.dev>
+References: <305084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305084/commits/e3de724ae87e19d9a8e1ce8876f1cece22e7831f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`uuid` is a Python standard module
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+uuid is a Python standard module
 ---
+ .../development/python-modules/uuid/default.nix | 17 -----------------
+ pkgs/top-level/python-aliases.nix               |  1 +
+ pkgs/top-level/python-packages.nix              |  2 --
+ 3 files changed, 1 insertion(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/uuid/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305084
-base-commit: bc279bbacf1f11a48e1f9cdf32228f27e28f0291
+diff --git a/pkgs/development/python-modules/uuid/default.nix b/pkgs/development/python-modules/uuid/default.nix
+deleted file mode 100644
+index 571e79a86294..000000000000
+--- a/pkgs/development/python-modules/uuid/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi }:
+-
+-buildPythonPackage rec {
+-  pname = "uuid";
+-  version = "1.30";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0gqrjsm85nnkxkmd1vk8350wqj2cigjflnvcydk084n5980cr1qz";
+-  };
+-
+-  meta = with lib; {
+-    description = "UUID object and generation functions (Python 2.3 or higher)";
+-    homepage = "http://zesty.ca/python/";
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 40351281d5c5..4a4a5addeac0 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -518,6 +518,7 @@ mapAliases ({
+   update_checker = update-checker; # added 2024-01-07
+   uproot3 = throw "uproot3 has been removed, use uproot instead"; # added 2022-12-13
+   uproot3-methods = throw "uproot3-methods has been removed"; # added 2022-12-13
++  uuid = throw "uuid is a Python standard module"; # added 2024-04-18
+   validictory = throw "validictory has been removed, since it abandoned"; # added 2023-07-07
+   vega_datasets = vega-datasets; # added 2023-11-04
+   ViennaRNA = viennarna; # added 2023-08-23
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7adc954a45c8..fd02ddfe49a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16435,8 +16435,6 @@ self: super: with self; {
+ 
+   utils = callPackage ../development/python-modules/utils { };
+ 
+-  uuid = callPackage ../development/python-modules/uuid { };
+-
+   uvcclient = callPackage ../development/python-modules/uvcclient { };
+ 
+   uvicorn = callPackage ../development/python-modules/uvicorn { };

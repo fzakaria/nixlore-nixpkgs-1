@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: init at 0.5.1
-Date: Thu, 18 Apr 2024 08:15:06 +0000
-Message-ID: <304749.c2063293229@nixpkgs.nixlore.dev>
-In-Reply-To: <304749@nixpkgs.nixlore.dev>
-References: <304749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.3 -> 1.0.0-beta.4
+Date: Thu, 18 Apr 2024 08:17:47 +0000
+Message-ID: <304747.c2063297866@nixpkgs.nixlore.dev>
+In-Reply-To: <304747@nixpkgs.nixlore.dev>
+References: <304747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304749#issuecomment-2063293229
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304747#issuecomment-2063297866
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Let me try to fix first.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/126
+Looks like it fixed the issue. aarch64-darwin will not work due to cross
+compilation issue, so I guess we can merge the PR!

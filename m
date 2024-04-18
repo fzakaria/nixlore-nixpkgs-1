@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune_3: 3.15.0 -> 3.15.1
-Date: Thu, 18 Apr 2024 09:38:37 +0000
-Message-ID: <304968.c2063450777@nixpkgs.nixlore.dev>
-In-Reply-To: <304968@nixpkgs.nixlore.dev>
-References: <304968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] open62541: 1.3.9 -> 1.3.10
+Date: Thu, 18 Apr 2024 09:40:19 +0000
+Message-ID: <305021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304968#issuecomment-2063450777
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305021
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ocaml-protoc-plugin
+Bot-based backport to `release-23.11`, triggered by a label in #303383.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305021
+base-commit: dce74fa706fde2fe58f8c57bc3dc24bc82dcdb77

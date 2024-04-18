@@ -1,26 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c3c: add version check
-Date: Thu, 18 Apr 2024 19:18:47 +0000
-Message-ID: <304409.rc1571252223@nixpkgs.nixlore.dev>
-In-Reply-To: <304409.rc1566680073@nixpkgs.nixlore.dev>
-References: <304409@nixpkgs.nixlore.dev> <304409.rc1566680073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
+Date: Thu, 18 Apr 2024 19:22:54 +0000
+Message-ID: <304204.rc1571256240@nixpkgs.nixlore.dev>
+In-Reply-To: <304204.rc1569960446@nixpkgs.nixlore.dev>
+References: <304204@nixpkgs.nixlore.dev> <304204.rc1569960446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304409#discussion_r1571252223
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1571256240
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
-> @@ -3,6 +3,8 @@
->  , fetchFromGitHub
->  , cmake
->  , python3
-> +, testers
-> +, c3c
->  }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32396,11 +32396,9 @@ with pkgs;
+> [...]
 >  
->  llvmPackages.stdenv.mkDerivation rec {
+> -  klee = callPackage ../applications/science/logic/klee (with llvmPackages_13; {
+> -    clang = clang;
+> -    llvm = llvm;
+> -    stdenv = stdenv;
+> -  });
+> +  klee = callPackage ../applications/science/logic/klee {
+> +    llvmPackages = llvmPackages_13;
 
-package refers to the final attribute set. It's ultimately really a matter of preference and isn't a hard blocker. :-)
+Alright. Just add an assert check in Klee to make sure that someone can't just pass `llvmPackages_12`.

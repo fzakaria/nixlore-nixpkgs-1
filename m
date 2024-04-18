@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solitaire-tui: init at 0-unstable-2023-04-20
-Date: Thu, 18 Apr 2024 13:06:41 +0000
-Message-ID: <303222.merged.1713445601@nixpkgs.nixlore.dev>
-In-Reply-To: <303222@nixpkgs.nixlore.dev>
-References: <303222@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Feature_Freeze_&_Release_Blockers?=
+Date: Thu, 18 Apr 2024 13:18:38 +0000
+Message-ID: <303286.c2063850733@nixpkgs.nixlore.dev>
+In-Reply-To: <303286@nixpkgs.nixlore.dev>
+References: <303286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303222
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303286#issuecomment-2063850733
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19e55ce0d047f0d227f24decd419dfedb73da5c3.
+No blockers for CUDA specifically, but there is a related PR open where a decision needs to be made about the recently introduced `virtualisation.containers.cdi` before the release: https://github.com/NixOS/nixpkgs/pull/290979 (CC @ereslibre).
+
+EDIT: Cf. a tracking issue for all things CDI that are worth addressing before the release, https://github.com/NixOS/nixpkgs/issues/290609

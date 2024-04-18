@@ -1,31 +1,37 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcrackzip: fix clang/darwin build
-Date: Thu, 18 Apr 2024 23:21:20 +0000
-Message-ID: <305167.patch.42bf0cb6860f@nixpkgs.nixlore.dev>
-In-Reply-To: <305167@nixpkgs.nixlore.dev>
-References: <305167@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rsync_3.2.7_=E2=86=92_3.3.0?=
+Date: Thu, 18 Apr 2024 23:29:03 +0000
+Message-ID: <305168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305167/commits/42bf0cb6860f0753f292484d54c7f8a6c2d2ebce
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305168
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/fcrackzip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- Package name: [rsync](https://rsync.samba.org/)
+- Latest released version: [3.3.0](https://download.samba.org/pub/rsync/NEWS#3.3.0)
 
-diff --git a/pkgs/tools/security/fcrackzip/default.nix b/pkgs/tools/security/fcrackzip/default.nix
-index 31d0b44fb710..ad5c9e971121 100644
---- a/pkgs/tools/security/fcrackzip/default.nix
-+++ b/pkgs/tools/security/fcrackzip/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0l1qsk949vnz18k4vjf3ppq8p497966x4c7f2yx18x8pk35whn2a";
-   };
- 
-+  CFLAGS = "-std=gnu89";
-+
-   # 'fcrackzip --use-unzip' cannot deal with file names containing a single quote
-   # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=430387
-   patches = [ ./fcrackzip_forkexec.patch ];
+- Current version on the unstable channel: [3.2.7](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/sync/rsync/default.nix#L64)
+- Current version on the stable/release channel: [3.2.7](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/networking/sync/rsync/default.nix#L64)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@ehmry @kampfschlaefer @ivan
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305168

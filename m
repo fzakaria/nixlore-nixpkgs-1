@@ -1,49 +1,93 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkjson: init at 0.4.0
-Date: Thu, 18 Apr 2024 14:33:42 +0000
-Message-ID: <305068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkjson: init at 0.4.0
+Date: Thu, 18 Apr 2024 14:33:43 +0000
+Message-ID: <305068.patch.9070ffe650b4@nixpkgs.nixlore.dev>
+In-Reply-To: <305068@nixpkgs.nixlore.dev>
+References: <305068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305068/commits/9070ffe650b44dbee6dd56aeba503846ee188066
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a derivation for [mkjson](https://github.com/mfussenegger/mkjson). This program is written in Haskell but is not on Hackage, but I find it quite useful. I could not find any normative documentation for how to handle non-Hackage haskell packages, so I imitated the ones I could find.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mk/mkjson/generated.nix | 46 ++++++++++++++++++++++++++++
+ pkgs/by-name/mk/mkjson/package.nix   |  1 +
+ pkgs/top-level/release-haskell.nix   |  1 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/mk/mkjson/generated.nix
+ create mode 100644 pkgs/by-name/mk/mkjson/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305068
-base-commit: 9b818bcc11ad88409cc1b6c84cc53c4b82e06327
+diff --git a/pkgs/by-name/mk/mkjson/generated.nix b/pkgs/by-name/mk/mkjson/generated.nix
+new file mode 100644
+index 000000000000..a89306f5b427
+--- /dev/null
++++ b/pkgs/by-name/mk/mkjson/generated.nix
+@@ -0,0 +1,46 @@
++{ mkDerivation, lib, fetchFromGitHub
++, aeson, base, bytestring, containers, criterion
++, doctest, Glob, mersenne-random-pure64, mtl
++, optparse-applicative, parsec, random, regex-tdfa, scientific
++, text, time, unordered-containers, uuid, vector
++}:
++
++mkDerivation rec {
++  pname = "mkjson";
++  version = "0.4.0";
++  src = fetchFromGitHub {
++    owner = "mfussenegger";
++    repo = "mkjson";
++    rev = "${version}";
++    hash = "sha256-+NDLFtsWWxHv/6XC9hJOAHPU6YED5oHqS/j5BPwNsqA=";
++  };
++
++  isLibrary = false;
++  isExecutable = true;
++  libraryHaskellDepends = [
++    aeson base bytestring containers mersenne-random-pure64 mtl
++    optparse-applicative parsec random regex-tdfa scientific text time
++    unordered-containers uuid vector
++  ];
++  executableHaskellDepends = [
++    aeson base bytestring containers mersenne-random-pure64 mtl
++    optparse-applicative parsec random regex-tdfa scientific text time
++    unordered-containers uuid vector
++  ];
++  testHaskellDepends = [
++    aeson base bytestring containers doctest Glob
++    mersenne-random-pure64 mtl optparse-applicative parsec random
++    regex-tdfa scientific text time unordered-containers uuid vector
++  ];
++  benchmarkHaskellDepends = [
++    aeson base bytestring containers criterion mersenne-random-pure64
++    mtl optparse-applicative parsec random regex-tdfa scientific text
++    time unordered-containers uuid vector
++  ];
++
++  description = "A commandline tool to generate static or random JSON records";
++  homepage = "https://github.com/mfussenegger/mkjson";
++  license = lib.licenses.mit;
++  maintainers = with lib.maintainers; [ athas ];
++  mainProgram = "mkjson";
++}
+diff --git a/pkgs/by-name/mk/mkjson/package.nix b/pkgs/by-name/mk/mkjson/package.nix
+new file mode 100644
+index 000000000000..dfa170a5303d
+--- /dev/null
++++ b/pkgs/by-name/mk/mkjson/package.nix
+@@ -0,0 +1 @@
++{ haskell, haskellPackages }: haskell.lib.justStaticExecutables (haskellPackages.callPackage ./generated.nix { })
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index ed1d3240d1cf..1c06b9e49596 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -319,6 +319,7 @@ let
+         madlang
+         mailctl
+         matterhorn
++        mkjson
+         mueval
+         naproche
+         niv

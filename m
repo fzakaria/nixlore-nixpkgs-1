@@ -1,51 +1,67 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/37] lxqt.lxqt-openssh-askpass: 1.4.0 -> 2.0.0
-Date: Thu, 18 Apr 2024 17:45:16 +0000
-Message-ID: <305107.patch.bf933e59ccaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/37] lxqt.lxqt-panel: 1.4.0 -> 2.0.0
+Date: Thu, 18 Apr 2024 17:45:17 +0000
+Message-ID: <305107.patch.52935a931a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <305107@nixpkgs.nixlore.dev>
 References: <305107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107/commits/bf933e59ccafa3db0a3b075f9c9995d0472bfd9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107/commits/52935a931a7c0e5abf06f48b5ebc16f294c7d52f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/lxqt-openssh-askpass/default.nix     | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/desktops/lxqt/lxqt-panel/default.nix | 30 ++++++++++++++---------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-index ab23fc36da83..eb0784840d1f 100644
---- a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
-@@ -1,42 +1,44 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+index 5b141e7962d5..dda96380a3eb 100644
+--- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+@@ -1,14 +1,19 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, lxqt-build-tools
--, qtbase
--, qttools
--, qtsvg
--, qtx11extras
+ , pkg-config
+ , alsa-lib
++, libdbusmenu-lxqt
+ , kguiaddons
  , kwindowsystem
++, layer-shell-qt
+ , libXdamage
++, libXdmcp
++, libXtst
+ , libdbusmenu
  , liblxqt
++, libpthreadstubs
+ , libpulseaudio
  , libqtxdg
-+, lxqt-build-tools
-+, qtbase
-+, qtsvg
-+, qttools
+ , libstatgrab
+@@ -17,26 +22,26 @@
+ , lxqt-build-tools
+ , lxqt-globalkeys
+ , lxqt-menu-data
+-, gitUpdater
+ , menu-cache
+ , pcre
+ , qtbase
+ , qtsvg
+ , qttools
+-, qtx11extras
 +, qtwayland
+ , solid
+-, xorg
 +, wrapQtAppsHook
- , gitUpdater
++, gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-openssh-askpass";
+   pname = "lxqt-panel";
 -  version = "1.4.0";
 +  version = "2.0.0";
  
@@ -53,27 +69,43 @@ index ab23fc36da83..eb0784840d1f 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-o/hJdaGtjcJiwjqfvfwfcOUv4YdAeeW+rCxsmZZdJQ0=";
-+    hash = "sha256-YDGKp8Fd6lEFSRWGAFUG7SUUFq7gEpJnKlr+ZFsBCRU=";
+-    hash = "sha256-LQq1XOA0dGXXORVr2H/gI+axvCAd4P3nB4zCFYWgagc=";
++    hash = "sha256-2I7I3AiLptKbBXiTPbbpcj16zuIx0e9SQnvbalpoFvM=";
    };
  
    nativeBuildInputs = [
-     cmake
+@@ -44,15 +49,21 @@ mkDerivation rec {
+     pkg-config
      lxqt-build-tools
      qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    qtbase
--    qtx11extras
--    qtsvg
+     alsa-lib
++    libdbusmenu-lxqt
+     kguiaddons
      kwindowsystem
++    layer-shell-qt
+     libXdamage
++    libXdmcp
++    libXtst
+     libdbusmenu
      liblxqt
++    libpthreadstubs
+     libpulseaudio
      libqtxdg
-+    qtbase
-+    qtsvg
+     libstatgrab
+@@ -64,11 +75,8 @@ mkDerivation rec {
+     pcre
+     qtbase
+     qtsvg
+-    qtx11extras
 +    qtwayland
+     solid
+-    xorg.libXdmcp
+-    xorg.libXtst
+-    xorg.libpthreadstubs
    ];
  
    passthru.updateScript = gitUpdater { };

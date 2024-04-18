@@ -1,73 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.ledgerblue: 0.1.48 -> 0.1.50
-Date: Thu, 18 Apr 2024 22:01:20 +0000
-Message-ID: <305152.patch.e98a86a91f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.lmfit: 1.2.2 -> 1.3.0
+Date: Thu, 18 Apr 2024 22:01:21 +0000
+Message-ID: <305152.patch.db32dc23b29b@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/e98a86a91f2c605535f008c51efd4c3819fd5846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/db32dc23b29be65f28623590a33fceb367a63035
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ledgerblue/default.nix     | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/lmfit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ledgerblue/default.nix b/pkgs/development/python-modules/ledgerblue/default.nix
-index 9342f8d3b5da..f78d9ad5e554 100644
---- a/pkgs/development/python-modules/ledgerblue/default.nix
-+++ b/pkgs/development/python-modules/ledgerblue/default.nix
-@@ -12,24 +12,38 @@
- , pycrypto
- , pycryptodomex
- , pyelftools
-+, python-gnupg
- , python-u2flib-host
- , pythonOlder
-+, pythonRelaxDepsHook
-+, setuptools
-+, setuptools-scm
- , websocket-client
- }:
+diff --git a/pkgs/development/python-modules/lmfit/default.nix b/pkgs/development/python-modules/lmfit/default.nix
+index d96eb4d4c9ad..30ccb1cb5c5d 100644
+--- a/pkgs/development/python-modules/lmfit/default.nix
++++ b/pkgs/development/python-modules/lmfit/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "ledgerblue";
--  version = "0.1.48";
--  format = "setuptools";
-+  version = "0.1.50";
-+  pyproject = true;
+   pname = "lmfit";
+-  version = "1.2.2";
++  version = "1.3.0";
  
-   disabled = pythonOlder "3.7";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-LVRNcsTmJOR3zTBhbKV4V0zCQk0sk/Uf6kSmfbAhgfY=";
-+    hash = "sha256-0SzUy0mPEbgeoOKEa9UtrjAQafrauKl1wvsONyosJNk=";
+-    hash = "sha256-BEoFKhGmHaBXYnRQTBfrfigDtBEo4lgh6WYyIH8jyIw=";
++    hash = "sha256-foI668BSN8qA0z0mDO27peJhkMzsn69ZXmgUOQneDJM=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "protobuf"
-+  ];
-+
-+  dependencies = [
-     ecpy
-     future
-     hidapi
-@@ -39,6 +53,7 @@ buildPythonPackage rec {
-     pycrypto
-     pycryptodomex
-     pyelftools
-+    python-gnupg
-     python-u2flib-host
-     websocket-client
-   ]
+   postPatch = ''

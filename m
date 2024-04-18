@@ -1,44 +1,32 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nhuray" <nhuray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiojobs: fix broken tests
-Date: Thu, 18 Apr 2024 21:24:12 +0000
-Message-ID: <305147.patch.a43333cd3dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <305147@nixpkgs.nixlore.dev>
-References: <305147@nixpkgs.nixlore.dev>
+Subject: Package request: nx
+Date: Thu, 18 Apr 2024 21:26:01 +0000
+Message-ID: <305148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305147/commits/a43333cd3dbeb56d7f4dad63f1276c712d6671cd
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305148
+X-GitHub-Login: nhuray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiojobs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+**NX build system**
 
-diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
-index b4ccb7b7fb4e..62633de45385 100644
---- a/pkgs/development/python-modules/aiojobs/default.nix
-+++ b/pkgs/development/python-modules/aiojobs/default.nix
-@@ -3,6 +3,7 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-@@ -23,6 +24,13 @@ buildPythonPackage rec {
-     hash = "sha256-LwFXb/SHP6bbqPg1tqYwE03FKHf4Mv1PPOxnPdESH0I=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/aio-libs/aiojobs/commit/1b88049841397b01f88aee7d92174ac5a15217c1.patch";
-+      hash = "sha256-b38Ipa29T6bEVsPe04ZO3WCcs6+0fOQDCJM+w8K1bVY=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pytest.ini \
-       --replace "--cov=aiojobs/ --cov=tests/ --cov-report term" ""
+Nx is a build system with built-in tooling and advanced CI capabilities . It helps you maintain and scale monorepos, both locally and on CI.
+
+**Metadata**
+
+* homepage URL: https://nx.dev/
+* source URL: https://github.com/nrwl/nx
+* license: MIT
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305148

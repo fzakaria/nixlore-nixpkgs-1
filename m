@@ -1,13 +1,13 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 4.9.3 -> 5.0.1
-Date: Thu, 18 Apr 2024 09:37:55 +0000
-Message-ID: <301553.rc1570373386@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 11:18:02 +0000
+Message-ID: <301553.rc1570517858@nixpkgs.nixlore.dev>
 In-Reply-To: <301553.rc1558056612@nixpkgs.nixlore.dev>
 References: <301553@nixpkgs.nixlore.dev> <301553.rc1558056612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#discussion_r1570373386
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#discussion_r1570517858
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      src = ./hardcode-paths.patch;
 > +      inherit crun runc gvisor youki conmon;
 
-Would it make sense to make these dependencies (`runc`, `gvisor`, `youki`) optional?
+Yeah, I think so. I think we could right now overwrite them with null, but that is a bit dirty.

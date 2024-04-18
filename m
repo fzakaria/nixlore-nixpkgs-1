@@ -1,54 +1,73 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] rimsort: init at 1.0.6.2-hf-unstable-2024-04-26
-Date: Thu, 18 Apr 2024 01:32:15 +0000
-Message-ID: <304943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.win-inet-pton: init at 0-unstable-2019-02-19
+Date: Thu, 18 Apr 2024 01:32:16 +0000
+Message-ID: <304943.patch.99d4cc70557c@nixpkgs.nixlore.dev>
+In-Reply-To: <304943@nixpkgs.nixlore.dev>
+References: <304943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304943/commits/99d4cc70557c2b31d06c19f2511e1de0712999bb
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #304832
-
-Adds [RimSort](https://github.com/RimSort/RimSort)
-
-Seemingly everything works now
-
-![image](https://github.com/NixOS/nixpkgs/assets/19894025/84940b76-82f8-4f58-ad54-87a45e9ff0b7)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/win-inet-pton/default.nix  | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/win-inet-pton/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304943
-base-commit: a2acec635dd260d8bfeb7c178f17c75d70056ac5
+diff --git a/pkgs/development/python-modules/win-inet-pton/default.nix b/pkgs/development/python-modules/win-inet-pton/default.nix
+new file mode 100644
+index 000000000000..98bd7353674c
+--- /dev/null
++++ b/pkgs/development/python-modules/win-inet-pton/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
++buildPythonPackage {
++  pname = "win-inet-pton";
++  version = "0-unstable-2019-02-19";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "hickeroar";
++    repo = "win_inet_pton";
++    rev = "57e35581c4b2c25650d931fe6d4b6c80cbb7fd27";
++    hash = "sha256-dxrzQ6Nj4pR5WNc+RVDlA8ba7mvfBW5qB4i6Ai1gM2c=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  # has no tests
++  doCheck = false;
++
++  pythonImportsCheck = ["win_inet_pton"];
++
++  meta = with lib; {
++    description = "Native inet_pton and inet_ntop implementation for Python on Windows";
++    homepage = "https://github.com/hickeroar/win_inet_pton";
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [vinnymeller];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 21d881d64262..579d0f5c273b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16858,6 +16858,8 @@ self: super: with self; {
+ 
+   willow = callPackage ../development/python-modules/willow { };
+ 
++  win-inet-pton = callPackage ../development/python-modules/win-inet-pton { };
++
+   winacl = callPackage ../development/python-modules/winacl { };
+ 
+   winsspi = callPackage ../development/python-modules/winsspi { };

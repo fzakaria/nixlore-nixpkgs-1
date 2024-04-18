@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Skip df/total-verify test
-Date: Thu, 18 Apr 2024 17:32:18 +0000
-Message-ID: <304323.c2064676369@nixpkgs.nixlore.dev>
-In-Reply-To: <304323@nixpkgs.nixlore.dev>
-References: <304323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame: unbreak
+Date: Thu, 18 Apr 2024 19:17:11 +0000
+Message-ID: <304471.c2065018056@nixpkgs.nixlore.dev>
+In-Reply-To: <304471@nixpkgs.nixlore.dev>
+References: <304471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304323#issuecomment-2064676369
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304471#issuecomment-2065018056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump @dasJ
+Not enough rebuilds to warrant staging.

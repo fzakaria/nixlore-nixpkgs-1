@@ -1,27 +1,27 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] klee: make llvmPackages and uclibc overridable
-Date: Thu, 18 Apr 2024 19:17:49 +0000
-Message-ID: <304204.rc1571251336@nixpkgs.nixlore.dev>
-In-Reply-To: <304204.rc1569960446@nixpkgs.nixlore.dev>
-References: <304204@nixpkgs.nixlore.dev> <304204.rc1569960446@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 19:18:08 +0000
+Message-ID: <304204.rc1571251662@nixpkgs.nixlore.dev>
+In-Reply-To: <304204.rc1569957654@nixpkgs.nixlore.dev>
+References: <304204@nixpkgs.nixlore.dev> <304204.rc1569957654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1571251336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304204#discussion_r1571251662
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32396,11 +32396,9 @@ with pkgs;
+> diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
+> @@ -37,12 +35,8 @@
 > [...]
->  
-> -  klee = callPackage ../applications/science/logic/klee (with llvmPackages_13; {
-> -    clang = clang;
-> -    llvm = llvm;
-> -    stdenv = stdenv;
-> -  });
-> +  klee = callPackage ../applications/science/logic/klee {
-> +    llvmPackages = llvmPackages_13;
+> -
+> -  # The klee-uclibc derivation.
+> -  kleeuClibc = callPackage ./klee-uclibc.nix {
+> -    inherit stdenv clang llvm extraKleeuClibcConfig debugRuntime runtimeAsserts;
+> -  };
+> -in stdenv.mkDerivation rec {
+> +in
+> +llvmPackages.stdenv.mkDerivation (final: rec {
 
-13 is recommended: https://github.com/klee/klee/releases/tag/v3.1
+It was to facilitate the passthru but I can remove this.

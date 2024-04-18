@@ -1,53 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomore403: init at 1.0.1
-Date: Thu, 18 Apr 2024 18:39:42 +0000
-Message-ID: <305115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomore403: init at 1.0.1
+Date: Thu, 18 Apr 2024 18:39:43 +0000
+Message-ID: <305115.patch.2e37446ac850@nixpkgs.nixlore.dev>
+In-Reply-To: <305115@nixpkgs.nixlore.dev>
+References: <305115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305115/commits/2e37446ac85067fb363f73fbab3b398f9d07220c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Tool to bypass 403/40X response codes
 
 https://github.com/devploit/nomore403
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/nomore403/package.nix | 35 +++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/no/nomore403/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305115
-base-commit: 2817a4e0da67b97b0a61bbfb5b3d5fc3f520b07b
+diff --git a/pkgs/by-name/no/nomore403/package.nix b/pkgs/by-name/no/nomore403/package.nix
+new file mode 100644
+index 000000000000..074db314f10a
+--- /dev/null
++++ b/pkgs/by-name/no/nomore403/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "nomore403";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "devploit";
++    repo = "nomore403";
++    rev = "refs/tags/${version}";
++    hash = "sha256-qA1i8l2oBQQ5IF8ho3K2k+TAndUTFGwb2NfhyFqfKzU=";
++  };
++
++  vendorHash = "sha256-IGnTbuaQH8A6aKyahHMd2RyFRh4WxZ3Vx/A9V3uelRg=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.Version=${version}"
++    "-X=main.BuildDate=1970-01-01T00:00:00Z"
++  ];
++
++  meta = with lib; {
++    description = "Tool to bypass 403/40X response codes";
++    homepage = "https://github.com/devploit/nomore403";
++    changelog = "https://github.com/devploit/nomore403/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "nomore403";
++  };
++}

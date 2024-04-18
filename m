@@ -1,96 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.docutils: 0.20.1 -> 0.21.1
-Date: Thu, 18 Apr 2024 22:00:38 +0000
-Message-ID: <305152.patch.cae2b904da22@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.dwdwfsapi: 1.0.7 -> 1.1.0
+Date: Thu, 18 Apr 2024 22:00:39 +0000
+Message-ID: <305152.patch.2c07c637f430@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/cae2b904da22e69675251c9dad69847caf781264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/2c07c637f430a3a82a44186bda6f3abaee231257
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/stephan192/dwdwfsapi/blob/v1.1.0/CHANGELOG.md
 ---
- .../python-modules/docutils/default.nix       | 31 +++++++++++++------
- pkgs/top-level/all-packages.nix               | 10 +-----
- 2 files changed, 23 insertions(+), 18 deletions(-)
+ .../python-modules/dwdwfsapi/default.nix            | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-index 136f679fcf6e..161e5361c1c1 100644
---- a/pkgs/development/python-modules/docutils/default.nix
-+++ b/pkgs/development/python-modules/docutils/default.nix
-@@ -1,24 +1,36 @@
- { stdenv
- , lib
--, fetchPypi
-+, fetchgit
+diff --git a/pkgs/development/python-modules/dwdwfsapi/default.nix b/pkgs/development/python-modules/dwdwfsapi/default.nix
+index 58b62032e33b..824d23cbe23e 100644
+--- a/pkgs/development/python-modules/dwdwfsapi/default.nix
++++ b/pkgs/development/python-modules/dwdwfsapi/default.nix
+@@ -1,6 +1,7 @@
+ { lib
  , buildPythonPackage
-+, flit-core
-+, pillow
- , python
+ , fetchPypi
++, hatchling
+ , requests
+ , ciso8601
  , pythonOlder
- }:
+@@ -8,17 +9,21 @@
  
--buildPythonPackage rec {
-+let self = buildPythonPackage rec {
-   pname = "docutils";
--  version = "0.20.1";
-+  version = "0.21.1";
+ buildPythonPackage rec {
+   pname = "dwdwfsapi";
+-  version = "1.0.7";
+-  format = "setuptools";
++  version = "1.1.0";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8IpOJ2w6FYOobc4+NKuj/gTQK7ot1R7RYQYkToqSPjs=";
-+  src = fetchgit {
-+    url = "git://repo.or.cz/docutils.git";
-+    rev = "docutils-${version}";
-+    hash = "sha256-ahnj6iKjyUCDxhgxJdwEb8huFIGpbuuLQBHDzKj6O9E=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7le1F+581JwrBX/C1aaqsDaSpIt0yNsNKiGnJtHUg5s=";
++    hash = "sha256-7dIVD+4MiYtsjAM5j67MlbiUN2Q5DpK6bUU0ZuHN2rk=";
    };
  
-+  build-system = [ flit-core ];
-+
-+  # infinite recursion via sphinx and pillow
-+  doCheck = false;
-+  passthru.tests.pytest = self.overridePythonAttrs { doCheck = true; };
-+
-+  nativeCheckInputs = [
-+    pillow
+-  propagatedBuildInputs = [
++  build-system = [
++    hatchling
 +  ];
 +
-   # Only Darwin needs LANG, but we could set it in general.
-   # It's done here conditionally to prevent mass-rebuilds.
-   checkPhase = lib.optionalString stdenv.isDarwin ''LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8" '' + ''
-@@ -38,4 +50,5 @@ buildPythonPackage rec {
-     license = with licenses; [ publicDomain bsd2 psfl gpl3Plus ];
-     maintainers = with maintainers; [ AndersonTorres ];
-   };
--}
-+};
-+in self
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bcaeaaba4efe..8e5a69ad8e02 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18698,15 +18698,7 @@ with pkgs;
- 
-   doclifter = callPackage ../development/tools/misc/doclifter { };
- 
--  docutils = with python3Packages; toPythonApplication (
--    docutils.overridePythonAttrs (attrs: rec {
--      version = "0.20.1";
--      src = attrs.src.override {
--        inherit version;
--        hash = "sha256-8IpOJ2w6FYOobc4+NKuj/gTQK7ot1R7RYQYkToqSPjs=";
--      };
--    })
--  );
-+  docutils = with python3Packages; toPythonApplication docutils;
- 
-   doctl = callPackage ../development/tools/doctl { };
- 
++  dependencies = [
+     requests
+     ciso8601
+   ];

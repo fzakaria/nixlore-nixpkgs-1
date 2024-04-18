@@ -1,32 +1,30 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra on darwin
-Date: Thu, 18 Apr 2024 16:45:54 +0000
-Message-ID: <305013.c2064519357@nixpkgs.nixlore.dev>
-In-Reply-To: <305013@nixpkgs.nixlore.dev>
-References: <305013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mednafen refactors
+Date: Thu, 18 Apr 2024 16:47:41 +0000
+Message-ID: <304942.rc1571083996@nixpkgs.nixlore.dev>
+In-Reply-To: <304942.rc1569917773@nixpkgs.nixlore.dev>
+References: <304942@nixpkgs.nixlore.dev> <304942.rc1569917773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305013#issuecomment-2064519357
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1571083996
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it turns out that adding the optional build inputs is not even needed, this builds successfully on darwin:
+> diff --git a/pkgs/by-name/me/mednafen-server/package.nix b/pkgs/by-name/me/mednafen-server/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +
+> +  postInstall = ''
+> +    install -m 644 -Dt $out/share/mednafen-server standard.conf
+> +  '';
+> +
+> +  meta = {
 
-```
-let
- pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/refs/heads/master.tar.gz") {};
- terra = pkgs.rPackages.terra.overrideAttrs (attrs: {
-   configureFlags = [
-        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
-      ];
- });
- system_packages = builtins.attrValues {
-   inherit (pkgs) R;
-};
-in
- pkgs.mkShell {
-   buildInputs = [ terra system_packages ];
-}
-```
+Until a nasty `with` scope invasion appears:
+
+
+https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242

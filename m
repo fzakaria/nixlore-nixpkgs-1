@@ -1,30 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
-Date: Thu, 18 Apr 2024 21:03:27 +0000
-Message-ID: <304761.rc1571377997@nixpkgs.nixlore.dev>
-In-Reply-To: <304761.rc1570361465@nixpkgs.nixlore.dev>
-References: <304761@nixpkgs.nixlore.dev> <304761.rc1570361465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet-bolt: fix pname
+Date: Thu, 18 Apr 2024 21:09:48 +0000
+Message-ID: <304886.c2065329624@nixpkgs.nixlore.dev>
+In-Reply-To: <304886@nixpkgs.nixlore.dev>
+References: <304886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#discussion_r1571377997
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304886#issuecomment-2065329624
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-> @@ -43,14 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
->      makeWrapper
->    ];
->  
-> -  cargoRoot = "rust-src";
-> -  cargoDeps = rustPlatform.importCargoLock {
-> -    lockFile = ./Cargo.lock;
-> -    outputHashes = {
-> -      "bindgen-0.64.0" = "sha256-GNG8as33HLRYJGYe0nw6qBzq86aHiGonyynEM7gaEE4=";
-
-It's failing because it's import-from-derivation, which is not allowed in Nixpkgs.
-
-> We are not using `rustPlatform.buildRustPackage` to build a "rust-only package" here.
-
-Ah, then what we need is `rustPlatform.fetchCargoTarball`.
+I think you could do something like:
+```diff
+--- a/pkgs/by-name/pu/puppet-bolt/package.nix
++++ b/pkgs/by-name/pu/puppet-bolt/package.nix
+@@ -7,7 +7,7 @@
+   testers,
+ }:
+ 
+-bundlerApp {
++(bundlerApp {
+   pname = "bolt";
+ 
+   gemdir = ./.;
+@@ -42,4 +42,6 @@ bundlerApp {
+     maintainers = with lib.maintainers; [ uvnikita anthonyroussel ];
+     platforms = lib.platforms.unix;
+   };
+-}
++}).overrideAttrs (old: {
++  name = "puppet-bolt-${(import ./gemset.nix).bolt.version}";
++})
+```

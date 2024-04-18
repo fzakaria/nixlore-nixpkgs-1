@@ -1,33 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mednafen refactors
-Date: Thu, 18 Apr 2024 14:39:24 +0000
-Message-ID: <304942.rc1570898985@nixpkgs.nixlore.dev>
-In-Reply-To: <304942.rc1569917773@nixpkgs.nixlore.dev>
-References: <304942@nixpkgs.nixlore.dev> <304942.rc1569917773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civo: 1.0.80 -> 1.0.81
+Date: Thu, 18 Apr 2024 14:40:53 +0000
+Message-ID: <305040.r2009109604@nixpkgs.nixlore.dev>
+In-Reply-To: <305040@nixpkgs.nixlore.dev>
+References: <305040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1570898985
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305040#pullrequestreview-2009109604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mednafen-server/package.nix b/pkgs/by-name/me/mednafen-server/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +
-> +  postInstall = ''
-> +    install -m 644 -Dt $out/share/mednafen-server standard.conf
-> +  '';
-> +
-> +  meta = {
+Approved.
 
-`with` does not work like the distributive axiom of a field (as suggested by your remark), and its rules are unintuitive.
-
-https://nix.dev/anti-patterns/language#with-scopes
-
-https://github.com/NixOS/nix/issues/490
-
-https://github.com/NixOS/nixpkgs/issues/208242
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

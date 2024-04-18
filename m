@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-06-12
-Date: Thu, 18 Apr 2024 05:31:02 +0000
-Message-ID: <304141.c2063032605@nixpkgs.nixlore.dev>
-In-Reply-To: <304141@nixpkgs.nixlore.dev>
-References: <304141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxes: 1.3 -> 2.3.0
+Date: Thu, 18 Apr 2024 06:20:05 +0000
+Message-ID: <304512.merged.1713421205@nixpkgs.nixlore.dev>
+In-Reply-To: <304512@nixpkgs.nixlore.dev>
+References: <304512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304141#issuecomment-2063032605
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304512
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/125
+Merged into master as e7032a8c0c75b90c8e053f9aaa3e79ca63d4dfc7.

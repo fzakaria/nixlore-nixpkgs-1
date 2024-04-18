@@ -1,25 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gns3-server: add util-linux to PATH and replace python3.pkgs by python3Packages
-Date: Thu, 18 Apr 2024 11:25:19 +0000
-Message-ID: <303472.rc1570529513@nixpkgs.nixlore.dev>
-In-Reply-To: <303472.rc1570497925@nixpkgs.nixlore.dev>
-References: <303472@nixpkgs.nixlore.dev> <303472.rc1570497925@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
+Date: Thu, 18 Apr 2024 12:16:15 +0000
+Message-ID: <303285.c2063729114@nixpkgs.nixlore.dev>
+In-Reply-To: <303285@nixpkgs.nixlore.dev>
+References: <303285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303472#discussion_r1570529513
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2063729114
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-> @@ -51,7 +55,11 @@ python3.pkgs.buildPythonApplication {
->      importlib-resources
->    ];
->  
-> -  postInstall = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-> +  postInstall = ''
-> +    # util-linux (script program) is required for Docker support
-> +    wrapProgram $out/bin/gns3server \
-
-Replaced by `makeWrapperArgs`
+April 17 ends [AoE](https://en.wikipedia.org/wiki/Anywhere_on_Earth). Breaking changes to [Release Critical Packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html) are now restricted.

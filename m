@@ -1,32 +1,26 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb-apache: 2.32.2 -> 2.32.3
-Date: Sat, 12 Dec 2026 10:47:31 +0000
-Message-ID: <601212.c7650197866@nixpkgs.nixlore.dev>
-In-Reply-To: <601212@nixpkgs.nixlore.dev>
-References: <601212@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
+Date: Thu, 18 Apr 2024 21:59:41 +0000
+Message-ID: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601212#issuecomment-7650197866
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is a bulk update of python packages, that is restricted to minor version bumps.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Known issues
+- First packages requiring `numpy>=2.0rc1`, workaround in https://github.com/NixOS/nixpkgs/pull/305152/commits/a00fc32b31cd002d8262fe4b15ddabd3e30580da
 
-Command: `nixpkgs-review pr 601212`
-Commit: `5882d5b09e7c1a08e4d51d8853fe8cb021252550`
+### Hydra jobset
+https://hydra.lossy.network/jobset/nixpkgs/python-updates
+
+### Eval reports
+https://shells.darmstadt.ccc.de/~hexa/219.html
 
 ---
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- postgresql16Packages.timescaledb
-- postgresql17Packages.timescaledb-apache
-- postgresql17Packages.timescaledb
-- postgresql16Packages.timescaledb-apache
-- postgresqlPackages.timescaledb (postgresql18Packages.timescaledb)
-- postgresqlPackages.timescaledb-apache (postgresql18Packages.timescaledb-apache)
+GitHub: https://github.com/NixOS/nixpkgs/pull/305152
+base-commit: 67306207433043043aa5ab3554943d8f81e186b3

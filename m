@@ -1,72 +1,84 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/37] lxqt.compton-conf: use mkDerivation from stdenv
-Date: Thu, 18 Apr 2024 17:45:32 +0000
-Message-ID: <305107.patch.550334fd8ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/37] lxqt.obconf-qt: port to qt6
+Date: Thu, 18 Apr 2024 17:45:33 +0000
+Message-ID: <305107.patch.9d4f02089774@nixpkgs.nixlore.dev>
 In-Reply-To: <305107@nixpkgs.nixlore.dev>
 References: <305107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107/commits/550334fd8ae1bd4d0e517dffa180b9274ec61416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107/commits/9d4f02089774d5f12c496adbba5d64132414341d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/compton-conf/default.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/desktops/lxqt/obconf-qt/default.nix | 37 ++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/compton-conf/default.nix b/pkgs/desktops/lxqt/compton-conf/default.nix
-index f54fbd92bd35..be6d593b4177 100644
---- a/pkgs/desktops/lxqt/compton-conf/default.nix
-+++ b/pkgs/desktops/lxqt/compton-conf/default.nix
-@@ -1,17 +1,18 @@
--{ stdenv
--, lib
+diff --git a/pkgs/desktops/lxqt/obconf-qt/default.nix b/pkgs/desktops/lxqt/obconf-qt/default.nix
+index fc0a0ddd076d..bf4d89a1e020 100644
+--- a/pkgs/desktops/lxqt/obconf-qt/default.nix
++++ b/pkgs/desktops/lxqt/obconf-qt/default.nix
+@@ -1,19 +1,23 @@
+ { lib
 -, mkDerivation
-+{ lib
 +, stdenv
  , fetchFromGitHub
++, fetchpatch
  , cmake
-+, libconfig
+-, pkg-config
++, libSM
++, libXdmcp
++, libpthreadstubs
 +, lxqt-build-tools
- , pkg-config
++, openbox
+ , pcre
++, pkg-config
  , qtbase
  , qttools
--, lxqt
--, libconfig
-+, qtx11extras
+-, qtx11extras
+-, xorg
+-, lxqt-build-tools
+-, openbox
++, qtwayland
 +, wrapQtAppsHook
  , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "compton-conf";
-   version = "0.16.0";
+   pname = "obconf-qt";
+   version = "0.16.4";
  
-@@ -24,19 +25,21 @@ mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    lxqt-build-tools
+@@ -29,16 +33,25 @@ mkDerivation rec {
      pkg-config
--    lxqt.lxqt-build-tools
+     lxqt-build-tools
      qttools
-+    qtx11extras
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    qtbase
-     libconfig
-+    qtbase
++    libSM
++    libXdmcp
++    libpthreadstubs
++    openbox
+     pcre
+     qtbase
+-    qtx11extras
+-    xorg.libpthreadstubs
+-    xorg.libXdmcp
+-    xorg.libSM
+-    openbox
++    qtwayland
++  ];
++
++  patches = [
++    (fetchpatch {
++      name = "obconf-qt.port-to-qt6";
++      url = "https://patch-diff.githubusercontent.com/raw/lxqt/obconf-qt/pull/230.patch";
++      hash = "sha256-XLt8+/4oMXeli07qTAGc73U9RD1fGYqxTX0QdhuXpII=";
++    })
    ];
- 
-   preConfigure = ''
-     substituteInPlace autostart/CMakeLists.txt \
--      --replace "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg" \
-+      --replace-fail "DESTINATION \"\''${LXQT_ETC_XDG_DIR}" "DESTINATION \"etc/xdg" \
-   '';
  
    passthru.updateScript = gitUpdater { };

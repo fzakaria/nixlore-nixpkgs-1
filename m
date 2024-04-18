@@ -1,47 +1,98 @@
-From: "vaci" <vaci@users.noreply.github.com>
+From: "Vaci" <vaci@vaci.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aeron, aeron-cpp: 1.43.0 -> 1.44.1
-Date: Thu, 18 Apr 2024 10:17:00 +0000
-Message-ID: <305024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aeron, aeron-cpp: 1.43.0 -> 1.44.1
+Date: Thu, 18 Apr 2024 10:17:01 +0000
+Message-ID: <305024.patch.db894a928a65@nixpkgs.nixlore.dev>
+In-Reply-To: <305024@nixpkgs.nixlore.dev>
+References: <305024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305024/commits/db894a928a65f0040854991f44c200928cbf8cd0
 X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ae/aeron-cpp/package.nix | 12 ++++++------
+ pkgs/servers/aeron/default.nix        | 20 +++++++++++++++++---
+ 2 files changed, 23 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305024
-base-commit: 4b72d0c5a8fcfc02e872bf5de62e9f6ad91af520
+diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
+index 14d71aafe681..630a94d9b491 100644
+--- a/pkgs/by-name/ae/aeron-cpp/package.nix
++++ b/pkgs/by-name/ae/aeron-cpp/package.nix
+@@ -17,14 +17,14 @@
+ let
+   version = aeron.version;
+ 
+-  sbeAll_1_30_0 = fetchMavenArtifact {
++  sbeAll_1_31_1 = fetchMavenArtifact {
+     groupId = "uk.co.real-logic";
+-    version = "1.30.0";
++    version = "1.31.1";
+     artifactId = "sbe-all";
+-    hash = "sha512-K/LMP6zNBHl2Wpvli/sH+ZsYwlTPJHHCKee7riOH6dR8nxTJgucnF7AsbVOpowR6xaV3wPjFh0iqWp/oerHKBg==";
++    hash = "sha512-Ypsk8PbShFOxm49u1L+TTuApaW6ECTSee+hHEhmY/jNi5AymHXBWwDMBMkzC25aowiHLJS5EnzLk6hu9Lea93Q==";
+   };
+ 
+-  sbeAll = sbeAll_1_30_0;
++  sbeAll = sbeAll_1_31_1;
+ 
+ in
+ 
+@@ -36,7 +36,7 @@ stdenv.mkDerivation {
+     owner = "real-logic";
+     repo = "aeron";
+     rev = version;
+-    hash = "sha256-MY7I8Cw1izVLW3/JWav9zPIBJTGInZHwAZT2e7tI9F0=";
++    hash = "sha256-sROEZVOfScrlqMLbfrPtw3LQCQ5TfMcrLiP6j/Z9rSM=";
+   };
+ 
+   patches = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation {
+         aeron_driver_static \
+         aeronmd
+ 
+-      make -j $NIX_BUILD_CORES install
++      make install
+     )
+ 
+     runHook postBuild
+diff --git a/pkgs/servers/aeron/default.nix b/pkgs/servers/aeron/default.nix
+index 84e7d4444788..2addc87feaa8 100644
+--- a/pkgs/servers/aeron/default.nix
++++ b/pkgs/servers/aeron/default.nix
+@@ -8,7 +8,7 @@
+ 
+ let
+   pname = "aeron";
+-  version = "1.43.0";
++  version = "1.44.1";
+   groupId = "io.aeron";
+ 
+   aeronAll_1_40_0 = fetchMavenArtifact {
+@@ -53,8 +53,22 @@ let
+     hash = "sha512-a/ti4Kd8WwzOzDGMgdYk0pxsu8vRA4kRD9cm4D3S+r6xc/rL8ECHVoogOMDeabDd1EYSIbx/sKE01BJOW7BVsg==";
+   };
+ 
+-  aeronAll = aeronAll_1_43_0;
+-  aeronSamples = aeronSamples_1_43_0;
++  aeronAll_1_44_1 = fetchMavenArtifact {
++    inherit groupId;
++    artifactId = "aeron-all";
++    version = "1.44.1";
++    hash = "sha256-O80bWp7F6mRh3me1znzpfFfFEpvvMVjL4PrAt7+3Fq0=";
++  };
++
++  aeronSamples_1_44_1 = fetchMavenArtifact {
++    inherit groupId;
++    version = "1.44.1";
++    artifactId = "aeron-samples";
++    hash = "sha256-ZSuTed45BRzr4JJuGeXghUgEifv/FpnCzTNJWa+nwjo=";
++  };
++
++  aeronAll = aeronAll_1_44_1;
++  aeronSamples = aeronSamples_1_44_1;
+ 
+ in stdenv.mkDerivation {
+ 

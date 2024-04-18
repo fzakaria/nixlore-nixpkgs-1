@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ligo:_1.4.0_=E2=86=92_1.6.0?=
-Date: Thu, 18 Apr 2024 03:50:05 +0000
-Message-ID: <304720.rc1569903153@nixpkgs.nixlore.dev>
-In-Reply-To: <304720.rc1568511267@nixpkgs.nixlore.dev>
-References: <304720@nixpkgs.nixlore.dev> <304720.rc1568511267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] `electron_27-bin`, `electron_28-bin`, `electron_29-bin` updates
+Date: Thu, 18 Apr 2024 04:14:45 +0000
+Message-ID: <304623.merged.1713413685@nixpkgs.nixlore.dev>
+In-Reply-To: <304623@nixpkgs.nixlore.dev>
+References: <304623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304720#discussion_r1569903153
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304623
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-> @@ -15,12 +15,12 @@
-> [...]
-> -  version = "1.4.0";
-> +  version = "1.6.0";
->    src = fetchFromGitLab {
->      owner = "ligolang";
->      repo = "ligo";
->      rev = version;
-> -    sha256 = "sha256-N2RkeKJ+lEyNJwpmF5sORmOkDhNmTYRYAgvyR7Pc5EI=";
-> +    sha256 = "sha256-ZPHOgozuUij9+4YXZTnn1koddQEQZe/yrpb+OPHO+nA=";
-
-Done. Thank.
+Merged into release-23.11 as a5fbdd80725ecdc1431caa5a8ccffc9dabc6d7d0.

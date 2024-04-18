@@ -1,36 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puppet-bolt: fix pname
-Date: Thu, 18 Apr 2024 21:09:48 +0000
-Message-ID: <304886.c2065329624@nixpkgs.nixlore.dev>
-In-Reply-To: <304886@nixpkgs.nixlore.dev>
-References: <304886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: 123.0.6312.122 -> 124.0.6367.60, fix M124+ build by using the vendored libwebp
+Date: Thu, 18 Apr 2024 21:19:03 +0000
+Message-ID: <304768.c2065341786@nixpkgs.nixlore.dev>
+In-Reply-To: <304768@nixpkgs.nixlore.dev>
+References: <304768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304886#issuecomment-2065329624
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304768#issuecomment-2065341786
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you could do something like:
-```diff
---- a/pkgs/by-name/pu/puppet-bolt/package.nix
-+++ b/pkgs/by-name/pu/puppet-bolt/package.nix
-@@ -7,7 +7,7 @@
-   testers,
- }:
- 
--bundlerApp {
-+(bundlerApp {
-   pname = "bolt";
- 
-   gemdir = ./.;
-@@ -42,4 +42,6 @@ bundlerApp {
-     maintainers = with lib.maintainers; [ uvnikita anthonyroussel ];
-     platforms = lib.platforms.unix;
-   };
--}
-+}).overrideAttrs (old: {
-+  name = "puppet-bolt-${(import ./gemset.nix).bolt.version}";
-+})
-```
+Yay `--ozone-platform-hint=auto` and `--ozone-platform-hint=wayland` work again :)
+
+Result of `nixpkgs-review pr 304768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  20 packages built:
+
+- aws-azure-login
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- sharedown
+- single-file-cli
+- sitespeed-io
+- vhs
+- wayback
+
+~~~bash
+# git describe --abbrev=40
+24.05-pre-62320-gd9ec9a35dfcc45be442a038fde944221e843ab28
+
+# nix-build -A stable nixos/tests/chromium.nix
+/nix/store/aj4pmh37x0ncmdbaqnl5ps8fkj0gz486-vm-test-run-chromium-stable
+~~~

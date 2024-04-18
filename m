@@ -1,55 +1,44 @@
 From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/akkoma: Fix media proxy URLs after upgrade
-Date: Thu, 18 Apr 2024 22:16:31 +0000
-Message-ID: <305155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/akkoma: Fix media proxy URLs after upgrade
+Date: Thu, 18 Apr 2024 22:16:32 +0000
+Message-ID: <305155.patch.774cd77f2b79@nixpkgs.nixlore.dev>
+In-Reply-To: <305155@nixpkgs.nixlore.dev>
+References: <305155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305155/commits/774cd77f2b7952f5ba75933f980212923462e1ef
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The upgrade of akkoma to 3.12.1 required to specify media upload and
+media proxy URLs by default. The default value for media proxy was
+wrong, leading to broken `example.com/media/proxy/[...]` URLs.
 
-The upgrade of akkoma to 3.12.1 in #300343 required to specify media upload and media proxy URLs by default. The default value for media proxy was wrong, leading to broken `example.com/media/proxy/[...]` URLs.
-
-As descried in the [upgrade guide](https://meta.akkoma.dev/t/akkoma-stable-2024-03-securer-i-barely-know-her/681#explicit-upload-and-media-proxy-domains-5), the media proxy `base_url` should be set to `https://example.com` (without a path component). The suffix already contains `proxy/[...]`, which gives the expected URLs.
-
-All media was broken after the update. Setting the media proxy `base_url` to the committed values fixed new media. Old media in the meantime is still broken.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As descried in the [upgrade guide](https://meta.akkoma.dev/t/akkoma-stable-2024-03-securer-i-barely-know-her/681#explicit-upload-and-media-proxy-domains-5),
+the media proxy `base_url` should be set to `https://example.com`
+(without a path component). The suffix already contains `proxy/[...]`,
+which gives the expected URLs.
 ---
+ nixos/modules/services/web-apps/akkoma.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@LeSuisse @illdefined
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305155
-base-commit: 2e9927c361d5cd3f32f88a9c6b4aaefeac96c346
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+index eca498549df3..b180db2d4ca0 100644
+--- a/nixos/modules/services/web-apps/akkoma.nix
++++ b/nixos/modules/services/web-apps/akkoma.nix
+@@ -817,11 +817,11 @@ in {
+                 base_url = mkOption {
+                     type = types.nullOr types.nonEmptyStr;
+                     default = if lib.versionOlder config.system.stateVersion "24.05"
+-                              then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}/media/"
++                              then "${httpConf.scheme}://${httpConf.host}:${builtins.toString httpConf.port}"
+                               else null;
+                     defaultText = literalExpression ''
+                       if lib.versionOlder config.system.stateVersion "24.05"
+-                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}/media/"
++                      then "$\{httpConf.scheme}://$\{httpConf.host}:$\{builtins.toString httpConf.port}"
+                       else null;
+                     '';
+                     description = ''

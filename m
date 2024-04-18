@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AnyTimeTraveler" <AnyTimeTraveler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.kserve: init at 0.12.1
-Date: Thu, 18 Apr 2024 15:25:21 +0000
-Message-ID: <304646.rc1570971064@nixpkgs.nixlore.dev>
-In-Reply-To: <304646.rc1570779841@nixpkgs.nixlore.dev>
-References: <304646@nixpkgs.nixlore.dev> <304646.rc1570779841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aphorme: init at 0.1.19
+Date: Thu, 18 Apr 2024 15:28:49 +0000
+Message-ID: <304603.c2064239447@nixpkgs.nixlore.dev>
+In-Reply-To: <304603@nixpkgs.nixlore.dev>
+References: <304603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304646#discussion_r1570971064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304603#issuecomment-2064239447
+X-GitHub-Login: AnyTimeTraveler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/timing-asgi/default.nix b/pkgs/development/python-modules/timing-asgi/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    inherit version;
-> +    hash = "sha256-XwQLJYhHbASN0J2Mj8S3EVK5RlR09cGJmh93wrQA5G8=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +    --replace poetry.masonry.api poetry.core.masonry.api \
-> +    --replace "poetry>=" "poetry-core>="
+I have been talking with the author and the next release is planned to be switched to the official repo, but there is no timeframe for when the next release will happen.
 
-Good remark. Fixed.
+I will keep maintaining the Nix package either way, as they are not involved with Nix.

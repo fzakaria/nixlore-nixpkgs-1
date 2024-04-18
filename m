@@ -1,49 +1,36 @@
-From: "ktemkin" <ktemkin@users.noreply.github.com>
+From: "Kate Temkin" <k@ktemkin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ykush: init at 1.3.0
-Date: Thu, 18 Apr 2024 21:40:56 +0000
-Message-ID: <305150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ktemkin
+Date: Thu, 18 Apr 2024 21:40:57 +0000
+Message-ID: <305150.patch.75d27a832991@nixpkgs.nixlore.dev>
+In-Reply-To: <305150@nixpkgs.nixlore.dev>
+References: <305150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305150/commits/75d27a832991a7e1a2a7377e1cc271d006ef667f
 X-GitHub-Login: ktemkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-YKUsh (yepkit USB hub) is a tool for managing YepKit hubs, which allow one to do things like very rapidly control power to individual ports, modify USB connection state, and etc.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305150
-base-commit: 667f9683d95213661af395135ac1288d1cb09710
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 36ddea9f5e0d..3622da153c2d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10909,6 +10909,13 @@
+     github = "krzaczek";
+     githubId = 5773701;
+   };
++  ktemkin = {
++    email = "kate@ktemk.in";
++    github = "ktemkin";
++    githubId = 1298105;
++    name = "Kate Temkin";
++    matrix = "@ktemkin:katesiria.org";
++  };
+   ktf = {
+     email = "giulio.eulisse@cern.ch";
+     github = "ktf";

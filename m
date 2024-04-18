@@ -1,35 +1,18 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra on darwin
-Date: Thu, 18 Apr 2024 15:47:22 +0000
-Message-ID: <305013.c2064312023@nixpkgs.nixlore.dev>
-In-Reply-To: <305013@nixpkgs.nixlore.dev>
-References: <305013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] handheld-daemon-ui: init at 3.2.3
+Date: Thu, 18 Apr 2024 15:47:31 +0000
+Message-ID: <305027.c2064312551@nixpkgs.nixlore.dev>
+In-Reply-To: <305027@nixpkgs.nixlore.dev>
+References: <305027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305013#issuecomment-2064312023
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#issuecomment-2064312551
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so overriding terra’s definition to add a configure flag seems to work:
+Was surprised to see an AppImage and did some digging:
 
-```
-let
- pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/refs/heads/master.tar.gz") {};
- terra = pkgs.rPackages.terra.overrideAttrs (attrs: {
-   buildInputs = attrs.buildInputs ++ pkgs.lib.optional pkgs.stdenv.isDarwin [ pkgs.curl.dev pkgs.libtiff ];
-   configureFlags = [
-        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
-      ];
- });
- system_packages = builtins.attrValues {
-   inherit (pkgs) R;
-};
-in
- pkgs.mkShell {
-   buildInputs = [ terra system_packages ];
-}
-```
-
-This also works for Linux, but is unnecessary. How to add this flag only for darwin? I guess this could then go into the `pkgs/development/r-modules/default.nix` file, but I’d prefer if someone with the hardware could test this and open the PR.
+- Looks like there's a [current movement to make native nixpkgs](https://github.com/NixOS/nixpkgs/issues/296939) for things that were previously AppImages
+- Here's a [sample PR](https://github.com/NixOS/nixpkgs/pull/303638/) packaging an electron-builder app for Nix.

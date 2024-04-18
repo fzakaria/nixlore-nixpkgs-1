@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jpylyzer: 2.2.0 -> 2.2.1
-Date: Thu, 18 Apr 2024 19:26:28 +0000
-Message-ID: <304040.merged.1713468388@nixpkgs.nixlore.dev>
-In-Reply-To: <304040@nixpkgs.nixlore.dev>
-References: <304040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
+Date: Thu, 18 Apr 2024 22:45:10 +0000
+Message-ID: <303758.rc1571473629@nixpkgs.nixlore.dev>
+In-Reply-To: <303758.rc1569189900@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev> <303758.rc1569189900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304040
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1571473629
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as b656e68241a57ba8cb31d4e2704b849ab0cd0bac.
+> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +      $out/var/lib/gvm/cert-data \
+> +      $out/var/lib/gvm/users \
+> +      $out/var/lib/gvm/scap-data \
+> +      $out/var/lib/gvm/CA \
+> +      $out/var/lib/gvm/private/CA \
+> +      $out/var/lib/gvm/data-objects \
+> +      $out/var/lib/gvm/feed-update.lock
+> +    cmake -DSYSCONFDIR=$out/etc \
+
+split into postBuildPhase to reduce complexity.

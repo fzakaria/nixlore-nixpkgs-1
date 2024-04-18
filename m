@@ -1,40 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_vencord_1.7.4_=E2=86=92_1.7.8?=
-Date: Thu, 18 Apr 2024 11:03:37 +0000
-Message-ID: <305030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.peaqevcore: 19.7.15 -> 19.9.0
+Date: Thu, 18 Apr 2024 11:03:40 +0000
+Message-ID: <305001.merged.1713438220@nixpkgs.nixlore.dev>
+In-Reply-To: <305001@nixpkgs.nixlore.dev>
+References: <305001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305030
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-every release before 1.7.8 is now pmuch useless because the settings plugin broke.
-https://github.com/Vendicated/Vencord/commit/89c82e2cd173b26b0eee938022afad5684e174cd
-
-- Package name: vencord
-- Latest released version: 1.7.8
-
-- Current version on the unstable channel: 1.7.4
-- Current version on the stable/release channel: 1.6.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@FlafyDev @fwam @NotAShelf @Scrumplex
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/305030
+Merged into master as 713f602406dd76414c1175a9ab4fd61bf0d1fa3b.

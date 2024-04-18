@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nom: 2.1.4 -> 2.1.6
-Date: Thu, 18 Apr 2024 13:13:36 +0000
-Message-ID: <305025.merged.1713446016@nixpkgs.nixlore.dev>
-In-Reply-To: <305025@nixpkgs.nixlore.dev>
-References: <305025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mednafen refactors
+Date: Thu, 18 Apr 2024 13:14:07 +0000
+Message-ID: <304942.rc1570724029@nixpkgs.nixlore.dev>
+In-Reply-To: <304942.rc1569915517@nixpkgs.nixlore.dev>
+References: <304942@nixpkgs.nixlore.dev> <304942.rc1569915517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305025
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1570724029
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0375fb3c83aadb0ecb83707f67602502c33d40b4.
+> diff --git a/pkgs/by-name/me/mednaffe/package.nix b/pkgs/by-name/me/mednaffe/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  gtk3,
+> +  mednafen,
+> +  pkg-config,
+> +  stdenv,
+> +  wrapGAppsHook,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+
+Why not?

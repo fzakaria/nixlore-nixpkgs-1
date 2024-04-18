@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydantic-yaml-0: 0.11.2 -> 1.3.0
-Date: Thu, 18 Apr 2024 07:23:52 +0000
-Message-ID: <304991.r2008061616@nixpkgs.nixlore.dev>
-In-Reply-To: <304991@nixpkgs.nixlore.dev>
-References: <304991@nixpkgs.nixlore.dev>
+Subject: Re: libpng is missing static library
+Date: Thu, 18 Apr 2024 07:30:33 +0000
+Message-ID: <304996.c2063208491@nixpkgs.nixlore.dev>
+In-Reply-To: <304996@nixpkgs.nixlore.dev>
+References: <304996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304991#pullrequestreview-2008061616
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304996#issuecomment-2063208491
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #304992
+I'm not of the opinion that a single build should have both static and dynamic in the outputs.  I think it should be separate, e.g. like we have `pkgsStatic.libpng` (but you may want a different combination).  I rarely use static stuff myself, so my experience is lower, too.

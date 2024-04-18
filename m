@@ -1,26 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: document upkeep process
-Date: Thu, 18 Apr 2024 12:35:51 +0000
-Message-ID: <298479.c2063764595@nixpkgs.nixlore.dev>
-In-Reply-To: <298479@nixpkgs.nixlore.dev>
-References: <298479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osgqt: init at 3.5.7
+Date: Thu, 18 Apr 2024 12:56:26 +0000
+Message-ID: <298326.r2008816638@nixpkgs.nixlore.dev>
+In-Reply-To: <298326@nixpkgs.nixlore.dev>
+References: <298326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298479#issuecomment-2063764595
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298326#pullrequestreview-2008816638
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's becoming a bit complex to understand for me, I guess It'll be easier on the PR.
-
-However, to put it simple, **unstable and stable should share at least one minor k3s version**.
-
-I a gree with this sentence: 
-
-> To avoid coupling system upgrade and K3s upgrade, it would be necessary to keep last stable version in unstable
-
-Reasoning:
-
-- A system upgrade is hard enough.
-- If something breaks, it'll be easier to know if it's k3s itself or the rest of your NixOS.
+Please migrate to `pkgs/by-name`. Using `libsForQt5.callPackage` is not needed. You can directly extract packages from `libsForQt5`

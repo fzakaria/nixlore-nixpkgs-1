@@ -1,41 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.aiobotocore: 2.12.1 -> 2.12.3
-Date: Thu, 18 Apr 2024 22:00:02 +0000
-Message-ID: <305152.patch.ca3dacc8f67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.aiorpcx: 0.22.1 -> 0.23.1
+Date: Thu, 18 Apr 2024 22:00:03 +0000
+Message-ID: <305152.patch.97b53be7078d@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/ca3dacc8f67ef6b5daf46689bd74d07e479b0843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/97b53be7078dc8938fcedfb244459bd82884145c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/aiobotocore/releases/tag/2.12.3
 ---
- pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
+ pkgs/development/python-modules/aiorpcx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index 525e482a42f7..5c421c99f6d0 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/aiorpcx/default.nix b/pkgs/development/python-modules/aiorpcx/default.nix
+index 09a2bfb8562d..5686a7dafd12 100644
+--- a/pkgs/development/python-modules/aiorpcx/default.nix
++++ b/pkgs/development/python-modules/aiorpcx/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "aiobotocore";
--  version = "2.12.1";
-+  version = "2.12.3";
-   pyproject = true;
+   pname = "aiorpcx";
+-  version = "0.22.1";
++  version = "0.23.1";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiobotocore";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+CXKDk6crCPTVpVfcDWy+1UzS05oTu1RtIvDcVrEmFU=";
-+    hash = "sha256-Us94kT7UhTTwMxF63iLLczXZhfr/Z8cJr12DKEphkog=";
+   src = fetchPypi {
+     inherit version;
+     pname = "aiorpcX";
+-    sha256 = "0lx54bcinp44fmr8q4bbffsqbkg8kdcwykf9i5jj0bj3sfzgf9k0";
++    sha256 = "sha256-WyMALxpNXTCF4xVVoHUZxe+NTEAHHrSZVW/9qBFIYKI=";
    };
  
-   # Relax version constraints: aiobotocore works with newer botocore versions
+   propagatedBuildInputs = [ attrs ];

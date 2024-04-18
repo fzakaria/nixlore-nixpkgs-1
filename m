@@ -1,40 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.importlib-resources: 6.1.3 -> 6.3.2
-Date: Thu, 18 Apr 2024 22:01:09 +0000
-Message-ID: <305152.patch.52b1da618a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.inflect: 7.0.0 -> 7.2.0
+Date: Thu, 18 Apr 2024 22:01:10 +0000
+Message-ID: <305152.patch.d81a587a1a22@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/52b1da618a85a09c24fa9ae870e09e1b07d88515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/d81a587a1a222a6034ee0480c83ba6377223dbf9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/jaraco/inflect/blob/v7.2.0/CHANGES.rst
 ---
- .../python-modules/importlib-resources/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/inflect/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
-index 79012fa9677a..a8407239cc40 100644
---- a/pkgs/development/python-modules/importlib-resources/default.nix
-+++ b/pkgs/development/python-modules/importlib-resources/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
+index d6317d00841b..35760249f742 100644
+--- a/pkgs/development/python-modules/inflect/default.nix
++++ b/pkgs/development/python-modules/inflect/default.nix
+@@ -2,25 +2,31 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
++, more-itertools
+ , setuptools-scm
+ , pydantic
+ , pytestCheckHook
++, typeguard
+ }:
  
  buildPythonPackage rec {
-   pname = "importlib-resources";
--  version = "6.1.3";
-+  version = "6.3.2";
-   pyproject = true;
+   pname = "inflect";
+-  version = "7.0.0";
++  version = "7.2.0";
+   disabled = isPy27;
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "importlib_resources";
-     inherit version;
--    hash = "sha256-VvtFJRl7eFRKM1TqJ3k5UquT+TW7S/dGuEa7EBUCDys=";
-+    hash = "sha256-lj63lkklKwFgwa/P5aHT/jrWbt0KixFL6s/7cMBnQiM=";
+     inherit pname version;
+-    hash = "sha256-Y9qTJa0p2oHsI+BVtBIleVq3k7TstIO+XcH6Nj/UcX4=";
++    hash = "sha256-Mv6s+s/K4vIub8zeoQ8N3yamOPrENNDd2q+8oANPN4Q=";
    };
  
-   build-system = [
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [ pydantic ];
++  propagatedBuildInputs = [
++    more-itertools
++    pydantic
++    typeguard
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

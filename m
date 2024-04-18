@@ -1,63 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.itsdangerous: 2.1.2 -> 2.2.0
-Date: Thu, 18 Apr 2024 22:01:12 +0000
-Message-ID: <305152.patch.cc9d9f62dbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.jaraco-collections: 5.0.0 -> 5.0.1
+Date: Thu, 18 Apr 2024 22:01:13 +0000
+Message-ID: <305152.patch.1b0a43af1912@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/cc9d9f62dbc159d91db3f027a2b13853401eff96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/1b0a43af1912d4fe3c73f42dde60f83348700d6e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pallets/itsdangerous/blob/2.2.0/CHANGES.rst
+https://github.com/jaraco/jaraco.collections/blob/v5.0.1/NEWS.rst
 ---
- .../python-modules/itsdangerous/default.nix       | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../development/python-modules/jaraco-collections/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/itsdangerous/default.nix b/pkgs/development/python-modules/itsdangerous/default.nix
-index cfc364a4a399..edd1b149905f 100644
---- a/pkgs/development/python-modules/itsdangerous/default.nix
-+++ b/pkgs/development/python-modules/itsdangerous/default.nix
-@@ -2,31 +2,32 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
-+, flit-core
- , freezegun
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/jaraco-collections/default.nix b/pkgs/development/python-modules/jaraco-collections/default.nix
+index bab89a3f7a60..ecef3939c9c5 100644
+--- a/pkgs/development/python-modules/jaraco-collections/default.nix
++++ b/pkgs/development/python-modules/jaraco-collections/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "itsdangerous";
--  version = "2.1.2";
--  format = "setuptools";
-+  version = "2.2.0";
-+  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
+   pname = "jaraco-collections";
+-  version = "5.0.0";
++  version = "5.0.1";
+   format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XbvGizF+XkLzJ/kCF2NUXcP8O/4i5t65aq8fw4h0FWo=";
-+    hash = "sha256-4AUMC32h7qU/+vFJwM+7XG4uK2nEvvIsgfputz5fYXM=";
+     pname = "jaraco.collections";
+     inherit version;
+-    hash = "sha256-FoDo0J8pX2Jce6kmiAF1om/b5wkrTHbRmOMEdrIc/mg=";
++    hash = "sha256-gIYxsXS4Sk4qWSSQ1i9i38FdgEeg9xVyYJjcQ7gabPo=";
    };
  
-+  build-system = [ flit-core ];
-+
-   nativeCheckInputs = [
-     freezegun
-     pytestCheckHook
-   ];
- 
--  pytestFlagsArray = [
--    "-W" "ignore::DeprecationWarning"
--  ];
--
-   meta = with lib; {
-+    changelog = "https://github.com/pallets/itsdangerous/blob/${version}/CHANGES.rst";
-     description = "Safely pass data to untrusted environments and back";
-     homepage = "https://itsdangerous.palletsprojects.com";
-     license = licenses.bsd3;
+   postPatch = ''

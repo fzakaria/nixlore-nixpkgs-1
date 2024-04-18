@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] snapcraft: init at 8.2.0
-Date: Thu, 18 Apr 2024 18:08:11 +0000
-Message-ID: <305035.r2009564264@nixpkgs.nixlore.dev>
-In-Reply-To: <305035@nixpkgs.nixlore.dev>
-References: <305035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Electron updates
+Date: Thu, 18 Apr 2024 18:09:30 +0000
+Message-ID: <304890.merged.1713463770@nixpkgs.nixlore.dev>
+In-Reply-To: <304890@nixpkgs.nixlore.dev>
+References: <304890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305035#pullrequestreview-2009564264
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304890
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 2817a4e0da67b97b0a61bbfb5b3d5fc3f520b07b.

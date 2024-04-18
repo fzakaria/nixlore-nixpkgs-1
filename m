@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synology-drive-client: 3.4.0-15724 -> 3.5.0-16084
-Date: Thu, 18 Apr 2024 19:00:07 +0000
-Message-ID: <303511.c2064963242@nixpkgs.nixlore.dev>
-In-Reply-To: <303511@nixpkgs.nixlore.dev>
-References: <303511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Aria2 module settings
+Date: Thu, 18 Apr 2024 19:05:18 +0000
+Message-ID: <303429.rc1571239228@nixpkgs.nixlore.dev>
+In-Reply-To: <303429.rc1570362925@nixpkgs.nixlore.dev>
+References: <303429@nixpkgs.nixlore.dev> <303429.rc1570362925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303511#issuecomment-2064963242
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303429#discussion_r1571239228
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303511` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/aria2.nix b/nixos/modules/services/networking/aria2.nix
+> @@ -1,98 +1,137 @@
+> [...]
+>  {
+>    imports = [
+> -    (mkRemovedOptionModule [ "services" "aria2" "rpcSecret" ] "Use services.aria2.rpcSecretFile instead")
+> +    (lib.mkRemovedOptionModule [ "services" "aria2" "rpcSecret" ] "Use services.aria2.rpcSecretFile instead")
+> +    (lib.mkRemovedOptionModule [ "services" "aria2" "extraArguments" ] "Use services.aria2.settings instead")
+> +    (lib.mkRemovedOptionModule [ "services" "aria2" "downloadDir" ] "Use services.aria2.settings.dir instead")
+> +    (lib.mkRemovedOptionModule [ "services" "aria2" "listenPortRange" ] "Use services.aria2.settings.listen-port instead")
+> +    (lib.mkRemovedOptionModule [ "services" "aria2" "rpcListenPort" ] "Use services.aria2.settings.rpc-listen-port instead")
 
-  1 package failed to build:
-
-- synology-drive-client
+agreed

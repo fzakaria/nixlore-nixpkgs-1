@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiozeroconf: refactor
-Date: Thu, 18 Apr 2024 15:37:16 +0000
-Message-ID: <305082.c2064272803@nixpkgs.nixlore.dev>
-In-Reply-To: <305082@nixpkgs.nixlore.dev>
-References: <305082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] sensu-go-backend: 6.9.2 -> 6.11.0
+Date: Thu, 18 Apr 2024 15:39:26 +0000
+Message-ID: <305083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305082#issuecomment-2064272803
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305083
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #303488.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.aiozeroconf
-- python311Packages.aiozeroconf.dist
-- python312Packages.aiozeroconf
-- python312Packages.aiozeroconf.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305083
+base-commit: 53db7691fa9f6a2ca1887769919e4b8495cb7709

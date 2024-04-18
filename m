@@ -1,35 +1,71 @@
 From: "nhnn" <nhnn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] maintainers: add nhnn
-Date: Thu, 18 Apr 2024 20:06:07 +0000
-Message-ID: <305132.patch.670528273d80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] simplesamlphp: init at 1.19.7
+Date: Thu, 18 Apr 2024 20:06:08 +0000
+Message-ID: <305132.patch.5b4649b2c6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <305132@nixpkgs.nixlore.dev>
 References: <305132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132/commits/670528273d8087e8183a194a59401a1e0cbb5475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132/commits/5b4649b2c6a5bf62a748dfbe90d47a023f7fe62f
 X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/si/simplesamlphp/package.nix | 46 +++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/si/simplesamlphp/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 26b84016947b..36bc898074b4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14175,6 +14175,12 @@
-     githubId = 399535;
-     name = "Niklas Hambüchen";
-   };
-+  nhnn = {
-+    matrix = "@nhnn:nhnn.dev";
-+    github = "thenhnn";
-+    githubId = 162156666;
-+    name = "nhnn";
+diff --git a/pkgs/by-name/si/simplesamlphp/package.nix b/pkgs/by-name/si/simplesamlphp/package.nix
+new file mode 100644
+index 000000000000..8820d9168051
+--- /dev/null
++++ b/pkgs/by-name/si/simplesamlphp/package.nix
+@@ -0,0 +1,46 @@
++{ php
++, fetchFromGitHub
++, lib
++}:
++php.buildComposerProject (finalAttrs: {
++  pname = "simplesamlphp";
++  version = "1.19.7";
++
++  src = fetchFromGitHub {
++    owner = "simplesamlphp";
++    repo = "simplesamlphp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Qmy9fuZq8MBqvYV6/u3Dg92pHHicuUhdNeB22u4hwwA=";
 +  };
-   nhooyr = {
-     email = "anmol@aubble.com";
-     github = "nhooyr";
++
++  php = php.buildEnv {
++    extensions =
++      { enabled
++      , all
++      }:
++      enabled
++      ++ (with all; [
++        dom
++        fileinfo
++        filter
++        xml
++        mbstring
++        openssl
++        session
++        simplexml
++        sodium
++        zlib
++        posix
++        intl
++      ]);
++  };
++
++  vendorHash = "sha256-FMFD0AXmD7Rq4d9+aNtGVk11YuOt40FWEqxvf+gBjmI=";
++
++  meta = {
++    description = "SimpleSAMLphp is an application written in native PHP that deals with authentication.";
++    homepage = "https://simplesamlphp.org";
++    license = lib.licenses.lgpl21;
++    maintainers = with lib.maintainers; [ nhnn ];
++  };
++})

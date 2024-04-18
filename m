@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.2.1 -> 1.2.2
-Date: Thu, 18 Apr 2024 12:17:45 +0000
-Message-ID: <304983.merged.1713442665@nixpkgs.nixlore.dev>
-In-Reply-To: <304983@nixpkgs.nixlore.dev>
-References: <304983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune_3: 3.15.0 -> 3.15.1
+Date: Thu, 18 Apr 2024 12:23:47 +0000
+Message-ID: <304968.c2063742735@nixpkgs.nixlore.dev>
+In-Reply-To: <304968@nixpkgs.nixlore.dev>
+References: <304968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304983
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304968#issuecomment-2063742735
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d764f230634fa4f86dc8d01c6af9619c7cc5d225.
+This breaks `ocaml-protoc-plugin`. Might be good to at least mark it as `broken`.

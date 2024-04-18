@@ -1,87 +1,59 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coz: 0.2.1 -> 0.2.2
-Date: Thu, 18 Apr 2024 03:27:29 +0000
-Message-ID: <304964.patch.418df51a864e@nixpkgs.nixlore.dev>
-In-Reply-To: <304964@nixpkgs.nixlore.dev>
-References: <304964@nixpkgs.nixlore.dev>
+Subject: am2rlauncher: Game crash upon attempt to start
+Date: Thu, 18 Apr 2024 03:27:53 +0000
+Message-ID: <304965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304964/commits/418df51a864ea7c56814e6a903e95a22b7b8409c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304965
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plasma-umass/coz/compare/0.2.1...0.2.2
----
- .../tools/analysis/coz/default.nix            | 36 +++++++------------
- 1 file changed, 12 insertions(+), 24 deletions(-)
+### Describe the bug
+Upon trying to start AM2R in the launcher, instead the launcher just restarts.
 
-diff --git a/pkgs/development/tools/analysis/coz/default.nix b/pkgs/development/tools/analysis/coz/default.nix
-index 2938a60b46de..b6fd201c3653 100644
---- a/pkgs/development/tools/analysis/coz/default.nix
-+++ b/pkgs/development/tools/analysis/coz/default.nix
-@@ -1,51 +1,39 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
-+, docutils
- , fetchFromGitHub
- , libelfin
- , ncurses
-+, pkg-config
- , python3
--, python3Packages
--, makeWrapper
- }:
- stdenv.mkDerivation rec {
-   pname = "coz";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "plasma-umass";
-     repo = "coz";
-     rev = version;
--    sha256 = "0val36yw987b1558iiyk3nqg0yy5k9y5wh49v91zj3cs58mmfyhc";
-+    hash = "sha256-tvFXInxjodB0jEgEKgnOGapiVPomBG1hvrhYtG2X5jI=";
-   };
- 
-   postPatch = ''
--    sed -i -e '/pid_t gettid/,+2d' libcoz/ccutil/thread.h
--  '';
--
--  postConfigure = ''
--    # This is currently hard-coded. Will be fixed in the next release.
--    sed -e "s|/usr/lib/|$out/lib/|" -i ./coz
-+    substituteInPlace coz --replace-warn "python2.7" "python3"
-   '';
- 
-   nativeBuildInputs = [
--    ncurses
--    makeWrapper
--    python3Packages.wrapPython
-+    docutils
-+    ncurses # tput
-+    pkg-config
-   ];
- 
-   buildInputs = [
-     libelfin
--    (python3.withPackages (p: [ p.docutils ]))
-+    python3
-   ];
- 
--  installPhase = ''
--    mkdir -p $out/share/man/man1
--    make install prefix=$out
--
--    # fix executable includes
--    chmod -x $out/include/coz.h
--
--    wrapPythonPrograms
--  '';
-+  makeFlags = [ "prefix=${placeholder "out"}" ];
- 
-   meta = {
-     homepage = "https://github.com/plasma-umass/coz";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Copy the ~/.config/AM2RLauncher folder from a good working launcher config (#304963)
+2. Copy the ~/.local/share/AM2RLauncher folder from a good working launcher (#304963)
+3. Try to start the game
+
+### Expected behavior
+The game launches.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/12480453/e21e5fdf-75ea-410d-9f4a-bba6bc0be468)
+
+### Additional context
+Here's the [AM2RLauncher.log](https://github.com/NixOS/nixpkgs/files/15019521/AM2RLauncher.log). Also nothing shows up in the console.
+For the working configs, I used the flatpak version, and edited the paths in the various files to point to the correct path.
+
+
+### Notify maintainers
+@peeley 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+bash:nathaniel@main (130)
+[~/.local/share/AM2RLauncher/Logs]$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.25-rt29, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/304965

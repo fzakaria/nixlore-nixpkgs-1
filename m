@@ -1,46 +1,115 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "Liquidovski" <109692107+liquidovski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vinegar: 1.7.3 -> 1.7.4; add childwindow patch; pin WINE ver. to 9.2-staging
-Date: Thu, 18 Apr 2024 17:29:10 +0000
-Message-ID: <305099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vinegar: 1.7.3 -> 1.7.4; Add childwindow patch; pinned Wine to 9.2-staging
+Date: Thu, 18 Apr 2024 17:29:11 +0000
+Message-ID: <305099.patch.03eddf990640@nixpkgs.nixlore.dev>
+In-Reply-To: <305099@nixpkgs.nixlore.dev>
+References: <305099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305099/commits/03eddf9906401be18a9d37a0ff8215629a8c7ea0
 X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This PR adds the following:
 
 - Updates the hash and version for vinegar
 - Adds the childwindow patch (from the vinegar flatpak)
-- Pins the WINE version to 9.2-staging (this is the version of WINE vinegar ships with in their flatpak)
+- Ping the WINE version to 9.2-staging (this is the version of WINE vinegar ships with in their flatpak)
 
 and with this, the nix package will be the same functionally as the official Flatpak.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/305099
-base-commit: 06dfdd24ea25fbe448f423a269358ba869e8b3af
+ pkgs/by-name/vi/vinegar/package.nix | 64 ++++++++++++++++++++---------
+ 1 file changed, 45 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+index 19dd30209443..f77d8127367b 100644
+--- a/pkgs/by-name/vi/vinegar/package.nix
++++ b/pkgs/by-name/vi/vinegar/package.nix
+@@ -10,40 +10,66 @@
+ , vulkan-headers
+ , wine64Packages
+ , fetchpatch
++, fetchFromGitLab
++, fetchurl
++,
+ }:
+ let
+-  # wine-staging doesn't support overrideAttrs for now
++  stagingPatch = fetchFromGitLab {
++    sha256 = "sha256-VQ4j4PuXRoXbCUZ16snVO+jRvuKD4Rjn14R7bhwdAco=";
++    domain = "gitlab.winehq.org";
++    owner = "wine";
++    repo = "wine-staging";
++    rev = "v9.2";
++  };
++
+   wine = wine64Packages.staging.overrideDerivation (oldAttrs: {
+-    patches =
+-      (oldAttrs.patches or [])
++    prePatch = ''
++      patchShebangs tools
++      cp -r ${stagingPatch}/patches ${stagingPatch}/staging .
++      chmod +w patches
++      patchShebangs ./patches/gitapply.sh
++      python3 ./staging/patchinstall.py --destdir="$PWD" --all
++    '';
++    patches = (oldAttrs.patches or [ ])
+       ++ [
+-        # upstream issue: https://bugs.winehq.org/show_bug.cgi?id=55604
+-        # Here are the currently applied patches for Roblox to run under WINE:
+-        (fetchpatch {
+-          name = "vinegar-wine-segregrevert.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/segregrevert.patch";
+-          hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
+-        })
+-        (fetchpatch {
+-          name = "vinegar-wine-mouselock.patch";
+-          url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/e24cb9dfa996bcfeaa46504c0375660fe271148d/patches/wine/mouselock.patch";
+-          hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
+-        })
+-      ];
++      (fetchurl {
++        name = "childwindow.patch";
++        hash = "sha256-u3mDvlbhQnfh2tUKb8jNJA0tTcLIaKVLfY8ktJmeRns=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/childwindow.patch";
++      })
++      (fetchpatch {
++        name = "mouselock.patch";
++        hash = "sha256-0AGA4AQbxTL5BGVbm072moav7xVA3zpotYqM8pcEDa4=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/mouselock.patch";
++      })
++      (fetchpatch {
++        name = "segregrevert.patch";
++        hash = "sha256-+3Nld81nG3GufI4jAF6yrWfkJmsSCOku39rx0Hov29c=";
++        url = "https://raw.githubusercontent.com/flathub/org.vinegarhq.Vinegar/9f43ce33a691afb50562d95adfc6719a3b58ddb7/patches/wine/segregrevert.patch";
++      })
++    ];
++    src = fetchFromGitLab rec {
++      sha256 = "sha256-GlPH34dr9aHx7xvlcbtDMn/wrY//DP58ilXjhQXgihQ=";
++      domain = "gitlab.winehq.org";
++      owner = "wine";
++      repo = "wine";
++      rev = "wine-9.2";
++    };
+   });
+ in
+ buildGoModule rec {
+   pname = "vinegar";
+-  version = "1.7.3";
++  version = "1.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "vinegarhq";
+     repo = "vinegar";
+     rev = "v${version}";
+-    hash = "sha256-aKL+4jw/uMbbvLRCBHstCTrcQ1PTYSCwMNgXTvSvMeY=";
++    hash = "sha256-4tkcrUzW8la5WiDtGUvvsRzFqZM1gqnWWAzXc82hirM=";
+   };
+ 
+-  vendorHash = "sha256-OaMfWecOPQh6quXjYkZLyBDHZ9TINSA7Ue/Y0sz5ZYY=";
++  vendorHash = "sha256-pi9FjKYXH8cqTx2rTRCyT4+pOM5HnIKosEcmcpbuywQ=";
+ 
+   nativeBuildInputs = [ pkg-config makeBinaryWrapper ];
+   buildInputs = [ libGL libxkbcommon xorg.libX11 xorg.libXcursor xorg.libXfixes wayland vulkan-headers wine ];

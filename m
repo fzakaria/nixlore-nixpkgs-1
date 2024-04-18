@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/udev: make more NixOS WSL friendly
-Date: Wed, 17 Apr 2024 20:39:10 +0000
-Message-ID: <300995.merged.1713386350@nixpkgs.nixlore.dev>
-In-Reply-To: <300995@nixpkgs.nixlore.dev>
-References: <300995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voidmap: init at 1.1.5-unstable-2023-09-13
+Date: Thu, 18 Apr 2024 08:48:41 +0000
+Message-ID: <300804.r2008256567@nixpkgs.nixlore.dev>
+In-Reply-To: <300804@nixpkgs.nixlore.dev>
+References: <300804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300804#pullrequestreview-2008256567
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38142559737cbcff539fcbcdbdba5281a870469d.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

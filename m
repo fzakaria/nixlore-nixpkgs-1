@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-icons: 2021-02-24 -> 0-unstable-2024-04-10
-Date: Thu, 18 Apr 2024 17:02:24 +0000
-Message-ID: <303068.merged.1713459744@nixpkgs.nixlore.dev>
-In-Reply-To: <303068@nixpkgs.nixlore.dev>
-References: <303068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.slither-analyzer: 0.10.1 -> 0.10.2
+Date: Thu, 18 Apr 2024 17:41:15 +0000
+Message-ID: <303075.closed.1713462075@nixpkgs.nixlore.dev>
+In-Reply-To: <303075@nixpkgs.nixlore.dev>
+References: <303075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303068
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303075
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b7469ab47f305667f4da1af1e70b2577474d77c.
+Closed without merging.

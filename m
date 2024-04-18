@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordpass: init at 5.19.3
-Date: Thu, 18 Apr 2024 16:09:42 +0000
-Message-ID: <304807.rc1571035305@nixpkgs.nixlore.dev>
-In-Reply-To: <304807.patch.1765ef023b4f@nixpkgs.nixlore.dev>
-References: <304807@nixpkgs.nixlore.dev> <304807.patch.1765ef023b4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] snapcraft: init at 8.2.0
+Date: Thu, 18 Apr 2024 16:17:31 +0000
+Message-ID: <305035.c2064416640@nixpkgs.nixlore.dev>
+In-Reply-To: <305035@nixpkgs.nixlore.dev>
+References: <305035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304807#discussion_r1571035305
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305035#issuecomment-2064416640
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +          "$out/share/applications/nordpass.desktop"
-> +
-> +        runHook postInstall
-> +      '';
-> +
-> +    meta = with lib; {
-> +      homepage = "https://nordpass.com/";
-> +      description = "NordPass application re-packaged from the snap distribution";
+Ah, spotted the aarch64 CI failure. I'll take a look soon.
 
-```suggestion
-      description = "A secure and simple password manager for a stress-free online experience";
-```
+Edit: should now be fixed :)

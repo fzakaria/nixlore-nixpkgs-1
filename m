@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.casa-formats-io: 0.2.2 -> 0.3.0
-Date: Thu, 18 Apr 2024 22:00:23 +0000
-Message-ID: <305152.patch.6c3057fed9ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.cbor2: 5.6.2 -> 5.6.3
+Date: Thu, 18 Apr 2024 22:00:24 +0000
+Message-ID: <305152.patch.e3a756faecb5@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/6c3057fed9aea8af30c9f38308aad1533f344a86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/e3a756faecb5602d8b9c5a6945a4000ee022dada
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/agronholm/cbor2/releases/tag/5.6.3
 ---
- pkgs/development/python-modules/casa-formats-io/default.nix | 4 ++--
+ pkgs/development/python-modules/cbor2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/casa-formats-io/default.nix b/pkgs/development/python-modules/casa-formats-io/default.nix
-index 4e4d10bd2731..2537c9e8e5f6 100644
---- a/pkgs/development/python-modules/casa-formats-io/default.nix
-+++ b/pkgs/development/python-modules/casa-formats-io/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
+index 73f994cce5a8..c9d2ecbaca4f 100644
+--- a/pkgs/development/python-modules/cbor2/default.nix
++++ b/pkgs/development/python-modules/cbor2/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "casa-formats-io";
--  version = "0.2.2";
-+  version = "0.3.0";
-   format = "pyproject";
+   pname = "cbor2";
+-  version = "5.6.2";
++  version = "5.6.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-EOX+tal9nrON2K7mHVYSTTxja6mu2k3Bag8bhL3JHJs=";
-+    hash = "sha256-FpQj0XeZ7vvOzUM/+5qG6FRwNXl3gzoUBItYdQ1M4m4=";
+-    hash = "sha256-t1E8LeqIaJkfrX74iZiQ68+LGZubRGHDwR160670gg0=";
++    hash = "sha256-5vCuJ1HC0zOpYOCAfAYRSU6xJFYxoWeWWsvBAFCUVdM=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

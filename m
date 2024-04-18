@@ -1,53 +1,87 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "chiroptical" <chiroptical@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang_27: rc2 -> rc3
-Date: Thu, 18 Apr 2024 17:31:43 +0000
-Message-ID: <305100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang_27: rc2 -> rc3
+Date: Thu, 18 Apr 2024 17:31:44 +0000
+Message-ID: <305100.patch.6e6181d1d81b@nixpkgs.nixlore.dev>
+In-Reply-To: <305100@nixpkgs.nixlore.dev>
+References: <305100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305100/commits/6e6181d1d81b568ddf6ccd91e653e8e948b1c670
 X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Erlang 27-rc3 was released: https://github.com/erlang/otp/releases/tag/OTP-27.0-rc3
-
-Also, building the recent `ex_doc` update from #304402 required a mix dependency hash update.
-
-For now, I decided to keep the `erlang_27-rcX` naming until a full release is made when I'll add `erlang_27`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/beam-modules/ex_doc/default.nix | 2 +-
+ pkgs/development/interpreters/erlang/27-rc2.nix  | 6 ------
+ pkgs/development/interpreters/erlang/27-rc3.nix  | 6 ++++++
+ pkgs/top-level/all-packages.nix                  | 2 +-
+ pkgs/top-level/beam-packages.nix                 | 2 +-
+ 5 files changed, 9 insertions(+), 9 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/erlang/27-rc2.nix
+ create mode 100644 pkgs/development/interpreters/erlang/27-rc3.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305100
-base-commit: 06dfdd24ea25fbe448f423a269358ba869e8b3af
+diff --git a/pkgs/development/beam-modules/ex_doc/default.nix b/pkgs/development/beam-modules/ex_doc/default.nix
+index 7693364c2fc3..d7057a6dd91c 100644
+--- a/pkgs/development/beam-modules/ex_doc/default.nix
++++ b/pkgs/development/beam-modules/ex_doc/default.nix
+@@ -19,7 +19,7 @@ mixRelease {
+   mixFodDeps = fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version elixir;
+-    hash = "sha256-ZNHhWCZ3n2Y/XCsXVjbu4wbx/J95JdFP/2raACciAUU=";
++    hash = "sha256-e0lU4TXLY2geO6MI1h0kpdwsGbEyXjIRe0W43337mHk=";
+   };
+ 
+   configurePhase = ''
+diff --git a/pkgs/development/interpreters/erlang/27-rc2.nix b/pkgs/development/interpreters/erlang/27-rc2.nix
+deleted file mode 100644
+index a9b6fa05e518..000000000000
+--- a/pkgs/development/interpreters/erlang/27-rc2.nix
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{ mkDerivation }:
+-
+-mkDerivation {
+-  version = "27.0-rc2";
+-  sha256 = "sha256-o+uqQMlrh7wJQbiecMnn3/tv6nqSJh7unOj0A95mMb0=";
+-}
+diff --git a/pkgs/development/interpreters/erlang/27-rc3.nix b/pkgs/development/interpreters/erlang/27-rc3.nix
+new file mode 100644
+index 000000000000..77e59672c156
+--- /dev/null
++++ b/pkgs/development/interpreters/erlang/27-rc3.nix
+@@ -0,0 +1,6 @@
++{ mkDerivation }:
++
++mkDerivation {
++  version = "27.0-rc3";
++  sha256 = "sha256-c2DTIqBd7UxpSv84F1cCB9K+MkJb5OwnWSghtewnw/4=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f07cc19c7b3e..92c01c49ef08 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17341,7 +17341,7 @@ with pkgs;
+   };
+ 
+   inherit (beam.interpreters)
+-    erlang erlang_27-rc2 erlang_26 erlang_25 erlang_24
++    erlang erlang_27-rc3 erlang_26 erlang_25 erlang_24
+     erlang_odbc erlang_javac erlang_odbc_javac
+     elixir elixir_1_16 elixir_1_15 elixir_1_14 elixir_1_13 elixir_1_12 elixir_1_11 elixir_1_10
+     elixir-ls;
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index 8dbc9e1c0708..24b162ec577f 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -41,7 +41,7 @@ in
+ 
+     # Standard Erlang versions, using the generic builder.
+ 
+-    erlang_27-rc2 = self.beamLib.callErlang ../development/interpreters/erlang/27-rc2.nix {
++    erlang_27-rc3 = self.beamLib.callErlang ../development/interpreters/erlang/27-rc3.nix {
+       wxGTK = wxGTK32;
+       parallelBuild = true;
+       autoconf = buildPackages.autoconf269;

@@ -1,92 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.psl: init at 0.3
-Date: Thu, 18 Apr 2024 22:11:48 +0000
-Message-ID: <305154.patch.12a5234a61f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knot-resolver: add luaPackages.psl
+Date: Thu, 18 Apr 2024 22:11:49 +0000
+Message-ID: <305154.patch.f358fe97ecce@nixpkgs.nixlore.dev>
 In-Reply-To: <305154@nixpkgs.nixlore.dev>
 References: <305154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154/commits/12a5234a61f82ec79ad76ce73fac741b41b21e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154/commits/f358fe97ecce1072a1c0a7829768992ca12c5b83
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 21 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    | 10 +++++++++
- 3 files changed, 32 insertions(+)
+ pkgs/servers/dns/knot-resolver/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 0091e93b7d58..23497e6d80d7 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -112,6 +112,7 @@ nvim-nio,,,,,,mrcjkb
- pathlib.nvim,,,,,,
- penlight,,,,,,alerque
- plenary.nvim,https://raw.githubusercontent.com/nvim-lua/plenary.nvim/master/plenary.nvim-scm-1.rockspec,,,,5.1,
-+psl,,,,0.3,,
- rapidjson,,,,,,
- rest.nvim,,,,,5.1,teto
- rocks.nvim,,,,,,mrcjkb
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 46f0d5310cfa..276ee7736325 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2662,6 +2662,27 @@ buildLuarocksPackage {
-   };
- }) {};
- 
-+psl = callPackage({ buildLuarocksPackage, fetchurl, fetchzip }:
-+buildLuarocksPackage {
-+  pname = "psl";
-+  version = "0.3-0";
-+  knownRockspec = (fetchurl {
-+    url    = "mirror://luarocks/psl-0.3-0.rockspec";
-+    sha256 = "1x7sc8n780k67v31bvqqxhh6ihy0k91zmp6xcxmkifr0gd008x9z";
-+  }).outPath;
-+  src = fetchzip {
-+    url    = "https://github.com/daurnimator/lua-psl/archive/v0.3.zip";
-+    sha256 = "1x9zskjn6fp9343w9314104128ik4lbk98pg6zfhl1v35107m1jx";
-+  };
-+
-+
-+  meta = {
-+    homepage = "https://github.com/daurnimator/lua-psl";
-+    description = "Bindings to libpsl, a C library that handles the Public Suffix List (PSL)";
-+    license.fullName = "MIT";
-+  };
-+}) {};
-+
- rapidjson = callPackage({ buildLuarocksPackage, cmake, fetchFromGitHub, fetchurl, luaOlder }:
- buildLuarocksPackage {
-   pname = "rapidjson";
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 7eea1ba9930c..3d784f476561 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -29,6 +29,7 @@
- , libiconv
- , libmpack
- , libmysqlclient
-+, libpsl
- , libuuid
- , libuv
- , libxcrypt
-@@ -617,6 +618,15 @@ in
-     dontPatchShebangs = true;
-   });
- 
-+  psl = prev.psl.overrideAttrs (drv: {
-+    buildInputs = drv.buildInputs or [ ] ++ [ libpsl ];
-+
-+    luarocksConfig.variables = drv.luarocksConfig.variables // {
-+      PSL_INCDIR = lib.getDev libpsl + "/include";
-+      PSL_DIR = lib.getLib libpsl;
-+    };
-+  });
-+
-   rapidjson = prev.rapidjson.overrideAttrs (oa: {
-     preBuild = ''
-       sed -i '/set(CMAKE_CXX_FLAGS/d' CMakeLists.txt
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index 5af0a79c4dfd..8d614c7835f7 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -112,7 +112,8 @@ wrapped-full = runCommand unwrapped.name
+       # For http module, prefill module, trust anchor bootstrap.
+       # It brings lots of deps; some are useful elsewhere (e.g. cqueues).
+       http
+-      # psl isn't in nixpkgs yet, but policy.slice_randomize_psl() seems not important.
++      # used by policy.slice_randomize_psl()
++      psl
+     ];
+     preferLocalBuild = true;
+     allowSubstitutes = false;

@@ -1,49 +1,60 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/37] LXQt: update to version 2.0.0
-Date: Thu, 18 Apr 2024 17:45:02 +0000
-Message-ID: <305107@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/37] lxqt.libqtxdg: 3.12.0 -> 4.0.0
+Date: Thu, 18 Apr 2024 17:45:03 +0000
+Message-ID: <305107.patch.59c0ff043d24@nixpkgs.nixlore.dev>
+In-Reply-To: <305107@nixpkgs.nixlore.dev>
+References: <305107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107/commits/59c0ff043d24aa4ff132efaea0c2e808c12357d3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update LXQt to version [2.0.0](https://lxqt-project.org/release/2024/04/15/release-lxqt-2-0-0/)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305107
-base-commit: 716b484faececc3cd4570cc612ec9e927427d682
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index f2c42ccca592..155b9c58bd42 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -1,27 +1,33 @@
+ { lib
+-, mkDerivation
++, stdenv
+ , fetchFromGitHub
+ , cmake
+ , qtbase
+ , qtsvg
+ , lxqt-build-tools
++, wrapQtAppsHook
+ , gitUpdater
++, version ? "4.0.0"
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "libqtxdg";
+-  version = "3.12.0";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-y+3noaHubZnwUUs8vbMVvZPk+6Fhv37QXUb//reedCU=";
++    hash = {
++      "3.12.0" = "sha256-y+3noaHubZnwUUs8vbMVvZPk+6Fhv37QXUb//reedCU=";
++      "4.0.0" = "sha256-TTFgkAI3LulYGuqdhorkjNYyo942y1oFy5SRAKl9ZxU=";
++    }."${version}";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     lxqt-build-tools
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [

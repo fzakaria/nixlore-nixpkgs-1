@@ -1,58 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.joblib: 1.3.2 -> 1.4.0
-Date: Thu, 18 Apr 2024 22:01:15 +0000
-Message-ID: <305152.patch.8f4c6cf00482@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.jsonpickle: 3.0.3 -> 3.0.4
+Date: Thu, 18 Apr 2024 22:01:16 +0000
+Message-ID: <305152.patch.5e04974231d2@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/8f4c6cf0048266e91838800179709222e50dbf73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/5e04974231d2f0490a2b3843cd4ee30face5c854
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joblib/joblib/releases/tag/1.4.0
 ---
- pkgs/development/python-modules/joblib/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/jsonpickle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-index 298a2ce83adf..e592c8089f72 100644
---- a/pkgs/development/python-modules/joblib/default.nix
-+++ b/pkgs/development/python-modules/joblib/default.nix
-@@ -2,7 +2,6 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
--, fetchpatch
- , pythonAtLeast
- , stdenv
- 
-@@ -22,24 +21,16 @@
+diff --git a/pkgs/development/python-modules/jsonpickle/default.nix b/pkgs/development/python-modules/jsonpickle/default.nix
+index 4e3fd813144b..fbe0efd86bb3 100644
+--- a/pkgs/development/python-modules/jsonpickle/default.nix
++++ b/pkgs/development/python-modules/jsonpickle/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "joblib";
--  version = "1.3.2";
-+  version = "1.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
+   pname = "jsonpickle";
+-  version = "3.0.3";
++  version = "3.0.4";
+   pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-kvhl5iHhd4TnlVCAttBCSJ47jilJScxExurDBPWXcrE=";
-+    hash = "sha256-HrDcCRkZzThEkN6JDLXf1ThBCm1LO1Tu8J+4xQtAmxw=";
+-    hash = "sha256-VpH0RJUyeFirOpW5xECnm0HjVCG+Gm4JpHtsm5Qh/QY=";
++    hash = "sha256-obFMjWIhzY85TyqX5zXqHX7ckn+9E1sm8vhwBlfIxis=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "suppress-deprecation-warnings-with-python312.patch";
--      url = "https://github.com/joblib/joblib/commit/05caf0772d605799e5d2337018fd32ac829b37aa.patch";
--      hash = "sha256-bfqxCLFkCnuWMIkIbcjh+nCTv38A8jxvyCHeJPxoZwg=";
--    })
--  ];
--
    nativeBuildInputs = [
-     setuptools
-   ];

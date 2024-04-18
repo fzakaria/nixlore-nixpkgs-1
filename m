@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium-cli: 0.22.0 -> 0.23.0
-Date: Thu, 18 Apr 2024 18:56:41 +0000
-Message-ID: <303435.merged.1713466601@nixpkgs.nixlore.dev>
-In-Reply-To: <303435@nixpkgs.nixlore.dev>
-References: <303435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] synology-drive-client: 3.4.0-15724 -> 3.5.0-16084
+Date: Thu, 18 Apr 2024 19:00:07 +0000
+Message-ID: <303511.c2064963242@nixpkgs.nixlore.dev>
+In-Reply-To: <303511@nixpkgs.nixlore.dev>
+References: <303511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303511#issuecomment-2064963242
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c516acf6b5767d338415b4a81f54a5e4f78259e8.
+Result of `nixpkgs-review pr 303511` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- synology-drive-client

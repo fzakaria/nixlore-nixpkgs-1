@@ -1,42 +1,36 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] makePythonWriter: allow providing function for libraries
-Date: Thu, 18 Apr 2024 22:57:37 +0000
-Message-ID: <305163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makePythonWriter: allow providing function for libraries
+Date: Thu, 18 Apr 2024 22:57:38 +0000
+Message-ID: <305163.patch.718d2287b085@nixpkgs.nixlore.dev>
+In-Reply-To: <305163@nixpkgs.nixlore.dev>
+References: <305163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305163/commits/718d2287b08534398184fa2107744c81b8fe23ae
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allow passing `libraries` as a function to `makePythonWriter` like the python `withPackages` expects; this is much safer at avoiding python version mismatches.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/305163
-base-commit: cd53422e2fe74d8b5270fe4c6933b9cac4d825d3
+ pkgs/build-support/writers/scripts.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 81a88391f324..7c22f0b22e98 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -927,7 +927,12 @@ rec {
+       // {
+         interpreter =
+           if pythonPackages != pkgs.pypy2Packages || pythonPackages != pkgs.pypy3Packages then
+-            if libraries == [ ] then python.interpreter else (python.withPackages (ps: libraries)).interpreter
++            if libraries == [ ] then
++              python.interpreter
++            else if (lib.isFunction libraries) then
++              (python.withPackages (ps: libraries ps)).interpreter
++            else
++              (python.withPackages (ps: libraries)).interpreter
+           else
+             python.interpreter;
+         check = optionalString (python.isPy3k && doCheck) (

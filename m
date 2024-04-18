@@ -1,245 +1,131 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] mednafen: migrate to by-name
-Date: Thu, 18 Apr 2024 01:27:15 +0000
-Message-ID: <304942.patch.f5d6dcb4b9ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] mednaffe: migrate to by-name
+Date: Thu, 18 Apr 2024 01:27:16 +0000
+Message-ID: <304942.patch.0376b74f0da9@nixpkgs.nixlore.dev>
 In-Reply-To: <304942@nixpkgs.nixlore.dev>
 References: <304942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942/commits/f5d6dcb4b9cacefac1bc3679c77af114fa2e24b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942/commits/0376b74f0da92d43e4350412b0ea1219d96e9ba5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/mednafen/default.nix            | 99 -------------------
- pkgs/by-name/me/mednafen/package.nix          | 99 +++++++++++++++++++
+ .../emulators/mednaffe/default.nix            | 42 -------------------
+ pkgs/by-name/me/mednaffe/package.nix          | 42 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 99 insertions(+), 101 deletions(-)
- delete mode 100644 pkgs/applications/emulators/mednafen/default.nix
- create mode 100644 pkgs/by-name/me/mednafen/package.nix
+ 3 files changed, 42 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/mednaffe/default.nix
+ create mode 100644 pkgs/by-name/me/mednaffe/package.nix
 
-diff --git a/pkgs/applications/emulators/mednafen/default.nix b/pkgs/applications/emulators/mednafen/default.nix
+diff --git a/pkgs/applications/emulators/mednaffe/default.nix b/pkgs/applications/emulators/mednaffe/default.nix
 deleted file mode 100644
-index 816b6c1bd4d7..000000000000
---- a/pkgs/applications/emulators/mednafen/default.nix
+index 75a25a4bec3b..000000000000
+--- a/pkgs/applications/emulators/mednaffe/default.nix
 +++ /dev/null
-@@ -1,99 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, SDL2
--, SDL2_net
--, alsa-lib
--, flac
--, freeglut
--, libGL
--, libGLU
--, libX11
--, libcdio
--, libjack2
--, libsamplerate
--, libsndfile
+@@ -1,42 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, autoreconfHook
 -, pkg-config
--, zlib
--, libiconv
+-, mednafen
+-, gtk3
+-, wrapGAppsHook
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "mednafen";
--  version = "1.29.0";
+-  pname = "mednaffe";
+-  version = "0.9.2";
 -
--  src = fetchurl {
--    url = "https://mednafen.github.io/releases/files/${pname}-${version}.tar.xz";
--    hash = "sha256-2j+88Ch3+b4PAov6XRy1npU6QEm5D+fjk4ijOG2fNi4=";
+-  src = fetchFromGitHub {
+-    owner = "AmatCoder";
+-    repo = "mednaffe";
+-    rev = version;
+-    sha256 = "sha256-zvSAt6CMcgdoPpTTA5sPlQaWUw9LUMsR2Xg9jM2UaWY=";
 -  };
 -
--  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
 -
--  buildInputs = [
--    SDL2
--    SDL2_net
--    flac
--    freeglut
--    libcdio
--    libjack2
--    libsamplerate
--    libsndfile
--    zlib
--  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
--    alsa-lib
--    libGL
--    libGLU
--    libX11
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--  ];
--
--  hardeningDisable = [ "pic" "format" ];
+-  buildInputs = [ gtk3 mednafen ];
 -
 -  enableParallelBuilding = true;
 -
--  postInstall = ''
--    mkdir -p $out/share/doc
--    mv Documentation $out/share/doc/mednafen
--  '';
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix PATH ':' "${mednafen}/bin"
+-    )
+-   '';
 -
 -  meta = with lib; {
--    homepage = "https://mednafen.github.io/";
--    description = "A portable, CLI-driven, SDL+OpenGL-based, multi-system emulator";
--    longDescription = ''
--      Mednafen is a portable, utilizing OpenGL and SDL,
--      argument(command-line)-driven multi-system emulator. Mednafen has the
--      ability to remap hotkey functions and virtual system inputs to a keyboard,
--      a joystick, or both simultaneously. Save states are supported, as is
--      real-time game rewinding. Screen snapshots may be taken, in the PNG file
--      format, at the press of a button. Mednafen can record audiovisual movies
--      in the QuickTime file format, with several different lossless codecs
--      supported.
--
--      The following systems are supported (refer to the emulation module
--      documentation for more details):
--
--      - Apple II/II+
--      - Atari Lynx
--      - Neo Geo Pocket (Color)
--      - WonderSwan
--      - GameBoy (Color)
--      - GameBoy Advance
--      - Nintendo Entertainment System
--      - Super Nintendo Entertainment System/Super Famicom
--      - Virtual Boy
--      - PC Engine/TurboGrafx 16 (CD)
--      - SuperGrafx
--      - PC-FX
--      - Sega Game Gear
--      - Sega Genesis/Megadrive
--      - Sega Master System
--      - Sega Saturn (experimental, x86_64 only)
--      - Sony PlayStation
--    '';
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ AndersonTorres ];
+-    description = "GTK-based frontend for mednafen emulator";
+-    mainProgram = "mednaffe";
+-    homepage = "https://github.com/AmatCoder/mednaffe";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sheenobu yana AndersonTorres ];
 -    platforms = platforms.unix;
--    mainProgram = "mednafen";
 -  };
 -}
-diff --git a/pkgs/by-name/me/mednafen/package.nix b/pkgs/by-name/me/mednafen/package.nix
+diff --git a/pkgs/by-name/me/mednaffe/package.nix b/pkgs/by-name/me/mednaffe/package.nix
 new file mode 100644
-index 000000000000..816b6c1bd4d7
+index 000000000000..75a25a4bec3b
 --- /dev/null
-+++ b/pkgs/by-name/me/mednafen/package.nix
-@@ -0,0 +1,99 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, SDL2
-+, SDL2_net
-+, alsa-lib
-+, flac
-+, freeglut
-+, libGL
-+, libGLU
-+, libX11
-+, libcdio
-+, libjack2
-+, libsamplerate
-+, libsndfile
++++ b/pkgs/by-name/me/mednaffe/package.nix
+@@ -0,0 +1,42 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, autoreconfHook
 +, pkg-config
-+, zlib
-+, libiconv
++, mednafen
++, gtk3
++, wrapGAppsHook
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mednafen";
-+  version = "1.29.0";
++  pname = "mednaffe";
++  version = "0.9.2";
 +
-+  src = fetchurl {
-+    url = "https://mednafen.github.io/releases/files/${pname}-${version}.tar.xz";
-+    hash = "sha256-2j+88Ch3+b4PAov6XRy1npU6QEm5D+fjk4ijOG2fNi4=";
++  src = fetchFromGitHub {
++    owner = "AmatCoder";
++    repo = "mednaffe";
++    rev = version;
++    sha256 = "sha256-zvSAt6CMcgdoPpTTA5sPlQaWUw9LUMsR2Xg9jM2UaWY=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
 +
-+  buildInputs = [
-+    SDL2
-+    SDL2_net
-+    flac
-+    freeglut
-+    libcdio
-+    libjack2
-+    libsamplerate
-+    libsndfile
-+    zlib
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    libGL
-+    libGLU
-+    libX11
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libiconv
-+  ];
-+
-+  hardeningDisable = [ "pic" "format" ];
++  buildInputs = [ gtk3 mednafen ];
 +
 +  enableParallelBuilding = true;
 +
-+  postInstall = ''
-+    mkdir -p $out/share/doc
-+    mv Documentation $out/share/doc/mednafen
-+  '';
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH ':' "${mednafen}/bin"
++    )
++   '';
 +
 +  meta = with lib; {
-+    homepage = "https://mednafen.github.io/";
-+    description = "A portable, CLI-driven, SDL+OpenGL-based, multi-system emulator";
-+    longDescription = ''
-+      Mednafen is a portable, utilizing OpenGL and SDL,
-+      argument(command-line)-driven multi-system emulator. Mednafen has the
-+      ability to remap hotkey functions and virtual system inputs to a keyboard,
-+      a joystick, or both simultaneously. Save states are supported, as is
-+      real-time game rewinding. Screen snapshots may be taken, in the PNG file
-+      format, at the press of a button. Mednafen can record audiovisual movies
-+      in the QuickTime file format, with several different lossless codecs
-+      supported.
-+
-+      The following systems are supported (refer to the emulation module
-+      documentation for more details):
-+
-+      - Apple II/II+
-+      - Atari Lynx
-+      - Neo Geo Pocket (Color)
-+      - WonderSwan
-+      - GameBoy (Color)
-+      - GameBoy Advance
-+      - Nintendo Entertainment System
-+      - Super Nintendo Entertainment System/Super Famicom
-+      - Virtual Boy
-+      - PC Engine/TurboGrafx 16 (CD)
-+      - SuperGrafx
-+      - PC-FX
-+      - Sega Game Gear
-+      - Sega Genesis/Megadrive
-+      - Sega Master System
-+      - Sega Saturn (experimental, x86_64 only)
-+      - Sony PlayStation
-+    '';
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
++    description = "GTK-based frontend for mednafen emulator";
++    mainProgram = "mednaffe";
++    homepage = "https://github.com/AmatCoder/mednaffe";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ sheenobu yana AndersonTorres ];
 +    platforms = platforms.unix;
-+    mainProgram = "mednafen";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc3f38afcade..c8a80bc032bd 100644
+index c8a80bc032bd..b1328e30de6c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2748,8 +2748,6 @@ with pkgs;
      description = mame.meta.description + " (tools only)";
    } (lib.getOutput "tools" mame);
  
--  mednafen = callPackage ../applications/emulators/mednafen { };
+-  mednaffe = callPackage ../applications/emulators/mednaffe { };
 -
-   mednaffe = callPackage ../applications/emulators/mednaffe { };
- 
    melonDS = libsForQt5.callPackage ../applications/emulators/melonDS { };
+ 
+   mgba = libsForQt5.callPackage ../applications/emulators/mgba { };

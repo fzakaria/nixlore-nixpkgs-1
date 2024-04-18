@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jfrog-cli: 2.52.10 -> 2.55.0
-Date: Thu, 18 Apr 2024 11:22:19 +0000
-Message-ID: <301375.merged.1713439339@nixpkgs.nixlore.dev>
-In-Reply-To: <301375@nixpkgs.nixlore.dev>
-References: <301375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
+Date: Thu, 18 Apr 2024 15:47:12 +0000
+Message-ID: <301416.rc1571004272@nixpkgs.nixlore.dev>
+In-Reply-To: <301416.rc1552472790@nixpkgs.nixlore.dev>
+References: <301416@nixpkgs.nixlore.dev> <301416.rc1552472790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301375
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1571004272
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2b31e2426a5f6cf4eea80bf1243cffea908116b.
+> diff --git a/pkgs/development/cuda-modules/generic-builders/multiplex.nix b/pkgs/development/cuda-modules/generic-builders/multiplex.nix
+> @@ -3,7 +3,9 @@
+>    lib,
+>    cudaVersion,
+>    flags,
+> -  hostPlatform,
+> +  # NOTE: We would use backendStdenv to get the hostPlatform, but it's not available in the callPackage context
+> +  # we're using to call this file.
+
+Resolved in 4c3d0c92e6329f2053d0c05c616672abee5caefc

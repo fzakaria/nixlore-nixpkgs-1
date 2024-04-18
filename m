@@ -1,50 +1,108 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.uarray: disable
-Date: Thu, 18 Apr 2024 05:00:02 +0000
-Message-ID: <304981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Disable uarray for python version 3.12 and above as it is broken and no longer maintained.
+Date: Thu, 18 Apr 2024 05:00:03 +0000
+Message-ID: <304981.patch.32fbc63e4bab@nixpkgs.nixlore.dev>
+In-Reply-To: <304981@nixpkgs.nixlore.dev>
+References: <304981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304981/commits/32fbc63e4bab2748592970d64e08c416d81eff28
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Disable uarray for python version 3.12 and above as it is broken and no longer maintained.
-ZHF: https://github.com/NixOS/nixpkgs/issues/303285
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/uarray/default.nix         | 62 ++++++++++++-------
+ 1 file changed, 41 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/304981
-base-commit: 2948912cdede361087742c672ff921cd80ac9ec2
+diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+index 7429ed5750ac..6275e6c54d1d 100644
+--- a/pkgs/development/python-modules/uarray/default.nix
++++ b/pkgs/development/python-modules/uarray/default.nix
+@@ -1,13 +1,15 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, fetchpatch
+-, matchpy
+-, numpy
+-, astunparse
+-, typing-extensions
+-, pytestCheckHook
+-, pytest-cov
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  matchpy,
++  numpy,
++  astunparse,
++  typing-extensions,
++  pytestCheckHook,
++  pytest-cov,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,6 +17,9 @@ buildPythonPackage rec {
+   version = "0.8.2";
+   format = "setuptools";
+ 
++  # broken with Python 3.12; source not updated since Aug 2022
++  disabled = pythonAtLeast "3.12";
++
+   src = fetchFromGitHub {
+     owner = "Quansight-Labs";
+     repo = pname;
+@@ -22,23 +27,38 @@ buildPythonPackage rec {
+     sha256 = "1x2jp7w2wmn2awyv05xs0frpq0fa0rprwcxyg72wgiss0bnzxnhm";
+   };
+ 
+-  patches = [(
+-    # Fixes a compile error with newer versions of GCC -- should be included
+-    # in the next release after 0.8.2
+-    fetchpatch {
+-      url = "https://github.com/Quansight-Labs/uarray/commit/a2012fc7bb94b3773eb402c6fe1ba1a894ea3d18.patch";
+-      sha256 = "1qqh407qg5dz6x766mya2bxrk0ffw5h17k478f5kcs53g4dyfc3s";
+-    }
+-  )];
++  patches = [
++    (
++      # Fixes a compile error with newer versions of GCC -- should be included
++      # in the next release after 0.8.2
++      fetchpatch {
++        url = "https://github.com/Quansight-Labs/uarray/commit/a2012fc7bb94b3773eb402c6fe1ba1a894ea3d18.patch";
++        sha256 = "1qqh407qg5dz6x766mya2bxrk0ffw5h17k478f5kcs53g4dyfc3s";
++      }
++    )
++  ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook pytest-cov ];
+-  propagatedBuildInputs = [ matchpy numpy astunparse typing-extensions ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov
++  ];
++  propagatedBuildInputs = [
++    matchpy
++    numpy
++    astunparse
++    typing-extensions
++  ];
+ 
+   # Tests must be run from outside the source directory
+   preCheck = ''
+     cd $TMP
+   '';
+-  pytestFlagsArray = ["--pyargs" "uarray" "-W" "ignore::pytest.PytestRemovedIn8Warning" ];
++  pytestFlagsArray = [
++    "--pyargs"
++    "uarray"
++    "-W"
++    "ignore::pytest.PytestRemovedIn8Warning"
++  ];
+   pythonImportsCheck = [ "uarray" ];
+ 
+   meta = with lib; {

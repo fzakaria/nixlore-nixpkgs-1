@@ -1,43 +1,38 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] godot_4: 4.2.1-stable -> 4.2.2-stable
-Date: Thu, 18 Apr 2024 18:42:24 +0000
-Message-ID: <305118.patch.aa3a280b8dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] godot_4-export-templates: init 4.2.2-stable
+Date: Thu, 18 Apr 2024 18:42:25 +0000
+Message-ID: <305118.patch.2af4510ed287@nixpkgs.nixlore.dev>
 In-Reply-To: <305118@nixpkgs.nixlore.dev>
 References: <305118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305118/commits/aa3a280b8dfd3fb5b59207b8cb1d9cf268cdd8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305118/commits/2af4510ed28706e309f2c04a6a14ac4e60bccaaa
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/godotengine/godot-builds/releases/tag/4.2.2-stable
-
-Changelog: https://github.com/godotengine/godot/blob/4.2.2-stable/CHANGELOG.md#422---2024-04-17
 ---
- pkgs/development/tools/godot/4/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../by-name/go/godot_4-export-templates/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+ create mode 100644 pkgs/by-name/go/godot_4-export-templates/package.nix
 
-diff --git a/pkgs/development/tools/godot/4/default.nix b/pkgs/development/tools/godot/4/default.nix
-index 29cc7543e37f..e1e51f76988b 100644
---- a/pkgs/development/tools/godot/4/default.nix
-+++ b/pkgs/development/tools/godot/4/default.nix
-@@ -43,14 +43,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "godot4";
--  version = "4.2.1-stable";
--  commitHash = "b09f793f564a6c95dc76acc654b390e68441bd01";
-+  version = "4.2.2-stable";
-+  commitHash = "15073afe3856abd2aa1622492fe50026c7d63dc1";
- 
-   src = fetchFromGitHub {
-     owner = "godotengine";
-     repo = "godot";
-     rev = commitHash;
--    hash = "sha256-Q6Og1H4H2ygOryMPyjm6kzUB6Su6T9mJIp0alNAxvjQ=";
-+    hash = "sha256-anJgPEeHIW2qIALMfPduBVgbYYyz1PWCmPsZZxS9oHI=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/go/godot_4-export-templates/package.nix b/pkgs/by-name/go/godot_4-export-templates/package.nix
+new file mode 100644
+index 000000000000..be1240737649
+--- /dev/null
++++ b/pkgs/by-name/go/godot_4-export-templates/package.nix
+@@ -0,0 +1,13 @@
++# Export templates is necessary for setting up Godot engine, it's used when exporting projects.
++# Godot applications/games packages needs to reference export templates.
++# Export templates version should be kept in sync with Godot version.
++# https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html#export-templates
++
++{ fetchzip, godot_4, ... }:
++
++fetchzip {
++  pname = "export_templates";
++  extension = "zip";
++  url = "https://github.com/godotengine/godot/releases/download/${godot_4.version}/Godot_v${godot_4.version}_export_templates.tpz";
++  hash = "sha256-eomGLH9lbZhl7VtHTWjJ5mxVt0Yg8LfnAnpqoCksPgs=";
++}

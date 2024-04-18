@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost185: init at 1.85.0
-Date: Thu, 18 Apr 2024 14:57:22 +0000
-Message-ID: <304502.c2064116060@nixpkgs.nixlore.dev>
-In-Reply-To: <304502@nixpkgs.nixlore.dev>
-References: <304502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: init at 1.38.0-48670
+Date: Thu, 18 Apr 2024 15:14:56 +0000
+Message-ID: <304337.merged.1713453296@nixpkgs.nixlore.dev>
+In-Reply-To: <304337@nixpkgs.nixlore.dev>
+References: <304337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304502#issuecomment-2064116060
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304337
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, @SuperSandro2000, much appreciated 🙂
+Merged into master as 2ae714789a5218f15ea90f18049becf5030321b7.

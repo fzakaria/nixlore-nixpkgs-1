@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.bids-validator: 1.14.4 -> 1.14.5
-Date: Thu, 18 Apr 2024 22:00:17 +0000
-Message-ID: <305152.patch.cf42aceb508f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.black: 24.3.0 -> 24.4.0
+Date: Thu, 18 Apr 2024 22:00:18 +0000
+Message-ID: <305152.patch.e33c6b16c673@nixpkgs.nixlore.dev>
 In-Reply-To: <305152@nixpkgs.nixlore.dev>
 References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/cf42aceb508f10068e7c4703d389f2e4c5f1ddba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152/commits/e33c6b16c67332b66e5f1893ce5e18e5d83a466f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bids-standard/bids-validator/releases/tag/v1.14.5
+https://github.com/psf/black/blob/24.4.0/CHANGES.md
 ---
- pkgs/development/python-modules/bids-validator/default.nix | 4 ++--
+ pkgs/development/python-modules/black/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
-index 7512515c706d..6779e42c580d 100644
---- a/pkgs/development/python-modules/bids-validator/default.nix
-+++ b/pkgs/development/python-modules/bids-validator/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+index ec11de747c1e..48f1c3305558 100644
+--- a/pkgs/development/python-modules/black/default.nix
++++ b/pkgs/development/python-modules/black/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "bids-validator";
--  version = "1.14.4";
-+  version = "1.14.5";
-   pyproject = true;
+   pname = "black";
+-  version = "24.3.0";
++  version = "24.4.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Q0pghEFmK5qJ3sWgrxs4jWUm+Ox7LO5sDR8GUJWBr/o=";
-+    hash = "sha256-TXIb1ff7D6aM+8L5F47O5Dvupp1Sn4Rnl+GQaUdEgno=";
+-    hash = "sha256-oMnEoHca/GkZV4zscc6Co+MeBUkE5xl96svJOCZxxB8=";
++    hash = "sha256-8Htp/aIFeDZ+rrvWcP+PxlOrGB4f+V2ESX+fog59BkE=";
    };
  
    nativeBuildInputs = [

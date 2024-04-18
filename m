@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.xmlschema: 3.2.1 -> 3.3.0
-Date: Thu, 18 Apr 2024 18:00:42 +0000
-Message-ID: <305110.patch.22f79c94f78b@nixpkgs.nixlore.dev>
-In-Reply-To: <305110@nixpkgs.nixlore.dev>
-References: <305110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.8.14 -> 5.8.15
+Date: Thu, 18 Apr 2024 18:07:23 +0000
+Message-ID: <305105.r2009562889@nixpkgs.nixlore.dev>
+In-Reply-To: <305105@nixpkgs.nixlore.dev>
+References: <305105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305110/commits/22f79c94f78baa86c25362a7b0fde5120a65577c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305105#pullrequestreview-2009562889
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index b8c8be9de2dc..f03f00068600 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "xmlschema";
--  version = "3.2.1";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jhof4C/jbMcvBRTLFdeFq2+ZucoDhbdcLE9IWvgzN0Y=";
-+    hash = "sha256-kqaS6h0bJvJQoVa4L2qhkvuZsK4a6vtqek/wWN22R6I=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: drupol <drupol@users.noreply.github.com>

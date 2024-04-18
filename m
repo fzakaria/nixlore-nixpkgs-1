@@ -1,31 +1,27 @@
-From: "ktemkin" <ktemkin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ykush: init at 1.3.0
-Date: Thu, 18 Apr 2024 22:08:00 +0000
-Message-ID: <305150.rc1571442197@nixpkgs.nixlore.dev>
-In-Reply-To: <305150.rc1571436735@nixpkgs.nixlore.dev>
-References: <305150@nixpkgs.nixlore.dev> <305150.rc1571436735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkjson: init at 0.4.0
+Date: Thu, 18 Apr 2024 22:09:35 +0000
+Message-ID: <305068.c2065411987@nixpkgs.nixlore.dev>
+In-Reply-To: <305068@nixpkgs.nixlore.dev>
+References: <305068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305150#discussion_r1571442197
-X-GitHub-Login: ktemkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305068#issuecomment-2065411987
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yk/ykush/package.nix b/pkgs/by-name/yk/ykush/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.tests = {
-> +    # We can't run any actual tests without hardware, but we can at least check the binary.
-> +    run-only = runCommand "${final.pname}-test" ''
-> +      ${final}/bin/ykushcmd -h | grep YKUSHCMD
+> > doesn't exist for Haskell packages at the moment
+> 
+> Does `mkjson` have to be in `haskellPackages`, though? Seems like we could just have a top level binding for it.
 
-For this version, this is matching against known version text -- if executable, the binary should always output this when provided with `-h`:
+Fun point. I kinda thought that’s how we do it. e.g. nix-output-monitor is packaged this way and I guess that doesn’t actually make sense.
 
-https://github.com/Yepkit/ykush/blob/8268c917bb054efb3fa7eaf961e104ab8df8d577/src/help/ykush_help.cpp#L30
+@athas It would actually be quite easy to change. Remove the change in non-hackage-packages.nix. And add a
 
-Upstream can break this if they change their version string format; but upstream can pretty much always break test behaviors, and it seems better than no test at all. (Every option other than this one requires hardware; and there's no discrete --version command. T_T)
+`mkjson = haskell.lib.justStaticExecutables (haskellPackages.callPackage ... {});`
+
+line to `all-packages.nix`.
+
+Edit: I kinda hope that there is then a way to translate that to pkgs/by-name, it’s probably also easy, but I have never done that.

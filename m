@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dockerRegistry: add `configFile` option
-Date: Thu, 18 Apr 2024 08:08:39 +0000
-Message-ID: <301815.merged.1713427719@nixpkgs.nixlore.dev>
-In-Reply-To: <301815@nixpkgs.nixlore.dev>
-References: <301815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalafix: 0.10.0 -> 0.12.0
+Date: Thu, 18 Apr 2024 08:19:27 +0000
+Message-ID: <301909.r2008178061@nixpkgs.nixlore.dev>
+In-Reply-To: <301909@nixpkgs.nixlore.dev>
+References: <301909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301815
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301909#pullrequestreview-2008178061
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cf797590bd1bfb8a2b7b4dec405442ac986498c.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

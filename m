@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.vhba: 20211218 -> 20240202
-Date: Thu, 18 Apr 2024 12:51:19 +0000
-Message-ID: <305046.patch.257c1a231ed8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vhba: 20211218 -> 20240202
+Date: Thu, 18 Apr 2024 12:52:24 +0000
+Message-ID: <305046.c2063796954@nixpkgs.nixlore.dev>
 In-Reply-To: <305046@nixpkgs.nixlore.dev>
 References: <305046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305046/commits/257c1a231ed8b02b8e8196600cce2f09b1f61783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305046#issuecomment-2063796954
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4084ca6c21bd7e19a7d054f3c705c8029a973f17)
----
- pkgs/applications/emulators/cdemu/vhba.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/emulators/cdemu/vhba.nix b/pkgs/applications/emulators/cdemu/vhba.nix
-index 40792c81ac1c..103e4b4b5b89 100644
---- a/pkgs/applications/emulators/cdemu/vhba.nix
-+++ b/pkgs/applications/emulators/cdemu/vhba.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vhba";
--  version = "20211218";
-+  version = "20240202";
- 
-   src  = fetchurl {
-     url = "mirror://sourceforge/cdemu/vhba-module-${version}.tar.xz";
--    sha256 = "sha256-csWowcRSgF5M74yv787MLSXOGXrkxnODCCgC5a3Nd7Y=";
-+    sha256 = "sha256-v1hQ1Lj1AiHKh9c0OpKe2oexkfb1roxhQXRUO1ut3oM=";
-   };
- 
-   makeFlags = kernel.makeFlags ++ [ "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" "INSTALL_MOD_PATH=$(out)" ];
+cc @romatthe would you mind testing this on 23.11?

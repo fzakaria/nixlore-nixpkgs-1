@@ -1,27 +1,24 @@
-From: "mmarx" <mmarx@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.0.3 -> 4.2.0, build from sources
-Date: Thu, 18 Apr 2024 14:40:12 +0000
-Message-ID: <296686.rc1570900314@nixpkgs.nixlore.dev>
-In-Reply-To: <296686.patch.d6c7fa914e08@nixpkgs.nixlore.dev>
-References: <296686@nixpkgs.nixlore.dev> <296686.patch.d6c7fa914e08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/juicity: init
+Date: Thu, 18 Apr 2024 15:19:43 +0000
+Message-ID: <296972.rc1570962531@nixpkgs.nixlore.dev>
+In-Reply-To: <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
+References: <296972@nixpkgs.nixlore.dev> <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296686#discussion_r1570900314
-X-GitHub-Login: mmarx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972#discussion_r1570962531
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/grocy/default.nix b/pkgs/servers/grocy/default.nix
-> @@ -1,40 +1,71 @@
-> [...]
-> +    prefetch-yarn-deps
-> +  ];
-> +
-> +  # Upstream composer.json file is missing the name, description and license fields
-> +  composerStrictValidation = false;
->  
->    # NOTE: if patches are created from a git checkout, those should be modified
->    # with `unixdos` to make sure those apply here.
+> diff --git a/nixos/modules/services/networking/juicity.nix b/nixos/modules/services/networking/juicity.nix
+> @@ -0,0 +1,89 @@
+> +{ pkgs
+> +, config
+> +, lib
+> +, ...
+> +}:
+> +with lib;
 
-surely `unixdos` should be `unix2dos`?
+Top-level `with lib` is discouraged. Please switch to `inherit (lib) ...`.

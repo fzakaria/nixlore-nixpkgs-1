@@ -1,15 +1,17 @@
-From: "ilovethensa" <ilovethensa@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: davinci-resolve
-Date: Thu, 18 Apr 2024 13:00:05 +0000
-Message-ID: <304997.closed.1713445205@nixpkgs.nixlore.dev>
-In-Reply-To: <304997@nixpkgs.nixlore.dev>
-References: <304997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.2 -> 0.7.3
+Date: Thu, 18 Apr 2024 13:00:28 +0000
+Message-ID: <304758.r2008827346@nixpkgs.nixlore.dev>
+In-Reply-To: <304758@nixpkgs.nixlore.dev>
+References: <304758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304997
-X-GitHub-Login: ilovethensa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304758#pullrequestreview-2008827346
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

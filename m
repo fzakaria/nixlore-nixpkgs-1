@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] ninja: 1.11.1 -> 1.12.1
-Date: Thu, 18 Apr 2024 06:34:04 +0000
-Message-ID: <303416.c2063100808@nixpkgs.nixlore.dev>
-In-Reply-To: <303416@nixpkgs.nixlore.dev>
-References: <303416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-12
+Date: Thu, 18 Apr 2024 07:43:51 +0000
+Message-ID: <303527.c2063232943@nixpkgs.nixlore.dev>
+In-Reply-To: <303527@nixpkgs.nixlore.dev>
+References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303416#issuecomment-2063100808
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527#issuecomment-2063232943
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hard to tell from just this sumary but if this a Musl & coreutils thing see #304856
+- [x] `python3Packages.dask` (both pythons, probably all platforms, blocking a few hundred jobs)
+  https://hydra.nixos.org/build/256435947/nixlog/2/tail
+  I tried updating but that runs into a different error which I couldn't immediately resolve.
+  @fridh or @mweinelt might be interested in dask
+  Patched in e2c4ab09c735

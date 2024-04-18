@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
-Date: Thu, 18 Apr 2024 16:14:00 +0000
-Message-ID: <301416.rc1571040916@nixpkgs.nixlore.dev>
+Date: Thu, 18 Apr 2024 16:14:29 +0000
+Message-ID: <301416.rc1571041500@nixpkgs.nixlore.dev>
 In-Reply-To: <301416.rc1570447166@nixpkgs.nixlore.dev>
 References: <301416@nixpkgs.nixlore.dev> <301416.rc1570447166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1571040916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1571041500
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Populate the file with the package name and output hash.
 
-It wasn't the hash it was the output name
+So we'll need to update the comment to prevent mroe confusion

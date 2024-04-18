@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.8.22 -> 1.8.25
-Date: Thu, 18 Apr 2024 19:11:54 +0000
-Message-ID: <303770.merged.1713467514@nixpkgs.nixlore.dev>
-In-Reply-To: <303770@nixpkgs.nixlore.dev>
-References: <303770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.immunotation: cache external URLs
+Date: Thu, 18 Apr 2024 19:19:31 +0000
+Message-ID: <303724.c2065025492@nixpkgs.nixlore.dev>
+In-Reply-To: <303724@nixpkgs.nixlore.dev>
+References: <303724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303770
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303724#issuecomment-2065025492
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2fa883c50ef47f75adb3288029d110707e84061.
+That could be an option, actually. Normally it is retrieved once, at install time, so it's not that different here. Other possibility could be to retrieve it in .onLoad() but that would require some  more excessive patching.

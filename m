@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nyadiia" <nyadiia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mpv_0.37.0_=E2=86=92_0.38.0?=
-Date: Thu, 18 Apr 2024 23:03:08 +0000
-Message-ID: <305164.c2065459943@nixpkgs.nixlore.dev>
-In-Reply-To: <305164@nixpkgs.nixlore.dev>
-References: <305164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] solitaire-tui: init at 0-unstable-2023-04-20
+Date: Thu, 18 Apr 2024 23:04:15 +0000
+Message-ID: <305158.r2010073539@nixpkgs.nixlore.dev>
+In-Reply-To: <305158@nixpkgs.nixlore.dev>
+References: <305158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305164#issuecomment-2065459943
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305158#pullrequestreview-2010073539
+X-GitHub-Login: nyadiia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeeessaah!
+Approved.
+
+Reviewed-by: nyadiia <nyadiia@users.noreply.github.com>

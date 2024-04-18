@@ -1,29 +1,33 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] handheld-daemon-ui: init at 3.2.3
-Date: Thu, 18 Apr 2024 14:07:50 +0000
-Message-ID: <305027.rc1570840399@nixpkgs.nixlore.dev>
-In-Reply-To: <305027.patch.fb63f605c5a1@nixpkgs.nixlore.dev>
-References: <305027@nixpkgs.nixlore.dev> <305027.patch.fb63f605c5a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bite: init at 0.2.1
+Date: Thu, 18 Apr 2024 14:11:59 +0000
+Message-ID: <304829.c2063964810@nixpkgs.nixlore.dev>
+In-Reply-To: <304829@nixpkgs.nixlore.dev>
+References: <304829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1570840399
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304829#issuecomment-2063964810
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon-ui/package.nix b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    substitute ${extractedFiles}/hhd-ui.desktop \
-> +      $out/share/applications/hhd-ui.desktop \
-> +      --replace-fail "Exec=AppRun" "Exec=hhd-ui"
-> +    cp ${extractedFiles}/usr/share/icons $out/share -r
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "The main UI for the Handheld Daemon.";
+> ```
+> 
+> => ./result/bin/bite 
+> 
+> thread 'main' panicked at src/main.rs:19:37:
+> 
+> called `Result::unwrap()` on an `Err` value: os error at /build/cargo-vendor-dir/winit-0.29.10/src/platform_impl/linux/wayland/event_loop/mod.rs:81: The wayland library could not be loaded.
+> 
+> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+> 
+> Aborted (core dumped)
+> 
+> ```
+> 
+> Doesn't work on my machine
 
-```suggestion
-    description = "The main UI for the Handheld Daemon";
-```
+ahh ty
+
+- is there i can test on while not being on wayland?

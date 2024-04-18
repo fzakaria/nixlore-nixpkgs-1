@@ -1,15 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.meep: unbreak by patching distutils
-Date: Thu, 18 Apr 2024 13:21:42 +0000
-Message-ID: <304922.merged.1713446502@nixpkgs.nixlore.dev>
-In-Reply-To: <304922@nixpkgs.nixlore.dev>
-References: <304922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.{matchpy,uarray}: unbreak
+Date: Thu, 18 Apr 2024 13:22:55 +0000
+Message-ID: <305016.rc1570744307@nixpkgs.nixlore.dev>
+In-Reply-To: <305016.rc1570442745@nixpkgs.nixlore.dev>
+References: <305016@nixpkgs.nixlore.dev> <305016.rc1570442745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305016#discussion_r1570744307
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e18c8cac720cfb9c8eb1cd2d58ec44eca49d2343.
+> diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+> @@ -12,25 +14,17 @@
+> [...]
+> +  pyproject = true;
+>  
+>    src = fetchFromGitHub {
+>      owner = "Quansight-Labs";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "1x2jp7w2wmn2awyv05xs0frpq0fa0rprwcxyg72wgiss0bnzxnhm";
+> +    sha256 = "sha256-wTKqOw64b+/kdZpSYLwCJATOuo807BWCtVHB4pH58fY=";
+
+preferably we'd do this in treewides rather than block a bunch of PRs

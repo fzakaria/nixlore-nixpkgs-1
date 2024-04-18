@@ -1,17 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fileSystems: add enable option
-Date: Thu, 18 Apr 2024 04:22:15 +0000
-Message-ID: <301915.c2062962133@nixpkgs.nixlore.dev>
-In-Reply-To: <301915@nixpkgs.nixlore.dev>
-References: <301915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalafix: 0.10.0 -> 0.12.0
+Date: Thu, 18 Apr 2024 05:28:16 +0000
+Message-ID: <301909.rc1570002977@nixpkgs.nixlore.dev>
+In-Reply-To: <301909.patch.1076af3b622c@nixpkgs.nixlore.dev>
+References: <301909@nixpkgs.nixlore.dev> <301909.patch.1076af3b622c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301915#issuecomment-2062962133
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301909#discussion_r1570002977
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are a few existing examples in nixpkgs I can think of that use this pattern, the main one I can think of being systemd.services
+> diff --git a/pkgs/development/tools/scalafix/default.nix b/pkgs/development/tools/scalafix/default.nix
+> @@ -1,47 +1,52 @@
+> [...]
+> +        --zsh  <($out/bin/${finalAttrs.pname} --zsh)
+> +    '';
+> 
+> -  installCheckPhase = ''
+> -    $out/bin/${baseName} --version | grep -q "${version}"
+> -  '';
+> +    installCheckPhase = ''
+> +      $out/bin/${finalAttrs.pname} --version | grep -q "${finalAttrs.version}"
 
-Yes, as I said, there are exceptions. But I also said it's usually for a good reason. `systemd.<type>.enable`, for instance, is primarily there because it can be used to disable individual units from a package added to `systemd.packages`, which otherwise would not be possible.
+This logic can be moved into `passthru.tests` with `testers.testVersion`.

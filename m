@@ -1,24 +1,40 @@
-From: "gotjoshua" <gotjoshua@users.noreply.github.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrdp only binding to ipv6 and not using port settings from ini
-Date: Thu, 18 Apr 2024 08:29:35 +0000
-Message-ID: <304855.c2063318358@nixpkgs.nixlore.dev>
-In-Reply-To: <304855@nixpkgs.nixlore.dev>
-References: <304855@nixpkgs.nixlore.dev>
+Subject: Package request: The Gostak
+Date: Thu, 18 Apr 2024 08:29:49 +0000
+Message-ID: <305010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304855#issuecomment-2063318358
-X-GitHub-Login: gotjoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305010
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not a xrdp maintainer
+**Project description**
 
-sorry bout that, i went with the last three commits that touched the file...
+The Gostak is an interactive fiction game by Carl Muckenhoupt. It opens with the following text:
 
-found this now
-https://search.nixos.org/packages?channel=23.11&show=xrdp&from=0&size=50&sort=relevance&type=packages&query=xrdp
+Finally, here you are. At the delcot of tondam, where doshes deave. But the doshery lutt is crenned with glauds.
 
-### Maintainers
-Charlotte Van Petegem <nixpkgs@cvpetegem.be>
-@chvp are you still an active maintainer?
+Glauds! How rorm it would be to pell back to the bewl and distunk them, distunk the whole delcot, let the drokes discren them.
+
+But you are the gostak. The gostak distims the doshes. And no glaud will vorl them from you.
+
+I don't know much about it.
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305010

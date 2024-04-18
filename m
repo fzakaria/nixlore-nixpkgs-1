@@ -1,42 +1,36 @@
 From: "Toast" <39011842+toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] handheld-daemon-ui: get rid off 'with lib'
-Date: Thu, 18 Apr 2024 10:40:40 +0000
-Message-ID: <305027.patch.4f5a6840aed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] handheld-daemon-ui: 3.2.1 -> 3.2.3
+Date: Thu, 18 Apr 2024 10:40:41 +0000
+Message-ID: <305027.patch.fb63f605c5a1@nixpkgs.nixlore.dev>
 In-Reply-To: <305027@nixpkgs.nixlore.dev>
 References: <305027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027/commits/4f5a6840aed497f33ad61cd3a629288cde8c6dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027/commits/fb63f605c5a14c23d596d070fffc9e89da59526e
 X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- pkgs/by-name/ha/handheld-daemon-ui/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ha/handheld-daemon-ui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ha/handheld-daemon-ui/package.nix b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
-index a1131ea5c23d..92946c9fe0cd 100644
+index 92946c9fe0cd..00c830bd3fc6 100644
 --- a/pkgs/by-name/ha/handheld-daemon-ui/package.nix
 +++ b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
-@@ -30,13 +30,13 @@ appimageTools.wrapType2 {
-     cp ${extractedFiles}/hhd-ui.png $iconDir
-   '';
+@@ -5,11 +5,11 @@
+ }:
+ let
+   pname = "handheld-daemon-ui";
+-  version = "3.2.1";
++  version = "3.2.3";
  
--  meta = with lib; {
--    description = "The main UI for the Handheld Daemon";
-+  meta = {
-+    description = "UI for the Handheld Daemon";
-     homepage = "https://github.com/hhd-dev/hhd-ui";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ toast ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ toast ];
-     mainProgram = "hhd-ui";
-     platforms = [ "x86_64-linux" ];
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   src = fetchurl {
+     url = "https://github.com/hhd-dev/hhd-ui/releases/download/v${version}/hhd-ui.Appimage";
+-    hash = "sha256-RRXVoeWOO/pR+CAEY0J6Buf/RhA+G0PdxGQVMdAHfwA=";
++    hash = "sha256-VhJrOvE+BebJIAeQlwOOsPfqSrvBnJQavGT7glTrG2o=";
    };
- }
+   extractedFiles = appimageTools.extractType2 { inherit pname version src; };
+ in

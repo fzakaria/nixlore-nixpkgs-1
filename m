@@ -1,19 +1,32 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: add patch to support sudo-rs
-Date: Thu, 18 Apr 2024 17:53:42 +0000
-Message-ID: <305102.c2064746960@nixpkgs.nixlore.dev>
-In-Reply-To: <305102@nixpkgs.nixlore.dev>
-References: <305102@nixpkgs.nixlore.dev>
+Subject: Package request: twinejs
+Date: Thu, 18 Apr 2024 17:57:15 +0000
+Message-ID: <305109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305102#issuecomment-2064746960
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305109
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Twine is an open-source tool for telling interactive, nonlinear stories.
 
-- veracrypt
+**Metadata**
+
+* homepage URL: https://twinery.org/
+* source URL: https://github.com/klembot/twinejs
+* license: gpl3
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305109

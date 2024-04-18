@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{matchpy,uarray}: unbreak
-Date: Thu, 18 Apr 2024 13:22:55 +0000
-Message-ID: <305016.rc1570744307@nixpkgs.nixlore.dev>
-In-Reply-To: <305016.rc1570442745@nixpkgs.nixlore.dev>
-References: <305016@nixpkgs.nixlore.dev> <305016.rc1570442745@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_i3bar-river_0.1.6_=E2=86=92_0.1.7?=
+Date: Thu, 18 Apr 2024 13:26:39 +0000
+Message-ID: <305043.c2063866924@nixpkgs.nixlore.dev>
+In-Reply-To: <305043@nixpkgs.nixlore.dev>
+References: <305043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305016#discussion_r1570744307
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305043#issuecomment-2063866924
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-> @@ -12,25 +14,17 @@
-> [...]
-> +  pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "Quansight-Labs";
->      repo = pname;
->      rev = version;
-> -    sha256 = "1x2jp7w2wmn2awyv05xs0frpq0fa0rprwcxyg72wgiss0bnzxnhm";
-> +    sha256 = "sha256-wTKqOw64b+/kdZpSYLwCJATOuo807BWCtVHB4pH58fY=";
-
-preferably we'd do this in treewides rather than block a bunch of PRs
+I looked into this a couple days ago. The problem is that 0.1.7 makes use of a features introduced in Rust 1.77. NixOS isn't there yet, so I don't think this package can be updated just yet.

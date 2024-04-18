@@ -1,15 +1,45 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetDNS: 1.40 -> 1.44
-Date: Thu, 18 Apr 2024 09:16:52 +0000
-Message-ID: <304987.c2063409602@nixpkgs.nixlore.dev>
-In-Reply-To: <304987@nixpkgs.nixlore.dev>
-References: <304987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langsmith: attr is linux-only
+Date: Thu, 18 Apr 2024 09:20:26 +0000
+Message-ID: <304999.c2063416320@nixpkgs.nixlore.dev>
+In-Reply-To: <304999@nixpkgs.nixlore.dev>
+References: <304999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304987#issuecomment-2063409602
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304999#issuecomment-2063416320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Net::DNS is at 1.44 on CPAN, would you like to update to version while we're at it? :)
+Result of `nixpkgs-review pr 304999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  22 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

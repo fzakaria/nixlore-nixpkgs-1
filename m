@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.9.0 -> 1.9.1
-Date: Thu, 18 Apr 2024 13:54:43 +0000
-Message-ID: <305011.merged.1713448483@nixpkgs.nixlore.dev>
-In-Reply-To: <305011@nixpkgs.nixlore.dev>
-References: <305011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mednafen refactors
+Date: Thu, 18 Apr 2024 13:54:47 +0000
+Message-ID: <304942.rc1570811273@nixpkgs.nixlore.dev>
+In-Reply-To: <304942.rc1569919097@nixpkgs.nixlore.dev>
+References: <304942@nixpkgs.nixlore.dev> <304942.rc1569919097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305011
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1570811273
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88069b1dbde3d0c9a52a2430f5ae64328218362a.
+> diff --git a/pkgs/by-name/me/mednafen/package.nix b/pkgs/by-name/me/mednafen/package.nix
+> @@ -1,33 +1,39 @@
+> [...]
+>      hash = "sha256-2j+88Ch3+b4PAov6XRy1npU6QEm5D+fjk4ijOG2fNi4=";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  outputs = [ "out" "doc" ];
+> +
+> +  nativeBuildInputs = [
+> +    SDL2
+
+Is enabling `strictDeps` necessary?

@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x3270: 4.0ga9 -> 4.3ga8
-Date: Thu, 18 Apr 2024 10:21:56 +0000
-Message-ID: <304988.r2008453667@nixpkgs.nixlore.dev>
-In-Reply-To: <304988@nixpkgs.nixlore.dev>
-References: <304988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
+Date: Thu, 18 Apr 2024 10:22:43 +0000
+Message-ID: <304761.rc1570440269@nixpkgs.nixlore.dev>
+In-Reply-To: <304761.rc1570361465@nixpkgs.nixlore.dev>
+References: <304761@nixpkgs.nixlore.dev> <304761.rc1570361465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304988#pullrequestreview-2008453667
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#discussion_r1570440269
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please update the commit message from `x3270: from -> 4.0ga9 to 4.3ga8` to `x3270: 4.0ga9 -> 4.3ga8`? Thanks
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+> @@ -43,14 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper
+>    ];
+>  
+> -  cargoRoot = "rust-src";
+> -  cargoDeps = rustPlatform.importCargoLock {
+> -    lockFile = ./Cargo.lock;
+> -    outputHashes = {
+> -      "bindgen-0.64.0" = "sha256-GNG8as33HLRYJGYe0nw6qBzq86aHiGonyynEM7gaEE4=";
+
+I tried building with `${src}/Cargo.lock`, didn't work as it would fail to find the file.
+
+Removing `importCargoLock` will fail to build the rust code.

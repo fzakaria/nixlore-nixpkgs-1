@@ -1,53 +1,38 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Jack Wilsdon" <jack.wilsdon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.apprise: fix build when cross compiling
-Date: Thu, 18 Apr 2024 11:08:25 +0000
-Message-ID: <305031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.apprise: fix build when cross compiling
+Date: Thu, 18 Apr 2024 11:08:26 +0000
+Message-ID: <305031.patch.5ace5442308c@nixpkgs.nixlore.dev>
+In-Reply-To: <305031@nixpkgs.nixlore.dev>
+References: <305031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305031/commits/5ace5442308c30210c0727e44b443527e449d6ec
 X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`setuptools` was trying to install `babel` as it is a setup requirement (listed in `setup_requires` in `setup.py`) but failed as `pip` is not available in the build environment.
-
-I'm not 100% sure why this builds fine when not cross compiling, but this change fixes it.
-
-Fixes #304841.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/apprise/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305031
-base-commit: f186215f8e821629155cb7b99556cc810b6522d1
+diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+index 929280a61b05..20d3838e492d 100644
+--- a/pkgs/development/python-modules/apprise/default.nix
++++ b/pkgs/development/python-modules/apprise/default.nix
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [
++    babel
+     installShellFiles
+   ];
+ 
+@@ -43,7 +44,6 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    babel
+     gntp
+     paho-mqtt
+     pytest-mock

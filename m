@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bite: init at 0.2.1
-Date: Thu, 18 Apr 2024 13:58:10 +0000
-Message-ID: <304829.c2063933572@nixpkgs.nixlore.dev>
-In-Reply-To: <304829@nixpkgs.nixlore.dev>
-References: <304829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: replace source urls for apache dependencies with stable ones
+Date: Thu, 18 Apr 2024 14:00:19 +0000
+Message-ID: <304845.merged.1713448819@nixpkgs.nixlore.dev>
+In-Reply-To: <304845@nixpkgs.nixlore.dev>
+References: <304845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304829#issuecomment-2063933572
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304845
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the desktop file and background are not installed.
-
-For desktop entry you can use `desktopItems = [ (makeDesktopItem {...}) ]` with `copyDesktopItems`. For icons you can add a background to white or dark icon (See https://stackoverflow.com/questions/2322750/replace-transparency-in-png-image-with-white-background) and place it in `$out/share/pixmaps`.
+Merged into master as c18e038fb444106a3e3ffccccc4425c91b38774b.

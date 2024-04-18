@@ -1,15 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libpng is missing static library
-Date: Thu, 18 Apr 2024 07:30:33 +0000
-Message-ID: <304996.c2063208491@nixpkgs.nixlore.dev>
-In-Reply-To: <304996@nixpkgs.nixlore.dev>
-References: <304996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langsmith: attr is linux-only
+Date: Thu, 18 Apr 2024 07:30:49 +0000
+Message-ID: <304999.c2063208927@nixpkgs.nixlore.dev>
+In-Reply-To: <304999@nixpkgs.nixlore.dev>
+References: <304999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304996#issuecomment-2063208491
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304999#issuecomment-2063208927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not of the opinion that a single build should have both static and dynamic in the outputs.  I think it should be separate, e.g. like we have `pkgsStatic.libpng` (but you may want a different combination).  I rarely use static stuff myself, so my experience is lower, too.
+Result of `nixpkgs-review pr 304999` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  22 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

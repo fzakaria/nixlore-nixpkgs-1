@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fira-code: add option to install regular fonts instead
-Date: Thu, 18 Apr 2024 16:07:45 +0000
-Message-ID: <305085.patch.ca317a1e8cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fira-code: avoid use of rec
+Date: Thu, 18 Apr 2024 16:07:46 +0000
+Message-ID: <305085.patch.9800c739d910@nixpkgs.nixlore.dev>
 In-Reply-To: <305085@nixpkgs.nixlore.dev>
 References: <305085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305085/commits/ca317a1e8cf61d876ca3d1206e93dfd2a7f73215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305085/commits/9800c739d910f03b453f7e0092e99a108ff49215
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/data/fonts/fira-code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/fira-code/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
-index b0e63835156a..0395920b72be 100644
+index 0395920b72be..553a2d580988 100644
 --- a/pkgs/data/fonts/fira-code/default.nix
 +++ b/pkgs/data/fonts/fira-code/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenvNoCC, fetchzip }:
-+{ lib, stdenvNoCC, fetchzip, useVariableFont ? true }:
+@@ -1,11 +1,11 @@
+ { lib, stdenvNoCC, fetchzip, useVariableFont ? true }:
  
- stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "fira-code";
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
+   version = "6.2";
  
--    install -Dm644 variable_ttf/*-VF.ttf -t $out/share/fonts/truetype
-+    install -Dm644 -t $out/share/fonts/truetype ${if useVariableFont then "variable_ttf/*-VF.ttf" else "ttf/*.ttf"}
- 
-     runHook postInstall
-   '';
+   src = fetchzip {
+-    url = "https://github.com/tonsky/FiraCode/releases/download/${version}/Fira_Code_v${version}.zip";
++    url = "https://github.com/tonsky/FiraCode/releases/download/${finalAttrs.version}/Fira_Code_v${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-UHOwZL9WpCHk6vZaqI/XfkZogKgycs5lWg1p0XdQt0A=";
+   };
+@@ -31,4 +31,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ maintainers.rycee ];
+     platforms = platforms.all;
+   };
+-}
++})

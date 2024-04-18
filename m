@@ -1,49 +1,69 @@
-From: "emattiza" <emattiza@users.noreply.github.com>
+From: "emattiza" <emattiza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.result: 0.7.0 -> 0.16.1
-Date: Thu, 18 Apr 2024 22:07:25 +0000
-Message-ID: <305153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.result: 0.7.0 -> 0.16.1
+Date: Thu, 18 Apr 2024 22:07:26 +0000
+Message-ID: <305153.patch.a59ae7b002f5@nixpkgs.nixlore.dev>
+In-Reply-To: <305153@nixpkgs.nixlore.dev>
+References: <305153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305153/commits/a59ae7b002f5759f0f90c5c0d62a43e1bf198d33
 X-GitHub-Login: emattiza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See [Changelog](https://github.com/rustedpy/result/blob/v0.16.1/CHANGELOG.md) and [Compare](https://github.com/rustedpy/result/compare/v0.7.0...v0.16.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/result/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305153
-base-commit: f2b40d13cc4efac70db5ae4c099018dd19a30595
+diff --git a/pkgs/development/python-modules/result/default.nix b/pkgs/development/python-modules/result/default.nix
+index 3f15c2ce4c1a..111c8dad2a30 100644
+--- a/pkgs/development/python-modules/result/default.nix
++++ b/pkgs/development/python-modules/result/default.nix
+@@ -2,18 +2,20 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++, pytest-asyncio
++, nix-update-script
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "result";
+-  version = "0.7.0";
++  version = "0.16.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "rustedpy";
+     repo = "result";
+-     rev = "v${version}";
+-    hash = "sha256-bEf3OJg6ksDvzZE7ezA58Q2FObb5V7BG8vkKtX284Jg=";
++    rev = "v${version}";
++    hash = "sha256-7BvFIQbl4Udd9GTpbMrAqP0P1BGn/C1CHQ3QUCEMXPs=";
+   };
+ 
+   postPatch = ''
+@@ -28,19 +30,16 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-asyncio
+   ];
+ 
+-  disabledTestPaths = [
+-    #TODO: figure out the failure "match o:" Invalid Syntax
+-    "tests/test_pattern_matching.py"
+-  ];
+-
++  passthru.updateScript = nix-update-script {};
+   pythonImportsCheck = [ "result" ];
+ 
+   meta = with lib; {
+     description = "A simple Result type for Python 3 inspired by Rust, fully type annotated";
+     homepage = "https://github.com/rustedpy/result";
+     license = licenses.mit;
+-    maintainers = [];
++    maintainers = with lib.maintainers; [ emattiza ];
+   };
+ }

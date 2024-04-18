@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitleaks: refactor
-Date: Thu, 18 Apr 2024 11:02:58 +0000
-Message-ID: <303838.merged.1713438178@nixpkgs.nixlore.dev>
-In-Reply-To: <303838@nixpkgs.nixlore.dev>
-References: <303838@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: How to choose between gpl3Only and gpl3Plus, deprecate gpl3
+Date: Thu, 18 Apr 2024 11:48:16 +0000
+Message-ID: <304000.c2063676023@nixpkgs.nixlore.dev>
+In-Reply-To: <304000@nixpkgs.nixlore.dev>
+References: <304000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303838
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304000#issuecomment-2063676023
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 915bbfacfa09fbba89aa812987d75d2e53d2768e.
+There is an ongoing attempt to remove existing `licenses.gpl2` https://github.com/NixOS/nixpkgs/pull/305036

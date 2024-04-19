@@ -1,19 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
-Date: Fri, 19 Apr 2024 21:40:11 +0000
-Message-ID: <305004.c2067315406@nixpkgs.nixlore.dev>
-In-Reply-To: <305004@nixpkgs.nixlore.dev>
-References: <305004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.writerside: init at 2023.3 EAP
+Date: Fri, 19 Apr 2024 22:58:09 +0000
+Message-ID: <304847.c2067374076@nixpkgs.nixlore.dev>
+In-Reply-To: <304847@nixpkgs.nixlore.dev>
+References: <304847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2067315406
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304847#issuecomment-2067374076
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> users should not to have to know how `flake` option works under the hood
+Result of `nixpkgs-review pr 304847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Okay, then put another way: this is more consistent with how paths vs strings are treated in general; paths can be copied to the store, path strings aren't. `environment.etc` is another example of this.
+  1 package built:
 
-If you want to _discourage_ or _disallow_ store paths then IMO using a warning/assertion makes more sense than silently behaving differently.
+- jetbrains.writerside

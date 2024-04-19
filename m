@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ebdavison" <ebdavison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin: 0.1.1 -> 0.1.2
-Date: Fri, 19 Apr 2024 16:39:58 +0000
-Message-ID: <305346.patch.34cfb5c671a8@nixpkgs.nixlore.dev>
-In-Reply-To: <305346@nixpkgs.nixlore.dev>
-References: <305346@nixpkgs.nixlore.dev>
+Subject: Package request: i3-instant-layout
+Date: Fri, 19 Apr 2024 16:46:55 +0000
+Message-ID: <305347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305346/commits/34cfb5c671a8bc7837ff6bfb6506f4449e517fb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305347
+X-GitHub-Login: ebdavison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubelogin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/networking/cluster/kubelogin/default.nix b/pkgs/applications/networking/cluster/kubelogin/default.nix
-index b2fa146b0bc3..b52a4887824c 100644
---- a/pkgs/applications/networking/cluster/kubelogin/default.nix
-+++ b/pkgs/applications/networking/cluster/kubelogin/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubelogin";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JBP2lE1/46VB/oKgDlNTQ8RFpgIlQE0If5vND7dzo7A=";
-+    sha256 = "sha256-mQSQrcLzEZqNpXNuZFCVk3FRcfkrtvN19VhwqyrmwIU=";
-   };
- 
--  vendorHash = "sha256-EwL/aiq2jyojM1r7wNZkA07TswHy6MLUUPQJFnaDG4A=";
-+  vendorHash = "sha256-Xh4htBknBW59xdJVYw7A7BT2GB5WW8SnV05is7dWAS8=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+i3-instant-layout: Automatic 'list based' layouts for the [i3](https://i3wm.org/) window manager
+
+**Metadata**
+
+* homepage URL: https://github.com/TyberiusPrime/i3-instant-layout
+* source URL: https://github.com/TyberiusPrime/i3-instant-layout
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305347

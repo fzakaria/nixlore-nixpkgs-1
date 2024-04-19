@@ -1,69 +1,67 @@
 From: "Ksenia Portu" <ksenia.portu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python311Packages.varname: init 0.13.0
-Date: Fri, 19 Apr 2024 15:06:09 +0000
-Message-ID: <305326.patch.d17bddfef7a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python311Packages.objprint: init 0.2.3
+Date: Fri, 19 Apr 2024 15:06:10 +0000
+Message-ID: <305326.patch.c3ac49e78f84@nixpkgs.nixlore.dev>
 In-Reply-To: <305326@nixpkgs.nixlore.dev>
 References: <305326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305326/commits/d17bddfef7a2c4b9f719396321c4ec917010368d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305326/commits/c3ac49e78f8413bc1d7895901c3edc47b07a7b9f
 X-GitHub-Login: ksenia-portu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/varname/default.nix        | 30 +++++++++++++++++++
+ .../python-modules/objprint/default.nix       | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/varname/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/objprint/default.nix
 
-diff --git a/pkgs/development/python-modules/varname/default.nix b/pkgs/development/python-modules/varname/default.nix
+diff --git a/pkgs/development/python-modules/objprint/default.nix b/pkgs/development/python-modules/objprint/default.nix
 new file mode 100644
-index 000000000000..2c3a3aa37c1c
+index 000000000000..2fe909f91631
 --- /dev/null
-+++ b/pkgs/development/python-modules/varname/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/objprint/default.nix
+@@ -0,0 +1,28 @@
 +{
 +  lib,
-+  pythonPackages,
-+  executing,
-+  setuptools-scm,
++  buildPythonPackage,
++  setuptools,
++  fetchFromGitHub,
 +}:
 +
-+pythonPackages.buildPythonPackage rec {
-+  pname = "varname";
-+  version = "0.13.0";
-+  name = "${pname}-${version}";
++buildPythonPackage rec {
++  pname = "objprint";
++  version = "0.2.3";
++  format = "pyproject";
 +
-+  src = pythonPackages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-ZOkFICn9TUloasZEOp7RgsLBSWhuQqzvaeuqOieBG+s=";
++  src = fetchFromGitHub {
++    owner = "gaogaotiantian";
++    repo = "objprint";
++    rev = "${version}";
++    sha256 = "sha256-IGYjDdi3JzYk53ITVOhVnm9EDsa+4HXSVtVUE3wQWTo=";
 +  };
 +
-+  propagatedBuildInputs = with pythonPackages; [
-+    setuptools-scm
-+    executing
-+  ];
-+
-+  doCheck = false;
++  # Extract the specific subdirectory within the repository
++  propagatedBuildInputs = [ setuptools ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/pwwang/python-varname";
-+    description = "Dark magics about variable names in python.";
-+    license = licenses.mit;
++    homepage = "https://github.com/gaogaotiantian/objprint";
++    description = "A library that can print Python objects in human readable format";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3cadc417f763..4feb90f7960e 100644
+index 4feb90f7960e..fd86bccca1f1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16475,6 +16475,8 @@ self: super: with self; {
+@@ -8955,6 +8955,8 @@ self: super: with self; {
+     graphvizPkgs = pkgs.graphviz;
+   };
  
-   varint = callPackage ../development/python-modules/varint { };
++  objprint = callPackage ../development/python-modules/objprint { };
++  
+   obspy = callPackage ../development/python-modules/obspy { };
  
-+  varname = callPackage ../development/python-modules/varname { };
-+
-   vat-moss = callPackage ../development/python-modules/vat-moss { };
- 
-   vcard = callPackage ../development/python-modules/vcard { };
+   oca-port = callPackage ../development/python-modules/oca-port { };

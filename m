@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Legacy LLVM Version Removal
-Date: Fri, 19 Apr 2024 04:28:04 +0000
-Message-ID: <305146.c2065735135@nixpkgs.nixlore.dev>
-In-Reply-To: <305146@nixpkgs.nixlore.dev>
-References: <305146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.unearth: 0.15.1 -> 0.15.2
+Date: Fri, 19 Apr 2024 05:10:50 +0000
+Message-ID: <305091.r2010539271@nixpkgs.nixlore.dev>
+In-Reply-To: <305091@nixpkgs.nixlore.dev>
+References: <305091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305146#issuecomment-2065735135
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305091#pullrequestreview-2010539271
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc all of @NixOS/haskell for the ghc/llvm stuff
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

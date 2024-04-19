@@ -1,42 +1,55 @@
-From: "Robert Medeiros" <robert@crimeminister.org>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/61] iroh: 0.13.0 -> 0.14.0
-Date: Fri, 19 Apr 2024 22:19:32 +0000
-Message-ID: <305405.patch.0a9bd74e4466@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/61] trenchbroom: 2023.1 -> 2024.1
+Date: Fri, 19 Apr 2024 22:19:33 +0000
+Message-ID: <305405.patch.7a5210454a76@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/0a9bd74e4466db04ef284d460e3a254730a4c070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/7a5210454a76d0527b002f73db108fd9e17190d5
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+use hash instead of sha256
 ---
- pkgs/applications/networking/iroh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/trenchbroom/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
-index a43620499996..52e2f0d47c77 100644
---- a/pkgs/applications/networking/iroh/default.nix
-+++ b/pkgs/applications/networking/iroh/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/misc/trenchbroom/default.nix b/pkgs/applications/misc/trenchbroom/default.nix
+index 83db22260d83..df7cb0a08392 100644
+--- a/pkgs/applications/misc/trenchbroom/default.nix
++++ b/pkgs/applications/misc/trenchbroom/default.nix
+@@ -2,19 +2,19 @@
+ , cmake, ninja, curl, git, pandoc, pkg-config, unzip, zip
+ , libGL, libGLU, freeimage, freetype, assimp
+ , catch2, fmt, glew, miniz, tinyxml-2, xorg
+-, qtbase, wrapQtAppsHook
++, qtbase, qtwayland, wrapQtAppsHook
+ , copyDesktopItems, makeDesktopItem
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "iroh";
--  version = "0.13.0";
-+  version = "0.14.0";
+ stdenv.mkDerivation rec {
+   pname = "TrenchBroom";
+-  version = "2023.1";
++  version = "2024.1";
  
    src = fetchFromGitHub {
-     owner = "n0-computer";
-     repo = pname;
+     owner = "TrenchBroom";
+     repo = "TrenchBroom";
      rev = "v${version}";
--    hash = "sha256-lyDwvVPkHCHZtb/p5PixD31Rl9kXozHw/SxIH1MJPwo=";
-+    hash = "sha256-r4sE/1RI/Y6gDMApwlr4Gf6Jvl0zNCAahduXyRtFboE=";
+-    sha256 = "sha256-62xcFKSqxPS+J54+kLo/hewM+Wu/rVBGD8oiECDCJpA=";
++    hash = "sha256-HNK/gLbew7MKN6GVStxDb2tyMgyw2l1+dhPr6fSaZ4A=";
+     fetchSubmodules = true;
    };
- 
--  cargoHash = "sha256-yCI6g/ZTC5JLxwICRDmH4TzUYQtj3PJXdhBD7JSGO1s=";
-+  cargoHash = "sha256-N9MsYz7QTm04k5eMdwqj4wTQ36SoaJBqvsty58Pg8tU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin (
-     with darwin.apple_sdk.frameworks; [
+   # Manually simulate a vcpkg installation so that it can link the libraries
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja curl git pandoc wrapQtAppsHook copyDesktopItems pkg-config unzip zip ];
+   buildInputs = [
+     libGL libGLU xorg.libXxf86vm xorg.libSM
+-    freeimage freetype qtbase catch2 fmt
++    freeimage freetype qtbase qtwayland catch2 fmt
+     glew miniz tinyxml-2 assimp
+   ];
+   QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";

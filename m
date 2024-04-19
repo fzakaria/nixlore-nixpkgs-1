@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.itemdb: 1.1.2 -> 1.2.0
-Date: Fri, 19 Apr 2024 05:40:10 +0000
-Message-ID: <305198.r2010568651@nixpkgs.nixlore.dev>
-In-Reply-To: <305198@nixpkgs.nixlore.dev>
-References: <305198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.31 -> 0.2.32
+Date: Fri, 19 Apr 2024 05:40:46 +0000
+Message-ID: <305238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305198#pullrequestreview-2010568651
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305238
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #305114.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305238
+base-commit: e8aa3cfa64324c2e9c13086a556ab428829b7b1b

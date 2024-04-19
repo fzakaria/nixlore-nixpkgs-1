@@ -1,15 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiremock: 3.5.2 -> 3.5.3
-Date: Fri, 19 Apr 2024 14:06:33 +0000
-Message-ID: <305302.c2066663684@nixpkgs.nixlore.dev>
-In-Reply-To: <305302@nixpkgs.nixlore.dev>
-References: <305302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pcsclite, pcsc{-d,tools}: fix cross, {systemd,udev,dbus}Support flags
+Date: Fri, 19 Apr 2024 14:06:42 +0000
+Message-ID: <305260.rc1572433877@nixpkgs.nixlore.dev>
+In-Reply-To: <305260.rc1572392065@nixpkgs.nixlore.dev>
+References: <305260@nixpkgs.nixlore.dev> <305260.rc1572392065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305302#issuecomment-2066663684
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305260#discussion_r1572433877
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wiremock/wiremock/compare/3.5.2...3.5.3
+> diff --git a/pkgs/tools/security/pcsc-tools/default.nix b/pkgs/tools/security/pcsc-tools/default.nix
+> @@ -7,17 +7,22 @@
+>  , makeWrapper
+>  , pkg-config
+>  , wrapGAppsHook
+> -, systemd
+> -, dbus
+> +, systemdSupport ? stdenv.isLinux, systemd
+
+Applied, thanks!

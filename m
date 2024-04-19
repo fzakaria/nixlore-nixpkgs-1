@@ -1,21 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.9.0 -> 115.10.1
-Date: Fri, 19 Apr 2024 06:24:01 +0000
-Message-ID: <305162.r2010617641@nixpkgs.nixlore.dev>
-In-Reply-To: <305162@nixpkgs.nixlore.dev>
-References: <305162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] jan: enable ozone wayland support
+Date: Fri, 19 Apr 2024 06:24:29 +0000
+Message-ID: <305239.rc1571880561@nixpkgs.nixlore.dev>
+In-Reply-To: <305239.r2010618268@nixpkgs.nixlore.dev>
+References: <305239@nixpkgs.nixlore.dev> <305239.r2010618268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305162#pullrequestreview-2010617641
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305239#discussion_r1571880561
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
+> @@ -1,7 +1,4 @@
+> -{ lib
+> -, appimageTools
+> -, fetchurl
+> -}:
+> +{ lib, appimageTools, fetchurl, makeWrapper }:
 
-Runs fine for me so far.
-
-The main bunch of release notes is in: https://www.thunderbird.net/en-US/thunderbird/115.10.0/releasenotes/
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Please keep the same style, just add `makeWrapper` at the end of the list.

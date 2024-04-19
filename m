@@ -1,33 +1,15 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Fri, 19 Apr 2024 15:45:35 +0000
-Message-ID: <304349.rc1572573313@nixpkgs.nixlore.dev>
-In-Reply-To: <304349.patch.6ee4b2de1a5c@nixpkgs.nixlore.dev>
-References: <304349@nixpkgs.nixlore.dev> <304349.patch.6ee4b2de1a5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rnnoise_2021-01-22_=E2=86=92_0.2?=
+Date: Fri, 19 Apr 2024 16:59:14 +0000
+Message-ID: <304433.c2066950922@nixpkgs.nixlore.dev>
+In-Reply-To: <304433@nixpkgs.nixlore.dev>
+References: <304433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#discussion_r1572573313
-X-GitHub-Login: davidkna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304433#issuecomment-2066950922
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -154,18 +160,22 @@ in stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +    wayland-scanner
-> +  ]
-> +  ++ lib.optionals swiftSupport [
-> +    swift
-> +  ]
-> +  ++ lib.optionals stdenv.isDarwin [
-> +    xcbuild.xcrun
-> +  ];
-
-`darwin.sigtool` is required again without the patch. It was forwarded via `inherit (darwin) sigtool;` in `all-packages.nix`:
-```suggestion
-  ++ lib.optionals stdenv.isDarwin [
-    sigtool
-    xcbuild.xcrun
-  ];
-```
+Made a PR #305348, but still having trouble designing a [proper update script](https://github.com/NixOS/nixpkgs/pull/305348#issuecomment-2066942392).

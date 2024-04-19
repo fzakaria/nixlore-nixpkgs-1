@@ -1,49 +1,121 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windows.mcfgthreads_pre_gcc_13: drop
-Date: Fri, 19 Apr 2024 20:21:27 +0000
-Message-ID: <305387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windows.mcfgthreads_pre_gcc_13: drop
+Date: Fri, 19 Apr 2024 20:21:28 +0000
+Message-ID: <305387.patch.58b98e9a2541@nixpkgs.nixlore.dev>
+In-Reply-To: <305387@nixpkgs.nixlore.dev>
+References: <305387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305387/commits/58b98e9a2541a0d031971c53ba7ac27f60ab0468
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-... since GCC now defaults to 13.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/all.nix        |  4 ++--
+ pkgs/os-specific/windows/default.nix          |  4 ----
+ .../windows/mcfgthreads/pre_gcc_13.nix        | 24 -------------------
+ pkgs/top-level/all-packages.nix               | 10 +++-----
+ 4 files changed, 5 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/os-specific/windows/mcfgthreads/pre_gcc_13.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305387
-base-commit: e412b1fdc174aca5d3c256f8b48a428bf49ddd96
+diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
+index 70b4b75369a7..ba7d53b43583 100644
+--- a/pkgs/development/compilers/gcc/all.nix
++++ b/pkgs/development/compilers/gcc/all.nix
+@@ -5,7 +5,7 @@
+ , callPackage
+ , isl_0_11, isl_0_14, isl_0_17, isl_0_20
+ , libcCross
+-, threadsCrossFor
++, threadsCross
+ , noSysDirs
+ , texinfo5
+ , cloog_0_18_0, cloog
+@@ -25,7 +25,7 @@ let
+         reproducibleBuild = true;
+         profiledCompiler = false;
+         libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then args.libcCross else null;
+-        threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor majorMinorVersion else { };
++        threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCross else { };
+         isl = if       stdenv.isDarwin then null
+               else if    atLeast "9"   then isl_0_20
+               else if    atLeast "7"   then isl_0_17
+diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
+index 7d152a607b8e..234abcde1611 100644
+--- a/pkgs/os-specific/windows/default.nix
++++ b/pkgs/os-specific/windows/default.nix
+@@ -34,10 +34,6 @@ lib.makeScope newScope (self: with self; {
+     stdenv = crossThreadsStdenv;
+   };
+ 
+-  mcfgthreads_pre_gcc_13 = callPackage ./mcfgthreads/pre_gcc_13.nix {
+-    stdenv = crossThreadsStdenv;
+-  };
+-
+   mcfgthreads = callPackage ./mcfgthreads {
+     stdenv = crossThreadsStdenv;
+   };
+diff --git a/pkgs/os-specific/windows/mcfgthreads/pre_gcc_13.nix b/pkgs/os-specific/windows/mcfgthreads/pre_gcc_13.nix
+deleted file mode 100644
+index 6be64814c93a..000000000000
+--- a/pkgs/os-specific/windows/mcfgthreads/pre_gcc_13.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook }:
+-
+-stdenv.mkDerivation {
+-  pname = "mcfgthreads";
+-  version = "git"; # unstable-2021-03-12, not in any branch
+-
+-  src = fetchFromGitHub {
+-    owner = "lhmouse";
+-    repo = "mcfgthread";
+-    rev = "c446cf4fcdc262fc899a188a4bb7136284c34222";
+-    sha256 = "1ib90lrd4dz8irq4yvzwhxqa86i5vxl2q2z3z04sf1i8hw427p2f";
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-
+-  # Don't want prebuilt binaries sneaking in.
+-  postUnpack = ''
+-    rm -r "$sourceRoot/debug" "$sourceRoot/release"
+-  '';
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eaa23105da40..d12b8b7aa73d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17078,7 +17078,7 @@ with pkgs;
+       # want the C++ library to be explicitly chosen by the caller, and null by
+       # default.
+       libcxx ? null
+-    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW) ((threadsCrossFor cc.version).package)
++    , extraPackages ? lib.optional (cc.isGNU or false && stdenv.targetPlatform.isMinGW) threadsCross.package
+     , nixSupport ? {}
+     , ...
+     } @ extraArgs:
+@@ -21151,16 +21151,12 @@ with pkgs;
+ 
+   libcCross = assert stdenv.targetPlatform != stdenv.buildPlatform; libcCrossChooser stdenv.targetPlatform.libc;
+ 
+-  threadsCross = threadsCrossFor null;
+-  threadsCrossFor = cc_version:
++  threadsCross =
+     lib.optionalAttrs (stdenv.targetPlatform.isMinGW && !(stdenv.targetPlatform.useLLVM or false)) {
+       # other possible values: win32 or posix
+       model = "mcf";
+       # For win32 or posix set this to null
+-      package =
+-        if cc_version == null || lib.versionAtLeast cc_version "13"
+-        then targetPackages.windows.mcfgthreads or windows.mcfgthreads
+-        else targetPackages.windows.mcfgthreads_pre_gcc_13 or windows.mcfgthreads_pre_gcc_13;
++      package = targetPackages.windows.mcfgthreads or windows.mcfgthreads;
+     };
+ 
+   wasilibc = callPackage ../development/libraries/wasilibc {

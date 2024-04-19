@@ -1,53 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.7 -> 0.4.1
-Date: Fri, 19 Apr 2024 07:45:53 +0000
-Message-ID: <305252.c2065987232@nixpkgs.nixlore.dev>
-In-Reply-To: <305252@nixpkgs.nixlore.dev>
-References: <305252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.accuweather: 2.1.1 -> 3.0.0
+Date: Fri, 19 Apr 2024 07:48:02 +0000
+Message-ID: <305255.c2065992877@nixpkgs.nixlore.dev>
+In-Reply-To: <305255@nixpkgs.nixlore.dev>
+References: <305255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305252#issuecomment-2065987232
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305255#issuecomment-2065992877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305252` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 305255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages failed to build:
+  5 packages built:
 
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-
-  26 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
-- vunnel
-- vunnel.dist
+- home-assistant-component-tests.accuweather
+- python311Packages.accuweather
+- python311Packages.accuweather.dist
+- python312Packages.accuweather
+- python312Packages.accuweather.dist

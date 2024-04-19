@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Sicheng-Pan" <Sicheng-Pan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtklock: 2.1.0 -> 3.0.0; gtk-session-lock: init at 0.2.0
-Date: Fri, 19 Apr 2024 18:20:51 +0000
-Message-ID: <305361.c2067078747@nixpkgs.nixlore.dev>
-In-Reply-To: <305361@nixpkgs.nixlore.dev>
-References: <305361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Jellyseerr_1.7.0_=E2=86=92_1.8.1?=
+Date: Fri, 19 Apr 2024 18:26:42 +0000
+Message-ID: <305362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305361#issuecomment-2067078747
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305362
+X-GitHub-Login: Sicheng-Pan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should be merged together: https://github.com/NixOS/nixpkgs/pull/305332 https://github.com/NixOS/nixpkgs/pull/305343 https://github.com/NixOS/nixpkgs/pull/305345
+- Package name: Jellyseerr
+- Latest released version: 1.8.1
+
+- Current version on the unstable channel: 1.7.0
+- Current version on the stable/release channel: 1.7.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: @camillemndn
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305362

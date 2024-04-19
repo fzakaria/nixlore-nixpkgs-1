@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-redis: 4.6.0.20240409 -> 4.6.0.20240417
-Date: Fri, 19 Apr 2024 11:34:02 +0000
-Message-ID: <305289.patch.d4558d707ae6@nixpkgs.nixlore.dev>
-In-Reply-To: <305289@nixpkgs.nixlore.dev>
-References: <305289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: add more `passthru` attributes
+Date: Fri, 19 Apr 2024 11:36:01 +0000
+Message-ID: <305256.rc1572239200@nixpkgs.nixlore.dev>
+In-Reply-To: <305256.rc1572213153@nixpkgs.nixlore.dev>
+References: <305256@nixpkgs.nixlore.dev> <305256.rc1572213153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305289/commits/d4558d707ae6033c911bef4722b93addbed3b8a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256#discussion_r1572239200
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+> @@ -62,24 +64,25 @@ let
+> [...]
+>          composerNoScripts = previousAttrs.composerNoScripts or true;
+>          composerStrictValidation = previousAttrs.composerStrictValidation or true;
+>        };
+>  
+> -      COMPOSER_CACHE_DIR="/dev/null";
+> -      COMPOSER_DISABLE_NETWORK="1";
+> -      COMPOSER_MIRROR_PATH_REPOS="1";
+> +      COMPOSER_CACHE_DIR = "/dev/null";
 
-diff --git a/pkgs/development/python-modules/types-redis/default.nix b/pkgs/development/python-modules/types-redis/default.nix
-index 53d38125f8f5..9b81e9e8e57b 100644
---- a/pkgs/development/python-modules/types-redis/default.nix
-+++ b/pkgs/development/python-modules/types-redis/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-redis";
--  version = "4.6.0.20240409";
-+  version = "4.6.0.20240417";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ziF8J5WB12nfmSxbdtYcZUJbCmeWJgSOYz5kOGjriBs=";
-+    hash = "sha256-i+Sz5ZRRIKze8KI0jAS+QolOhMbWFiiLkIo9jtXomo0=";
-   };
- 
-   build-system = [ setuptools ];
+Fixed too, thanks for this, I've learned something new.

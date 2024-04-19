@@ -1,41 +1,23 @@
-From: "Jakob Beckmann" <jakobbeckmann@pm.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chore: add generated plugin entry
-Date: Fri, 19 Apr 2024 09:16:10 +0000
-Message-ID: <305272.patch.d91e9ad2d468@nixpkgs.nixlore.dev>
-In-Reply-To: <305272@nixpkgs.nixlore.dev>
-References: <305272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver: add luaPackages.psl
+Date: Fri, 19 Apr 2024 09:17:30 +0000
+Message-ID: <305154.rc1572083272@nixpkgs.nixlore.dev>
+In-Reply-To: <305154.rc1572068464@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev> <305154.rc1572068464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305272/commits/d91e9ad2d468c8f50eabe6141244f95d94db728e
-X-GitHub-Login: f4z3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#discussion_r1572083272
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+> @@ -114,7 +114,8 @@ wrapped-full = runCommand unwrapped.name
+>        # For http module, prefill module, trust anchor bootstrap.
+>        # It brings lots of deps; some are useful elsewhere (e.g. cqueues).
+>        http
+> -      # psl isn't in nixpkgs yet, but policy.slice_randomize_psl() seems not important.
+> +      # used by policy.slice_randomize_psl()
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ac5fe0cc16a1..08566b20efae 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4319,6 +4319,18 @@ final: prev:
-     meta.homepage = "https://github.com/sainnhe/gruvbox-material/";
-   };
- 
-+  gruvbox-material-nvim = buildVimPlugin {
-+    pname = "gruvbox-material.nvim";
-+    version = "2024-04-19";
-+    src = fetchFromGitHub {
-+      owner = "f4z3r";
-+      repo = "gruvbox-material.nvim";
-+      rev = "9143e172617e708d6588f424772ef20340877dd9";
-+      sha256 = "0ad1s2l7vd9h2ycva5wwxisadsiqlr55pfjas23cra8gw5ngn9cj";
-+    };
-+    meta.homepage = "https://github.com/f4z3r/gruvbox-material.nvim/";
-+  };
-+
-   gruvbox-nvim = buildVimPlugin {
-     pname = "gruvbox.nvim";
-     version = "2024-01-29";
+Sounds safe enough to me, but longterm future/maintenance of PSL stuff seems unclear.

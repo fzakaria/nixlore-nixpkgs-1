@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
-Date: Fri, 19 Apr 2024 11:03:49 +0000
-Message-ID: <305152.c2066341037@nixpkgs.nixlore.dev>
-In-Reply-To: <305152@nixpkgs.nixlore.dev>
-References: <305152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvchecker: 2.13.1 -> 2.14
+Date: Fri, 19 Apr 2024 11:07:32 +0000
+Message-ID: <305215.r2011146020@nixpkgs.nixlore.dev>
+In-Reply-To: <305215@nixpkgs.nixlore.dev>
+References: <305215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152#issuecomment-2066341037
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305215#pullrequestreview-2011146020
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/200.html
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>

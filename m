@@ -1,80 +1,47 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/61] lxqt.lxqt-sudo: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:58 +0000
-Message-ID: <305405.patch.d137b94582c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/61] lxqt.lxqt-themes: 1.3.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:59 +0000
+Message-ID: <305405.patch.54f21f768560@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/d137b94582c6b61e4316e6429b3d18fc13de3ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/54f21f768560c119df508f554b62e60750d004f4
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-sudo/default.nix | 26 +++++++++++++-----------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/desktops/lxqt/lxqt-themes/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-sudo/default.nix b/pkgs/desktops/lxqt/lxqt-sudo/default.nix
-index 73794bad7a1f..f1fc740c7186 100644
---- a/pkgs/desktops/lxqt/lxqt-sudo/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-sudo/default.nix
-@@ -1,43 +1,45 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-themes/default.nix b/pkgs/desktops/lxqt/lxqt-themes/default.nix
+index a9a957091df4..f4283c1927ea 100644
+--- a/pkgs/desktops/lxqt/lxqt-themes/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-themes/default.nix
+@@ -1,20 +1,20 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, lxqt-build-tools
--, qtbase
--, qttools
--, qtx11extras
--, qtsvg
- , kwindowsystem
- , liblxqt
- , libqtxdg
-+, lxqt-build-tools
-+, qtbase
-+, qtsvg
-+, qttools
-+, qtwayland
- , sudo
-+, wrapQtAppsHook
+ , lxqt-build-tools
  , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-sudo";
--  version = "1.4.0";
+   pname = "lxqt-themes";
+-  version = "1.3.0";
 +  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-J7jiap3qZD+P0kGzt+b3wa16pxbS2fr3OmalhV5O9ro=";
-+    hash = "sha256-kDcOHqHuAyHTQ7ccsCelPOBieXdRLloEvSMjq9PIa30=";
+-    hash = "sha256-bmkvg62lNFRhSerKFSo2POP8MWa1ZrdSi2E9nWDQSRQ=";
++    hash = "sha256-bAdwC1YrXCT4eJUafTK6kcfQ/YnMbBLHyyWvsBLIisA=";
    };
  
    nativeBuildInputs = [
-     cmake
-     lxqt-build-tools
-     qttools
-+    wrapQtAppsHook
-   ];
- 
-   buildInputs = [
--    qtbase
--    qtx11extras
--    qtsvg
-     kwindowsystem
-     liblxqt
-     libqtxdg
-+    qtbase
-+    qtsvg
-+    qtwayland
-     sudo
-   ];
- 

@@ -1,27 +1,19 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Fri, 19 Apr 2024 10:14:49 +0000
-Message-ID: <302136.rc1572151305@nixpkgs.nixlore.dev>
-In-Reply-To: <302136.rc1557903740@nixpkgs.nixlore.dev>
-References: <302136@nixpkgs.nixlore.dev> <302136.rc1557903740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
+Date: Fri, 19 Apr 2024 18:19:25 +0000
+Message-ID: <302427.r2012081559@nixpkgs.nixlore.dev>
+In-Reply-To: <302427@nixpkgs.nixlore.dev>
+References: <302427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1572151305
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#pullrequestreview-2012081559
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +in
-> +
-> +stdenvNoCC.mkDerivation {
-> +  pname = "firefly-iii";
-> +  inherit version;
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/firefly-iii/firefly-iii/releases/download/v${version}/FireflyIII-v${version}.zip";
+Approved.
 
-It's built from source now.
+Thx!
+
+Reviewed-by: junjihashimoto <junjihashimoto@users.noreply.github.com>

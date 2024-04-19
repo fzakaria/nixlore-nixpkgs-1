@@ -1,48 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/61] lxqt.lximage-qt: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:42 +0000
-Message-ID: <305405.patch.1ce36fc07aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/61] lxqt.lxqt-about: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:43 +0000
+Message-ID: <305405.patch.5b9b3e237ef4@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/1ce36fc07aafdf586561c66c6fcc4ec6456dd5a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/5b9b3e237ef4978e12d9f06ac3259761f28cf1dc
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lximage-qt/default.nix | 41 ++++++++++++-----------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ pkgs/desktops/lxqt/lxqt-about/default.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lximage-qt/default.nix b/pkgs/desktops/lxqt/lximage-qt/default.nix
-index 2e49678f80f9..3ff33af9d4c5 100644
---- a/pkgs/desktops/lxqt/lximage-qt/default.nix
-+++ b/pkgs/desktops/lxqt/lximage-qt/default.nix
-@@ -1,30 +1,32 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-about/default.nix b/pkgs/desktops/lxqt/lxqt-about/default.nix
+index e78f0ba4e233..73b49561d886 100644
+--- a/pkgs/desktops/lxqt/lxqt-about/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-about/default.nix
+@@ -1,40 +1,42 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , pkg-config
--, qtbase
--, qttools
--, qtx11extras
--, qtsvg
--, qtimageformats
--, xorg
 -, lxqt-build-tools
--, libfm-qt
-+, libXdmcp
- , libexif
-+, libfm-qt
-+, libpthreadstubs
+-, qtx11extras
+-, qttools
+-, qtsvg
+ , kwindowsystem
+ , liblxqt
+ , libqtxdg
 +, lxqt-build-tools
- , menu-cache
-+, qtbase
-+, qtimageformats
 +, qtsvg
 +, qttools
 +, qtwayland
@@ -52,7 +43,7 @@ index 2e49678f80f9..3ff33af9d4c5 100644
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lximage-qt";
+   pname = "lxqt-about";
 -  version = "1.4.0";
 +  version = "2.0.0";
  
@@ -60,33 +51,23 @@ index 2e49678f80f9..3ff33af9d4c5 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-Igfd8lhKDjdseQeARiirj+tEoJdcaeHuyd4mfQHOVg0=";
-+    hash = "sha256-yjsdXVV/EOgpNI5kY12lNH9Wpru8A6eWxayslFdioiQ=";
+-    hash = "sha256-FA9xvIi45qpD6iGxiiNKNlcLKzJtb0cWmvDBJRnJFwA=";
++    hash = "sha256-Y0OF4W0quQEet/QvntwGwFqaqJDDUchWYRh+OWZDS8w=";
    };
  
    nativeBuildInputs = [
-@@ -32,18 +34,19 @@ mkDerivation rec {
-     pkg-config
+     cmake
      lxqt-build-tools
      qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    qtbase
 -    qtx11extras
 -    qtsvg
--    qtimageformats # add-on module to support more image file formats
--    libfm-qt
--    xorg.libpthreadstubs
--    xorg.libXdmcp
-+    libXdmcp
-     libexif
-+    libfm-qt
-+    libpthreadstubs
-     menu-cache
-+    qtbase
-+    qtimageformats # add-on module to support more image file formats
+     kwindowsystem
+     liblxqt
+     libqtxdg
 +    qtsvg
 +    qtwayland
    ];

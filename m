@@ -1,35 +1,39 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wlroots_0_17: fix cross-compilation
-Date: Fri, 19 Apr 2024 06:22:41 +0000
-Message-ID: <305241.patch.c3a6fdb1f669@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wlogout: fix cross-compilation to aarch64
+Date: Fri, 19 Apr 2024 06:22:42 +0000
+Message-ID: <305241.patch.b009ae0d4506@nixpkgs.nixlore.dev>
 In-Reply-To: <305241@nixpkgs.nixlore.dev>
 References: <305241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241/commits/c3a6fdb1f6693fd27df4a8623a1e0e9eeda3318e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241/commits/b009ae0d4506edfc79606cd20e7acd3bf7e53abc
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wlroots/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/wl/wlogout/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 4dd884b45859..96c34836c691 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -127,9 +127,11 @@ rec {
-   wlroots_0_17 = generic {
-     version = "0.17.2";
-     hash = "sha256-Of9qykyVnBURc5A2pvCMm7sLbnuuG7OPWLxodQLN2Xg=";
-+    extraNativeBuildInputs = [
-+      hwdata
-+    ];
-     extraBuildInputs = [
-       ffmpeg
--      hwdata
-       libliftoff
-       libdisplay-info
-     ];
+diff --git a/pkgs/by-name/wl/wlogout/package.nix b/pkgs/by-name/wl/wlogout/package.nix
+index 0107dbad89ba..84ccda8d22b2 100644
+--- a/pkgs/by-name/wl/wlogout/package.nix
++++ b/pkgs/by-name/wl/wlogout/package.nix
+@@ -64,6 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace main.c \
+       --replace "/etc/wlogout" "$out/etc/wlogout"
++
++    # aarch64 build (cross-compilation) fails with -Werror like this:
++    # aarch64-unknown-linux-gnu-gcc ... -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Werror -std=c11 -Wno-unused-parameter -Wno-unused-result -Wno-missing-braces -MD -MQ wlogout.p/main.c.o -MF wlogout.p/main.c.o.d -o wlogout.p/main.c.o -c ../main.c
++    # ../main.c: In function 'set_fullscreen':
++    # ../main.c:499:17: error: unused variable 'mon' [-Werror=unused-variable]
++    # 499 |     GdkMonitor *mon = gdk_display_get_monitor(gdk_display_get_default(), monitor);
++    #     |                 ^~~
++    # cc1: all warnings being treated as errors
++    substituteInPlace meson.build \
++      --replace-warn "werror=true" "werror=false"
+   '';
+ 
+   passthru = {

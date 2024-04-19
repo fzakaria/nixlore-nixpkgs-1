@@ -1,29 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
-Date: Fri, 19 Apr 2024 09:55:07 +0000
-Message-ID: <286125.rc1572128607@nixpkgs.nixlore.dev>
-In-Reply-To: <286125.rc1572020002@nixpkgs.nixlore.dev>
-References: <286125@nixpkgs.nixlore.dev> <286125.rc1572020002@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 10:08:01 +0000
+Message-ID: <286125.c2066253925@nixpkgs.nixlore.dev>
+In-Reply-To: <286125@nixpkgs.nixlore.dev>
+References: <286125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1572128607
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#issuecomment-2066253925
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "nanobind";
-> +  version = "1.9.2";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wjakob";
-> +    repo = pname;
+Regarding the `protobuf` build failing:
 
-basically it's about usage of pname ,when it's not really linked.
+- I tried `nix-build -A python3Packages.protobuf --check` on the latest master (c077b043ee73cb0c479c7c8d1d01e42c71a8372f) and there `protobuf` builds and the tests run through.
+- I ran `nix-build -A python3Packages.nanobind` on my nanobind branch -> works
 
-eg in `repo = pname,` if someone forks a packages and keeps name
+Not sure what the problem overall is and whether it is a problem after all for us or not.
+
+Is there anything that needs to be fixed from our side before we can merge this package, @NickCao @dotlambda ?

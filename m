@@ -1,63 +1,42 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/61] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
-Date: Fri, 19 Apr 2024 22:19:31 +0000
-Message-ID: <305405.patch.84164590f69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/61] iroh: 0.13.0 -> 0.14.0
+Date: Fri, 19 Apr 2024 22:19:32 +0000
+Message-ID: <305405.patch.0a9bd74e4466@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/84164590f69e5a4aa3fa5f767f89415e0f1292c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/0a9bd74e4466db04ef284d460e3a254730a4c070
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixed checkPhase.
 ---
- pkgs/tools/text/mdbook-cmdrun/default.nix | 26 ++++++++++++++++-------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ pkgs/applications/networking/iroh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
-index 3d797479c50e..8945a7cbd83b 100644
---- a/pkgs/tools/text/mdbook-cmdrun/default.nix
-+++ b/pkgs/tools/text/mdbook-cmdrun/default.nix
-@@ -1,21 +1,31 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib
-+, mdbook
-+, nodePackages
-+, python3
-+, util-linux
-+, rustPlatform
-+, fetchFromGitHub
-+}:
+diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
+index a43620499996..52e2f0d47c77 100644
+--- a/pkgs/applications/networking/iroh/default.nix
++++ b/pkgs/applications/networking/iroh/default.nix
+@@ -7,16 +7,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "mdbook-cmdrun";
--  version = "unstable-2023-01-10";
-+  version = "0.6.0-unstable-2024-04-15";
+   pname = "iroh";
+-  version = "0.13.0";
++  version = "0.14.0";
  
    src = fetchFromGitHub {
-     owner = "FauconFan";
+     owner = "n0-computer";
      repo = pname;
--    rev = "3f6d243cd9de5659f166a5642eb46b2a6d8384e7";
--    hash = "sha256-JuKMAb3vwGTju9U1vaS9I39gObTz0JQQV4uol9SmsfM=";
-+    rev = "d1fef67f100563c2a433b1f5dd5a71810db6b90d";
-+    hash = "sha256-Q2h64XCyDxLmmCNC3wTw81pBotaMEUjY5y0Oq6q20cQ=";
+     rev = "v${version}";
+-    hash = "sha256-lyDwvVPkHCHZtb/p5PixD31Rl9kXozHw/SxIH1MJPwo=";
++    hash = "sha256-r4sE/1RI/Y6gDMApwlr4Gf6Jvl0zNCAahduXyRtFboE=";
    };
  
--  # Tests are outdated currently, application works fine
--  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
--  doCheck = false;
-+  nativeCheckInputs = [
-+    mdbook # used by tests/book.rs
-+    nodePackages.nodejs # used by tests/regression/inline_call/input.md
-+    python3 # used by tests/regression/py_*
-+    util-linux # used by tests/regression/shell/input.md
-+  ];
+-  cargoHash = "sha256-yCI6g/ZTC5JLxwICRDmH4TzUYQtj3PJXdhBD7JSGO1s=";
++  cargoHash = "sha256-N9MsYz7QTm04k5eMdwqj4wTQ36SoaJBqvsty58Pg8tU=";
  
--  cargoHash = "sha256-h3xCnx6byToZx83uWNLz05F3VIDR0D1NVtSOKPuYeG4=";
-+  cargoHash = "sha256-gT3DyQRJWn1HuR6fXeqk8aUPb+jmC+V1McdDN2JGXuI=";
- 
-   meta = with lib; {
-     description = "mdbook preprocessor to run arbitrary commands";
+   buildInputs = lib.optionals stdenv.isDarwin (
+     with darwin.apple_sdk.frameworks; [

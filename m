@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: compose-android-packages does not support aarch64-darwin (or any arm systems?)
-Date: Fri, 19 Apr 2024 14:33:11 +0000
-Message-ID: <303968.c2066713501@nixpkgs.nixlore.dev>
-In-Reply-To: <303968@nixpkgs.nixlore.dev>
-References: <303968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mailchecker: 6.0.1 -> 6.0.3
+Date: Fri, 19 Apr 2024 14:35:09 +0000
+Message-ID: <303600.merged.1713537309@nixpkgs.nixlore.dev>
+In-Reply-To: <303600@nixpkgs.nixlore.dev>
+References: <303600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303968#issuecomment-2066713501
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/androidenv-android-sdk-license-cant-be-built-on-an-aarch64-darwin-machine/43714/1
+Merged into master as 5c24cf2f0a12ad855f444c30b2421d044120c66f.

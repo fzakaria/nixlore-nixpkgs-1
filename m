@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: fix test failure when using musl
-Date: Fri, 19 Apr 2024 06:57:09 +0000
-Message-ID: <304856.merged.1713509829@nixpkgs.nixlore.dev>
-In-Reply-To: <304856@nixpkgs.nixlore.dev>
-References: <304856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] kubernetes: 1.28.7 -> 1.28.9
+Date: Fri, 19 Apr 2024 07:21:56 +0000
+Message-ID: <304897.c2065923401@nixpkgs.nixlore.dev>
+In-Reply-To: <304897@nixpkgs.nixlore.dev>
+References: <304897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304856
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304897#issuecomment-2065923401
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 6ad1fe08582fcdfedb2cb7c31b4a016a227bd38a.
+Thanks for spotting my mistake!

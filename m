@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.argilla: 1.26.1 -> 1.27.0
-Date: Fri, 19 Apr 2024 00:08:23 +0000
-Message-ID: <305172.patch.6f21d49225d5@nixpkgs.nixlore.dev>
-In-Reply-To: <305172@nixpkgs.nixlore.dev>
-References: <305172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digital: fix desktop item and copy icons
+Date: Fri, 19 Apr 2024 00:10:41 +0000
+Message-ID: <305171.rc1571542404@nixpkgs.nixlore.dev>
+In-Reply-To: <305171.patch.fb26102d2849@nixpkgs.nixlore.dev>
+References: <305171@nixpkgs.nixlore.dev> <305171.patch.fb26102d2849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305172/commits/6f21d49225d529820625097ab98623e751d60b0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305171#discussion_r1571542404
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/argilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/digital/default.nix b/pkgs/applications/science/electronics/digital/default.nix
+> @@ -3,17 +3,18 @@
+> [...]
+> -    desktopName = pkgDescription;
+> +    name = pname;
+> +    desktopName = "Digital";
+>      comment = "Easy-to-use digital logic designer and circuit simulator";
+> -    exec = "digital";
+> -    icon = "digital";
+> +    exec = pname;
+> +    icon = pname;
 
-diff --git a/pkgs/development/python-modules/argilla/default.nix b/pkgs/development/python-modules/argilla/default.nix
-index bd05a3d076f5..d3b87ca99f44 100644
---- a/pkgs/development/python-modules/argilla/default.nix
-+++ b/pkgs/development/python-modules/argilla/default.nix
-@@ -65,7 +65,7 @@
- }:
- let
-   pname = "argilla";
--  version = "1.26.1";
-+  version = "1.27.0";
-   optional-dependencies = {
-     server = [
-       fastapi
-@@ -126,7 +126,7 @@ buildPythonPackage {
-     owner = "argilla-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7d8zvP06GrHrSEJn2NNv2BUNea1wamf21e+qa1dZU18=";
-+    hash = "sha256-CBVP/+XFKnJBMcxsDd7lgQ1JFX7zFlHmdBwkAMmq85g=";
-   };
- 
-   pythonRelaxDeps = [
+It is not preferred to reference them as `pname`, see #277994.

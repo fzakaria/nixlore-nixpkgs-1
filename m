@@ -1,49 +1,59 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support/php: add more `passthru` attributes
-Date: Fri, 19 Apr 2024 07:37:24 +0000
-Message-ID: <305256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support/php: wrap env. vars with `env` attribute
+Date: Fri, 19 Apr 2024 07:37:25 +0000
+Message-ID: <305256.patch.8f3ccae1a10e@nixpkgs.nixlore.dev>
+In-Reply-To: <305256@nixpkgs.nixlore.dev>
+References: <305256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256/commits/8f3ccae1a10e10cbcdd0b9813399f574c56a2097
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1571943141
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/php/build-composer-project.nix    |  8 +++++---
+ pkgs/build-support/php/build-composer-repository.nix | 10 ++++++----
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305256
-base-commit: bd4ae0e121d1316a236da923e7e46ebab1fbc2c5
+diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+index 80c63bcde71b..66aaef73bf9a 100644
+--- a/pkgs/build-support/php/build-composer-project.nix
++++ b/pkgs/build-support/php/build-composer-project.nix
+@@ -73,9 +73,11 @@ let
+         composerStrictValidation = previousAttrs.composerStrictValidation or true;
+       };
+ 
+-      COMPOSER_CACHE_DIR="/dev/null";
+-      COMPOSER_DISABLE_NETWORK="1";
+-      COMPOSER_MIRROR_PATH_REPOS="1";
++      env = {
++        COMPOSER_CACHE_DIR = "/dev/null";
++        COMPOSER_DISABLE_NETWORK = "1";
++        COMPOSER_MIRROR_PATH_REPOS = "1";
++      };
+ 
+       meta = previousAttrs.meta or { } // {
+         platforms = lib.platforms.all;
+diff --git a/pkgs/build-support/php/build-composer-repository.nix b/pkgs/build-support/php/build-composer-repository.nix
+index e359c0829aaf..88bb84979983 100644
+--- a/pkgs/build-support/php/build-composer-repository.nix
++++ b/pkgs/build-support/php/build-composer-repository.nix
+@@ -83,10 +83,12 @@ let
+         runHook postInstallCheck
+       '';
+ 
+-      COMPOSER_CACHE_DIR = "/dev/null";
+-      COMPOSER_MIRROR_PATH_REPOS = "1";
+-      COMPOSER_HTACCESS_PROTECT = "0";
+-      COMPOSER_DISABLE_NETWORK = "0";
++      env = {
++        COMPOSER_CACHE_DIR = "/dev/null";
++        COMPOSER_MIRROR_PATH_REPOS = "1";
++        COMPOSER_HTACCESS_PROTECT = "0";
++        COMPOSER_DISABLE_NETWORK = "0";
++      };
+ 
+       outputHashMode = "recursive";
+       outputHashAlgo = if (finalAttrs ? vendorHash && finalAttrs.vendorHash != "") then null else "sha256";

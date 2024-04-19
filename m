@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] LXQt: update to version 2.0.0
-Date: Fri, 19 Apr 2024 20:22:32 +0000
-Message-ID: <305107.merged.1713558152@nixpkgs.nixlore.dev>
-In-Reply-To: <305107@nixpkgs.nixlore.dev>
-References: <305107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oelint-parser: 3.4.0 -> 3.4.1
+Date: Fri, 19 Apr 2024 20:24:00 +0000
+Message-ID: <305067.r2012342012@nixpkgs.nixlore.dev>
+In-Reply-To: <305067@nixpkgs.nixlore.dev>
+References: <305067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305067#pullrequestreview-2012342012
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0c15cd749f05ac75d306c9b70e804417a99e2a1.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.130.7 -> 0.131.6
-Date: Fri, 19 Apr 2024 21:08:36 +0000
-Message-ID: <304907.r2012435184@nixpkgs.nixlore.dev>
-In-Reply-To: <304907@nixpkgs.nixlore.dev>
-References: <304907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mednafen refactors
+Date: Fri, 19 Apr 2024 21:12:11 +0000
+Message-ID: <304942.rc1572963560@nixpkgs.nixlore.dev>
+In-Reply-To: <304942.rc1570957176@nixpkgs.nixlore.dev>
+References: <304942@nixpkgs.nixlore.dev> <304942.rc1570957176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304907#pullrequestreview-2012435184
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1572963560
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/mednafen/package.nix b/pkgs/by-name/me/mednafen/package.nix
+> @@ -1,33 +1,39 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "mednafen";
+>    version = "1.29.0";
+>  
+>    src = fetchurl {
+> -    url = "https://mednafen.github.io/releases/files/${pname}-${version}.tar.xz";
+> +    url = "https://mednafen.github.io/releases/files/mednafen-${finalAttrs.version}.tar.xz";
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/issues/277994

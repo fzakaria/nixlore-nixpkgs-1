@@ -1,27 +1,25 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlpui: init at 1.6.5
-Date: Fri, 19 Apr 2024 17:57:15 +0000
-Message-ID: <305278.rc1572725693@nixpkgs.nixlore.dev>
-In-Reply-To: <305278.rc1572659445@nixpkgs.nixlore.dev>
-References: <305278@nixpkgs.nixlore.dev> <305278.rc1572659445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycelium: 0.5.0 -> 0.5.1
+Date: Fri, 19 Apr 2024 17:59:08 +0000
+Message-ID: <305341.rc1572727691@nixpkgs.nixlore.dev>
+In-Reply-To: <305341.patch.7210dec79243@nixpkgs.nixlore.dev>
+References: <305341@nixpkgs.nixlore.dev> <305341.patch.7210dec79243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305278#discussion_r1572725693
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305341#discussion_r1572727691
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlpui/package.nix b/pkgs/by-name/tl/tlpui/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, pciutils
-> +, python3Packages
-> +, substituteAll
-> +, tlp
-> +, usbutils
-> +, wrapGAppsHook
-> +}:
-> +python3Packages.buildPythonPackage rec {
+> diff --git a/pkgs/by-name/my/mycelium/package.nix b/pkgs/by-name/my/mycelium/package.nix
+> @@ -28,6 +29,12 @@ rustPlatform.buildRustPackage rec {
+>      darwin.apple_sdk.frameworks.SystemConfiguration
+>    ];
+>  
+> +  env = {
+> +    OPENSSL_NO_VENDOR = 1;
 
-Oops, that was a goof, good catch
+I'm not too happy about openssl now being required, and opened https://github.com/threefoldtech/mycelium/issues/214 for clarification.
+
+This however shouldn't block this PR.

@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Fri, 19 Apr 2024 08:09:30 +0000
-Message-ID: <302136.rc1571999881@nixpkgs.nixlore.dev>
-In-Reply-To: <302136.rc1571934569@nixpkgs.nixlore.dev>
-References: <302136@nixpkgs.nixlore.dev> <302136.rc1571934569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
+Date: Fri, 19 Apr 2024 08:46:08 +0000
+Message-ID: <302427.c2066116755@nixpkgs.nixlore.dev>
+In-Reply-To: <302427@nixpkgs.nixlore.dev>
+References: <302427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1571999881
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2066116755
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  assets = buildNpmPackage {
-> +    pname = "${pname}-assets";
-> +    inherit version src;
-> +    npmDepsHash = "sha256-wuPUE6XuzzgKjpxZVgwh2wGut15M61WSBFG+YIZwOFM=";
-> +    dontNpmBuild = true;
-> +    installPhase = ''
+> Please squash the commits, and could you look into the aarch64-darwin issue?
 
-Oh sorry. Ignore this.
+fixed and squashed

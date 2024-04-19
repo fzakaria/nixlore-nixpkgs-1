@@ -1,34 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] feishin: add jlbribeiro as maintainer
-Date: Fri, 19 Apr 2024 16:30:34 +0000
-Message-ID: <305344.patch.5124a8dbc45e@nixpkgs.nixlore.dev>
-In-Reply-To: <305344@nixpkgs.nixlore.dev>
-References: <305344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sphinx: 7.2.6 -> 7.3.7
+Date: Fri, 19 Apr 2024 16:32:52 +0000
+Message-ID: <305335.c2066914568@nixpkgs.nixlore.dev>
+In-Reply-To: <305335@nixpkgs.nixlore.dev>
+References: <305335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305344/commits/5124a8dbc45e61ca35a95601bd2a588a7ca66954
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305335#issuecomment-2066914568
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follows #303638 and feishin darwin builds' fix.
----
- pkgs/applications/audio/feishin/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
-index 84bfc59362f2..e0e35bae6df0 100644
---- a/pkgs/applications/audio/feishin/default.nix
-+++ b/pkgs/applications/audio/feishin/default.nix
-@@ -153,6 +153,9 @@ buildNpmPackage {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     mainProgram = "feishin";
--    maintainers = with maintainers; [ onny ];
-+    maintainers = with maintainers; [
-+      onny
-+      jlbribeiro
-+    ];
-   };
- }
+Oh you skipped the graphviz tests... that was the piece I was missing.

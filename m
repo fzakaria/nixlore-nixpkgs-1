@@ -1,51 +1,122 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authy: remove
-Date: Fri, 19 Apr 2024 08:50:36 +0000
-Message-ID: <305268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authy: remove
+Date: Fri, 19 Apr 2024 08:50:37 +0000
+Message-ID: <305268.patch.74e7dfcd0bc2@nixpkgs.nixlore.dev>
+In-Reply-To: <305268@nixpkgs.nixlore.dev>
+References: <305268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268/commits/74e7dfcd0bc29ab45fe77a7ae42ec140eee0e4d1
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-desktop apps reached end of life on March 19, 2024 https://web.archive.org/web/20240314234911/https://help.twilio.com/articles/19753631228315
-
-Closes #300252
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+desktop apps reached end of life on March 19, 2024
+https://web.archive.org/web/20240314234911/https://help.twilio.com/articles/19753631228315
 ---
+ pkgs/applications/misc/authy/default.nix | 68 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 1 insertion(+), 70 deletions(-)
+ delete mode 100644 pkgs/applications/misc/authy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305268
-base-commit: db9627d93457466eef038192e36cb3748e799b36
+diff --git a/pkgs/applications/misc/authy/default.nix b/pkgs/applications/misc/authy/default.nix
+deleted file mode 100644
+index 95a439b67539..000000000000
+--- a/pkgs/applications/misc/authy/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ autoPatchelfHook
+-, electron
+-, fetchurl
+-, lib
+-, makeWrapper
+-, squashfsTools
+-, stdenv
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "authy";
+-  # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/authy?channel=stable' | jq '.download_url,.version'
+-  version = "2.4.1";
+-  rev = "21";
+-
+-  src = fetchurl {
+-    url = "https://api.snapcraft.io/api/v1/snaps/download/H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_${rev}.snap";
+-    hash = "sha256-a5z6Lwdgody88f7has/f2AMg9m9fGWsJSexZM6KUGOY=";
+-  };
+-
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper squashfsTools ];
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-    unsquashfs "$src"
+-    cd squashfs-root
+-    if ! grep -q '${version}' meta/snap.yaml; then
+-      echo "Package version differs from version found in snap metadata:"
+-      grep 'version: ' meta/snap.yaml
+-      echo "While the nix package specifies: ${version}."
+-      echo "You probably chose the wrong revision or forgot to update the nix version."
+-      exit 1
+-    fi
+-    runHook postUnpack
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share/applications $out/share/pixmaps/apps
+-
+-    # Copy only what is needed
+-    cp -r resources* $out/
+-    cp -r locales* $out/
+-    cp meta/gui/authy.desktop $out/share/applications/
+-    cp meta/gui/icon.png $out/share/pixmaps/authy.png
+-
+-    # Replace icon name in Desktop file
+-    sed -i 's|''${SNAP}/meta/gui/icon.png|authy|g' "$out/share/applications/authy.desktop"
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-      --add-flags $out/resources/app.asar
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.authy.com";
+-    description = "Twilio Authy two factor authentication desktop application";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ iammrinal0 ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "authy";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f879d9ca98f0..408d9b77705f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -92,6 +92,7 @@ mapAliases ({
+   atomEnv = throw "'atomEnv' has been removed because 'atom' is discontinued and deprecated. Consider using 'pulsar', a maintained fork"; # Added 2023-10-01
+   atomPackages = throw "'atomPackages' has been removed because 'atom' is discontinued and deprecated. Consider using 'pulsar', a maintained fork"; # Added 2023-10-01
+   auditBlasHook = throw "'auditBlasHook' has been removed since it never worked"; # Added 2024-04-02
++  authy = throw "'authy' has been removed since it reached end of life"; # Added 2024-04-19
+   avldrums-lv2 = x42-avldrums; # Added 2020-03-29
+   awesome-4-0 = awesome; # Added 2022-05-05
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d86301632c8b..a136ffe82b79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -313,8 +313,6 @@ with pkgs;
+ 
+   assemblyscript = callPackage ../development/compilers/assemblyscript { };
+ 
+-  authy = callPackage ../applications/misc/authy { };
+-
+   authz0 = callPackage ../tools/security/authz0 { };
+ 
+   auth0-cli = callPackage ../tools/admin/auth0-cli { };

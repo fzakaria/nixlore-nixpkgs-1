@@ -1,15 +1,15 @@
-From: "IceAmaura" <IceAmaura@users.noreply.github.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sched_ext kernel
-Date: Fri, 19 Apr 2024 07:30:50 +0000
-Message-ID: <305228.c2065946712@nixpkgs.nixlore.dev>
-In-Reply-To: <305228@nixpkgs.nixlore.dev>
-References: <305228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homeassistant openweathermap: add required module setuptools
+Date: Fri, 19 Apr 2024 07:30:51 +0000
+Message-ID: <305244.closed.1713511851@nixpkgs.nixlore.dev>
+In-Reply-To: <305244@nixpkgs.nixlore.dev>
+References: <305244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305228#issuecomment-2065946712
-X-GitHub-Login: IceAmaura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305244
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the sched_ext kernel requires a nightly Rust toolchain to build due to core::ops::Generator being an experimental nightly-only feature.
+Closed without merging.

@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "AnyTimeTraveler" <AnyTimeTraveler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.CoLoR:_1.8.4_=E2=86=92_1.8.5?=
-Date: Fri, 19 Apr 2024 11:52:01 +0000
-Message-ID: <304723.merged.1713527521@nixpkgs.nixlore.dev>
-In-Reply-To: <304723@nixpkgs.nixlore.dev>
-References: <304723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aphorme: init at 0.1.19
+Date: Fri, 19 Apr 2024 13:21:08 +0000
+Message-ID: <304603.c2066573899@nixpkgs.nixlore.dev>
+In-Reply-To: <304603@nixpkgs.nixlore.dev>
+References: <304603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304723
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304603#issuecomment-2066573899
+X-GitHub-Login: AnyTimeTraveler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e8e4837d258a15a5564fdaadc436bee2c38f87.
+Good news, everyone :)
+I talked to the original author and the `Cargo.lock` has been pushed.
+I just updated the buildscript to point to the original repo.

@@ -1,17 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.7 -> 0.4.1
-Date: Fri, 19 Apr 2024 07:57:46 +0000
-Message-ID: <305252.c2066019945@nixpkgs.nixlore.dev>
-In-Reply-To: <305252@nixpkgs.nixlore.dev>
-References: <305252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.botocore-stubs: 1.34.86 -> 1.34.87, python312Packages.boto3-stubs: 1.34.84 -> 1.34.87
+Date: Fri, 19 Apr 2024 07:58:37 +0000
+Message-ID: <305249.c2066022391@nixpkgs.nixlore.dev>
+In-Reply-To: <305249@nixpkgs.nixlore.dev>
+References: <305249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305252#issuecomment-2066019945
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305249#issuecomment-2066022391
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 305252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 305249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Those 3 python 3.12 packages are also broken on `master` (`xhtml2pdf`, `xsdata` and `pyhanko` which depends on `xsdata`).
+  14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

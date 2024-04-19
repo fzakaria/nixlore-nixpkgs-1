@@ -1,65 +1,46 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/61] lxqt.lxqt-config: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:47 +0000
-Message-ID: <305405.patch.264e56955bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/61] lxqt.lxqt-globalkeys: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:48 +0000
+Message-ID: <305405.patch.dbc5916eb222@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/264e56955bbf44e702d8595726dcbcd128c3c2b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/dbc5916eb222db25eb18bfc86ad5bd7ec459d126
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-config/default.nix | 55 ++++++++++++----------
- 1 file changed, 31 insertions(+), 24 deletions(-)
+ pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
-index 64b54b3e6bc3..3eb1c3a1013f 100644
---- a/pkgs/desktops/lxqt/lxqt-config/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
-@@ -1,33 +1,39 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+index 83235bfdaebd..df6972bd80e1 100644
+--- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+@@ -1,38 +1,38 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, pkg-config
- , glib
--, lxqt-build-tools
--, lxqt-menu-data
--, qtbase
+ , lxqt-build-tools
+ , qtbase
+ , qttools
 -, qtx11extras
--, qttools
--, qtsvg
+ , qtsvg
  , kwindowsystem
-+, libXScrnSaver
-+, libXcursor
-+, libXdmcp
- , libkscreen
  , liblxqt
-+, libpthreadstubs
  , libqtxdg
-+, libxcb
-+, lxqt-build-tools
-+, lxqt-menu-data
-+, pkg-config
-+, qtbase
-+, qtsvg
-+, qttools
-+, qtwayland
 +, wrapQtAppsHook
-+, xf86inputlibinput
- , xkeyboard_config
--, xorg
  , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-config";
+   pname = "lxqt-globalkeys";
 -  version = "1.4.0";
 +  version = "2.0.0";
  
@@ -67,56 +48,20 @@ index 64b54b3e6bc3..3eb1c3a1013f 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-ypHjUYRtrWx1Cp9KGSqsWpRHg7zoV0YDW6P4amJKapI=";
-+    hash = "sha256-lFZTu6MqqWTjytYC7In/YJ38PYksZXduHvA/FRY4v0U=";
+-    hash = "sha256-2S61d7BSuDPU1dNXLENpmpt6BB+CAeCtBVQS+ZGxrtU=";
++    hash = "sha256-24alERAnzlU/ZwIlRy9B+58zjRnF9eXunWeEO/lDVxM=";
    };
  
    nativeBuildInputs = [
-@@ -35,34 +41,35 @@ mkDerivation rec {
-     pkg-config
+     cmake
      lxqt-build-tools
      qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
-     glib.bin
--    qtbase
+     qtbase
 -    qtx11extras
--    qtsvg
+     qtsvg
      kwindowsystem
-+    libXScrnSaver
-+    libXcursor
-+    libXdmcp
-     libkscreen
      liblxqt
-+    libpthreadstubs
-     libqtxdg
-+    libxcb
-     lxqt-menu-data
--    xorg.libpthreadstubs
--    xorg.libXdmcp
--    xorg.libXScrnSaver
--    xorg.libxcb
--    xorg.libXcursor
--    xorg.xf86inputlibinput
--    xorg.xf86inputlibinput.dev
-+    qtbase
-+    qtsvg
-+    qtwayland
-+    xf86inputlibinput
-+    xf86inputlibinput.dev
-   ];
- 
-   postPatch = ''
-     substituteInPlace lxqt-config-appearance/configothertoolkits.cpp \
--      --replace 'QStringLiteral("gsettings' \
-+      --replace-fail 'QStringLiteral("gsettings' \
-                 'QStringLiteral("${glib.bin}/bin/gsettings'
- 
-     substituteInPlace lxqt-config-input/keyboardlayoutconfig.h \
--      --replace '/usr/share/X11/xkb/rules/base.lst' \
-+      --replace-fail '/usr/share/X11/xkb/rules/base.lst' \
-                 '${xkeyboard_config}/share/X11/xkb/rules/base.lst'
-   '';
- 

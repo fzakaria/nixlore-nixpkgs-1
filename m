@@ -1,32 +1,39 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/61] teams.llvm: add the github team
-Date: Fri, 19 Apr 2024 22:19:29 +0000
-Message-ID: <305405.patch.e0213b4528e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/61] klipper: unstable-2024-04-05 -> unstable-2024-04-15 (#305246)
+Date: Fri, 19 Apr 2024 22:19:30 +0000
+Message-ID: <305405.patch.2cd7926538c8@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/e0213b4528e88f6a21b5f48a283cbe25c4e5510f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/2cd7926538c87b7a18114eef3c3166c1fc3cdb1e
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/klipper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 9389514fcba5..412cafb627d6 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -575,6 +575,9 @@ with lib.maintainers; {
-       rrbutani
-       sternenseemann
-     ];
-+    githubTeams = [
-+      "llvm"
-+    ];
-     scope = "Maintain LLVM package sets and related packages";
-     shortName = "LLVM";
-     enableFeatureFreezePing = true;
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 3614e49e75bc..1bc2afb4f840 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+-  version = "unstable-2024-04-05";
++  version = "unstable-2024-04-15";
+ 
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "01c7befacb5b71643130433f2afb3f22ece68d71";
+-    sha256 = "sha256-zFGFhO5EYyJ0qwQN+NOaKDlEu2LIbc9JAJVxFbMDJOU=";
++    rev = "2425a74638baa87efef3ca02253804d126101c8a";
++    sha256 = "sha256-ZGsMv4+Nv2G2bHRI5Vm1Uj+Uj6zee4oAVDMLrVrwurU=";
+   };
+ 
+   sourceRoot = "${src.name}/klippy";

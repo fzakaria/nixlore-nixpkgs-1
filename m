@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysolcast: 2.0.1 -> 2.0.2
-Date: Fri, 19 Apr 2024 17:56:04 +0000
-Message-ID: <305358.patch.a05e7e9a13e4@nixpkgs.nixlore.dev>
-In-Reply-To: <305358@nixpkgs.nixlore.dev>
-References: <305358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlpui: init at 1.6.5
+Date: Fri, 19 Apr 2024 17:56:44 +0000
+Message-ID: <305278.rc1572725198@nixpkgs.nixlore.dev>
+In-Reply-To: <305278.rc1572659120@nixpkgs.nixlore.dev>
+References: <305278@nixpkgs.nixlore.dev> <305278.rc1572659120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305358/commits/a05e7e9a13e41db2fc4e80ced42d61945d05fe7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305278#discussion_r1572725198
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysolcast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tl/tlpui/package.nix b/pkgs/by-name/tl/tlpui/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    gtk3
+> +    pciutils
+> +    python3Packages.pycairo
+> +    python3Packages.pygobject3
+> +    python3Packages.pyyaml
+> +    usbutils
+> +  ];
+> +
 
-diff --git a/pkgs/development/python-modules/pysolcast/default.nix b/pkgs/development/python-modules/pysolcast/default.nix
-index 891856f35b8c..42298fcd6d53 100644
---- a/pkgs/development/python-modules/pysolcast/default.nix
-+++ b/pkgs/development/python-modules/pysolcast/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysolcast";
--  version = "2.0.1";
-+  version = "2.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "mcaulifn";
-     repo = "solcast";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JzGrE6zKj16Uzm3EC8ysMbgP5ouA00Gact7NYXbEkXI=";
-+    hash = "sha256-DXJkbAlkxBjUEbziFNdr8SilB2GRUoAwvrr0HY56Deg=";
-   };
- 
-   pythonRelaxDeps = [
+Interesting. I addessed this, but is there a good way to tell how often things are being wrapped to prevent double wraps?

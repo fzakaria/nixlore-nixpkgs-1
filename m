@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.20.0 -> 1.23.2
-Date: Fri, 19 Apr 2024 17:56:01 +0000
-Message-ID: <304955.c2067044125@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 17:57:15 +0000
+Message-ID: <304955.c2067045614@nixpkgs.nixlore.dev>
 In-Reply-To: <304955@nixpkgs.nixlore.dev>
 References: <304955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304955#issuecomment-2067044125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304955#issuecomment-2067045614
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304955` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 304955` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 
@@ -23,31 +23,17 @@ Result of `nixpkgs-review pr 304955` run on x86_64-darwin [1](https://github.com
 - python312Packages.llama-index-readers-s3
 - python312Packages.llama-index-readers-s3.dist
 
-  18 packages failed to build:
+  2 packages failed to build:
 
-- checkov
-- checkov.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
 - python312Packages.guidance
 - python312Packages.guidance.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
 
-  141 packages built:
+  157 packages built:
 
 - chatblade
 - chatblade.dist
+- checkov
+- checkov.dist
 - imaginer
 - llm (python311Packages.llm)
 - llm.dist (python311Packages.llm.dist)
@@ -57,12 +43,17 @@ Result of `nixpkgs-review pr 304955` run on x86_64-darwin [1](https://github.com
 - openai.dist (python311Packages.openai.dist)
 - pentestgpt
 - pentestgpt.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
 - python311Packages.instructor
 - python311Packages.instructor.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
+- python311Packages.llama-index
 - python311Packages.llama-index-agent-openai
 - python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
 - python311Packages.llama-index-core
 - python311Packages.llama-index-core.dist
 - python311Packages.llama-index-embeddings-gemini
@@ -111,18 +102,24 @@ Result of `nixpkgs-review pr 304955` run on x86_64-darwin [1](https://github.com
 - python311Packages.llama-index-readers-txtai.dist
 - python311Packages.llama-index-readers-weather
 - python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
 - python311Packages.llama-index-vector-stores-google
 - python311Packages.llama-index-vector-stores-google.dist
 - python311Packages.llama-index-vector-stores-postgres
 - python311Packages.llama-index-vector-stores-postgres.dist
 - python311Packages.llama-index-vector-stores-qdrant
 - python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
 - python311Packages.llama-parse
 - python311Packages.llama-parse.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
+- python312Packages.llama-index
 - python312Packages.llama-index-agent-openai
 - python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
 - python312Packages.llama-index-core
 - python312Packages.llama-index-core.dist
 - python312Packages.llama-index-embeddings-gemini
@@ -171,12 +168,15 @@ Result of `nixpkgs-review pr 304955` run on x86_64-darwin [1](https://github.com
 - python312Packages.llama-index-readers-txtai.dist
 - python312Packages.llama-index-readers-weather
 - python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
 - python312Packages.llama-index-vector-stores-google
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-postgres
 - python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
 - python312Packages.open-interpreter

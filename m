@@ -1,250 +1,52 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/devpi-server: init
-Date: Fri, 19 Apr 2024 11:29:39 +0000
-Message-ID: <305286.patch.52e0ad744d55@nixpkgs.nixlore.dev>
-In-Reply-To: <305286@nixpkgs.nixlore.dev>
-References: <305286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.34.0 -> 0.34.1
+Date: Fri, 19 Apr 2024 11:30:24 +0000
+Message-ID: <305287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305286/commits/52e0ad744d55f92d0127173d9859aca2d7609944
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305287
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/misc/devpi-server.nix  | 128 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/devpi-server.nix                  |  35 +++++
- .../tools/devpi-server/default.nix            |   8 +-
- 5 files changed, 171 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/misc/devpi-server.nix
- create mode 100644 nixos/tests/devpi-server.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2a2556104731..2bb04a02f433 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -694,6 +694,7 @@
-   ./services/misc/cpuminer-cryptonight.nix
-   ./services/misc/db-rest.nix
-   ./services/misc/devmon.nix
-+  ./services/misc/devpi-server.nix
-   ./services/misc/dictd.nix
-   ./services/misc/disnix.nix
-   ./services/misc/docker-registry.nix
-diff --git a/nixos/modules/services/misc/devpi-server.nix b/nixos/modules/services/misc/devpi-server.nix
-new file mode 100644
-index 000000000000..0234db4bc2c5
---- /dev/null
-+++ b/nixos/modules/services/misc/devpi-server.nix
-@@ -0,0 +1,128 @@
-+{
-+  pkgs,
-+  lib,
-+  config,
-+  ...
-+}:
-+with lib;
-+let
-+  cfg = config.services.devpi-server;
-+
-+  secretsFileName = "devpi-secret-file";
-+
-+  stateDirName = "devpi";
-+
-+  runtimeDir = "/run/${stateDirName}";
-+  serverDir = "/var/lib/${stateDirName}";
-+in
-+{
-+  options.services.devpi-server = {
-+    enable = mkEnableOption "Devpi Server";
-+
-+    package = mkPackageOption pkgs "devpi-server" { };
-+
-+    primaryUrl = mkOption {
-+      type = types.str;
-+      description = "Url for the primary node. Required option for replica nodes.";
-+    };
-+
-+    replica = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Run node as a replica.
-+        Requires the secretFile option and the primaryUrl to be enabled.
-+      '';
-+    };
-+
-+    secretFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = ''
-+        Path to a shared secret file used for synchronization,
-+        Required for all nodes in a replica/primary setup.
-+      '';
-+    };
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "localhost";
-+      description = ''
-+        domain/ip address to listen on
-+      '';
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 3141;
-+      description = "The port on which Devpi Server will listen.";
-+    };
-+
-+    openFirewall = mkEnableOption "opening the default ports in the firewall for Devpi Server";
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    systemd.services.devpi-server = {
-+      enable = true;
-+      description = "devpi PyPI-compatible server";
-+      documentation = [ "https://devpi.net/docs/devpi/devpi/stable/+d/index.html" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network-online.target" ];
-+      # Since at least devpi-server 6.10.0, devpi requires the secrets file to
-+      # have 0600 permissions.
-+      preStart =
-+        ''
-+          cp ${cfg.secretFile} ${runtimeDir}/${secretsFileName}
-+          chmod 0600 ${runtimeDir}/*${secretsFileName}
-+
-+          if [ -f ${serverDir}/.nodeinfo ]; then
-+            # already initialized the package index, exit gracefully
-+            exit 0
-+          fi
-+          ${cfg.package}/bin/devpi-init --serverdir ${serverDir} ''
-+        + strings.optionalString cfg.replica "--role=replica --master-url=${cfg.primaryUrl}";
-+
-+      serviceConfig = {
-+        Restart = "always";
-+        ExecStart =
-+          let
-+            args =
-+              [
-+                "--request-timeout=5"
-+                "--serverdir=${serverDir}"
-+                "--host=${cfg.host}"
-+                "--port=${builtins.toString cfg.port}"
-+              ]
-+              ++ lib.optionals (! isNull cfg.secretFile) [
-+                "--secretfile=${runtimeDir}/${secretsFileName}"
-+              ]
-+              ++ (
-+                if cfg.replica then
-+                  [
-+                    "--role=replica"
-+                    "--master-url=${cfg.primaryUrl}"
-+                  ]
-+                else
-+                  [ "--role=master" ]
-+              );
-+          in
-+          "${cfg.package}/bin/devpi-server ${concatStringsSep " " args}";
-+        DynamicUser = true;
-+        StateDirectory = stateDirName;
-+        RuntimeDirectory = stateDirName;
-+        PrivateDevices = true;
-+        PrivateTmp = true;
-+        ProtectHome = true;
-+        ProtectSystem = "strict";
-+      };
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-+
-+    meta.maintainers = [ cafkafk ];
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 23c5a94ed12c..392335cf88cc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -242,6 +242,7 @@ in {
-   deepin = handleTest ./deepin.nix {};
-   deluge = handleTest ./deluge.nix {};
-   dendrite = handleTest ./matrix/dendrite.nix {};
-+  devpi-server = handleTest ./devpi-server.nix {};
-   dex-oidc = handleTest ./dex-oidc.nix {};
-   dhparams = handleTest ./dhparams.nix {};
-   disable-installer-tools = handleTest ./disable-installer-tools.nix {};
-diff --git a/nixos/tests/devpi-server.nix b/nixos/tests/devpi-server.nix
-new file mode 100644
-index 000000000000..2a16d49724db
---- /dev/null
-+++ b/nixos/tests/devpi-server.nix
-@@ -0,0 +1,35 @@
-+import ./make-test-python.nix ({pkgs, ...}: let
-+  server-port = 3141;
-+in {
-+  name = "devpi-server";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [cafkafk];
-+  };
-+
-+  nodes = {
-+    devpi = {...}: {
-+      services.devpi-server = {
-+        enable = true;
-+        host = "0.0.0.0";
-+        port = server-port;
-+        openFirewall = true;
-+        secretFile = pkgs.writeText "devpi-secret" "v263P+V3YGDYUyfYL/RBURw+tCPMDw94R/iCuBNJrDhaYrZYjpA6XPFVDDH8ViN20j77y2PHoMM/U0opNkVQ2g==";
-+      };
-+    };
-+
-+    client1 = {...}: {
-+      environment.systemPackages = with pkgs; [
-+        devpi-client
-+        jq
-+      ];
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    devpi.wait_for_unit("devpi-server.service")
-+    devpi.wait_for_open_port(${builtins.toString server-port})
-+
-+    client1.succeed("devpi getjson http://devpi:${builtins.toString server-port}")
-+  '';
-+})
-diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
-index 0923182afa4f..c1dfc4841931 100644
---- a/pkgs/development/tools/devpi-server/default.nix
-+++ b/pkgs/development/tools/devpi-server/default.nix
-@@ -23,6 +23,7 @@
- , webtest
- , testers
- , devpi-server
-+, nixosTests
- }:
- 
- 
-@@ -108,8 +109,11 @@ buildPythonApplication rec {
-     "devpi_server"
-   ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = devpi-server;
-+  passthru.tests = {
-+    devpi-server = nixosTests.devpi-server;
-+    version = testers.testVersion {
-+      package = devpi-server;
-+    };
-   };
- 
-   meta = with lib;{
+closes https://github.com/NixOS/nixpkgs/issues/305282
+
+https://github.com/kovidgoyal/kitty/releases/tag/v0.34.1
+https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305287
+base-commit: bd4ae0e121d1316a236da923e7e46ebab1fbc2c5

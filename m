@@ -1,86 +1,122 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] lxqt.lxqt-build-tools: 0.13.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:46 +0000
-Message-ID: <305405.patch.5f7856b9c4ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] lxqt.lxqt-config: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:47 +0000
+Message-ID: <305405.patch.264e56955bbf@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/5f7856b9c4bafb8153acaa050f4515ce72a2530c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/264e56955bbf44e702d8595726dcbcd128c3c2b7
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/lxqt-build-tools/default.nix         | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/desktops/lxqt/lxqt-config/default.nix | 55 ++++++++++++----------
+ 1 file changed, 31 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-index 4398dd342774..418738f5853b 100644
---- a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+index 64b54b3e6bc3..3eb1c3a1013f 100644
+--- a/pkgs/desktops/lxqt/lxqt-config/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
+@@ -1,33 +1,39 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , pkg-config
-@@ -7,36 +7,37 @@
- , qtbase
+-, pkg-config
  , glib
- , perl
+-, lxqt-build-tools
+-, lxqt-menu-data
+-, qtbase
+-, qtx11extras
+-, qttools
+-, qtsvg
+ , kwindowsystem
++, libXScrnSaver
++, libXcursor
++, libXdmcp
+ , libkscreen
+ , liblxqt
++, libpthreadstubs
+ , libqtxdg
++, libxcb
++, lxqt-build-tools
++, lxqt-menu-data
++, pkg-config
++, qtbase
++, qtsvg
++, qttools
++, qtwayland
 +, wrapQtAppsHook
++, xf86inputlibinput
+ , xkeyboard_config
+-, xorg
  , gitUpdater
-+, version ? "2.0.0"
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-build-tools";
--  version = "0.13.0";
-+  inherit version;
+   pname = "lxqt-config";
+-  version = "1.4.0";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-4/hVlEdqqqd6CNitCRkIzsS1R941vPJdirIklp4acXA=";
-+    hash = {
-+      "0.13.0" = "sha256-4/hVlEdqqqd6CNitCRkIzsS1R941vPJdirIklp4acXA=";
-+      "2.0.0" = "sha256-ZFvnIumP03Mp+4OHPe1yMVsSYhMmYUY1idJGCAy5IhA=";
-+    }."${version}";
+-    hash = "sha256-ypHjUYRtrWx1Cp9KGSqsWpRHg7zoV0YDW6P4amJKapI=";
++    hash = "sha256-lFZTu6MqqWTjytYC7In/YJ38PYksZXduHvA/FRY4v0U=";
    };
  
-   postPatch = ''
-     # Nix clang on darwin identifies as 'Clang', not 'AppleClang'
-     # Without this, dependants fail to link.
-     substituteInPlace cmake/modules/LXQtCompilerSettings.cmake \
--      --replace AppleClang Clang
--
--    # GLib 2.72 moved the file from gio-unix-2.0 to gio-2.0.
--    # https://github.com/lxqt/lxqt-build-tools/pull/74
--    substituteInPlace cmake/find-modules/FindGLIB.cmake \
--      --replace gio/gunixconnection.h gio/gunixfdlist.h
-+      --replace-fail AppleClang Clang
-   '';
- 
    nativeBuildInputs = [
-     cmake
+@@ -35,34 +41,35 @@ mkDerivation rec {
      pkg-config
-     setupHook
+     lxqt-build-tools
+     qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
-@@ -54,8 +55,7 @@ mkDerivation rec {
-   # We're dependent on this macro doing add_definitions in most places
-   # But we have the setup-hook to set the values.
-   postInstall = ''
--    rm $out/share/cmake/lxqt-build-tools/modules/LXQtConfigVars.cmake
--    cp ${./LXQtConfigVars.cmake} $out/share/cmake/lxqt-build-tools/modules/LXQtConfigVars.cmake
-+    cp ${./LXQtConfigVars.cmake} $out/share/cmake/lxqt${lib.optionalString (lib.versionAtLeast version "2.0.0") "2"}-build-tools/modules/LXQtConfigVars.cmake
+     glib.bin
+-    qtbase
+-    qtx11extras
+-    qtsvg
+     kwindowsystem
++    libXScrnSaver
++    libXcursor
++    libXdmcp
+     libkscreen
+     liblxqt
++    libpthreadstubs
+     libqtxdg
++    libxcb
+     lxqt-menu-data
+-    xorg.libpthreadstubs
+-    xorg.libXdmcp
+-    xorg.libXScrnSaver
+-    xorg.libxcb
+-    xorg.libXcursor
+-    xorg.xf86inputlibinput
+-    xorg.xf86inputlibinput.dev
++    qtbase
++    qtsvg
++    qtwayland
++    xf86inputlibinput
++    xf86inputlibinput.dev
+   ];
+ 
+   postPatch = ''
+     substituteInPlace lxqt-config-appearance/configothertoolkits.cpp \
+-      --replace 'QStringLiteral("gsettings' \
++      --replace-fail 'QStringLiteral("gsettings' \
+                 'QStringLiteral("${glib.bin}/bin/gsettings'
+ 
+     substituteInPlace lxqt-config-input/keyboardlayoutconfig.h \
+-      --replace '/usr/share/X11/xkb/rules/base.lst' \
++      --replace-fail '/usr/share/X11/xkb/rules/base.lst' \
+                 '${xkeyboard_config}/share/X11/xkb/rules/base.lst'
    '';
  
-   passthru.updateScript = gitUpdater { };

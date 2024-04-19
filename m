@@ -1,44 +1,44 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: remove links to docbook documentation
-Date: Fri, 19 Apr 2024 15:09:55 +0000
-Message-ID: <305328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: remove links to docbook documentation
+Date: Fri, 19 Apr 2024 15:09:56 +0000
+Message-ID: <305328.patch.e3f9eb283667@nixpkgs.nixlore.dev>
+In-Reply-To: <305328@nixpkgs.nixlore.dev>
+References: <305328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305328/commits/e3f9eb2836671372208263f1492d43b0fc6e37f5
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There appears to be no clear reason why docbook should be referenced here, except perhaps for historical reasons from when the manual still used docbook.
-
-(cf. the [nix documentation matrix channel](https://matrix.to/#/!avYyleMexqjFHoqrME:nixos.org/$533_9ELk5vpmlA7b8hfsaSQVHSEk5Wu_Xiu6mZNaJds?via=nixos.org&via=matrix.org&via=nixos.dev))
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There appears to be no clear reason why docbook should be referenced here,
+except perhaps for historical reasons from when the manual still used
+docbook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/305328
-base-commit: 50e70209312d189d0bf992efb0b271367d9dd7d1
+ doc/README.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/doc/README.md b/doc/README.md
+index 1e9305d040ba..41afc090b374 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -106,12 +106,12 @@ This is a warning
+ 
+ The following are supported:
+ 
+-- [`caution`](https://tdg.docbook.org/tdg/5.0/caution.html)
+-- [`important`](https://tdg.docbook.org/tdg/5.0/important.html)
+-- [`note`](https://tdg.docbook.org/tdg/5.0/note.html)
+-- [`tip`](https://tdg.docbook.org/tdg/5.0/tip.html)
+-- [`warning`](https://tdg.docbook.org/tdg/5.0/warning.html)
+-- [`example`](https://tdg.docbook.org/tdg/5.0/example.html)
++- `caution`
++- `important`
++- `note`
++- `tip`
++- `warning`
++- `example`
+ 
+ Example admonitions require a title to work.
+ If you don't provide one, the manual won't be built.

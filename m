@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] chromium: 123.0.6312.122 -> 124.0.6367.60, fix M124+ build by using the vendored libwebp
-Date: Fri, 19 Apr 2024 15:15:26 +0000
-Message-ID: <305145.merged.1713539726@nixpkgs.nixlore.dev>
-In-Reply-To: <305145@nixpkgs.nixlore.dev>
-References: <305145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/filesender: init
+Date: Fri, 19 Apr 2024 15:30:25 +0000
+Message-ID: <305132.c2066815216@nixpkgs.nixlore.dev>
+In-Reply-To: <305132@nixpkgs.nixlore.dev>
+References: <305132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305145
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132#issuecomment-2066815216
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 019aa29ef0745edbf79f3476e8cb1b9ae9f4a5a7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3810

@@ -1,37 +1,27 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra on darwin
-Date: Fri, 19 Apr 2024 13:49:41 +0000
-Message-ID: <305013.c2066632768@nixpkgs.nixlore.dev>
-In-Reply-To: <305013@nixpkgs.nixlore.dev>
-References: <305013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Fri, 19 Apr 2024 13:59:57 +0000
+Message-ID: <305047.rc1572422977@nixpkgs.nixlore.dev>
+In-Reply-To: <305047.patch.873139fda339@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev> <305047.patch.873139fda339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305013#issuecomment-2066632768
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#discussion_r1572422977
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed the same issues with `sf` and `vapour`. Here is what I did to get it to build on Github Actions:
+> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
+> @@ -26,7 +26,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "devito";
+> -  version = "4.8.3";
+> +  version = "4.8.4";
+>    format = "setuptools";
 
+```suggestion
+  pyproject = true;
 ```
- terra = pkgs.rPackages.terra.overrideAttrs (attrs: {
-   configureFlags = [
-        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
-      ];
- });
- sf = pkgs.rPackages.sf.overrideAttrs (attrs: {
-   configureFlags = [
-        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
-      ];
- });
- vapour = pkgs.rPackages.vapour.overrideAttrs (attrs: {
-   configureFlags = [
-        "--with-proj-lib=${pkgs.lib.getLib pkgs.proj}/lib"
-      ];
- });
-```
-
-Again, if someone with darwin hardware can try, that'd be great :smile: 
-
-These flags are not needed on linux though, and I don't know how to apply these flags on darwin only. They don't prevent building on linux though.
+Let's replace this old attribute with `pyproject = true`.

@@ -1,16 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
-Date: Fri, 19 Apr 2024 11:30:35 +0000
-Message-ID: <304349.c2066380570@nixpkgs.nixlore.dev>
-In-Reply-To: <304349@nixpkgs.nixlore.dev>
-References: <304349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Fri, 19 Apr 2024 11:55:06 +0000
+Message-ID: <304312.c2066415909@nixpkgs.nixlore.dev>
+In-Reply-To: <304312@nixpkgs.nixlore.dev>
+References: <304312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2066380570
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304312#issuecomment-2066415909
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. I will then delete the patch
-2. Still needs Darwin testers, since I am not one of them :)
+Result of `nixpkgs-review pr 304312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mdbook-cmdrun

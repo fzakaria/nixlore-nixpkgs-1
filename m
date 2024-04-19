@@ -1,47 +1,70 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/61] lxqt.lxqt-themes: 1.3.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:59 +0000
-Message-ID: <305405.patch.54f21f768560@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/61] lxqt.pavucontrol-qt: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:20:00 +0000
+Message-ID: <305405.patch.b0e84f356d54@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/54f21f768560c119df508f554b62e60750d004f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/b0e84f356d54aaa22a0f44d63ce6ebcfdc812769
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-themes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-themes/default.nix b/pkgs/desktops/lxqt/lxqt-themes/default.nix
-index a9a957091df4..f4283c1927ea 100644
---- a/pkgs/desktops/lxqt/lxqt-themes/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-themes/default.nix
-@@ -1,20 +1,20 @@
+diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+index 6703ed1154fc..1ddb787309ee 100644
+--- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
++++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+@@ -1,24 +1,26 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , lxqt-build-tools
+-, pkg-config
+-, lxqt-build-tools
+ , libpulseaudio
++, lxqt-build-tools
++, pkg-config
+ , qtbase
+ , qttools
++, qtwayland
++, wrapQtAppsHook
  , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-themes";
--  version = "1.3.0";
+   pname = "pavucontrol-qt";
+-  version = "1.4.0";
 +  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-bmkvg62lNFRhSerKFSo2POP8MWa1ZrdSi2E9nWDQSRQ=";
-+    hash = "sha256-bAdwC1YrXCT4eJUafTK6kcfQ/YnMbBLHyyWvsBLIisA=";
+-    hash = "sha256-eNhoqY1pak96x0xCypvgHmgCYjw4CYH8ABtWjIZrD3w=";
++    hash = "sha256-dhFVVqJIX40oiHCcnG1166RsllXtfaO7MqM6ZNizjQQ=";
    };
  
    nativeBuildInputs = [
+@@ -26,11 +28,13 @@ mkDerivation rec {
+     pkg-config
+     lxqt-build-tools
+     qttools
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+-    qtbase
+     libpulseaudio
++    qtbase
++    qtwayland
+   ];
+ 
+   passthru.updateScript = gitUpdater { };

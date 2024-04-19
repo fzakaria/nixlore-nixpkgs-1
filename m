@@ -1,17 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: fix criteria for removing packages from unstable
-Date: Fri, 19 Apr 2024 10:49:32 +0000
-Message-ID: <305089.r2011117290@nixpkgs.nixlore.dev>
-In-Reply-To: <305089@nixpkgs.nixlore.dev>
-References: <305089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] sensu-go-backend: 6.9.2 -> 6.11.0
+Date: Fri, 19 Apr 2024 11:17:05 +0000
+Message-ID: <305083.r2011164565@nixpkgs.nixlore.dev>
+In-Reply-To: <305083@nixpkgs.nixlore.dev>
+References: <305083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305089#pullrequestreview-2011117290
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305083#pullrequestreview-2011164565
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

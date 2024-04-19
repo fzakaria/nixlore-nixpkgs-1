@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pwdsafety: 0.3 -> 0.4.0
-Date: Fri, 19 Apr 2024 16:24:30 +0000
-Message-ID: <305342.patch.a67771aa1a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pwdsafety: refactor
+Date: Fri, 19 Apr 2024 16:24:31 +0000
+Message-ID: <305342.patch.4fb51d082bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <305342@nixpkgs.nixlore.dev>
 References: <305342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305342/commits/a67771aa1a503884a16775d7526c368f286f8188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305342/commits/4fb51d082bfd75068231f8881219c9e6f23ad246
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pwdsafety/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/pwdsafety/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/security/pwdsafety/default.nix b/pkgs/tools/security/pwdsafety/default.nix
-index e713d7e014ab..5c4394841731 100644
+index 5c4394841731..c85a9a00ce4e 100644
 --- a/pkgs/tools/security/pwdsafety/default.nix
 +++ b/pkgs/tools/security/pwdsafety/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "pwdsafety";
--  version = "0.3";
-+  version = "0.4.0";
+@@ -9,18 +9,24 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "edoardottt";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-ryMLiehJVZhQ3ZQf4/g7ILeJri78A6z5jfell0pD9E8=";
-+    hash = "sha256-cKxTcfNjvwcDEw0Z1b50A4u0DUYXlGMMfGWJLPaSkcw=";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "pwdsafety";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-cKxTcfNjvwcDEw0Z1b50A4u0DUYXlGMMfGWJLPaSkcw=";
    };
  
--  vendorHash = "sha256-b+tWTQUyYDzY2O28hwy5vI6b6S889TCiVh7hQhw/KAc=";
-+  vendorHash = "sha256-RoRq9JZ8lOMtAluz8TB2RRuDEWFOBtWVhz21aTkXXy4=";
+   vendorHash = "sha256-RoRq9JZ8lOMtAluz8TB2RRuDEWFOBtWVhz21aTkXXy4=";
  
++  ldflags = [
++    "-w"
++    "-s"
++  ];
++
    meta = with lib; {
      description = "Command line tool checking password safety";
+-    mainProgram = "cmd";
+     homepage = "https://github.com/edoardottt/pwdsafety";
++    changelog = "https://github.com/edoardottt/pwdsafety/releases/tag/v${version}";
+     license = with licenses; [ gpl3Plus ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "pwdsafety";
+   };
+ }

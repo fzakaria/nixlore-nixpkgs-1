@@ -1,76 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.plugwise: format with nixfmt
-Date: Fri, 19 Apr 2024 19:09:38 +0000
-Message-ID: <305368.patch.7423442c1657@nixpkgs.nixlore.dev>
-In-Reply-To: <305368@nixpkgs.nixlore.dev>
-References: <305368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pcsclite, pcsc{-d,tools}: fix cross, {systemd,udev,dbus}Support flags
+Date: Fri, 19 Apr 2024 19:17:41 +0000
+Message-ID: <305260.rc1572822971@nixpkgs.nixlore.dev>
+In-Reply-To: <305260.rc1572441565@nixpkgs.nixlore.dev>
+References: <305260@nixpkgs.nixlore.dev> <305260.rc1572441565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305368/commits/7423442c1657976e2272c52cd680cd1448a3b7c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305260#discussion_r1572822971
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/plugwise/default.nix       | 43 +++++++++----------
- 1 file changed, 21 insertions(+), 22 deletions(-)
+> diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+> @@ -10,13 +10,20 @@
+>  , dbus
+>  , polkit
+>  , systemdLibs
+> +, dbusSupport ? stdenv.isLinux
+> +, systemdSupport ? stdenv.isLinux
+> +, udevSupport ? dbusSupport
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 260329db3f5c..358b81eb4c20 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -1,22 +1,23 @@
-- { lib
--, aiohttp
--, async-timeout
--, buildPythonPackage
--, crcmod
--, defusedxml
--, fetchFromGitHub
--, freezegun
--, jsonpickle
--, munch
--, pyserial
--, pytest-aiohttp
--, pytest-asyncio
--, pytestCheckHook
--, python-dateutil
--, pythonOlder
--, semver
--, setuptools
--, wheel
-+{
-+  lib,
-+  aiohttp,
-+  async-timeout,
-+  buildPythonPackage,
-+  crcmod,
-+  defusedxml,
-+  fetchFromGitHub,
-+  freezegun,
-+  jsonpickle,
-+  munch,
-+  pyserial,
-+  pytest-aiohttp,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pythonOlder,
-+  semver,
-+  setuptools,
-+  wheel,
- }:
- 
- buildPythonPackage rec {
-@@ -64,9 +65,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [
--    "plugwise"
--  ];
-+  pythonImportsCheck = [ "plugwise" ];
- 
-   __darwinAllowLocalNetworking = true;
- 
+For systemd, yes. For dbus, see above.

@@ -1,26 +1,26 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/61] lxqt.lxqt-runner: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:56 +0000
-Message-ID: <305405.patch.fb41784b60f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/61] lxqt.lxqt-session: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:57 +0000
+Message-ID: <305405.patch.4a1973d0a46e@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/fb41784b60f93dbbc1cae551ab3f7229dfdce945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/4a1973d0a46ee7cb1791f0fcb1e6de20365121d4
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-runner/default.nix | 30 ++++++++++++----------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ pkgs/desktops/lxqt/lxqt-session/default.nix | 41 ++++++++++++---------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-runner/default.nix b/pkgs/desktops/lxqt/lxqt-runner/default.nix
-index 465a844c451f..0ea4ab9dce0f 100644
---- a/pkgs/desktops/lxqt/lxqt-runner/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-runner/default.nix
-@@ -1,32 +1,34 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-session/default.nix b/pkgs/desktops/lxqt/lxqt-session/default.nix
+index 421d166734f1..2fe8de9eef54 100644
+--- a/pkgs/desktops/lxqt/lxqt-session/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-session/default.nix
+@@ -1,32 +1,35 @@
  { lib
 -, mkDerivation
 +, stdenv
@@ -31,28 +31,31 @@ index 465a844c451f..0ea4ab9dce0f 100644
 -, qtbase
 -, qttools
 -, qtsvg
+-, qtx11extras
  , kwindowsystem
 +, layer-shell-qt
++, libXdmcp
  , liblxqt
++, libpthreadstubs
  , libqtxdg
+-, qtxdg-tools
 +, lxqt-build-tools
- , lxqt-globalkeys
--, qtx11extras
- , menu-cache
- , muparser
- , pcre
 +, pkg-config
+ , procps
+-, xorg
 +, qtbase
 +, qtsvg
 +, qttools
 +, qtwayland
++, qtxdg-tools
 +, wrapQtAppsHook
+ , xdg-user-dirs
  , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-runner";
+   pname = "lxqt-session";
 -  version = "1.4.0";
 +  version = "2.0.0";
  
@@ -60,12 +63,12 @@ index 465a844c451f..0ea4ab9dce0f 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-NGytLQ2D5t1UdMGZoeHxHaXPwbRFDx+11ocjImXqZBU=";
-+    hash = "sha256-r9rz6rJX60+1/+Wd5APobyZRioXzD1xveFIMToTvpXQ=";
+-    hash = "sha256-kVDPJPYBwK7aXCIWGClwfM9J3067U8lPVWt0jFfqooY=";
++    hash = "sha256-IgpGtIVTcSs0O3jEniIuyIAyKBSkwN/jpGL6yZg3AVo=";
    };
  
    nativeBuildInputs = [
-@@ -34,19 +36,21 @@ mkDerivation rec {
+@@ -34,19 +37,21 @@ mkDerivation rec {
      pkg-config
      lxqt-build-tools
      qttools
@@ -78,15 +81,18 @@ index 465a844c451f..0ea4ab9dce0f 100644
 -    qtx11extras
      kwindowsystem
 +    layer-shell-qt
++    libXdmcp
      liblxqt
++    libpthreadstubs
      libqtxdg
-     lxqt-globalkeys
-     menu-cache
-     muparser
-     pcre
+-    qtxdg-tools
+     procps
+-    xorg.libpthreadstubs
+-    xorg.libXdmcp
 +    qtbase
 +    qtsvg
 +    qtwayland
++    qtxdg-tools
+     xdg-user-dirs
    ];
  
-   passthru.updateScript = gitUpdater { };

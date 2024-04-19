@@ -1,89 +1,55 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/61] lxqt.liblxqt: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:40 +0000
-Message-ID: <305405.patch.16ed7fbfddc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/61] lxqt.libsysstat: 0.4.6 -> 1.0.0
+Date: Fri, 19 Apr 2024 22:19:41 +0000
+Message-ID: <305405.patch.2e84b79bcea2@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/16ed7fbfddc9f783bc86996556e0547aa9558cc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/2e84b79bcea292fab9d742881126a0a3d296a88d
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/liblxqt/default.nix | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/desktops/lxqt/libsysstat/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/liblxqt/default.nix b/pkgs/desktops/lxqt/liblxqt/default.nix
-index 8a5316d73f53..430c33c03605 100644
---- a/pkgs/desktops/lxqt/liblxqt/default.nix
-+++ b/pkgs/desktops/lxqt/liblxqt/default.nix
-@@ -1,42 +1,42 @@
- { lib
+diff --git a/pkgs/desktops/lxqt/libsysstat/default.nix b/pkgs/desktops/lxqt/libsysstat/default.nix
+index 5e3514310c3d..6f809629eaaa 100644
+--- a/pkgs/desktops/lxqt/libsysstat/default.nix
++++ b/pkgs/desktops/lxqt/libsysstat/default.nix
+@@ -1,27 +1,28 @@
+ { stdenv
+ , lib
 -, mkDerivation
-+, stdenv
  , fetchFromGitHub
  , cmake
-+, gitUpdater
-+, kwindowsystem
-+, libXScrnSaver
-+, libqtxdg
+ , qtbase
  , lxqt-build-tools
--, qtx11extras
--, qttools
-+, polkit-qt-1
- , qtsvg
--, libqtxdg
--, polkit-qt
--, kwindowsystem
--, xorg
--, gitUpdater
-+, qttools
 +, wrapQtAppsHook
+ , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "liblxqt";
--  version = "1.4.0";
-+  version = "2.0.0";
+   pname = "libsysstat";
+-  version = "0.4.6";
++  version = "1.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-daD4okYc4J2nRrO6423W0IUK9173zcepCvvMtx7Vho4=";
-+    hash = "sha256-ClAmREsPBb7i7T2aGgf0h3rk1ohUvWQvmSnrlprHzds=";
+-    hash = "sha256-dk3I+bkU2ztqIe33rTYneSUd8VFzrElTqVrjHQhAWXw=";
++    hash = "sha256-2rdhw67TPvy/QmyzbtStgiIuIgZ7ZSt07xjCvOywKF4=";
    };
  
    nativeBuildInputs = [
      cmake
      lxqt-build-tools
-     qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    qtx11extras
--    qtsvg
--    polkit-qt
-     kwindowsystem
-+    libXScrnSaver
-     libqtxdg
--    xorg.libXScrnSaver
-+    polkit-qt-1
-+    qtsvg
-   ];
- 
-   # convert name of wrapped binary, e.g. .lxqt-whatever-wrapped to the original name, e.g. lxqt-whatever so binaries can find their resources
-@@ -45,7 +45,7 @@ mkDerivation rec {
-   postPatch = ''
-     # https://github.com/NixOS/nixpkgs/issues/119766
-     substituteInPlace lxqtbacklight/linux_backend/driver/libbacklight_backend.c \
--      --replace "pkexec lxqt-backlight_backend" "pkexec $out/bin/lxqt-backlight_backend"
-+      --replace-fail "pkexec lxqt-backlight_backend" "pkexec $out/bin/lxqt-backlight_backend"
- 
-     sed -i "s|\''${POLKITQT-1_POLICY_FILES_INSTALL_DIR}|''${out}/share/polkit-1/actions|" CMakeLists.txt
-   '';

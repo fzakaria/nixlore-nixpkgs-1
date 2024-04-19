@@ -1,28 +1,38 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix cross: appstream, wlroots, wlogout
-Date: Fri, 19 Apr 2024 10:49:09 +0000
-Message-ID: <305241.rc1572188978@nixpkgs.nixlore.dev>
-In-Reply-To: <305241.rc1572060288@nixpkgs.nixlore.dev>
-References: <305241@nixpkgs.nixlore.dev> <305241.rc1572060288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kitty_0.34.0_=E2=86=92_0.34.1?=
+Date: Fri, 19 Apr 2024 10:50:56 +0000
+Message-ID: <305282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241#discussion_r1572188978
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305282
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wl/wlogout/package.nix b/pkgs/by-name/wl/wlogout/package.nix
-> @@ -64,6 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    # aarch64-unknown-linux-gnu-gcc ... -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Werror -std=c11 -Wno-unused-parameter -Wno-unused-result -Wno-missing-braces -MD -MQ wlogout.p/main.c.o -MF wlogout.p/main.c.o.d -o wlogout.p/main.c.o -c ../main.c
-> +    # ../main.c: In function 'set_fullscreen':
-> +    # ../main.c:499:17: error: unused variable 'mon' [-Werror=unused-variable]
-> +    # 499 |     GdkMonitor *mon = gdk_display_get_monitor(gdk_display_get_default(), monitor);
-> +    #     |                 ^~~
-> +    # cc1: all warnings being treated as errors
-> +    substituteInPlace meson.build \
-> +      --replace-warn "werror=true" "werror=false"
+- Package name: **kitty**
+- Latest released version: **0.34.1**
+  - [kovidgoyal/kitty v0.34.1 GitHub release](https://github.com/kovidgoyal/kitty/releases/tag/v0.34.1)
+  - [Changelog](https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes)
 
-This is not a cross-compilation issue：
-https://github.com/ArtsyMacaw/wlogout/issues/49
+- Current version on the unstable channel: 0.34.0
+- Current version on the stable/release channel: 0.31.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@tex @rvolosatovs @Luflosi @adamcstephens @kashw2
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305282

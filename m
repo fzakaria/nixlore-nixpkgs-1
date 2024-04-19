@@ -1,50 +1,111 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lms: init at 3.51.1
-Date: Fri, 19 Apr 2024 13:31:59 +0000
-Message-ID: <305308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lms: init at 3.51.1
+Date: Fri, 19 Apr 2024 13:32:00 +0000
+Message-ID: <305308.patch.3e72972a25dc@nixpkgs.nixlore.dev>
+In-Reply-To: <305308@nixpkgs.nixlore.dev>
+References: <305308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305308/commits/3e72972a25dcbb99891841e8bb12a5fb6151916e
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This supersedes https://github.com/NixOS/nixpkgs/pull/147408
-I've packaged the core functionality of it. There are a few places that I think I didn't do it correctly. I marked them with `FIXME`. When they're taken care of, I'll add the config options and the service for it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (It should support arm64 but I don't have nix setup on my arm system yet)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lms/package.nix | 86 +++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/lm/lms/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305308
-base-commit: 097de5af21721e8e36a2e0d015dc3a5917de3fa0
+diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
+new file mode 100644
+index 000000000000..778414a5db32
+--- /dev/null
++++ b/pkgs/by-name/lm/lms/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  cmake,
++  pkg-config,
++  gtest,
++  boost,
++  wt,
++  taglib,
++  libconfig,
++  libarchive,
++  graphicsmagick,
++  ffmpeg,
++  zlib,
++  libSM,
++  libICE,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lms";
++  version = "3.51.1";
++  src = fetchFromGitHub {
++    owner = "epoupon";
++    repo = "lms";
++    rev = "v${version}";
++    hash = "sha256-5lEbrB218EVVHIzo1efvQYybut2OpfDKpLlRs0brhXg=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeWrapper
++  ];
++  buildInputs = [
++    gtest
++    boost
++    wt
++    taglib
++    libconfig
++    libarchive
++    graphicsmagick
++    ffmpeg
++    zlib
++    libSM
++    libICE
++  ];
++
++  postPatch = ''
++    substituteInPlace src/lms/main.cpp --replace-fail "/etc/lms.conf" "$out/share/lms/lms.conf"
++    substituteInPlace src/tools/recommendation/LmsRecommendation.cpp --replace-fail "/etc/lms.conf" "$out/share/lms/lms.conf"
++    substituteInPlace src/tools/db-generator/LmsDbGenerator.cpp --replace-fail "/etc/lms.conf" "$out/share/lms/lms.conf"
++    substituteInPlace src/tools/cover/LmsCover.cpp --replace-fail "/etc/lms.conf" "$out/share/lms/lms.conf"
++  '';
++
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++
++  postInstall = ''
++    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${ffmpeg}/bin/ffmpeg"
++    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/Wt/resources" "${wt}/share/Wt/resources"
++    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/docroot" "$out/share/lms/docroot"
++    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms/approot" "$out/share/lms/approot"
++    substituteInPlace $out/share/lms/default.service --replace-fail "/usr/bin/lms" "$out/bin/lms"
++    install -Dm444 $out/share/lms/default.service -T $out/lib/systemd/system/lmsd.service
++  '';
++
++  preFixup = ''
++    wrapProgram $out/bin/lms \
++      --prefix LD_LIBRARY_PATH : "${lib.strings.makeLibraryPath [libSM libICE]}"
++    wrapProgram $out/bin/lms-metadata \
++      --prefix LD_LIBRARY_PATH : "${lib.strings.makeLibraryPath [libSM libICE]}"
++    wrapProgram $out/bin/lms-recommendation \
++      --prefix LD_LIBRARY_PATH : "${lib.strings.makeLibraryPath [libSM libICE]}"
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/epoupon/lms";
++    description = "Lightweight Music Server - Access your self-hosted music using a web interface";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    mainProgram = "lms";
++    maintainers = with maintainers; [ mksafavi ];
++  };
++}

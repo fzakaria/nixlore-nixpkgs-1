@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Fri, 19 Apr 2024 07:22:58 +0000
-Message-ID: <302136.rc1571944351@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 07:23:36 +0000
+Message-ID: <302136.rc1571944996@nixpkgs.nixlore.dev>
 In-Reply-To: <302136.rc1571933499@nixpkgs.nixlore.dev>
 References: <302136@nixpkgs.nixlore.dev> <302136.rc1571933499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1571944351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1571944996
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    inherit phpPackage;
 
-Excellent, thanks, TIL !
+I think this is something we can improve in the PHP Composer Builder, right ?

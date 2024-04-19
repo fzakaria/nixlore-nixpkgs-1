@@ -1,12 +1,12 @@
 From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/filesender: init
-Date: Fri, 19 Apr 2024 16:53:32 +0000
-Message-ID: <305132.rc1572658214@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 17:04:37 +0000
+Message-ID: <305132.rc1572671783@nixpkgs.nixlore.dev>
 In-Reply-To: <305132.rc1572641751@nixpkgs.nixlore.dev>
 References: <305132@nixpkgs.nixlore.dev> <305132.rc1572641751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132#discussion_r1572658214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132#discussion_r1572671783
 X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    simpleSamlPhp = mkOption {
 
-I think it's better because SimpleSAMLphp wants to be monolithic with target application, so I don't quite understand what other application may require it. PHP world is fun...
+@balsoft And I can't just plug new phpfpm for SimpleSAMLphp instance as I understand. So it's impossible to create separate module, right?

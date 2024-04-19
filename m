@@ -1,19 +1,48 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: fix dotnet executables in darwin sandbox
-Date: Fri, 19 Apr 2024 13:05:51 +0000
-Message-ID: <290684.c2066538712@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 13:14:11 +0000
+Message-ID: <290684.c2066555338@nixpkgs.nixlore.dev>
 In-Reply-To: <290684@nixpkgs.nixlore.dev>
 References: <290684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684#issuecomment-2066538712
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290684#issuecomment-2066555338
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Something I don't understand is: where is e.g. /usr/lib/libicucore.A.dylib coming from? The file doesn't seem to exist, or isn't visible to my user, and shouldn't be mapped into the sandbox. I assume there's some sort of abstraction layer. I've tried playing around with DYLD_SHARED_*, but without much luck.
+@reckenrode Ah, thanks.  So this pretty much breaks the sandbox w.r.t. dylibs, right?
 
-Ever since macOS 11.0, Darwin no longer provides the raw dylibs on disk. They’re stored together in the “dyld shared cache”, which is from where dyld loads system libraries.
+An alternative approach to this would be to make /usr/share/icu available in the sandbox.
 
-The dylibs can be extracted using tools like: https://github.com/keith/dyld-shared-cache-extractor.
+Interestingly, this works:
+
+```
+  sandboxProfile = ''
+    (allow file-read* (subpath "/usr/share/icu"))
+  '';
+```
+
+But it feels wrong to do this when the dylib isn't explicitly allowed in the sandbox.
+
+Also this feels more natural:
+
+```
+  __impureHostDeps = [
+    "/usr/share/icu/icudt74l.dat"
+    "/usr/share/icu/icutzformat.txt"
+  ];
+```
+
+but results in:
+
+```
+error: build of '/nix/store/k5plzczxpxh96vfd3kykmndgmm5blcld-foo.drv' on 'ssh-ng://nix@darwin03.nix-community.org' failed: error: derivation '/nix/store/k5plzczxpxh96vfd3kykmndgmm5blcld-foo.drv' requested impure path '/usr/share/icu/icudt74l.dat', but it was not in allowed-impure-host-deps
+```
+
+due to:
+
+```
+allowed-impure-host-deps = /System/Library /bin/sh /dev /usr/lib
+```

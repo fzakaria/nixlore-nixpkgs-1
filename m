@@ -1,21 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bite: init at 0.2.1
-Date: Fri, 19 Apr 2024 09:38:02 +0000
-Message-ID: <304829.c2066204019@nixpkgs.nixlore.dev>
-In-Reply-To: <304829@nixpkgs.nixlore.dev>
-References: <304829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: Make static linking possible
+Date: Fri, 19 Apr 2024 09:58:45 +0000
+Message-ID: <304772.c2066238357@nixpkgs.nixlore.dev>
+In-Reply-To: <304772@nixpkgs.nixlore.dev>
+References: <304772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304829#issuecomment-2066204019
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304772#issuecomment-2066238357
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pixmaps only appears in all of nixpkgs ~300 times. how do I know when I need to add files here / when would I not need to?
-
-You can also use `$out/share/icons/hicolor/64x64/apps`. See https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html
-
-> should basically all gui apps have a desktop file?
-
-Mostly yes.
+@7c6f434c is there a way to say `nix whats-different`?

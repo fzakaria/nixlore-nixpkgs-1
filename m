@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.datasets: 2.18.0 -> 2.19.0
-Date: Fri, 19 Apr 2024 19:46:24 +0000
-Message-ID: <305382.patch.c44375594c22@nixpkgs.nixlore.dev>
-In-Reply-To: <305382@nixpkgs.nixlore.dev>
-References: <305382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jaraco-test: disable failing tests
+Date: Fri, 19 Apr 2024 19:49:38 +0000
+Message-ID: <305375.c2067193129@nixpkgs.nixlore.dev>
+In-Reply-To: <305375@nixpkgs.nixlore.dev>
+References: <305375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305382/commits/c44375594c225b7470e5768dd2979b4f4927536c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305375#issuecomment-2067193129
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 305375` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 3555387b3ab1..0ff05992b016 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "datasets";
--  version = "2.18.0";
-+  version = "2.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-mLiIE1RYUNUhh8nhG7TBr7XUdWlJzeWDuUNvoBk0eyw=";
-+    hash = "sha256-m3x3/MCezA0WjYKBa2F12emMZdwLKi/9bFBf59A4qs8=";
-   };
- 
-   # remove pyarrow<14.0.1 vulnerability fix
+  27 packages built:
+
+- gnomecast
+- gnomecast.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.cssutils
+- python311Packages.cssutils.dist
+- python311Packages.inlinestyler
+- python311Packages.inlinestyler.dist
+- python311Packages.jaraco-test
+- python311Packages.jaraco-test.dist
+- python311Packages.premailer
+- python311Packages.premailer.dist
+- python311Packages.pycaption
+- python311Packages.pycaption.dist
+- python311Packages.tinycss
+- python311Packages.tinycss.dist
+- python312Packages.cssutils
+- python312Packages.cssutils.dist
+- python312Packages.inlinestyler
+- python312Packages.inlinestyler.dist
+- python312Packages.jaraco-test
+- python312Packages.jaraco-test.dist
+- python312Packages.pycaption
+- python312Packages.pycaption.dist
+- python312Packages.tinycss
+- python312Packages.tinycss.dist

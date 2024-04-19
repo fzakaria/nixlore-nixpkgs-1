@@ -1,39 +1,21 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] appstream: fix cross
-Date: Fri, 19 Apr 2024 06:22:43 +0000
-Message-ID: <305241.patch.11dd670459fb@nixpkgs.nixlore.dev>
-In-Reply-To: <305241@nixpkgs.nixlore.dev>
-References: <305241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.9.0 -> 115.10.1
+Date: Fri, 19 Apr 2024 06:24:01 +0000
+Message-ID: <305162.r2010617641@nixpkgs.nixlore.dev>
+In-Reply-To: <305162@nixpkgs.nixlore.dev>
+References: <305162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241/commits/11dd670459fb21021a05cc01f313b98a710b755e
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305162#pullrequestreview-2010617641
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/appstream/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/appstream/default.nix b/pkgs/development/libraries/appstream/default.nix
-index b2b1e40576ea..a24c85ab2092 100644
---- a/pkgs/development/libraries/appstream/default.nix
-+++ b/pkgs/development/libraries/appstream/default.nix
-@@ -29,6 +29,7 @@
- , pango
- , librsvg
- , systemd
-+, appstream
- , nixosTests
- , testers
- , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-@@ -79,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
-     vala
-     gperf
-   ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    # TODO(Mindavi): Probably should be done for _all_ cross cases?
-+    appstream
-     mesonEmulatorHook
-   ];
- 
+Runs fine for me so far.
+
+The main bunch of release notes is in: https://www.thunderbird.net/en-US/thunderbird/115.10.0/releasenotes/
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

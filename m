@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fork-cleaner: init at 2.3.1
-Date: Fri, 19 Apr 2024 10:12:27 +0000
-Message-ID: <303817.c2066261327@nixpkgs.nixlore.dev>
-In-Reply-To: <303817@nixpkgs.nixlore.dev>
-References: <303817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.s3transfer: 0.10.0 -> 0.10.1
+Date: Fri, 19 Apr 2024 10:29:01 +0000
+Message-ID: <303560.c2066287221@nixpkgs.nixlore.dev>
+In-Reply-To: <303560@nixpkgs.nixlore.dev>
+References: <303560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303817#issuecomment-2066261327
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303560#issuecomment-2066287221
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The format looks a bit weird, is it alejandra or something?
-
-Good catch ill reformat soon.
+Cherry-picked into #305152

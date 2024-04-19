@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.72.0 -> 1.73.0
-Date: Fri, 19 Apr 2024 23:11:02 +0000
-Message-ID: <305176.merged.1713568262@nixpkgs.nixlore.dev>
-In-Reply-To: <305176@nixpkgs.nixlore.dev>
-References: <305176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] symphony: init at 5.7.2 and rPackages.Rsymphony
+Date: Fri, 19 Apr 2024 23:12:10 +0000
+Message-ID: <305301.c2067382417@nixpkgs.nixlore.dev>
+In-Reply-To: <305301@nixpkgs.nixlore.dev>
+References: <305301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305176
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305301#issuecomment-2067382417
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c0ee6f7becc2eb11ab62b14ffc1a9d158649c7.
+Ah I should have looked at your commit first, I mean you needed to add it to Rsymphony not symphony.

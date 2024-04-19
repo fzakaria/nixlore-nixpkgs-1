@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/knot: use module system to combine settings option
-Date: Fri, 19 Apr 2024 19:03:39 +0000
-Message-ID: <305334.c2067136273@nixpkgs.nixlore.dev>
-In-Reply-To: <305334@nixpkgs.nixlore.dev>
-References: <305334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_edge: support pre-releases
+Date: Fri, 19 Apr 2024 19:04:55 +0000
+Message-ID: <305251.c2067138638@nixpkgs.nixlore.dev>
+In-Reply-To: <305251@nixpkgs.nixlore.dev>
+References: <305251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305334#issuecomment-2067136273
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305251#issuecomment-2067138638
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't investigated this, but suggested/explained at https://github.com/NixOS/nixpkgs/pull/81460#discussion_r1434612569
+> It's kinda unfortunate having to rename a package few times...
+
+Agree. I was sort of thinking when `erlang_27` is officially released we could add `erlang_27` and then the java and other overrided versions. It may have been the wrong choice :shrug:

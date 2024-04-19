@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] private-gpt: init at 0.5.0
-Date: Fri, 19 Apr 2024 18:04:58 +0000
-Message-ID: <299738.rc1572733154@nixpkgs.nixlore.dev>
-In-Reply-To: <299738@nixpkgs.nixlore.dev>
-References: <299738@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 18:15:10 +0000
+Message-ID: <299738.rc1572745134@nixpkgs.nixlore.dev>
+In-Reply-To: <299738.rc1572733154@nixpkgs.nixlore.dev>
+References: <299738@nixpkgs.nixlore.dev> <299738.rc1572733154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299738#discussion_r1572733154
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299738#discussion_r1572745134
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PYTHONPATH : "$PYTHONPATH" \
 > +      --add-flags "-m private_gpt"
 
-Do you think upstream would accept a PR wrapping their `uvicorn.run(...)` in:
-
-```
-def main():
-  ...
-
-if __name__ == "__main__":
-  main()
-```
-
-so that you could instead specify `...:main` in pyproject.toml's `scripts`?
-
-It's preferable to avoid setting `PYTHONPATH` when possible
+I don't use python usually and I'm not acquainted with its ecosystem. So the least help is very welcome .

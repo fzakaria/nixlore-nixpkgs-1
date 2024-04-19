@@ -1,40 +1,16 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.llama-index-vector-stores-qdrant: 0.2.0 -> 0.2.1
-Date: Fri, 19 Apr 2024 07:08:37 +0000
-Message-ID: <305248.patch.720e16714e31@nixpkgs.nixlore.dev>
-In-Reply-To: <305248@nixpkgs.nixlore.dev>
-References: <305248@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant component openweathermap fails to set up
+Date: Fri, 19 Apr 2024 07:08:50 +0000
+Message-ID: <305243.c2065895992@nixpkgs.nixlore.dev>
+In-Reply-To: <305243@nixpkgs.nixlore.dev>
+References: <305243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305248/commits/720e16714e31017493cf5d5c36a33ef93ae5e658
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305243#issuecomment-2065895992
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-vector-stores-qdrant/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-index 3b8ccd2a6f3b..46ba1221f383 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-vector-stores-qdrant";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_vector_stores_qdrant";
-     inherit version;
--    hash = "sha256-eYgp2S4KubjyL0bgaL7nRCyFhvTuLU7c7vjw4tJ+9wA=";
-+    hash = "sha256-begHJBxdu+19LIoNgAd3Gnei2TQqpEU3gd6cVrv0zGw=";
-   };
- 
-   build-system = [ poetry-core ];
+There also was an upstream issue that may be related:
+https://github.com/home-assistant/core/issues/105064

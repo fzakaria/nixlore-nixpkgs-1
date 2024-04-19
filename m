@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
-Date: Fri, 19 Apr 2024 05:50:50 +0000
-Message-ID: <304761.c2065809223@nixpkgs.nixlore.dev>
-In-Reply-To: <304761@nixpkgs.nixlore.dev>
-References: <304761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] mdbook-*: Add myself as maintainer
+Date: Fri, 19 Apr 2024 05:52:39 +0000
+Message-ID: <304869.merged.1713505959@nixpkgs.nixlore.dev>
+In-Reply-To: <304869@nixpkgs.nixlore.dev>
+References: <304869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#issuecomment-2065809223
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304869
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bcachefs-tools
+Merged into master as f8022afb8b7a0cb91184ba2a510251af454142db.

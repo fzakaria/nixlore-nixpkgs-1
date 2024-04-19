@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.result: 0.7.0 -> 0.16.1
-Date: Fri, 19 Apr 2024 19:17:48 +0000
-Message-ID: <305153.c2067155673@nixpkgs.nixlore.dev>
-In-Reply-To: <305153@nixpkgs.nixlore.dev>
-References: <305153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] LXQt: update to version 2.0.0
+Date: Fri, 19 Apr 2024 20:07:49 +0000
+Message-ID: <305107.r2012305654@nixpkgs.nixlore.dev>
+In-Reply-To: <305107@nixpkgs.nixlore.dev>
+References: <305107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305153#issuecomment-2067155673
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107#pullrequestreview-2012305654
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3811
+Reviewed-by: wegank <wegank@users.noreply.github.com>

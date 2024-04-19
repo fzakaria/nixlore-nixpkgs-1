@@ -1,57 +1,47 @@
 From: "Pixis" <pixis.pixis6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] digital: refactor desktopItem
-Date: Fri, 19 Apr 2024 00:06:11 +0000
-Message-ID: <305171.patch.bae63851419f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] digital: refactor installPhase
+Date: Fri, 19 Apr 2024 00:06:12 +0000
+Message-ID: <305171.patch.fb26102d2849@nixpkgs.nixlore.dev>
 In-Reply-To: <305171@nixpkgs.nixlore.dev>
 References: <305171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305171/commits/bae63851419fa1b9727fddd298cde2f8c0e1d983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305171/commits/fb26102d28496cb3148bd1844fd2136e0e0f5df2
 X-GitHub-Login: PixisVI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix desktopName
-change name, exec and icon to pname
+copy icons
+run pre and post install hooks (we need postInstall to actually run copyDesktopItems)
 ---
- .../science/electronics/digital/default.nix          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../applications/science/electronics/digital/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/science/electronics/digital/default.nix b/pkgs/applications/science/electronics/digital/default.nix
-index 41deecbb6224..d3e603f93743 100644
+index d3e603f93743..7619e43e8033 100644
 --- a/pkgs/applications/science/electronics/digital/default.nix
 +++ b/pkgs/applications/science/electronics/digital/default.nix
-@@ -3,17 +3,18 @@
- }:
+@@ -44,6 +44,8 @@ maven.buildMavenPackage rec {
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
  
- let
-+  pname = "digital";
-   pkgDescription = "A digital logic designer and circuit simulator.";
-   version = "0.30";
-   buildDate = "2023-02-03T08:00:56+01:00"; # v0.30 commit date
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     mkdir -p $out/share/java
  
-   desktopItem = makeDesktopItem {
-     type = "Application";
--    name = "Digital";
--    desktopName = pkgDescription;
-+    name = pname;
-+    desktopName = "Digital";
-     comment = "Easy-to-use digital logic designer and circuit simulator";
--    exec = "digital";
--    icon = "digital";
-+    exec = pname;
-+    icon = pname;
-     categories = [ "Education" "Electronics" ];
-     mimeTypes = [ "text/x-digital" ];
-     terminal = false;
-@@ -28,8 +29,7 @@ let
-   mvnParameters = "-Pno-git-rev -Dgit.commit.id.describe=${version} -Dproject.build.outputTimestamp=${buildDate} -DbuildTimestamp=${buildDate}";
- in
- maven.buildMavenPackage rec {
--  pname = "digital";
--  inherit version jre;
-+  inherit pname version jre;
+@@ -53,6 +55,13 @@ maven.buildMavenPackage rec {
+     makeWrapper ${jre}/bin/java $out/bin/${pname} \
+       --add-flags "-classpath $out/share/java/${pname}-${version}.jar:''${classpath#:}" \
+       --add-flags "-jar $out/share/java/Digital.jar"
++
++    install -Dm644 src/main/svg/icon.svg $out/share/icons/hicolor/scalable/apps/${pname}.svg
++    for size in 16 32 48 64 128; do
++      install -Dm644 src/main/resources/icons/icon"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++    done
++
++    runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "hneemann";
+   desktopItems = [ desktopItem ];

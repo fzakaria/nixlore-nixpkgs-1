@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "willswats" <willswats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Fri, 19 Apr 2024 03:44:53 +0000
-Message-ID: <271071.c2065694331@nixpkgs.nixlore.dev>
-In-Reply-To: <271071@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev>
+Subject: Re: 32-bit Source games do not launch properly
+Date: Fri, 19 Apr 2024 14:44:51 +0000
+Message-ID: <271483.c2066734563@nixpkgs.nixlore.dev>
+In-Reply-To: <271483@nixpkgs.nixlore.dev>
+References: <271483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-2065694331
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-2066734563
+X-GitHub-Login: willswats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually have time for timely reviews now too.
+It's now fixed for TF2 due to the 64-bit update, but it's still broken with Counter-Strike: Source, and probably others.

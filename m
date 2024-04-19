@@ -1,27 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-tasks: init at 0-unstable-2024-04-30
-Date: Fri, 19 Apr 2024 09:07:10 +0000
-Message-ID: <305008.rc1572070377@nixpkgs.nixlore.dev>
-In-Reply-To: <305008.rc1571003016@nixpkgs.nixlore.dev>
-References: <305008@nixpkgs.nixlore.dev> <305008.rc1571003016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
+Date: Fri, 19 Apr 2024 09:08:56 +0000
+Message-ID: <305004.c2066155280@nixpkgs.nixlore.dev>
+In-Reply-To: <305004@nixpkgs.nixlore.dev>
+References: <305004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305008#discussion_r1572070377
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2066155280
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-tasks/package.nix b/pkgs/by-name/co/cosmic-tasks/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +, stdenv
-> +, darwin
-> +, wayland
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cosmic-tasks";
-> +  version = "unstable-2024-04-11";
+I don't understand what are you trying to say
 
-Done
+```
+$ cat configuration.nix
+{
+  config,
+  ...
+}:
+{
+  boot.isContainer = true;
+
+  programs.nh = {
+    enable = true;
+    flake = /etc/nixos;
+  };
+}
+$ git add configuration.nix
+$ git checkout nh-fix-flake-type
+$ nix build -I nixos-config=configuration.nix -I nixpkgs=. -f ./nixos config.system.build.toplevel
+$ grep FLAKE result/etc/set-environment
+export FLAKE="/etc/nixos"
+$ git checkout upstream/nixos-unstable
+$ nix build -I nixos-config=configuration.nix -I nixpkgs=. -f ./nixos config.system.build.toplevel
+$ grep FLAKE result/etc/set-environment
+export FLAKE="/nix/store/92iarj2qa7kfalx247sqa333i995zycr-nixos"
+```

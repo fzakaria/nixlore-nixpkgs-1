@@ -1,69 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.accuweather: 2.1.1 -> 3.0.0
-Date: Fri, 19 Apr 2024 07:37:00 +0000
-Message-ID: <305255.patch.656eeaf39c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.accuweather: format with nixfmt
+Date: Fri, 19 Apr 2024 07:37:01 +0000
+Message-ID: <305255.patch.ae9a721adad4@nixpkgs.nixlore.dev>
 In-Reply-To: <305255@nixpkgs.nixlore.dev>
 References: <305255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305255/commits/656eeaf39c31ebfabfbedb775e6c403803949e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305255/commits/ae9a721adad459a63bec2eadce83e4046c1f8dd0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/accuweather/compare/refs/tags/2.1.1...3.0.0
-
-Changelog: https://github.com/bieniu/accuweather/releases/tag/3.0.0
 ---
- .../python-modules/accuweather/default.nix    | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ .../python-modules/accuweather/default.nix    | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
-index 6069d06d9984..25249504a54f 100644
+index 25249504a54f..e27c61766556 100644
 --- a/pkgs/development/python-modules/accuweather/default.nix
 +++ b/pkgs/development/python-modules/accuweather/default.nix
-@@ -8,23 +8,29 @@
- , pytest-error-for-skips
- , pytestCheckHook
- , pythonOlder
-+, setuptools
-+, syrupy
+@@ -1,15 +1,16 @@
+-{ lib
+-, aiohttp
+-, aioresponses
+-, buildPythonPackage
+-, fetchFromGitHub
+-, orjson
+-, pytest-asyncio
+-, pytest-error-for-skips
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools
+-, syrupy
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  orjson,
++  pytest-asyncio,
++  pytest-error-for-skips,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  syrupy,
  }:
  
  buildPythonPackage rec {
-   pname = "accuweather";
--  version = "2.1.1";
--  format = "setuptools";
-+  version = "3.0.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
--    repo = pname;
-+    repo = "accuweather";
-     rev = "refs/tags/${version}";
--    hash = "sha256-hbmeQnxVhBbXKHNdeXzAwRnMKBNvKsdfHg8MzALinhc=";
-+    hash = "sha256-hnKwK0I8C8Xh7yn4yk2DqowqgyZYDB22IEllm5MeIGo=";
+@@ -26,9 +27,7 @@ buildPythonPackage rec {
+     hash = "sha256-hnKwK0I8C8Xh7yn4yk2DqowqgyZYDB22IEllm5MeIGo=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
      aiohttp
-     orjson
-   ];
-@@ -34,6 +40,7 @@ buildPythonPackage rec {
-     pytest-asyncio
-     pytest-error-for-skips
-     pytestCheckHook
-+    syrupy
+@@ -43,9 +42,7 @@ buildPythonPackage rec {
+     syrupy
    ];
  
-   pythonImportsCheck = [
+-  pythonImportsCheck = [
+-    "accuweather"
+-  ];
++  pythonImportsCheck = [ "accuweather" ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for getting weather data from AccuWeather servers";

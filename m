@@ -1,53 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mjc" <mjc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osv-scanner: refactor
-Date: Fri, 19 Apr 2024 03:22:30 +0000
-Message-ID: <305217.patch.1e4297075a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <305217@nixpkgs.nixlore.dev>
-References: <305217@nixpkgs.nixlore.dev>
+Subject: Package request: ab-av1
+Date: Fri, 19 Apr 2024 03:25:14 +0000
+Message-ID: <305218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305217/commits/1e4297075a9ce9733536e99683346c331b8631da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305218
+X-GitHub-Login: mjc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/osv-scanner/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/security/osv-scanner/default.nix b/pkgs/tools/security/osv-scanner/default.nix
-index 00cc0dacc6ba..70393cb9aad8 100644
---- a/pkgs/tools/security/osv-scanner/default.nix
-+++ b/pkgs/tools/security/osv-scanner/default.nix
-@@ -4,14 +4,15 @@
- , testers
- , osv-scanner
- }:
-+
- buildGoModule rec {
-   pname = "osv-scanner";
-   version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "google";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "osv-scanner";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-UE6iCvv/ByODZX+FoLvIw+EeyISWFkHb4xK5L33w1hU=";
-   };
- 
-@@ -24,9 +25,9 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/google/osv-scanner/internal/version.OSVVersion=${version}"
--    "-X main.commit=n/a"
--    "-X main.date=1970-01-01T00:00:00Z"
-+    "-X=github.com/google/osv-scanner/internal/version.OSVVersion=${version}"
-+    "-X=main.commit=n/a"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-   ];
- 
-   # Tests require network connectivity to query https://api.osv.dev.
+ab-av1 is a VMAF-based reencoding frontend for ffmpeg, primarily for av1 but works well with x265 and other encoders.
+
+It is a rust project and requires ffmpeg newer than git-2022-02-24 with libsvtav1, libvmaf, libopus enabled.
+
+**Metadata**
+
+* homepage URL: https://github.com/alexheretic/ab-av1
+* source URL: https://github.com/alexheretic/ab-av1/archive/refs/tags/v0.7.14.tar.gz
+* license: MIT
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305218

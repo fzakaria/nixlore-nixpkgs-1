@@ -1,49 +1,95 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig_0_12: init
-Date: Fri, 19 Apr 2024 21:11:07 +0000
-Message-ID: <305395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig_0_12: init
+Date: Fri, 19 Apr 2024 21:11:08 +0000
+Message-ID: <305395.patch.3b5257d01b15@nixpkgs.nixlore.dev>
+In-Reply-To: <305395@nixpkgs.nixlore.dev>
+References: <305395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305395/commits/3b5257d01b155496e77aeec29a4a538b0b41513d
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Zig 0.12 just dropped, let's package it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/zig/0.12.nix    | 37 ++++++++++++++++++++++
+ pkgs/development/compilers/zig/generic.nix |  5 ++-
+ pkgs/top-level/all-packages.nix            |  4 +++
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/zig/0.12.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305395
-base-commit: 6b2b7cdf62f4b6bab85d4be61b75bffe9f13b4aa
+diff --git a/pkgs/development/compilers/zig/0.12.nix b/pkgs/development/compilers/zig/0.12.nix
+new file mode 100644
+index 000000000000..e234b600bc22
+--- /dev/null
++++ b/pkgs/development/compilers/zig/0.12.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, llvmPackages
++, libxml2
++, zlib
++, coreutils
++, callPackage
++}@args:
++
++import ./generic.nix args {
++  version = "0.12.0";
++
++  hash = "sha256-RNZiUZtaKXoab5kFrDij6YCAospeVvlLWheTc3FGMks=";
++
++  outputs = [ "out" "doc" ];
++
++  cmakeFlags = [
++    # file RPATH_CHANGE could not write new RPATH
++    (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
++
++    # always link against static build of LLVM
++    (lib.cmakeBool "ZIG_STATIC_LLVM" true)
++
++    # ensure determinism in the compiler build
++    (lib.cmakeFeature "ZIG_TARGET_MCPU" "baseline")
++  ];
++
++  postBuild = ''
++    stage3/bin/zig run ../tools/docgen.zig -- ../doc/langref.html.in langref.html --zig $PWD/stage3/bin/zig
++  '';
++
++  postInstall = ''
++    install -Dm444 langref.html -t $doc/share/doc/zig-$version/html
++  '';
++}
+diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+index 220f3240f285..f3c725e1e5ce 100644
+--- a/pkgs/development/compilers/zig/generic.nix
++++ b/pkgs/development/compilers/zig/generic.nix
+@@ -40,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # Zig's build looks at /usr/bin/env to find dynamic linking info. This doesn't
+   # work in Nix's sandbox. Use env from our coreutils instead.
+-  postPatch = ''
++  postPatch = if lib.versionAtLeast args.version "0.12" then ''
++    substituteInPlace lib/std/zig/system.zig \
++      --replace "/usr/bin/env" "${coreutils}/bin/env"
++  '' else ''
+     substituteInPlace lib/std/zig/system/NativeTargetInfo.zig \
+       --replace "/usr/bin/env" "${coreutils}/bin/env"
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94c838340597..b0ec7eb9df84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25239,6 +25239,10 @@ with pkgs;
+   zig_0_11 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.11.nix {
+     llvmPackages = llvmPackages_16;
+   };
++  # requires a newer Apple SDK
++  zig_0_12 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.12.nix {
++    llvmPackages = llvmPackages_17;
++  };
+   zig = zig_0_11;
+ 
+   zig-shell-completions = callPackage ../development/compilers/zig/shell-completions.nix { };

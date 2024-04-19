@@ -1,21 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ayatana-indicator-sound: init & add to Lomiri
-Date: Fri, 19 Apr 2024 07:47:00 +0000
-Message-ID: <305127.c2065990049@nixpkgs.nixlore.dev>
-In-Reply-To: <305127@nixpkgs.nixlore.dev>
-References: <305127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xmlschema: 3.2.1 -> 3.3.0
+Date: Fri, 19 Apr 2024 08:11:09 +0000
+Message-ID: <305110.r2010810968@nixpkgs.nixlore.dev>
+In-Reply-To: <305110@nixpkgs.nixlore.dev>
+References: <305110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305127#issuecomment-2065990049
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305110#pullrequestreview-2010810968
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixosTests.lomiri
+Approved.
 
-Edit: Second attempt. The indicator-client doesn't have perfect consistency, #303745 would help alot with that by instead using the actual indicator display of the desktop.
+Change looks good to me.
 
-Edit 2: Third attempt, some unrelated issue on ofborg?
-
-Edit 3: Once more, because only aarch64 failed. Thinking the issue was possibly inconsistent element order :confused:.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

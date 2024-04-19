@@ -1,26 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] haskell.compiler.ghc*: cross-compiled ghc [iteration on alex's PR]
-Date: Fri, 19 Apr 2024 21:40:36 +0000
-Message-ID: <305392.c2067315796@nixpkgs.nixlore.dev>
-In-Reply-To: <305392@nixpkgs.nixlore.dev>
-References: <305392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knock: update repo from github to codeberg
+Date: Fri, 19 Apr 2024 21:45:17 +0000
+Message-ID: <305360.c2067319799@nixpkgs.nixlore.dev>
+In-Reply-To: <305360@nixpkgs.nixlore.dev>
+References: <305360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392#issuecomment-2067315796
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305360#issuecomment-2067319799
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but would you mind adding a comment inside the LHS file and/or the meta description to briefly explain what the script is used for?
+> > Perhaps this should be put as a ready to merge?
+> 
+> Done
 
-Yes, I'll do that.
-
-> still references the the build platform's LLVM
-
-Forgot about that, I'll look into that. This is basically the case the old asserts guarded against?
-
-```
-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
-```
+Thanks, now you just need to await :)

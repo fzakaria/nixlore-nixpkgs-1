@@ -1,84 +1,92 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/61] lxqt.lxqt-qtplugin: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:55 +0000
-Message-ID: <305405.patch.93b12befdabd@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/61] lxqt.lxqt-runner: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:56 +0000
+Message-ID: <305405.patch.fb41784b60f9@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/93b12befdabde714b3d6fb2c7020c63af38589d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/fb41784b60f93dbbc1cae551ab3f7229dfdce945
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 23 ++++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/desktops/lxqt/lxqt-runner/default.nix | 30 ++++++++++++----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-index 264575b019d8..a496274c73b3 100644
---- a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-@@ -1,8 +1,9 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-runner/default.nix b/pkgs/desktops/lxqt/lxqt-runner/default.nix
+index 465a844c451f..0ea4ab9dce0f 100644
+--- a/pkgs/desktops/lxqt/lxqt-runner/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-runner/default.nix
+@@ -1,32 +1,34 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, libdbusmenu
-+, libdbusmenu-lxqt
-+, libdbusmenu ? null
- , libfm-qt
+-, pkg-config
+-, lxqt-build-tools
+-, qtbase
+-, qttools
+-, qtsvg
+ , kwindowsystem
++, layer-shell-qt
+ , liblxqt
  , libqtxdg
- , lxqt-build-tools
-@@ -10,38 +11,42 @@
- , qtbase
- , qtsvg
- , qttools
++, lxqt-build-tools
+ , lxqt-globalkeys
 -, qtx11extras
+ , menu-cache
+ , muparser
+ , pcre
++, pkg-config
++, qtbase
++, qtsvg
++, qttools
++, qtwayland
 +, wrapQtAppsHook
-+, version ? "2.0.0"
+ , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-qtplugin";
+   pname = "lxqt-runner";
 -  version = "1.4.0";
-+  inherit version;
++  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-0shNkM1AGAjzMQDGLOIP2DFx6goJGoD0U0Gr+rRRFrk=";
-+    hash = {
-+      "1.4.1" = "sha256-sp/LvQNfodMYQ4kNbBv4PTNfs38XjYLezuxRltZd4kc=";
-+      "2.0.0" = "sha256-o5iD4VzsbN81lwDZJuFj8Ugg1RP752M4unu3J5/h8g8=";
-+    }."${version}";
+-    hash = "sha256-NGytLQ2D5t1UdMGZoeHxHaXPwbRFDx+11ocjImXqZBU=";
++    hash = "sha256-r9rz6rJX60+1/+Wd5APobyZRioXzD1xveFIMToTvpXQ=";
    };
  
    nativeBuildInputs = [
-     cmake
+@@ -34,19 +36,21 @@ mkDerivation rec {
+     pkg-config
      lxqt-build-tools
      qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    libdbusmenu
-+    (if lib.versionAtLeast version "2.0.0" then libdbusmenu-lxqt else libdbusmenu)
-     libfm-qt
-     libqtxdg
-     qtbase
-     qtsvg
+-    qtbase
+-    qtsvg
 -    qtx11extras
+     kwindowsystem
++    layer-shell-qt
+     liblxqt
+     libqtxdg
+     lxqt-globalkeys
+     menu-cache
+     muparser
+     pcre
++    qtbase
++    qtsvg
++    qtwayland
    ];
- 
-   postPatch = ''
-     substituteInPlace src/CMakeLists.txt \
--      --replace "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
-+      --replace-fail "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
-   '';
  
    passthru.updateScript = gitUpdater { };

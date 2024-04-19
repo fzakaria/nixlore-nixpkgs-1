@@ -1,39 +1,63 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/61] klipper: unstable-2024-04-05 -> unstable-2024-04-15 (#305246)
-Date: Fri, 19 Apr 2024 22:19:30 +0000
-Message-ID: <305405.patch.2cd7926538c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/61] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Fri, 19 Apr 2024 22:19:31 +0000
+Message-ID: <305405.patch.84164590f69e@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/2cd7926538c87b7a18114eef3c3166c1fc3cdb1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/84164590f69e5a4aa3fa5f767f89415e0f1292c6
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fixed checkPhase.
 ---
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/text/mdbook-cmdrun/default.nix | 26 ++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 3614e49e75bc..1bc2afb4f840 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
+index 3d797479c50e..8945a7cbd83b 100644
+--- a/pkgs/tools/text/mdbook-cmdrun/default.nix
++++ b/pkgs/tools/text/mdbook-cmdrun/default.nix
+@@ -1,21 +1,31 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib
++, mdbook
++, nodePackages
++, python3
++, util-linux
++, rustPlatform
++, fetchFromGitHub
++}:
  
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "unstable-2024-04-05";
-+  version = "unstable-2024-04-15";
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-cmdrun";
+-  version = "unstable-2023-01-10";
++  version = "0.6.0-unstable-2024-04-15";
  
    src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "01c7befacb5b71643130433f2afb3f22ece68d71";
--    sha256 = "sha256-zFGFhO5EYyJ0qwQN+NOaKDlEu2LIbc9JAJVxFbMDJOU=";
-+    rev = "2425a74638baa87efef3ca02253804d126101c8a";
-+    sha256 = "sha256-ZGsMv4+Nv2G2bHRI5Vm1Uj+Uj6zee4oAVDMLrVrwurU=";
+     owner = "FauconFan";
+     repo = pname;
+-    rev = "3f6d243cd9de5659f166a5642eb46b2a6d8384e7";
+-    hash = "sha256-JuKMAb3vwGTju9U1vaS9I39gObTz0JQQV4uol9SmsfM=";
++    rev = "d1fef67f100563c2a433b1f5dd5a71810db6b90d";
++    hash = "sha256-Q2h64XCyDxLmmCNC3wTw81pBotaMEUjY5y0Oq6q20cQ=";
    };
  
-   sourceRoot = "${src.name}/klippy";
+-  # Tests are outdated currently, application works fine
+-  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
+-  doCheck = false;
++  nativeCheckInputs = [
++    mdbook # used by tests/book.rs
++    nodePackages.nodejs # used by tests/regression/inline_call/input.md
++    python3 # used by tests/regression/py_*
++    util-linux # used by tests/regression/shell/input.md
++  ];
+ 
+-  cargoHash = "sha256-h3xCnx6byToZx83uWNLz05F3VIDR0D1NVtSOKPuYeG4=";
++  cargoHash = "sha256-gT3DyQRJWn1HuR6fXeqk8aUPb+jmC+V1McdDN2JGXuI=";
+ 
+   meta = with lib; {
+     description = "mdbook preprocessor to run arbitrary commands";

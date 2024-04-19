@@ -1,107 +1,19 @@
-From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.blackfire: init at 1.20.26
-Date: Fri, 19 Apr 2024 14:42:39 +0000
-Message-ID: <305323.patch.9db2f4f7c8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <305323@nixpkgs.nixlore.dev>
-References: <305323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.1.24 -> 0.1.34
+Date: Fri, 19 Apr 2024 14:48:21 +0000
+Message-ID: <305322.c2066740766@nixpkgs.nixlore.dev>
+In-Reply-To: <305322@nixpkgs.nixlore.dev>
+References: <305322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305323/commits/9db2f4f7c8bbcfeec1440fd3b4310c216d239924
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305322#issuecomment-2066740766
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/blackfire/default.nix      | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/blackfire/default.nix
+Result of `nixpkgs-review pr 305322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/blackfire/default.nix b/pkgs/development/python-modules/blackfire/default.nix
-new file mode 100644
-index 000000000000..ca762ae9f9bc
---- /dev/null
-+++ b/pkgs/development/python-modules/blackfire/default.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  python,
-+  fetchPypi,
-+}:
-+
-+let
-+  format = "wheel";
-+  pyShortVersion = "cp" + builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-+  platforms = rec {
-+    aarch64-darwin = "macosx_11_0_arm64";
-+    aarch64-linux = "manylinux2014_aarch64";
-+    x86_64-darwin = "macosx_11_0_x86_64";
-+    x86_64-linux = "manylinux2014_x86_64";
-+  };
-+  platform = platforms.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-+  hashes = rec {
-+    cp310-aarch64-darwin = "sha256-9kjQCcxp2S9dnTpss8Jj2WJ0aGehB67Y16yoMvczuXw=";
-+    cp310-aarch64-linux = "sha256-yTSIpwCyIled1/i4U0xSHWXWH3QGJH8QFpaj6d8C6+w=";
-+    cp310-x86_64-darwin = "sha256-i/Omx4khnPyYuhkddbjLFG7/tvRSCyDX68V+lE66RkM=";
-+    cp310-x86_64-linux = "sha256-L3QjijpgI0WizvxZ8cJK38drj7GzfZOTWbpJJqb5gWM=";
-+    cp311-aarch64-darwin = "sha256-3vjoI1l7IYU8j4IzxeWqtcT8D3ygYKCrOSKndruK8DE=";
-+    cp311-aarch64-linux = "sha256-lQIUNeSkORHHDPN8PUy7w/j5WUFtuHX/dANRFgiZTBg=";
-+    cp311-x86_64-darwin = "sha256-KrhoSHU6t+ML/GyYYB8osKbkf1VAA2ZnMsBqGqdU5Xs=";
-+    cp311-x86_64-linux = "sha256-fMTu3rPr/KqWXs1p4SDPJNqaAorhlL4FT61QmuPmh/A=";
-+    cp312-aarch64-darwin = "sha256-8TFUrrjdjupPpwGwoB4Ql4D3vzECRE0fZu8fzdvNDfc=";
-+    cp312-aarch64-linux = "sha256-mGCW2DuX78fsF+yHpOlFrb8Ba4+blaoxJyGFpHKFj0g=";
-+    cp312-x86_64-darwin = "sha256-j+rtdZciC5pZA+ususoB40boy6eTQU59Vc5v7cVW1dU=";
-+    cp312-x86_64-linux = "sha256-BojYfDIDbuduitMQU15+YcG2NmfxztZAfQrT5LaI+Ng=";
-+    cp313-aarch64-darwin = "sha256-8TFUrrjdjupPpwGwoB4Ql4D3vzECRE0fZu8fzdvNDfc=";
-+    cp313-aarch64-linux = "sha256-mGCW2DuX78fsF+yHpOlFrb8Ba4+blaoxJyGFpHKFj0g=";
-+    cp313-x86_64-darwin = "sha256-j+rtdZciC5pZA+ususoB40boy6eTQU59Vc5v7cVW1dU=";
-+    cp313-x86_64-linux = "sha256-BojYfDIDbuduitMQU15+YcG2NmfxztZAfQrT5LaI+Ng=";
-+  };
-+  hash =
-+    hashes."${pyShortVersion}-${stdenv.system}"
-+      or (throw "Unsupported Python version: ${python.pythonVersion}");
-+in
-+buildPythonPackage rec {
-+  pname = "blackfire";
-+  version = "1.20.26";
-+  inherit format;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    python = pyShortVersion;
-+    abi = pyShortVersion;
-+    dist = pyShortVersion;
-+    inherit format platform hash;
-+  };
-+
-+  pythonImportsCheck = [
-+    "blackfire"
-+  ];
-+
-+  meta = {
-+    description = "Blackfire Python SDK";
-+    homepage = "https://github.com/blackfireio/python-sdk";
-+    license = with lib.licenses; [
-+      mit
-+      unfree
-+    ];
-+    platforms = builtins.attrNames platforms;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e9e11f6e6a8..20c6d36776d3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1880,6 +1880,8 @@ self: super: with self; {
- 
-   blacken-docs = callPackage ../development/python-modules/blacken-docs { };
- 
-+  blackfire = callPackage ../development/python-modules/blackfire { };
-+
-   blackjax = callPackage ../development/python-modules/blackjax { };
- 
-   blackrenderer = callPackage ../development/python-modules/blackrenderer { };
+  1 package built:
+
+- uv

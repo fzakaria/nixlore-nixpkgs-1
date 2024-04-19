@@ -1,65 +1,61 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/61] lxqt.lxqt-powermanagement: 1.4.0 -> 2.0.0
-Date: Fri, 19 Apr 2024 22:19:54 +0000
-Message-ID: <305405.patch.4c8fe584bc20@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/61] lxqt.lxqt-qtplugin: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:55 +0000
+Message-ID: <305405.patch.93b12befdabd@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/4c8fe584bc20cd5351b7f7128f34781e79fad19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/93b12befdabde714b3d6fb2c7020c63af38589d6
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/lxqt-powermanagement/default.nix     | 34 ++++++++++---------
- 1 file changed, 18 insertions(+), 16 deletions(-)
+ pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 23 ++++++++++++--------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix b/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix
-index 1823e7fb5d0d..f9fae3718f6f 100644
---- a/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix
-@@ -1,48 +1,50 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+index 264575b019d8..a496274c73b3 100644
+--- a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+@@ -1,8 +1,9 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, lxqt-build-tools
--, qtbase
--, qttools
--, qtx11extras
--, qtsvg
--, kwindowsystem
--, solid
- , kidletime
-+, kwindowsystem
- , liblxqt
+-, libdbusmenu
++, libdbusmenu-lxqt
++, libdbusmenu ? null
+ , libfm-qt
  , libqtxdg
-+, lxqt-build-tools
- , lxqt-globalkeys
-+, qtbase
-+, qtsvg
-+, qttools
-+, qtwayland
-+, solid
+ , lxqt-build-tools
+@@ -10,38 +11,42 @@
+ , qtbase
+ , qtsvg
+ , qttools
+-, qtx11extras
 +, wrapQtAppsHook
- , gitUpdater
++, version ? "2.0.0"
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-powermanagement";
+   pname = "lxqt-qtplugin";
 -  version = "1.4.0";
-+  version = "2.0.0";
++  inherit version;
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-1koP+ElW5e85TJqToaErnGkTn3uRHk45bDDrXG6Oy68=";
-+    hash = "sha256-wtqVUXYQWIPhvHj7Ig9qR6sglCRQzcxG192DM3xq/mA=";
+-    hash = "sha256-0shNkM1AGAjzMQDGLOIP2DFx6goJGoD0U0Gr+rRRFrk=";
++    hash = {
++      "1.4.1" = "sha256-sp/LvQNfodMYQ4kNbBv4PTNfs38XjYLezuxRltZd4kc=";
++      "2.0.0" = "sha256-o5iD4VzsbN81lwDZJuFj8Ugg1RP752M4unu3J5/h8g8=";
++    }."${version}";
    };
  
    nativeBuildInputs = [
@@ -70,20 +66,19 @@ index 1823e7fb5d0d..f9fae3718f6f 100644
    ];
  
    buildInputs = [
--    qtbase
--    qtx11extras
--    qtsvg
--    kwindowsystem
--    solid
-     kidletime
-+    kwindowsystem
-     liblxqt
+-    libdbusmenu
++    (if lib.versionAtLeast version "2.0.0" then libdbusmenu-lxqt else libdbusmenu)
+     libfm-qt
      libqtxdg
-     lxqt-globalkeys
-+    qtbase
-+    qtsvg
-+    qtwayland
-+    solid
+     qtbase
+     qtsvg
+-    qtx11extras
    ];
+ 
+   postPatch = ''
+     substituteInPlace src/CMakeLists.txt \
+-      --replace "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
++      --replace-fail "DESTINATION \"\''${QT_PLUGINS_DIR}" "DESTINATION \"$qtPluginPrefix"
+   '';
  
    passthru.updateScript = gitUpdater { };

@@ -1,15 +1,53 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homeassistant openweathermap: add required module setuptools
-Date: Fri, 19 Apr 2024 07:30:51 +0000
-Message-ID: <305244.closed.1713511851@nixpkgs.nixlore.dev>
-In-Reply-To: <305244@nixpkgs.nixlore.dev>
-References: <305244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.7 -> 0.4.1
+Date: Fri, 19 Apr 2024 07:34:20 +0000
+Message-ID: <305252.c2065956215@nixpkgs.nixlore.dev>
+In-Reply-To: <305252@nixpkgs.nixlore.dev>
+References: <305252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305244
-X-GitHub-Login: 9R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305252#issuecomment-2065956215
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 305252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages failed to build:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  26 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- vunnel
+- vunnel.dist

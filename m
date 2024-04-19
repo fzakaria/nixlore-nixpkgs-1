@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] knot-resolver: add luaPackages.psl
-Date: Fri, 19 Apr 2024 09:04:48 +0000
-Message-ID: <305154.c2066148207@nixpkgs.nixlore.dev>
-In-Reply-To: <305154@nixpkgs.nixlore.dev>
-References: <305154@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 09:05:33 +0000
+Message-ID: <305154.rc1572068464@nixpkgs.nixlore.dev>
+In-Reply-To: <305154.patch.f358fe97ecce@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev> <305154.patch.f358fe97ecce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#issuecomment-2066148207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#discussion_r1572068464
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not aware of such an alternative that increases traffic amount.
+> diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+> @@ -114,7 +114,8 @@ wrapped-full = runCommand unwrapped.name
+>        # For http module, prefill module, trust anchor bootstrap.
+>        # It brings lots of deps; some are useful elsewhere (e.g. cqueues).
+>        http
+> -      # psl isn't in nixpkgs yet, but policy.slice_randomize_psl() seems not important.
+> +      # used by policy.slice_randomize_psl()
 
-I might have mixed that up with dnsmasq 😅 I did to many DNS things yesterday
+is slice_randomize_psl usage  tested ?I've broken knot-resolver a few times recently so the more we test it, the less worried I am about breaking @vcunat 's favortie software :)

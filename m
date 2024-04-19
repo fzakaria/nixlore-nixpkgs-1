@@ -1,46 +1,59 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland-activewindow: init at 1.0.1
-Date: Fri, 19 Apr 2024 22:11:20 +0000
-Message-ID: <305404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland-activewindow: init at 1.0.1
+Date: Fri, 19 Apr 2024 22:11:21 +0000
+Message-ID: <305404.patch.72c2b8bc87bb@nixpkgs.nixlore.dev>
+In-Reply-To: <305404@nixpkgs.nixlore.dev>
+References: <305404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305404/commits/72c2b8bc87bb0650b3dc545dd1846581bf33e63d
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+fix(hyprland-activewindow): resolve review issues
 
-This package introduces a helper application for Hyprland users. It consists of a program that connects to the Hyprland IPC to monitor active window changes. Then, thanks to `hyprland-activewindow`'s output, custom widgets such as waybar's or eww's can be updated with the current active window.
+- avoid using repo = pname
+- removal of period at end of description
+- wrong homepage
+- change platform to platforms.linux, since Hyprland is specific to Linux.
 
-## Things done
+Co-authored-by: Donovan Glover <donovan@dglover.co>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add donovanglover as co-maintainer
 ---
+ .../hy/hyprland-activewindow/package.nix      | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprland-activewindow/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305404
-base-commit: ea24372d132cf854937ef41d0d4091ca0e8f7ee9
+diff --git a/pkgs/by-name/hy/hyprland-activewindow/package.nix b/pkgs/by-name/hy/hyprland-activewindow/package.nix
+new file mode 100644
+index 000000000000..bc061447d60f
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprland-activewindow/package.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hyprland-activewindow";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "FieldOfClay";
++    repo = "hyprland-activewindow";
++    rev = "v${version}";
++    hash = "sha256-8pzm8uIyvlz4nHbxtmbMblFIj38M2VsenaKzJ9di1Do=";
++  };
++
++  cargoHash = "sha256-wIF0qa1dyZlcsLPL2TflFQFPm4Pe9TWHe1F2L1YccZ8=";
++
++  meta = with lib; {
++    description = "A multi-monitor-aware Hyprland workspace widget helper";
++    homepage = "https://github.com/FieldofClay/hyprland-activewindow";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ kiike donovanglover ];
++    mainProgram = "hyprland-activewindow";
++  };
++}

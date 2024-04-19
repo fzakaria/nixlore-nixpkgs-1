@@ -1,27 +1,20 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
-Date: Thu, 18 Apr 2024 01:40:56 +0000
-Message-ID: <299648.rc1569779783@nixpkgs.nixlore.dev>
-In-Reply-To: <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
-References: <299648@nixpkgs.nixlore.dev> <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyclonedx-cli: init at 0.25.0; sbom-utility: init at 0.15.0
+Date: Fri, 19 Apr 2024 08:44:49 +0000
+Message-ID: <299753.c2066114661@nixpkgs.nixlore.dev>
+In-Reply-To: <299753@nixpkgs.nixlore.dev>
+References: <299753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#discussion_r1569779783
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299753#issuecomment-2066114661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +    buildInputs = with pkgs; [
-> +      systemd
-> +      libgcc
-> +    ];
-> +
-> +    meta = with lib; {
-> +        description = "Wayland fork of sxhkd";
+Result of `nixpkgs-review pr 299753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-for posterity: this is incorrect, swhkd is written in rust, sxhkd is written in C, they do not share a codebase, although they are meant to be compatible
+  2 packages built:
+
+- cyclonedx-cli
+- sbom-utility

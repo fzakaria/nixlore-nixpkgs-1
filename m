@@ -1,31 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "TuxCoder" <TuxCoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sandbar: init at v0.1
-Date: Fri, 19 Apr 2024 09:04:39 +0000
-Message-ID: <304029.rc1572067424@nixpkgs.nixlore.dev>
-In-Reply-To: <304029.patch.fb5fba3b3176@nixpkgs.nixlore.dev>
-References: <304029@nixpkgs.nixlore.dev> <304029.patch.fb5fba3b3176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inkscape: fix path patch
+Date: Fri, 19 Apr 2024 09:09:32 +0000
+Message-ID: <303748.rc1572073325@nixpkgs.nixlore.dev>
+In-Reply-To: <303748.rc1564592011@nixpkgs.nixlore.dev>
+References: <303748@nixpkgs.nixlore.dev> <303748.rc1564592011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304029#discussion_r1572067424
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303748#discussion_r1572073325
+X-GitHub-Login: TuxCoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sandbar/package.nix b/pkgs/by-name/sa/sandbar/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
+> diff --git a/pkgs/applications/graphics/inkscape/test-ps2pdf-plugin.nix b/pkgs/applications/graphics/inkscape/test-ps2pdf-plugin.nix
+> @@ -0,0 +1,58 @@
+> +{ inkscape, runCommand, writeTextFile }:
 > +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/kolunmi/sandbar";
-> +    description = "DWM-like bar for the river wayland compositor";
-> +    license = licenses.gpl3;
+> +let
+> +  svg_file = writeTextFile {
 
-```suggestion
-    license = licenses.gpl3Plus;
-```
+hello @jtojnar , 
+I tried to reduce the svg file to a minimum, but would keep external deps to a minimum.
+So our test gets not broken by a change in another package.
 
-https://github.com/kolunmi/sandbar?tab=License-1-ov-file
+If you think otherwise I will change to the external file.

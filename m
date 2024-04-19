@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] libreswan: 4.12 -> 4.15
-Date: Fri, 19 Apr 2024 12:10:34 +0000
-Message-ID: <305299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreswan: 4.12 -> 4.15
+Date: Fri, 19 Apr 2024 12:10:35 +0000
+Message-ID: <305299.patch.254afa681c68@nixpkgs.nixlore.dev>
+In-Reply-To: <305299@nixpkgs.nixlore.dev>
+References: <305299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305299/commits/254afa681c68a56edbf9b30ab04915d7675f3aee
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #305259.
+https://download.libreswan.org/CHANGES
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+fixes CVE-2024-2357, CVE-2024-3652
 
+(cherry picked from commit eee733a88de54288798d59e05c198edc77120924)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/305299
-base-commit: c422e3d0a8b2eb6ba741df50e5990fa557df1999
+ pkgs/tools/networking/libreswan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
+index 368189abe15d..52834de39db9 100644
+--- a/pkgs/tools/networking/libreswan/default.nix
++++ b/pkgs/tools/networking/libreswan/default.nix
+@@ -45,11 +45,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libreswan";
+-  version = "4.12";
++  version = "4.15";
+ 
+   src = fetchurl {
+     url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
+-    hash = "sha256-roWr5BX3vs9LaiuYl+FxLyflqsnDXfvd28zgrX39mfc=";
++    hash = "sha256-/mDX2zmMjuIlBV2zZeyWiiSuvLxcNQYRMfz/2tG+BK8=";
+   };
+ 
+   strictDeps = true;

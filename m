@@ -1,43 +1,30 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rnnoise: apply patch to fix aarch64-{linux,darwin} builds
-Date: Fri, 19 Apr 2024 16:49:58 +0000
-Message-ID: <305348.patch.614eb0b602d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rnnoise: 2021-01-22 -> 0.2
+Date: Fri, 19 Apr 2024 16:53:10 +0000
+Message-ID: <305348.c2066942392@nixpkgs.nixlore.dev>
 In-Reply-To: <305348@nixpkgs.nixlore.dev>
 References: <305348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348/commits/614eb0b602d15dddd65c7c224c8dad097affa440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348#issuecomment-2066942392
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rnnoise/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+I also tried to design an initial update script but having trouble to update the model version.
+```nix
+  passthru = {
+    updateScript = writeScript "update-rnnoise.sh" ''
+      #!/usr/bin/env nix-shell
+      #!nix-shell -i bash -p curl jq common-updater-scripts
+      res="$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+        -sL "https://api.github.com/repos/${src.owner}/${src.repo}/tags?per_page=1")"
 
-diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-index fa8449edeb30..eb77106fd29f 100644
---- a/pkgs/development/libraries/rnnoise/default.nix
-+++ b/pkgs/development/libraries/rnnoise/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript
-+{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript, fetchpatch
- , modelUrl ? "", modelHash ? "" # Allow overriding the model URL and hash
- }:
- 
-@@ -24,6 +24,14 @@ in stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Qaf+0iOprq7ILRWNRkBjsniByctRa/lFVqiU5ZInF/Q=";
-   };
- 
-+  patches = [
-+    # remove when updating
-+    (fetchpatch {
-+      url = "https://github.com/xiph/rnnoise/commit/372f7b4b76cde4ca1ec4605353dd17898a99de38.patch";
-+      hash = "sha256-Dzikb59hjVxd1XIEj/Je4evxtGORkaNcqE+zxOJMSvs=";
-+    })
-+  ];
-+
-   model = fetchurl {
-     url = model_url;
-     hash = model_hash;
+      version="$(echo $res | jq '.[0].name | split("v") | .[1]' --raw-output)"
+      update-source-version ${pname} "$version" --ignore-same-hash
+    '';
+  };
+```
+
+Anyone has an idea?

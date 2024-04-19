@@ -1,28 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components: Add smartir/xiaomi_miot/xiaomi_gateway3
-Date: Fri, 19 Apr 2024 07:23:02 +0000
-Message-ID: <305196.rc1571944427@nixpkgs.nixlore.dev>
-In-Reply-To: <305196.patch.4eddeb46c42f@nixpkgs.nixlore.dev>
-References: <305196@nixpkgs.nixlore.dev> <305196.patch.4eddeb46c42f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-resolver: add luaPackages.psl
+Date: Fri, 19 Apr 2024 07:23:14 +0000
+Message-ID: <305154.r2010706903@nixpkgs.nixlore.dev>
+In-Reply-To: <305154@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305196#discussion_r1571944427
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#pullrequestreview-2010706903
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/smartir/default.nix b/pkgs/servers/home-assistant/custom-components/smartir/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib
-> +, buildHomeAssistantComponent
-> +, fetchFromGitHub
-> +, home-assistant
-
-```suggestion
-, home-assistant
-, aiofiles
-, broadlink
+It won't build for me
 ```
+$ nix build -f. luajitPackages.psl
 
-We're in the correct callPackages scope, so you can consume dependencies here directly.
+       > Error: Could not find header file for PSL
+       >   No file libpsl.h in /nix/store/3gc64ag4cav0y40pk5zd75cs58q25a9l-wrap-lua-hook/include
+       >   No file libpsl.h in /nix/store/h523pxxyypw7bk977kirhdzjjv52gzcs-luajit-2.1.1693350652/include
+       >   No file libpsl.h in /nix/store/xfc3kaxwvya9i0589b8gn9cnr2h6ah2p-libpsl-0.21.5-bin/include
+       > You may have to install PSL in your system and/or pass PSL_DIR or PSL_INCDIR to the luarocks command.
+       > Example: luarocks install psl PSL_DIR=/usr/local
+```

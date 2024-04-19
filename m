@@ -1,32 +1,68 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-tpm-agent: Fix homepage link
-Date: Fri, 19 Apr 2024 20:07:32 +0000
-Message-ID: <305384.patch.807f018d0bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <305384@nixpkgs.nixlore.dev>
-References: <305384@nixpkgs.nixlore.dev>
+Subject: `sudo zsh` does not inherit `$PATH`
+Date: Fri, 19 Apr 2024 20:16:52 +0000
+Message-ID: <305385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305384/commits/807f018d0bcb4a966eb1ea41b01883cdba7efce6
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305385
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous link leads to a 404.
----
- pkgs/by-name/ss/ssh-tpm-agent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+cc @Mic92
 
-diff --git a/pkgs/by-name/ss/ssh-tpm-agent/package.nix b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-index a7335db8daa0..fc655fce32ad 100644
---- a/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-+++ b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
-@@ -25,7 +25,7 @@ buildGo122Module rec {
- 
-   meta = with lib; {
-     description = "SSH agent with support for TPM sealed keys for public key authentication";
--    homepage = "https://github.com/Foxboron/ssh-agent-tpm";
-+    homepage = "https://github.com/Foxboron/ssh-tpm-agent";
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ sgo ];
+# Issue
+
+`zsh` running `sudo` does not inherit `$PATH` nor other important environment variables.
+This is particularly annoying when running `#!/usr/bin/env zsh` scripts as root inside `nix-shell`.
+This is not an issue with the default shell, Bash.
+
+# Steps to reproduce
+
+```console
+$ nix-shell -p hello --run 'sudo zsh -c hello'
+zsh:1: command not found: hello
+
+$ nix-shell -p hello --run 'sudo bash -c hello'
+Hello, world!
+
+$ nix-shell -p hello --run 'sudo sh -c hello'
+Hello, world!
+```
+
+# Cause
+
+This is caused by sourcing `/etc/zshenv` unconditionally when running `zsh`, even if `-c` is passed.
+
+https://github.com/NixOS/nixpkgs/blob/7eceafd98fcc18e57305ae82f2e6cba51b06ceac/nixos/modules/programs/zsh/zsh.nix#L180-L189
+
+This file calls `setEnvironment` which overwrites the environment variables, including `$PATH`.
+The call is conditional, guarded by `$__ETC_ZSHENV_SOURCED` and `$__NIXOS_SET_ENVIRONMENT_DONE` from being sourced again.
+So, as intended, it's not called for regular (non-`sudo`) nested shells.
+However, `sudo` clears these variables, but not `$PATH`.
+
+This is not an issue for Bash because `bash -c` does not source any files by default.[^1]
+
+[^1]: Unless `$BASH_ENV` is set, but let's keep these nuances aside.
+
+# Possible Solutions
+
+1. Drop `/etc/zshenv`. We don't have it for Bash (because it's not possible), so maybe we don't need it for the Z shell either?
+   It would be sufficient to keep only `/etc/zprofile`, akin to `/etc/profile` for Bash.
+   Does this option have any unwanted implications?
+
+2. Make `sudo` pass `$__ETC_ZSHENV_SOURCED`/`$__NIXOS_SET_ENVIRONMENT_DONE` variables by default by adding it to `env_keep` in the `/etc/sudoers` file.
+   Tho, to be honest, I don't like this solution.
+
+# Workaround
+
+Set a guardian variable manually to prevent `setEnvironment` from being sourced.
+
+```console
+$ nix-shell -p hello --run 'sudo __ETC_ZSHENV_SOURCED=1 zsh -c hello'
+Hello, world!
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305385

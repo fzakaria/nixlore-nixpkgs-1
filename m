@@ -1,32 +1,46 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/61] nushellPlugins.gstat: downgrade to apple_sdk on x86_64-darwin
-Date: Fri, 19 Apr 2024 22:20:21 +0000
-Message-ID: <305405.patch.e859f66fcb0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/61] ruff: 0.3.7 -> 0.4.1
+Date: Fri, 19 Apr 2024 22:20:22 +0000
+Message-ID: <305405.patch.82b46f34b872@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/e859f66fcb0c279e09c1088071f1e3a789dda006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/82b46f34b8725410956f03fe9c178db1f9528967
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff:
+https://github.com/astral-sh/ruff/compare/refs/tags/v0.3.7...v0.4.1
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94c838340597..bf1320fe2b13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27713,7 +27713,8 @@ with pkgs;
-   nu_scripts = callPackage ../shells/nushell/nu_scripts { };
+Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.4.1
+---
+ pkgs/development/tools/ruff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+index 6b2b720590e6..17e43d5fe593 100644
+--- a/pkgs/development/tools/ruff/default.nix
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -10,16 +10,16 @@
  
-   nushellPlugins = recurseIntoAttrs (callPackage ../shells/nushell/plugins {
--    inherit (darwin.apple_sdk_11_0.frameworks) IOKit CoreFoundation Foundation Security;
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk_11_0.frameworks) IOKit CoreFoundation Foundation;
-   });
+ rustPlatform.buildRustPackage rec {
+   pname = "ruff";
+-  version = "0.3.7";
++  version = "0.4.1";
  
-   nettools = if stdenv.isLinux
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-PS4YJpVut+KtEgSlTVtoVdlu6FVipPIzsl01/Io5N64=";
++    hash = "sha256-VTFwuNoqh0RLk0AHTPWEwrja0/aErmUlz82MnCc58jA=";
+   };
+ 
+-  cargoHash = "sha256-kxzI/MlhboF0cWnyciK4vewWGXijPsOV0tPzfo1DHWc=";
++  cargoHash = "sha256-COZGGmc6v3WGh8NICoRZ5iYrVs0tML8gG2b1LqWbJs0=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mednafen refactors
-Date: Fri, 19 Apr 2024 21:12:11 +0000
-Message-ID: <304942.rc1572963560@nixpkgs.nixlore.dev>
-In-Reply-To: <304942.rc1570957176@nixpkgs.nixlore.dev>
-References: <304942@nixpkgs.nixlore.dev> <304942.rc1570957176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
+Date: Fri, 19 Apr 2024 21:40:11 +0000
+Message-ID: <305004.c2067315406@nixpkgs.nixlore.dev>
+In-Reply-To: <305004@nixpkgs.nixlore.dev>
+References: <305004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304942#discussion_r1572963560
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2067315406
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mednafen/package.nix b/pkgs/by-name/me/mednafen/package.nix
-> @@ -1,33 +1,39 @@
-> [...]
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "mednafen";
->    version = "1.29.0";
->  
->    src = fetchurl {
-> -    url = "https://mednafen.github.io/releases/files/${pname}-${version}.tar.xz";
-> +    url = "https://mednafen.github.io/releases/files/mednafen-${finalAttrs.version}.tar.xz";
+> users should not to have to know how `flake` option works under the hood
 
-https://github.com/NixOS/nixpkgs/issues/277994
+Okay, then put another way: this is more consistent with how paths vs strings are treated in general; paths can be copied to the store, path strings aren't. `environment.etc` is another example of this.
+
+If you want to _discourage_ or _disallow_ store paths then IMO using a warning/assertion makes more sense than silently behaving differently.

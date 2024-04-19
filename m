@@ -1,74 +1,65 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/61] lxqt.qps: 2.8.0 -> 2.9.0
-Date: Fri, 19 Apr 2024 22:20:02 +0000
-Message-ID: <305405.patch.f97e07a919ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/61] lxqt.qtxdg-tools: 3.12.0 -> 4.0.0
+Date: Fri, 19 Apr 2024 22:20:03 +0000
+Message-ID: <305405.patch.ef42e439fc08@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/f97e07a919ac0376cd672ebc159a55d548c0a8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/ef42e439fc08cd57b673b4a3af5378845f0294e1
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/qps/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/desktops/lxqt/qtxdg-tools/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
-index f04b2e595862..a162c7f21d44 100644
---- a/pkgs/desktops/lxqt/qps/default.nix
-+++ b/pkgs/desktops/lxqt/qps/default.nix
-@@ -1,32 +1,35 @@
+diff --git a/pkgs/desktops/lxqt/qtxdg-tools/default.nix b/pkgs/desktops/lxqt/qtxdg-tools/default.nix
+index 06374affdaac..5243b6e6ef22 100644
+--- a/pkgs/desktops/lxqt/qtxdg-tools/default.nix
++++ b/pkgs/desktops/lxqt/qtxdg-tools/default.nix
+@@ -1,32 +1,36 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , kwindowsystem
- , liblxqt
+-, qtbase
  , libqtxdg
  , lxqt-build-tools
--, gitUpdater
- , qtbase
++, qtbase
 +, qtsvg
- , qttools
--, qtx11extras
-+, qtwayland
 +, wrapQtAppsHook
-+, gitUpdater
+ , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "qps";
--  version = "2.8.0";
-+  version = "2.9.0";
+   pname = "qtxdg-tools";
+-  version = "3.12.0";
++  version = "4.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-Xr+61t6LzoXASHuXrE5ro3eWGxMSDCVnck49dCtiaww=";
-+    hash = "sha256-Jit1CdFZyhKOjNytTBH9T4NqqmhxoifXGgPUyVdzJ+4=";
+-    hash = "sha256-3i5SVhEMHar09xoSfVCxJtPXeR81orcNR7pSIJImipQ=";
++    hash = "sha256-w9pFHG+q2oT33Lfg88MUzfWSyvHUgC0Fi2V8XcueJ/Q=";
    };
  
    nativeBuildInputs = [
      cmake
      lxqt-build-tools
-     qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
-@@ -34,7 +37,8 @@ mkDerivation rec {
-     liblxqt
+-    qtbase
      libqtxdg
-     qtbase
--    qtx11extras
++    qtbase
 +    qtsvg
-+    qtwayland
    ];
  
    passthru.updateScript = gitUpdater { };

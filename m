@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.38.1 -> 0.39.0
-Date: Fri, 19 Apr 2024 05:06:55 +0000
-Message-ID: <304143.closed.1713503215@nixpkgs.nixlore.dev>
-In-Reply-To: <304143@nixpkgs.nixlore.dev>
-References: <304143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: Skip df/total-verify test
+Date: Fri, 19 Apr 2024 07:24:44 +0000
+Message-ID: <304323.c2065930785@nixpkgs.nixlore.dev>
+In-Reply-To: <304323@nixpkgs.nixlore.dev>
+References: <304323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304143
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304323#issuecomment-2065930785
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has to go through staging

@@ -1,24 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: add more `passthru` attributes
-Date: Fri, 19 Apr 2024 10:43:42 +0000
-Message-ID: <305256.rc1572183805@nixpkgs.nixlore.dev>
-In-Reply-To: <305256.rc1572177835@nixpkgs.nixlore.dev>
-References: <305256@nixpkgs.nixlore.dev> <305256.rc1572177835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix cross: appstream, wlroots, wlogout
+Date: Fri, 19 Apr 2024 10:49:09 +0000
+Message-ID: <305241.rc1572188978@nixpkgs.nixlore.dev>
+In-Reply-To: <305241.rc1572060288@nixpkgs.nixlore.dev>
+References: <305241@nixpkgs.nixlore.dev> <305241.rc1572060288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256#discussion_r1572183805
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241#discussion_r1572188978
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -291,3 +291,11 @@ in {
->    };
->  })
->  ```
-> +
-> +You can access the `php` and `composerRepository` attributes from a package
-> +constructed using the `phpComposerBuilder` wrapper.
+> diff --git a/pkgs/by-name/wl/wlogout/package.nix b/pkgs/by-name/wl/wlogout/package.nix
+> @@ -64,6 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # aarch64-unknown-linux-gnu-gcc ... -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Werror -std=c11 -Wno-unused-parameter -Wno-unused-result -Wno-missing-braces -MD -MQ wlogout.p/main.c.o -MF wlogout.p/main.c.o.d -o wlogout.p/main.c.o -c ../main.c
+> +    # ../main.c: In function 'set_fullscreen':
+> +    # ../main.c:499:17: error: unused variable 'mon' [-Werror=unused-variable]
+> +    # 499 |     GdkMonitor *mon = gdk_display_get_monitor(gdk_display_get_default(), monitor);
+> +    #     |                 ^~~
+> +    # cc1: all warnings being treated as errors
+> +    substituteInPlace meson.build \
+> +      --replace-warn "werror=true" "werror=false"
 
-Thanks, fixed.
+This is not a cross-compilation issue：
+https://github.com/ArtsyMacaw/wlogout/issues/49

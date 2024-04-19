@@ -1,55 +1,43 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rnnoise: allow overriding the modelUrl and hash
-Date: Fri, 19 Apr 2024 16:49:57 +0000
-Message-ID: <305348.patch.6d0941464923@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rnnoise: apply patch to fix aarch64-{linux,darwin} builds
+Date: Fri, 19 Apr 2024 16:49:58 +0000
+Message-ID: <305348.patch.614eb0b602d1@nixpkgs.nixlore.dev>
 In-Reply-To: <305348@nixpkgs.nixlore.dev>
 References: <305348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348/commits/6d0941464923786d6405d952ad62bf6023de8c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348/commits/614eb0b602d15dddd65c7c224c8dad097affa440
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rnnoise/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/rnnoise/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-index 7d0df9002ef0..fa8449edeb30 100644
+index fa8449edeb30..eb77106fd29f 100644
 --- a/pkgs/development/libraries/rnnoise/default.nix
 +++ b/pkgs/development/libraries/rnnoise/default.nix
-@@ -1,12 +1,16 @@
--{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript }:
-+{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript
-+, modelUrl ? "", modelHash ? "" # Allow overriding the model URL and hash
-+}:
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript
++{ stdenv, lib, fetchurl, fetchzip, autoreconfHook, writeScript, fetchpatch
+ , modelUrl ? "", modelHash ? "" # Allow overriding the model URL and hash
+ }:
  
--let 
-+let
-   modelVersionJSON = lib.importJSON ./model-version.json;
+@@ -24,6 +24,14 @@ in stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Qaf+0iOprq7ILRWNRkBjsniByctRa/lFVqiU5ZInF/Q=";
+   };
  
--  # Copy from https://gitlab.xiph.org/xiph/rnnoise/-/raw/v${finalAttrs.version}/model_version
-+  # Copy from https://gitlab.xiph.org/xiph/rnnoise/-/raw/v${version}/model_version
-   default_model_version = modelVersionJSON.version;
--  default_model_url = "https://media.xiph.org/rnnoise/models/rnnoise_data-${default_model_version}.tar.gz";
--  default_model_hash = modelVersionJSON.hash;
++  patches = [
++    # remove when updating
++    (fetchpatch {
++      url = "https://github.com/xiph/rnnoise/commit/372f7b4b76cde4ca1ec4605353dd17898a99de38.patch";
++      hash = "sha256-Dzikb59hjVxd1XIEj/Je4evxtGORkaNcqE+zxOJMSvs=";
++    })
++  ];
 +
-+  # Either use the default model or the one provided by package override
-+  model_url = if (modelUrl == "") then "https://media.xiph.org/rnnoise/models/rnnoise_data-${default_model_version}.tar.gz" else modelUrl;
-+  model_hash = if (modelHash == "") then modelVersionJSON.hash else modelHash;
- 
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "rnnoise";
-@@ -21,8 +25,8 @@ in stdenv.mkDerivation (finalAttrs: {
-   };
- 
    model = fetchurl {
--    url = default_model_url;
--    hash = default_model_hash;
-+    url = model_url;
-+    hash = model_hash;
-   };
- 
-   postPatch = ''
+     url = model_url;
+     hash = model_hash;

@@ -1,69 +1,47 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] Electron updates
-Date: Fri, 19 Apr 2024 15:53:15 +0000
-Message-ID: <305271.c2066852796@nixpkgs.nixlore.dev>
-In-Reply-To: <305271@nixpkgs.nixlore.dev>
-References: <305271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] signal-desktop: 7.4.0 -> 7.5.1; signal-desktop-beta: 7.4.0-beta.2 -> 7.6.0-beta.3
+Date: Fri, 19 Apr 2024 15:55:39 +0000
+Message-ID: <305339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305271#issuecomment-2066852796
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305339
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages failed to build:
+## Things done
 
-- authy
-- sharedown
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  46 packages built:
+---
 
-- bilibili
-- bitwarden
-- camunda-modeler
-- drawio
-- drawio-headless
-- electron (electron_27)
-- electron_27-bin
-- electron_28
-- electron_28-bin
-- freetube
-- headset
-- heroic
-- heroic-unwrapped
-- itch
-- jitsi-meet-electron
-- logseq
-- mattermost-desktop
-- micropad
-- nix-tour
-- open-stage-control
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- python310Packages.mkdocs-drawio-exporter
-- python310Packages.mkdocs-drawio-exporter.dist
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- redisinsight
-- revolt-desktop
-- standardnotes
-- stretchly
-- super-productivity
-- teams-for-linux
-- terra-station
-- thedesk
-- threema-desktop
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- vesktop
-- vieb
-- webcord
-- webcord-vencord
-- webtorrent_desktop
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305339
+base-commit: cc5b30542b0202032f2ad5792cfa3955446fdfdf

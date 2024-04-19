@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasin-nanpa: 2.5.1 -> 3.1.0
-Date: Thu, 18 Apr 2024 23:28:05 +0000
-Message-ID: <302633.merged.1713482885@nixpkgs.nixlore.dev>
-In-Reply-To: <302633@nixpkgs.nixlore.dev>
-References: <302633@nixpkgs.nixlore.dev>
+Subject: Re: dbus-broker fails to start
+Date: Fri, 19 Apr 2024 09:18:00 +0000
+Message-ID: <302771.c2066171635@nixpkgs.nixlore.dev>
+In-Reply-To: <302771@nixpkgs.nixlore.dev>
+References: <302771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302633
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302771#issuecomment-2066171635
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec2fff0636199a03bfdc7de91abe93a740635d18.
+We need a better solution for this and we're too close to release. Let's revert the switch.

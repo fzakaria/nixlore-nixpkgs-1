@@ -1,33 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pwdsafety: format with nixfmt
-Date: Fri, 19 Apr 2024 16:24:32 +0000
-Message-ID: <305342.patch.af7a65070d86@nixpkgs.nixlore.dev>
-In-Reply-To: <305342@nixpkgs.nixlore.dev>
-References: <305342@nixpkgs.nixlore.dev>
+Subject: Re: containers.cdi.dynamic.nvidia with docker_25 does not enable gpu use in containers
+Date: Fri, 19 Apr 2024 16:27:46 +0000
+Message-ID: <305312.c2066907416@nixpkgs.nixlore.dev>
+In-Reply-To: <305312@nixpkgs.nixlore.dev>
+References: <305312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305342/commits/af7a65070d866dfed5b42542bcb1ad7807bf9e53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305312#issuecomment-2066907416
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pwdsafety/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Hello @collinarnett!
 
-diff --git a/pkgs/tools/security/pwdsafety/default.nix b/pkgs/tools/security/pwdsafety/default.nix
-index c85a9a00ce4e..53bb59aa1ef2 100644
---- a/pkgs/tools/security/pwdsafety/default.nix
-+++ b/pkgs/tools/security/pwdsafety/default.nix
-@@ -1,6 +1,7 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
- }:
- 
- buildGoModule rec {
+I didn't have the time to try to reproduce yet -- I do use podman myself. -- Looking at the source code, it seems that it needs to be enabled:
+
+https://github.com/moby/moby/blob/615dfdf67264ed5b08dd5e86657bf0e580731cea/cmd/dockerd/daemon.go#L279-L281
+
+Also documented in: https://docs.docker.com/reference/cli/dockerd/#enable-cdi-devices
+
+Have you enabled it explicitly in the `daemon.json` or by some NixOS means (`virtualisation.docker.daemon.settings` maybe?)

@@ -1,22 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: add more `passthru` attributes
-Date: Fri, 19 Apr 2024 11:13:39 +0000
-Message-ID: <305256.rc1572214172@nixpkgs.nixlore.dev>
-In-Reply-To: <305256.rc1572152226@nixpkgs.nixlore.dev>
-References: <305256@nixpkgs.nixlore.dev> <305256.rc1572152226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixci: 0.2.0 -> 0.4.0
+Date: Fri, 19 Apr 2024 11:15:47 +0000
+Message-ID: <305222.r2011162534@nixpkgs.nixlore.dev>
+In-Reply-To: <305222@nixpkgs.nixlore.dev>
+References: <305222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256#discussion_r1572214172
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305222#pullrequestreview-2011162534
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
-> @@ -66,13 +66,18 @@ let
->          inherit composer composer-local-repo-plugin;
->          inherit (finalAttrs) patches pname src vendorHash version;
->  
-> +        php = phpDrv;
+Approved.
 
-OK Good to know.
+Reviewed-by: wineee <wineee@users.noreply.github.com>

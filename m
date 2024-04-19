@@ -1,23 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] knot-resolver: add luaPackages.psl
-Date: Fri, 19 Apr 2024 09:05:33 +0000
-Message-ID: <305154.rc1572068464@nixpkgs.nixlore.dev>
-In-Reply-To: <305154.patch.f358fe97ecce@nixpkgs.nixlore.dev>
-References: <305154@nixpkgs.nixlore.dev> <305154.patch.f358fe97ecce@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 09:07:27 +0000
+Message-ID: <305154.rc1572070717@nixpkgs.nixlore.dev>
+In-Reply-To: <305154.rc1572064706@nixpkgs.nixlore.dev>
+References: <305154@nixpkgs.nixlore.dev> <305154.rc1572064706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#discussion_r1572068464
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305154#discussion_r1572070717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-> @@ -114,7 +114,8 @@ wrapped-full = runCommand unwrapped.name
->        # For http module, prefill module, trust anchor bootstrap.
->        # It brings lots of deps; some are useful elsewhere (e.g. cqueues).
->        http
-> -      # psl isn't in nixpkgs yet, but policy.slice_randomize_psl() seems not important.
-> +      # used by policy.slice_randomize_psl()
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -585,6 +586,15 @@ in
+>      };
+>    });
+>  
+> +  psl = prev.psl.overrideAttrs (drv: {
+> +    buildInputs = drv.buildInputs or [ ] ++ [ libpsl ];
+> +
+> +    luarocksConfig.variables = {
 
-is slice_randomize_psl usage  tested ?I've broken knot-resolver a few times recently so the more we test it, the less worried I am about breaking @vcunat 's favortie software :)
+👍🏼 changed

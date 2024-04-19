@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: refactor to avoid runtime dependency on bash
-Date: Fri, 19 Apr 2024 07:59:14 +0000
-Message-ID: <304784.merged.1713513554@nixpkgs.nixlore.dev>
-In-Reply-To: <304784@nixpkgs.nixlore.dev>
-References: <304784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove licenses.gpl2
+Date: Fri, 19 Apr 2024 08:12:09 +0000
+Message-ID: <305036.c2066061426@nixpkgs.nixlore.dev>
+In-Reply-To: <305036@nixpkgs.nixlore.dev>
+References: <305036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304784
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305036#issuecomment-2066061426
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 763178063e1dd738cbe87f20f32caef211471fbc.
+There is no `GPL-2.0` anymore, it has been deprecated. See https://spdx.org/licenses/. Any usage of `GPL-2.0` should be mapped to `GPL-2.0-only`.

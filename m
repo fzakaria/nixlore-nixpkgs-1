@@ -1,95 +1,284 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: containers.cdi.dynamic.nvidia with docker_25 does not enable gpu use in containers
-Date: Fri, 19 Apr 2024 13:51:43 +0000
-Message-ID: <305312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-04-21
+Date: Fri, 19 Apr 2024 13:57:32 +0000
+Message-ID: <305265.c2066646772@nixpkgs.nixlore.dev>
+In-Reply-To: <305265@nixpkgs.nixlore.dev>
+References: <305265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305312
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305265#issuecomment-2066646772
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Cannot run nvidia compatable containers with docker 25 and virtualisation.containers.cdi.dynamic.nvidia.enable = true;
+Result of `nixpkgs-review pr 305265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-Enable the following
-```nix
- virtualisation.docker.package = pkgs.docker_25;                                                                                                                      
- virtualisation.containers.cdi.dynamic.nvidia.enable = true;
+  1 package failed to build:
 
- nixpkgs.config.allowUnfree = true;                                                                                                                                   
- services.xserver.videoDrivers = ["nvidia"];                                                                                                                          
- hardware.opengl.enable = true;  
-```
+- vimPlugins.fzf-lua
 
-Run the following command:
-```shell
-sudo docker run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-```
+  262 packages built:
 
-Result:
-
-```shell
-$ sudo docker run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-[sudo] password for collin: 
-docker: Error response from daemon: could not select device driver "cdi" with capabilities: [].
-```
-
-### Expected behavior
-nvidia-smi prints gpu
-
-If the same command above is run with podman, it correctly prints the GPU.
-
-```nix
-    virtualisation.podman.enable = true;                                                                                                                                 
-    virtualisation.podman.dockerCompat = true;                                                                                                                           
-    virtualisation.containers.cdi.dynamic.nvidia.enable = true;  
-```
-
-```shell
-$ sudo docker run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-✔ docker.io/library/ubuntu:latest
-Trying to pull docker.io/library/ubuntu:latest...
-Getting image source signatures
-Copying blob 3c645031de29 done   | 
-Copying config 7af9ba4f0a done   | 
-Writing manifest to image destination
-GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-3f344b2c-09ed-da45-01f1-7a7ed22e6494)
-```
-
-### Additional context
-My use case revolves around using this feature in docker compose:
-
-https://docs.docker.com/compose/gpu-support/
-
-I am running this GPU via PCIE passthrough on a libvirt qemu vm if that's relevant. 
-
-### Notify maintainers
-@SomeoneSerge 
-@ereslibre
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.27, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/305312
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.alpha-nvim
+- vimPlugins.astrotheme
+- vimPlugins.auto-session
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.bullets-vim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chadtree
+- vimPlugins.citruszest-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.coc-nvim
+- vimPlugins.codeium-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-vim
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.dashboard-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.deol-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.editorconfig-vim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.fidget-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitignore-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gleam-vim
+- vimPlugins.go-nvim
+- vimPlugins.goto-preview
+- vimPlugins.hardhat-nvim
+- vimPlugins.hardtime-nvim
+- vimPlugins.hare-vim
+- vimPlugins.harpoon2
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-snippets-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.idris2-nvim
+- vimPlugins.image-nvim
+- vimPlugins.jellybeans-nvim
+- vimPlugins.jsonfly-nvim
+- vimPlugins.jupytext-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lsp-overloads-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.ltex_extra-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.modus-themes-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neocord
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neorg-telescope
+- vimPlugins.neoscroll-nvim
+- vimPlugins.neotest
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-java
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-vitest
+- vimPlugins.neovim-ayu
+- vimPlugins.nightfly
+- vimPlugins.nightfox-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-bacon
+- vimPlugins.nvim-biscuits
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-highlight-colors
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.angular
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.asm
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.c_sharp
+- vimPlugins.nvim-treesitter-parsers.commonlisp
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.earthfile
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.gitcommit
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.go
+- vimPlugins.nvim-treesitter-parsers.groovy
+- vimPlugins.nvim-treesitter-parsers.gstlaunch
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.hlsplaylist
+- vimPlugins.nvim-treesitter-parsers.http
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.javascript
+- vimPlugins.nvim-treesitter-parsers.json
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.latex
+- vimPlugins.nvim-treesitter-parsers.mermaid
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.muttrc
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nix
+- vimPlugins.nvim-treesitter-parsers.norg
+- vimPlugins.nvim-treesitter-parsers.odin
+- vimPlugins.nvim-treesitter-parsers.pascal
+- vimPlugins.nvim-treesitter-parsers.python
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.roc
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.scheme
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.slint
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.styled
+- vimPlugins.nvim-treesitter-parsers.svelte
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.tcl
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.tmux
+- vimPlugins.nvim-treesitter-parsers.typst
+- vimPlugins.nvim-treesitter-parsers.unison
+- vimPlugins.nvim-treesitter-parsers.v
+- vimPlugins.nvim-treesitter-parsers.vimdoc
+- vimPlugins.nvim-treesitter-parsers.wgsl_bevy
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.wit
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-parsers.zathurarc
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-context-commentstring
+- vimPlugins.nvim-web-devicons
+- vimPlugins.nvim_context_vt
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.openscad-nvim
+- vimPlugins.orgmode
+- vimPlugins.other-nvim
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.qmk-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.ssr
+- vimPlugins.suda-vim
+- vimPlugins.telekasten-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-coc-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.texpresso-vim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.typst-vim
+- vimPlugins.undotree
+- vimPlugins.unison
+- vimPlugins.venn-nvim
+- vimPlugins.vim-CtrlXA
+- vimPlugins.vim-code-dark
+- vimPlugins.vim-commentary
+- vimPlugins.vim-easy-align
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-just
+- vimPlugins.vim-lawrencium
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-markdown-toc
+- vimPlugins.vim-paper
+- vimPlugins.vim-pluto
+- vimPlugins.vim-rails
+- vimPlugins.vim-signify
+- vimPlugins.vim-themis
+- vimPlugins.vim-tmux-navigator
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-wakatime
+- vimPlugins.vimtex
+- vimPlugins.vista-vim
+- vimPlugins.vscode-nvim
+- vimPlugins.wiki-vim
+- vimPlugins.wrapping-nvim
+- vimPlugins.zk-nvim

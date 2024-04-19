@@ -1,79 +1,64 @@
 From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] haskell.compiler.ghc*: assert cross is possible
-Date: Fri, 19 Apr 2024 20:44:43 +0000
-Message-ID: <305392.patch.55b6cf6f2943@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] haskell.compiler.ghc*: allow all platforms
+Date: Fri, 19 Apr 2024 20:44:44 +0000
+Message-ID: <305392.patch.30883fd615f9@nixpkgs.nixlore.dev>
 In-Reply-To: <305392@nixpkgs.nixlore.dev>
 References: <305392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392/commits/55b6cf6f2943677498762eb95e6cc2cb5abaa920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392/commits/30883fd615f93b98f26c637e35c020b373e196c8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Propagating the supported platforms of the boot compiler doesn't make
+much sense when unregistered cross-compilation is possible.
 ---
- pkgs/development/compilers/ghc/8.10.7.nix           |  3 +++
- pkgs/development/compilers/ghc/common-hadrian.nix   | 13 ++++++-------
- .../compilers/ghc/common-make-native-bignum.nix     |  3 +++
- 3 files changed, 12 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/ghc/8.10.7.nix                    | 3 ++-
+ pkgs/development/compilers/ghc/common-hadrian.nix            | 3 ++-
+ pkgs/development/compilers/ghc/common-make-native-bignum.nix | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index e223ef157df9..7597e40bfe9e 100644
+index 7597e40bfe9e..294ec4d8c3c8 100644
 --- a/pkgs/development/compilers/ghc/8.10.7.nix
 +++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -77,6 +77,9 @@ assert !enableIntegerSimple -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -492,7 +492,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
 diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index f534ad3afd3e..a38706554dcc 100644
+index a38706554dcc..efdf6865bea0 100644
 --- a/pkgs/development/compilers/ghc/common-hadrian.nix
 +++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -239,6 +239,12 @@
+@@ -643,7 +643,8 @@ stdenv.mkDerivation ({
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
- assert !enableNativeBignum -> gmp != null;
- 
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
-+# It is currently impossible to cross-compile GHC with Hadrian.
-+assert stdenv.buildPlatform == stdenv.hostPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -359,13 +365,6 @@ let
- 
- in
- 
--# C compiler, bintools and LLVM are used at build time, but will also leak into
--# the resulting GHC's settings file and used at runtime. This means that we are
--# currently only able to build GHC if hostPlatform == buildPlatform.
--assert !targetPlatform.isGhcjs -> targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
--assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
--assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
--
- stdenv.mkDerivation ({
-   pname = "${targetPrefix}ghc${variantSuffix}";
-   inherit version;
+   dontStrip = targetPlatform.useAndroidPrebuilt || targetPlatform.isWasm;
 diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-index e8cec98aaa36..dc8ddfd0d9c0 100644
+index dc8ddfd0d9c0..b3f04952de77 100644
 --- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
 +++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
-@@ -82,6 +82,9 @@ assert !enableNativeBignum -> gmp != null;
- # see note [HADDOCK_DOCS].
- assert (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+@@ -509,7 +509,8 @@ stdenv.mkDerivation (rec {
+       guibou
+     ] ++ lib.teams.haskell.members;
+     timeout = 24 * 3600;
+-    inherit (ghc.meta) license platforms;
++    platforms = lib.platforms.all;
++    inherit (ghc.meta) license;
+   };
  
-+# GHC does not support building when all 3 platforms are different.
-+assert stdenv.buildPlatform == stdenv.hostPlatform || stdenv.hostPlatform == stdenv.targetPlatform;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+ } // lib.optionalAttrs targetPlatform.useAndroidPrebuilt {

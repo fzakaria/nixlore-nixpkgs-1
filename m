@@ -1,23 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] protonvpn-gui: 4.1.10 -> 4.3.0
-Date: Fri, 19 Apr 2024 17:42:58 +0000
-Message-ID: <302011.c2067027561@nixpkgs.nixlore.dev>
-In-Reply-To: <302011@nixpkgs.nixlore.dev>
-References: <302011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: 0.3.26 -> 0.3.27
+Date: Fri, 19 Apr 2024 19:42:13 +0000
+Message-ID: <301733.c2067184320@nixpkgs.nixlore.dev>
+In-Reply-To: <301733@nixpkgs.nixlore.dev>
+References: <301733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302011#issuecomment-2067027561
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301733#issuecomment-2067184320
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the PR to the newest version. But now I cannot get a connection:
-```
-2024-04-19T17:42:13.840848 | proton.vpn.app.gtk.widgets.main.exception_handler:164 | ERROR | APP:ERROR | Reconnection not possible due to authentication error.
-Traceback (most recent call last):
-  File "/nix/store/jii93xw34lkdvqgwpzj1yrhz9mxqxrp6-protonvpn-gui-4.3.0/lib/python3.11/site-packages/proton/vpn/app/gtk/services/reconnector/reconnector.py", line 148, in _on_reconnection_error
-    raise AuthenticationError("Reconnection not possible due to authentication error.")
-proton.vpn.connection.exceptions.AuthenticationError: Reconnection not possible due to authentication error.
-```
-I would assume this might be related to my account, but wanted to see if you are having the same issue. This also happens to me with your branch @Andreas02-dev .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3812

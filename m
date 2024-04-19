@@ -1,62 +1,51 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: 4.12 -> 4.15
-Date: Fri, 19 Apr 2024 08:12:46 +0000
-Message-ID: <305259.patch.eee733a88de5@nixpkgs.nixlore.dev>
-In-Reply-To: <305259@nixpkgs.nixlore.dev>
-References: <305259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pcsclite, pcsc{-d,tools}: fix cross, {systemd,udev,dbus}Support flags
+Date: Fri, 19 Apr 2024 08:21:42 +0000
+Message-ID: <305260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305259/commits/eee733a88de54288798d59e05c198edc77120924
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305260
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.libreswan.org/CHANGES
+## Description of changes
+Cross fixes and `{systemd,udev,dbus}Support` for `pcsclite, pcsc{-d,tools}`.
 
-fixes CVE-2024-2357, CVE-2024-3652
+Sent by amjoseph at https://lists.sr.ht/~andir/nixpkgs-dev.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] pkgsCross.aarch64-multiplatform
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/libreswan/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 12bd432c7329..1fc7c0fd59f4 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , nixosTests
- , pkg-config
- , systemd
-@@ -46,11 +45,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libreswan";
--  version = "4.12";
-+  version = "4.15";
- 
-   src = fetchurl {
-     url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
--    hash = "sha256-roWr5BX3vs9LaiuYl+FxLyflqsnDXfvd28zgrX39mfc=";
-+    hash = "sha256-/mDX2zmMjuIlBV2zZeyWiiSuvLxcNQYRMfz/2tG+BK8=";
-   };
- 
-   strictDeps = true;
-@@ -115,14 +114,6 @@ stdenv.mkDerivation rec {
-         -i configs/Makefile
-   '';
- 
--  patches = [
--    (fetchpatch {
--      name = "ignoring-return-value.patch";
--      url = "https://github.com/libreswan/libreswan/commit/ba5bad09f55959872022fa506d5ac06eafe3a314.diff";
--      hash = "sha256-xJ8rZWoRtJixamGY8sjOS+63Lw3RX7620HlRWYfvSxc=";
--    })
--  ];
--
-   makeFlags = [
-     "PREFIX=$(out)"
-     "INITSYSTEM=systemd"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305260
+base-commit: 110cf9732b0d479b872067f9a7fc8dba548053d7

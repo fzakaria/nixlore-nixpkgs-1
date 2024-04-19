@@ -1,31 +1,19 @@
-From: "Colton Donnelly" <colton@donn.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rippkgs: add cdmistman as maintainer
-Date: Fri, 19 Apr 2024 14:58:05 +0000
-Message-ID: <305324.patch.9cb1d6edbb4d@nixpkgs.nixlore.dev>
-In-Reply-To: <305324@nixpkgs.nixlore.dev>
-References: <305324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.1.24 -> 0.1.34
+Date: Fri, 19 Apr 2024 15:00:05 +0000
+Message-ID: <305322.c2066761603@nixpkgs.nixlore.dev>
+In-Reply-To: <305322@nixpkgs.nixlore.dev>
+References: <305322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305324/commits/9cb1d6edbb4d81e5793b3140fc9dd3366ac00f7b
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305322#issuecomment-2066761603
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rippkgs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 305322` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ri/rippkgs/package.nix b/pkgs/by-name/ri/rippkgs/package.nix
-index ef985a970d7f..9ee41a107efd 100644
---- a/pkgs/by-name/ri/rippkgs/package.nix
-+++ b/pkgs/by-name/ri/rippkgs/package.nix
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-     description = "A CLI for indexing and searching packages in Nix expressions";
-     homepage = "https://github.com/replit/rippkgs";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ eclairevoyant ];
-+    maintainers = with lib.maintainers; [ eclairevoyant cdmistman ];
-     mainProgram = "rippkgs";
-   };
- }
+  1 package built:
+
+- uv

@@ -1,30 +1,38 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: remove adamcstephens as maintainer
-Date: Fri, 19 Apr 2024 17:08:48 +0000
-Message-ID: <305349.patch.e92ea89fd9d2@nixpkgs.nixlore.dev>
-In-Reply-To: <305349@nixpkgs.nixlore.dev>
-References: <305349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/devpi-server: init
+Date: Fri, 19 Apr 2024 17:10:46 +0000
+Message-ID: <305286.rc1572678527@nixpkgs.nixlore.dev>
+In-Reply-To: <305286.patch.52e0ad744d55@nixpkgs.nixlore.dev>
+References: <305286@nixpkgs.nixlore.dev> <305286.patch.52e0ad744d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305349/commits/e92ea89fd9d26c62c2610a04946574c0b8f15e52
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305286#discussion_r1572678527
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/kitty/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/devpi-server.nix b/nixos/modules/services/misc/devpi-server.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +      default = false;
+> +      description = "Opens the port used by the firewall.";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.devpi-server = {
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index fa08dd15fe6d..32faa487d65b 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -250,6 +250,6 @@ buildPythonApplication rec {
-     ];
-     platforms = platforms.darwin ++ platforms.linux;
-     mainProgram = "kitty";
--    maintainers = with maintainers; [ tex rvolosatovs Luflosi adamcstephens kashw2 ];
-+    maintainers = with maintainers; [ tex rvolosatovs Luflosi kashw2 ];
-   };
- }
+```suggestion
+    systemd.services.devpi-server = {
+      description = "devpi PyPI-compatible server";
+      documentation = [ "https://devpi.net/docs/devpi/devpi/stable/+d/index.html" ];
+```
+
+We can also improve the SystemD service with some description, documentation.
+And also some SystemD hardenings like the Debian team has done.
+
+See https://salsa.debian.org/python-team/packages/devpi-server/-/blob/debian/master/debian/devpi-server.service
+
+What do you think?

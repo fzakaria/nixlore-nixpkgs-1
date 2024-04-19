@@ -1,49 +1,50 @@
-From: "eflanagan0" <eflanagan0@users.noreply.github.com>
+From: "Eli Flanagan" <lull@sent.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modsecurity_standalone: add myself as maintainer
-Date: Fri, 19 Apr 2024 15:46:20 +0000
-Message-ID: <305338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modsecurity_standalone: add myself as maintainer
+Date: Fri, 19 Apr 2024 15:46:21 +0000
+Message-ID: <305338.patch.7d45fefa40bb@nixpkgs.nixlore.dev>
+In-Reply-To: <305338@nixpkgs.nixlore.dev>
+References: <305338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305338/commits/7d45fefa40bb5cbc6663d566a041b3c37bfe8538
 X-GitHub-Login: eflanagan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I use this software at present and have an interest in maintaining it.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix             | 6 ++++++
+ pkgs/tools/security/modsecurity/default.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305338
-base-commit: e8e9c5c3b1253e9347ff97a066a60746113cbfd8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index faa621e90559..2a7722f9cf02 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5681,6 +5681,12 @@
+     githubId = 1148549;
+     name = "Eelco Dolstra";
+   };
++  eflanagan0 = {
++    email = "lull@sent.com";
++    github = "eflanagan0";
++    githubId = 163922304;
++    name = "Eli Flanagan";
++  };
+   ehegnes = {
+     email = "eric.hegnes@gmail.com";
+     github = "ehegnes";
+diff --git a/pkgs/tools/security/modsecurity/default.nix b/pkgs/tools/security/modsecurity/default.nix
+index 23433ee05d93..c29782a0a4f3 100644
+--- a/pkgs/tools/security/modsecurity/default.nix
++++ b/pkgs/tools/security/modsecurity/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+     description = "Open source, cross-platform web application firewall (WAF)";
+     license = licenses.asl20;
+     homepage = "https://github.com/owasp-modsecurity/ModSecurity";
+-    maintainers = with maintainers; [offline];
++    maintainers = with maintainers; [ eflanagan0 offline ];
+     platforms   = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }

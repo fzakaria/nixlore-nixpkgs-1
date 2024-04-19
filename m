@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] libreswan: 4.12 -> 4.15
-Date: Fri, 19 Apr 2024 12:20:58 +0000
-Message-ID: <305299.c2066454818@nixpkgs.nixlore.dev>
-In-Reply-To: <305299@nixpkgs.nixlore.dev>
-References: <305299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixd: 1.2.3 -> 2.0.2
+Date: Fri, 19 Apr 2024 12:23:55 +0000
+Message-ID: <305285.c2066459513@nixpkgs.nixlore.dev>
+In-Reply-To: <305285@nixpkgs.nixlore.dev>
+References: <305285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305299#issuecomment-2066454818
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305285#issuecomment-2066459513
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test libreswan
+Maybe ask @inclyc? He told me this is expected to be unstable.

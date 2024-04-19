@@ -1,19 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] LXQt: update to version 2.0.0
-Date: Fri, 19 Apr 2024 01:38:46 +0000
-Message-ID: <305107.c2065593126@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 01:59:00 +0000
+Message-ID: <305107.c2065612667@nixpkgs.nixlore.dev>
 In-Reply-To: <305107@nixpkgs.nixlore.dev>
 References: <305107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107#issuecomment-2065593126
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305107#issuecomment-2065612667
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~It seems that `lxqt-archiver-1.0.0` is run as a wayland window in labwc. It can be seen in this screenshot of the labwc window switcher.~~
+On my side, which is GNOME Wayland,
 
-![image](https://github.com/NixOS/nixpkgs/assets/1217934/570309f7-fae9-4bde-be7d-077f335f6a40)
-
-EDIT: Never mind. I was running the prior version of lxqt-archiver by mistake, instead of the version from this PR.
+- On master:
+  ```bash
+  $ lxqt-archiver # runs via xwayland
+  $ QT_QPA_PLATFORM=wayland lxqt-archiver # runs via wayland
+  ```
+- On master, with this PR applied:
+  ```bash
+  $ lxqt-archiver # runs via xwayland
+  # qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+  $ QT_QPA_PLATFORM=wayland lxqt-archiver # doesn't run (regression!)
+  ```
+- On master, with this PR applied and `qtwayland` added:
+  ```bash
+  $ lxqt-archiver # runs via wayland
+  $ QT_QPA_PLATFORM=wayland lxqt-archiver # runs via wayland
+  ```

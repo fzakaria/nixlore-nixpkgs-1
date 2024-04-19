@@ -1,32 +1,17 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sched_ext kernel
-Date: Fri, 19 Apr 2024 04:20:38 +0000
-Message-ID: <305228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ipyvue: 1.10.2 -> 1.11.0
+Date: Fri, 19 Apr 2024 04:25:17 +0000
+Message-ID: <305170.r2010504991@nixpkgs.nixlore.dev>
+In-Reply-To: <305170@nixpkgs.nixlore.dev>
+References: <305170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305228
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305170#pullrequestreview-2010504991
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Sched ext is a kernel module that allows to load out of tree schedulers (like lavd or rusty). Currently there is no package for using it in nixos afaik. Especially lavd could be interesting for gaming.
-
-**Metadata**
-
-* homepage URL: https://github.com/sched-ext/scx
-* source URL: https://github.com/sched-ext/scx 
-* license: gpl2+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/305228
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

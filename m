@@ -1,40 +1,69 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.anywidget: 0.9.6 -> 0.9.7
-Date: Fri, 19 Apr 2024 04:17:09 +0000
-Message-ID: <305227.patch.8259f5485a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.ipyniivue: 1.1.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 04:17:10 +0000
+Message-ID: <305227.patch.04070e7a1f1c@nixpkgs.nixlore.dev>
 In-Reply-To: <305227@nixpkgs.nixlore.dev>
 References: <305227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305227/commits/8259f5485a1aa2ec61316a250cfdba85b2b33a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305227/commits/04070e7a1f1c29d9120731c4b97fd4b7a7668621
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/manzt/anywidget/releases/tag/anywidget%400.9.7
+Changelog: https://github.com/niivue/ipyniivue/releases/tag/2.0.0
 ---
- pkgs/development/python-modules/anywidget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ipyniivue/default.nix      | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anywidget/default.nix b/pkgs/development/python-modules/anywidget/default.nix
-index 87450407ff99..69b6416517bd 100644
---- a/pkgs/development/python-modules/anywidget/default.nix
-+++ b/pkgs/development/python-modules/anywidget/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/ipyniivue/default.nix b/pkgs/development/python-modules/ipyniivue/default.nix
+index 2f711f92a087..c097f2cb404e 100644
+--- a/pkgs/development/python-modules/ipyniivue/default.nix
++++ b/pkgs/development/python-modules/ipyniivue/default.nix
+@@ -4,37 +4,32 @@
+ , pythonOlder
+ , hatchling
+ , hatch-jupyter-builder
+-, ipywidgets
+-, jupyter-ui-poll
++, anywidget
+ , pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "anywidget";
--  version = "0.9.6";
-+  version = "0.9.7";
-   pyproject = true;
+   pname = "ipyniivue";
+-  version = "1.1.0";
+-  format = "pyproject";
++  version = "2.0.0";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-nhDPAXwcsxwrTBG1kEBj77bDXMb3j/Xckk3FENjCS5E=";
-+    hash = "sha256-mepiQbJVtIHgzEhnjy8MjBOEMYLvlpLJ/wzMSm3+2bE=";
+-    hash = "sha256-kym7949VI6C+62p3IOQ2QIzWnuSBcrmySb83oqUwhjI=";
++    hash = "sha256-CvMSUvPyXxPexs0/0sa/xt65RFWtvmYZwGSMIQGvLkc=";
    };
  
-   # We do not need the jupyterlab build dependency, because we do not need to
+-  # We do not need the jupyterlab build dependency, because we do not need to
++  # We do not need the build hooks, because we do not need to
+   # build any JS components; these are present already in the PyPI artifact.
+-  #
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"jupyterlab==3.*",' ""
+-  '';
++  env.HATCH_BUILD_NO_HOOKS = true;
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     hatch-jupyter-builder
+   ];
+ 
+-  propagatedBuildInputs = [ ipywidgets jupyter-ui-poll ];
++  dependencies = [ anywidget ];
+ 
+   nativeCheckImports = [ pytestCheckHook ];
+   pythonImportsCheck = [ "ipyniivue" ];

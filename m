@@ -1,17 +1,19 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.1.24 -> 0.1.34
-Date: Fri, 19 Apr 2024 14:49:45 +0000
-Message-ID: <305322.r2011641836@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 14:50:43 +0000
+Message-ID: <305322.c2066744717@nixpkgs.nixlore.dev>
 In-Reply-To: <305322@nixpkgs.nixlore.dev>
 References: <305322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305322#pullrequestreview-2011641836
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305322#issuecomment-2066744717
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 305322` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: znaniye <znaniye@users.noreply.github.com>
+  1 package built:
+
+- uv

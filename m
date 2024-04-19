@@ -1,22 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: init at 1.4.4
-Date: Fri, 19 Apr 2024 04:24:45 +0000
-Message-ID: <297572.r2010504669@nixpkgs.nixlore.dev>
-In-Reply-To: <297572@nixpkgs.nixlore.dev>
-References: <297572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/podgrab: add user/group/dataDirectory options
+Date: Fri, 19 Apr 2024 04:43:15 +0000
+Message-ID: <297805.rc1571781651@nixpkgs.nixlore.dev>
+In-Reply-To: <297805.rc1571761495@nixpkgs.nixlore.dev>
+References: <297805@nixpkgs.nixlore.dev> <297805.rc1571761495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297572#pullrequestreview-2010504669
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297805#discussion_r1571781651
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/podgrab.nix b/nixos/modules/services/misc/podgrab.nix
+> @@ -22,28 +24,59 @@ in
+> [...]
+> +        CONFIG = "${stateDir}/config";
+> +        DATA = cfg.dataDirectory;
+>          GIN_MODE = "release";
+>          PORT = toString cfg.port;
+>        };
+>        serviceConfig = {
+> -        DynamicUser = true;
+> +        User = cfg.user;
 
-LGTM, 2 minor things:
+Hmm, on second thought since `dataDirectory` may be moved outside of StateDirectory it is probably necessary to use a static user.
 
-1. Move the creation of the desktop items before the meta attribute.
-2. Use `makeBinaryWrapper` in place of `makeWrapper`
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Unfortunately, I haven't found an easy way to move or bind mount StateDirectory to a different location.

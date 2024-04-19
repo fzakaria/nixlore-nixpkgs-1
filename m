@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_taskwarrior_2.6.2_=E2=86=92_3.0.0?=
-Date: Fri, 19 Apr 2024 11:24:38 +0000
-Message-ID: <300679.closed.1713525878@nixpkgs.nixlore.dev>
-In-Reply-To: <300679@nixpkgs.nixlore.dev>
-References: <300679@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: default fixupPhase bails if setuid files got installed
+Date: Fri, 19 Apr 2024 14:36:01 +0000
+Message-ID: <300635.c2066718739@nixpkgs.nixlore.dev>
+In-Reply-To: <300635@nixpkgs.nixlore.dev>
+References: <300635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300679
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300635#issuecomment-2066718739
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The workaround is in nixpkgs master now, and nix master has the added seccomp rule as well, so I'll call this solved.

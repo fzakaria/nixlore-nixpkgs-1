@@ -1,189 +1,220 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alex Tunstall" <alex@tunstall.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] ghc-settings-edit: init at 0.1.0
-Date: Fri, 19 Apr 2024 20:44:39 +0000
-Message-ID: <305392.patch.dd1c4a7849e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] haskell.compiler.ghc*: use host->target CC and tools in settings
+Date: Fri, 19 Apr 2024 20:44:40 +0000
+Message-ID: <305392.patch.0512d98573c8@nixpkgs.nixlore.dev>
 In-Reply-To: <305392@nixpkgs.nixlore.dev>
 References: <305392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392/commits/dd1c4a7849e54df9713fdfbe29793093dba6b92d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305392/commits/0512d98573c8762b37aa2ce731774ed31f119e92
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/non-hackage-packages.nix  |   2 +
- .../haskell/ghc-settings-edit/default.nix     |  33 ++++++
- .../ghc-settings-edit/ghc-settings-edit.lhs   | 109 ++++++++++++++++++
- 3 files changed, 144 insertions(+)
- create mode 100644 pkgs/development/tools/haskell/ghc-settings-edit/default.nix
- create mode 100644 pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs
+GHC's build system assumes that the C compiler, tools etc. discovered
+during configure can also be used at runtime. This means that the CC,
+LD, AR etc. variables given at runtime are used to populate the settings
+file which GHC uses to lookup the tools it needs.
 
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-index bb995435fc60..c5cfbcec0313 100644
---- a/pkgs/development/haskell-modules/non-hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
-@@ -17,6 +17,8 @@ self: super: {
-   # from the latest master instead of the current version on Hackage.
-   cabal2nix-unstable = self.callPackage ./cabal2nix-unstable.nix { };
+The implicit assumption of this mechanism is that the build and runtime
+environment of GHC are similar enough and PATH is used to find the
+tools. I. e. if we set CC=clang, we wouldn't need to worry about this as
+much. We, however, pass absolute paths which is useful since it allows
+GHC to work outside of stdenv (as long as e. g. no FFI is involved).
+
+Even so, until now, we didn't really have any problems stemming from
+this, as we used pkgsBuildTarget to get everything we need. The
+compiler we'd want to execute would in principle need to come
+from pkgsHostTarget.
+
+1. For native compilers, all package sets are the same since
+   build == host == target.
+2. For cross compilers build == host, so pkgsBuildTarget
+   is practically the same as pkgsHostTarget.
+
+When cross-compiling a native compiler, build != host, so we need to
+actually ensure that GHC uses different tools at runtime compared to
+bootstrapping. There is currently no intended way to achieve this, so we
+use a custom tool to edit the settings file. An alternative would be to
+patch the build system, but this would be difficult to maintain. We
+could go down this route if there's interest from upstream to provide a
+proper way to specify the runtime tools.
+
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
+---
+ pkgs/development/compilers/ghc/8.10.7.nix     | 21 +++++++++++------
+ .../compilers/ghc/common-hadrian.nix          | 23 +++++++++++++++----
+ .../ghc/common-make-native-bignum.nix         | 21 +++++++++++------
+ 3 files changed, 47 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 8601a1361f1f..59f02b7ab57c 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -140,6 +140,7 @@ let
  
-+  ghc-settings-edit = self.callPackage ../tools/haskell/ghc-settings-edit { };
-+
-   # https://github.com/channable/vaultenv/issues/1
-   vaultenv = self.callPackage ../tools/haskell/vaultenv { };
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
  
-diff --git a/pkgs/development/tools/haskell/ghc-settings-edit/default.nix b/pkgs/development/tools/haskell/ghc-settings-edit/default.nix
-new file mode 100644
-index 000000000000..f1f08b620588
---- /dev/null
-+++ b/pkgs/development/tools/haskell/ghc-settings-edit/default.nix
-@@ -0,0 +1,33 @@
-+{
-+  stdenv,
-+  ghc,
-+  lib,
-+}:
+   # toolPath calculates the absolute path to the name tool associated with a
+   # given `stdenv.cc` derivation, i.e. it picks the correct derivation to take
+@@ -222,13 +223,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   version = "8.10.7";
+   pname = "${targetPrefix}ghc${variantSuffix}";
+@@ -407,6 +401,7 @@ stdenv.mkDerivation (rec {
+   nativeBuildInputs = [
+     perl autoreconfHook autoconf automake m4 python3
+     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
++    bootPkgs.ghc-settings-edit
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     autoSignDarwinBinariesHook
+   ] ++ lib.optionals enableDocs [
+@@ -449,6 +444,18 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    settingsFile="$out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings"
 +
-+stdenv.mkDerivation {
-+  pname = "ghc-settings-edit";
-+  version = "0.1.0";
-+  # See the source code for an explanation
-+  src = ./ghc-settings-edit.lhs;
-+  dontUnpack = true;
-+  dontBuild = true;
++    # Make the installed GHC use the host->target tools.
++    ghc-settings-edit "$settingsFile" \
++      "C compiler command" "${toolPath "cc" installCC}" \
++      "Haskell CPP command" "${toolPath "cc" installCC}" \
++      "C++ compiler command" "${toolPath "c++" installCC}" \
++      "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "ar command" "${toolPath "ar" installCC}" \
++      "ranlib command" "${toolPath "ranlib" installCC}"
 +
-+  nativeBuildInputs = [ ghc ];
-+  installPhase = ''
-+    runHook preInstall
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+   '';
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 11d6059a5616..4487eac6c378 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -274,6 +274,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # toolPath calculates the absolute path to the name tool associated with a
+   # given `stdenv.cc` derivation, i.e. it picks the correct derivation to take
+@@ -347,6 +348,9 @@ let
+       libffi;
+   };
+ 
++  # Our Cabal compiler name
++  haskellCompilerName = "ghc-${version}";
 +
-+    mkdir -p "$out/bin"
-+    ${ghc.targetPrefix}ghc --make "$src" -o "$out/bin/ghc-settings-edit"
+ in
+ 
+ # C compiler, bintools and LLVM are used at build time, but will also leak into
+@@ -510,6 +514,8 @@ stdenv.mkDerivation ({
+     autoconf automake m4
+     # Python is used in a few scripts invoked by hadrian to generate e.g. rts headers.
+     python3
++    # Tool used to update GHC's settings file in postInstall
++    bootPkgs.ghc-settings-edit
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     autoSignDarwinBinariesHook
+   ] ++ lib.optionals enableDocs [
+@@ -593,19 +599,28 @@ stdenv.mkDerivation ({
+     # leave bindist directory
+     popd
+ 
++    settingsFile="$out/lib/${targetPrefix}${haskellCompilerName}/lib/settings"
 +
-+    runHook postInstall
-+  '';
++    # Make the installed GHC use the host->target tools.
++    ghc-settings-edit "$settingsFile" \
++      "C compiler command" "${toolPath "cc" installCC}" \
++      "Haskell CPP command" "${toolPath "cc" installCC}" \
++      "C++ compiler command" "${toolPath "c++" installCC}" \
++      "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "ar command" "${toolPath "ar" installCC}" \
++      "ranlib command" "${toolPath "ranlib" installCC}"
 +
-+  meta = {
-+    license = [
-+      lib.licenses.mit
-+      lib.licenses.bsd3
-+    ];
-+    platforms = lib.platforms.all;
-+    description = "Tool for editing GHC's settings file";
-+  };
-+}
-diff --git a/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs b/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs
-new file mode 100644
-index 000000000000..3b37bafe0d62
---- /dev/null
-+++ b/pkgs/development/tools/haskell/ghc-settings-edit/ghc-settings-edit.lhs
-@@ -0,0 +1,109 @@
-+ghc-settings-edit is a small tool for changing certain fields in the settings
-+file that is part of every GHC installation (usually located at
-+lib/ghc-$version/lib/settings or lib/ghc-$version/settings). This is sometimes
-+necessary because GHC's build process leaks the tools used at build time into
-+the final settings file. This is fine, as long as the build and host platform
-+of the GHC build is the same since it will be possible to execute the tools
-+used at build time at run time. In case we are cross compiling GHC itself,
-+the settings file needs to be changed so that the correct tools are used in the
-+final installation. The GHC build system itself doesn't allow for this due to
-+its somewhat peculiar bootstrapping mechanism.
+     # Install the bash completion file.
+     install -Dm 644 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+   '';
+ 
+   passthru = {
+-    inherit bootPkgs targetPrefix;
++    inherit bootPkgs targetPrefix haskellCompilerName;
+ 
+     inherit llvmPackages;
+     inherit enableShared;
+ 
+-    # Our Cabal compiler name
+-    haskellCompilerName = "ghc-${version}";
+-
+     # Expose hadrian used for bootstrapping, for debugging purposes
+     inherit hadrian;
+ 
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 4992be47cf7b..4067bc084fec 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -141,6 +141,7 @@ let
+ 
+   buildCC = buildPackages.stdenv.cc;
+   targetCC = builtins.head toolsForTarget;
++  installCC = pkgsHostTarget.targetPackages.stdenv.cc;
+ 
+   # toolPath calculates the absolute path to the name tool associated with a
+   # given `stdenv.cc` derivation, i.e. it picks the correct derivation to take
+@@ -215,13 +216,6 @@ let
+ 
+ in
+ 
+-# C compiler, bintools and LLVM are used at build time, but will also leak into
+-# the resulting GHC's settings file and used at runtime. This means that we are
+-# currently only able to build GHC if hostPlatform == buildPlatform.
+-assert targetCC == pkgsHostTarget.targetPackages.stdenv.cc;
+-assert buildTargetLlvmPackages.llvm == llvmPackages.llvm;
+-assert stdenv.targetPlatform.isDarwin -> buildTargetLlvmPackages.clang == llvmPackages.clang;
+-
+ stdenv.mkDerivation (rec {
+   pname = "${targetPrefix}ghc${variantSuffix}";
+   inherit version;
+@@ -418,6 +412,7 @@ stdenv.mkDerivation (rec {
+   nativeBuildInputs = [
+     perl autoconf automake m4 python3
+     ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
++    bootPkgs.ghc-settings-edit
+   ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     autoSignDarwinBinariesHook
+   ] ++ lib.optionals enableDocs [
+@@ -464,6 +459,18 @@ stdenv.mkDerivation (rec {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   postInstall = ''
++    settingsFile="$out/lib/${targetPrefix}${passthru.haskellCompilerName}/settings"
 +
-+This tool was originally written by sternenseemann and is licensed under the MIT
-+license (as is nixpkgs) as well as the BSD 3 Clause license since it incorporates
-+some code from GHC. It is primarily intended for use in nixpkgs, so it should be
-+considered unstable: No guarantees about the stability of its command line
-+interface are made at this time.
++    # Make the installed GHC use the host->target tools.
++    ghc-settings-edit "$settingsFile" \
++      "C compiler command" "${toolPath "cc" installCC}" \
++      "Haskell CPP command" "${toolPath "cc" installCC}" \
++      "C++ compiler command" "${toolPath "c++" installCC}" \
++      "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
++      "ar command" "${toolPath "ar" installCC}" \
++      "ranlib command" "${toolPath "ranlib" installCC}"
 +
-+> -- SPDX-License-Identifier: MIT AND BSD-3-Clause
-+> {-# LANGUAGE LambdaCase #-}
-+> module Main where
-+
-+ghc-settings-edit requires no additional dependencies to the ones already
-+required to bootstrap GHC. This means that it only depends on GHC and core
-+libraries shipped with the compiler (base and containers). This property should
-+be preserved going forward as to not needlessly complicate bootstrapping GHC
-+in nixpkgs. Additionally, a wide range of library versions and thus GHC versions
-+should be supported (via CPP if necessary).
-+
-+> import Control.Monad (foldM)
-+> import qualified Data.Map.Lazy as Map
-+> import System.Environment (getArgs, getProgName)
-+> import Text.Read (readEither)
-+
-+Note that the containers dependency is needed to represent the contents of the
-+settings file. In theory, [(String, String)] (think lookup) would suffice, but
-+base doesn't provide any facilities for updating such lists. To avoid needlessly
-+reinventing the wheel here, we depend on an extra core library.
-+
-+> type SettingsMap = Map.Map String String
-+
-+ghc-settings-edit accepts the following arguments:
-+
-+- The path to the settings file which is edited in place.
-+- For every field in the settings file to be updated, two arguments need to be
-+  passed: the name of the field and its new value. Any number of these pairs
-+  may be provided. If a field is missing from the given settings file,
-+  it won't be added (see also below).
-+
-+> usage :: String -> String
-+> usage name = "Usage: " ++ name ++ " FILE [KEY NEWVAL [KEY2 NEWVAL2 ...]]"
-+
-+The arguments and the contents of the settings file are fed into the performEdits
-+function which implements the main logic of ghc-settings-edit (except IO).
-+
-+> performEdits :: [String] -> String -> Either String String
-+> performEdits editArgs settingsString = do
-+
-+First, the settings file is parsed and read into the SettingsMap structure. For
-+parsing, we can simply rely read, as GHC uses the familiar Read/Show format
-+(plus some formatting) for storing its settings. This is the main reason
-+ghc-settings-edit is written in Haskell: We don't need to roll our own parser.
-+
-+>   settingsMap <- Map.fromList <$> readEither settingsString
-+
-+We also need to parse the remaining command line arguments (after the path)
-+which means splitting them into pairs of arguments describing the individual
-+edits. We use the chunkList utility function from GHC for this which is vendored
-+below. Since it doesn't guarantee that all sublists have the exact length given,
-+we'll have to check the length of the returned “pairs” later.
-+
-+>   let edits = chunkList 2 editArgs
-+
-+Since each edit is a transformation of the SettingsMap, we use a fold to go
-+through the edits. The Either monad allows us to bail out if one is malformed.
-+The use of Map.adjust ensures that fields that aren't present in the original
-+settings file aren't added since the corresponding GHC installation wouldn't
-+understand them. Note that this is done silently which may be suboptimal:
-+It could be better to fail.
-+
-+>   show . Map.toList <$> foldM applyEdit settingsMap edits
-+>   where
-+>     applyEdit :: SettingsMap -> [String] -> Either String SettingsMap
-+>     applyEdit m [key, newValue] = Right $ Map.adjust (const newValue) key m
-+>     applyEdit _ _ = Left "Uneven number of edit arguments provided"
-+
-+main just wraps performEdits and takes care of reading from and writing to the
-+given file.
-+
-+> main :: IO ()
-+> main =
-+>   getArgs >>= \case
-+>     (settingsFile:edits) -> do
-+>       orig <- readFile settingsFile
-+>       case performEdits edits orig of
-+>         Right edited -> writeFile settingsFile edited
-+>         Left errorMsg -> error errorMsg
-+>     _ -> do
-+>            name <- getProgName
-+>            error $ usage name
-+
-+As mentioned, chunkList is taken from GHC, specifically GHC.Utils.Misc of GHC
-+verson 9.8.2. We don't depend on the ghc library directly (which would be
-+possible in theory) since there are no stability guarantees or deprecation
-+windows for the ghc's public library.
-+
-+> -- | Split a list into chunks of /n/ elements
-+> chunkList :: Int -> [a] -> [[a]]
-+> chunkList _ [] = []
-+> chunkList n xs = as : chunkList n bs where (as,bs) = splitAt n xs
+     # Install the bash completion file.
+     install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
+   '';

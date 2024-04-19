@@ -1,24 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.docformatter: fix disable failing tests
-Date: Wed, 17 Apr 2024 22:29:09 +0000
-Message-ID: <293284.rc1569618048@nixpkgs.nixlore.dev>
-In-Reply-To: <293284.patch.3bec5c694104@nixpkgs.nixlore.dev>
-References: <293284@nixpkgs.nixlore.dev> <293284.patch.3bec5c694104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpwatch: init at 3.6
+Date: Fri, 19 Apr 2024 07:26:08 +0000
+Message-ID: <293208.rc1571947804@nixpkgs.nixlore.dev>
+In-Reply-To: <293208.patch.56386d2dfce5@nixpkgs.nixlore.dev>
+References: <293208@nixpkgs.nixlore.dev> <293208.patch.56386d2dfce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293284#discussion_r1569618048
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293208#discussion_r1571947804
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docformatter/default.nix b/pkgs/development/python-modules/docformatter/default.nix
-> @@ -51,6 +51,12 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  # Added until the tests are fixed upstream
+> diff --git a/pkgs/by-name/ar/arpwatch/package.nix b/pkgs/by-name/ar/arpwatch/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "arpwatch";
+> +  version = "3.6";
+> +
+> +  src = fetchurl {
+> +    url = "https://ee.lbl.gov/downloads/${pname}/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-+GUp/lf9taL/VBO8E8JFBj+Zs790JCH9MTMnIXW+gVY=";
 
 ```suggestion
-  # temporarily disable failing pinning tests https://github.com/PyCQA/docformatter/issues/274
+    hash = "sha256-+GUp/lf9taL/VBO8E8JFBj+Zs790JCH9MTMnIXW+gVY=";
 ```

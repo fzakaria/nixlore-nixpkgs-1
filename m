@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_6_hardened.r8125: 9.012.03 -> 9.013.02
-Date: Fri, 19 Apr 2024 02:40:11 +0000
-Message-ID: <305206.patch.de7960e44b07@nixpkgs.nixlore.dev>
-In-Reply-To: <305206@nixpkgs.nixlore.dev>
-References: <305206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamin, fileschanged: remove
+Date: Fri, 19 Apr 2024 02:46:51 +0000
+Message-ID: <305197.c2065654617@nixpkgs.nixlore.dev>
+In-Reply-To: <305197@nixpkgs.nixlore.dev>
+References: <305197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305206/commits/de7960e44b0722d17716d327e40f2fb9ea85a422
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305197#issuecomment-2065654617
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/r8125/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-index 1c261355954a..9b5210350bdd 100644
---- a/pkgs/os-specific/linux/r8125/default.nix
-+++ b/pkgs/os-specific/linux/r8125/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   pname = "r8125";
-   # On update please verify (using `diff -r`) that the source matches the
-   # realtek version.
--  version = "9.012.03";
-+  version = "9.013.02";
- 
-   # This is a mirror. The original website[1] doesn't allow non-interactive
-   # downloads, instead emailing you a download link.
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     owner = "louistakepillz";
-     repo = "r8125";
-     rev = version;
--    sha256 = "sha256-+CrxvKB96QOcOo87McZOt/XUhriTtTV8jTQgpBG3ejs=";
-+    sha256 = "sha256-i45xKF5WVN+nNhpD6HWZHvGgxuaD/YhMHERqW8/bC5Y=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+Revise the dependencies

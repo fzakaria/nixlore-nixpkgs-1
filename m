@@ -1,60 +1,97 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/61] lxqt.libqtxdg: 3.12.0 -> 4.0.0
-Date: Fri, 19 Apr 2024 22:19:38 +0000
-Message-ID: <305405.patch.53f6c0eb1a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/61] lxqt.libfm-qt: 1.4.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:39 +0000
+Message-ID: <305405.patch.63c505128f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/53f6c0eb1a669d05dc9f7a7e3c394ede35ddf8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/63c505128f1ffa6daea6337ec51604ace2125a22
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/libqtxdg/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/desktops/lxqt/libfm-qt/default.nix | 42 +++++++++++++++----------
+ 1 file changed, 25 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
-index f2c42ccca592..155b9c58bd42 100644
---- a/pkgs/desktops/lxqt/libqtxdg/default.nix
-+++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
-@@ -1,27 +1,33 @@
+diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
+index c945107aaf3b..0ef27be05d2b 100644
+--- a/pkgs/desktops/lxqt/libfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/libfm-qt/default.nix
+@@ -1,29 +1,36 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , qtbase
- , qtsvg
- , lxqt-build-tools
+-, pkg-config
+-, lxqt-build-tools
+-, lxqt-menu-data
+-, pcre
++, libXdmcp
+ , libexif
+-, xorg
+ , libfm
++, libpthreadstubs
++, libxcb
++, lxqt-build-tools
++, lxqt-menu-data
+ , menu-cache
+-, qtx11extras
++, pcre
++, pkg-config
+ , qttools
 +, wrapQtAppsHook
  , gitUpdater
-+, version ? "4.0.0"
++, version ? "2.0.0"
++, qtx11extras ? null
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "libqtxdg";
--  version = "3.12.0";
+   pname = "libfm-qt";
+-  version = "1.4.0";
 +  inherit version;
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = pname;
+     repo = "libfm-qt";
      rev = version;
--    hash = "sha256-y+3noaHubZnwUUs8vbMVvZPk+6Fhv37QXUb//reedCU=";
+-    hash = "sha256-QxPYSA7537K+/dRTxIYyg+Q/kj75rZOdzlUsmSdQcn4=";
 +    hash = {
-+      "3.12.0" = "sha256-y+3noaHubZnwUUs8vbMVvZPk+6Fhv37QXUb//reedCU=";
-+      "4.0.0" = "sha256-TTFgkAI3LulYGuqdhorkjNYyo942y1oFy5SRAKl9ZxU=";
++      "1.4.0" = "sha256-QxPYSA7537K+/dRTxIYyg+Q/kj75rZOdzlUsmSdQcn4=";
++      "2.0.0" = "sha256-vWkuPdG5KaT6KMr1NJGt7JBUd1z3wROKY79otsrRsuI=";
 +    }."${version}";
    };
  
    nativeBuildInputs = [
-     cmake
+@@ -31,19 +38,20 @@ mkDerivation rec {
+     pkg-config
      lxqt-build-tools
+     qttools
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
+-    lxqt-menu-data
+-    pcre
++    libXdmcp
+     libexif
+-    xorg.libpthreadstubs
+-    xorg.libxcb
+-    xorg.libXdmcp
+-    qtx11extras
+     libfm
++    libpthreadstubs
++    libxcb
++    lxqt-menu-data
+     menu-cache
+-  ];
++    pcre
++  ] ++ (lib.optionals (lib.versionAtLeast "2.0.0" version) [qtx11extras])
++  ;
+ 
+   passthru.updateScript = gitUpdater { };
+ 

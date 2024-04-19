@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Add Chirpstack packages
-Date: Fri, 19 Apr 2024 17:10:12 +0000
-Message-ID: <298209.rc1572677977@nixpkgs.nixlore.dev>
+Date: Fri, 19 Apr 2024 17:10:37 +0000
+Message-ID: <298209.rc1572678354@nixpkgs.nixlore.dev>
 In-Reply-To: <298209.patch.48e5ebc86178@nixpkgs.nixlore.dev>
 References: <298209@nixpkgs.nixlore.dev> <298209.patch.48e5ebc86178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#discussion_r1572677977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#discussion_r1572678354
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ch/chirpstack-concentratord/package.nix b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
 > @@ -0,0 +1,130 @@
 > [...]
-> +
-> +    makeFlags = [
-> +      "-e"
 > +      "-C"
 > +      "libloragw"
 > +    ];
 > +
+> +    preBuildPhases = [ "buildDeps" ];
+> +
 > +    installPhase = ''
+> +      mkdir -p $out/{lib,include/libloragw-sx1302}
 
 If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 

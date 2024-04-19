@@ -1,49 +1,107 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.blackfire: init at 1.20.26
-Date: Fri, 19 Apr 2024 14:42:38 +0000
-Message-ID: <305323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.blackfire: init at 1.20.26
+Date: Fri, 19 Apr 2024 14:42:39 +0000
+Message-ID: <305323.patch.9db2f4f7c8bb@nixpkgs.nixlore.dev>
+In-Reply-To: <305323@nixpkgs.nixlore.dev>
+References: <305323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305323/commits/9db2f4f7c8bbcfeec1440fd3b4310c216d239924
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaging for wheel on https://pypi.org/project/blackfire/ from 3.10 to 3.13
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/blackfire/default.nix      | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blackfire/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305323
-base-commit: c04caae6a2de0731e72ce29020684b28d8bc4c95
+diff --git a/pkgs/development/python-modules/blackfire/default.nix b/pkgs/development/python-modules/blackfire/default.nix
+new file mode 100644
+index 000000000000..ca762ae9f9bc
+--- /dev/null
++++ b/pkgs/development/python-modules/blackfire/default.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  python,
++  fetchPypi,
++}:
++
++let
++  format = "wheel";
++  pyShortVersion = "cp" + builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
++  platforms = rec {
++    aarch64-darwin = "macosx_11_0_arm64";
++    aarch64-linux = "manylinux2014_aarch64";
++    x86_64-darwin = "macosx_11_0_x86_64";
++    x86_64-linux = "manylinux2014_x86_64";
++  };
++  platform = platforms.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
++  hashes = rec {
++    cp310-aarch64-darwin = "sha256-9kjQCcxp2S9dnTpss8Jj2WJ0aGehB67Y16yoMvczuXw=";
++    cp310-aarch64-linux = "sha256-yTSIpwCyIled1/i4U0xSHWXWH3QGJH8QFpaj6d8C6+w=";
++    cp310-x86_64-darwin = "sha256-i/Omx4khnPyYuhkddbjLFG7/tvRSCyDX68V+lE66RkM=";
++    cp310-x86_64-linux = "sha256-L3QjijpgI0WizvxZ8cJK38drj7GzfZOTWbpJJqb5gWM=";
++    cp311-aarch64-darwin = "sha256-3vjoI1l7IYU8j4IzxeWqtcT8D3ygYKCrOSKndruK8DE=";
++    cp311-aarch64-linux = "sha256-lQIUNeSkORHHDPN8PUy7w/j5WUFtuHX/dANRFgiZTBg=";
++    cp311-x86_64-darwin = "sha256-KrhoSHU6t+ML/GyYYB8osKbkf1VAA2ZnMsBqGqdU5Xs=";
++    cp311-x86_64-linux = "sha256-fMTu3rPr/KqWXs1p4SDPJNqaAorhlL4FT61QmuPmh/A=";
++    cp312-aarch64-darwin = "sha256-8TFUrrjdjupPpwGwoB4Ql4D3vzECRE0fZu8fzdvNDfc=";
++    cp312-aarch64-linux = "sha256-mGCW2DuX78fsF+yHpOlFrb8Ba4+blaoxJyGFpHKFj0g=";
++    cp312-x86_64-darwin = "sha256-j+rtdZciC5pZA+ususoB40boy6eTQU59Vc5v7cVW1dU=";
++    cp312-x86_64-linux = "sha256-BojYfDIDbuduitMQU15+YcG2NmfxztZAfQrT5LaI+Ng=";
++    cp313-aarch64-darwin = "sha256-8TFUrrjdjupPpwGwoB4Ql4D3vzECRE0fZu8fzdvNDfc=";
++    cp313-aarch64-linux = "sha256-mGCW2DuX78fsF+yHpOlFrb8Ba4+blaoxJyGFpHKFj0g=";
++    cp313-x86_64-darwin = "sha256-j+rtdZciC5pZA+ususoB40boy6eTQU59Vc5v7cVW1dU=";
++    cp313-x86_64-linux = "sha256-BojYfDIDbuduitMQU15+YcG2NmfxztZAfQrT5LaI+Ng=";
++  };
++  hash =
++    hashes."${pyShortVersion}-${stdenv.system}"
++      or (throw "Unsupported Python version: ${python.pythonVersion}");
++in
++buildPythonPackage rec {
++  pname = "blackfire";
++  version = "1.20.26";
++  inherit format;
++
++  src = fetchPypi {
++    inherit pname version;
++    python = pyShortVersion;
++    abi = pyShortVersion;
++    dist = pyShortVersion;
++    inherit format platform hash;
++  };
++
++  pythonImportsCheck = [
++    "blackfire"
++  ];
++
++  meta = {
++    description = "Blackfire Python SDK";
++    homepage = "https://github.com/blackfireio/python-sdk";
++    license = with lib.licenses; [
++      mit
++      unfree
++    ];
++    platforms = builtins.attrNames platforms;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e9e11f6e6a8..20c6d36776d3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1880,6 +1880,8 @@ self: super: with self; {
+ 
+   blacken-docs = callPackage ../development/python-modules/blacken-docs { };
+ 
++  blackfire = callPackage ../development/python-modules/blackfire { };
++
+   blackjax = callPackage ../development/python-modules/blackjax { };
+ 
+   blackrenderer = callPackage ../development/python-modules/blackrenderer { };

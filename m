@@ -1,82 +1,91 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gtk-session-lock: init at 0.2.0
-Date: Fri, 19 Apr 2024 18:19:55 +0000
-Message-ID: <305361.patch.8ff422e5d541@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gtklock: 2.1.0 -> 3.0.0
+Date: Fri, 19 Apr 2024 18:19:56 +0000
+Message-ID: <305361.patch.fe5f021af6b0@nixpkgs.nixlore.dev>
 In-Reply-To: <305361@nixpkgs.nixlore.dev>
 References: <305361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305361/commits/8ff422e5d541de4a7a33e17c6da469c853d84f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305361/commits/fe5f021af6b0c4e7e82299b038bdc4b3d7872bc6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gt/gtk-session-lock/package.nix | 57 ++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/gt/gtk-session-lock/package.nix
+ pkgs/tools/wayland/gtklock/default.nix | 32 ++++++++++++--------------
+ 1 file changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/gt/gtk-session-lock/package.nix b/pkgs/by-name/gt/gtk-session-lock/package.nix
-new file mode 100644
-index 000000000000..713c9aa3c760
---- /dev/null
-+++ b/pkgs/by-name/gt/gtk-session-lock/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
+diff --git a/pkgs/tools/wayland/gtklock/default.nix b/pkgs/tools/wayland/gtklock/default.nix
+index 0b583ad8743e..841dbd245b3f 100644
+--- a/pkgs/tools/wayland/gtklock/default.nix
++++ b/pkgs/tools/wayland/gtklock/default.nix
+@@ -1,45 +1,43 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, wrapGAppsHook
+-, pam
 +, meson
 +, ninja
-+, pkg-config
-+, gobject-introspection
-+, vala
+ , scdoc
+-, gtk3
+ , pkg-config
+-, gtk-layer-shell
+-, glib
+-, librsvg
+-, wayland
+-, wayland-scanner
++, wrapGAppsHook
 +, gtk3
-+, wayland-scanner
-+, wayland
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gtk-session-lock";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Cu3PO42";
-+    repo = "gtk-session-lock";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-SHKAYmdev08oRB/V6UpfSFqYwplF59IaNSOoWcACPig=";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  nativeBuildInputs = [
++, pam
++, gtk-session-lock
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtklock";
+-  version = "2.1.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jovanlanik";
+-    repo = pname;
++    repo = "gtklock";
+     rev = "v${version}";
+-    sha256 = "sha256-Jh+BmtKGaLgAcTXc44ydV83dp/W4wzByehUWyeyBoFI=";
++    hash = "sha256-B6pySjiwPBRFb4avE9NHsS1KkWMPW81DAqYro/wtrmQ=";
+   };
+ 
+   nativeBuildInputs = [
 +    meson
 +    ninja
-+    pkg-config
-+    gobject-introspection
-+    vala
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    wayland
-+  ];
-+
-+  # Tests are not fully prepared, but may be enabled in later versions
-+  doCheck = false;
-+
+     scdoc
+     pkg-config
+-    wayland-scanner
+-    glib
+     wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    wayland
+     gtk3
+     pam
+-    gtk-layer-shell
+-    librsvg
++    gtk-session-lock
+   ];
+ 
 +  strictDeps = true;
 +
-+  meta = {
-+    description = "A library to use GTK 3 to build screen lockers using ext-session-lock-v1 protocol";
-+    homepage = "https://github.com/Cu3PO42/gtk-session-lock";
-+    # The author stated "GTK Session Lock is licensed under the GNU General
-+    # Public License version 3.0 or any later version approved by me (Cu3PO42)."
-+    # Since we don't know if the author will approve later versions, we mark gpl3Only
-+    license = with lib.licenses; [ gpl3Only ];
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+  };
-+})
+   installFlags = [
+     "DESTDIR=$(out)"
+     "PREFIX="
+@@ -51,7 +49,7 @@ stdenv.mkDerivation rec {
+       Important note: for gtklock to work you need to set "security.pam.services.gtklock = {};" manually.
+     ''; # Following  nixpkgs/pkgs/applications/window-managers/sway/lock.nix
+     homepage = "https://github.com/jovanlanik/gtklock";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ dit7ya ];
+     platforms = platforms.linux;
+     mainProgram = "gtklock";

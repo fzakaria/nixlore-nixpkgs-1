@@ -1,55 +1,126 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsync: 3.2.7 -> 3.3.0; removed patches
-Date: Fri, 19 Apr 2024 11:43:33 +0000
-Message-ID: <305294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsync: 3.2.7 -> 3.3.0
+Date: Fri, 19 Apr 2024 11:43:34 +0000
+Message-ID: <305294.patch.21604e8d2bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <305294@nixpkgs.nixlore.dev>
+References: <305294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305294/commits/21604e8d2bf42519fd3eeb9fc539d92919bea92e
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/305168
-
-https://github.com/RsyncProject/rsync/releases/tag/v3.3.0
-https://download.samba.org/pub/rsync/NEWS#3.3.0
-
-- removed `rsync-fortified-strlcpy-fix.patch` as https://github.com/RsyncProject/rsync/pull/513 and https://github.com/RsyncProject/rsync/pull/592 have been merged and is included in the 3.3.0 release
-- removed the `configure.ac-fix-failing-IPv6-check.patch` as https://github.com/RsyncProject/rsync/pull/558 has been merged and is included in the 3.3.0 release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../configure.ac-fix-failing-IPv6-check.patch | 12 -----
+ .../networking/sync/rsync/default.nix         | 12 +----
+ .../rsync/rsync-fortified-strlcpy-fix.patch   | 49 -------------------
+ 3 files changed, 2 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
+ delete mode 100644 pkgs/applications/networking/sync/rsync/rsync-fortified-strlcpy-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305294
-base-commit: 183a214e9e4d9e253165b9d0b98db0891163fa67
+diff --git a/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch b/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
+deleted file mode 100644
+index 3305653d025f..000000000000
+--- a/pkgs/applications/networking/sync/rsync/configure.ac-fix-failing-IPv6-check.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff -rup rsync-3.2.7/configure.sh rsync-3.2.7-fixed/configure.sh
+---- rsync-3.2.7/configure.sh	2022-10-20 17:57:22
+-+++ rsync-3.2.7-fixed/configure.sh	2024-01-01 19:51:58
+-@@ -7706,7 +7706,7 @@ else $as_nop
+- #include <stdlib.h>
+- #include <sys/types.h>
+- #include <sys/socket.h>
+--main()
+-+int main()
+- {
+-    if (socket(AF_INET6, SOCK_STREAM, 0) < 0)
+-      exit(1);
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index 8fb607979100..8846bea0a49b 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -20,24 +20,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rsync";
+-  version = "3.2.7";
++  version = "3.3.0";
+ 
+   src = fetchurl {
+     # signed with key 0048 C8B0 26D4 C96F 0E58  9C2F 6C85 9FB1 4B96 A8C5
+     url = "mirror://samba/rsync/src/rsync-${version}.tar.gz";
+-    sha256 = "sha256-Tn2dP27RCHjFjF+3JKZ9rPS2qsc0CxPkiPstxBNG8rs=";
++    hash = "sha256-c5nppnCMMtZ4pypjIZ6W8jvgviM25Q/RNISY0HBB35A=";
+   };
+ 
+   nativeBuildInputs = [ perl ];
+ 
+-  patches = [
+-    # https://github.com/WayneD/rsync/issues/511#issuecomment-1774612577
+-    # original source: https://build.opensuse.org/package/view_file/network/rsync/rsync-fortified-strlcpy-fix.patch?expand=1&rev=3f8dd2f4a404c96c0f69176e60893714
+-    ./rsync-fortified-strlcpy-fix.patch
+-    # https://github.com/WayneD/rsync/pull/558
+-    ./configure.ac-fix-failing-IPv6-check.patch
+-  ];
+-
+   buildInputs = [ libiconv zlib popt ]
+     ++ lib.optional enableACLs acl
+     ++ lib.optional enableZstd zstd
+diff --git a/pkgs/applications/networking/sync/rsync/rsync-fortified-strlcpy-fix.patch b/pkgs/applications/networking/sync/rsync/rsync-fortified-strlcpy-fix.patch
+deleted file mode 100644
+index 296445b4bb56..000000000000
+--- a/pkgs/applications/networking/sync/rsync/rsync-fortified-strlcpy-fix.patch
++++ /dev/null
+@@ -1,49 +0,0 @@
+-From 1f83963f59960150e8c46112daa8411324c1f209 Mon Sep 17 00:00:00 2001
+-From: Jiri Slaby <jslaby@suse.cz>
+-Date: Fri, 18 Aug 2023 08:26:20 +0200
+-Subject: [PATCH] exclude: fix crashes with fortified strlcpy()
+-
+-Fortified (-D_FORTIFY_SOURCE=2 for gcc) builds make strlcpy() crash when
+-its third parameter (size) is larger than the buffer:
+-  $ rsync -FFXHav '--filter=merge global-rsync-filter' Align-37-43/ xxx
+-  sending incremental file list
+-  *** buffer overflow detected ***: terminated
+-
+-It's in the exclude code in setup_merge_file():
+-  strlcpy(y, save, MAXPATHLEN);
+-
+-Note the 'y' pointer was incremented, so it no longer points to memory
+-with MAXPATHLEN "owned" bytes.
+-
+-Fix it by remembering the number of copied bytes into the 'save' buffer
+-and use that instead of MAXPATHLEN which is clearly incorrect.
+-
+-Fixes #511.
+----
+- exclude.c | 5 +++--
+- 1 file changed, 3 insertions(+), 2 deletions(-)
+-
+-diff --git a/exclude.c b/exclude.c
+-index ffe55b167..1a5de3b9e 100644
+---- a/exclude.c
+-+++ b/exclude.c
+-@@ -720,7 +720,8 @@ static BOOL setup_merge_file(int mergelist_num, filter_rule *ex,
+- 	parent_dirscan = True;
+- 	while (*y) {
+- 		char save[MAXPATHLEN];
+--		strlcpy(save, y, MAXPATHLEN);
+-+		/* copylen is strlen(y) which is < MAXPATHLEN. +1 for \0 */
+-+		size_t copylen = strlcpy(save, y, MAXPATHLEN) + 1;
+- 		*y = '\0';
+- 		dirbuf_len = y - dirbuf;
+- 		strlcpy(x, ex->pattern, MAXPATHLEN - (x - buf));
+-@@ -734,7 +735,7 @@ static BOOL setup_merge_file(int mergelist_num, filter_rule *ex,
+- 			lp->head = NULL;
+- 		}
+- 		lp->tail = NULL;
+--		strlcpy(y, save, MAXPATHLEN);
+-+		strlcpy(y, save, copylen);
+- 		while ((*x++ = *y++) != '/') {}
+- 	}
+- 	parent_dirscan = False;
+-

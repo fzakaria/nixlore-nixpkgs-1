@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ayatana-indicator-sound: init & add to Lomiri
-Date: Fri, 19 Apr 2024 00:17:10 +0000
-Message-ID: <305127.c2065522304@nixpkgs.nixlore.dev>
-In-Reply-To: <305127@nixpkgs.nixlore.dev>
-References: <305127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anilibria-winmaclinux: 1.2.16.1 -> 1.2.16.2
+Date: Fri, 19 Apr 2024 00:20:05 +0000
+Message-ID: <305151.merged.1713486005@nixpkgs.nixlore.dev>
+In-Reply-To: <305151@nixpkgs.nixlore.dev>
+References: <305151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305127#issuecomment-2065522304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305151
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ayatana-indicator-sound ayatana-indicator-sound.passthru.tests
+Merged into master as 2e70132eb32780b96e2af26551c7487b49ebbaa8.

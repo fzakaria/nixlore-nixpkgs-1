@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solitaire-tui: init at 0-unstable-2023-04-20
-Date: Thu, 18 Apr 2024 22:31:16 +0000
-Message-ID: <303222.c2065432092@nixpkgs.nixlore.dev>
-In-Reply-To: <303222@nixpkgs.nixlore.dev>
-References: <303222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-12
+Date: Fri, 19 Apr 2024 08:24:04 +0000
+Message-ID: <303527.c2066081403@nixpkgs.nixlore.dev>
+In-Reply-To: <303527@nixpkgs.nixlore.dev>
+References: <303527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303222#issuecomment-2065432092
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303527#issuecomment-2066081403
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #305158
+Overall it's still not great, but we might be getting close to mergeable state
+https://hydra.nixos.org/eval/1805777?compare=1805776#tabs-now-fail

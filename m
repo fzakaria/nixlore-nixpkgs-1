@@ -1,25 +1,25 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/61] lxqt.lxqt-archiver: 0.9.0 -> 1.0.0
-Date: Fri, 19 Apr 2024 22:19:45 +0000
-Message-ID: <305405.patch.3165ab733168@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/61] lxqt.lxqt-build-tools: 0.13.0 -> 2.0.0
+Date: Fri, 19 Apr 2024 22:19:46 +0000
+Message-ID: <305405.patch.5f7856b9c4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <305405@nixpkgs.nixlore.dev>
 References: <305405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/3165ab73316813fd51b8ffcd84296c3d7fca4e46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305405/commits/5f7856b9c4bafb8153acaa050f4515ce72a2530c
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-archiver/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../lxqt/lxqt-build-tools/default.nix         | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-archiver/default.nix b/pkgs/desktops/lxqt/lxqt-archiver/default.nix
-index 0adf8a085965..9cef42cdb629 100644
---- a/pkgs/desktops/lxqt/lxqt-archiver/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-archiver/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
+index 4398dd342774..418738f5853b 100644
+--- a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
 @@ -1,5 +1,5 @@
  { lib
 -, mkDerivation
@@ -27,45 +27,60 @@ index 0adf8a085965..9cef42cdb629 100644
  , fetchFromGitHub
  , cmake
  , pkg-config
-@@ -10,19 +10,20 @@
- , menu-cache
+@@ -7,36 +7,37 @@
  , qtbase
- , qttools
--, qtx11extras
-+, qtwayland
+ , glib
+ , perl
 +, wrapQtAppsHook
  , gitUpdater
++, version ? "2.0.0"
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-archiver";
--  version = "0.9.0";
-+  version = "1.0.0";
+   pname = "lxqt-build-tools";
+-  version = "0.13.0";
++  inherit version;
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-archiver";
+     repo = pname;
      rev = version;
--    hash = "sha256-8pfUpyjn01D8CL+2PjGkZqyHu+lpHZIXlXn67rZoxMY=";
-+    hash = "sha256-32Wq0Faphu0uSG0RdOqrDD/igrNaP6l1mtuV+HcsdcQ=";
+-    hash = "sha256-4/hVlEdqqqd6CNitCRkIzsS1R941vPJdirIklp4acXA=";
++    hash = {
++      "0.13.0" = "sha256-4/hVlEdqqqd6CNitCRkIzsS1R941vPJdirIklp4acXA=";
++      "2.0.0" = "sha256-ZFvnIumP03Mp+4OHPe1yMVsSYhMmYUY1idJGCAy5IhA=";
++    }."${version}";
    };
  
+   postPatch = ''
+     # Nix clang on darwin identifies as 'Clang', not 'AppleClang'
+     # Without this, dependants fail to link.
+     substituteInPlace cmake/modules/LXQtCompilerSettings.cmake \
+-      --replace AppleClang Clang
+-
+-    # GLib 2.72 moved the file from gio-unix-2.0 to gio-2.0.
+-    # https://github.com/lxqt/lxqt-build-tools/pull/74
+-    substituteInPlace cmake/find-modules/FindGLIB.cmake \
+-      --replace gio/gunixconnection.h gio/gunixfdlist.h
++      --replace-fail AppleClang Clang
+   '';
+ 
    nativeBuildInputs = [
-@@ -30,6 +31,7 @@ mkDerivation rec {
+     cmake
      pkg-config
-     lxqt-build-tools
-     qttools
+     setupHook
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
-@@ -38,7 +40,7 @@ mkDerivation rec {
-     libfm-qt
-     menu-cache
-     qtbase
--    qtx11extras
-+    qtwayland
-   ];
+@@ -54,8 +55,7 @@ mkDerivation rec {
+   # We're dependent on this macro doing add_definitions in most places
+   # But we have the setup-hook to set the values.
+   postInstall = ''
+-    rm $out/share/cmake/lxqt-build-tools/modules/LXQtConfigVars.cmake
+-    cp ${./LXQtConfigVars.cmake} $out/share/cmake/lxqt-build-tools/modules/LXQtConfigVars.cmake
++    cp ${./LXQtConfigVars.cmake} $out/share/cmake/lxqt${lib.optionalString (lib.versionAtLeast version "2.0.0") "2"}-build-tools/modules/LXQtConfigVars.cmake
+   '';
  
-   hardeningDisable = [ "format" ];
+   passthru.updateScript = gitUpdater { };

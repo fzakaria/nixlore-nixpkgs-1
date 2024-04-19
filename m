@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_8.r8125: 9.012.03 -> 9.013.02
-Date: Fri, 19 Apr 2024 01:26:57 +0000
-Message-ID: <305182.patch.fdb56277ab67@nixpkgs.nixlore.dev>
-In-Reply-To: <305182@nixpkgs.nixlore.dev>
-References: <305182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.11] forgejo: 1.20.6-1-unstable-2024-02-22 -> 1.20.6-1-unstable-2024-04-18
+Date: Fri, 19 Apr 2024 01:26:59 +0000
+Message-ID: <305156.merged.1713490019@nixpkgs.nixlore.dev>
+In-Reply-To: <305156@nixpkgs.nixlore.dev>
+References: <305156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305182/commits/fdb56277ab67beef927ba4fa810af67bfd913cde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305156
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/r8125/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-index 1c261355954a..9b5210350bdd 100644
---- a/pkgs/os-specific/linux/r8125/default.nix
-+++ b/pkgs/os-specific/linux/r8125/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   pname = "r8125";
-   # On update please verify (using `diff -r`) that the source matches the
-   # realtek version.
--  version = "9.012.03";
-+  version = "9.013.02";
- 
-   # This is a mirror. The original website[1] doesn't allow non-interactive
-   # downloads, instead emailing you a download link.
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     owner = "louistakepillz";
-     repo = "r8125";
-     rev = version;
--    sha256 = "sha256-+CrxvKB96QOcOo87McZOt/XUhriTtTV8jTQgpBG3ejs=";
-+    sha256 = "sha256-i45xKF5WVN+nNhpD6HWZHvGgxuaD/YhMHERqW8/bC5Y=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+Merged into release-23.11 as e8aa3cfa64324c2e9c13086a556ab428829b7b1b.

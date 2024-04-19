@@ -1,71 +1,56 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant-custom-components.xiaomi_gateway3: init at 4.0.3
-Date: Fri, 19 Apr 2024 02:06:14 +0000
-Message-ID: <305196.patch.06ccdd64827d@nixpkgs.nixlore.dev>
-In-Reply-To: <305196@nixpkgs.nixlore.dev>
-References: <305196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gamin, fileschanged: remove
+Date: Fri, 19 Apr 2024 02:15:49 +0000
+Message-ID: <305197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305196/commits/06ccdd64827dd973bfad0861bd9e3f968ce508ef
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305197
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/default.nix             |  2 ++
- .../xiaomi_gateway3/default.nix               | 32 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/default.nix
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index ded8fa199118..acfcf038f20e 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -44,6 +44,8 @@
- 
-   waste_collection_schedule = callPackage ./waste_collection_schedule {};
- 
-+  xiaomi_gateway3 = callPackage ./xiaomi_gateway3 {};
-+
-   xiaomi_miot = callPackage ./xiaomi_miot {};
- 
-   yassi = callPackage ./yassi {};
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/default.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/default.nix
-new file mode 100644
-index 000000000000..fd453e0d321c
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildHomeAssistantComponent
-+, fetchFromGitHub
-+, zigpy
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "AlexxIT";
-+  domain = "xiaomi_gateway3";
-+  version = "4.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "AlexxIT";
-+    repo = "XiaomiGateway3";
-+    rev = "v${version}";
-+    hash = "sha256-YGaVQaz3A0yM8AIC02CvMKWMJ3tW3OADYgKY8ViIt5U=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    zigpy
-+  ];
-+
-+  dontBuild = true;
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/AlexxIT/XiaomiGateway3/releases/tag/v{version}";
-+    description = "Home Assistant custom component for control Xiaomi Multimode Gateway (aka Gateway 3), Xiaomi Multimode Gateway 2, Aqara Hub E1 on default firmwares over LAN";
-+    homepage = "https://github.com/AlexxIT/XiaomiGateway3";
-+    maintainers = with maintainers; [ azuwis ];
-+    license = licenses.mit;
-+  };
-+}
+The projects have not been in development for around a decade. The original source for gamin does not exist. Although it exists in gnome archive now, it only has one similarily unmaintained tool.
+
+Remove both instead of fixing gamin for the latest clang update.
+
+[gamin repo](https://gitlab.gnome.org/Archive/gamin/-/tree/master), last change merged 8y ago (developed 12y ago)
+[fileschanged releases](http://download.savannah.nongnu.org/releases/fileschanged/) last release 18y ago
+
+Closes #338648
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305197
+base-commit: c42532606741d4c26453e57b1e0994e7694eee78

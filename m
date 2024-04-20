@@ -1,49 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.githubkit: refactor
-Date: Sat, 20 Apr 2024 14:30:15 +0000
-Message-ID: <305562.patch.44cd30279613@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.githubkit: foramt with nixfmt
+Date: Sat, 20 Apr 2024 14:30:16 +0000
+Message-ID: <305562.patch.f4fe9076efaa@nixpkgs.nixlore.dev>
 In-Reply-To: <305562@nixpkgs.nixlore.dev>
 References: <305562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305562/commits/44cd302796135026a743cc442485670adada14ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305562/commits/f4fe9076efaab3b11885e69b4f4020a95d40c6ac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/githubkit/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ .../python-modules/githubkit/default.nix      | 47 ++++++++-----------
+ 1 file changed, 19 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index 8c2e54f8f1c4..8c5284f65129 100644
+index 8c5284f65129..3a8f62f6a02d 100644
 --- a/pkgs/development/python-modules/githubkit/default.nix
 +++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -10,7 +10,6 @@
- , pytest-xdist
- , pytestCheckHook
- , pythonOlder
--, pythonRelaxDepsHook
- , typing-extensions
+@@ -1,16 +1,17 @@
+-{ lib
+-, anyio
+-, buildPythonPackage
+-, fetchFromGitHub
+-, hishel
+-, httpx
+-, poetry-core
+-, pydantic
+-, pyjwt
+-, pytest-xdist
+-, pytestCheckHook
+-, pythonOlder
+-, typing-extensions
++{
++  lib,
++  anyio,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hishel,
++  httpx,
++  poetry-core,
++  pydantic,
++  pyjwt,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  typing-extensions,
  }:
  
-@@ -28,10 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-uxXRDavp5c3e1MOZR2B4wUxEHh6K81avTeaIVsOdup8=";
-   };
- 
--  pythonRelaxDeps = [
--    "hishel"
--  ];
--
-   postPatch = ''
-     substituteInPlace pyproject.toml \
+ buildPythonPackage rec {
+@@ -32,9 +33,7 @@ buildPythonPackage rec {
        --replace-fail "--cov=githubkit --cov-append --cov-report=term-missing" ""
-@@ -39,7 +34,6 @@ buildPythonPackage rec {
+   '';
  
-   build-system = [
-     poetry-core
--    pythonRelaxDepsHook
-   ];
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
    dependencies = [
+     hishel
+@@ -48,15 +47,9 @@ buildPythonPackage rec {
+       anyio
+       pyjwt
+     ];
+-    jwt = [
+-      pyjwt
+-    ];
+-    auth-app = [
+-      pyjwt
+-    ];
+-    auth-oauth-device = [
+-      anyio
+-    ];
++    jwt = [ pyjwt ];
++    auth-app = [ pyjwt ];
++    auth-oauth-device = [ anyio ];
+     auth = [
+       anyio
+       pyjwt
+@@ -68,9 +61,7 @@ buildPythonPackage rec {
+     pytest-xdist
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+-  pythonImportsCheck = [
+-    "githubkit"
+-  ];
++  pythonImportsCheck = [ "githubkit" ];
+ 
+   disabledTests = [
+     # Tests require network access

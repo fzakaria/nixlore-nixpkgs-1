@@ -1,31 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest: fix hash
-Date: Sat, 20 Apr 2024 08:17:40 +0000
-Message-ID: <305483.patch.5bc788216ada@nixpkgs.nixlore.dev>
-In-Reply-To: <305483@nixpkgs.nixlore.dev>
-References: <305483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: Fix FreeBSD build
+Date: Sat, 20 Apr 2024 08:17:42 +0000
+Message-ID: <305408.c2067600529@nixpkgs.nixlore.dev>
+In-Reply-To: <305408@nixpkgs.nixlore.dev>
+References: <305408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305483/commits/5bc788216adaa882f93443f25dea30ba95f05dce
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305408#issuecomment-2067600529
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/nest/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> [ce789e7](https://github.com/NixOS/nixpkgs/commit/ce789e7e35e7cf72f5424f35d1b8b3ffcedd9226) wasn't quite right, because multiple outputs.
 
-diff --git a/pkgs/applications/science/biology/nest/default.nix b/pkgs/applications/science/biology/nest/default.nix
-index 2e5eac788139..807af7ce488a 100644
---- a/pkgs/applications/science/biology/nest/default.nix
-+++ b/pkgs/applications/science/biology/nest/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "nest";
-     repo = "nest-simulator";
-     rev = "v${version}";
--    hash = "sha256-KoeehD0HNG6Uafv6ICf8d4gjggJ7+/8RBJCpttf7AGk=";
-+    hash = "sha256-EwhpsfRmBLJnPiH6hXQXgG9jSNoC2oqq5lZ6t038VpI=";
-   };
- 
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/commit/ce789e7e35e7cf72f5424f35d1b8b3ffcedd9226 got it right except for llvm12, all the others (13-git) were handled properly. not sure how llvm12 was missed as i diffed the files against themselves but i might've been sloppy there if the freebsd build was broken in other ways, though i thought 12 worked and 13 & 14 were broken due to libunwind or something, but that could've been pkgsLLVM or aarch64 pkgsLLVM. 
+
+https://github.com/NixOS/nixpkgs/blob/ce789e7e35e7cf72f5424f35d1b8b3ffcedd9226/pkgs/development/compilers/llvm/16/libcxx/default.nix#L101-L107

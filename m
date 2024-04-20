@@ -1,68 +1,47 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.11-mechanize (calibre dependency)
-Date: Sat, 20 Apr 2024 15:56:49 +0000
-Message-ID: <305577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trust-dns: fix hash
+Date: Sat, 20 Apr 2024 16:01:37 +0000
+Message-ID: <305578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305577
-X-GitHub-Login: cterence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305578
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build [calibre](https://mynixos.com/nixpkgs/package/calibre)
+## Things done
 
-### Build log
-```
-error: builder for '/nix/store/m8jac0sxy76shl6iz4dy13q2bfjg3h4g-python3.11-mechanize-0.4.9.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > test/test_urllib2.py::test_response
-       >   /nix/store/89hrs5x213f2h077mdfcqa2is08wfff6-python3.11-pytest-8.1.1/lib/python3.11/site-packages/_pytest/python.py:199: PytestReturnNotNoneWarning: Expected None, but test/test_urllib2.py::test_response returned <response_seek_wrapper at 0x7ffff5de9310 whose wrapped object = <closeable_response at 0x7ffff5de9010 whose fp = <_io.BytesIO object at 0x7ffff5ad5440>>>, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
-       >     warnings.warn(
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > FAILED test/test_urllib2.py::HandlerTests::test_ftp - AssertionError: 'image/gif' != None
-       > =========== 1 failed, 249 passed, 3 deselected, 6 warnings in 1.90s ============
-       > /nix/store/9wnvhjyxjykwn5y06xc9a2h8rs5fbfia-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/m8jac0sxy76shl6iz4dy13q2bfjg3h4g-python3.11-mechanize-0.4.9.drv'.
-error: 1 dependencies of derivation '/nix/store/d647qy0idjbk92q6daj4khy2a0asjks7-calibre-7.8.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/dlxqbi87a5mc531ay5samzcj31293k1w-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ibfb4qlsnndjakkibsq5ykjair850nsq-nixos-system-t14s-24.05.20240419.5c24cf2.drv' failed to build
-```
-### Additional context
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-python3.11-mechanize is a dependency of calibre.
-Looks like the tests for the library are failing for the same assertion error : https://github.com/python-mechanize/mechanize/runs/23956922585 (detailed logs [here](https://dev.azure.com/divok/mechanize/_build/results?buildId=279&view=logs&jobId=e0559558-a9e0-59ed-a1f1-6f35696a7b48&j=e0559558-a9e0-59ed-a1f1-6f35696a7b48&t=df474825-f6bd-5645-ff6f-91070ede1e55)).
-
-### Notify maintainers
-
-@pSub (calibre)
-@ryantm
-@fabaff
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.5, NixOS, 24.05 (Uakari), 24.05.20240412.cfd6b5f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/yy5l09gfsagkv8rswblknmsjc2gyr20d-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305577
+GitHub: https://github.com/NixOS/nixpkgs/pull/305578
+base-commit: 0c97ced70e0b92d46e5e53e239fec5201f8b0811

@@ -1,50 +1,165 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sund3RRR" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gi-crystal: remove package
-Date: Sat, 20 Apr 2024 08:30:33 +0000
-Message-ID: <305484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gi-crystal: remove package
+Date: Sat, 20 Apr 2024 08:30:34 +0000
+Message-ID: <305484.patch.4938aff45229@nixpkgs.nixlore.dev>
+In-Reply-To: <305484@nixpkgs.nixlore.dev>
+References: <305484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484/commits/4938aff452291ed248c5b1199ffcbfe36879e792
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Remove `gi-crystal` package because it is useless now as we have `copyShardDeps` flag in `buildCrystalPackage` func, so `gi-crystal` works now without any patches and packaging.
-Since both packages that depend on gi-crystal are [broken](https://github.com/NixOS/nixpkgs/pull/303173#issuecomment-2049162658), we can remove `gi-crystal` now.
-But it is better to wait until [collision](https://github.com/NixOS/nixpkgs/pull/282286) and [rtfm](https://github.com/NixOS/nixpkgs/pull/305481) are merged.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gi-crystal/default.nix | 42 --------------
+ pkgs/development/tools/gi-crystal/src.patch   | 57 -------------------
+ .../store-friendly-library-name.patch         | 10 ----
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 111 deletions(-)
+ delete mode 100644 pkgs/development/tools/gi-crystal/default.nix
+ delete mode 100644 pkgs/development/tools/gi-crystal/src.patch
+ delete mode 100644 pkgs/development/tools/gi-crystal/store-friendly-library-name.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305484
-base-commit: 5fdcda56d095810d4f9455771ece09ef43edc4f5
+diff --git a/pkgs/development/tools/gi-crystal/default.nix b/pkgs/development/tools/gi-crystal/default.nix
+deleted file mode 100644
+index 8b664ee1e00f..000000000000
+--- a/pkgs/development/tools/gi-crystal/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, crystal
+-, gobject-introspection
+-}:
+-crystal.buildCrystalPackage rec {
+-  pname = "gi-crystal";
+-  version = "0.21.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "hugopl";
+-    repo = "gi-crystal";
+-    rev = "v${version}";
+-    hash = "sha256-hL+4MvJn1z9UKCtyvU4zzIxOwRyYQ3Qt4qRb5F0J+sg=";
+-  };
+-
+-  # Make sure gi-crystal picks up the name of the so or dylib and not the leading nix store path
+-  # when the package name happens to start with “lib”.
+-  patches = [ ./src.patch ./store-friendly-library-name.patch ];
+-
+-  nativeBuildInputs = [ gobject-introspection ];
+-  buildTargets = [ "generator" ];
+-
+-  doCheck = false;
+-  doInstallCheck = false;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir $out
+-    cp -r * $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "GI Crystal is a binding generator used to generate Crystal bindings for GObject based libraries using GObject Introspection.";
+-    homepage = "https://github.com/hugopl/gi-crystal";
+-    mainProgram = "gi-crystal";
+-    maintainers = with maintainers; [ sund3RRR ];
+-  };
+-}
+diff --git a/pkgs/development/tools/gi-crystal/src.patch b/pkgs/development/tools/gi-crystal/src.patch
+deleted file mode 100644
+index eb18035f9941..000000000000
+--- a/pkgs/development/tools/gi-crystal/src.patch
++++ /dev/null
+@@ -1,57 +0,0 @@
+---- a/src/generator/main.cr	2023-07-14 18:30:47.687581729 +0300
+-+++ b/src/generator/main.cr	2023-07-17 07:55:24.177630085 +0300
+-@@ -1,6 +1,8 @@
+- require "colorize"
+- require "log"
+- require "option_parser"
+-+require "file"
+-+require "file_utils"
+- 
+- require "./binding_config"
+- require "./error"
+-@@ -43,7 +45,7 @@
+-     end
+-   end
+- 
+--  output_dir = Path.new(project_dir, "lib/gi-crystal/src/auto").normalize if output_dir.nil?
+-+  output_dir = Path.new(Dir.current, "lib/gi-crystal/src/auto").normalize if output_dir.nil?
+-   extra_bindings = argv.map { |path| Path.new(path).expand.to_s }
+- 
+-   {output_dir:     output_dir,
+-@@ -74,11 +76,23 @@
+-   end
+- end
+- 
+--private def find_bindings : Array(String)
+--  find_pattern = Path.new(project_dir, "**/binding.yml").normalize
+-+private def find_bindings_yml(path) : Array(String)
+-+  find_pattern = File.join(path, "**/binding.yml")
+-   Dir[find_pattern]
+- end
+- 
+-+private def find_bindings : Array(String)
+-+  current_directory = Dir.current
+-+
+-+  bindings = find_bindings_yml(current_directory)
+-+  Dir.glob(File.join(current_directory, "**/*")).each do |path|
+-+      if File.symlink?(path)
+-+        bindings += find_bindings_yml(path)
+-+      end
+-+  end
+-+  bindings
+-+end
+-+
+- private def format_files(dir)
+-   # We need to chdir into output dir since the formatter ignores everything under `lib` dir.
+-   Dir.cd(dir) { `crystal tool format` }
+-@@ -102,7 +116,9 @@
+-   Log.info { "Generating bindings at #{options[:output_dir]}" }
+- 
+-   Generator::DocRepo.disable! unless options[:doc_gen]
+--
+-+  
+-+  FileUtils.cp_r(project_dir, File.join(Dir.current, "lib/gi-crystal"))
+-+  
+-   binding_yamls = find_bindings.concat(options[:extra_bindings])
+-   binding_yamls.each do |file|
+-     Log.info { "Using binding config at #{file}" }
+diff --git a/pkgs/development/tools/gi-crystal/store-friendly-library-name.patch b/pkgs/development/tools/gi-crystal/store-friendly-library-name.patch
+deleted file mode 100644
+index c6fd4e18c8db..000000000000
+--- a/pkgs/development/tools/gi-crystal/store-friendly-library-name.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/src/generator/lib_gen.cr	1969-12-31 17:00:01.000000000 -0700
+-+++ b/src/generator/lib_gen.cr	2023-07-14 11:48:41.509397114 -0600
+-@@ -10,7 +10,7 @@
+- 
+-     private def libraries : Array(String)
+-       namespace.shared_libraries.map do |library|
+--        library[/lib([^\/]+)\.(?:so|.+?\.dylib).*/, 1]
+-+        library[/(?:\/[^\/]*)+\/lib([^\/]+)\.(?:so|.+?\.dylib).*/, 1]
+-       end
+-     end
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf1320fe2b13..cd95bd0ecaa3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8421,8 +8421,6 @@ with pkgs;
+ 
+   ghz = callPackage ../tools/networking/ghz { };
+ 
+-  gi-crystal = callPackage ../development/tools/gi-crystal { };
+-
+   gibberish-detector = with python3Packages; toPythonApplication gibberish-detector;
+ 
+   gibo = callPackage ../tools/misc/gibo { };

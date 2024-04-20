@@ -1,34 +1,66 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: VLC v4
-Date: Sat, 20 Apr 2024 16:06:41 +0000
-Message-ID: <305581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dub-to-nix,buildDubPackage: allow git-type dependencies
+Date: Sat, 20 Apr 2024 16:09:09 +0000
+Message-ID: <305582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305581
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305582
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-VLC is a cross-platform media player and streaming server.
+Closes: https://github.com/NixOS/nixpkgs/issues/305440
 
-Version 4 add new features, such as new redesigned UI, fixed Wayland support (current version blinks even with `export QT_QPA_PLATFORM="wayland"`), QT6, etc. You can read [here](https://news.itsfoss.com/vlc-4-features/) more.
+This PR adds support to `dub-to-nix` for processing other types of entries in `dub.selections.json`.
 
-**Metadata**
+It will now be able to parse and prefetch git-type dependencies and it will filter out `path` type dependencies.
+The custom lockfile format is only extended, so no breaking changes for previously generated lockfiles.
 
-* homepage URL: https://nightlies.videolan.org/
-* source URL: https://code.videolan.org/videolan/vlc
-* license: GPLv2 or later
-* platforms: Linux, as Darwin seems to be unsupported in NixOS VLC v3.
+I also added the relevant logic to `buildDubPackage` that copies the directory fetched by `fetchgit` to the appropriate location.
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+The PR only causes rebuilds for other packages because of comment/whitespace differences in buildDubPackage. Other than this, other packages should be unaffected.
+
+---
+
+~I temporarily added the `sideloader` package's derivation to the PR to show that it works.~
+
+Edit: I've removed it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305581
+GitHub: https://github.com/NixOS/nixpkgs/pull/305582
+base-commit: 4b6275c1041a05ae51bf015af753b46089130e53

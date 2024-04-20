@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtfm: 0.2.4 -> 0.4.1
+Subject: Re: [PATCH 0/2] tijolo: 0.7.4 -> 0.8.1
 Date: Sat, 20 Apr 2024 09:25:52 +0000
-Message-ID: <305481.c2067616147@nixpkgs.nixlore.dev>
-In-Reply-To: <305481@nixpkgs.nixlore.dev>
-References: <305481@nixpkgs.nixlore.dev>
+Message-ID: <305496.c2067616151@nixpkgs.nixlore.dev>
+In-Reply-To: <305496@nixpkgs.nixlore.dev>
+References: <305496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305481#issuecomment-2067616147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305496#issuecomment-2067616151
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

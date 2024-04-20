@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "desmond-git" <desmond-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castopod: 1.10.5 -> 1.11.0
-Date: Sat, 20 Apr 2024 11:28:46 +0000
-Message-ID: <305527.patch.2457df9282e5@nixpkgs.nixlore.dev>
-In-Reply-To: <305527@nixpkgs.nixlore.dev>
-References: <305527@nixpkgs.nixlore.dev>
+Subject: Re: ktorrent missing toolbar buttons
+Date: Sat, 20 Apr 2024 11:29:02 +0000
+Message-ID: <305420.c2067645511@nixpkgs.nixlore.dev>
+In-Reply-To: <305420@nixpkgs.nixlore.dev>
+References: <305420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305527/commits/2457df9282e5127727e706bf8d55a134cd01e645
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305420#issuecomment-2067645511
+X-GitHub-Login: desmond-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/castopod/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Looks like it can't find the kxmlgui layout files
+> 
+> ```
+> kf.xmlgui: cannot find .rc file "kttorrentactivityui.rc" for component "ktorrent"
+> kf.xmlgui: cannot find .rc file "ktorrentui.rc" for component "ktorrent"
+> kf.xmlgui: cannot find .rc file "ktorrentui.rc" for component "ktorrent"
+> ```
 
-diff --git a/pkgs/applications/audio/castopod/default.nix b/pkgs/applications/audio/castopod/default.nix
-index 13bb4afe8e2d..5cb7de75dfaf 100644
---- a/pkgs/applications/audio/castopod/default.nix
-+++ b/pkgs/applications/audio/castopod/default.nix
-@@ -7,11 +7,11 @@
- }:
- stdenv.mkDerivation {
-   pname = "castopod";
--  version = "1.10.5";
-+  version = "1.11.0";
- 
-   src = fetchurl {
--    url = "https://code.castopod.org/adaures/castopod/uploads/66de724407be8f940af5eb1d633fbbc3/castopod-1.10.5.tar.gz";
--    sha256 = "0ssdgqxqldg2f6ni54k5vlndnjjy9lah47q1crpz5nnkkjgvc96y";
-+    url = "https://code.castopod.org/adaures/castopod/uploads/0f1fbf6eb849b208e26b53d930b9e22f/castopod-1.11.0.tar.gz";
-+    sha256 = "09l4q8v809jnvgx9vpa1fyjhgqdbbrwkyk591kx5k1gg935rmgnx";
-   };
- 
-   dontBuild = true;
+Is that something you could fix?
+
+I see that on Arch Linux those files for package ktorrent 24.02.2 are in the folder /usr/share/kxmlgui5/ktorrent/.
+On nix the files are in /nix/store/phi9j2i10065cqhs89wkr8c0ap1hrypx-ktorrent-24.02.1/share/kxmlgui6/ktorrent/.
+Perhaps the Arch maintainers copied the files from the older version and that's why there is a kxmlgui5 folder instead of kxmlgui6. Maybe the buttons are present on Arch, I can not test now.
+
+https://archlinux.org/packages/extra/x86_64/ktorrent/files/
+
+If this can not be fixed then this report can be closed and I will have to either use hotkeys or switch to qbitorrent.

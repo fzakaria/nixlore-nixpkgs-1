@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] imgui: ship vcpkg' (cmake) distribution info
-Date: Sat, 20 Apr 2024 19:33:51 +0000
-Message-ID: <303682.rc1573380513@nixpkgs.nixlore.dev>
-In-Reply-To: <303682@nixpkgs.nixlore.dev>
-References: <303682@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 19:39:39 +0000
+Message-ID: <303682.rc1573381885@nixpkgs.nixlore.dev>
+In-Reply-To: <303682.patch.6156a117b118@nixpkgs.nixlore.dev>
+References: <303682@nixpkgs.nixlore.dev> <303682.patch.6156a117b118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1573380513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303682#discussion_r1573381885
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -572,6 +572,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  
->  - The `mpich` package expression now requires `withPm` to be a list, e.g. `"hydra:gforker"` becomes `[ "hydra" "gforker" ]`.
->  
-> +- To facilitate dependency injection, the `imgui` package now builds a static
-> +  archive using vcpkg' CMake rules. It now installs "impl" headers selectively
-> +  instead of by a wildcard. Use `imgui.src` to if you just want to access the
-> +  unpacked sources.
+> diff --git a/pkgs/by-name/im/implot/demos/default.nix b/pkgs/by-name/im/implot/demos/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "epezent";
+> +    repo = "implot_demos";
+> +    rev = "f33219d3ade192a2333d4a32e749842010952a29";
+> +    hash = "sha256-Xq0kVk8qncj/BzQyIX/l1OLvPSQJU8ckTxIIfLZdO/g=";
+> +  };
+> +
+> +
 
 ```suggestion
-- To facilitate dependency injection, the `imgui` package now builds a static archive using vcpkg' CMake rules.
-  It now installs "impl" headers selectively instead of by a wildcard. Use `imgui.src` to if you just want to access the unpacked sources.
+
 ```
-easier to read and we don't have an 80 line length limit in nixpkgs anyway

@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goawk: 1.26.0 -> 1.27.0
-Date: Sat, 20 Apr 2024 18:49:56 +0000
-Message-ID: <305485.merged.1713638996@nixpkgs.nixlore.dev>
-In-Reply-To: <305485@nixpkgs.nixlore.dev>
-References: <305485@nixpkgs.nixlore.dev>
+Subject: Re: ktorrent missing toolbar buttons
+Date: Sat, 20 Apr 2024 18:50:40 +0000
+Message-ID: <305420.c2067754790@nixpkgs.nixlore.dev>
+In-Reply-To: <305420@nixpkgs.nixlore.dev>
+References: <305420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305485
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305420#issuecomment-2067754790
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79061bced798750c5ed671044df81f02f27ed08c.
+Oh great, kxmlgui has kxmlgui5 hardcoded in a bunch of places to this day.

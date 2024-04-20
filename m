@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] symphony: init at 5.7.2 and rPackages.Rsymphony
-Date: Sat, 20 Apr 2024 20:07:54 +0000
-Message-ID: <305301.c2067770132@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 20:09:38 +0000
+Message-ID: <305301.c2067770477@nixpkgs.nixlore.dev>
 In-Reply-To: <305301@nixpkgs.nixlore.dev>
 References: <305301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305301#issuecomment-2067770132
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305301#issuecomment-2067770477
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@b-rodrigues did you added yourself in the maintainer list?
+> @b-rodrigues did you added yourself in the maintainer list?
+
+yes, for symphony

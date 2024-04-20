@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.rgoslin: fix build
-Date: Sat, 20 Apr 2024 03:57:01 +0000
-Message-ID: <304916.merged.1713585421@nixpkgs.nixlore.dev>
-In-Reply-To: <304916@nixpkgs.nixlore.dev>
-References: <304916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] mattermost-desktop: set meta.mainProgram
+Date: Sat, 20 Apr 2024 07:57:52 +0000
+Message-ID: <304793.merged.1713599872@nixpkgs.nixlore.dev>
+In-Reply-To: <304793@nixpkgs.nixlore.dev>
+References: <304793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304916
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304793
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7e20a7ce81560b0c4798892ea80a06c00df246.
+Merged into release-23.11 as bd31ea93a1fa31048247a77b515b01d92a3a1f96.

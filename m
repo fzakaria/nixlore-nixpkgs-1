@@ -1,60 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.influxdb3-python: format with nixfmt
-Date: Sat, 20 Apr 2024 10:08:54 +0000
-Message-ID: <305510.patch.6539631a844e@nixpkgs.nixlore.dev>
-In-Reply-To: <305510@nixpkgs.nixlore.dev>
-References: <305510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-generativeai: 0.5.0 -> 0.5.2
+Date: Sat, 20 Apr 2024 10:10:19 +0000
+Message-ID: <305511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305510/commits/6539631a844e225c1071e7d3e704a69355ae153b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305511
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../influxdb3-python/default.nix              | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+Diff: https://github.com/google/generative-ai-python/compare/refs/tags/v0.5.0...v0.5.2
 
-diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
-index 6fa0186a3f4e..23b4bcc4c3bf 100644
---- a/pkgs/development/python-modules/influxdb3-python/default.nix
-+++ b/pkgs/development/python-modules/influxdb3-python/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, buildPythonPackage
--, certifi
--, fetchFromGitHub
--, pyarrow
--, pytestCheckHook
--, python-dateutil
--, pythonOlder
--, reactivex
--, setuptools
--, urllib3
-+{
-+  lib,
-+  buildPythonPackage,
-+  certifi,
-+  fetchFromGitHub,
-+  pyarrow,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pythonOlder,
-+  reactivex,
-+  setuptools,
-+  urllib3,
- }:
- 
- buildPythonPackage rec {
-@@ -25,9 +26,7 @@ buildPythonPackage rec {
-     hash = "sha256-qFcXqbYsjn27BPeKxTsWxKJdF6y8Oz3VBrmSyO0vCGo=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     certifi
+Changelog: https://github.com/google/generative-ai-python/releases/tag/v0.5.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305511
+base-commit: 9c10ddf7a620b3c8c6de13eba727daebcdd8c92e

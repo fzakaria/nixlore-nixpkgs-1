@@ -1,27 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rkboot: init
-Date: Sat, 20 Apr 2024 18:34:38 +0000
-Message-ID: <303370.rc1573366507@nixpkgs.nixlore.dev>
-In-Reply-To: <303370.patch.8463dad6c820@nixpkgs.nixlore.dev>
-References: <303370@nixpkgs.nixlore.dev> <303370.patch.8463dad6c820@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 18:35:16 +0000
+Message-ID: <303370.r2013132446@nixpkgs.nixlore.dev>
+In-Reply-To: <303370@nixpkgs.nixlore.dev>
+References: <303370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#discussion_r1573366507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#pullrequestreview-2013132446
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkboot/package.nix b/pkgs/by-name/rk/rkboot/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    mkdir rkboot
-> +    for i in $(ls ./RKBOOT/*.ini)
-> +    do
-> +      # The proprietary, statically linked binaries to perform boot_merge are
-> +      # x86_64 only. Though we use box64 to emulate if building on aarch64-linux
-> +      ${lib.optionalString stdenv.isAarch64 "${lib.getExe box64}"} ./tools/boot_merger "$i" || true
-
-Maybe the `|| true` hides some of the errors?
+Changes requested.

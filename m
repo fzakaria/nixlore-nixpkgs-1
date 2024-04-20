@@ -1,83 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "desmond-git" <desmond-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pysolcast: format with nixfmt
-Date: Sat, 20 Apr 2024 00:15:07 +0000
-Message-ID: <305419.patch.e3ad273ffbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <305419@nixpkgs.nixlore.dev>
-References: <305419@nixpkgs.nixlore.dev>
+Subject: ktorrent missing toolbar buttons
+Date: Sat, 20 Apr 2024 00:16:23 +0000
+Message-ID: <305420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305419/commits/e3ad273ffbf063b917bcf42f8950a1dda1f0eb95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305420
+X-GitHub-Login: desmond-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysolcast/default.nix      | 41 ++++++++-----------
- 1 file changed, 17 insertions(+), 24 deletions(-)
+### Describe the bug
+I am on the unstable channel, running KDE. 
+When I install ktorrent 24.02.2 (kdePackages.ktorrent) some toolbar buttons like start, pause and stop a torrent is missing.
+When I try version 23.08.5 (libsForQt5.ktorrent) they are there as expected.
 
-diff --git a/pkgs/development/python-modules/pysolcast/default.nix b/pkgs/development/python-modules/pysolcast/default.nix
-index 8de00b91ace4..3123b1f392c6 100644
---- a/pkgs/development/python-modules/pysolcast/default.nix
-+++ b/pkgs/development/python-modules/pysolcast/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, anyconfig
--, buildPythonPackage
--, fetchFromGitHub
--, isodate
--, pytestCheckHook
--, pythonOlder
--, pyyaml
--, requests
--, responses
--, poetry-core
--, pythonRelaxDepsHook
-+{
-+  lib,
-+  anyconfig,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  isodate,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pyyaml,
-+  requests,
-+  responses,
-+  poetry-core,
-+  pythonRelaxDepsHook,
- }:
- 
- buildPythonPackage rec {
-@@ -26,17 +27,11 @@ buildPythonPackage rec {
-     hash = "sha256-DXJkbAlkxBjUEbziFNdr8SilB2GRUoAwvrr0HY56Deg=";
-   };
- 
--  pythonRelaxDeps = [
--    "responses"
--  ];
-+  pythonRelaxDeps = [ "responses" ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     anyconfig
-@@ -50,9 +45,7 @@ buildPythonPackage rec {
-     responses
-   ];
- 
--  pythonImportsCheck = [
--    "pysolcast"
--  ];
-+  pythonImportsCheck = [ "pysolcast" ];
- 
-   meta = with lib; {
-     description = "Python library for interacting with the Solcast API";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install ktorrent 24.02.2  (kdePackages.ktorrent)
+2. Look at the toolbar. There is only new, open and paste icons.
+3. Right click and select configure toolbar, there should be a drop down menu for selecting torrent icons but it's missing.
+
+### Screenshots
+V.23:
+![v23](https://github.com/NixOS/nixpkgs/assets/112279728/3995c278-166a-4f64-94ee-ba0e2dba2e8c)
+
+V.24:
+![V24](https://github.com/NixOS/nixpkgs/assets/112279728/960ff823-f985-433e-88f4-f7cb6e53a725)
+
+### Notify maintainers
+@ilya-fedin
+@K900
+@LunNova
+@mjm
+@NickCao
+@SuperSandro2000
+@ttuegel
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.26, NixOS, 24.05 (Uakari), 24.05pre610435.1042fd8b148a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305420

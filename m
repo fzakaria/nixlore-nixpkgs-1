@@ -1,15 +1,15 @@
-From: "mobsenpai" <mobsenpai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.11] appflowy: 0.3.8. -> 0.5.4
-Date: Sat, 20 Apr 2024 09:19:24 +0000
-Message-ID: <303905.c2067614774@nixpkgs.nixlore.dev>
-In-Reply-To: <303905@nixpkgs.nixlore.dev>
-References: <303905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pulsectl-asyncio: 1.1.1 -> 1.2.0
+Date: Sat, 20 Apr 2024 10:52:57 +0000
+Message-ID: <303652.r2013069908@nixpkgs.nixlore.dev>
+In-Reply-To: <303652@nixpkgs.nixlore.dev>
+References: <303652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303905#issuecomment-2067614774
-X-GitHub-Login: mobsenpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303652#pullrequestreview-2013069908
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor  if there isn't any issue, I suppose it should get merged?
+Duplicate of #302718

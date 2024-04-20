@@ -1,17 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steamtinkerlaunch: 12.12 -> 12.12-unstable-2024-05-03
-Date: Sat, 20 Apr 2024 13:29:39 +0000
-Message-ID: <305277.r2013087503@nixpkgs.nixlore.dev>
-In-Reply-To: <305277@nixpkgs.nixlore.dev>
-References: <305277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING.md: Add nixpkgs-merge-bot usage paragraph
+Date: Sat, 20 Apr 2024 13:30:47 +0000
+Message-ID: <305553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305277#pullrequestreview-2013087503
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305553
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+I added a short paragraph on the usage of the nixpkgs-merge-bot to the contributing.md
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305553
+base-commit: a6adf126b20e65c15865bd98d10bb07704bf7ba7

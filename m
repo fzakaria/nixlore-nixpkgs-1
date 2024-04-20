@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant component openweathermap fails to set up
-Date: Sat, 20 Apr 2024 10:15:52 +0000
-Message-ID: <305243.closed.1713608152@nixpkgs.nixlore.dev>
-In-Reply-To: <305243@nixpkgs.nixlore.dev>
-References: <305243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
+Date: Sat, 20 Apr 2024 10:15:59 +0000
+Message-ID: <305152.c2067628600@nixpkgs.nixlore.dev>
+In-Reply-To: <305152@nixpkgs.nixlore.dev>
+References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152#issuecomment-2067628600
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://shells.darmstadt.ccc.de/~hexa/211.html

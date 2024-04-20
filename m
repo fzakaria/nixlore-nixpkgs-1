@@ -1,28 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Add Chirpstack packages
-Date: Sat, 20 Apr 2024 19:28:35 +0000
-Message-ID: <298209.rc1573379233@nixpkgs.nixlore.dev>
-In-Reply-To: <298209.patch.1328c06ee471@nixpkgs.nixlore.dev>
-References: <298209@nixpkgs.nixlore.dev> <298209.patch.1328c06ee471@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 19:29:03 +0000
+Message-ID: <298209.rc1573379313@nixpkgs.nixlore.dev>
+In-Reply-To: <298209.patch.48e5ebc86178@nixpkgs.nixlore.dev>
+References: <298209@nixpkgs.nixlore.dev> <298209.patch.48e5ebc86178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#discussion_r1573379233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#discussion_r1573379313
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chirpstack-fuota-server/package.nix b/pkgs/by-name/ch/chirpstack-fuota-server/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "FUOTA server which can be used together with ChirpStack Application Server";
-> +    homepage = "https://www.chirpstack.io/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ stv0g ];
-> +    platforms = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+> diff --git a/pkgs/by-name/ch/chirpstack-concentratord/package.nix b/pkgs/by-name/ch/chirpstack-concentratord/package.nix
+> @@ -1,8 +1,9 @@
+> -{ lib
 
-```suggestion
-```
+Please squash this commit into the init commits

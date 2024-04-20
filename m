@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waycheck: 1.1.1 -> 1.2.0
-Date: Sat, 20 Apr 2024 11:36:47 +0000
-Message-ID: <300357.merged.1713613007@nixpkgs.nixlore.dev>
-In-Reply-To: <300357@nixpkgs.nixlore.dev>
-References: <300357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2: 2024-03-01 -> 2024-04-01
+Date: Sat, 20 Apr 2024 16:52:11 +0000
+Message-ID: <300495.r2013117077@nixpkgs.nixlore.dev>
+In-Reply-To: <300495@nixpkgs.nixlore.dev>
+References: <300495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300357
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300495#pullrequestreview-2013117077
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d26600a877dbc8c8f37f4168af37f8425ad944ce.
+Approved.
+
+Reviewed-by: azahi <azahi@users.noreply.github.com>

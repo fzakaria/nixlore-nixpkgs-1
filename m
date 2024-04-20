@@ -1,23 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jimtcl
-Date: Sat, 20 Apr 2024 17:23:54 +0000
-Message-ID: <304802.c2067735309@nixpkgs.nixlore.dev>
-In-Reply-To: <304802@nixpkgs.nixlore.dev>
-References: <304802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: coerce flake option to string
+Date: Sat, 20 Apr 2024 17:38:57 +0000
+Message-ID: <305004.c2067738762@nixpkgs.nixlore.dev>
+In-Reply-To: <305004@nixpkgs.nixlore.dev>
+References: <305004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304802#issuecomment-2067735309
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305004#issuecomment-2067738762
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Checking for readline ...not found
-Checking libs for readline...no
-Extension readline...
-Error: dependencies not met
-Try: 'configure --help' for options
-```
+Bisected fix to https://github.com/NixOS/nixpkgs/commit/c5371710de5d244b45e0c3e689e3afef1dddf990
 
-This might be related to #288624, where readline can't be consumed in `pkgsStatic`, too..
+Anyway, thanks for your reviews!

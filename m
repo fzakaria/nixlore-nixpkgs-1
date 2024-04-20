@@ -1,18 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] symphony: init at 5.7.2 and rPackages.Rsymphony
-Date: Sat, 20 Apr 2024 20:35:02 +0000
-Message-ID: <305301.c2067775550@nixpkgs.nixlore.dev>
-In-Reply-To: <305301@nixpkgs.nixlore.dev>
-References: <305301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
+Date: Sat, 20 Apr 2024 20:44:02 +0000
+Message-ID: <305391.rc1573396639@nixpkgs.nixlore.dev>
+In-Reply-To: <305391.rc1573378392@nixpkgs.nixlore.dev>
+References: <305391@nixpkgs.nixlore.dev> <305391.rc1573378392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305301#issuecomment-2067775550
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#discussion_r1573396639
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thank you for your patience! Hope I didn't mess anything up
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -59,6 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-b+oqrGpGEPvQQAr7C83b5yWKZMY/H2jlhV68DGWXEM0=";
+>    };
+>  
+> +  patches = lib.optionals rustlsSupport [
+> +    # https://github.com/curl/curl/issues/13200 and https://github.com/curl/curl/issues/13248
+> +    ./rustls-build-fix.patch
+> +  ];
 
-We are here to help, especially first contributors!
-Ofborg-eval may take a bit of time
+Yeah, nevermind. This was totally not a thing. Sorry for the noise.

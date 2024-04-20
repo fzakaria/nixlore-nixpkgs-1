@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kde-rounded-corners: 0.6.1 -> 0.6.2
-Date: Sat, 20 Apr 2024 13:22:13 +0000
-Message-ID: <305549.patch.ebe1a3ff98ec@nixpkgs.nixlore.dev>
-In-Reply-To: <305549@nixpkgs.nixlore.dev>
-References: <305549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mitmproxy: 10.2.4 -> 10.3.0
+Date: Sat, 20 Apr 2024 13:25:27 +0000
+Message-ID: <305157.merged.1713619527@nixpkgs.nixlore.dev>
+In-Reply-To: <305157@nixpkgs.nixlore.dev>
+References: <305157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305549/commits/ebe1a3ff98ecea35f5064ddc0e633184587d92a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../themes/kwin-decorations/kde-rounded-corners/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-index b70bc18d78af..1be8fd1b6b0d 100644
---- a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-+++ b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kde-rounded-corners";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "matinlotfali";
-     repo = "KDE-Rounded-Corners";
-     rev = "v${version}";
--    hash = "sha256-8QkuIuHC0/fMxh8K3/I8GNhNPX+tw7kUMiU2oK12c0U=";
-+    hash = "sha256-4bB1EKK9XUkX8o3ca2dQtJe0UuSDgITVXWnpddTsJDs=";
-   };
- 
-   postConfigure = ''
+Merged into master as 3582d852c1a76870ba3a44178ba1fbb4079daf84.

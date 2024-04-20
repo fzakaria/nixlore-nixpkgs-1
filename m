@@ -1,8 +1,8 @@
 From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminusdb: init at 12.0.2
-Date: Sat, 20 Apr 2024 15:04:28 +0000
-Message-ID: <303209.closed.1713625468@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 15:06:44 +0000
+Message-ID: <303209.reopened.1713625604@nixpkgs.nixlore.dev>
 In-Reply-To: <303209@nixpkgs.nixlore.dev>
 References: <303209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

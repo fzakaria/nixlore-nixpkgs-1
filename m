@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.1.24 -> 0.1.34
-Date: Sat, 20 Apr 2024 00:34:24 +0000
-Message-ID: <305322.merged.1713573264@nixpkgs.nixlore.dev>
-In-Reply-To: <305322@nixpkgs.nixlore.dev>
-References: <305322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.34.5 -> 3.34.6
+Date: Sat, 20 Apr 2024 00:35:05 +0000
+Message-ID: <305331.r2012857887@nixpkgs.nixlore.dev>
+In-Reply-To: <305331@nixpkgs.nixlore.dev>
+References: <305331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305322
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305331#pullrequestreview-2012857887
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcc83cdf5f95d303590b219634e69acf07369a34.
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

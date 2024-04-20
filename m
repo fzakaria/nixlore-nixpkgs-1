@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdrant: add patch for CVE-2024-3078
-Date: Sat, 20 Apr 2024 21:57:06 +0000
-Message-ID: <304387.c2067797259@nixpkgs.nixlore.dev>
-In-Reply-To: <304387@nixpkgs.nixlore.dev>
-References: <304387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitleedit: 4.0.4 -> 4.0.5
+Date: Sat, 20 Apr 2024 22:10:21 +0000
+Message-ID: <304119.merged.1713651021@nixpkgs.nixlore.dev>
+In-Reply-To: <304119@nixpkgs.nixlore.dev>
+References: <304119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304387#issuecomment-2067797259
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304119
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok going to pull the pin out of this one - haven't received much interest in getting the proper upgrade working.
+Merged into master as 04d037922a1da647ef5e5f258d3c58bb89bb14f9.

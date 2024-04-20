@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx: 7.2.6 -> 7.3.7
-Date: Sat, 20 Apr 2024 09:45:39 +0000
-Message-ID: <305335.c2067620741@nixpkgs.nixlore.dev>
-In-Reply-To: <305335@nixpkgs.nixlore.dev>
-References: <305335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adbtuifm: init at 0.5.8
+Date: Sat, 20 Apr 2024 09:47:03 +0000
+Message-ID: <305495.rc1573227902@nixpkgs.nixlore.dev>
+In-Reply-To: <305495.patch.9e5f017ecc2c@nixpkgs.nixlore.dev>
+References: <305495@nixpkgs.nixlore.dev> <305495.patch.9e5f017ecc2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305335#issuecomment-2067620741
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495#discussion_r1573227902
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `sphinx` update to 7.3.7 is part of #305152.
+> diff --git a/pkgs/by-name/ad/adbtuifm/package.nix b/pkgs/by-name/ad/adbtuifm/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-TK93O9XwMrsrQT3EG0969HYMtYkK0a4PzG9FSTqHxAY=";
+> +  };
+> +  vendorHash = "sha256-voVoowjM90OGWXF4REEevO8XEzT7azRYiDay4bnGBks=";
+> +  buildInputs = [
+> +    android-tools
+> +  ];
+> +  meta = with lib; {
+> +    description = "adbtuifm is a TUI-based file manager for the Android Debug Bridge, to make transfers between the device and client easier.";
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+
+`Not end with a period (or any punctuation for that matter).`

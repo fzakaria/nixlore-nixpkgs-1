@@ -1,51 +1,171 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ayatana-indicator-display: init & add to Lomiri
-Date: Sat, 20 Apr 2024 10:20:44 +0000
-Message-ID: <305516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ayatana-indicator-display: init at 24.5.0
+Date: Sat, 20 Apr 2024 10:20:45 +0000
+Message-ID: <305516.patch.d4a518318044@nixpkgs.nixlore.dev>
+In-Reply-To: <305516@nixpkgs.nixlore.dev>
+References: <305516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305516/commits/d4a518318044dbb3c842905ca4ab42f6ed544c5b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Inits [ayatana-indicator-display](https://github.com/AyatanaIndicators/ayatana-indicator-display) and adds it to the Lomiri module.
-
-On Lomiri, it only handles screen lock afaict. Not much to show there.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/ayatana-indicators.nix            |   3 +-
+ .../ay/ayatana-indicator-display/package.nix  | 124 ++++++++++++++++++
+ 2 files changed, 126 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ay/ayatana-indicator-display/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305516
-base-commit: 9a0eef506d8c0df444a8b7abbf8044cfc3601b68
+diff --git a/nixos/tests/ayatana-indicators.nix b/nixos/tests/ayatana-indicators.nix
+index 1ca3e1dda3d3..cfd4d8099d11 100644
+--- a/nixos/tests/ayatana-indicators.nix
++++ b/nixos/tests/ayatana-indicators.nix
+@@ -28,6 +28,7 @@ in {
+       enable = true;
+       packages = with pkgs; [
+         ayatana-indicator-datetime
++        ayatana-indicator-display
+         ayatana-indicator-messages
+         ayatana-indicator-power
+         ayatana-indicator-session
+@@ -95,7 +96,7 @@ in {
+ 
+     # Now check if all indicators were brought up successfully, and kill them for later
+   '' + (runCommandOverAyatanaIndicators (service: let serviceExec = builtins.replaceStrings [ "." ] [ "-" ] service; in ''
+-    machine.succeed("pgrep -u ${user} -f ${serviceExec}")
++    machine.wait_until_succeeds("pgrep -u ${user} -f ${serviceExec}")
+     machine.succeed("pkill -f ${serviceExec}")
+   '')) + ''
+ 
+diff --git a/pkgs/by-name/ay/ayatana-indicator-display/package.nix b/pkgs/by-name/ay/ayatana-indicator-display/package.nix
+new file mode 100644
+index 000000000000..8c5e5c9e5160
+--- /dev/null
++++ b/pkgs/by-name/ay/ayatana-indicator-display/package.nix
+@@ -0,0 +1,124 @@
++{ stdenv
++, lib
++, gitUpdater
++, fetchFromGitHub
++, nixosTests
++, accountsservice
++, cmake
++, cppcheck
++, dbus
++, geoclue2
++, glib
++, gsettings-desktop-schemas
++, gtest
++, intltool
++, libayatana-common
++, libgudev
++, libqtdbusmock
++, libqtdbustest
++, libsForQt5
++, lomiri
++, mate
++, pkg-config
++, properties-cpp
++, python3
++, systemd
++, wrapGAppsHook3
++, xsct
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ayatana-indicator-display";
++  version = "24.5.0";
++
++  src = fetchFromGitHub {
++    owner = "AyatanaIndicators";
++    repo = "ayatana-indicator-display";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-ZEmJJtVK1dHIrY0C6pqVu1N5PmQtYqX0K5v5LvzNfFA=";
++  };
++
++  postPatch = ''
++    # Replace systemd prefix in pkg-config query, use GNUInstallDirs location for /etc
++    substituteInPlace data/CMakeLists.txt \
++      --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
++      --replace-fail 'DESTINATION "/etc' 'DESTINATION "''${CMAKE_INSTALL_FULL_SYSCONFDIR}'
++
++    # Hardcode xsct path
++    substituteInPlace src/service.cpp \
++      --replace-fail 'sCommand = g_strdup_printf ("xsct' 'sCommand = g_strdup_printf ("${lib.getExe xsct}'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    glib # for schema discovery
++    intltool
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  # TODO Can we get around requiring every desktop's schemas just to avoid segfaulting on some systems?
++  buildInputs = [
++    accountsservice
++    geoclue2
++    gsettings-desktop-schemas # gnome schemas
++    glib
++    libayatana-common
++    libgudev
++    libsForQt5.qtbase
++    systemd
++  ] ++ (with lomiri; [
++    cmake-extras
++    lomiri-schemas # lomiri schema
++  ]) ++ (with mate; [
++    mate.marco # marco schema
++    mate.mate-settings-daemon # mate mouse schema
++  ]);
++
++  nativeCheckInputs = [
++    cppcheck
++    dbus
++    (python3.withPackages (ps: with ps; [
++      python-dbusmock
++    ]))
++  ];
++
++  checkInputs = [
++    gtest
++    libqtdbusmock
++    libqtdbustest
++    properties-cpp
++  ];
++
++  dontWrapQtApps = true;
++
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "ENABLE_COLOR_TEMP" true)
++    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
++    (lib.cmakeBool "GSETTINGS_COMPILE" true)
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  passthru = {
++    ayatana-indicators = [ "ayatana-indicator-display" ];
++    tests.vm = nixosTests.ayatana-indicators;
++    updateScript = gitUpdater { };
++  };
++
++  meta = with lib; {
++    description = "Ayatana Indicator for Display configuration";
++    longDescription = ''
++      This Ayatana Indicator is designed to be placed on the right side of a
++      panel and give the user easy control for changing their display settings.
++    '';
++    homepage = "https://github.com/AyatanaIndicators/ayatana-indicator-display";
++    changelog = "https://github.com/AyatanaIndicators/ayatana-indicator-display/blob/${finalAttrs.version}/ChangeLog";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ OPNA2608 ];
++    platforms = platforms.linux;
++  };
++})

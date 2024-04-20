@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_12: init
-Date: Sat, 20 Apr 2024 07:54:41 +0000
-Message-ID: <305395.merged.1713599681@nixpkgs.nixlore.dev>
-In-Reply-To: <305395@nixpkgs.nixlore.dev>
-References: <305395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.10.0 -> 0.10.2
+Date: Sat, 20 Apr 2024 07:56:10 +0000
+Message-ID: <305430.r2013049949@nixpkgs.nixlore.dev>
+In-Reply-To: <305430@nixpkgs.nixlore.dev>
+References: <305430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305430#pullrequestreview-2013049949
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af28fdb92772859d606fa7140a00380b7f2cb3b.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

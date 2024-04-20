@@ -1,17 +1,19 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.clion: Add .NET SDK for ReSharper engine
-Date: Sat, 20 Apr 2024 12:55:51 +0000
-Message-ID: <304266.c2067665251@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 13:28:43 +0000
+Message-ID: <304266.r2013087412@nixpkgs.nixlore.dev>
 In-Reply-To: <304266@nixpkgs.nixlore.dev>
 References: <304266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304266#issuecomment-2067665251
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304266#pullrequestreview-2013087412
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be honest, I don't know how to test whether the new ReShaper engine works. Could you please tell me how to verify it.
+Approved.
 
-Enable it and look for some of the changes [here](https://www.jetbrains.com/help/clion/clion-nova-introduction.html). Enabling it without this PR will result in crashes, though.
+LGTM, works on my computer
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

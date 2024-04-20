@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 4.9.3 -> 5.0.1
-Date: Thu, 18 Apr 2024 11:18:02 +0000
-Message-ID: <301553.rc1570517858@nixpkgs.nixlore.dev>
-In-Reply-To: <301553.rc1558056612@nixpkgs.nixlore.dev>
-References: <301553@nixpkgs.nixlore.dev> <301553.rc1558056612@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 04:35:48 +0000
+Message-ID: <301553.c2067548846@nixpkgs.nixlore.dev>
+In-Reply-To: <301553@nixpkgs.nixlore.dev>
+References: <301553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#discussion_r1570517858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#issuecomment-2067548846
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-> @@ -57,21 +58,27 @@ let
-> [...]
-> -    hash = "sha256-PdAXcXtc/Jl3ttWWB6TciiOwWescJ51Glhf2ZhOw550=";
-> +    hash = "sha256-XgLrPLswLmaB9FYXKEMLP+7KT/OY50z3JKz8DvMLrEE=";
->    };
->  
->    patches = [
-> +    (substituteAll {
-> +      src = ./hardcode-paths.patch;
-> +      inherit crun runc gvisor youki conmon;
-
-Yeah, I think so. I think we could right now overwrite them with null, but that is a bit dirty.
+This PR broke darwin support.
+```
+error: Package ‘conmon-2.1.10’ in /nix/store/wmcbdvplkli110vmdn1ci96n8zmzh7yn-source/pkgs/applications/virtualization/conmon/default.nix:45 is not available on the requested hostPlatform:
+         hostPlatform.config = "aarch64-apple-darwin"
+```

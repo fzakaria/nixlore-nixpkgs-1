@@ -1,17 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "exlee" <exlee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gi-crystal: remove package
-Date: Sat, 20 Apr 2024 18:21:34 +0000
-Message-ID: <305484.c2067748749@nixpkgs.nixlore.dev>
-In-Reply-To: <305484@nixpkgs.nixlore.dev>
-References: <305484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scryer-prolog: Fix darwin build
+Date: Sat, 20 Apr 2024 18:32:32 +0000
+Message-ID: <305505.c2067751005@nixpkgs.nixlore.dev>
+In-Reply-To: <305505@nixpkgs.nixlore.dev>
+References: <305505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484#issuecomment-2067748749
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305505#issuecomment-2067751005
+X-GitHub-Login: exlee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Remove `gi-crystal` package because it is useless now as we have `copyShardDeps` flag in `buildCrystalPackage` func, so `gi-crystal` works now without any patches and packaging.
+Result of `nixpkgs-review pr 305505` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know whether `gi-crystal` should be considered useless. A benefit of having  `gi-crystal` is to make gi-crystal a separate derivation from the package (say `collision`) that uses gi-crystal, so we don't have to compile gi-crystal every time we build `collision`.
+  1 package built:
+
+- scryer-prolog

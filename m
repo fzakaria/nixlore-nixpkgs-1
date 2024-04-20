@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] limine: 7.3.1 -> 7.4.0
-Date: Sat, 20 Apr 2024 02:47:23 +0000
-Message-ID: <305446.patch.2ea9604b32c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] limine: mark as broken on darwin
+Date: Sat, 20 Apr 2024 02:47:24 +0000
+Message-ID: <305446.patch.26b947c9bcc3@nixpkgs.nixlore.dev>
 In-Reply-To: <305446@nixpkgs.nixlore.dev>
 References: <305446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305446/commits/2ea9604b32c54ac6905c11b8ec1c02570333db49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305446/commits/26b947c9bcc312464b547ba68acaecf57398bafd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/limine/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 52a6ba51c2f4..ade4ebe06f60 100644
+index ade4ebe06f60..aa1c7afa3470 100644
 --- a/pkgs/by-name/li/limine/package.nix
 +++ b/pkgs/by-name/li/limine/package.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  version = "7.3.1";
-+  version = "7.4.0";
- in
- # The output of the derivation is a tool to create bootable images using Limine
- # as bootloader for various platforms and corresponding binary and helper files.
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/limine-bootloader/limine/releases/download/v${version}/limine-${version}.tar.gz";
--    sha256 = "sha256-xlOBBb281W9QT5Fv2Hgw/eyh7K3oyaNY1yU6WktbFro=";
-+    sha256 = "sha256-lPesgQENZkMbxl/4sh+wTR21QfPJg57CDmqTwcy4b2k=";
-   };
- 
-   nativeBuildInputs = [
+@@ -58,6 +58,7 @@ stdenv.mkDerivation {
+     # The platforms on that the Liminine binary and helper tools can run, not
+     # necessarily the platforms for that bootable images can be created.
+     platforms = platforms.unix;
++    badPlatforms = platforms.darwin;
+     maintainers = [
+       maintainers._48cf
+       maintainers.phip1611

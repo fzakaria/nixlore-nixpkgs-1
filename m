@@ -1,27 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifimanager: 3.3.5 -> 4.0.0
-Date: Sat, 20 Apr 2024 19:30:50 +0000
-Message-ID: <305608.rc1573379648@nixpkgs.nixlore.dev>
-In-Reply-To: <305608.rc1573379041@nixpkgs.nixlore.dev>
-References: <305608@nixpkgs.nixlore.dev> <305608.rc1573379041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ovftool: init at 4.6.2 for x86_64-darwin"
+Date: Sat, 20 Apr 2024 19:33:28 +0000
+Message-ID: <305609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305608#discussion_r1573379648
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305609
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
-> @@ -5,29 +5,24 @@
-> [...]
->      python3.pkgs.setuptools
->      python3.pkgs.setuptools-scm
->    ];
->  
-> -  propagatedBuildInputs = with python3.pkgs; [
-> -    send2trash
-> -    unicurses
-> +  propagatedBuildInputs = [
+Reverts NixOS/nixpkgs#289999
 
-To make it consistent with the other ones
+---
+
+This caused `master` to stop evaluating (see e.g. https://gist.github.com/GrahamcOfBorg/dc38895cdb4ce93d6752a77ad212dbb1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305609
+base-commit: 5bfe2b696431927780f3f633a74eb1f0254b55df

@@ -1,19 +1,27 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
-Date: Sat, 20 Apr 2024 15:55:46 +0000
-Message-ID: <304094.rc1573325272@nixpkgs.nixlore.dev>
-In-Reply-To: <304094.rc1573321647@nixpkgs.nixlore.dev>
-References: <304094@nixpkgs.nixlore.dev> <304094.rc1573321647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
+Date: Sat, 20 Apr 2024 16:20:17 +0000
+Message-ID: <304476.rc1573332148@nixpkgs.nixlore.dev>
+In-Reply-To: <304476.rc1568028024@nixpkgs.nixlore.dev>
+References: <304476@nixpkgs.nixlore.dev> <304476.rc1568028024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#discussion_r1573325272
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1573332148
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
-> @@ -49,7 +52,7 @@ buildNpmPackage rec {
->      description = "Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.";
+> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+> @@ -53,34 +60,74 @@ let
+> [...]
+> +    repo = "Aegisub";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-yEXDwne+wros0WjOwQbvMIXk0UXV5TOoV/72K12vi/c=";
+>    };
+>  
+>    nativeBuildInputs = [
+> +    meson
+>      cmake
 
-Done
+Then set `dontUseCmakeConfigure = true;`, since it is obvious that Meson is the main system.

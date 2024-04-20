@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] smpq: refactor
-Date: Sat, 20 Apr 2024 02:39:22 +0000
-Message-ID: <305444.patch.37d8b499a0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] stormlib: refactor
+Date: Sat, 20 Apr 2024 02:39:23 +0000
+Message-ID: <305444.patch.a630b7d254a7@nixpkgs.nixlore.dev>
 In-Reply-To: <305444@nixpkgs.nixlore.dev>
 References: <305444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305444/commits/37d8b499a0ef3d9b5807fb5af79df4dfd8c44133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305444/commits/a630b7d254a7a6f7fb0ffaf894aa499286aa6730
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,56 +16,88 @@ Content-Transfer-Encoding: 8bit
 - strictDeps
 - no nested with
 ---
- pkgs/by-name/sm/smpq/package.nix | 31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ pkgs/by-name/st/stormlib/package.nix | 56 +++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/sm/smpq/package.nix b/pkgs/by-name/sm/smpq/package.nix
-index a1879241bd21..117e05d08735 100644
---- a/pkgs/by-name/sm/smpq/package.nix
-+++ b/pkgs/by-name/sm/smpq/package.nix
-@@ -1,27 +1,36 @@
--{ lib, stdenv, fetchurl, cmake, stormlib }:
+diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+index cfa218c34e1e..980b832aa9a0 100644
+--- a/pkgs/by-name/st/stormlib/package.nix
++++ b/pkgs/by-name/st/stormlib/package.nix
+@@ -1,41 +1,61 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, bzip2, libtomcrypt, zlib, darwin }:
 +{
 +  lib,
++  bzip2,
 +  cmake,
-+  fetchurl,
++  darwin,
++  fetchFromGitHub,
++  libtomcrypt,
 +  stdenv,
-+  stormlib,
++  zlib,
 +}:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "smpq";
-   version = "1.6";
+   pname = "stormlib";
+   version = "9.22";
  
-   src = fetchurl {
--    url = "https://launchpad.net/smpq/trunk/${version}/+download/${pname}_${version}.orig.tar.gz";
--    sha256 = "1jqq5x3b17jy66x3kkf5hs5l322dx2v14djxxrqrnqp8bn5drlmm";
-+    url = "https://launchpad.net/smpq/trunk/${finalAttrs.version}/+download/smpq_${finalAttrs.version}.orig.tar.gz";
-+    hash = "sha256-tdLcil3oYptx7l02ErboTYhBi4bFzTm6MV6esEYvGMs=";
+   src = fetchFromGitHub {
+     owner = "ladislav-zezula";
+     repo = "StormLib";
+-    rev = "v${version}";
+-    sha256 = "1rcdl6ryrr8fss5z5qlpl4prrw8xpbcdgajg2hpp0i7fpk21ymcc";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-jFUfxLzuRHAvFE+q19i6HfGcL6GX4vKL1g7l7LOhjeU=";
    };
  
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
+-  '';
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    bzip2
++    libtomcrypt
++    zlib
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Carbon
++  ];
+ 
    cmakeFlags = [
--    "-DWITH_KDE=OFF"
-+    (lib.cmakeBool "WITH_KDE" false)
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DWITH_LIBTOMCRYPT=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "WITH_LIBTOMCRYPT" true)
    ];
  
-   nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ stormlib ];
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ bzip2 libtomcrypt zlib ] ++
+-    lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Carbon ];
++  strictDeps = true;
+ 
+   env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
+     "-Wno-implicit-function-declaration"
+     "-Wno-int-conversion"
+   ]);
  
 -  meta = with lib; {
--    description = "StormLib MPQ archiving utility";
-+  strictDeps = true;
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
++  '';
 +
 +  meta = {
-     homepage = "https://launchpad.net/smpq";
--    license = licenses.gpl3Only;
+     homepage = "https://github.com/ladislav-zezula/StormLib";
+-    license = licenses.mit;
+     description = "An open-source project that can work with Blizzard MPQ archives";
++    license = lib.licenses.mit;
+     mainProgram = "storm_test";
 -    platforms = platforms.all;
 -    maintainers = with maintainers; [ aanderse karolchmist ];
-+    description = "StormLib MPQ archiving utility";
-+    license = lib.licenses.gpl3Only;
-     mainProgram = "smpq";
 +    maintainers = with lib.maintainers; [ aanderse karolchmist ];
 +    platforms = lib.platforms.all;
    };

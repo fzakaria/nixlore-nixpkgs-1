@@ -1,27 +1,17 @@
 From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
-Date: Sat, 20 Apr 2024 19:24:53 +0000
-Message-ID: <305391.rc1573378392@nixpkgs.nixlore.dev>
-In-Reply-To: <305391.patch.248ffcefe6c4@nixpkgs.nixlore.dev>
-References: <305391@nixpkgs.nixlore.dev> <305391.patch.248ffcefe6c4@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 19:34:36 +0000
+Message-ID: <305391.c2067763629@nixpkgs.nixlore.dev>
+In-Reply-To: <305391@nixpkgs.nixlore.dev>
+References: <305391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#discussion_r1573378392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#issuecomment-2067763629
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -59,6 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-b+oqrGpGEPvQQAr7C83b5yWKZMY/H2jlhV68DGWXEM0=";
->    };
->  
-> +  patches = lib.optionals rustlsSupport [
-> +    # https://github.com/curl/curl/issues/13200 and https://github.com/curl/curl/issues/13248
-> +    ./rustls-build-fix.patch
-> +  ];
+I was able to checkout the `curl-8_7_1` tag upstream, apply the same patches as proposed here, and build successfully. I manually pointed the `PKG_CONFIG_PATH` to the nix store path from building rustls-ffi from this branch when running `configure --with-rustls`. That gives me at least a little bit of confidence that the upstream detection code is working with the patches applied (I think the Gentoo folks confirmed it too). I'm still not sure what's breaking in the passthrough test curl build. My understanding is the `pkg-config` hook in `curl` would be doing that `PKG_CONFIG_PATH` work for us.
 
-~I don't understand why yet, but if I remove the `lib.optionals rustlsSupport` gating on this `nix-build -A rustls-ffi.tests` appears to work.~ Edit: I might have declared success too soon, I'm in a long build cycle now.
-
-That makes _some_ sense in that the "configure: error: TLS not detected" error you observe (and that I can reproduce) would be what I would expect to happen if you used a pkg-config build without the fixes from the patches.
+I don't think it's load-bearing, but reading ["Writing packages providing pkg-config modules "](https://nixos.org/manual/nixpkgs/stable/#pkg-config-writing-packages) in the manual I noticed there's a `meta.pkgConfigModules = [ "rustls" ];` element for describing exported pkg config libs that should probably be included in the rustls-ffi derivation now.

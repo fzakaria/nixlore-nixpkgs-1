@@ -1,30 +1,37 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] limine: mark as broken on darwin
-Date: Sat, 20 Apr 2024 02:47:24 +0000
-Message-ID: <305446.patch.26b947c9bcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <305446@nixpkgs.nixlore.dev>
-References: <305446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_calibre_7.8.0_=E2=86=92_7.9.0?=
+Date: Sat, 20 Apr 2024 02:49:10 +0000
+Message-ID: <305447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305446/commits/26b947c9bcc312464b547ba68acaecf57398bafd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305447
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+- Package name: calibre
+- Latest released version: 7.9.0
+- Current version on the unstable channel: 7.8.0
+- Current version on the stable/release channel: 7.0.0
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index ade4ebe06f60..aa1c7afa3470 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation {
-     # The platforms on that the Liminine binary and helper tools can run, not
-     # necessarily the platforms for that bootable images can be created.
-     platforms = platforms.unix;
-+    badPlatforms = platforms.darwin;
-     maintainers = [
-       maintainers._48cf
-       maintainers.phip1611
+**Notify maintainers**
+
+@pSub
+
+https://calibre-ebook.com/whats-new
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305447

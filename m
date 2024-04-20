@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
-Date: Sat, 20 Apr 2024 15:42:05 +0000
-Message-ID: <304094.rc1573321647@nixpkgs.nixlore.dev>
-In-Reply-To: <304094.patch.390a5cde6ade@nixpkgs.nixlore.dev>
-References: <304094@nixpkgs.nixlore.dev> <304094.patch.390a5cde6ade@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 15:55:46 +0000
+Message-ID: <304094.rc1573325272@nixpkgs.nixlore.dev>
+In-Reply-To: <304094.rc1573321647@nixpkgs.nixlore.dev>
+References: <304094@nixpkgs.nixlore.dev> <304094.rc1573321647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#discussion_r1573321647
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#discussion_r1573325272
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -49,7 +52,7 @@ buildNpmPackage rec {
 >      description = "Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.";
 
-Remove the trailing dot
+Done

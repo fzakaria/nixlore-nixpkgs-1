@@ -1,19 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 4.9.3 -> 5.0.1
-Date: Sat, 20 Apr 2024 04:35:48 +0000
-Message-ID: <301553.c2067548846@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 10:19:30 +0000
+Message-ID: <301553.c2067629474@nixpkgs.nixlore.dev>
 In-Reply-To: <301553@nixpkgs.nixlore.dev>
 References: <301553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#issuecomment-2067548846
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301553#issuecomment-2067629474
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke darwin support.
+`gvisor` doesn't support aarch64-linux now
 ```
-error: Package ‘conmon-2.1.10’ in /nix/store/wmcbdvplkli110vmdn1ci96n8zmzh7yn-source/pkgs/applications/virtualization/conmon/default.nix:45 is not available on the requested hostPlatform:
-         hostPlatform.config = "aarch64-apple-darwin"
+error: Package ‘gvisor-20240401.0’ in /nix/store/v4pcs3nzx54m5bmxd39win0rgl2d2hbx-source/pkgs/by-name/gv/gvisor/package.nix:46 is not available on the requested hostPlatform:
+         hostPlatform.config = "aarch64-unknown-linux-gnu"
+         package.meta.platforms = [
+           "x86_64-linux"
+         ]
+
 ```

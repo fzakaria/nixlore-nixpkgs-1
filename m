@@ -1,34 +1,126 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.8.6-lqx2 -> 6.8.7-lqx2
-Date: Sat, 20 Apr 2024 23:16:02 +0000
-Message-ID: <305646.patch.5a7dedee5e63@nixpkgs.nixlore.dev>
-In-Reply-To: <305646@nixpkgs.nixlore.dev>
-References: <305646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer: 2.7.2 -> 2.7.3
+Date: Sat, 20 Apr 2024 23:23:53 +0000
+Message-ID: <305647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305646/commits/5a7dedee5e63959f43df8aaea25844d30fc560d2
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305647
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 319c44789227..fc98a153dd51 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.8.6"; #lqx
-+    version = "6.8.7"; #lqx
-     suffix = "lqx2"; #lqx
--    sha256 = "0mxbl0h8s021m0ab12yy778qyhdlb5789qjbn66l8qxsw0dv4ags"; #lqx
-+    sha256 = "0n7czmvkskk77amij3icwx6943hbfj5nxsij8w8cz80f25ffm1im"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+Changes:
+https://github.com/composer/composer/releases/tag/2.7.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+No new failures.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- php81Packages.phpinsights
+
+  66 packages built:
+
+- adminer
+- bookstack
+- composer-require-checker
+- davis
+- firefly-iii
+- librenms
+- movim
+- n98-magerun
+- n98-magerun2
+- paratest
+- pdepend
+- pest
+- phel
+- php81Packages.box (php82Packages.box ,php83Packages.box)
+- php81Packages.castor
+- php81Packages.composer
+- php81Packages.deployer
+- php81Packages.grumphp
+- php81Packages.phan
+- php81Packages.phing
+- php81Packages.phive
+- php81Packages.php-codesniffer
+- php81Packages.php-cs-fixer
+- php81Packages.php-parallel-lint
+- php81Packages.phpmd
+- php81Packages.phpstan
+- php81Packages.psalm
+- php81Packages.psysh
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.deployer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.phpstan
+- php82Packages.psalm
+- php82Packages.psysh
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.deployer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.phpstan
+- php83Packages.psalm
+- php83Packages.psysh
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- platformsh
+- robo
+- snipe-it
+- vimPlugins.phpactor
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305647
+base-commit: 754a00b38a44e774dba3518ced7efbf51a8970ba

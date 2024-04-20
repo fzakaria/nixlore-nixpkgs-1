@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frr: adapt to frr-9
-Date: Thu, 18 Apr 2024 17:48:20 +0000
-Message-ID: <274425.c2064729188@nixpkgs.nixlore.dev>
-In-Reply-To: <274425@nixpkgs.nixlore.dev>
-References: <274425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-gpt: init at 0.5.0
+Date: Sat, 20 Apr 2024 16:33:18 +0000
+Message-ID: <274167.c2067723541@nixpkgs.nixlore.dev>
+In-Reply-To: <274167@nixpkgs.nixlore.dev>
+References: <274167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274425#issuecomment-2064729188
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274167#issuecomment-2067723541
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding mgmtd reload: mgmtd keeps track of different config versions for other daemons. It cannot be reloaded with a different config on its own. I think its ok to block/ignore this operation. frr-reload.py also does not contain mgmtd in the list of allowed daemons to reload (https://github.com/FRRouting/frr/blob/master/tools/frr-reload.py#L1999). I guess from semantics side that's correct.
+I think @superherointj worked on `auto-gpt-plugin-template`, find it here: https://github.com/nixpkgs-friendly/nixpkgs-friendly-overlay/tree/master/pkgs/python

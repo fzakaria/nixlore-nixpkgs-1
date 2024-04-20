@@ -1,47 +1,91 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ockam: fix hash, cleanup
-Date: Sat, 20 Apr 2024 15:30:52 +0000
-Message-ID: <305573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ockam: fix hash, cleanup
+Date: Sat, 20 Apr 2024 15:30:53 +0000
+Message-ID: <305573.patch.4b116b8ff393@nixpkgs.nixlore.dev>
+In-Reply-To: <305573@nixpkgs.nixlore.dev>
+References: <305573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305573/commits/4b116b8ff393d8c04c76f068564886700f3f8157
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ockam/default.nix | 27 ++++---------------------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 5 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305573
-base-commit: 141867ab45d3f1dba928d61dea643bd5a98778fb
+diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
+index 2d477923dde8..c191efbff6e1 100644
+--- a/pkgs/tools/networking/ockam/default.nix
++++ b/pkgs/tools/networking/ockam/default.nix
+@@ -7,6 +7,7 @@
+ , pkg-config
+ , openssl
+ , dbus
++, AppKit
+ , Security
+ }:
+ 
+@@ -21,43 +22,23 @@ rustPlatform.buildRustPackage {
+     owner = "build-trust";
+     repo = pname;
+     rev = "ockam_v${version}";
+-    hash = "sha256-qHvgqK8K6F69m511VbNcSNFVe/tKpf8uonsBIOz3uKA=";
++    hash = "sha256-WXkprfA7DY3ZKCtTkVYMqYxyhLbfXPbXhYd0Oj5mJ+w=";
+   };
+ 
+-  cargoHash = "sha256-1MCiC808VNg5SoHxomJ9WWJ1Pj0IrLky6nshHfK2Fpg=";
++  cargoHash = "sha256-TLNV+6n9J9rhf8Lck0HK+ZNPDDh8C+M+MLbIWBS8cO0=";
+   nativeBuildInputs = [ git pkg-config ];
+   buildInputs = [ openssl dbus ]
+-    ++ lib.optionals stdenv.isDarwin [ Security ];
++    ++ lib.optionals stdenv.isDarwin [ AppKit Security ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   # too many tests fail for now
+   doCheck = false;
+-  # checkFlags = [
+-  #   # tries to make a network access
+-  #   "--skip=tests::curl_http_ockam"
+-  #   "--skip=medium_file_transfer"
+-  #   "--skip=medium_file_transfer_large_chunks"
+-  #   "--skip=medium_file_transfer_small_chunks"
+-  #   "--skip=tiny_file_transfer"
+-  #   "--skip=tiny_file_transfer_small_chunks"
+-  #   # tries to do IO
+-  #   "--skip=cli_state::tests::integration"
+-  #   "--skip=cli_state::tests::test_create_default_identity_state"
+-  #   "--skip=cli_state::tests::test_create_named_identity_state"
+-  #   "--skip=kafka::integration_test::test::producer__flow_with_mock_kafka__content_encryption_and_decryption"
+-  #   "--skip=kafka::portal_worker::test::kafka_portal_worker__metadata_exchange__response_changed"
+-  #   "--skip=full_flow"
+-  #   "--skip=run::parser::tests::detect_circular_dependency"
+-  #   "--skip=run::parser::tests::test_parse_config_with_depends_on"
+-  #   "--skip=util::tests::test_process_multi_addr"
+-  # ];
+ 
+   meta = with lib; {
+     description = "Orchestrate end-to-end encryption, cryptographic identities, mutual authentication, and authorization policies between distributed applications – at massive scale";
+     homepage = "https://github.com/build-trust/ockam";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ happysalada ];
+-    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 693f6e5ff161..3b047f823bd6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6091,7 +6091,7 @@ with pkgs;
+ 
+ 
+   ockam = callPackage ../tools/networking/ockam {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) AppKit Security;
+   };
+ 
+   odoo = callPackage ../applications/finance/odoo { };

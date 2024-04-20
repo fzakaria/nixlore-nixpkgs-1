@@ -1,89 +1,183 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] private-gpt: init at 0.5.0
-Date: Sat, 20 Apr 2024 16:55:12 +0000
-Message-ID: <305586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] private-gpt: init at 0.5.0
+Date: Sat, 20 Apr 2024 16:55:13 +0000
+Message-ID: <305586.patch.0a3301fd910c@nixpkgs.nixlore.dev>
+In-Reply-To: <305586@nixpkgs.nixlore.dev>
+References: <305586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586/commits/0a3301fd910cb718dd405636dd67baa28c8cdba4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should fix: https://github.com/NixOS/nixpkgs/issues/232681
-
-Status: working.
-
-Working example with a local Ollama service (`nix run nixpkgs#ollama -- serve`):
-
-1. Create the file `settings.yaml` from https://github.com/zylon-ai/private-gpt/blob/main/settings.yaml
-2. Create the file `settings-local.yaml` from https://github.com/zylon-ai/private-gpt/blob/main/settings-local.yaml
-3. Tweak the `settings-local.yaml` as such:
-  ```yaml
-  server:
-    env_name: "local"
-  
-  data:
-    local_data_folder: /tmp/local_data/private_gpt
-
-  llm:
-    mode: ollama
-    tokenizer: ""
-  
-  embedding:
-    mode: ollama
-  
-  ollama:
-    llm_model: llama3
-    embedding_model: nomic-embed-text
-    api_base: http://localhost:11434
-    embedding_api_base: http://localhost:11434
-  
-  vectorstore:
-    database: qdrant
-  
-  qdrant:
-    path: /tmp/local_data/private_gpt/qdrant
-  ```
-4. Run `private-gpt` as such:
-
-  ```shell
-  PGPT_PROFILES=local PGPT_SETTINGS_FOLDER=. ./result/bin/private-gpt
-  ```
-An issue has been opened upstream to fix the tests: https://github.com/zylon-ai/private-gpt/issues/1870
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/private-gpt/package.nix       |  17 +++
+ .../python-modules/private-gpt/default.nix    | 119 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 138 insertions(+)
+ create mode 100644 pkgs/by-name/pr/private-gpt/package.nix
+ create mode 100644 pkgs/development/python-modules/private-gpt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305586
-base-commit: 642ead7c2d2bc9aef6c916d560a50ace11b3aa45
+diff --git a/pkgs/by-name/pr/private-gpt/package.nix b/pkgs/by-name/pr/private-gpt/package.nix
+new file mode 100644
+index 000000000000..1b717cc2bfb8
+--- /dev/null
++++ b/pkgs/by-name/pr/private-gpt/package.nix
+@@ -0,0 +1,17 @@
++{ python3Packages
++, makeBinaryWrapper
++}:
++
++python3Packages.toPythonApplication (python3Packages.private-gpt.overrideAttrs (oldAttrs: {
++  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ makeBinaryWrapper ];
++
++  passthru.cl100k_base = {
++    inherit (python3Packages.private-gpt.cl100k_base) tiktoken;
++  };
++
++  postInstall = ''
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/private-gpt \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --add-flags "-m private_gpt"
++  '';
++}))
+diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
+new file mode 100644
+index 000000000000..226489d046cb
+--- /dev/null
++++ b/pkgs/development/python-modules/private-gpt/default.nix
+@@ -0,0 +1,119 @@
++{ lib
++, buildPythonPackage
++, python
++, fetchFromGitHub
++, poetry-core
++, fastapi
++, injector
++, llama-index-core
++, llama-index-readers-file
++, huggingface-hub
++, python-multipart
++, pyyaml
++, transformers
++, uvicorn
++, watchdog
++, gradio
++, fetchurl
++, fetchpatch
++}:
++
++buildPythonPackage rec {
++  pname = "private-gpt";
++  version = "0.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "zylon-ai";
++    repo = "private-gpt";
++    rev = "v${version}";
++    hash = "sha256-bjydzJhOJjmbflcJbuMyNsmby7HtNPFW3MY2Tw12cHw=";
++  };
++
++  patches = [
++    # Fix a vulnerability, to be removed in the next bump version
++    # See https://github.com/zylon-ai/private-gpt/pull/1890
++    (fetchpatch {
++      url = "https://github.com/zylon-ai/private-gpt/commit/86368c61760c9cee5d977131d23ad2a3e063cbe9.patch";
++      hash = "sha256-4ysRUuNaHW4bmNzg4fn++89b430LP6AzYDoX2HplVH0=";
++    })
++  ];
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    fastapi
++    injector
++    llama-index-core
++    llama-index-readers-file
++    python-multipart
++    pyyaml
++    transformers
++    uvicorn
++    watchdog
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
++  # This is needed for running the tests and the service in offline mode,
++  # See related issue at https://github.com/zylon-ai/private-gpt/issues/1870
++  passthru.cl100k_base.tiktoken = fetchurl {
++    url = "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken";
++    hash = "sha256-Ijkht27pm96ZW3/3OFE+7xAPtR0YyTWXoRO8/+hlsqc=";
++  };
++
++  passthru.optional-dependencies = with python.pkgs; {
++    embeddings-huggingface = [
++      huggingface-hub
++      llama-index-embeddings-huggingface
++    ];
++    embeddings-ollama = [
++      llama-index-embeddings-ollama
++    ];
++    embeddings-openai = [
++      llama-index-embeddings-openai
++    ];
++    embeddings-sagemaker = [
++      boto3
++    ];
++    llms-ollama = [
++      llama-index-llms-ollama
++    ];
++    llms-openai = [
++      llama-index-llms-openai
++    ];
++    llms-openai-like = [
++      llama-index-llms-openai-like
++    ];
++    llms-sagemaker = [
++      boto3
++    ];
++    ui = [
++      gradio
++    ];
++    vector-stores-chroma = [
++      llama-index-vector-stores-chroma
++    ];
++    vector-stores-postgres = [
++      llama-index-vector-stores-postgres
++    ];
++    vector-stores-qdrant = [
++      llama-index-vector-stores-qdrant
++    ];
++  };
++
++  postInstall = ''
++    cp settings*.yaml $out/${python.sitePackages}/private_gpt/
++  '';
++
++  pythonImportsCheck = [ "private_gpt" ];
++
++  meta = {
++    changelog = "https://github.com/zylon-ai/private-gpt/blob/${src.rev}/CHANGELOG.md";
++    description = "Interact with your documents using the power of GPT, 100% privately, no data leaks";
++    homepage = "https://github.com/zylon-ai/private-gpt";
++    license = lib.licenses.asl20;
++    mainProgram = "private-gpt";
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 180c167c1f82..80e540400ada 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9891,6 +9891,8 @@ self: super: with self; {
+ 
+   ppdeep = callPackage ../development/python-modules/ppdeep { };
+ 
++  private-gpt = callPackage ../development/python-modules/private-gpt { };
++
+   prodict = callPackage ../development/python-modules/prodict { };
+ 
+   prometheus-pandas = callPackage ../development/python-modules/prometheus-pandas { };

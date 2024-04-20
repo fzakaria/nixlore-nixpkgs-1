@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ktorrent missing toolbar buttons
-Date: Sat, 20 Apr 2024 18:52:53 +0000
-Message-ID: <305420.c2067755268@nixpkgs.nixlore.dev>
-In-Reply-To: <305420@nixpkgs.nixlore.dev>
-References: <305420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_edge: 24.4.2 -> 24.4.4
+Date: Sat, 20 Apr 2024 18:53:44 +0000
+Message-ID: <305465.r2013134434@nixpkgs.nixlore.dev>
+In-Reply-To: <305465@nixpkgs.nixlore.dev>
+References: <305465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305420#issuecomment-2067755268
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305465#pullrequestreview-2013134434
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test https://github.com/NixOS/nixpkgs/pull/305605
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

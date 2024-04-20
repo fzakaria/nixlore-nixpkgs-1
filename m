@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuifimanager: 3.3.5 -> 4.0.0
-Date: Sat, 20 Apr 2024 19:00:48 +0000
-Message-ID: <305608.c2067756804@nixpkgs.nixlore.dev>
-In-Reply-To: <305608@nixpkgs.nixlore.dev>
-References: <305608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub-to-nix,buildDubPackage: allow git-type dependencies
+Date: Sat, 20 Apr 2024 19:08:13 +0000
+Message-ID: <305582.r2013136061@nixpkgs.nixlore.dev>
+In-Reply-To: <305582@nixpkgs.nixlore.dev>
+References: <305582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305608#issuecomment-2067756804
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305582#pullrequestreview-2013136061
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`substituteInPlace` is no longer needed thank to [this pr](https://github.com/GiorgosXou/TUIFIManager/pull/93)
+Approved.
+
+Reapproving
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

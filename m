@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 29.2.0 -> 29.2.1
-Date: Sat, 20 Apr 2024 13:26:20 +0000
-Message-ID: <305550.patch.97744be9c079@nixpkgs.nixlore.dev>
-In-Reply-To: <305550@nixpkgs.nixlore.dev>
-References: <305550@nixpkgs.nixlore.dev>
+Subject: Package request: JChemPaint
+Date: Sat, 20 Apr 2024 13:27:27 +0000
+Message-ID: <305551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305550/commits/97744be9c0796afffe4dafd9fdc5e60139a1f960
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305551
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Chemical 2D structure editor application/applet based on the Chemistry Development Kit**
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index ad8f2c0a8e02..1350b01d96fe 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "29.2.0";
-+  version = "29.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-7g0eogqiBdfTwg8btkHExrY4fpqf0hUZbvlElFtKrB8=";
-+    hash = "sha256-WWumGi6+jaQUGi1eArS9l3G8sOQL4ZetixVB5RWDPQ4=";
-   };
- 
--  npmDepsHash = "sha256-lSKh16qN4EAmC0wtBokkFyl6Vung85vPTyr8Icc4rU0=";
-+  npmDepsHash = "sha256-Gm3R8lWmYbLOfyGW+f8CYXlodp11vMCMAhagILxLKFA=";
- 
-   nativeBuildInputs = [
-     remarshal
+
+**Metadata**
+
+* homepage URL: https://jchempaint.github.io/
+* source URL: https://github.com/JChemPaint/jchempaint
+* license: N/A
+* platforms: [all](https://github.com/JChemPaint/jchempaint/blob/32864f345046ad25ceb3780b3dced0381790a355/core/src/main/resources/org/openscience/jchempaint/resources/userhelp_jcp/en_US/contain/whatIs.html#L61C1-L63C81)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305551

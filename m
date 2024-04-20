@@ -1,35 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openpomodoro-cli: init at 0.3.0
-Date: Sat, 20 Apr 2024 10:18:54 +0000
-Message-ID: <305515.rc1573236233@nixpkgs.nixlore.dev>
-In-Reply-To: <305515@nixpkgs.nixlore.dev>
-References: <305515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adbtuifm: init at 0.5.8
+Date: Sat, 20 Apr 2024 10:19:45 +0000
+Message-ID: <305495.rc1573236519@nixpkgs.nixlore.dev>
+In-Reply-To: <305495.rc1573228271@nixpkgs.nixlore.dev>
+References: <305495@nixpkgs.nixlore.dev> <305495.rc1573228271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305515#discussion_r1573236233
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495#discussion_r1573236519
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openpomodoro-cli/default.nix b/pkgs/applications/misc/openpomodoro-cli/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/ad/adbtuifm/package.nix b/pkgs/by-name/ad/adbtuifm/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    hash = "sha256-h/o4yxrZ8ViHhN2JS0ZJMfvcJBPCsyZ9ZQw9OmKnOfY=";
-> +  };
-> +
-> +  vendorHash = "sha256-BR9d/PMQ1ZUYWSDO5ID2bkTN+A+VbaLTlz5t0vbkO60=";
-> +
-> +  ldflags = [
-> +    "-X=main.Version=${version}"
-> +  ];
+> +  lib,
+> +}:
+> +buildGoModule rec {
+> +  pname = "adbtuifm";
+> +  version = "v0.5.8";
+> +  src = fetchFromGitHub {
+> +    owner = "darkhz";
+> +    repo = pname;
 
-Could you please give it a try with those additional flags?
-
+Okay I see, I'll be happy to make that change, but I don't fully understand the differences there between using `pname` and doing this:
 ```suggestion
-  ldflags = [
-    "-w"
-    "-s"
-    "-X=main.Version=${version}"
-  ];
+    repo = "adbtuifm";
 ```

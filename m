@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Fri, 19 Apr 2024 17:33:42 +0000
-Message-ID: <289587.r2012001622@nixpkgs.nixlore.dev>
-In-Reply-To: <289587@nixpkgs.nixlore.dev>
-References: <289587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
+Date: Sat, 20 Apr 2024 13:13:57 +0000
+Message-ID: <289664.c2067670136@nixpkgs.nixlore.dev>
+In-Reply-To: <289664@nixpkgs.nixlore.dev>
+References: <289664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#pullrequestreview-2012001622
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-2067670136
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Any updates on this PR?

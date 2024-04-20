@@ -1,31 +1,31 @@
-From: "desmond-git" <desmond-git@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ktorrent missing toolbar buttons
-Date: Sat, 20 Apr 2024 11:29:02 +0000
-Message-ID: <305420.c2067645511@nixpkgs.nixlore.dev>
-In-Reply-To: <305420@nixpkgs.nixlore.dev>
-References: <305420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rnnoise: 2021-01-22 -> 0.2
+Date: Sat, 20 Apr 2024 11:29:04 +0000
+Message-ID: <305348.rc1573254143@nixpkgs.nixlore.dev>
+In-Reply-To: <305348.rc1573212135@nixpkgs.nixlore.dev>
+References: <305348@nixpkgs.nixlore.dev> <305348.rc1573212135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305420#issuecomment-2067645511
-X-GitHub-Login: desmond-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348#discussion_r1573254143
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like it can't find the kxmlgui layout files
-> 
-> ```
-> kf.xmlgui: cannot find .rc file "kttorrentactivityui.rc" for component "ktorrent"
-> kf.xmlgui: cannot find .rc file "ktorrentui.rc" for component "ktorrent"
-> kf.xmlgui: cannot find .rc file "ktorrentui.rc" for component "ktorrent"
-> ```
+> diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
+> @@ -1,16 +1,27 @@
+> [...]
+> +{ stdenv, lib, fetchFromGitHub, fetchurl, autoreconfHook }:
+>  
+>  stdenv.mkDerivation (rec {
+>    pname = "rnnoise";
+> -  version = "2021-01-22";
+> +  version = "0.2";
+>  
+>    src = fetchFromGitHub {
 
-Is that something you could fix?
+> I am more inclined to use a "universal" git instance
 
-I see that on Arch Linux those files for package ktorrent 24.02.2 are in the folder /usr/share/kxmlgui5/ktorrent/.
-On nix the files are in /nix/store/phi9j2i10065cqhs89wkr8c0ap1hrypx-ktorrent-24.02.1/share/kxmlgui6/ktorrent/.
-Perhaps the Arch maintainers copied the files from the older version and that's why there is a kxmlgui5 folder instead of kxmlgui6. Maybe the buttons are present on Arch, I can not test now.
+`url = "https://media.xiph.org/rnnoise/models/rnnoise_data-${model_version}.tar.gz";`
 
-https://archlinux.org/packages/extra/x86_64/ktorrent/files/
-
-If this can not be fixed then this report can be closed and I will have to either use hotkeys or switch to qbitorrent.
+You are already needing to rely on xiph.org being online.

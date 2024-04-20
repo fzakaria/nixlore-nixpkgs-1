@@ -1,82 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.vnoise: init at 0.1.0
-Date: Sat, 20 Apr 2024 17:39:49 +0000
-Message-ID: <305590.patch.491e4cbfc919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ledfx: 2.0.96 -> 2.0.98
+Date: Sat, 20 Apr 2024 17:39:50 +0000
+Message-ID: <305590.patch.e29104c6a833@nixpkgs.nixlore.dev>
 In-Reply-To: <305590@nixpkgs.nixlore.dev>
 References: <305590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305590/commits/491e4cbfc91936b8c3455f1e3fc7a794fbb41e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305590/commits/e29104c6a833e855c933a331bd49f9631870ebeb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/LedFx/LedFx/compare/v2.0.96...v2.0.98
 ---
- .../python-modules/vnoise/default.nix         | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/vnoise/default.nix
+ pkgs/applications/audio/ledfx/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vnoise/default.nix b/pkgs/development/python-modules/vnoise/default.nix
-new file mode 100644
-index 000000000000..b052f0ae9a43
---- /dev/null
-+++ b/pkgs/development/python-modules/vnoise/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, numpy
-+, pytestCheckHook
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vnoise";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "plottertools";
-+    repo = "vnoise";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-nflAh3vj48wneM0wy/+M+XD6GC63KZEIFb1x4SS46YI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "vnoise"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Vectorized, pure-Python Perlin noise library";
-+    homepage = "https://github.com/plottertools/vnoise";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06a2de3541da..83c7c44a9410 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16564,6 +16564,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
+index bcbe1bc397d3..4d99a3d9ddcb 100644
+--- a/pkgs/applications/audio/ledfx/default.nix
++++ b/pkgs/applications/audio/ledfx/default.nix
+@@ -6,12 +6,12 @@
  
-   vncdo = callPackage ../development/python-modules/vncdo { };
+ python3.pkgs.buildPythonPackage rec {
+   pname = "ledfx";
+-  version = "2.0.96";
++  version = "2.0.98";
+   pyproject = true;
  
-+  vnoise = callPackage ../development/python-modules/vnoise { };
-+
-   vobject = callPackage ../development/python-modules/vobject { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nvPHAnoD5j1rneeuMufQkXj8YWXau2zJYug+Avpe87I=";
++    hash = "sha256-mSeMth75+3/UFg5go1mYR873XrB1a3LEVL08Iu8fgtg=";
+   };
  
-   volatile = callPackage ../development/python-modules/volatile { };
+   pythonRelaxDeps = true;
+@@ -58,6 +58,7 @@ python3.pkgs.buildPythonPackage rec {
+     sounddevice
+     stupidartnet
+     uvloop
++    vnoise
+     voluptuous
+     zeroconf
+   ];

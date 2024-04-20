@@ -1,39 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2024-04-16 -> 2024-04-20
-Date: Sat, 20 Apr 2024 10:15:23 +0000
-Message-ID: <305514.patch.0c944c6029ef@nixpkgs.nixlore.dev>
-In-Reply-To: <305514@nixpkgs.nixlore.dev>
-References: <305514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-generativeai: 0.5.0 -> 0.5.2
+Date: Sat, 20 Apr 2024 10:15:26 +0000
+Message-ID: <305511.c2067628461@nixpkgs.nixlore.dev>
+In-Reply-To: <305511@nixpkgs.nixlore.dev>
+References: <305511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305514/commits/0c944c6029ef4f740f828bd213352e8239efdeb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305511#issuecomment-2067628461
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-04-16...2024-04-20
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 305511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 8efface2051a..5c3019eb7979 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-04-16";
-+  version = "2024-04-20";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ExtWNve7YGkr6JHjzw39FJZwSNFLEJNurEn5uWwSlbY=";
-+    hash = "sha256-mz82w3maizWnaWcBqMFYgCNN9uwhSgo9D4j+XCvZDW0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  17 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist

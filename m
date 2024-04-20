@@ -1,50 +1,101 @@
-From: "9glenda" <9glenda@users.noreply.github.com>
+From: "9glenda" <plan9git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lc0: init at 0.30.0
-Date: Sat, 20 Apr 2024 11:14:41 +0000
-Message-ID: <305525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lc0: init at 0.30.0
+Date: Sat, 20 Apr 2024 11:14:42 +0000
+Message-ID: <305525.patch.5aac05258dd0@nixpkgs.nixlore.dev>
+In-Reply-To: <305525@nixpkgs.nixlore.dev>
+References: <305525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525/commits/5aac05258dd02658aa92460a502e4b1292c4445a
 X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-add lc0 chess engine
+Co-authored-by: éclairevoyant
+<848000+eclairevoyant@users.noreply.github.com>
 
-Fixes #303317
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- marked darwin as broken
 ---
+ pkgs/by-name/lc/lc0/package.nix | 72 +++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/lc/lc0/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305525
-base-commit: 9cef9f6d3932ff1499a1d6660b15e2ed4c2192b3
+diff --git a/pkgs/by-name/lc/lc0/package.nix b/pkgs/by-name/lc/lc0/package.nix
+new file mode 100644
+index 000000000000..4ccb1927534b
+--- /dev/null
++++ b/pkgs/by-name/lc/lc0/package.nix
+@@ -0,0 +1,72 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, python3
++, zlib
++, gtest
++, eigen
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lc0";
++  version = "0.30.0";
++
++  src = fetchFromGitHub {
++    owner = "LeelaChessZero";
++    repo = "lc0";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Q85hXNSexHhk6W48tgJLk0Sf32xBipfg2P2SH1FF89Q=";
++    fetchSubmodules = true;
++  };
++
++  patchPhase = ''
++    runHook prePatch
++
++    patchShebangs --build /build/source/scripts/*
++
++    runHook postPatch
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [
++    eigen
++    gtest
++    zlib
++  ];
++
++  mesonFlags = [
++    "-Dplain_cuda=false"
++    "-Daccelerate=false"
++    "-Dmetal=disabled"
++    "-Dembed=false"
++  ]
++  # in version 31 this option will be required
++  ++ lib.optionals (lib.versionAtLeast version "0.31") [ "-Dnative_cuda=false" ];
++
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://lczero.org/";
++    description = "Open source neural network based chess engine";
++    longDescription = ''
++      Lc0 is a UCI-compliant chess engine designed to play chess via neural network, specifically those of the LeelaChessZero project.
++    '';
++    maintainers = with lib.maintainers; [ _9glenda ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.gpl3Plus;
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++
++}

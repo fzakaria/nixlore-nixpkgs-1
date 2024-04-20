@@ -1,17 +1,22 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ejabberd_23.10_=E2=86=92_24.06?=
-Date: Fri, 19 Apr 2024 07:56:53 +0000
-Message-ID: <292110.c2066017372@nixpkgs.nixlore.dev>
-In-Reply-To: <292110@nixpkgs.nixlore.dev>
-References: <292110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
+Date: Sat, 20 Apr 2024 20:07:20 +0000
+Message-ID: <292115.c2067770039@nixpkgs.nixlore.dev>
+In-Reply-To: <292115@nixpkgs.nixlore.dev>
+References: <292115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292110#issuecomment-2066017372
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#issuecomment-2067770039
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another attempt, using rebar3_nix: https://gist.github.com/chuangzhu/e40c9cde919925fba25a3cb4da514e9c
+Finally got around to finishing this. `extraScripts` now supports putting scripts in any relative path one wishes below `share/wireplumber/scripts`. I've tested both `extraConfig` and `extraScripts` with the example given in `extraScripts`. WirePlumber successfully prints "Hello, world!". I sadly don't really have a better example script, but I hope this is enough to at least show people the syntax for how to add scripts.
+`extraConfig` and `extraScripts` now get grouped into their own packages built with `pkgs.buildEnv`. This way you can easily tell where config/script files are coming from with a tool like `nix-tree` (see image below showing the deps of `unit-wireplumber.service` in `user-units` < `etc`).
 
-It builds, but ejabberdctl crashes
+This is ready for review again now, and I'll squash the commits after that for merging.
+
+Thanks for your help and patience so far :)
+
+![image](https://github.com/NixOS/nixpkgs/assets/34245439/1982b044-ca1b-469f-9cf6-636b6fba057a)

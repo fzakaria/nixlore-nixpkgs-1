@@ -1,35 +1,57 @@
 From: "Claudio Catterina" <ccatterina@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ccatterina
-Date: Sat, 20 Apr 2024 12:01:28 +0000
-Message-ID: <305534.patch.69377a17f496@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plasmusic-toolbar: init at 1.1.0
+Date: Sat, 20 Apr 2024 12:01:29 +0000
+Message-ID: <305534.patch.c6a083b70441@nixpkgs.nixlore.dev>
 In-Reply-To: <305534@nixpkgs.nixlore.dev>
 References: <305534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305534/commits/69377a17f4968194f848db35475967c533413484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305534/commits/c6a083b70441845c9bfd26283a834fdcc3dcb29c
 X-GitHub-Login: ccatterina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pl/plasmusic-toolbar/package.nix | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasmusic-toolbar/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9666c655832e..f557dc9e9f12 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3326,6 +3326,12 @@
-       fingerprint = "1127 A432 6524 BF02 737B  544E 0704 CD9E 550A 6BCD";
-     }];
-   };
-+  ccatterina = {
-+    email = "ccatterina@proton.me";
-+    github = "ccatterina";
-+    githubId = 9085116;
-+    name = "Claudio Catterina";
+diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+new file mode 100644
+index 000000000000..7294ed266fe5
+--- /dev/null
++++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, kdePackages }:
++
++stdenv.mkDerivation rec {
++  pname = "plasmusic-toolbar";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "ccatterina";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-BSVVEtodPKvtX7HGpgxAIq03BHhj5NmLZGDMqMQLjR8=";
 +  };
-   ccellado = {
-     email = "annplague@gmail.com";
-     github = "ccellado";
++
++  dontBuild = true;
++  nativeBuildInputs = [ kdePackages.kpackage ];
++
++  installPhase = ''
++    runHook preInstall
++
++    kpackagetool6 -i src -p $out/share/plasma/plasmoids/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "KDE Plasma widget that shows currently playing song information and provide playback controls";
++    homepage = "https://github.com/ccatterina/plasmusic-toolbar";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ccatterina ];
++    platforms = platforms.linux;
++  };
++}

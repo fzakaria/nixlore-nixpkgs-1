@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.plexapi: 4.15.11 -> 4.15.12
-Date: Sat, 20 Apr 2024 03:51:04 +0000
-Message-ID: <305455.patch.87fdac48f0a8@nixpkgs.nixlore.dev>
-In-Reply-To: <305455@nixpkgs.nixlore.dev>
-References: <305455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stormlib: 9.22 -> 9.23
+Date: Sat, 20 Apr 2024 03:58:02 +0000
+Message-ID: <305444.rc1573139018@nixpkgs.nixlore.dev>
+In-Reply-To: <305444.patch.95642f474c4e@nixpkgs.nixlore.dev>
+References: <305444@nixpkgs.nixlore.dev> <305444.patch.95642f474c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305455/commits/87fdac48f0a88ac2bad30e38643021a76e947519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305444#discussion_r1573139018
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plexapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+> @@ -1,41 +1,60 @@
+> -{ lib, stdenv, fetchFromGitHub, cmake, bzip2, libtomcrypt, zlib, darwin }:
+> +{
+> +  lib,
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index a8e2c3ef4bc1..1519e44dac0b 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "plexapi";
--  version = "4.15.11";
-+  version = "4.15.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "pkkid";
-     repo = "python-plexapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-OPhmw7nCe0n7VLekXeB5PiLdBk2DPmLoQ1nZiGEwqis=";
-+    hash = "sha256-i+Vg1SWxDKprZu+crf0iallaAIApDpidJ//2mivAn18=";
-   };
- 
-   build-system = [
+I think the common format is still:
+```
+{ lib
+, bzip2
+, ...
+}
+```

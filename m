@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python311Packages.coffea: 2024.2.2 -> 2024.4.1
-Date: Sat, 20 Apr 2024 15:29:14 +0000
-Message-ID: <303043.c2067707645@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 15:37:59 +0000
+Message-ID: <303043.c2067710167@nixpkgs.nixlore.dev>
 In-Reply-To: <303043@nixpkgs.nixlore.dev>
 References: <303043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043#issuecomment-2067707645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043#issuecomment-2067710167
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303043` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   36 packages marked as broken and skipped:
 
@@ -53,7 +53,7 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python312Packages.torchrl
 - python312Packages.torchrl.dist
 
-  92 packages failed to build:
+  84 packages failed to build:
 
 - csvkit
 - csvkit.dist
@@ -75,8 +75,6 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.fastai.dist
 - python311Packages.gradio
 - python311Packages.gradio.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
 - python311Packages.mmcv
 - python311Packages.mmcv.dist
 - python311Packages.niworkflows
@@ -91,11 +89,7 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.qcodes.dist
 - python311Packages.sfepy
 - python311Packages.sfepy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
 - python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
 - python311Packages.spacy-lookups-data
 - python311Packages.spacy-lookups-data.dist
 - python311Packages.spacy-transformers
@@ -107,8 +101,6 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.textnets.dist
 - python311Packages.tsfresh
 - python311Packages.tsfresh.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
 - python311Packages.webdataset
 - python311Packages.webdataset.dist
 - python312Packages.dask-expr
@@ -148,7 +140,7 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - rclip
 - rclip.dist
 
-  162 packages built:
+  170 packages built:
 
 - backgroundremover
 - backgroundremover.dist
@@ -204,6 +196,8 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.intake-parquet
 - python311Packages.intake-parquet.dist
 - python311Packages.intake.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
 - python311Packages.lime
 - python311Packages.lime.dist
 - python311Packages.moviepy
@@ -230,8 +224,12 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.reproject.dist
 - python311Packages.scikit-image
 - python311Packages.scikit-image.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
 - python311Packages.slicedimage
 - python311Packages.slicedimage.dist
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
 - python311Packages.sparse
 - python311Packages.sparse.dist
 - python311Packages.spectral-cube
@@ -242,6 +240,8 @@ Result of `nixpkgs-review pr 303043` run on aarch64-darwin [1](https://github.co
 - python311Packages.test-tube.dist
 - python311Packages.tifffile
 - python311Packages.tifffile.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
 - python312Packages.agate-sql
 - python312Packages.agate-sql.dist
 - python312Packages.albumentations

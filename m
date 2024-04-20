@@ -1,19 +1,19 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: Add .NET SDK for ReSharper engine
-Date: Sat, 20 Apr 2024 13:28:43 +0000
-Message-ID: <304266.r2013087412@nixpkgs.nixlore.dev>
-In-Reply-To: <304266@nixpkgs.nixlore.dev>
-References: <304266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
+Date: Sat, 20 Apr 2024 15:42:05 +0000
+Message-ID: <304094.rc1573321647@nixpkgs.nixlore.dev>
+In-Reply-To: <304094.patch.390a5cde6ade@nixpkgs.nixlore.dev>
+References: <304094@nixpkgs.nixlore.dev> <304094.patch.390a5cde6ade@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304266#pullrequestreview-2013087412
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#discussion_r1573321647
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
+> @@ -49,7 +52,7 @@ buildNpmPackage rec {
+>      description = "Redocly CLI makes OpenAPI easy. Lint/validate to any standard, generate beautiful docs, and more.";
 
-LGTM, works on my computer
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+Remove the trailing dot

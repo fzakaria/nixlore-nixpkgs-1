@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.botocore-stubs: 1.34.87 -> 1.34.88, python312Packages.boto3-stubs: 1.34.87 -> 1.34.88
-Date: Sat, 20 Apr 2024 09:51:34 +0000
-Message-ID: <305486.merged.1713606694@nixpkgs.nixlore.dev>
-In-Reply-To: <305486@nixpkgs.nixlore.dev>
-References: <305486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell-genie: refactor
+Date: Sat, 20 Apr 2024 09:52:40 +0000
+Message-ID: <305501.c2067622472@nixpkgs.nixlore.dev>
+In-Reply-To: <305501@nixpkgs.nixlore.dev>
+References: <305501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305501#issuecomment-2067622472
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0feaeb87eb199317b8dc4d9a88b6558d9fa619.
+Result of `nixpkgs-review pr 305501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- shell-genie
+- shell-genie.dist

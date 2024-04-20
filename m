@@ -1,42 +1,32 @@
 From: "daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] adbtuifm: remove android-tools build input
-Date: Sat, 20 Apr 2024 08:54:56 +0000
-Message-ID: <305495.patch.6f257b6d5ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] adbtuifm: shorten meta.description attribute
+Date: Sat, 20 Apr 2024 08:54:57 +0000
+Message-ID: <305495.patch.9e5f017ecc2c@nixpkgs.nixlore.dev>
 In-Reply-To: <305495@nixpkgs.nixlore.dev>
 References: <305495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495/commits/6f257b6d5ab1545713301cd215c3a57a41facbdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495/commits/9e5f017ecc2cd7d555b88f39888cd71a7e5c90d2
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The android-tools package requires additional configuration, which
-cannot be provided in this package
+Changed the description to adhere to the meta guidelines
 ---
- pkgs/by-name/ad/adbtuifm/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/ad/adbtuifm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ad/adbtuifm/package.nix b/pkgs/by-name/ad/adbtuifm/package.nix
-index 7d7630e302f9..e13ecdc0a42c 100644
+index e13ecdc0a42c..8f8c15c283be 100644
 --- a/pkgs/by-name/ad/adbtuifm/package.nix
 +++ b/pkgs/by-name/ad/adbtuifm/package.nix
-@@ -1,7 +1,6 @@
- {
-   buildGoModule,
-   fetchFromGitHub,
--  android-tools,
-   lib,
- }:
- buildGoModule rec {
-@@ -14,9 +13,6 @@ buildGoModule rec {
-     hash = "sha256-TK93O9XwMrsrQT3EG0969HYMtYkK0a4PzG9FSTqHxAY=";
+@@ -14,7 +14,7 @@ buildGoModule rec {
    };
    vendorHash = "sha256-voVoowjM90OGWXF4REEevO8XEzT7azRYiDay4bnGBks=";
--  buildInputs = [
--    android-tools
--  ];
    meta = with lib; {
-     description = "adbtuifm is a TUI-based file manager for the Android Debug Bridge, to make transfers between the device and client easier";
+-    description = "adbtuifm is a TUI-based file manager for the Android Debug Bridge, to make transfers between the device and client easier";
++    description = "A TUI-based file manager for the Android Debug Bridge";
      homepage = "https://github.com/darkhz/adbtuifm";
+     changelog = "https:/github.com/darkhz/adbtuifm/releases/tag/v${version}";
+     license = with licenses; [mit];

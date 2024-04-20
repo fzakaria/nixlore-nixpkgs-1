@@ -1,19 +1,15 @@
-From: "mevatron" <mevatron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Blender with CUDA
-Date: Sat, 20 Apr 2024 19:23:02 +0000
-Message-ID: <303489.c2067761414@nixpkgs.nixlore.dev>
-In-Reply-To: <303489@nixpkgs.nixlore.dev>
-References: <303489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rkboot: init
+Date: Sat, 20 Apr 2024 19:52:43 +0000
+Message-ID: <303370.c2067767041@nixpkgs.nixlore.dev>
+In-Reply-To: <303370@nixpkgs.nixlore.dev>
+References: <303370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303489#issuecomment-2067761414
-X-GitHub-Login: mevatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#issuecomment-2067767041
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mevatron, I filed a separate issue for that here: #305583
-> 
-> Please add any additional information you might have there.
-
-Oh, thanks! You beat me to it! 😄
+Can you re-fetch master and rebase? Eval is failing and was fixed by #305609.

@@ -1,40 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.netutils: 1.8.0 -> 1.8.1
-Date: Sat, 20 Apr 2024 21:24:30 +0000
-Message-ID: <305631.patch.e792793b220b@nixpkgs.nixlore.dev>
-In-Reply-To: <305631@nixpkgs.nixlore.dev>
-References: <305631@nixpkgs.nixlore.dev>
+Subject: `kdePackages.kio` retains references to `-dev` packages
+Date: Sat, 20 Apr 2024 21:24:58 +0000
+Message-ID: <305632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305631/commits/e792793b220b63abf24f5e85756d97197be24c3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305632
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/netutils/default.nix b/pkgs/development/python-modules/netutils/default.nix
-index 93b1d2b2e3bb..50473f84651d 100644
---- a/pkgs/development/python-modules/netutils/default.nix
-+++ b/pkgs/development/python-modules/netutils/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "netutils";
--  version = "1.8.0";
-+  version = "1.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "networktocode";
-     repo = "netutils";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Eqs/YkU2XrjD7x2WgvvR89/Pdi9AW9vhw3alJ8kIDgc=";
-+    hash = "sha256-09SRSzA1RiBhJjq+dlln23myWvXFhr8krsPz7N80JKw=";
-   };
- 
-   build-system = [ poetry-core ];
+`kdePackages.kio` retains references to `-dev` packages, bloating the closure massively.
+
+### Steps To Reproduce
+```
+$ nix build nixpkgs#kdePackages.kio
+
+$ grep -R '\-dev\b' result/
+grep: result/bin/ktelnetservice6: binary file matches
+grep: result/bin/ktrash6: binary file matches
+grep: result/libexec/kf6/kiod6: binary file matches
+grep: result/libexec/kf6/kioexec: binary file matches
+grep: result/libexec/kf6/kioworker: binary file matches
+```
+### Expected behavior
+
+I'd expect to see no such results. If comparing to qt5:
+```
+$ nix build nixpkgs#libsForQt5.kio
+
+$ grep -R '\-dev\b' result/
+
+```
+### Screenshots
+n/a
+
+### Additional context
+
+Seems related to some wrapping issue. For example:
+```
+$ strings result/bin/ktrash6 | grep '\-dev\b'
+/nix/store/847pfl81687mbv7b357hbd12gp3i5wl8-kconfigwidgets-6.1.0-dev/lib/qt-6/plugins
+/nix/store/41nc88zacn50550kpffas76a8xwqx2c0-kwidgetsaddons-6.1.0-dev/lib/qt-6/plugins
+/nix/store/0yyn0w6qqc74m9h6yi2ym4nzaqwhyayv-kcompletion-6.1.0-dev/lib/qt-6/plugins
+/nix/store/3ara62wpa7q63mykzn1sj1s6gawczyq5-kiconthemes-6.1.0-dev/lib/qt-6/plugins
+/nix/store/srdqfgirigavrqy9c83xqmhqdp5017by-kitemviews-6.1.0-dev/lib/qt-6/plugins
+    --prefix 'QT_PLUGIN_PATH' ':' '/nix/store/847pfl81687mbv7b357hbd12gp3i5wl8-kconfigwidgets-6.1.0-dev/lib/qt-6/plugins' \
+    --prefix 'QT_PLUGIN_PATH' ':' '/nix/store/41nc88zacn50550kpffas76a8xwqx2c0-kwidgetsaddons-6.1.0-dev/lib/qt-6/plugins' \
+    --prefix 'QT_PLUGIN_PATH' ':' '/nix/store/0yyn0w6qqc74m9h6yi2ym4nzaqwhyayv-kcompletion-6.1.0-dev/lib/qt-6/plugins' \
+    --prefix 'QT_PLUGIN_PATH' ':' '/nix/store/3ara62wpa7q63mykzn1sj1s6gawczyq5-kiconthemes-6.1.0-dev/lib/qt-6/plugins' \
+    --prefix 'QT_PLUGIN_PATH' ':' '/nix/store/srdqfgirigavrqy9c83xqmhqdp5017by-kitemviews-6.1.0-dev/lib/qt-6/plugins' \
+```
+### Notify maintainers
+
+  @ilya-fedin
+  @K900
+  @LunNova
+  @mjm
+  @NickCao
+  @SuperSandro2000
+  @ttuegel
+
+### Metadata
+
+All examples above were built against 5c24cf2f0a12ad855f444c30b2421d044120c66f
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305632

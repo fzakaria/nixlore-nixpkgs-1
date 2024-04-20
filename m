@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: fix missing dependencies in __sandboxProfile and __impureHostDeps
-Date: Sat, 20 Apr 2024 13:54:43 +0000
-Message-ID: <291456.rc1573291823@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 22:32:16 +0000
+Message-ID: <291456.rc1573448036@nixpkgs.nixlore.dev>
 In-Reply-To: <291456.rc1503432237@nixpkgs.nixlore.dev>
 References: <291456@nixpkgs.nixlore.dev> <291456.rc1503432237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291456#discussion_r1573291823
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291456#discussion_r1573448036
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  allDependencies = concatLists (concatLists dependencies);
 > +  allPropagatedDependencies = concatLists (concatLists propagatedDependencies);
 
-> The only other uses of `dependencies` and `propogatedDependencies` are down below:
-> 
-> [#291456 (files)](https://github.com/NixOS/nixpkgs/pull/291456/files#diff-282a02cc3871874f16401347d8fadc90d59d7ab11f6a99eaa5173c3867e1a160R399-R411)
-> 
-> I really wish the GitHub PR UI let me comment on them to highlight them.
-
-So you are approving the changes, but are you implying something needs to change in these lines? I'm not sure I understand.
+No, I'm griping about the GitHub code review UI that doesn't let me leave informative comments for other reviewers, who may be seeking out how to understand this change. Apologies for a confusing message.

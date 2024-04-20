@@ -1,16 +1,15 @@
-From: "Julien-cpsn" <Julien-cpsn@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atac: 0.11.3 -> 0.12.0
-Date: Sat, 20 Apr 2024 12:49:08 +0000
-Message-ID: <304775.c2067663689@nixpkgs.nixlore.dev>
-In-Reply-To: <304775@nixpkgs.nixlore.dev>
-References: <304775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vencord: 1.7.4 -> 1.7.8
+Date: Sat, 20 Apr 2024 12:56:39 +0000
+Message-ID: <305032.c2067665437@nixpkgs.nixlore.dev>
+In-Reply-To: <305032@nixpkgs.nixlore.dev>
+References: <305032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304775#issuecomment-2067663689
-X-GitHub-Login: Julien-cpsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305032#issuecomment-2067665437
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As you wish man, no pressure!
-If you don't feel like, no wories it's all ok
+See https://github.com/NixOS/nixpkgs/pull/305542

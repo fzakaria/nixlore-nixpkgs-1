@@ -1,15 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 29.2.0 -> 29.2.1
-Date: Sat, 20 Apr 2024 14:26:27 +0000
-Message-ID: <305550.closed.1713623187@nixpkgs.nixlore.dev>
-In-Reply-To: <305550@nixpkgs.nixlore.dev>
-References: <305550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 2.25.0 -> 2.26.0
+Date: Sat, 20 Apr 2024 14:26:28 +0000
+Message-ID: <305276.r2013097693@nixpkgs.nixlore.dev>
+In-Reply-To: <305276@nixpkgs.nixlore.dev>
+References: <305276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305550
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305276#pullrequestreview-2013097693
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

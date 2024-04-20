@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
-Date: Sat, 20 Apr 2024 16:20:17 +0000
-Message-ID: <304476.rc1573332148@nixpkgs.nixlore.dev>
-In-Reply-To: <304476.rc1568028024@nixpkgs.nixlore.dev>
-References: <304476@nixpkgs.nixlore.dev> <304476.rc1568028024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] raycast: fix passthru.updateScript
+Date: Sat, 20 Apr 2024 16:47:31 +0000
+Message-ID: <304076.merged.1713631651@nixpkgs.nixlore.dev>
+In-Reply-To: <304076@nixpkgs.nixlore.dev>
+References: <304076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1573332148
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304076
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-> @@ -53,34 +60,74 @@ let
-> [...]
-> +    repo = "Aegisub";
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-yEXDwne+wros0WjOwQbvMIXk0UXV5TOoV/72K12vi/c=";
->    };
->  
->    nativeBuildInputs = [
-> +    meson
->      cmake
-
-Then set `dontUseCmakeConfigure = true;`, since it is obvious that Meson is the main system.
+Merged into release-23.11 as 404c2a23509e9cf78b4e11d631bfe65109a3e97b.

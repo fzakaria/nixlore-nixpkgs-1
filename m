@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MROvaiz" <MROvaiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liberation-circuit: fix wrapper for non-gnome environments
-Date: Wed, 17 Apr 2024 14:01:49 +0000
-Message-ID: <285907.c2061338901@nixpkgs.nixlore.dev>
-In-Reply-To: <285907@nixpkgs.nixlore.dev>
-References: <285907@nixpkgs.nixlore.dev>
+Subject: Re: When trying to run winetricks from lutris: libgtk-4.so.1: undefined symbol: pango_layout_line_get_length
+Date: Sat, 20 Apr 2024 09:57:46 +0000
+Message-ID: <285748.c2067623694@nixpkgs.nixlore.dev>
+In-Reply-To: <285748@nixpkgs.nixlore.dev>
+References: <285748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285907#issuecomment-2061338901
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285748#issuecomment-2067623694
+X-GitHub-Login: MROvaiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #304794
+Facing this issue, anyone update on this what to do?

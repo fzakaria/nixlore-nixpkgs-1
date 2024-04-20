@@ -1,31 +1,45 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mmtf-cpp: relax platform restriction
-Date: Sat, 20 Apr 2024 06:46:01 +0000
-Message-ID: <305474.patch.18a4e0830c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mmtf-cpp: adopt finalAttrs pattern
+Date: Sat, 20 Apr 2024 06:46:02 +0000
+Message-ID: <305474.patch.8902f1bfd07e@nixpkgs.nixlore.dev>
 In-Reply-To: <305474@nixpkgs.nixlore.dev>
 References: <305474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305474/commits/18a4e0830c070a021e4311c026f217bb77a0299e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305474/commits/8902f1bfd07e1ef425ce83508a1181c590882784
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/mmtf-cpp/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/science/chemistry/mmtf-cpp/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix b/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix
-index a93b8f32cef2..6fc5d6393f4b 100644
+index 6fc5d6393f4b..6c4061c4c05b 100644
 --- a/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix
 +++ b/pkgs/development/libraries/science/chemistry/mmtf-cpp/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     description = "A library of exchange-correlation functionals with arbitrary-order derivatives";
-     homepage = "https://github.com/rcsb/mmtf-cpp";
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+@@ -1,13 +1,13 @@
+ { stdenv, lib, fetchFromGitHub, cmake, msgpack } :
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mmtf-cpp";
+   version = "1.1.0";
+ 
+   src = fetchFromGitHub  {
+     owner = "rcsb";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "mmtf-cpp";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-8JrNobvekMggS8L/VORKA32DNUdXiDrYMObjd29wQmc=";
+   };
+ 
+@@ -22,4 +22,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
      maintainers = [ maintainers.sheepforce ];
    };
- }
+-}
++})

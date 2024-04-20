@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "HopHouse" <HopHouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/coder: add environment.extra and environment.file
-Date: Sat, 20 Apr 2024 17:26:46 +0000
-Message-ID: <264808.rc1573348567@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 17:29:22 +0000
+Message-ID: <264808.rc1573349142@nixpkgs.nixlore.dev>
 In-Reply-To: <264808.rc1573347804@nixpkgs.nixlore.dev>
 References: <264808@nixpkgs.nixlore.dev> <264808.rc1573347804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264808#discussion_r1573348567
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264808#discussion_r1573349142
+X-GitHub-Login: HopHouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,7 @@ Content-Transfer-Encoding: 8bit
 > -      environment = {
 > +      environment = config.environment.extra // {
 
-Can you open a PR fixing it?
+Thank you for the quick reply. 
+
+I am not 100% confident with both NIX and the PR process. 
+But, I will manage to do it during the week-end.

@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xorg.*: update, add update script
-Date: Sat, 20 Apr 2024 04:22:20 +0000
-Message-ID: <293704.rc1573145354@nixpkgs.nixlore.dev>
-In-Reply-To: <293704.patch.2ab9d8c07815@nixpkgs.nixlore.dev>
-References: <293704@nixpkgs.nixlore.dev> <293704.patch.2ab9d8c07815@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 14:02:41 +0000
+Message-ID: <293704.rc1573293906@nixpkgs.nixlore.dev>
+In-Reply-To: <293704.rc1573145354@nixpkgs.nixlore.dev>
+References: <293704@nixpkgs.nixlore.dev> <293704.rc1573145354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704#discussion_r1573145354
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704#discussion_r1573293906
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
 > -  xf86videonouveau = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, libdrm, udev, libpciaccess, xorgserver, testers }: stdenv.mkDerivation (finalAttrs: {
 
-Ofborg is failing to eval because `xf86videonouveau` was removed
+Yup that's what I get for not reviewing the diffs after modifying the script.

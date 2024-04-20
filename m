@@ -1,40 +1,74 @@
 From: "daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mixxc: use `wrapGAppsHook4`
-Date: Sat, 20 Apr 2024 09:03:45 +0000
-Message-ID: <305497.patch.1313393fe54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mixxc: reformat using `nixfmt-rfc-style`
+Date: Sat, 20 Apr 2024 09:03:46 +0000
+Message-ID: <305497.patch.a935d6312a92@nixpkgs.nixlore.dev>
 In-Reply-To: <305497@nixpkgs.nixlore.dev>
 References: <305497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305497/commits/1313393fe54a1be418893c0943b33e39a276f748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305497/commits/a935d6312a9292e2fa5499548bb5e49c9ff3352e
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes icons not showing up properly
 ---
- pkgs/by-name/mi/mixxc/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/mi/mixxc/package.nix | 36 ++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/mi/mixxc/package.nix b/pkgs/by-name/mi/mixxc/package.nix
-index 32c8821dddbc..2b2578c78e2a 100644
+index 2b2578c78e2a..5c0c280eafc5 100644
 --- a/pkgs/by-name/mi/mixxc/package.nix
 +++ b/pkgs/by-name/mi/mixxc/package.nix
-@@ -6,6 +6,7 @@
-   libpulseaudio,
-   gtk4-layer-shell,
-   gtk4,
-+  wrapGAppsHook4,
-   libxcb,
-   installShellFiles,
-   enableWayland ? true,
-@@ -32,7 +33,7 @@ rustPlatform.buildRustPackage rec {
+@@ -25,19 +25,29 @@ rustPlatform.buildRustPackage rec {
  
-   outputs = ["out" "man"];
+   cargoHash = "sha256-l9inqqUiLObrqd/8pNobwBbLaiPJD39YK/38CWfDh+Q=";
  
--  nativeBuildInputs = [pkg-config installShellFiles];
-+  nativeBuildInputs = [pkg-config installShellFiles wrapGAppsHook4];
-   buildInputs = with lib;
-     [libpulseaudio gtk4]
-     ++ optionals enableWayland [gtk4-layer-shell]
+-  cargoBuildFlags = ["--locked"];
+-  buildFeatures = with lib;
+-    optionals enableWayland ["Wayland"]
+-    ++ optionals enableX11 ["X11"]
+-    ++ optionals enableSass ["Sass"];
++  cargoBuildFlags = [ "--locked" ];
++  buildFeatures = with lib; [
++    (optionals enableWayland "Wayland")
++    (optionals enableX11 "X11")
++    (optionals enableSass "Sass")
++  ];
+ 
+-  outputs = ["out" "man"];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++    wrapGAppsHook4
++  ];
++  buildInputs = with lib; [
++    libpulseaudio
++    gtk4
++    (optionals enableWayland gtk4-layer-shell)
++    (optionals enableX11 libxcb)
++  ];
+ 
+-  nativeBuildInputs = [pkg-config installShellFiles wrapGAppsHook4];
+-  buildInputs = with lib;
+-    [libpulseaudio gtk4]
+-    ++ optionals enableWayland [gtk4-layer-shell]
+-    ++ optionals enableX11 [libxcb];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   postInstall = ''
+     installManPage $src/doc/mixxc.1
+@@ -46,8 +56,8 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A minimalistic and customizable volume mixer";
+     homepage = "https://github.com/Elvyria/mixxc";
+-    license = with licenses; [mit];
+-    maintainers = with maintainers; [daru-san];
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ daru-san ];
+     mainProgram = "mixxc";
+     platforms = platforms.linux;
+   };

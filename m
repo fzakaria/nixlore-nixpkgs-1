@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tijolo: 0.7.4 -> 0.8.1
-Date: Sat, 20 Apr 2024 09:25:52 +0000
-Message-ID: <305496.c2067616151@nixpkgs.nixlore.dev>
-In-Reply-To: <305496@nixpkgs.nixlore.dev>
-References: <305496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-crystal: remove package
+Date: Sat, 20 Apr 2024 09:25:53 +0000
+Message-ID: <305484.c2067616153@nixpkgs.nixlore.dev>
+In-Reply-To: <305484@nixpkgs.nixlore.dev>
+References: <305484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305496#issuecomment-2067616151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305484#issuecomment-2067616153
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

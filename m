@@ -1,17 +1,23 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.4.0 -> 0.4.2
-Date: Sat, 20 Apr 2024 21:42:22 +0000
-Message-ID: <305539.r2013181575@nixpkgs.nixlore.dev>
-In-Reply-To: <305539@nixpkgs.nixlore.dev>
-References: <305539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] symphony: init at 5.7.2 and rPackages.Rsymphony
+Date: Sat, 20 Apr 2024 21:44:26 +0000
+Message-ID: <305301.c2067789148@nixpkgs.nixlore.dev>
+In-Reply-To: <305301@nixpkgs.nixlore.dev>
+References: <305301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305539#pullrequestreview-2013181575
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305301#issuecomment-2067789148
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can you add the `Changelog` file in meta attribute?
+> 
+> Like so
+> 
+> ```nix
+> changelog = "https://github.com/coin-or/SYMPHONY/blob/${version}/CHANGELOG.md";
+> ```
 
-Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
+yes, done!

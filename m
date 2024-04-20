@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Package.pyowm: add missing dependency setuptools
-Date: Sat, 20 Apr 2024 09:13:26 +0000
-Message-ID: <305275.c2067613251@nixpkgs.nixlore.dev>
-In-Reply-To: <305275@nixpkgs.nixlore.dev>
-References: <305275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrr: 0.8.0 -> 0.9.0
+Date: Sat, 20 Apr 2024 09:15:15 +0000
+Message-ID: <305210.r2013059059@nixpkgs.nixlore.dev>
+In-Reply-To: <305210@nixpkgs.nixlore.dev>
+References: <305210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305275#issuecomment-2067613251
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305210#pullrequestreview-2013059059
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pyowm requires pkg_resources which is provided by setuptools
+Approved.
 
-Indeed, https://github.com/csparpa/pyowm/blob/master/pyowm/commons/cityidregistry.py#L7
+Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>

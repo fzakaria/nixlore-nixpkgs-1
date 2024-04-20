@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.2.4 -> 0.3.3
-Date: Sat, 20 Apr 2024 18:36:01 +0000
-Message-ID: <305584.merged.1713638161@nixpkgs.nixlore.dev>
-In-Reply-To: <305584@nixpkgs.nixlore.dev>
-References: <305584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/deconz: fix curl redirect option in postStart
+Date: Sat, 20 Apr 2024 18:36:29 +0000
+Message-ID: <305601.merged.1713638189@nixpkgs.nixlore.dev>
+In-Reply-To: <305601@nixpkgs.nixlore.dev>
+References: <305601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305601
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c64f61e478b237f2f903d9e2596baa67cfa19ad9.
+Merged into release-23.11 as 74574c38577914733b4f7a775dd77d24245081dd.

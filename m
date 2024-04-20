@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rkboot: init
-Date: Sat, 20 Apr 2024 18:42:23 +0000
-Message-ID: <303370.rc1573368506@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 18:48:47 +0000
+Message-ID: <303370.rc1573369963@nixpkgs.nixlore.dev>
 In-Reply-To: <303370.rc1573366451@nixpkgs.nixlore.dev>
 References: <303370@nixpkgs.nixlore.dev> <303370.rc1573366451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#discussion_r1573368506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#discussion_r1573369963
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out
 > +    mv rkboot $out/bin
 
-Ah yeah, this here smells like an asahi-specific issue (spawning @yu-re-ka ):
+No matter what, the derivation should not succeed if there's zero files produced.
 
-> Error: PageSize configuration is wrong: configured with 4096, but got 16384
+Can you add a check for that, or explicitly skip the ones failing on your machine?

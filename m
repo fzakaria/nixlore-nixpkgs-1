@@ -1,57 +1,51 @@
-From: "Claudio Catterina" <ccatterina@proton.me>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasmusic-toolbar: init at 1.1.0
-Date: Sat, 20 Apr 2024 12:01:29 +0000
-Message-ID: <305534.patch.c6a083b70441@nixpkgs.nixlore.dev>
-In-Reply-To: <305534@nixpkgs.nixlore.dev>
-References: <305534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.adzero.vscode-sievehighlight: init 1.0.6
+Date: Sat, 20 Apr 2024 12:01:39 +0000
+Message-ID: <305535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305534/commits/c6a083b70441845c9bfd26283a834fdcc3dcb29c
-X-GitHub-Login: ccatterina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305535
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasmusic-toolbar/package.nix | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/pl/plasmusic-toolbar/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-new file mode 100644
-index 000000000000..7294ed266fe5
---- /dev/null
-+++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, kdePackages }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "plasmusic-toolbar";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ccatterina";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-BSVVEtodPKvtX7HGpgxAIq03BHhj5NmLZGDMqMQLjR8=";
-+  };
-+
-+  dontBuild = true;
-+  nativeBuildInputs = [ kdePackages.kpackage ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    kpackagetool6 -i src -p $out/share/plasma/plasmoids/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "KDE Plasma widget that shows currently playing song information and provide playback controls";
-+    homepage = "https://github.com/ccatterina/plasmusic-toolbar";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ ccatterina ];
-+    platforms = platforms.linux;
-+  };
-+}
+Had to reformat default.nix for extensions to follow nixfmt-rfc-style here: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/vscode/extensions#conventions-for-adding-new-extensions
+
+Added new extension for sieve-code syntax-highlighting.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305535
+base-commit: 9b45c0c6593f37ef3899a3ceaacf1e3df4556d1e

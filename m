@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Ofborg failling due to missing `cxxabi`
-Date: Sat, 20 Apr 2024 20:00:11 +0000
-Message-ID: <305610.c2067768461@nixpkgs.nixlore.dev>
+Date: Sat, 20 Apr 2024 20:02:21 +0000
+Message-ID: <305610.c2067768926@nixpkgs.nixlore.dev>
 In-Reply-To: <305610@nixpkgs.nixlore.dev>
 References: <305610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305610#issuecomment-2067768461
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305610#issuecomment-2067768926
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cole-h Thanks you so much for your reactivity, you fixed it right when I was investigating it!
+Honestly, it was just good timing -- I was looking to see if some other package had been updated recently and saw a bunch of red Xs in a row, which set off my "this is strange" alert haha.
+
+EDIT: Thank _you_ for actually figuring out the problem and the solution -- I just wanted to get `master` evaluating again ASAP :)

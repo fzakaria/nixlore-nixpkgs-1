@@ -1,46 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: unpin llvmPackages_15.stdenv on darwin
-Date: Sat, 20 Apr 2024 19:21:04 +0000
-Message-ID: <305575.c2067761040@nixpkgs.nixlore.dev>
-In-Reply-To: <305575@nixpkgs.nixlore.dev>
-References: <305575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifimanager: 3.3.5 -> 4.0.0
+Date: Sat, 20 Apr 2024 19:27:41 +0000
+Message-ID: <305608.rc1573379041@nixpkgs.nixlore.dev>
+In-Reply-To: <305608.patch.5e9ba95ffead@nixpkgs.nixlore.dev>
+References: <305608@nixpkgs.nixlore.dev> <305608.patch.5e9ba95ffead@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305575#issuecomment-2067761040
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305608#discussion_r1573379041
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305575` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
+> @@ -5,29 +5,24 @@
+> [...]
+>      python3.pkgs.setuptools
+>      python3.pkgs.setuptools-scm
+>    ];
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [
+> -    send2trash
+> -    unicurses
+> +  propagatedBuildInputs = [
 
-  4 packages marked as broken and skipped:
-
-- rubyPackages.libv8
-- rubyPackages_3_1.libv8
-- rubyPackages_3_2.libv8
-- rubyPackages_3_3.libv8
-
-  21 packages built:
-
-- gollum
-- mailcatcher
-- rubyPackages.coffee-script (rubyPackages_3_1.coffee-script)
-- rubyPackages.execjs (rubyPackages_3_1.execjs)
-- rubyPackages.github-pages (rubyPackages_3_1.github-pages)
-- rubyPackages.jekyll-coffeescript (rubyPackages_3_1.jekyll-coffeescript)
-- rubyPackages.jekyll-webmention_io (rubyPackages_3_1.jekyll-webmention_io)
-- rubyPackages.uglifier (rubyPackages_3_1.uglifier)
-- rubyPackages_3_2.coffee-script
-- rubyPackages_3_2.execjs
-- rubyPackages_3_2.github-pages
-- rubyPackages_3_2.jekyll-coffeescript
-- rubyPackages_3_2.jekyll-webmention_io
-- rubyPackages_3_2.uglifier
-- rubyPackages_3_3.coffee-script
-- rubyPackages_3_3.execjs
-- rubyPackages_3_3.github-pages
-- rubyPackages_3_3.jekyll-coffeescript
-- rubyPackages_3_3.jekyll-webmention_io
-- rubyPackages_3_3.uglifier
-- v8
+question: Why changing this?

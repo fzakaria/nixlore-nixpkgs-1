@@ -1,39 +1,68 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "cterence" <cterence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irrd: mark as broken
-Date: Sat, 20 Apr 2024 15:55:09 +0000
-Message-ID: <305576.patch.53f1f5e04b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <305576@nixpkgs.nixlore.dev>
-References: <305576@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.11-mechanize (calibre dependency)
+Date: Sat, 20 Apr 2024 15:56:49 +0000
+Message-ID: <305577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305576/commits/53f1f5e04b5e2bca1c90f2605787c297c1961214
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305577
+X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/misc/irrd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/misc/irrd/default.nix b/pkgs/servers/misc/irrd/default.nix
-index e6cc723ab4dc..c2ce5bed86e0 100644
---- a/pkgs/servers/misc/irrd/default.nix
-+++ b/pkgs/servers/misc/irrd/default.nix
-@@ -16,7 +16,7 @@ let
-       sqlalchemy = prev.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
-         version = "1.3.24";
-         src = fetchPypi {
--          inherit (oldAttrs) pname;
-+          pname = "SQLAlchemy";
-           inherit version;
-           hash = "sha256-67t3fL+TEjWbiXv4G6ANrg9ctp+6KhgmXcwYpvXvdRk=";
-         };
-@@ -157,6 +157,7 @@ py.pkgs.buildPythonPackage rec {
-     license = licenses.mit;
-     homepage = "https://github.com/irrdnet/irrd";
-     maintainers = teams.wdz.members;
-+    broken = true; # last successful build 2023-10-21
-   };
- }
- 
+Steps to reproduce the behavior:
+1. build [calibre](https://mynixos.com/nixpkgs/package/calibre)
+
+### Build log
+```
+error: builder for '/nix/store/m8jac0sxy76shl6iz4dy13q2bfjg3h4g-python3.11-mechanize-0.4.9.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > test/test_urllib2.py::test_response
+       >   /nix/store/89hrs5x213f2h077mdfcqa2is08wfff6-python3.11-pytest-8.1.1/lib/python3.11/site-packages/_pytest/python.py:199: PytestReturnNotNoneWarning: Expected None, but test/test_urllib2.py::test_response returned <response_seek_wrapper at 0x7ffff5de9310 whose wrapped object = <closeable_response at 0x7ffff5de9010 whose fp = <_io.BytesIO object at 0x7ffff5ad5440>>>, which will be an error in a future version of pytest.  Did you mean to use `assert` instead of `return`?
+       >     warnings.warn(
+       >
+       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+       > =========================== short test summary info ============================
+       > FAILED test/test_urllib2.py::HandlerTests::test_ftp - AssertionError: 'image/gif' != None
+       > =========== 1 failed, 249 passed, 3 deselected, 6 warnings in 1.90s ============
+       > /nix/store/9wnvhjyxjykwn5y06xc9a2h8rs5fbfia-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/m8jac0sxy76shl6iz4dy13q2bfjg3h4g-python3.11-mechanize-0.4.9.drv'.
+error: 1 dependencies of derivation '/nix/store/d647qy0idjbk92q6daj4khy2a0asjks7-calibre-7.8.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dlxqbi87a5mc531ay5samzcj31293k1w-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ibfb4qlsnndjakkibsq5ykjair850nsq-nixos-system-t14s-24.05.20240419.5c24cf2.drv' failed to build
+```
+### Additional context
+
+python3.11-mechanize is a dependency of calibre.
+Looks like the tests for the library are failing for the same assertion error : https://github.com/python-mechanize/mechanize/runs/23956922585 (detailed logs [here](https://dev.azure.com/divok/mechanize/_build/results?buildId=279&view=logs&jobId=e0559558-a9e0-59ed-a1f1-6f35696a7b48&j=e0559558-a9e0-59ed-a1f1-6f35696a7b48&t=df474825-f6bd-5645-ff6f-91070ede1e55)).
+
+### Notify maintainers
+
+@pSub (calibre)
+@ryantm
+@fabaff
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.5, NixOS, 24.05 (Uakari), 24.05.20240412.cfd6b5f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/yy5l09gfsagkv8rswblknmsjc2gyr20d-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305577

@@ -1,31 +1,35 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rnnoise: 2021-01-22 -> 0.2
-Date: Sat, 20 Apr 2024 10:41:54 +0000
-Message-ID: <305348.rc1573242325@nixpkgs.nixlore.dev>
-In-Reply-To: <305348.rc1573212135@nixpkgs.nixlore.dev>
-References: <305348@nixpkgs.nixlore.dev> <305348.rc1573212135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.asteval: 0.9.31 -> 0.9.32
+Date: Sat, 20 Apr 2024 10:46:15 +0000
+Message-ID: <305517.c2067635437@nixpkgs.nixlore.dev>
+In-Reply-To: <305517@nixpkgs.nixlore.dev>
+References: <305517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348#discussion_r1573242325
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305517#issuecomment-2067635437
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-> @@ -1,16 +1,27 @@
-> [...]
-> +{ stdenv, lib, fetchFromGitHub, fetchurl, autoreconfHook }:
->  
->  stdenv.mkDerivation (rec {
->    pname = "rnnoise";
-> -  version = "2021-01-22";
-> +  version = "0.2";
->  
->    src = fetchFromGitHub {
+Result of `nixpkgs-review pr 305517` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Supporting both seemed extravagant. While I understand "Microsoft GitHub" is proprietary instance, I don't think it matters in case of nixpkgs. In fact [many packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20fetchFromGitHub&type=code) in nixpkgs utilise GitHub to host their source code.
+  2 packages failed to build:
 
-I am more inclined to use a "universal" git instance (that can be either official GitLab or GitHub). This reduces the chances of downtimes than using a "personal" mirror of the organisation.
+- jrnl
+- jrnl.dist
 
-Their "GitHub mirror" seems to be pretty up to date in case of timely updates and releases.
+  12 packages built:
+
+- hledger-utils (python311Packages.hledger-utils)
+- hledger-utils.dist (python311Packages.hledger-utils.dist)
+- python311Packages.asteval
+- python311Packages.asteval.dist
+- python311Packages.lmfit
+- python311Packages.lmfit.dist
+- python312Packages.asteval
+- python312Packages.asteval.dist
+- python312Packages.hledger-utils
+- python312Packages.hledger-utils.dist
+- python312Packages.lmfit
+- python312Packages.lmfit.dist

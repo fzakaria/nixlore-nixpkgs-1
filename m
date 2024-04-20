@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: use nixpkgs electron
-Date: Sat, 20 Apr 2024 19:00:47 +0000
-Message-ID: <300166.merged.1713639647@nixpkgs.nixlore.dev>
-In-Reply-To: <300166@nixpkgs.nixlore.dev>
-References: <300166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.infercnv: fixed build
+Date: Sat, 20 Apr 2024 19:43:49 +0000
+Message-ID: <300536.c2067765446@nixpkgs.nixlore.dev>
+In-Reply-To: <300536@nixpkgs.nixlore.dev>
+References: <300536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300166
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300536#issuecomment-2067765446
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d22db7c656d281918f553f1b27f3c017fa40bd.
+> Yes, the sandbox prevents sideffects so it doesn't find a python. The solution is to patch `findpython` to fall back to `python3` in this case.
+
+Which means we should add `python3` as a buildInput of `{findpython}`?

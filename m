@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-monochrome-emoji: refactor to use github
-Date: Wed, 17 Apr 2024 20:29:34 +0000
-Message-ID: <290052.merged.1713385774@nixpkgs.nixlore.dev>
-In-Reply-To: <290052@nixpkgs.nixlore.dev>
-References: <290052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Sat, 20 Apr 2024 18:29:46 +0000
+Message-ID: <289999.merged.1713637786@nixpkgs.nixlore.dev>
+In-Reply-To: <289999@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290052
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ecc9aa1b2d9eb0bc7f026a4afdafdbef765f5f.
+Merged into master as a7408a541b0864489c448a611009eefb141e1c6d.

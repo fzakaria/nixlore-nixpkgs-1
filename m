@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-04-16 -> 2024-04-20
-Date: Sat, 20 Apr 2024 11:35:44 +0000
-Message-ID: <305514.merged.1713612944@nixpkgs.nixlore.dev>
-In-Reply-To: <305514@nixpkgs.nixlore.dev>
-References: <305514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] Electron updates
+Date: Sat, 20 Apr 2024 11:35:59 +0000
+Message-ID: <305271.c2067647048@nixpkgs.nixlore.dev>
+In-Reply-To: <305271@nixpkgs.nixlore.dev>
+References: <305271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305271#issuecomment-2067647048
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 442d3de41dd647936609730c20bc7676a3a84bf8.
+There was no new electron_29 release at the time of preparing #304890.

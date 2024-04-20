@@ -1,19 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.redhat.java: 1.17.2023032504 -> 1.30.2024041908
-Date: Sat, 20 Apr 2024 15:02:26 +0000
-Message-ID: <305425.c2067699737@nixpkgs.nixlore.dev>
-In-Reply-To: <305425@nixpkgs.nixlore.dev>
-References: <305425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: fix trezor support
+Date: Sat, 20 Apr 2024 15:08:56 +0000
+Message-ID: <305352.r2013102946@nixpkgs.nixlore.dev>
+In-Reply-To: <305352@nixpkgs.nixlore.dev>
+References: <305352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305425#issuecomment-2067699737
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305352#pullrequestreview-2013102946
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wackbyte Would you mind completing the meta fields? Instructions at:
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/README.md
+Looks OK.
 
-Optional: Consider adding yourself as a maintainer to be notified of updates.
+Result of `nixpkgs-review pr 305352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- feather
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

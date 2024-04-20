@@ -1,81 +1,49 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build error falkon 24.02.02
-Date: Sat, 20 Apr 2024 13:47:16 +0000
-Message-ID: <305558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] authentik: support aarch64-darwin platform
+Date: Sat, 20 Apr 2024 13:55:54 +0000
+Message-ID: <305559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305558
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305559
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Build error
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p kdePackages.falkon
+Added support for darwin platform. Tested locally on an aarch64-darwin Macbook Pro.
 
-or insert in environment.systemPackages
+## Things done
 
-### Expected behavior
-Build success
-
-### Result
-```
--- Could NOT find Python3 (missing: Python3_INCLUDE_DIRS Python3_LIBRARIES Development Development.Module Development.Embed) 
--- PySide6Config: Using default python: .abi3
-CMake Error at /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-  Could NOT find Python (missing: Python_EXECUTABLE Python_INCLUDE_DIRS
-  Python_LIBRARIES Interpreter Development Development.Module
-  Development.Embed) (Required is at least version "3")
-Call Stack (most recent call first):
-  /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)
-  /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPython/Support.cmake:3867 (find_package_handle_standard_args)
-  /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPython.cmake:574 (include)
-  /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/ShibokenHelpers.cmake:324 (find_package)
-  /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/Shiboken6Config.abi3.cmake:44 (shiboken_find_required_python)
-  /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/Shiboken6Config.cmake:5 (include)
-  CMakeLists.txt:142 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-error: builder for '/nix/store/6gn2qpx0kiwmzxi8l5amffhn04skhv5a-falkon-24.02.2.drv' failed with exit code 1;
-       last 10 log lines:
-       >   /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)
-       >   /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPython/Support.cmake:3867 (find_package_handle_standard_args)
-       >   /nix/store/0xpv46mb188z226j7cs211zmmi5xw9nj-cmake-3.29.1/share/cmake-3.29/Modules/FindPython.cmake:574 (include)
-       >   /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/ShibokenHelpers.cmake:324 (find_package)
-       >   /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/Shiboken6Config.abi3.cmake:44 (shiboken_find_required_python)
-       >   /nix/store/whispjhna99wpqqbrdllngj3a9akc22v-shiboken6-6.7.0/lib/cmake/Shiboken6/Shiboken6Config.cmake:5 (include)
-       >   CMakeLists.txt:142 (find_package)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       For full logs, run 'nix log /nix/store/6gn2qpx0kiwmzxi8l5amffhn04skhv5a-falkon-24.02.2.drv'.
-```
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.7, NixOS, 24.05 (Uakari), 24.05pre614637.fd16bb6d3bcc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305558
+GitHub: https://github.com/NixOS/nixpkgs/pull/305559
+base-commit: 8753c7c1bdfef557d724c7ed8d37b4c9a71fcda4

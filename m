@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] nixos/dhcpcd: harden and run as unprivileged user
-Date: Sun, 21 Apr 2024 21:17:21 +0000
-Message-ID: <276919.c2068203307@nixpkgs.nixlore.dev>
-In-Reply-To: <276919@nixpkgs.nixlore.dev>
-References: <276919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] swhkd: init at unstable-2023-10-16
+Date: Sun, 21 Apr 2024 21:33:44 +0000
+Message-ID: <276788.rc1573924465@nixpkgs.nixlore.dev>
+In-Reply-To: <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
+References: <276788@nixpkgs.nixlore.dev> <276788.patch.5ea522dc0c2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276919#issuecomment-2068203307
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276788#discussion_r1573924465
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcOfBorg test dhcpcd.tests
+> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, pkgs
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, pkg-config
+> +}:
+> +let
+> +in
+
+```suggestion
+
+```

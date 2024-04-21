@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcast-receiver: remove uses of lib.mdDoc
-Date: Sun, 21 Apr 2024 15:19:33 +0000
-Message-ID: <305379.merged.1713712773@nixpkgs.nixlore.dev>
-In-Reply-To: <305379@nixpkgs.nixlore.dev>
-References: <305379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-04-21
+Date: Sun, 21 Apr 2024 15:20:35 +0000
+Message-ID: <305265.merged.1713712835@nixpkgs.nixlore.dev>
+In-Reply-To: <305265@nixpkgs.nixlore.dev>
+References: <305265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305379
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305265
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ad2e5a1a4ed119546f026aad1f167b1678b061.
+Merged into master as 343cb4bffaf5f9bf505cab26aeb3b86b9a580920.

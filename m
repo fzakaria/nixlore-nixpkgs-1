@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] find-billy: add maintainer annaaurora
-Date: Sun, 21 Apr 2024 19:49:21 +0000
-Message-ID: <305792.merged.1713728961@nixpkgs.nixlore.dev>
-In-Reply-To: <305792@nixpkgs.nixlore.dev>
-References: <305792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-scas: fix build if clang
+Date: Sun, 21 Apr 2024 19:49:33 +0000
+Message-ID: <305821.c2068179252@nixpkgs.nixlore.dev>
+In-Reply-To: <305821@nixpkgs.nixlore.dev>
+References: <305821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305792
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305821#issuecomment-2068179252
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4854bac6d7efb373ab31457ca07bcb208456bff8.
+Marked as draft because it should be better addressed by including the right header files.

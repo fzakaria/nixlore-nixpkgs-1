@@ -1,17 +1,17 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffutils-3.10 armv6l-linux linux on qemu
-Date: Sat, 20 Apr 2024 21:33:43 +0000
-Message-ID: <302050.c2067787188@nixpkgs.nixlore.dev>
-In-Reply-To: <302050@nixpkgs.nixlore.dev>
-References: <302050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] protonvpn-gui: 4.1.10 -> 4.3.0
+Date: Sun, 21 Apr 2024 01:36:55 +0000
+Message-ID: <302011.c2067837206@nixpkgs.nixlore.dev>
+In-Reply-To: <302011@nixpkgs.nixlore.dev>
+References: <302011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302050#issuecomment-2067787188
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302011#issuecomment-2067837206
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The PR for risc mentioned it was a qemu issue, but didn't have any links to upstream. Ensuring the bug is reported upstream would probably be a good thing to do.
+> At least we know that this build works now, so we should be able to merge this, right?
 
-yes true, but i dont really have the expertise personally to report it, as i dont fully understand the issue
+As long it is approved, then yes.

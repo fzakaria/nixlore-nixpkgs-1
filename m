@@ -1,51 +1,105 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ssh: expose UsePAM and PrintMotd as options
-Date: Sun, 21 Apr 2024 13:30:20 +0000
-Message-ID: <305742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tests/openssh: tidy up tests
+Date: Sun, 21 Apr 2024 13:30:21 +0000
+Message-ID: <305742.patch.41911ed9d2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <305742@nixpkgs.nixlore.dev>
+References: <305742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742/commits/41911ed9d2ce9bc43fa32d796a62697bc62641b9
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This test renames server_allowedusers to server-allowed-users.
 
-Motivation: Reduce attack surface by allowing PAM in OpenSSH to be disabled. See also https://github.com/NixOS/nixpkgs/pull/302688 .
-
-This is not a breaking change, it just allows `services.openssh.settings.UsePAM` to be set. Previously, this was hard coded to be enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As a side-effect, since IPs are allocated to machines in alphabetical order,
+the IP assigned to server-lazy-socket changed, so the corresponding test had
+its IP updated.
 ---
+ nixos/tests/openssh.nix | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305742
-base-commit: 41facdabebd7caa5dddfb86a82f212d628944b92
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 8074fd2ed483..f71b0a22fe63 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -22,6 +22,19 @@ in {
+         ];
+       };
+ 
++    server-allowed-users =
++      { ... }:
++
++      {
++        services.openssh = { enable = true; settings.AllowUsers = [ "alice" "bob" ]; };
++        users.groups = { alice = { }; bob = { }; carol = { }; };
++        users.users = {
++          alice = { isNormalUser = true; group = "alice"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
++          bob = { isNormalUser = true; group = "bob"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
++          carol = { isNormalUser = true; group = "carol"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
++        };
++      };
++
+     server-lazy =
+       { ... }:
+ 
+@@ -95,19 +108,6 @@ in {
+         };
+       };
+ 
+-    server_allowedusers =
+-      { ... }:
+-
+-      {
+-        services.openssh = { enable = true; settings.AllowUsers = [ "alice" "bob" ]; };
+-        users.groups = { alice = { }; bob = { }; carol = { }; };
+-        users.users = {
+-          alice = { isNormalUser = true; group = "alice"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
+-          bob = { isNormalUser = true; group = "bob"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
+-          carol = { isNormalUser = true; group = "carol"; openssh.authorizedKeys.keys = [ snakeOilPublicKey ]; };
+-        };
+-      };
+-
+     client =
+       { ... }: {
+         virtualisation.vlans = [ 1 2 ];
+@@ -119,6 +119,7 @@ in {
+     start_all()
+ 
+     server.wait_for_unit("sshd", timeout=30)
++    server_allowed_users.wait_for_unit("sshd", timeout=30)
+     server_localhost_only.wait_for_unit("sshd", timeout=30)
+     server_match_rule.wait_for_unit("sshd", timeout=30)
+ 
+@@ -166,8 +167,9 @@ in {
+             "cat ${snakeOilPrivateKey} > privkey.snakeoil"
+         )
+         client.succeed("chmod 600 privkey.snakeoil")
++        # The final segment in this IP is allocated according to the alphabetical order of machines in this test.
+         client.succeed(
+-            "ssh -p 2222 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@192.168.2.4 true",
++            "ssh -p 2222 -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@192.168.2.5 true",
+             timeout=30
+         )
+ 
+@@ -198,15 +200,15 @@ in {
+         )
+         client.succeed("chmod 600 privkey.snakeoil")
+         client.succeed(
+-            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil alice@server_allowedusers true",
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil alice@server-allowed-users true",
+             timeout=30
+         )
+         client.succeed(
+-            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil bob@server_allowedusers true",
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil bob@server-allowed-users true",
+             timeout=30
+         )
+         client.fail(
+-            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil carol@server_allowedusers true",
++            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil carol@server-allowed-users true",
+             timeout=30
+         )
+   '';

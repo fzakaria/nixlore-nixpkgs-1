@@ -1,145 +1,53 @@
-From: "the-furry-hubofeverything" <hubblethewolverine@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blender: implement multi version packages
-Date: Sun, 21 Apr 2024 12:26:58 +0000
-Message-ID: <305727.patch.fc165045e83b@nixpkgs.nixlore.dev>
-In-Reply-To: <305727@nixpkgs.nixlore.dev>
-References: <305727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcs: 5.20.4 -> 5.21.0
+Date: Sun, 21 Apr 2024 12:34:37 +0000
+Message-ID: <305728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305727/commits/fc165045e83bd1c8d480068d5036b6d02d0b2b63
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305728
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #256845
+## Description of changes
 
-blender_3_6: init 3.6.11
-blender_4_0: init 4.1.1
+This PR bumps the version of the `gcs` package to `5.21.0`. This update includes experimental web-server support, which is build using `npm`, so I added a `frontend` attribute to the derivation, which contains the built frontend files. It gets symlinked to the right place at build time.
 
-added hubble to maintainers
+I also reformatted the file with `nixfmt`, which will become the default in the future.
+
+I removed `passthru.updateScript` because the frontend doesn't get properly updated by `nix-update`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/misc/blender/default.nix  | 27 +++++++++++++++++++++
- pkgs/applications/misc/blender/generic.nix  |  8 ++++--
- pkgs/applications/misc/blender/versions.nix | 13 ++++++++++
- pkgs/top-level/all-packages.nix             | 16 ++++++++----
- 4 files changed, 57 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/applications/misc/blender/default.nix
- create mode 100644 pkgs/applications/misc/blender/versions.nix
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-new file mode 100644
-index 000000000000..ef03afe556db
---- /dev/null
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  callPackage,
-+  darwinFrameworks,
-+  openexr_3,
-+  lib,
-+}: let
-+  versions = import ./versions.nix;
-+  latestStable = lib.last (builtins.sort lib.versionOlder (builtins.attrNames versions));
-+  latestLTS = lib.last (builtins.sort lib.versionOlder (builtins.attrNames (lib.filterAttrs (_: v: v.isLTS == true) versions)));
-+
-+  packages = hipSupport:
-+    lib.mapAttrs' (version: info:
-+      lib.nameValuePair "blender${lib.optionalString hipSupport "-hip"}_${version}" (callPackage ./generic.nix {
-+        inherit (darwinFrameworks) Cocoa CoreGraphics ForceFeedback OpenAL OpenGL;
-+        inherit (info) hash version;
-+        inherit hipSupport;
-+        openexr = openexr_3;
-+      }))
-+    versions;
-+in
-+  lib.recurseIntoAttrs
-+  (packages false
-+    // packages true
-+    // {
-+      stable = (packages false)."blender_${latestStable}";
-+      lts = (packages false)."blender_${latestLTS}";
-+    })
-diff --git a/pkgs/applications/misc/blender/generic.nix b/pkgs/applications/misc/blender/generic.nix
-index 8cc7d4dd01f6..d1a9c3a63ef3 100644
---- a/pkgs/applications/misc/blender/generic.nix
-+++ b/pkgs/applications/misc/blender/generic.nix
-@@ -78,6 +78,9 @@
-   waylandSupport ? stdenv.isLinux,
-   zlib,
-   zstd,
-+
-+  version,
-+  hash,
- }:
- 
- let
-@@ -99,11 +102,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blender";
--  version = "4.1.1";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-T7s69k0/hN9ccQN0hFQibBiFwawu1Tc9DOoegOgsCEg=";
-+    inherit hash;
-   };
- 
-   patches = [ ./draco.patch ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
-@@ -377,6 +380,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       goibhniu
-       veprbl
-+      hubble
-     ];
-     mainProgram = "blender";
-   };
-diff --git a/pkgs/applications/misc/blender/versions.nix b/pkgs/applications/misc/blender/versions.nix
-new file mode 100644
-index 000000000000..599de9292c63
---- /dev/null
-+++ b/pkgs/applications/misc/blender/versions.nix
-@@ -0,0 +1,13 @@
-+{
-+  "4_1" = {
-+    version = "4.1.1";
-+    hash = "sha256-T7s69k0/hN9ccQN0hFQibBiFwawu1Tc9DOoegOgsCEg=";
-+    isLTS = false;
-+  };
-+
-+  "3_6" = {
-+    version = "3.6.11";
-+    hash = "sha256-mbCrE/flrGIC3VBkn1TrDyZ2pt3gxzhPNPWyXnoJ55I=";
-+    isLTS = true;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 889d9b3cd0cf..2d91a6c0ec89 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30065,12 +30065,18 @@ with pkgs;
- 
-   bleachbit = callPackage ../applications/misc/bleachbit { };
- 
--  blender = callPackage  ../applications/misc/blender {
--    openexr = openexr_3;
--    inherit (darwin.apple_sdk.frameworks) Cocoa CoreGraphics ForceFeedback OpenAL OpenGL;
--  };
-+  blender = blenderVersions.stable;
-+
-+  blender-lts = blenderVersions.lts;
- 
--  blender-hip = blender.override { hipSupport = true; };
-+  blender-hip = blenderVersions.stable.override { hipSupport = true; };
-+
-+  blender-hip-lts = blenderVersions.lts.override { hipSupport = true; };
-+
-+  blenderVersions = (import ../applications/misc/blender {
-+    inherit callPackage lib openexr_3;
-+    darwinFrameworks = darwin.apple_sdk.frameworks;
-+  });
- 
-   blflash = callPackage ../tools/misc/blflash { };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305728
+base-commit: e8664fce9b0e956ebee7214276dd807eee585c22

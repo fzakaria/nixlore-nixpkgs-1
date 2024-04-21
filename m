@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rnnoise: 2021-01-22 -> 0.2
-Date: Sun, 21 Apr 2024 01:11:46 +0000
-Message-ID: <305348.rc1573478150@nixpkgs.nixlore.dev>
-In-Reply-To: <305348.rc1573212135@nixpkgs.nixlore.dev>
-References: <305348@nixpkgs.nixlore.dev> <305348.rc1573212135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stormlib: 9.22 -> 9.23
+Date: Sun, 21 Apr 2024 01:20:56 +0000
+Message-ID: <305444.rc1573480267@nixpkgs.nixlore.dev>
+In-Reply-To: <305444.rc1573139297@nixpkgs.nixlore.dev>
+References: <305444@nixpkgs.nixlore.dev> <305444.rc1573139297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348#discussion_r1573478150
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305444#discussion_r1573480267
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
-> @@ -1,16 +1,27 @@
+> diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+> @@ -1,41 +1,60 @@
 > [...]
-> +{ stdenv, lib, fetchFromGitHub, fetchurl, autoreconfHook }:
->  
->  stdenv.mkDerivation (rec {
->    pname = "rnnoise";
-> -  version = "2021-01-22";
-> +  version = "0.2";
->  
->    src = fetchFromGitHub {
+> +      --replace "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
+> +  '';
+> +
+> +  meta = {
+>      homepage = "https://github.com/ladislav-zezula/StormLib";
+> -    license = licenses.mit;
+>      description = "An open-source project that can work with Blizzard MPQ archives";
+> -    mainProgram = "storm_test";
 
-Good point. I'll switch to `fetchFromGitLab` instead.
+Yes. When I built it, there was no bin/ subdir.

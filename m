@@ -1,17 +1,27 @@
-From: "iliayar" <iliayar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 2.2.5 -> 2.2.10
-Date: Sun, 21 Apr 2024 01:00:13 +0000
-Message-ID: <305512.r2013200443@nixpkgs.nixlore.dev>
-In-Reply-To: <305512@nixpkgs.nixlore.dev>
-References: <305512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rnnoise: 2021-01-22 -> 0.2
+Date: Sun, 21 Apr 2024 01:11:46 +0000
+Message-ID: <305348.rc1573478150@nixpkgs.nixlore.dev>
+In-Reply-To: <305348.rc1573212135@nixpkgs.nixlore.dev>
+References: <305348@nixpkgs.nixlore.dev> <305348.rc1573212135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305512#pullrequestreview-2013200443
-X-GitHub-Login: iliayar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305348#discussion_r1573478150
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/rnnoise/default.nix b/pkgs/development/libraries/rnnoise/default.nix
+> @@ -1,16 +1,27 @@
+> [...]
+> +{ stdenv, lib, fetchFromGitHub, fetchurl, autoreconfHook }:
+>  
+>  stdenv.mkDerivation (rec {
+>    pname = "rnnoise";
+> -  version = "2021-01-22";
+> +  version = "0.2";
+>  
+>    src = fetchFromGitHub {
 
-Reviewed-by: iliayar <iliayar@users.noreply.github.com>
+Good point. I'll switch to `fetchFromGitLab` instead.

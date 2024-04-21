@@ -1,90 +1,49 @@
-From: "Sergio Ribera" <56278796+SergioRibera@users.noreply.github.com>
+From: "dretyuiop" <dretyuiop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swayosd: unstable-2023-09-26 -> 0-unstable-2024-04-15
-Date: Sun, 21 Apr 2024 05:19:28 +0000
-Message-ID: <305672.patch.2d9237e70cce@nixpkgs.nixlore.dev>
-In-Reply-To: <305672@nixpkgs.nixlore.dev>
-References: <305672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lavanda-gtk-theme: init at 2023-10-22
+Date: Sun, 21 Apr 2024 05:26:26 +0000
+Message-ID: <305673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305672/commits/2d9237e70cce8f7602ee8d20e9ec4a35194e466b
-X-GitHub-Login: SergioRibera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305673
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swayosd/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/sw/swayosd/package.nix b/pkgs/by-name/sw/swayosd/package.nix
-index d3bd68ea1e4e..d3238053c019 100644
---- a/pkgs/by-name/sw/swayosd/package.nix
-+++ b/pkgs/by-name/sw/swayosd/package.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pkg-config
- , wrapGAppsHook
-+, brightnessctl
- , cargo
- , coreutils
- , gtk-layer-shell
-@@ -12,25 +13,26 @@
- , meson
- , ninja
- , rustc
-+, sassc
- , stdenv
- , udev
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "swayosd";
--  version = "unstable-2023-09-26";
-+  version = "0-unstable-2024-04-15";
- 
-   src = fetchFromGitHub {
-     owner = "ErikReider";
-     repo = "SwayOSD";
--    rev = "1c7d2f5b3ee262f25bdd3c899eadf17efb656d26";
--    hash = "sha256-Y22O6Ktya/WIhidnoyxnZu5YvXWNmSS6vecDU8zDD34=";
-+    rev = "11271760052c4a4a4057f2d287944d74e8fbdb58";
-+    hash = "sha256-qOxnl2J+Ivx/TIqodv3a8nP0JQsYoKIrhqnbD9IxU8g=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-tqbMlygX+n14oR1t+0ngjiSG2mHUk/NbiWHk4yEAb2o=";
-+    hash = "sha256-exbVanUvGp0ub4WE3VcsN8hkcK0Ipf0tNfd92UecICg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,12 +51,19 @@ stdenv.mkDerivation rec {
-     libinput
-     libpulseaudio
-     udev
-+    sassc
-   ];
- 
-   patches = [
-     ./swayosd_systemd_paths.patch
-   ];
- 
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${lib.makeBinPath [ brightnessctl ]}
-+    )
-+  '';
-+
-   postPatch = ''
-     substituteInPlace data/udev/99-swayosd.rules \
-       --replace /bin/chgrp ${coreutils}/bin/chgrp \
-@@ -65,7 +74,7 @@ stdenv.mkDerivation rec {
-     description = "A GTK based on screen display for keyboard shortcuts";
-     homepage = "https://github.com/ErikReider/SwayOSD";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ aleksana barab-i ];
-+    maintainers = with maintainers; [ aleksana barab-i sergioribera ];
-     platforms = platforms.linux;
-   };
- }
+https://github.com/vinceliuice/Lavanda-gtk-theme
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305673
+base-commit: 44fa1ee8c2b0a581804e101c8627339c3fa2fd96

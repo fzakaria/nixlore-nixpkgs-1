@@ -1,19 +1,22 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "Tobi34" <Tobi34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etlegacy: 2.82.0 -> 2.82.1
-Date: Sun, 21 Apr 2024 20:31:08 +0000
-Message-ID: <305805.r2013512985@nixpkgs.nixlore.dev>
-In-Reply-To: <305805@nixpkgs.nixlore.dev>
-References: <305805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.13.2024022301 -> 0.14.2024032901
+Date: Sun, 21 Apr 2024 20:56:05 +0000
+Message-ID: <305830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305805#pullrequestreview-2013512985
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305830
+X-GitHub-Login: Tobi34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
+update github.copilot-chat from 0.13.2024022301 to 0.14.2024032901
 
-LGTM
+## Things done
 
-Reviewed-by: ashleyghooper <ashleyghooper@users.noreply.github.com>
+I have checked  that the installed packets work with vscode 1.88.1. (with extensionsFromVscodeMarketplace )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305830
+base-commit: 1e1dc66fe68972a76679644a5577828b6a7e8be4

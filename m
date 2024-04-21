@@ -1,109 +1,51 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3.withPackages in nativeBuildInputs uses wrong architecture when cross-compiling
-Date: Sun, 21 Apr 2024 23:13:46 +0000
-Message-ID: <305858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tetrio-plus: unstable-2024-03-31 -> unstable-2024-04-20
+Date: Sun, 21 Apr 2024 23:15:13 +0000
+Message-ID: <305859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305858
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305859
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When cross-compiling, `python3.withPackages` in `nativeBuildInputs` uses the target architecture instead of the build architecture. This causes an "Exec format error" when trying to run `python3` as part of the build.
+This update includes changes to upstream's CI such that they now have the patched package.json and yarn.lock to install the additional npm packages used by tetrio-plus.
 
-This does not happen with the plain `python3` package.
+Thus, this update changes the package to use those instead of including our own in nixpkgs.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Save the following in `flake.nix`:
-   ```nix
-   {
-     inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-     outputs = { self, nixpkgs, }:
-       let pkgs = nixpkgs.legacyPackages.x86_64-linux;
-       in {
-         withPackages = pkgs.pkgsCross.aarch64-multiplatform.callPackage
-           ({ python3, stdenv }: stdenv.mkDerivation {
-             name = "withPackages";
-             nativeBuildInputs = [ (python3.withPackages (_: [ ])) ];
-             buildCommand = "python3 --version";
-           })
-           { };
-         noWithPackages = pkgs.pkgsCross.aarch64-multiplatform.callPackage
-           ({ python3, stdenv }: stdenv.mkDerivation {
-             name = "noWithPackages";
-             nativeBuildInputs = [ python3 ];
-             buildCommand = "python3 --version";
-           })
-           { };
-       };
-   }
-   ```
-2. Run `nix build .#withPackages`
-3. Note the build failure:
-   ```text
-   /nix/store/wng5pqkkqgggzrl2whp8dfk30isqc3mk-stdenv-linux/setup: line 1604: /nix/store/s0als3lkl3bbdaylcp6cl6n5ykzaw4bn-python3-aarch64-unknown-linux-gnu-3.11.9-env/bin/python3: cannot execute binary file: Exec format error
-   ```
-4. Run `nix build .#noWithPackages`
-5. Note that the only error is to do with no output from the package (appending `&& mkdir $out && touch $out/hello` fixes this):
-   ```text
-   error: builder for '/nix/store/63mjhgh42cg3kr7gykvhslbhnxsxjm87-noWithPackages-aarch64-unknown-linux-gnu.drv' failed to produce output path for output 'out' at '/nix/store/63mjhgh42cg3kr7gykvhslbhnxsxjm87-noWithPackages-aarch64-unknown-linux-gnu.drv.chroot/nix/store/mfk5cc66la993q9qrmamxx1vmygxbph0-noWithPackages-aarch64-unknown-linux-gnu'
-   ```
-### Expected behavior
-`python3.withPackages` should still result in the correct architecture being used.
+## Description of changes
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+## Things done
 
-### Additional context
-This is currently an issue which prevents Klipper from being cross-compiled:
-```shell
-$ nix build nixpkgs#pkgsCross.aarch64-multiplatform.klipper
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/3l1z7377ki3nzby21vz50h8c81n56pvs-source
-source root is source/klippy
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'klippy.py')
-substituteStream(): WARNING: pattern /usr/bin/env\ python2 doesn't match anything in file 'parsedump.py'
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-no Makefile or custom buildPhase, doing nothing
-/nix/store/wng5pqkkqgggzrl2whp8dfk30isqc3mk-stdenv-linux/setup: line 114: /nix/store/zpfw2zykbsszh3v8f3x4rc6c8dwqcrg7-python3-aarch64-unknown-linux-gnu-3.11.9-env/bin/python: cannot execute binary file: Exec format error
-/nix/store/wng5pqkkqgggzrl2whp8dfk30isqc3mk-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
-```
-### Notify maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@fridh
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(jack): `""`
- - nixpkgs: `/nix/store/fnnpwcix13x9qzx69yasfw31yjlinsbq-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305858
+GitHub: https://github.com/NixOS/nixpkgs/pull/305859
+base-commit: e543a3251a458be4a007ad8050fbf5a63776bb73

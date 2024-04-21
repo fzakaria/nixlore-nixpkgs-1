@@ -1,15 +1,15 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] map-machine: init at 0.1.9
-Date: Sun, 21 Apr 2024 12:02:21 +0000
-Message-ID: <305602.c2068018947@nixpkgs.nixlore.dev>
-In-Reply-To: <305602@nixpkgs.nixlore.dev>
-References: <305602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages/ecm: add `python3` to `extraPropagatedBuildInputs`
+Date: Sun, 21 Apr 2024 12:03:16 +0000
+Message-ID: <305692.c2068019192@nixpkgs.nixlore.dev>
+In-Reply-To: <305692@nixpkgs.nixlore.dev>
+References: <305692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305602#issuecomment-2068018947
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305692#issuecomment-2068019192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient , thank you for the heads-up, rebased.
+Strange that we need that even when not building any APK...

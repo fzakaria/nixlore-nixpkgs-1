@@ -1,40 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pkgsCross.aarch64-darwin.discord-canary: 0.0.468 -> 0.0.477
-Date: Sun, 21 Apr 2024 14:44:20 +0000
-Message-ID: <305758.patch.eb11fbdab7e6@nixpkgs.nixlore.dev>
-In-Reply-To: <305758@nixpkgs.nixlore.dev>
-References: <305758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-minimock: 3.3.6 -> 3.3.7
+Date: Sun, 21 Apr 2024 14:46:12 +0000
+Message-ID: <305654.r2013454430@nixpkgs.nixlore.dev>
+In-Reply-To: <305654@nixpkgs.nixlore.dev>
+References: <305654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305758/commits/eb11fbdab7e680b2304e4b874a8bbe4ca8bd6b02
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305654#pullrequestreview-2013454430
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 0576dd5480da..7211d540896b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -9,7 +9,7 @@ let
-     } else {
-       stable = "0.0.301";
-       ptb = "0.0.109";
--      canary = "0.0.468";
-+      canary = "0.0.477";
-       development = "0.0.39";
-     };
-   version = versions.${branch};
-@@ -43,7 +43,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-UOoXDwAa5pFukqTCmUfM89QVK5jB13id8ek/gwWajMM=";
-+        hash = "sha256-xEDtEtZNhOTtz+zRLLQBSeLbntlVAVQsocAGyAaVePM=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+Reviewed-by: svrana <svrana@users.noreply.github.com>

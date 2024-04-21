@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] gitea: backport CSP patch in markdown renderer
-Date: Sun, 21 Apr 2024 21:14:01 +0000
-Message-ID: <304820.c2068201303@nixpkgs.nixlore.dev>
-In-Reply-To: <304820@nixpkgs.nixlore.dev>
-References: <304820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-tasks: init at 0-unstable-2024-04-30
+Date: Sun, 21 Apr 2024 21:35:50 +0000
+Message-ID: <305008.rc1573924984@nixpkgs.nixlore.dev>
+In-Reply-To: <305008.rc1571002180@nixpkgs.nixlore.dev>
+References: <305008@nixpkgs.nixlore.dev> <305008.rc1571002180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304820#issuecomment-2068201303
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305008#discussion_r1573924984
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @techknowlogick
+> diff --git a/pkgs/by-name/co/cosmic-tasks/package.nix b/pkgs/by-name/co/cosmic-tasks/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    darwin.apple_sdk.frameworks.Metal
+> +    darwin.apple_sdk.frameworks.QuartzCore
+> +    darwin.apple_sdk.frameworks.Security
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    wayland
+> +  ];
+> +
+> +  postFixup = ''
+
+Just remove the wrap program and this will be good to go.

@@ -1,102 +1,52 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tony" <tony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: AFL dependency marked insecure
-Date: Sun, 21 Apr 2024 16:48:20 +0000
-Message-ID: <305790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxp: Remove kaptan and click dependency (unused)
+Date: Sun, 21 Apr 2024 16:50:26 +0000
+Message-ID: <305791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305790
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305791
+X-GitHub-Login: tony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *afl*
+Remove `kaptan` and `click` dependency from `tmuxp` package.
 
-### Build log
-```
-error:
-       … while calling the 'derivationStrict' builtin
+- kaptan: Removed in tmuxp [1.16.0](https://tmuxp.git-pull.com/history.html#tmuxp-1-16-0-2022-10-01) (2022-10-01)
+- click: Removed in tmuxp [1.17.0](https://tmuxp.git-pull.com/history.html#tmuxp-1-17-0-2022-10-09) (2022-10-09)
 
-         at /builtin/derivation.nix:9:12: (source not available)
+## Things done
 
-       … while evaluating derivation 'afl-2.57b'
-         whose name attribute is located at /nix/store/9hisakick7wdjhafbwmiz6bbhqybkajy-source/pkgs/stdenv/generic/make-derivation.nix:331:7
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating attribute 'postInstall' of derivation 'afl-2.57b'
-
-         at /nix/store/9hisakick7wdjhafbwmiz6bbhqybkajy-source/pkgs/tools/security/afl/default.nix:31:5:
-
-           30|     '';
-           31|     postInstall = ''
-             |     ^
-           32|       # Install the custom QEMU emulator for binary blob fuzzing.
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘python-2.7.18.8’ in /nix/store/9hisakick7wdjhafbwmiz6bbhqybkajy-source/pkgs/development/interpreters/python/cpython/2.7/default.nix:341 is marked as insecure, refusing to evaluate.
-
-
-       Known issues:
-        - Python 2.7 has reached its end of life after 2020-01-01. See https://www.python.org/doc/sunset-python-2/.
-
-       You can install it anyway by allowing this package, using the
-       following methods:
-
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
-
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) for `nixos-rebuild` you can add ‘python-2.7.18.8’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "python-2.7.18.8"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘python-2.7.18.8’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "python-2.7.18.8"
-              ];
-            }
-```
-### Notify maintainers
-
-@SuperSandro2000 @AndersonTorres @philiptaron
-
-## Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240322.56528ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.05"`
- - channels(sigmanificient): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305790
+GitHub: https://github.com/NixOS/nixpkgs/pull/305791
+base-commit: c6b0729bff494dfdfa52d0cc793ae453f9815f91

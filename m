@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tristanlirette" <tristanlirette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ofborg failling due to missing `cxxabi`
-Date: Sun, 21 Apr 2024 04:55:01 +0000
-Message-ID: <305610.c2067904302@nixpkgs.nixlore.dev>
-In-Reply-To: <305610@nixpkgs.nixlore.dev>
-References: <305610@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-mechanize (calibre dependency)
+Date: Sun, 21 Apr 2024 05:03:31 +0000
+Message-ID: <305577.c2067905709@nixpkgs.nixlore.dev>
+In-Reply-To: <305577@nixpkgs.nixlore.dev>
+References: <305577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305610#issuecomment-2067904302
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305577#issuecomment-2067905709
+X-GitHub-Login: tristanlirette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libcxxabi was removed by https://github.com/NixOS/nixpkgs/pull/292043 in march and merged into the libcxx derivation. this is the second commit which broke eval that i'm aware of.
+> I haven't double checked, but I believe #302385 may be the cause. This should be fixed by the 24.05 release.
+
+I have the same issue on NixOS unstable despite the PR being merged into nixos-unstable  :/

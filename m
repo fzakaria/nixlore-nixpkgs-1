@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SergioRibera" <SergioRibera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminerevo: init at 4.8.6
-Date: Sun, 21 Apr 2024 07:05:11 +0000
-Message-ID: <305598.r2013335671@nixpkgs.nixlore.dev>
-In-Reply-To: <305598@nixpkgs.nixlore.dev>
-References: <305598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayosd: unstable-2023-09-26 -> 0-unstable-2024-04-15
+Date: Sun, 21 Apr 2024 07:05:57 +0000
+Message-ID: <305672.rc1573645241@nixpkgs.nixlore.dev>
+In-Reply-To: <305672.rc1573642181@nixpkgs.nixlore.dev>
+References: <305672@nixpkgs.nixlore.dev> <305672.rc1573642181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305598#pullrequestreview-2013335671
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305672#discussion_r1573645241
+X-GitHub-Login: SergioRibera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About the file `index.php` that you're introducing in this PR, wouldn't it make sense to propose it upstream?
+> diff --git a/pkgs/by-name/sw/swayosd/package.nix b/pkgs/by-name/sw/swayosd/package.nix
+> @@ -12,25 +12,26 @@
+> [...]
+>  , stdenv
+>  , udev
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "swayosd";
+> -  version = "unstable-2023-09-26";
+> +  version = "unstable-2024-04-15";
+
+Done!

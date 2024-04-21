@@ -1,63 +1,70 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] teamspeak_client: add ts3Plugins support
-Date: Sun, 21 Apr 2024 22:11:07 +0000
-Message-ID: <305852.patch.45d79e792877@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ts3client-pluginsdk: init at 26
+Date: Sun, 21 Apr 2024 22:11:08 +0000
+Message-ID: <305852.patch.eff542ee6fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <305852@nixpkgs.nixlore.dev>
 References: <305852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852/commits/45d79e7928771a3f5368d46d1c27ef31442b8c99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852/commits/eff542ee6fbfb4a7bd1dadd88fee6a277b116ca8
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows the user to install plugins packaged via Nix:
-
-    teamspeak_client.override {
-      ts3Plugins = [ teamspeak-pluginsdk.test_plugin ];
-    }
-
-Closes https://github.com/NixOS/nixpkgs/issues/146932
 ---
- .../instant-messengers/teamspeak/client.nix         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ .../te/teamspeak-pluginsdk/package.nix        | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/te/teamspeak-pluginsdk/package.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 4c2208568419..0127705c21db 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -1,6 +1,8 @@
- { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, zlib, glib, libpng, freetype, openssl
- , xorg, fontconfig, qtbase, qtwebengine, qtwebchannel, qtsvg, qtwebsockets, xkeyboard_config
- , alsa-lib, libpulseaudio ? null, libredirect, quazip, which, unzip, perl, llvmPackages
-+, symlinkJoin
-+, ts3Plugins ? [ ]
- }:
- 
- let
-@@ -25,6 +27,11 @@ let
-     genericName = "TeamSpeak";
-     categories = [ "Network" ];
-   };
+diff --git a/pkgs/by-name/te/teamspeak-pluginsdk/package.nix b/pkgs/by-name/te/teamspeak-pluginsdk/package.nix
+new file mode 100644
+index 000000000000..232e74fd7c4c
+--- /dev/null
++++ b/pkgs/by-name/te/teamspeak-pluginsdk/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  teamspeak_client,
 +
-+  plugins = symlinkJoin {
-+    name = "ts3-plugins";
-+    paths = map (p: p.ts3_plugin or (throw "plugin ${p} must have a `ts3_plugin` output!.")) ts3Plugins;
++  version ? "26",
++  hash ? "sha256-oXyOqje4x79ymkG3YoS4zb25R2+HaYiUDwpZnUErag4=",
++}:
++
++let
++  pname = "ts3client-pluginsdk";
++in
++
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "teamspeak";
++    repo = pname;
++    rev = version;
++    inherit hash;
 +  };
- in
- 
- stdenv.mkDerivation rec {
-@@ -90,6 +97,12 @@ stdenv.mkDerivation rec {
-       cp pluginsdk/docs/client_html/images/logo.png $out/share/icons/hicolor/64x64/apps/teamspeak.png
-       cp ${desktopItem}/share/applications/* $out/share/applications/
- 
-+    ''
-+    + lib.optionalString (ts3Plugins != [ ]) ''
-+      mkdir -p $out/lib/teamspeak/
-+      ln -s ${plugins} $out/lib/teamspeak/plugins
-+    ''
-+    + ''
-       mkdir -p $out/bin/
-       makeWrapper $out/lib/teamspeak/ts3client $out/bin/ts3client \
-         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
++
++  outputs = [ "dev" "ts3_plugin" "out" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $dev $out
++    cp -a $src/include/ $dev/include/
++
++    # This is a test plugin built to verify that the SDK works
++    install ts3_plugin.so -Dt $test_plugin/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "TeamSpeak 3 Client Plugin SDK and example plugin (available in the `ts3_plugin` output)";
++    license = lib.licenses.unfree; # Copyright © TeamSpeak Systems GmbH. All rights reserved.
++    inherit (teamspeak_client.meta) platforms; # Doesn't make sense to use anywhere else.
++    maintainers = with lib.maintainers; [ atemu ];
++  };
++}

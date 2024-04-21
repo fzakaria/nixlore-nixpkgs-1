@@ -1,17 +1,37 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] insync 3.8.7.50516 -> 3.9.1.60010 | insync-emblem-icons: init at 3.8.7.50516 | insync-nautilus: fixes
-Date: Sun, 21 Apr 2024 16:29:37 +0000
-Message-ID: <305780.c2068126300@nixpkgs.nixlore.dev>
-In-Reply-To: <305780@nixpkgs.nixlore.dev>
-References: <305780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pip-tools: fix build
+Date: Sun, 21 Apr 2024 16:32:12 +0000
+Message-ID: <305770.c2068127309@nixpkgs.nixlore.dev>
+In-Reply-To: <305770@nixpkgs.nixlore.dev>
+References: <305770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305780#issuecomment-2068126300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305770#issuecomment-2068127309
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 305770` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3819
+  6 packages marked as broken and skipped:
+
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+
+  1 package failed to build:
+
+- windmill
+
+  4 packages built:
+
+- python311Packages.pip-tools
+- python311Packages.pip-tools.dist
+- python312Packages.pip-tools
+- python312Packages.pip-tools.dist
+
+windmill failure expected: https://hydra.nixos.org/build/253328150

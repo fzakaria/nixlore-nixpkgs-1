@@ -1,45 +1,55 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_xdg-desktop-portal:_1.18.3_=E2=86=92_1.18.4?=
-Date: Sun, 21 Apr 2024 13:20:46 +0000
-Message-ID: <305737.patch.b21dd03aafc4@nixpkgs.nixlore.dev>
-In-Reply-To: <305737@nixpkgs.nixlore.dev>
-References: <305737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.ranger-nvim: init at 2024-02-09
+Date: Sun, 21 Apr 2024 13:23:29 +0000
+Message-ID: <305738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305737/commits/b21dd03aafc40e34b2869f9554a0e94a8e6316ad
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305738
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/xdg-desktop-portal/compare/1.18.3...1.18.4
+## Description of changes
 
-CVE-2024-32462
+https://github.com/kelly-lin/ranger.nvim
 
-(cherry picked from commit aeeb6baeb8feb414623a361af2c420d62cd6dc37)
 ---
- pkgs/development/libraries/xdg-desktop-portal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-index f3b1368e9ab9..1dc53d03bd04 100644
---- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-@@ -31,7 +31,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal";
--  version = "1.18.3";
-+  version = "1.18.4";
- 
-   outputs = [ "out" "installedTests" ];
- 
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "flatpak";
-     repo = "xdg-desktop-portal";
-     rev = finalAttrs.version;
--    hash = "sha256-VqIQLUAf/n5m1tHCvnlxi0eaLOuG1R44tMFI/Hc992A=";
-+    hash = "sha256-o+aO7uGewDPrtgOgmp/CE2uiqiBLyo07pVCFrtlORFQ=";
-   };
- 
-   patches = [
+To create an entry in `generated.nix` I ran `vimPluginsUpdater`, so here is the output for other plugins if this would be helpful.
+https://gist.github.com/PerchunPak/d2527caa85ab3a5838e16283acd77001
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - Added to my configuration and it works.
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305738
+base-commit: 7cd5d6556fd4356af2c360210e1e35859a3d2bfb

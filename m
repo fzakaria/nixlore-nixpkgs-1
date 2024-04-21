@@ -1,20 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fzf: fix bash with `fuzzyCompletion`
-Date: Sun, 21 Apr 2024 05:01:24 +0000
-Message-ID: <304608.r2013323293@nixpkgs.nixlore.dev>
-In-Reply-To: <304608@nixpkgs.nixlore.dev>
-References: <304608@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: limine
+Date: Sun, 21 Apr 2024 06:22:42 +0000
+Message-ID: <304746.c2067923036@nixpkgs.nixlore.dev>
+In-Reply-To: <304746@nixpkgs.nixlore.dev>
+References: <304746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304608#pullrequestreview-2013323293
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304746#issuecomment-2067923036
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, sorry was traveling couldn't take care before :)
-Don't use the NixOS and bash module myself so let's wait for another approval ✌🏻
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+FYI: In https://github.com/NixOS/nixpkgs/pull/305446/commits/26b947c9bcc312464b547ba68acaecf57398bafd someone removed darwin as platform.

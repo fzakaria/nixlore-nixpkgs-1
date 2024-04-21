@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeShellWrapper cannot be used with buildEnv when cross-compiling
-Date: Sun, 21 Apr 2024 22:54:46 +0000
-Message-ID: <305668.c2068239710@nixpkgs.nixlore.dev>
-In-Reply-To: <305668@nixpkgs.nixlore.dev>
-References: <305668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtfis: 0.8.0 -> 0.9.0
+Date: Sun, 21 Apr 2024 23:03:05 +0000
+Message-ID: <305709.c2068245182@nixpkgs.nixlore.dev>
+In-Reply-To: <305709@nixpkgs.nixlore.dev>
+References: <305709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305668#issuecomment-2068239710
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305709#issuecomment-2068245182
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. Perhaps the `makeWrapper` error message should be updated to be more helpful in this situation? I don't think it would cause any mass rebuilding, as it's an evaluation thing.
+@NixOS/nixpkgs-merge-bot merge

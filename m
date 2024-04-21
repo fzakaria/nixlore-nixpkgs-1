@@ -1,20 +1,19 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python-qt: 3.4.2 -> 3.5.1
-Date: Sun, 21 Apr 2024 19:34:56 +0000
-Message-ID: <302361.c2068175463@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 19:40:14 +0000
+Message-ID: <302361.c2068176886@nixpkgs.nixlore.dev>
 In-Reply-To: <302361@nixpkgs.nixlore.dev>
 References: <302361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361#issuecomment-2068175463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361#issuecomment-2068176886
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 302361` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package built:
 
-- csound-qt
 - python-qt

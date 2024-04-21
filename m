@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/bookstack: conflicting types for appKeyFile
-Date: Sat, 20 Apr 2024 23:47:12 +0000
-Message-ID: <305566.c2067816137@nixpkgs.nixlore.dev>
-In-Reply-To: <305566@nixpkgs.nixlore.dev>
-References: <305566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drbd driver: 9.2.7 -> 9.2.8
+Date: Sun, 21 Apr 2024 00:08:18 +0000
+Message-ID: <305563.r2013194322@nixpkgs.nixlore.dev>
+In-Reply-To: <305563@nixpkgs.nixlore.dev>
+References: <305563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305566#issuecomment-2067816137
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305563#pullrequestreview-2013194322
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you shouldn't be using a path here, use a string instead
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>

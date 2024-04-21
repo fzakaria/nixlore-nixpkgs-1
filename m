@@ -1,25 +1,17 @@
-From: "ozkutuk" <ozkutuk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: 1.2.2 -> 1.3.0
-Date: Sun, 21 Apr 2024 08:45:56 +0000
-Message-ID: <294275.c2067963591@nixpkgs.nixlore.dev>
-In-Reply-To: <294275@nixpkgs.nixlore.dev>
-References: <294275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Sun, 21 Apr 2024 16:14:03 +0000
+Message-ID: <294504.c2068121825@nixpkgs.nixlore.dev>
+In-Reply-To: <294504@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294275#issuecomment-2067963591
-X-GitHub-Login: ozkutuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2068121825
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, I can't replicate the issue. I have logged out of my account, and in addition removed the following directories just in case:
+> Removing the -flto flag fixes the linker issue for me (https://github.com/NixOS/nixpkgs/issues/19098), but there are still cyclic dependencies.
 
-```
-.config/minigalaxy/
-.cache/minigalaxy/
-.cache/.minigalaxy-wrapped/
-.local/share/.minigalaxy-wrapped/
-```
-
-Still, when I open up `minigalaxy` for the first time, I am greeted with the login prompt as usual:
-![image](https://github.com/NixOS/nixpkgs/assets/5948762/9e81e44a-45fa-4edd-89a5-944bd3fa2431)
+Well, yeah, that's the point of adding `-flto` - removing those (cyclic) dependencies. Hmmm :/

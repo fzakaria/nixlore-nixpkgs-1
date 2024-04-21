@@ -1,21 +1,26 @@
-From: "mrgiles" <mrgiles@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: MediaWiki Explicit Admin username
-Date: Sun, 21 Apr 2024 04:57:53 +0000
-Message-ID: <301000.c2067904746@nixpkgs.nixlore.dev>
-In-Reply-To: <301000@nixpkgs.nixlore.dev>
-References: <301000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
+Date: Sun, 21 Apr 2024 15:34:52 +0000
+Message-ID: <301039.rc1573827150@nixpkgs.nixlore.dev>
+In-Reply-To: <301039.rc1564613818@nixpkgs.nixlore.dev>
+References: <301039@nixpkgs.nixlore.dev> <301039.rc1564613818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301000#issuecomment-2067904746
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#discussion_r1573827150
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sepero, thanks for the suggestion. 
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -202,6 +202,12 @@ merging is handled.
+>  
+>  :   A string. Multiple definitions are concatenated with a colon `":"`.
+>  
+> +`types.hexStr`
+> +
+> +:   A hexadecimal value represented as string. The type only allows lowercase
 
-How about: `A file containing the initial password for the administrator account "admin".`?
+>  Half bytes seem like a mistake we should catch.
 
-This matches more closely the [NixOS Wiki](https://nixos.wiki/wiki/MediaWiki) article on the subject. Plus, it avoids using the _initial_ word twice in the same sentence.
-
-PS: I have a PR ready to submit if you agree with the suggestion.
+Uh, I think we might be talking past each other. I this is a string of hex (as in characters representing hex numbers) and not a byte sequence of hex data. So you don't really have half bytes :eyes:

@@ -1,46 +1,57 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] git-annex: don't use redundant installation targets
-Date: Sun, 21 Apr 2024 21:52:17 +0000
-Message-ID: <305846.patch.9bb78080fcc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] git-annex: fix installation location of .desktop files and icons
+Date: Sun, 21 Apr 2024 21:52:18 +0000
+Message-ID: <305846.patch.c38f7f165a67@nixpkgs.nixlore.dev>
 In-Reply-To: <305846@nixpkgs.nixlore.dev>
 References: <305846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305846/commits/9bb78080fcc52c8f88a44dc444376374c44f18bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305846/commits/c38f7f165a67396c743c123e38a829898b2fe10f
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`make install` also implies install-mans and install-completions.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ .../haskell-modules/configuration-common.nix        |  7 +++++++
+ .../patches/git-annex-no-usr-prefix.patch           | 13 +++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/patches/git-annex-no-usr-prefix.patch
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a3739ad96210..660bf2d123c6 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -776,7 +776,7 @@ self: super: builtins.intersectAttrs super {
-     # the environment variables it uses via the preInstall hook since the Haskell
-     # generic builder doesn't accept them as arguments.
-     preInstall = drv.preInstall or "" + ''
--      installTargets="install install-completions"
-+      installTargets="install"
-       installFlagsArray+=(
-         "BUILDER=:"
-         "PREFIX="
-@@ -801,13 +801,6 @@ self: super: builtins.intersectAttrs super {
-     # `git-annex-shell` by making `shell = haskellPackages.git-annex`.
-     # https://git-annex.branchable.com/git-annex-shell/
-     passthru.shellPath = "/bin/git-annex-shell";
--
--    # Install man pages which is no longer done by Setup.hs
--    # TODO(@sternenseemann): figure out why install-desktops wants to create /usr
--    # and run that, too.
--    postInstall = drv.postInstall or "" + ''
--      make install-mans "DESTDIR=$out" PREFIX=
--    '';
-   }) (super.git-annex.override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
-     fdo-notify = if pkgs.stdenv.isLinux then self.fdo-notify else null;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 79a8beec01b1..777cbef33597 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -411,6 +411,13 @@ self: super: {
+         rm -r $out/doc/?ndroid*
+       '';
+     };
++
++    patches = drv.patches or [ ] ++ [
++      # Prevent .desktop files from being installed to $out/usr/share.
++      # TODO(@sternenseemann): submit upstreamable patch resolving this
++      # (this should be possible by also taking PREFIX into account).
++      ./patches/git-annex-no-usr-prefix.patch
++    ];
+   }) super.git-annex;
+ 
+   # Too strict bounds on servant
+diff --git a/pkgs/development/haskell-modules/patches/git-annex-no-usr-prefix.patch b/pkgs/development/haskell-modules/patches/git-annex-no-usr-prefix.patch
+new file mode 100644
+index 000000000000..03c9368d52fb
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/git-annex-no-usr-prefix.patch
+@@ -0,0 +1,13 @@
++diff --git a/Utility/FreeDesktop.hs b/Utility/FreeDesktop.hs
++index 896b89b991..6cbb4f90ae 100644
++--- a/Utility/FreeDesktop.hs
+++++ b/Utility/FreeDesktop.hs
++@@ -112,7 +112,7 @@ desktopfile f = f ++ ".desktop"
++ 
++ {- Directory used for installation of system wide data files.. -}
++ systemDataDir :: FilePath
++-systemDataDir = "/usr/share"
+++systemDataDir = "/share"
++ 
++ {- Directory used for installation of system wide config files. -}
++ systemConfigDir :: FilePath

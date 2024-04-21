@@ -1,187 +1,51 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] find-billy: migrate to by-name
-Date: Sun, 21 Apr 2024 16:52:27 +0000
-Message-ID: <305792.patch.9ba704d1a249@nixpkgs.nixlore.dev>
-In-Reply-To: <305792@nixpkgs.nixlore.dev>
-References: <305792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [23.11] signal-desktop: 7.4.0 -> 7.5.1; signal-desktop-beta: 7.3.0-beta.1 -> 7.6.0-beta.3
+Date: Sun, 21 Apr 2024 17:03:12 +0000
+Message-ID: <305793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305792/commits/9ba704d1a249f3fed0d113cd6909c0320c6d4680
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305793
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/find-billy/package.nix | 70 ++++++++++++++++++++++++++
- pkgs/games/find-billy/default.nix      | 70 --------------------------
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 70 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/fi/find-billy/package.nix
- delete mode 100644 pkgs/games/find-billy/default.nix
+## Description of changes
+Manual backport of #305339.
 
-diff --git a/pkgs/by-name/fi/find-billy/package.nix b/pkgs/by-name/fi/find-billy/package.nix
-new file mode 100644
-index 000000000000..89d89dd104f3
---- /dev/null
-+++ b/pkgs/by-name/fi/find-billy/package.nix
-@@ -0,0 +1,70 @@
-+{ stdenv
-+, lib
-+, fetchFromGitea
-+, godot3-headless
-+, godot3-export-templates
-+, godot3
-+, makeWrapper
-+, just
-+, inkscape
-+, imagemagick
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "find-billy";
-+  version = "0.37.3";
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "annaaurora";
-+    repo = "Find-Billy";
-+    rev = "v${version}";
-+    hash = "sha256-z1GR5W67LJb5z+u/qeFZreMK4B6PjB18coecLCYFHy8=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ godot3-headless makeWrapper just inkscape imagemagick ];
-+
-+  postPatch = ''
-+    substituteInPlace export_presets.cfg --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
-+    substituteInPlace project.godot --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
-+
-+    substituteInPlace justfile --replace '{{build_icons_dir}}/usr' $out
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Cannot create file `/homeless-shelter/.config/godot/projects/...`
-+    export HOME=$TMPDIR
-+    # Link the export-templates to the expected location. The `--export` option expects the templates in the home directory.
-+    mkdir -p $HOME/.local/share/godot
-+    ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
-+
-+    mkdir -p $out/share/find-billy
-+    godot3-headless --export-pack 'Linux/X11' $out/share/${pname}/${pname}.pck
-+    makeWrapper ${godot3}/bin/godot3 $out/bin/${pname} \
-+      --add-flags "--main-pack" \
-+      --add-flags "$out/share/${pname}/${pname}.pck"
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    just build-icons
-+    install -D ${pname}.desktop -t $out/share/applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A 2 dimensional Pixel Art Jump & Run";
-+    homepage = "https://codeberg.org/annaaurora/Find-Billy";
-+    license = licenses.gpl3Plus;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.annaaurora ];
-+  };
-+}
-diff --git a/pkgs/games/find-billy/default.nix b/pkgs/games/find-billy/default.nix
-deleted file mode 100644
-index 89d89dd104f3..000000000000
---- a/pkgs/games/find-billy/default.nix
-+++ /dev/null
-@@ -1,70 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitea
--, godot3-headless
--, godot3-export-templates
--, godot3
--, makeWrapper
--, just
--, inkscape
--, imagemagick
--}:
--
--stdenv.mkDerivation rec {
--  pname = "find-billy";
--  version = "0.37.3";
--
--  src = fetchFromGitea {
--    domain = "codeberg.org";
--    owner = "annaaurora";
--    repo = "Find-Billy";
--    rev = "v${version}";
--    hash = "sha256-z1GR5W67LJb5z+u/qeFZreMK4B6PjB18coecLCYFHy8=";
--  };
--
--  strictDeps = true;
--
--  nativeBuildInputs = [ godot3-headless makeWrapper just inkscape imagemagick ];
--
--  postPatch = ''
--    substituteInPlace export_presets.cfg --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
--    substituteInPlace project.godot --replace 'res://build/icons/usr/share/icons/hicolor' $out/share/icons/hicolor
--
--    substituteInPlace justfile --replace '{{build_icons_dir}}/usr' $out
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--
--    # Cannot create file `/homeless-shelter/.config/godot/projects/...`
--    export HOME=$TMPDIR
--    # Link the export-templates to the expected location. The `--export` option expects the templates in the home directory.
--    mkdir -p $HOME/.local/share/godot
--    ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
--
--    mkdir -p $out/share/find-billy
--    godot3-headless --export-pack 'Linux/X11' $out/share/${pname}/${pname}.pck
--    makeWrapper ${godot3}/bin/godot3 $out/bin/${pname} \
--      --add-flags "--main-pack" \
--      --add-flags "$out/share/${pname}/${pname}.pck"
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    just build-icons
--    install -D ${pname}.desktop -t $out/share/applications
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "A 2 dimensional Pixel Art Jump & Run";
--    homepage = "https://codeberg.org/annaaurora/Find-Billy";
--    license = licenses.gpl3Plus;
--    platforms = [ "x86_64-linux" ];
--    maintainers = [ maintainers.annaaurora ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f905a26ffdf0..040fa763bf61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1028,8 +1028,6 @@ with pkgs;
-     prefetch-yarn-deps
-     fetchYarnDeps;
- 
--  find-billy = callPackage ../games/find-billy { };
--
-   find-cursor = callPackage ../tools/X11/find-cursor { };
- 
-   flare-floss = callPackage ../tools/security/flare-floss { };
+https://github.com/signalapp/Signal-Desktop/releases/tag/v7.5.0
+https://github.com/signalapp/Signal-Desktop/releases/tag/v7.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305793
+base-commit: ecc5586a0b9716f457f7974cbc890d68b3e92282

@@ -1,74 +1,51 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module system: add arbitrary labels to options (`meta`/`labels`?)
-Date: Sun, 21 Apr 2024 13:29:29 +0000
-Message-ID: <305741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/ssh: expose UsePAM and PrintMotd as options
+Date: Sun, 21 Apr 2024 13:30:20 +0000
+Message-ID: <305742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305741
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-Option declarations are currently of a fairly closed form, as we can't add arbitrary metadata to them.
-This could provide an avenue for both implementing features externally when they are not desirable or controversial in NixOS itself, e.g.
-- https://github.com/NixOS/nixpkgs/issues/257300
+Motivation: Reduce attack surface by allowing PAM in OpenSSH to be disabled. See also https://github.com/NixOS/nixpkgs/pull/302688 .
 
-... and this could also allow currently "core" features such as `internal` or `visible` to be moved out of the hot path, **improving performance**. Crucially, for the performance improvement to work, `config` must never evaluate `opt.meta`, based solely on the module system itself. (Modules such as `documentation.nix` *will* evaluate them, and that's ok.)
+This is not a breaking change, it just allows `services.openssh.settings.UsePAM` to be set. Previously, this was hard coded to be enabled.
 
-Proposal:
+## Things done
 
-1. Add a `meta` field to `mkOption`
-2. Expose `meta` in the evaluated `options`
-3. Add `meta = throw "module evaluation must be lazy in meta";` in a number of tests
-4. Migrate `visible` and `internal (and more?) into `meta`
-    1. Make the `mkOption` parameters write to both `meta` and the option attrset
-    2. Wait (1) is available in all supported releases
-    3. Warn when legacy arguments are passed to `mkOption`, and warn when legacy option attrs are used
-    4. Wait one release
-    5. Turn the warnings into errors.
-    6. Wait one release
-    7. Remove the legacy attrs
-    8. Performance will improve
-
-Note that after (2), applications can already start using this for their own purposes.
-
-Example:
-
-```
-lib.mkOption {
-  type = ...;
-  description = ...; # technically meta, but we might want to keep this here for historic consistency and convenience
-  meta = {
-    visible = "shallow";
-    internal = true;
-    # implementation-specific attrs
-    advanced = true;  # possible emerging standard among some applications
-    arion-docker-compose-equivalent = "entrypoint";  # something I'm making up, but is relevant to the arion application (not actually the motivation for this proposal)
-  };
-}
-```
-
-I've chosen `meta` in my examples, although `meta` in packages is closed, unlike this proposal which is open.
-That might be a reason to pick `labels` instead? I'm undecided.
-
-I'd be happy to implement this without moving anything, but candidates for moving are:
-
-- `description`
-- `defaultText`
-- `example`
-- `relatedPackages`
-- `internal`
-- `visible`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/305741
+GitHub: https://github.com/NixOS/nixpkgs/pull/305742
+base-commit: 41facdabebd7caa5dddfb86a82f212d628944b92

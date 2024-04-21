@@ -1,19 +1,20 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {asymptote,texlive.bin.xindy}: build binaries without docs and other tex files
-Date: Sun, 21 Apr 2024 19:25:28 +0000
-Message-ID: <302353.c2068173041@nixpkgs.nixlore.dev>
-In-Reply-To: <302353@nixpkgs.nixlore.dev>
-References: <302353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python-qt: 3.4.2 -> 3.5.1
+Date: Sun, 21 Apr 2024 19:34:56 +0000
+Message-ID: <302361.c2068175463@nixpkgs.nixlore.dev>
+In-Reply-To: <302361@nixpkgs.nixlore.dev>
+References: <302361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302353#issuecomment-2068173041
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361#issuecomment-2068175463
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Separately, I think having `asymptote` track upstream and `asymptote_texlive` track TeX Live is more appropriate. It's an easy swap.
+Result of `nixpkgs-review pr 302361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Better: `asymptote` tracks upstream, and `texlive.bin.asymptote` overrides to the TeX Live version + uses the TeX Live containers for sty and docs. I have made the change, so that we don't break the new `by-name` rules.
+  2 packages built:
 
-To prove that it works, I have also updated the top level `asymptote` to 2.89.
+- csound-qt
+- python-qt

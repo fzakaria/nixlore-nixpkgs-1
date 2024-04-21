@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: set os-release BUILD_ID to system.nixos.versionSuffix
-Date: Sun, 21 Apr 2024 14:37:32 +0000
-Message-ID: <305757.closed.1713710252@nixpkgs.nixlore.dev>
-In-Reply-To: <305757@nixpkgs.nixlore.dev>
-References: <305757@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gummy_0.3_=E2=86=92_0.6.0?=
+Date: Sun, 21 Apr 2024 14:40:45 +0000
+Message-ID: <305723.c2068068819@nixpkgs.nixlore.dev>
+In-Reply-To: <305723@nixpkgs.nixlore.dev>
+References: <305723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305757
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305723#issuecomment-2068068819
+X-GitHub-Login: nicolasdumitru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for updating it so quickly! Is there a time frame in which we can expect the pull request to be merged by someone?

@@ -1,29 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lms: init at 3.51.1
-Date: Sun, 21 Apr 2024 14:14:10 +0000
-Message-ID: <305308.rc1573769770@nixpkgs.nixlore.dev>
-In-Reply-To: <305308.patch.3e72972a25dc@nixpkgs.nixlore.dev>
-References: <305308@nixpkgs.nixlore.dev> <305308.patch.3e72972a25dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.2.7 -> 3.3.0; removed patches
+Date: Sun, 21 Apr 2024 14:29:11 +0000
+Message-ID: <305294.r2013451756@nixpkgs.nixlore.dev>
+In-Reply-To: <305294@nixpkgs.nixlore.dev>
+References: <305294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305308#discussion_r1573769770
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305294#pullrequestreview-2013451756
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "lms";
-> +  version = "3.51.1";
-> +  src = fetchFromGitHub {
-> +    owner = "epoupon";
-> +    repo = "lms";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-5lEbrB218EVVHIzo1efvQYybut2OpfDKpLlRs0brhXg=";
+Approved.
 
-```suggestion
-    hash = "sha256-5lEbrB218EVVHIzo1efvQYybut2OpfDKpLlRs0brhXg=";
-```
+Cherry-picked to staging-next for testing, builds happily on macos 12 x86_64 along with reverse dependencies `rabbitmq-server` & `rrsync`. Built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants on nixos x86_64. Built reverse dependencies `rabbitmq-server`, `rsnapshot`, `glusterfs`, `rrsync`, `ecryptfs`.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

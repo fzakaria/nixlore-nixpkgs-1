@@ -1,19 +1,16 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] slack: fix screen sharing on wayland
-Date: Sun, 21 Apr 2024 16:18:58 +0000
-Message-ID: <305777.r2013475191@nixpkgs.nixlore.dev>
-In-Reply-To: <305777@nixpkgs.nixlore.dev>
-References: <305777@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: podman
+Date: Sun, 21 Apr 2024 16:19:37 +0000
+Message-ID: <305769.c2068123599@nixpkgs.nixlore.dev>
+In-Reply-To: <305769@nixpkgs.nixlore.dev>
+References: <305769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305777#pullrequestreview-2013475191
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305769#issuecomment-2068123599
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and working.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I tried on x86_64-darwin and got the same error. However building from master with:
+`nix build github:nixos/nixpkgs#podman` builds without error.

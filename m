@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune_3: 3.15.0 -> 3.15.1
-Date: Sun, 21 Apr 2024 19:34:12 +0000
-Message-ID: <304968.merged.1713728052@nixpkgs.nixlore.dev>
-In-Reply-To: <304968@nixpkgs.nixlore.dev>
-References: <304968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rimsort: init at 1.0.6.2-hf-unstable-2024-04-26
+Date: Sun, 21 Apr 2024 20:47:28 +0000
+Message-ID: <304943.c2068193448@nixpkgs.nixlore.dev>
+In-Reply-To: <304943@nixpkgs.nixlore.dev>
+References: <304943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304968
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304943#issuecomment-2068193448
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 484fa31a403d3593ce9d455d582f842db2ecda57.
+> ![image](https://private-user-images.githubusercontent.com/97130632/324182645-048123f6-790c-4884-a439-4f46cc5c08b3.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTM3MjI1ODksIm5iZiI6MTcxMzcyMjI4OSwicGF0aCI6Ii85NzEzMDYzMi8zMjQxODI2NDUtMDQ4MTIzZjYtNzkwYy00ODg0LWE0MzktNGY0NmNjNWMwOGIzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA0MjElMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNDIxVDE3NTgwOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWZmZDljNzk4ODliNTQ2ZmIzYzg3YzhkZWVjODRkMDE1NThlMTdlYjI3MjRiMmUyYjIyMjZmOWNhNDdkNmIwZGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.lmQ80vl_0wtUTC6qKq-1rGjm5qHMlMzzICuTU0tvATk) Rimsort doesn't detect git on NixOS.
+
+ok this part is fixed in my latest commit. didn't notice python deps changed, I was still using `pygit2` instead of `gitpython`

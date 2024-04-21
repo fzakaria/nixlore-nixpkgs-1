@@ -1,27 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-tasks: init at 0-unstable-2024-04-30
-Date: Sun, 21 Apr 2024 21:51:37 +0000
-Message-ID: <305008.rc1573929087@nixpkgs.nixlore.dev>
-In-Reply-To: <305008.rc1571002180@nixpkgs.nixlore.dev>
-References: <305008@nixpkgs.nixlore.dev> <305008.rc1571002180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
+Date: Sun, 21 Apr 2024 21:53:29 +0000
+Message-ID: <304812.c2068213878@nixpkgs.nixlore.dev>
+In-Reply-To: <304812@nixpkgs.nixlore.dev>
+References: <304812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305008#discussion_r1573929087
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2068213878
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-tasks/package.nix b/pkgs/by-name/co/cosmic-tasks/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    darwin.apple_sdk.frameworks.Metal
-> +    darwin.apple_sdk.frameworks.QuartzCore
-> +    darwin.apple_sdk.frameworks.Security
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    wayland
-> +  ];
-> +
-> +  postFixup = ''
+The rocksdb update is a hard one. There is lots of stuff depending on it, especiaply in rust land. We have to wait for enough libraries to have an updated version of rocksdb before we can update.
 
-Interesting, well that's fine then.
+The stalwart update will break the module. Someone is preparing an updated module and will do the upgrade at the same time.

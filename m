@@ -1,18 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/version: set os-release BUILD_ID to system.nixos.versionSuffix
-Date: Sun, 21 Apr 2024 14:23:34 +0000
-Message-ID: <305757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/version: set os-release BUILD_ID to system.nixos.versionSuffix
+Date: Sun, 21 Apr 2024 14:23:35 +0000
+Message-ID: <305757.patch.94798cf315ae@nixpkgs.nixlore.dev>
+In-Reply-To: <305757@nixpkgs.nixlore.dev>
+References: <305757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305757/commits/94798cf315aea864ac05f223e1626626de0819a2
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-VERSION_ID already contains the version so having it in BUILD_ID is redundant.
+VERSION_ID already contains the version so having it in BUILD_ID
+is redundant.
 
 This also aligns the value with what is documented in
 
@@ -26,37 +27,20 @@ https://www.freedesktop.org/software/systemd/man/latest/os-release.html#BUILD_ID
 > BUILD_ID would not. This field is optional.
 >
 > Examples: "BUILD_ID="2013-03-20.3"", "BUILD_ID=201303203".
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/version.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305757
-base-commit: 8b93a430dc64f79d799159ba22b76774b4cd1979
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index d582e0c162de..5dbe3f5670bd 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -25,7 +25,7 @@ let
+       VERSION = "${cfg.release} (${cfg.codeName})";
+       VERSION_CODENAME = toLower cfg.codeName;
+       VERSION_ID = cfg.release;
+-      BUILD_ID = cfg.version;
++      BUILD_ID = cfg.versionSuffix;
+       PRETTY_NAME = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
+       LOGO = "nix-snowflake";
+       HOME_URL = optionalString isNixos "https://nixos.org/";

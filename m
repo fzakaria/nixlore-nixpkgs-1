@@ -1,19 +1,19 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "oliviacrain" <oliviacrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clatd: init at 1.6
-Date: Sun, 21 Apr 2024 19:11:05 +0000
-Message-ID: <304477.c2068169660@nixpkgs.nixlore.dev>
-In-Reply-To: <304477@nixpkgs.nixlore.dev>
-References: <304477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vale-ls: init at 0.3.7-unstable-2024-03-13
+Date: Sun, 21 Apr 2024 20:57:05 +0000
+Message-ID: <304375.r2013516362@nixpkgs.nixlore.dev>
+In-Reply-To: <304375@nixpkgs.nixlore.dev>
+References: <304375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304477#issuecomment-2068169660
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304375#pullrequestreview-2013516362
+X-GitHub-Login: oliviacrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feel free to add a test, I built some time ago. [6be0470](https://github.com/NixOS/nixpkgs/commit/6be04700ef7f5441b44102add9dca95b681f7c45)
+Approved.
 
-> Cool! You can add another PR and turn the clatd part into a NixOS module.
+Tested with [`helix`](https://github.com/helix-editor/helix) on `aarch64-linux`, appears to work for me! Thanks for picking this up!
 
-That was the plan! :)
+Reviewed-by: oliviacrain <oliviacrain@users.noreply.github.com>

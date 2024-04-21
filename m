@@ -1,22 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "FPtje" <FPtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: vivaldi-ffmpeg-codecs on aarch64
-Date: Sun, 21 Apr 2024 11:10:49 +0000
-Message-ID: <304751.c2068005781@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 11:18:44 +0000
+Message-ID: <304751.c2068007854@nixpkgs.nixlore.dev>
 In-Reply-To: <304751@nixpkgs.nixlore.dev>
 References: <304751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304751#issuecomment-2068005781
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304751#issuecomment-2068007854
+X-GitHub-Login: FPtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you Google the problem, you see some posts for Fedora and Arch asking about aarch64 ffmpeg. Some of those posts had a solution in February last year, but that solution no longer works.
+The problem was that out-of-date versions started crashing. That's why I made the PR at https://github.com/NixOS/nixpkgs/pull/243786. That crash was reproducable on x86-64, and I'm not sure if it would reproduce on aarch64.
 
-Do you have any more info on the solution not working? I managed to extract `libffmpeg.so` from the snap following the instructions here: 
-https://discussion.fedoraproject.org/t/ffmpeg-support-for-chromium-browsers-on-aarch64/85306
-
-The x86 download worked, but I have no way of testing it on aarch64.
-
-There is also the [vivaldi-codecs-ffmpeg-extra-bin package on AUR](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=vivaldi-codecs-ffmpeg-extra-bin) which extracts `libffmpeg.so` from the ubuntu deb files for the various architectures.
+What I understand is that Vivaldi official changed from grabbing it from those Ubuntu deb files to using the snap. That snap no longer has the aarch64.

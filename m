@@ -1,29 +1,15 @@
-From: "Ithvr" <Ithvr@users.noreply.github.com>
+From: "txgk" <txgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Mixxc
-Date: Sun, 21 Apr 2024 22:34:38 +0000
-Message-ID: <305855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gumbo: update project link
+Date: Sun, 21 Apr 2024 22:35:14 +0000
+Message-ID: <305854.c2068230304@nixpkgs.nixlore.dev>
+In-Reply-To: <305854@nixpkgs.nixlore.dev>
+References: <305854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305855
-X-GitHub-Login: Ithvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305854#issuecomment-2068230304
+X-GitHub-Login: txgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A standalone volume mixer living as a widget.
-
-* homepage URL: https://github.com/Elvyria/Mixxc
-* source URL: https://github.com/Elvyria/Mixxc
-* license: mit
-* platforms: linux
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/305855
+This change is not cricitcal, since old link https://codeberg.org/grisha/gumbo-parser still works, but it's good to have nonetheless.

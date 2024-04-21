@@ -1,70 +1,78 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ts3client-pluginsdk: init at 26
-Date: Sun, 21 Apr 2024 22:11:08 +0000
-Message-ID: <305852.patch.eff542ee6fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ts3-crosstalk: init at 1.6.3.111601-unstable-2024-04-22
+Date: Sun, 21 Apr 2024 22:11:09 +0000
+Message-ID: <305852.patch.f288fd84421c@nixpkgs.nixlore.dev>
 In-Reply-To: <305852@nixpkgs.nixlore.dev>
 References: <305852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852/commits/eff542ee6fbfb4a7bd1dadd88fee6a277b116ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852/commits/f288fd84421c42decb7e4e09c078b07bb6c6c0ca
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../te/teamspeak-pluginsdk/package.nix        | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/te/teamspeak-pluginsdk/package.nix
+ pkgs/by-name/ts/ts3-crosstalk/package.nix | 53 +++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ts/ts3-crosstalk/package.nix
 
-diff --git a/pkgs/by-name/te/teamspeak-pluginsdk/package.nix b/pkgs/by-name/te/teamspeak-pluginsdk/package.nix
+diff --git a/pkgs/by-name/ts/ts3-crosstalk/package.nix b/pkgs/by-name/ts/ts3-crosstalk/package.nix
 new file mode 100644
-index 000000000000..232e74fd7c4c
+index 000000000000..a8d78de162b8
 --- /dev/null
-+++ b/pkgs/by-name/te/teamspeak-pluginsdk/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  teamspeak_client,
-+
-+  version ? "26",
-+  hash ? "sha256-oXyOqje4x79ymkG3YoS4zb25R2+HaYiUDwpZnUErag4=",
++++ b/pkgs/by-name/ts/ts3-crosstalk/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, gcc13Stdenv
++, fetchFromGitHub
++, cmake
++, qt5
 +}:
 +
-+let
-+  pname = "ts3client-pluginsdk";
-+in
-+
-+stdenv.mkDerivation {
-+  inherit pname version;
++# Barely compiles with GCC 13; might compile with newer ones with a little effort.
++gcc13Stdenv.mkDerivation {
++  pname = "ts3-crosstalk";
++  version = "1.6.3.111601-unstable-2024-04-22";
 +
 +  src = fetchFromGitHub {
-+    owner = "teamspeak";
-+    repo = pname;
-+    rev = version;
-+    inherit hash;
++    # Upstream is unresponsive, so until # https://github.com/thorwe/CrossTalk/pull/60
++    # is merged, point at my(@Atemu) fork
++    owner = "Atemu";
++    repo = "CrossTalk";
++    rev = "75b9194d2ad19b7bc38a61562db0fa9d9fc0f011";
++    hash = "sha256-PVOsyeaG2FCp5DbgK+LOuPSeMwDdnXYSegJR4/tE+IA=";
++    fetchSubmodules = true;
 +  };
 +
-+  outputs = [ "dev" "ts3_plugin" "out" ];
++  outputs = [ "ts3_plugin" "out" ];
++
++  env.NIX_CFLAGS_COMPILE = "-fpermissive";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [ qt5.qtbase ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $dev $out
-+    cp -a $src/include/ $dev/include/
++    echo "Use `teamspeak_client.override { ts3Plugins = [ pkgs.ts3-crosstalk ]; }`" > $out
 +
-+    # This is a test plugin built to verify that the SDK works
-+    install ts3_plugin.so -Dt $test_plugin/
++    install libCrossTalk.so -Dt $ts3_plugin/
 +
 +    runHook postInstall
 +  '';
 +
++  dontWrapQtApps = true;
++
 +  meta = {
-+    description = "TeamSpeak 3 Client Plugin SDK and example plugin (available in the `ts3_plugin` output)";
-+    license = lib.licenses.unfree; # Copyright © TeamSpeak Systems GmbH. All rights reserved.
-+    inherit (teamspeak_client.meta) platforms; # Doesn't make sense to use anywhere else.
++    description = "A Teamspeak 3 plugin that enhances the general audio experience and provides advanced features for commanders";
++    homepage = "https://github.com/thorwe/CrossTalk";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ atemu ];
++    mainProgram = "ts3-crosstalk";
++    platforms = lib.platforms.all;
 +  };
 +}

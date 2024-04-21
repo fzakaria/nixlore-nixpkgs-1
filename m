@@ -1,15 +1,15 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "axx" <axx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.arrow-nvim: init at 2024-04-19
-Date: Sun, 21 Apr 2024 22:52:01 +0000
-Message-ID: <302077.c2068236651@nixpkgs.nixlore.dev>
-In-Reply-To: <302077@nixpkgs.nixlore.dev>
-References: <302077@nixpkgs.nixlore.dev>
+Subject: Re: sudo -i nix-channel --update nixpkgs fails at installation time
+Date: Sun, 21 Apr 2024 22:58:52 +0000
+Message-ID: <302080.c2068240700@nixpkgs.nixlore.dev>
+In-Reply-To: <302080@nixpkgs.nixlore.dev>
+References: <302080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302077#issuecomment-2068236651
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302080#issuecomment-2068240700
+X-GitHub-Login: axx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be done now hopefully!
+@abathur Thanks! The steps in the linked comment worked for me :)

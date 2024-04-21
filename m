@@ -1,73 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.identify: refactor
-Date: Sun, 21 Apr 2024 07:12:22 +0000
-Message-ID: <305681.patch.9fafd6e1df00@nixpkgs.nixlore.dev>
-In-Reply-To: <305681@nixpkgs.nixlore.dev>
-References: <305681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.2.3-unstable-2024-04-09 -> 2.2.3-unstable-2024-04-20 [enables linux 6.8]
+Date: Sun, 21 Apr 2024 07:16:51 +0000
+Message-ID: <305682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305681/commits/9fafd6e1df00faaafb18819db436a2dad412d946
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305682
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/identify/default.nix       | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Upstream now supports 6.8 in their META: https://github.com/openzfs/zfs/commit/454c0b0e46eca93a9d6af262c41b56987b15928e
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 6d39e8248e7e..e6e8f306bf0d 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildPythonPackage
--, editdistance-s
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, ukkonen
-+{
-+  lib,
-+  buildPythonPackage,
-+  editdistance-s,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  ukkonen,
- }:
- 
- buildPythonPackage rec {
-@@ -22,25 +23,21 @@ buildPythonPackage rec {
-     hash = "sha256-CO+qP0FIUdPFXy6/7FgrKZbUp48XbgqqGV2GAX9ogMY=";
-   };
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  nativeCheckInputs = [
-+  dependencies = [
-     editdistance-s
-     pytestCheckHook
-     ukkonen
-   ];
- 
--  pythonImportsCheck = [
--    "identify"
--  ];
-+  pythonImportsCheck = [ "identify" ];
- 
-   meta = with lib; {
-     description = "File identification library for Python";
--    mainProgram = "identify-cli";
-     homepage = "https://github.com/chriskuehl/identify";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "identify-cli";
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305682
+base-commit: 29e4c2ef170e66021e31b3612cc4516c1abf940a

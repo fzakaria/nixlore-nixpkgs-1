@@ -1,49 +1,130 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.spacy-models: rename from spacy_models
-Date: Sun, 21 Apr 2024 13:26:24 +0000
-Message-ID: <305740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.spacy-models: rename from spacy_models
+Date: Sun, 21 Apr 2024 13:26:25 +0000
+Message-ID: <305740.patch.8bb35a61f2b6@nixpkgs.nixlore.dev>
+In-Reply-To: <305740@nixpkgs.nixlore.dev>
+References: <305740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305740/commits/8bb35a61f2b6a3fab8c61e72fb2d411da2e06b13
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/snorkel/default.nix           | 4 ++--
+ .../spacy-transformers/annotation-test/default.nix            | 4 ++--
+ .../python-modules/spacy/annotation-test/default.nix          | 4 ++--
+ pkgs/development/python-modules/spacy/default.nix             | 2 +-
+ pkgs/top-level/python-aliases.nix                             | 1 +
+ pkgs/top-level/python-packages.nix                            | 4 ++--
+ 6 files changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305740
-base-commit: f264532751eb5058552f6a7091a25875a8c66676
+diff --git a/pkgs/development/python-modules/snorkel/default.nix b/pkgs/development/python-modules/snorkel/default.nix
+index 8da4fd87d736..04e605d14554 100644
+--- a/pkgs/development/python-modules/snorkel/default.nix
++++ b/pkgs/development/python-modules/snorkel/default.nix
+@@ -16,7 +16,7 @@
+ , pyspark
+ , dill
+ , dask
+-, spacy_models
++, spacy-models
+ }:
+ let
+   pname = "snorkel";
+@@ -56,7 +56,7 @@ buildPythonPackage {
+     pyspark
+     dill
+     dask
+-    spacy_models.en_core_web_sm
++    spacy-models.en_core_web_sm
+   ] ++ dask.optional-dependencies.distributed;
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/spacy-transformers/annotation-test/default.nix b/pkgs/development/python-modules/spacy-transformers/annotation-test/default.nix
+index c9e1f3400f3a..f2b4bfb3a068 100644
+--- a/pkgs/development/python-modules/spacy-transformers/annotation-test/default.nix
++++ b/pkgs/development/python-modules/spacy-transformers/annotation-test/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pytest, spacy_models }:
++{ stdenv, pytest, spacy-models }:
+ 
+ stdenv.mkDerivation {
+   name = "spacy-transformers-annotation-test";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   dontBuild = true;
+   doCheck = true;
+ 
+-  nativeCheckInputs = [ pytest spacy_models.en_core_web_trf ];
++  nativeCheckInputs = [ pytest spacy-models.en_core_web_trf ];
+ 
+   checkPhase = ''
+     pytest annotate.py
+diff --git a/pkgs/development/python-modules/spacy/annotation-test/default.nix b/pkgs/development/python-modules/spacy/annotation-test/default.nix
+index c7d5efe86641..91ab0f33acaa 100644
+--- a/pkgs/development/python-modules/spacy/annotation-test/default.nix
++++ b/pkgs/development/python-modules/spacy/annotation-test/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pytest, spacy_models }:
++{ stdenv, pytest, spacy-models }:
+ 
+ stdenv.mkDerivation {
+   name = "spacy-annotation-test";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   dontBuild = true;
+   doCheck = true;
+ 
+-  nativeCheckInputs = [ pytest spacy_models.en_core_web_sm ];
++  nativeCheckInputs = [ pytest spacy-models.en_core_web_sm ];
+ 
+   checkPhase = ''
+     pytest annotate.py
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index fa1c101ecb38..8e2bd3cb4870 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -123,7 +123,7 @@ buildPythonPackage rec {
+       nix-update python3Packages.spacy
+ 
+       # update spacy models as well
+-      echo | nix-shell maintainers/scripts/update.nix --argstr package python3Packages.spacy_models.en_core_web_sm
++      echo | nix-shell maintainers/scripts/update.nix --argstr package python3Packages.spacy-models.en_core_web_sm
+     '';
+     tests.annotation = callPackage ./annotation-test { };
+   };
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4a4a5addeac0..1667222413a5 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -476,6 +476,7 @@ mapAliases ({
+   smpp_pdu = smpp-pdu; # added 2024-03-05
+   somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
+   sorl_thumbnail = sorl-thumbnail; # added 2023-11-12
++  spacy_models = spacy-models; # added 2024-04-21
+   SPARQLWrapper = sparqlwrapper;
+   spark_parser = spark-parser; # added 2024-01-07
+   sphinx-jquery = sphinxcontrib-jquery; # added 2023-02-24
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ccfa2087a5f..e292c7a767d4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14086,7 +14086,7 @@ self: super: with self; {
+ 
+   spacy-lookups-data = callPackage ../development/python-modules/spacy/lookups-data.nix { };
+ 
+-  spacy_models = callPackage ../development/python-modules/spacy/models.nix {
++  spacy-models = callPackage ../development/python-modules/spacy/models.nix {
+       inherit (pkgs) jq;
+   };
+ 
+@@ -14913,7 +14913,7 @@ self: super: with self; {
+   textacy = callPackage ../development/python-modules/textacy { };
+ 
+   textnets = callPackage ../development/python-modules/textnets {
+-    en_core_web_sm = spacy_models.en_core_web_sm;
++    en_core_web_sm = spacy-models.en_core_web_sm;
+   };
+ 
+   texttable = callPackage ../development/python-modules/texttable { };

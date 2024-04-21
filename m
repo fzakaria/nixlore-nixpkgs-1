@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: remove
-Date: Sun, 21 Apr 2024 16:42:20 +0000
-Message-ID: <305268.r2013478677@nixpkgs.nixlore.dev>
-In-Reply-To: <305268@nixpkgs.nixlore.dev>
-References: <305268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storm: 2.4.0 -> 2.6.2
+Date: Sun, 21 Apr 2024 16:51:43 +0000
+Message-ID: <305407.r2013480254@nixpkgs.nixlore.dev>
+In-Reply-To: <305407@nixpkgs.nixlore.dev>
+References: <305407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268#pullrequestreview-2013478677
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305407#pullrequestreview-2013480254
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also remove this:
+Approved.
 
-```
-./pkgs/test/config.nix:              tempAllow pkgs.authy "2.1.0" [ "electron-9.4.4" ];
-```
+LGTM, `nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass on both.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

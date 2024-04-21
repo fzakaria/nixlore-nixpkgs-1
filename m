@@ -1,41 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.aranet4: 2.2.3 -> 2.3.3
-Date: Sun, 21 Apr 2024 10:27:44 +0000
-Message-ID: <305711.patch.de8da1b57b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.bellows: fix build
+Date: Sun, 21 Apr 2024 10:27:45 +0000
+Message-ID: <305711.patch.3d9dab80e1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <305711@nixpkgs.nixlore.dev>
 References: <305711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305711/commits/de8da1b57b77d1a66881f7f38ece7cad992aa21a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305711/commits/3d9dab80e1b0f143a762cf090d8f5029c346edeb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Anrijs/Aranet4-Python/compare/refs/tags/v2.2.3...v2.3.3
 ---
- pkgs/development/python-modules/aranet4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bellows/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aranet4/default.nix b/pkgs/development/python-modules/aranet4/default.nix
-index 338e53fcb788..d6fda0fb4fc2 100644
---- a/pkgs/development/python-modules/aranet4/default.nix
-+++ b/pkgs/development/python-modules/aranet4/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aranet4";
--  version = "2.2.3";
-+  version = "2.3.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Anrijs";
-     repo = "Aranet4-Python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Jd7yuddxwRrO7XFQsVGy5vRQxwIUZdwFSjiZZHdkE3g=";
-+    hash = "sha256-j53d2Ki9xVWGHWkAu1wkjYE56Xq7kfMmqQrQiKrBg2I=";
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 8c1502a8e1c5..38c938bb7424 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -4,6 +4,7 @@
+ , click
+ , click-log
+ , fetchFromGitHub
++, fetchpatch2
+ , pure-pcapy3
+ , pyserial-asyncio
+ , pytest-asyncio
+@@ -29,6 +30,13 @@ buildPythonPackage rec {
+     hash = "sha256-oxPzjDb+FdHeHsgeGKH3SVvKb0vCB9dIhT7lGzhDcBw=";
    };
  
-   nativeBuildInputs = [
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/zigpy/bellows/commit/7833647083f27f55b7ad345f4aaa7dffaa369abc.patch";
++      hash = "sha256-v+BOPqikWoyNtZ1qRWe3RwraG6nQnfZqoV6yj9PpGX8=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail '"setuptools-git-versioning<2"' "" \

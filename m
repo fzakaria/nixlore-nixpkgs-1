@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] afl: remove
-Date: Sun, 21 Apr 2024 17:09:44 +0000
-Message-ID: <305782.rc1573858214@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 17:11:03 +0000
+Message-ID: <305782.rc1573858510@nixpkgs.nixlore.dev>
 In-Reply-To: <305782.rc1573857976@nixpkgs.nixlore.dev>
 References: <305782@nixpkgs.nixlore.dev> <305782.rc1573857976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305782#discussion_r1573858214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305782#discussion_r1573858510
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
 > +  afl = throw "aether has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
 
-Whoops i copied the message template :eyes: !
+done

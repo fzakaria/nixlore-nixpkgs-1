@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sphinx-codeautolink: 0.15.0 -> 0.15.1
-Date: Sun, 21 Apr 2024 05:39:25 +0000
-Message-ID: <305676.patch.6862a4ba1a60@nixpkgs.nixlore.dev>
-In-Reply-To: <305676@nixpkgs.nixlore.dev>
-References: <305676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayosd: unstable-2023-09-26 -> 0-unstable-2024-04-15
+Date: Sun, 21 Apr 2024 06:11:28 +0000
+Message-ID: <305672.c2067920781@nixpkgs.nixlore.dev>
+In-Reply-To: <305672@nixpkgs.nixlore.dev>
+References: <305672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305676/commits/6862a4ba1a605d93761201019c7855c1c8bd5b00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305672#issuecomment-2067920781
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-codeautolink/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sphinx-codeautolink/default.nix b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-index e7defb682db3..6b024d4fd83b 100644
---- a/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-+++ b/pkgs/development/python-modules/sphinx-codeautolink/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-codeautolink";
--  version = "0.15.0";
-+  version = "0.15.1";
-   format = "pyproject";
- 
-   outputs = [ "out" "doc" ];
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "felix-hilden";
-     repo = "sphinx-codeautolink";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-iXUdOwyTRViDTDRPCcteiJ2Rcdbpiol7JPEzqbUwIPc=";
-+    hash = "sha256-BnGcLAM/KK8Ub+GmRY1oatUCyP4hvY2O1WTjLHBebpw=";
-   };
- 
-   nativeBuildInputs = [
+Maybe also patch brightnessctl path? https://github.com/ErikReider/SwayOSD/blob/11271760052c4a4a4057f2d287944d74e8fbdb58/src/brightness_backend/brightnessctl.rs#L63

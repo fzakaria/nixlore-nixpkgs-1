@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sun, 21 Apr 2024 06:58:06 +0000
-Message-ID: <294504.rc1573643256@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 06:59:42 +0000
+Message-ID: <294504.rc1573643578@nixpkgs.nixlore.dev>
 In-Reply-To: <294504.rc1573339414@nixpkgs.nixlore.dev>
 References: <294504@nixpkgs.nixlore.dev> <294504.rc1573339414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1573643256
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1573643578
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,24 @@ Content-Transfer-Encoding: 8bit
 > -  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ buildPackages.postgresql ];
 > +  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ buildPackages.libpq ];
 
-> Alternatively just `libpq = postgresql_latest.override { systemdSupport = false; # ... and other unnecessary stuff for libpq }` and remove/rearrange the outputs a bit.
+For example something like this:
+```nix
+libpq = (postgresql_latest.override { systemdSupport = false; }).overrideAttrs (prev: {
+  meta = prev.meta // { outputsToInstall = [ "lib" ]; };
+});
+```
 
-Hm, I don't think we need to build postgresql twice. I think this was discussed in one of the related issues already.
+This way the default output only includes `lib`:
+```
+nix build -f . pkgsCross.aarch64-multiplatform.libpq -L --print-out-paths
+/nix/store/gj14qvx3194csxg3bcdc4bmsdrl6kqzn-postgresql-aarch64-unknown-linux-gnu-16.2-lib
+```
 
-> I'd like `libpq` to just cross-compile and afaik stuff like systemd doesn't like to be cross-compiled. I'll test this as soon as I bootstrap the cross compiler.
+Unless it's included as an build input, in which case `dev` is still available and included.
 
-Absolutely, my goal is to cross-compile, especially pkgsStatic, too. But I don't think we need a different build for the regular case for that - we just need the proper defaults, e.g. for systemd.
+
+Though, it still defaults to `out` when converting it into a string, so maybe this needs more work:
+```
+$ nix eval -f . pkgsCross.aarch64-multiplatform.libpq.outPath
+"/nix/store/2yg77kp2dmi5vfsrcs8rqyjzqrhc692h-postgresql-aarch64-unknown-linux-gnu-16.2"
+```

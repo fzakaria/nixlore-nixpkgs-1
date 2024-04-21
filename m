@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix missing dependencies in __sandboxProfile and __impureHostDeps
-Date: Sat, 20 Apr 2024 22:33:08 +0000
-Message-ID: <291456.r2013185562@nixpkgs.nixlore.dev>
-In-Reply-To: <291456@nixpkgs.nixlore.dev>
-References: <291456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [23.11] Bambu Studio backport
+Date: Sun, 21 Apr 2024 16:28:52 +0000
+Message-ID: <291203.c2068126123@nixpkgs.nixlore.dev>
+In-Reply-To: <291203@nixpkgs.nixlore.dev>
+References: <291203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291456#pullrequestreview-2013185562
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291203#issuecomment-2068126123
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+When will this be merged?

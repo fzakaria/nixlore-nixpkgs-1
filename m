@@ -1,17 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minigalaxy: 1.2.2 -> 1.3.0
-Date: Sun, 21 Apr 2024 00:23:15 +0000
-Message-ID: <294275.c2067824149@nixpkgs.nixlore.dev>
-In-Reply-To: <294275@nixpkgs.nixlore.dev>
-References: <294275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Sun, 21 Apr 2024 06:52:06 +0000
+Message-ID: <294504.rc1573641638@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1573435980@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1573435980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294275#issuecomment-2067824149
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1573641638
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 1.2.2 works and after logging in in version 1.2.2, 1.2.6 works as well, but the login window doesn't work in 1.2.6 and before logging in, the main window is just black (black due to my gtk theming probably).
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -54,10 +61,19 @@ let
+> [...]
+> +    outputs = [ "out" "dev" "doc" "lib" "man" ];
+> +    outputChecks.out = {
+> +      disallowedReferences = [ "dev" "doc" "man" ];
+> +      disallowedRequisites = [ stdenv'.cc llvmPackages.llvm.out llvmPackages.llvm.dev ];
+> +    };
+> +    outputChecks.lib = {
+> +      disallowedReferences = [ "out" "dev" "doc" "man" ];
+> +      disallowedRequisites = [ stdenv'.cc llvmPackages.llvm.out llvmPackages.llvm.dev ];
 
-so tldr only login does not work in 1.2.6
+Fixed!

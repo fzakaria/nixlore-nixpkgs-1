@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: apply `documentation.nixos.options.warningsAreErrors` to nix eval as well
-Date: Sun, 21 Apr 2024 15:22:17 +0000
-Message-ID: <305767.c2068082820@nixpkgs.nixlore.dev>
-In-Reply-To: <305767@nixpkgs.nixlore.dev>
-References: <305767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ssh: expose UsePAM and PrintMotd as options
+Date: Sun, 21 Apr 2024 15:23:11 +0000
+Message-ID: <305742.rc1573818060@nixpkgs.nixlore.dev>
+In-Reply-To: <305742.patch.2e51a2fd0397@nixpkgs.nixlore.dev>
+References: <305742@nixpkgs.nixlore.dev> <305742.patch.2e51a2fd0397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305767#issuecomment-2068082820
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742#discussion_r1573818060
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed run (_before_ #305379 had been merged): https://github.com/NixOS/nixpkgs/actions/runs/8773652026/job/24073977735?pr=305767
+> diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+> @@ -209,5 +226,15 @@ in {
+> [...]
+> +
+> +    with subtest("no-pam"):
+> +        client.succeed(
+> +            "cat ${snakeOilPrivateKey} > privkey.snakeoil"
+> +        )
+> +        client.succeed("chmod 600 privkey.snakeoil")
+> +        client.succeed(
+> +            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil server true",
 
-Successful run (_after_ #305379 had been merged): https://github.com/NixOS/nixpkgs/actions/runs/8773652026/job/24074013266?pr=305767
+Oops, I just realised that despite me intending for this test to test the `server_nopam` machine, it instead tests the `server` machine. I'll fix that.

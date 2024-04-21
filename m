@@ -1,82 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "schra" <schra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.nextdns: format with nixfmt
-Date: Sun, 21 Apr 2024 09:38:31 +0000
-Message-ID: <305700.patch.7377ee13d05b@nixpkgs.nixlore.dev>
-In-Reply-To: <305700@nixpkgs.nixlore.dev>
-References: <305700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digital-ocean: revert "make it easier to use disko"
+Date: Sun, 21 Apr 2024 09:39:26 +0000
+Message-ID: <305637.rc1573689688@nixpkgs.nixlore.dev>
+In-Reply-To: <305637.rc1573442347@nixpkgs.nixlore.dev>
+References: <305637@nixpkgs.nixlore.dev> <305637.rc1573442347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305700/commits/7377ee13d05b251adf1ebe21ae855f9e3006e813
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305637#discussion_r1573689688
+X-GitHub-Login: schra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nextdns/default.nix        | 35 +++++++++----------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+> diff --git a/nixos/modules/virtualisation/digital-ocean-config.nix b/nixos/modules/virtualisation/digital-ocean-config.nix
+> @@ -41,7 +41,7 @@ with lib;
+>          kernelParams = [ "console=ttyS0" "panic=1" "boot.panic_on_fail" ];
+>          initrd.kernelModules = [ "virtio_scsi" ];
+>          kernelModules = [ "virtio_pci" "virtio_net" ];
+> -        loader.grub.devices = lib.mkDefault ["/dev/vda"];
+> +        loader.grub.devices = ["/dev/vda"];
 
-diff --git a/pkgs/development/python-modules/nextdns/default.nix b/pkgs/development/python-modules/nextdns/default.nix
-index caa98835c81f..9b84c400e529 100644
---- a/pkgs/development/python-modules/nextdns/default.nix
-+++ b/pkgs/development/python-modules/nextdns/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, aiohttp
--, aioresponses
--, buildPythonPackage
--, fetchFromGitHub
--, orjson
--, pytest-asyncio
--, pytest-error-for-skips
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, syrupy
-+{
-+  lib,
-+  aiohttp,
-+  aioresponses,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  orjson,
-+  pytest-asyncio,
-+  pytest-error-for-skips,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  syrupy,
- }:
- 
- buildPythonPackage rec {
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-   version = "3.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-@@ -26,9 +27,7 @@ buildPythonPackage rec {
-     hash = "sha256-ka/VT7c72la4z/BVAWnV06MxVmu52ZcJ4GsEeP7vbKA=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiohttp
-@@ -43,9 +42,7 @@ buildPythonPackage rec {
-     syrupy
-   ];
- 
--  pythonImportsCheck = [
--    "nextdns"
--  ];
-+  pythonImportsCheck = [ "nextdns" ];
- 
-   meta = with lib; {
-     description = "Module for the NextDNS API";
+Okay updated the PR to only update the one affected line.
+
+> The issue is this line overriding our current default: 
+
+Do you think it makes sense to reverse the mkDefault change instead of cleanly fixing it in grub.nix?

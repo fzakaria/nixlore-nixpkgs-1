@@ -1,17 +1,17 @@
-From: "9glenda" <9glenda@users.noreply.github.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
-Date: Sun, 21 Apr 2024 17:16:27 +0000
-Message-ID: <305525.c2068139087@nixpkgs.nixlore.dev>
-In-Reply-To: <305525@nixpkgs.nixlore.dev>
-References: <305525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolate: Add additional outputs included in v2
+Date: Sun, 21 Apr 2024 17:32:56 +0000
+Message-ID: <305321.c2068143224@nixpkgs.nixlore.dev>
+In-Reply-To: <305321@nixpkgs.nixlore.dev>
+References: <305321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#issuecomment-2068139087
-X-GitHub-Login: 9glenda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305321#issuecomment-2068143224
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Despite disabling accelerate via meson flags, it still seems to look for it on darwin, per the CI, hence the darwin build failures
+Currently, this program isn't even usable, because `/usr/local/etc/isolate` doesn't exist. (I suspect it may have become non-working at some point.)
 
-Oh, sorry my bad I forgot to add the required extra options for Darwin. I'll add them.
+I think I might need to write a proper NixOS module for it.

@@ -1,19 +1,21 @@
-From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] protonvpn-gui: 4.1.10 -> 4.3.0
-Date: Sun, 21 Apr 2024 06:48:53 +0000
-Message-ID: <302011.r2013333704@nixpkgs.nixlore.dev>
-In-Reply-To: <302011@nixpkgs.nixlore.dev>
-References: <302011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: add codemirror.dlang.org to the list of dub mirrors
+Date: Sun, 21 Apr 2024 08:48:33 +0000
+Message-ID: <301963.c2067964365@nixpkgs.nixlore.dev>
+In-Reply-To: <301963@nixpkgs.nixlore.dev>
+References: <301963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302011#pullrequestreview-2013333704
-X-GitHub-Login: Andreas02-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301963#issuecomment-2067964365
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Great to have mirrors to keep things building during downtime!
 
-Tested to work with NetworkManager 1.46.0, which will be included in Gnome 46.
+Maybe I'm being a little bit paranoid here, but is it documented anywhere (in docs or official tools) that https://codemirror.dlang.org/packages/ is an authorized mirror of https://code.dlang.org/ ?
 
-Reviewed-by: Andreas02-dev <Andreas02-dev@users.noreply.github.com>
+It being a subdomain of `dlang.org` isn't sufficient to demonstrate that it's an official mirror. Trust sometimes isn't meant to propagate to subdomains, depending on context.
+
+Ideally it'd be documented on https://dub.pm/dub-reference/suppliers/ .

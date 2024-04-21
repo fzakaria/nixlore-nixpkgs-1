@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erooke" <erooke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libucl: 0.9.1 -> 0.9.2
-Date: Sun, 21 Apr 2024 01:15:42 +0000
-Message-ID: <305656.patch.13876bd27ad6@nixpkgs.nixlore.dev>
-In-Reply-To: <305656@nixpkgs.nixlore.dev>
-References: <305656@nixpkgs.nixlore.dev>
+Subject: Re: nixos/bookstack: conflicting types for appKeyFile
+Date: Sun, 21 Apr 2024 01:21:33 +0000
+Message-ID: <305566.c2067834328@nixpkgs.nixlore.dev>
+In-Reply-To: <305566@nixpkgs.nixlore.dev>
+References: <305566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305656/commits/13876bd27ad6c54910181fc7a611a11e622bb2f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305566#issuecomment-2067834328
+X-GitHub-Login: erooke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libucl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You can't use a string, it complains that it has to be a path.
 
-diff --git a/pkgs/development/libraries/libucl/default.nix b/pkgs/development/libraries/libucl/default.nix
-index 77f8f6bfb920..6275a85e6ee2 100644
---- a/pkgs/development/libraries/libucl/default.nix
-+++ b/pkgs/development/libraries/libucl/default.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libucl";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "vstakhov";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-udgsgo6bT7WnUYnAzqHxOtdDg6av3XplptS8H5ukxjo=";
-+    sha256 = "sha256-esNEVBa660rl3Oo2SLaLrFThFkjbqtZ1r0tjMq3h6cM=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+Apr 20, 2024 6:47:44 PM éclairevoyant ***@***.***>:
+
+> 
+> you shouldn't be using a path here, use a string instead
+> 
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/issues/305566#issuecomment-2067816137], or unsubscribe[https://github.com/notifications/unsubscribe-auth/ALEG4APREVH2X2RGEVYZG4TY6L5BNAVCNFSM6AAAAABGQRWXVWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDANRXHAYTMMJTG4].
+> You are receiving this because you authored the thread.
+> [Tracking image][https://github.com/notifications/beacon/ALEG4AI7LLC7ZW4JSL7WHO3Y6L5BNA5CNFSM6AAAAABGQRWXVWWGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTT3IBPMS.gif]
+>

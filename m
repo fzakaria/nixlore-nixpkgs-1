@@ -1,17 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeShellWrapper cannot be used with buildEnv when cross-compiling
-Date: Sun, 21 Apr 2024 15:38:03 +0000
-Message-ID: <305668.c2068088018@nixpkgs.nixlore.dev>
-In-Reply-To: <305668@nixpkgs.nixlore.dev>
-References: <305668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot: 1.172.758 -> 1.180.827
+Date: Sun, 21 Apr 2024 15:38:09 +0000
+Message-ID: <305633.rc1573829233@nixpkgs.nixlore.dev>
+In-Reply-To: <305633.patch.f150dbaf814f@nixpkgs.nixlore.dev>
+References: <305633@nixpkgs.nixlore.dev> <305633.patch.f150dbaf814f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305668#issuecomment-2068088018
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305633#discussion_r1573829233
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to use `buildEnv` and `makeShellWrapper`from `callPackage`
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1773,8 +1773,8 @@ let
+>          mktplcRef = {
+>            publisher = "github";
+>            name = "copilot-chat";
+> -          version = "0.13.2024022301"; # compatible with vscode >= 1.87
+> -          hash = "sha256-WdojLEdrg6iqTH/cNPEWb6VEfk+gIHh2M5GHrAURjy8=";
+> +          version = "0.14.2024032901";  # copatible with vscode 1.88.1
 
-I assume you meant "from `buildPackages`"? (since `nativeBuildInputs` is what would otherwise be called `depsBuildHost`)
+```suggestion
+          version = "0.14.2024032901";  # compatible with vscode 1.88.1
+```

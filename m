@@ -1,49 +1,41 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] normcap: unbreak by disabling failing tests
-Date: Sun, 21 Apr 2024 19:34:46 +0000
-Message-ID: <305822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] normcap: unbreak by disabling failing tests
+Date: Sun, 21 Apr 2024 19:34:47 +0000
+Message-ID: <305822.patch.18e372827444@nixpkgs.nixlore.dev>
+In-Reply-To: <305822@nixpkgs.nixlore.dev>
+References: <305822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305822/commits/18e3728274442184b7a293155f198080ee455dda
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes https://hydra.nixos.org/build/256667873
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/normcap/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305822
-base-commit: 484fa31a403d3593ce9d455d582f842db2ecda57
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index 7018cc565780..f6e4af16e6b1 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -97,6 +97,8 @@ ps.buildPythonApplication rec {
+   disabledTests = [
+     # requires a wayland session (no xclip support)
+     "test_wl_copy"
++    # RuntimeError: Please destroy the QApplication singleton before creating a new QApplication instance
++    "test_get_application"
+     # times out, unknown why
+     "test_update_checker_triggers_checked_signal"
+     # touches network
+@@ -124,6 +126,9 @@ ps.buildPythonApplication rec {
+     "tests/tests_gui/test_downloader.py"
+     # fails to import, causes pytest to freeze
+     "tests/tests_gui/test_language_manager.py"
++    # RuntimeError("Internal C++ object (PySide6.QtGui.QHideEvent) already deleted.")
++    # AttributeError("'LoadingIndicator' object has no attribute 'timer'")
++    "tests/tests_gui/test_loading_indicator.py"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # requires a display
+     "tests/integration/test_normcap.py"

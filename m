@@ -1,131 +1,49 @@
-From: "jonboh" <jon.bosque.hernando@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solidpython2: init at 2.1.0
-Date: Sun, 21 Apr 2024 14:11:48 +0000
-Message-ID: <305753.patch.9d942c5b6c92@nixpkgs.nixlore.dev>
-In-Reply-To: <305753@nixpkgs.nixlore.dev>
-References: <305753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimix-gtk-themes: 2023-09-09 -> 2024-04-20
+Date: Sun, 21 Apr 2024 14:14:10 +0000
+Message-ID: <305754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305753/commits/9d942c5b6c92047da5c76525a16d8a3f7cf50b1b
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305754
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/solidpython2/default.nix   | 49 +++++++++++++++++++
- .../solidpython2/difftool_tests.patch         | 35 +++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/solidpython2/default.nix
- create mode 100644 pkgs/development/python-modules/solidpython2/difftool_tests.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/solidpython2/default.nix b/pkgs/development/python-modules/solidpython2/default.nix
-new file mode 100644
-index 000000000000..54dd8e2c2004
---- /dev/null
-+++ b/pkgs/development/python-modules/solidpython2/default.nix
-@@ -0,0 +1,49 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, ply
-+, setuptools
-+, poetry-core
-+, withOpenSCAD ? false
-+, openscad
-+}:
-+buildPythonPackage rec {
-+  pname = "solidpython2";
-+  version = "2.1.0";
-+  pyproject = true;
-+  src = fetchFromGitHub {
-+    owner = "jeff-dh";
-+    repo = "SolidPython";
-+    rev = "v${version}";
-+    hash = "sha256-Tq3hrsC2MmueCqChk6mY/u/pCjF/pFuU2o3K+qw7ImY=";
-+  };
-+
-+  # NOTE: this patch makes tests runnable outside the source-tree
-+  # - it uses diff instead of git-diff
-+  # - modifies the tests output to resemble the paths resulting from running inside the source-tree
-+  # - drop the openscad image geneneration tests, these don't work on the nix sandbox due to the need for xserver
-+  patches = [ ./difftool_tests.patch ];
-+
-+  propagatedBuildInputs = lib.optionals withOpenSCAD [openscad];
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+  dependencies = [
-+    ply
-+    setuptools
-+  ];
-+  pythonImportsCheck = [ "solid2" ];
-+  checkPhase = ''
-+    runHook preCheck
-+    python $TMPDIR/source/tests/run_tests.py
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/jeff-dh/SolidPython";
-+    description = "A python frontend for solid modelling that compiles to OpenSCAD";
-+    license = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ jonboh ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/solidpython2/difftool_tests.patch b/pkgs/development/python-modules/solidpython2/difftool_tests.patch
-new file mode 100644
-index 000000000000..a5c950a9fc03
---- /dev/null
-+++ b/pkgs/development/python-modules/solidpython2/difftool_tests.patch
-@@ -0,0 +1,35 @@
-+diff --git a/tests/examples_test.py b/tests/examples_test.py
-+index 77204fd..9784389 100644
-+--- a/tests/examples_test.py
-++++ b/tests/examples_test.py
-+@@ -48,14 +48,19 @@ class ExamplesTest(unittest.TestCase):
-+             subprocess.check_call(["python3", f.as_posix()])
-+             # copy generated scad file to examples_scad/
-+             copyWithRelativeIncludes(f.with_suffix(".scad"), test_scad_file)
-+-            # call git diff test/examples_scad/{f}.scad
-+-            diff = subprocess.check_output(["git", "diff",
-+-                                            test_scad_file.as_posix()])
-+-            # make sure there's no diff
-+-            self.assertEqual(diff.decode(), "")
-+-            # render with openscad
-+-            subprocess.check_call([get_openscad_executable(), "-o",
-+-                                   test_scad_file.with_suffix(".png"),
-+-                                   "--preview", "-",
-+-                                   test_scad_file],
-+-                                   stderr=subprocess.DEVNULL)
-++            subprocess.check_call(
-++                [
-++                    "sed",
-++                    "-i",
-++                    f"s#^include <.*/solid2#include <../../solid2#g",
-++                    test_scad_file.as_posix(),
-++                ]
-++            )
-++            nixsrc = os.getenv("src")
-++            subprocess.check_call(
-++                [
-++                    "diff",
-++                    f"{nixsrc}/tests/examples_scad/{f.with_suffix('.scad').name}",
-++                    test_scad_file.as_posix(),
-++                ]
-++            )
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05c01a7cf9ed..e1fe4cf20c79 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14046,6 +14046,8 @@ self: super: with self; {
- 
-   solc-select = callPackage ../development/python-modules/solc-select { };
- 
-+  solidpython2 = callPackage ../development/python-modules/solidpython2 { };
-+
-   solo-python = disabledIf (!pythonAtLeast "3.6") (callPackage ../development/python-modules/solo-python { });
- 
-   somajo = callPackage ../development/python-modules/somajo { };
+Update to version [2024-04-20](https://github.com/vinceliuice/vimix-gtk-themes/releases/tag/2024-04-20)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305754
+base-commit: 8b93a430dc64f79d799159ba22b76774b4cd1979

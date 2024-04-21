@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrr: 0.8.0 -> 0.9.0
-Date: Sun, 21 Apr 2024 13:28:28 +0000
-Message-ID: <305210.merged.1713706108@nixpkgs.nixlore.dev>
-In-Reply-To: <305210@nixpkgs.nixlore.dev>
-References: <305210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
+Date: Sun, 21 Apr 2024 13:34:17 +0000
+Message-ID: <305525.c2068045695@nixpkgs.nixlore.dev>
+In-Reply-To: <305525@nixpkgs.nixlore.dev>
+References: <305525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305210
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#issuecomment-2068045695
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8451d7f4ca93ae1740afa5d2d1cb451c6b9dbd5b.
+@eclairevoyant With chess engines, like this one, many want to use the latest git or pre-release, due to it often being stronger at chess. 
+As far as I know in the AUR it's common practice to have `-git` packages. Would this be an option for `lc0` too?

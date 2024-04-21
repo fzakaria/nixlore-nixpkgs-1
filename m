@@ -1,30 +1,15 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.vacuum-map-parser-base: 0.1.2 -> 0.1.3
-Date: Sun, 21 Apr 2024 18:44:06 +0000
-Message-ID: <304522.c2068162877@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 18:45:00 +0000
+Message-ID: <304522.c2068163057@nixpkgs.nixlore.dev>
 In-Reply-To: <304522@nixpkgs.nixlore.dev>
 References: <304522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304522#issuecomment-2068162877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304522#issuecomment-2068163057
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- home-assistant-component-tests.roborock
-- python311Packages.vacuum-map-parser-roborock
-- python311Packages.vacuum-map-parser-roborock.dist
-- python312Packages.vacuum-map-parser-roborock
-- python312Packages.vacuum-map-parser-roborock.dist
-
-  4 packages built:
-
-- python311Packages.vacuum-map-parser-base
-- python311Packages.vacuum-map-parser-base.dist
-- python312Packages.vacuum-map-parser-base
-- python312Packages.vacuum-map-parser-base.dist
+`vacuum-map-parser-roborock` needs a patch to unlock the pinned dependency on this package.

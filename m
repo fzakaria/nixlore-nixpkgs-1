@@ -1,65 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ondilo: format with nixfmt
-Date: Sun, 21 Apr 2024 09:50:05 +0000
-Message-ID: <305703.patch.3e81edee3c9f@nixpkgs.nixlore.dev>
-In-Reply-To: <305703@nixpkgs.nixlore.dev>
-References: <305703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.nettigo-air-monitor: 2.2.2 -> 3.0.0
+Date: Sun, 21 Apr 2024 09:51:35 +0000
+Message-ID: <305702.c2067984272@nixpkgs.nixlore.dev>
+In-Reply-To: <305702@nixpkgs.nixlore.dev>
+References: <305702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305703/commits/3e81edee3c9fa0154c59f75dbddf4f795c8f6913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305702#issuecomment-2067984272
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ondilo/default.nix         | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+Result of `nixpkgs-review pr 305702` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ondilo/default.nix b/pkgs/development/python-modules/ondilo/default.nix
-index 612d842ec0d5..ea863658e991 100644
---- a/pkgs/development/python-modules/ondilo/default.nix
-+++ b/pkgs/development/python-modules/ondilo/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, oauthlib
--, pythonOlder
--, requests
--, requests-oauthlib
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  oauthlib,
-+  pythonOlder,
-+  requests,
-+  requests-oauthlib,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -22,9 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-l9pmamJbB/FAqB49S4vQAan9Wgj3qu1J2pboQO1Hg/Q=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     oauthlib
-@@ -35,9 +34,7 @@ buildPythonPackage rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "ondilo"
--  ];
-+  pythonImportsCheck = [ "ondilo" ];
- 
-   meta = with lib; {
-     description = "Python package to access Ondilo ICO APIs";
+  5 packages built:
+
+- home-assistant-component-tests.nam
+- python311Packages.nettigo-air-monitor
+- python311Packages.nettigo-air-monitor.dist
+- python312Packages.nettigo-air-monitor
+- python312Packages.nettigo-air-monitor.dist

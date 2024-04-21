@@ -1,17 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Fri, 19 Apr 2024 09:25:01 +0000
-Message-ID: <279789.c2066183128@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: Re: `wpa_supplicant.conf` isn't being generated correctly when password contains `&`
+Date: Sun, 21 Apr 2024 14:09:16 +0000
+Message-ID: <279803.c2068058090@nixpkgs.nixlore.dev>
+In-Reply-To: <279803@nixpkgs.nixlore.dev>
+References: <279803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2066183128
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279803#issuecomment-2068058090
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the kernel has major issues loading EDID files over last few weeks, just getting worse with each update.
-
-Good catch with having no `boot.kernelParams` unless `applyWithKernelParameters` is set.
+Done in https://github.com/NixOS/nixpkgs/pull/305689. The fix should be in NixOS 24.05.

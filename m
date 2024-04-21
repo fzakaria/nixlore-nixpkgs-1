@@ -1,8 +1,8 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: vscode-with-profile
-Date: Sun, 21 Apr 2024 14:17:53 +0000
-Message-ID: <261205.closed.1713709073@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 14:18:01 +0000
+Message-ID: <261205.closed.1713709081@nixpkgs.nixlore.dev>
 In-Reply-To: <261205@nixpkgs.nixlore.dev>
 References: <261205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

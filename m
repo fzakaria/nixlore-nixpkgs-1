@@ -1,29 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teto/haskell tools nvim enable tests
-Date: Sun, 21 Apr 2024 16:26:13 +0000
-Message-ID: <302147.c2068125475@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 16:29:13 +0000
+Message-ID: <302147.c2068126213@nixpkgs.nixlore.dev>
 In-Reply-To: <302147@nixpkgs.nixlore.dev>
 References: <302147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302147#issuecomment-2068125475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302147#issuecomment-2068126213
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built:
-
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.nlua
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.nlua
-- lua53Packages.haskell-tools-nvim
-- lua53Packages.nlua
-- lua54Packages.haskell-tools-nvim
-- lua54Packages.nlua
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.nlua
-- vimPlugins.haskell-tools-nvim
+I had to enable the test only for lua5.1 else it would fail for missing dependencies. I haven't looked much into it, I suppose since lua is the interpreter, it might be looking in the wrong folders (eg with "5.1" in its paths) while the installed dependencies are named "5.3" and so on. Perfection being the enemy of good, let's improve this incrementally. Merging once darwin is confirmed to work

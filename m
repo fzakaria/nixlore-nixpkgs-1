@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages/ecm: add `python3` to `extraPropagatedBuildInputs`
-Date: Sun, 21 Apr 2024 17:43:51 +0000
-Message-ID: <305692.rc1573866347@nixpkgs.nixlore.dev>
-In-Reply-To: <305692.patch.20cd06075456@nixpkgs.nixlore.dev>
-References: <305692@nixpkgs.nixlore.dev> <305692.patch.20cd06075456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-scq30: 1.11.0 -> 1.12.0
+Date: Sun, 21 Apr 2024 17:46:10 +0000
+Message-ID: <305745.merged.1713721570@nixpkgs.nixlore.dev>
+In-Reply-To: <305745@nixpkgs.nixlore.dev>
+References: <305745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305692#discussion_r1573866347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305745
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/frameworks/extra-cmake-modules/default.nix b/pkgs/kde/frameworks/extra-cmake-modules/default.nix
-> @@ -1,8 +1,16 @@
-> [...]
->    pname = "extra-cmake-modules";
->  
-> -  outputs = ["out"];
-> +  outputs = [ "out" ];
-> +
-> +  # Packages that have an android APK (e.g. KWeather) require Python3 at build time.
-> +  # See: https://invent.kde.org/frameworks/extra-cmake-modules/-/blob/v6.1.0/modules/ECMAddAndroidApk.cmake?ref_type=tags#L57
-> +  extraPropagatedBuildInputs = [
-
-Should this be extraPropagatedNativeBuildInputs? I am not sure
+Merged into master as b93b4e9b527904aadf52dba6ca35efde2067cbd4.

@@ -1,23 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rkboot: init
-Date: Sat, 20 Apr 2024 22:12:29 +0000
-Message-ID: <303370.rc1573443611@nixpkgs.nixlore.dev>
-In-Reply-To: <303370.rc1573397606@nixpkgs.nixlore.dev>
-References: <303370@nixpkgs.nixlore.dev> <303370.rc1573397606@nixpkgs.nixlore.dev>
+Subject: Re: Pulsar : could git-remote-https be broken?
+Date: Sun, 21 Apr 2024 15:08:03 +0000
+Message-ID: <303142.c2068077968@nixpkgs.nixlore.dev>
+In-Reply-To: <303142@nixpkgs.nixlore.dev>
+References: <303142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303370#discussion_r1573443611
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303142#issuecomment-2068077968
+X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
-> @@ -31,6 +31,6 @@ stdenv.mkDerivation {
->      homepage = "https://github.com/rockchip-linux/rkbin";
->      license = licenses.unfreeRedistributable;
->      maintainers = with maintainers; [ thefossguy ];
-> -    platforms = [ "aarch64-linux" ];
-> +    platforms = lib.platforms.all;
+I've been able to reproduce the issue and find the root cause.
 
-@flokli so shall I set `platforms = box64.meta.platforms;` ?
+`git-remote-https`is a independent binary of just `git`. Looking at how to fix this proprely ~~(should not be that complicated)~~. Not sure I can easily backport it to 23.11 tho
+
+Quick update: Turns out there isn't only `git-remote-http` (which `git-remote-https`is symlinked up to) which has issue. And I can not simply symlink the whole Git package in its place, `dugit`, the library used upstream, add other file, which are not included by default in git, but are required at runtime.

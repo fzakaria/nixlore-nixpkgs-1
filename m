@@ -1,27 +1,19 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clatd: add module and test
-Date: Sun, 21 Apr 2024 21:57:04 +0000
-Message-ID: <305844.rc1573930403@nixpkgs.nixlore.dev>
-In-Reply-To: <305844.patch.16a9328410d9@nixpkgs.nixlore.dev>
-References: <305844@nixpkgs.nixlore.dev> <305844.patch.16a9328410d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] git-annex: refactor expression and move into overrides + build fix for darwin
+Date: Sun, 21 Apr 2024 21:59:15 +0000
+Message-ID: <305846.r2013529917@nixpkgs.nixlore.dev>
+In-Reply-To: <305846@nixpkgs.nixlore.dev>
+References: <305846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305844#discussion_r1573930403
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305846#pullrequestreview-2013529917
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/clatd.nix b/nixos/tests/clatd.nix
-> @@ -0,0 +1,225 @@
-> [...]
-> +          ];
-> +          routes = [
-> +            { routeConfig = { Destination = "::/0"; Gateway = "2001:db8::1"; }; }
-> +          ];
-> +        };
-> +      };
-> +
-> +      systemd.services.clatd = {
+Approved.
 
-Can we factor this out into a module? I don't think many options would be required, just an `enable` and `settings`, where `settings` can be translated to a config file for clatd using `pkgs.formats.keyValue`
+Oh, boy …
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

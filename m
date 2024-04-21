@@ -1,49 +1,166 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: fix manual build
-Date: Sun, 21 Apr 2024 21:29:16 +0000
-Message-ID: <305842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: fix manual build
+Date: Sun, 21 Apr 2024 21:29:17 +0000
+Message-ID: <305842.patch.2ee96a1738b8@nixpkgs.nixlore.dev>
+In-Reply-To: <305842@nixpkgs.nixlore.dev>
+References: <305842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305842/commits/2ee96a1738b86d59632f4fc4b52b3b764609832c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 `mdDoc` is deprecated!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/firewall-nftables.nix |  2 +-
+ nixos/modules/services/networking/inadyn.nix  | 34 +++++++++----------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305842
-base-commit: 06906a9e7ff6c652a27980204e18a59517e76fda
+diff --git a/nixos/modules/services/networking/firewall-nftables.nix b/nixos/modules/services/networking/firewall-nftables.nix
+index a05beaf42e4f..a5ee7efc3c32 100644
+--- a/nixos/modules/services/networking/firewall-nftables.nix
++++ b/nixos/modules/services/networking/firewall-nftables.nix
+@@ -50,7 +50,7 @@ in
+         type = types.lines;
+         default = "";
+         example = "fib daddr . mark . iif type local accept";
+-        description = lib.mdDoc ''
++        description = ''
+           Additional nftables rules to be appended to the rpfilter-allow
+           chain.
+ 
+diff --git a/nixos/modules/services/networking/inadyn.nix b/nixos/modules/services/networking/inadyn.nix
+index 5af1ec9c91ef..baa4302096c2 100644
+--- a/nixos/modules/services/networking/inadyn.nix
++++ b/nixos/modules/services/networking/inadyn.nix
+@@ -45,22 +45,22 @@ in
+         {
+           include = mkOption {
+             default = null;
+-            description = mdDoc "File to include additional settings for this provider from.";
++            description = "File to include additional settings for this provider from.";
+             type = nullOr path;
+           };
+           ssl = mkOption {
+             default = true;
+-            description = mdDoc "Whether to use HTTPS for this DDNS provider.";
++            description = "Whether to use HTTPS for this DDNS provider.";
+             type = bool;
+           };
+           username = mkOption {
+             default = null;
+-            description = mdDoc "Username for this DDNS provider.";
++            description = "Username for this DDNS provider.";
+             type = nullOr str;
+           };
+           password = mkOption {
+             default = null;
+-            description = mdDoc ''
++            description = ''
+               Password for this DDNS provider.
+ 
+               WARNING: This will be world-readable in the nix store.
+@@ -71,19 +71,19 @@ in
+           hostname = mkOption {
+             default = "*";
+             example = "your.cool-domain.com";
+-            description = mdDoc "Hostname alias(es).";
++            description = "Hostname alias(es).";
+             type = either str (listOf str);
+           };
+         };
+     in
+     {
+-      enable = mkEnableOption (mdDoc ''
++      enable = mkEnableOption (''
+         synchronise your machine's IP address with a dynamic DNS provider using inadyn
+       '');
+       user = mkOption {
+         default = "inadyn";
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = ''
+           User account under which inadyn runs.
+ 
+           ::: {.note}
+@@ -96,7 +96,7 @@ in
+       group = mkOption {
+         default = "inadyn";
+         type = types.str;
+-        description = lib.mdDoc ''
++        description = ''
+           Group account under which inadyn runs.
+ 
+           ::: {.note}
+@@ -108,7 +108,7 @@ in
+       };
+       interval = mkOption {
+         default = "*-*-* *:*:00";
+-        description = mdDoc ''
++        description = ''
+           How often to check the current IP.
+           Uses the format described in {manpage}`systemd.time(7)`";
+         '';
+@@ -117,7 +117,7 @@ in
+       logLevel = lib.mkOption {
+         type = lib.types.enum [ "none" "err" "warning" "info" "notice" "debug" ];
+         default = "notice";
+-        description = lib.mdDoc "Set inadyn's log level.";
++        description = "Set inadyn's log level.";
+       };
+       settings = mkOption {
+         default = { };
+@@ -128,17 +128,17 @@ in
+             allow-ipv6 = mkOption {
+               default = config.networking.enableIPv6;
+               defaultText = "`config.networking.enableIPv6`";
+-              description = mdDoc "Whether to get IPv6 addresses from interfaces.";
++              description = "Whether to get IPv6 addresses from interfaces.";
+               type = bool;
+             };
+             forced-update = mkOption {
+               default = 2592000;
+-              description = mdDoc "Duration (in seconds) after which an update is forced.";
++              description = "Duration (in seconds) after which an update is forced.";
+               type = ints.positive;
+             };
+             provider = mkOption {
+               default = { };
+-              description = mdDoc ''
++              description = ''
+                 Settings for DDNS providers built-in to inadyn.
+ 
+                 For a list of built-in providers, see `inadyn.conf (5)`.
+@@ -150,18 +150,18 @@ in
+             };
+             custom = mkOption {
+               default = { };
+-              description = mdDoc ''
++              description = ''
+                 Settings for custom DNS providers.
+               '';
+               type = attrsOf (submodule {
+                 freeformType = attrs;
+                 options = providerOptions // {
+                   ddns-server = mkOption {
+-                    description = mdDoc "DDNS server name.";
++                    description = "DDNS server name.";
+                     type = str;
+                   };
+                   ddns-path = mkOption {
+-                    description = mdDoc ''
++                    description = ''
+                       DDNS server path.
+ 
+                       See `inadnyn.conf (5)` for a list for format specifiers that can be used.
+@@ -177,7 +177,7 @@ in
+       };
+       configFile = mkOption {
+         default = null;
+-        description = mdDoc ''
++        description = ''
+           Configuration file for inadyn.
+ 
+           Setting this will override all other configuration options.

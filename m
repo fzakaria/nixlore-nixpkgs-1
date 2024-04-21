@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
-Date: Sun, 21 Apr 2024 17:10:49 +0000
-Message-ID: <305525.c2068137581@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 17:16:27 +0000
+Message-ID: <305525.c2068139087@nixpkgs.nixlore.dev>
 In-Reply-To: <305525@nixpkgs.nixlore.dev>
 References: <305525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#issuecomment-2068137581
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#issuecomment-2068139087
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite disabling accelerate via meson flags, it still seems to look for it on darwin, per the CI, hence the darwin build failures
+> Despite disabling accelerate via meson flags, it still seems to look for it on darwin, per the CI, hence the darwin build failures
+
+Oh, sorry my bad I forgot to add the required extra options for Darwin. I'll add them.

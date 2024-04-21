@@ -1,15 +1,15 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: Include the suboptions of both types for either
-Date: Fri, 29 Mar 2024 21:52:38 +0000
-Message-ID: <280989.closed.1711749158@nixpkgs.nixlore.dev>
-In-Reply-To: <280989@nixpkgs.nixlore.dev>
-References: <280989@nixpkgs.nixlore.dev>
+Subject: Re: Package request: VSCode JS Debug
+Date: Sun, 21 Apr 2024 20:16:24 +0000
+Message-ID: <281031.c2068186055@nixpkgs.nixlore.dev>
+In-Reply-To: <281031@nixpkgs.nixlore.dev>
+References: <281031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280989
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281031#issuecomment-2068186055
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I created a PR: https://github.com/NixOS/nixpkgs/pull/305824. Your :+1:'s and reviews would be appreciated.

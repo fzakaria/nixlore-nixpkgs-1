@@ -1,15 +1,19 @@
-From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gummy_0.3_=E2=86=92_0.6.0?=
-Date: Sun, 21 Apr 2024 14:40:45 +0000
-Message-ID: <305723.c2068068819@nixpkgs.nixlore.dev>
-In-Reply-To: <305723@nixpkgs.nixlore.dev>
-References: <305723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ssh: expose UsePAM and PrintMotd as options
+Date: Sun, 21 Apr 2024 14:41:34 +0000
+Message-ID: <305742.r2013453740@nixpkgs.nixlore.dev>
+In-Reply-To: <305742@nixpkgs.nixlore.dev>
+References: <305742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305723#issuecomment-2068068819
-X-GitHub-Login: nicolasdumitru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742#pullrequestreview-2013453740
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for updating it so quickly! Is there a time frame in which we can expect the pull request to be merged by someone?
+Approved.
+
+The hardcoded "yes" always stroke me as odd so good for me :)
+
+Reviewed-by: teto <teto@users.noreply.github.com>

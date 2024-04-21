@@ -1,54 +1,85 @@
 From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar: patch additionals git binary
-Date: Sun, 21 Apr 2024 20:17:56 +0000
-Message-ID: <305825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar: patch additionals git binary
+Date: Sun, 21 Apr 2024 20:17:57 +0000
+Message-ID: <305825.patch.eadd9c0a7fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <305825@nixpkgs.nixlore.dev>
+References: <305825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305825/commits/eadd9c0a7fe45a0e6b9a005a70e062a1b5a8ef0c
 X-GitHub-Login: COLAMAroro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 This is a direct fix for #303142.
 
-Pulsar comes with a npm dependency called "dugite", which comes with it's own git binaries.
-The actual "git" binary itself was patched, but not other dependency binaries such as "git-fetch-http". This commit just blanket fixes every other secondary binary.
+Pulsar comes with a npm dependency called "dugite", which comes with it's own git binaries
+The actual "git" binary itself was patched, but not other dependency binaries such as "git-fetch-http".
+This commit just blanket fixes every other secondary binary.
 Additionally, this patches are now also included on aarch64
 
 Also, considering this package has now another maintainer, I wish to withdraw myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/pulsar/default.nix | 29 +++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305825
-base-commit: 1a462800bf6640bf5c02856ce20044020597eec3
+diff --git a/pkgs/applications/editors/pulsar/default.nix b/pkgs/applications/editors/pulsar/default.nix
+index b1af335ec1d4..a2b572ae516b 100644
+--- a/pkgs/applications/editors/pulsar/default.nix
++++ b/pkgs/applications/editors/pulsar/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , git
++, git-lfs
+ , fetchurl
+ , wrapGAppsHook
+ , alsa-lib
+@@ -139,14 +140,34 @@ stdenv.mkDerivation rec {
+     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+       $opt/resources/app.asar.unpacked/node_modules/symbol-provider-ctags/vendor/ctags-linux
+ 
+-  '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+     # Replace the bundled git with the one from nixpkgs
+     dugite=$opt/resources/app.asar.unpacked/node_modules/dugite
+     rm -f $dugite/git/bin/git
+     ln -s ${git}/bin/git $dugite/git/bin/git
+-    rm -f $dugite/git/libexec/git-core/git
+-    ln -s ${git}/bin/git $dugite/git/libexec/git-core/git
+ 
++    # Not only do we need to replace the git binary itself, we also need to replace
++    # all the symlinks in dugite/git/libexec/git-core.
++    for file in "$dugite/git/libexec/git-core"/*; do
++      if [ -x "$file" ] && file "$file" | grep -q "ELF"; then
++          # Remove ELF executable
++          rm "$file"
++
++          # Get the corresponding filename in nixpkgs's git
++          filename=$(basename "$file")
++          git_executable="${git}/libexec/git-core/$filename"
++
++          # Create symlink to $git_executable
++          ln -s "$git_executable" "$file"
++
++          echo "Replaced $file with symlink to $git_executable"
++        fi
++    done
++
++    # Was symlinked in previous loop, but actually, nixpkgs has a separate package for git-lfs
++    # Unlink to avoid a "File exists" error and relink correctly
++    unlink $dugite/git/libexec/git-core/git-lfs
++    ln -s ${git-lfs}/bin/git-lfs $dugite/git/libexec/git-core/git-lfs
++  '' + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+     # We have to patch a prebuilt binary in the asar archive
+     # But asar complains because the node_gyp unpacked dependency uses a prebuilt Python3 itself
+ 
+@@ -208,7 +229,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ colamaroro bryango ];
++    maintainers = with maintainers; [ bryango ];
+     knownVulnerabilities = [
+       "CVE-2023-5217"
+       "CVE-2022-21718"

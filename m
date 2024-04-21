@@ -1,49 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kdePackages.mkKdeDerivation: move Qt Designer plugins out of $dev
-Date: Sun, 21 Apr 2024 18:27:04 +0000
-Message-ID: <305807.patch.28fabd0ef724@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] kdePackages.mpvqt: propagate libmpv
+Date: Sun, 21 Apr 2024 18:27:05 +0000
+Message-ID: <305807.patch.44024a2d1c85@nixpkgs.nixlore.dev>
 In-Reply-To: <305807@nixpkgs.nixlore.dev>
 References: <305807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305807/commits/28fabd0ef72451da7fbd1ff47bf9f281bb28e9a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305807/commits/44024a2d1c851f90ab0e87a826a891032ebe3338
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or they end up picked up by the build hooks
 ---
- pkgs/kde/lib/mk-kde-derivation.nix | 2 +-
- pkgs/kde/lib/move-dev-hook.sh      | 5 ++++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/kde/misc/mpvqt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-index 0b2ebd8ace7f..975d2e4af93a 100644
---- a/pkgs/kde/lib/mk-kde-derivation.nix
-+++ b/pkgs/kde/lib/mk-kde-derivation.nix
-@@ -91,7 +91,7 @@ in
-     defaultArgs = {
-       inherit version src;
+diff --git a/pkgs/kde/misc/mpvqt/default.nix b/pkgs/kde/misc/mpvqt/default.nix
+index 4ec52aba0793..fc237f97a803 100644
+--- a/pkgs/kde/misc/mpvqt/default.nix
++++ b/pkgs/kde/misc/mpvqt/default.nix
+@@ -17,7 +17,8 @@ mkKdeDerivation rec {
+     hash = "sha256-XHiCxH7dJxJamloM2SJbiFHDt8j4rVfv/M9PaBzvgM4=";
+   };
  
--      outputs = ["out" "dev"];
-+      outputs = ["out" "dev" "devtools"];
+-  extraBuildInputs = [mpv qtdeclarative];
++  extraBuildInputs = [qtdeclarative];
++  extraPropagatedBuildInputs = [mpv];
  
-       nativeBuildInputs = [cmake qt6.wrapQtAppsHook moveDevHook] ++ extraNativeBuildInputs;
-       buildInputs = [qt6.qtbase] ++ extraBuildInputs;
-diff --git a/pkgs/kde/lib/move-dev-hook.sh b/pkgs/kde/lib/move-dev-hook.sh
-index da5770e1bba1..a49cb91d22f3 100644
---- a/pkgs/kde/lib/move-dev-hook.sh
-+++ b/pkgs/kde/lib/move-dev-hook.sh
-@@ -2,7 +2,10 @@
- # shellcheck disable=SC2154
- 
- moveKF6DevTools() {
--    moveToOutput "${qtPluginPrefix}/designer" "${!outputDev}"
-+    if [ -n "$devtools" ]; then
-+        mkdir -p "$devtools"
-+        moveToOutput "${qtPluginPrefix}/designer" "$devtools"
-+    fi
+   meta.license = with lib.licenses; [bsd2 bsd3 cc-by-sa-40 cc0 lgpl21Only lgpl3Only lgpl3Plus mit];
  }
- 
- postInstallHooks+=('moveKF6DevTools')

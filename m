@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: add utils output
-Date: Sun, 21 Apr 2024 21:29:39 +0000
-Message-ID: <304492.c2068206709@nixpkgs.nixlore.dev>
-In-Reply-To: <304492@nixpkgs.nixlore.dev>
-References: <304492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cassandra-driver: 3.28.0 -> 3.29.1
+Date: Sun, 21 Apr 2024 21:31:10 +0000
+Message-ID: <304062.c2068207056@nixpkgs.nixlore.dev>
+In-Reply-To: <304062@nixpkgs.nixlore.dev>
+References: <304062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304492#issuecomment-2068206709
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304062#issuecomment-2068207056
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, for a start, if you _copy_ them from bin you're making people who use all outputs pay twice.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3820

@@ -1,49 +1,28 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "AnyTimeTraveler" <AnyTimeTraveler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vivaldi-ffmpeg-codecs on aarch64
-Date: Sun, 21 Apr 2024 12:06:26 +0000
-Message-ID: <304751.c2068020101@nixpkgs.nixlore.dev>
-In-Reply-To: <304751@nixpkgs.nixlore.dev>
-References: <304751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aphorme: init at 0.1.19
+Date: Sun, 21 Apr 2024 12:20:06 +0000
+Message-ID: <304603.rc1573733671@nixpkgs.nixlore.dev>
+In-Reply-To: <304603.rc1573584113@nixpkgs.nixlore.dev>
+References: <304603@nixpkgs.nixlore.dev> <304603.rc1573584113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304751#issuecomment-2068020101
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304603#discussion_r1573733671
+X-GitHub-Login: AnyTimeTraveler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-p.s. something like this would work:
+> diff --git a/pkgs/by-name/ap/aphorme/package.nix b/pkgs/by-name/ap/aphorme/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = aphorme;
+> +    command = "aphorme --version";
+> +    version = "aphorme ${version}";
+> +  };
+> +
+> +  meta = with lib; {
 
-```
-{ squashfsTools, fetchurl, lib, stdenv }:
-
-stdenv.mkDerivation rec {
-  pname = "chromium-codecs-ffmpeg-extra";
-  version = "124.0.6367.60";
-
-  filename = if stdenv.isx86_64 then "XKEcBqPM06H1Z7zGOdG5fbICuf8NWK5R_2828.snap" else "XKEcBqPM06H1Z7zGOdG5fbICuf8NWK5R_2822.snap";
-  src = fetchurl {
-    url = "https://api.snapcraft.io/api/v1/snaps/download/${filename}";
-    hash = if stdenv.isx86_64 then "sha256-7kSqb5MYZoTDzqkwP/47fkCtULGUeZvUis+SKQB39Q4=" else "sha256-DyguGWdzVTwRaCI7pfya2iHkftkCrUgrtakie6jakXs=";
-  };
-
-  buildInputs = [ squashfsTools ];
-
-  unpackPhase = ''
-    unsquashfs -dest . $src
-  '';
-
-  installPhase = ''
-    install -vD usr/lib/chromium-browser/libffmpeg.so $out/lib/libffmpeg.so
-  '';
-
-  meta = with lib; {
-    description = "Additional support for proprietary codecs for Vivaldi";
-    homepage    = "https://ffmpeg.org/";
-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-    license     = licenses.lgpl21;
-    maintainers = with maintainers; [ betaboon cawilliamson fptje ];
-    platforms   = [ "x86_64-linux" "aarch64-linux" ];
-  };
-}
-```
+As I started with a copy of the build-script for another package, I did not know about this.
+Will change in amended commit to keep commit-count down.

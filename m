@@ -1,39 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sun, 21 Apr 2024 17:23:11 +0000
-Message-ID: <289525.r2013484974@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 17:24:52 +0000
+Message-ID: <289525.merged.1713720292@nixpkgs.nixlore.dev>
 In-Reply-To: <289525@nixpkgs.nixlore.dev>
 References: <289525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#pullrequestreview-2013484974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 289525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lbd
-
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linnux
-- [x] executables tested on x86_64-linnux
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] the list of `phases` is not overridden
-- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Merged into master as aebea2af9ad3d8f4da26b91391d738895a38c0d6.

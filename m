@@ -1,16 +1,16 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: podman
-Date: Sun, 21 Apr 2024 16:19:37 +0000
-Message-ID: <305769.c2068123599@nixpkgs.nixlore.dev>
-In-Reply-To: <305769@nixpkgs.nixlore.dev>
-References: <305769@nixpkgs.nixlore.dev>
+Subject: Re: `kdePackages.kio` retains references to `-dev` packages
+Date: Sun, 21 Apr 2024 16:21:07 +0000
+Message-ID: <305632.c2068124048@nixpkgs.nixlore.dev>
+In-Reply-To: <305632@nixpkgs.nixlore.dev>
+References: <305632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305769#issuecomment-2068123599
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305632#issuecomment-2068124048
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried on x86_64-darwin and got the same error. However building from master with:
-`nix build github:nixos/nixpkgs#podman` builds without error.
+That change brings the `kio` closure from (nominally) 1.05 GiB to 925 MiB.
+I think the other notably sized dependency would be `ki18n-6.1.0-dev` which appears to add 100+ MiB of its own (as it brings along `python3`), but it's indirectly coming from `kdoctools`

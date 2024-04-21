@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] one_gadget: 1.8.1 -> 1.9.0
-Date: Sun, 21 Apr 2024 22:21:08 +0000
-Message-ID: <305666.merged.1713738068@nixpkgs.nixlore.dev>
-In-Reply-To: <305666@nixpkgs.nixlore.dev>
-References: <305666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sccache: 0.7.7 -> 0.8.0
+Date: Sun, 21 Apr 2024 22:51:00 +0000
+Message-ID: <305761.merged.1713739860@nixpkgs.nixlore.dev>
+In-Reply-To: <305761@nixpkgs.nixlore.dev>
+References: <305761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305666
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305761
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70459aeedd6c11b0f7f3987ad9834ba707660936.
+Merged into master as f9ee6c13cd3888c579a9cb4285076436a1af10c9.

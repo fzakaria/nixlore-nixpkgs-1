@@ -1,27 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensplat: init at 1.1.2
-Date: Sun, 21 Apr 2024 03:08:01 +0000
-Message-ID: <305300.rc1573559602@nixpkgs.nixlore.dev>
-In-Reply-To: <305300.rc1573554717@nixpkgs.nixlore.dev>
-References: <305300@nixpkgs.nixlore.dev> <305300.rc1573554717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
+Date: Sun, 21 Apr 2024 03:12:42 +0000
+Message-ID: <305525.rc1573563076@nixpkgs.nixlore.dev>
+In-Reply-To: <305525.patch.5aac05258dd0@nixpkgs.nixlore.dev>
+References: <305525@nixpkgs.nixlore.dev> <305525.patch.5aac05258dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305300#discussion_r1573559602
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#discussion_r1573563076
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/by-name/lc/lc0/package.nix b/pkgs/by-name/lc/lc0/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +let
-> +  version = "1.1.2";
-> +  torch = python3.pkgs.torch.override { inherit cudaSupport; };
-> +  # Using a normal stdenv with cuda torch gives
-> +  # ld: /nix/store/k1l7y96gv0nc685cg7i3g43i4icmddzk-python3.11-torch-2.2.1-lib/lib/libc10.so: undefined reference to `std::ios_base_library_init()@GLIBCXX_3.4.32'
-> +  mkDerivation = (if cudaSupport then gcc12Stdenv else stdenv).mkDerivation;
-> +in
-> +mkDerivation {
+> +    rev = "refs/tags/v${version}";
+> +    sha256 = "sha256-Q85hXNSexHhk6W48tgJLk0Sf32xBipfg2P2SH1FF89Q=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  patchPhase = ''
+> +    patchShebangs --build /build/source/scripts/*
+> +  '';
 
-TBH it could be done externally.
+```suggestion
+  patchPhase = ''
+    runHook prePatch
+
+    patchShebangs --build /build/source/scripts/*
+
+    runHook postPatch
+  '';
+```
+please keep hooks when overriding phases; see https://nix.dev/tutorials/packaging-existing-software#phases-and-hooks

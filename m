@@ -1,33 +1,33 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] signal-desktop-beta: 7.4.0-beta.2 -> 7.6.0-beta.3
-Date: Sun, 21 Apr 2024 17:03:15 +0000
-Message-ID: <305793.patch.3026430b5951@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] signal-desktop: 7.4.0 -> 7.5.1
+Date: Sun, 21 Apr 2024 17:03:16 +0000
+Message-ID: <305793.patch.24770d801f00@nixpkgs.nixlore.dev>
 In-Reply-To: <305793@nixpkgs.nixlore.dev>
 References: <305793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305793/commits/3026430b59511f5d111ecfbb8e455499977eca17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305793/commits/24770d801f00b9c93f03685c931328e6a40d5fd5
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e75f120d03e8d8761baf8745ef3bd5506b8b50cc)
+(cherry picked from commit 914394ec8112d260fc77d7ca3955b815ee6f1d3e)
 ---
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index 2e13a6637735..62b6e1c9a484 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 0d4d46be06b4..130508f95e30 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
 @@ -2,7 +2,7 @@
  callPackage ./generic.nix { } rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "7.4.0-beta.2";
-+  version = "7.6.0-beta.3";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-oBkZ9BaKbmosTkC/OZFjt6PmU/9XqclyzbllwYPj3Q4=";
-+  hash = "sha256-BbXogNB2BxFQTpvHw0JVOaCV2PQHEQbafSavVcBd/Fg=";
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.4.0";
++  version = "7.5.1";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-9a8Y8ncatynKspC/q0YxUWJj+nENr1ArwCZA9Ng8Mxk=";
++  hash = "sha256-afKR+P2YPkv4OMIr8LzWeAMZWr0zaJ1R0BQD87gQuSk=";
  }

@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.identify: 2.5.35 -> 2.5.36
-Date: Sun, 21 Apr 2024 07:41:19 +0000
-Message-ID: <305681.c2067943807@nixpkgs.nixlore.dev>
-In-Reply-To: <305681@nixpkgs.nixlore.dev>
-References: <305681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.13.4 -> 2.14.0
+Date: Sun, 21 Apr 2024 07:57:25 +0000
+Message-ID: <305653.r2013346394@nixpkgs.nixlore.dev>
+In-Reply-To: <305653@nixpkgs.nixlore.dev>
+References: <305653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305681#issuecomment-2067943807
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305653#pullrequestreview-2013346394
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
-
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-
-  6 packages built:
-
-- pre-commit
-- pre-commit.dist
-- python311Packages.identify
-- python311Packages.identify.dist
-- python312Packages.identify
-- python312Packages.identify.dist
+Reviewed-by: paveloom <paveloom@users.noreply.github.com>

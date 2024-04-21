@@ -1,53 +1,51 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "dan-smetana" <dan-smetana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/etc: fix using etc overlay on cross-compiled systems
-Date: Sun, 21 Apr 2024 08:58:11 +0000
-Message-ID: <305694.patch.560cd874a373@nixpkgs.nixlore.dev>
-In-Reply-To: <305694@nixpkgs.nixlore.dev>
-References: <305694@nixpkgs.nixlore.dev>
+Subject: Crashing Xorg
+Date: Sun, 21 Apr 2024 09:05:15 +0000
+Message-ID: <305695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305694/commits/560cd874a37396968aea0bd9abc54fb1122424b7
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305695
+X-GitHub-Login: dan-smetana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to run tooling from the build platform when generating the EROFS.
----
- nixos/modules/system/etc/etc.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+### Describe the bug
+XOrg crashes when certain applications are launched. More details here: https://bugs.launchpad.net/ubuntu/+source/xorg-server/+bug/2060354
 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 0411faee6ebb..87932075f367 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -64,14 +64,6 @@ let
- 
-   etcHardlinks = filter (f: f.mode != "symlink" && f.mode != "direct-symlink") etc';
- 
--  build-composefs-dump = pkgs.buildPackages.runCommand "build-composefs-dump.py"
--    {
--      buildInputs = [ pkgs.buildPackages.python3 ];
--    } ''
--    install ${./build-composefs-dump.py} $out
--    patchShebangs --host $out
--  '';
--
- in
- 
- {
-@@ -295,10 +287,12 @@ in
-     system.build.etcMetadataImage =
-       let
-         etcJson = pkgs.writeText "etc-json" (builtins.toJSON etc');
--        etcDump = pkgs.runCommand "etc-dump" { } "${build-composefs-dump} ${etcJson} > $out";
-+        etcDump = pkgs.runCommand "etc-dump" { } ''
-+          ${lib.getExe pkgs.buildPackages.python3} ${./build-composefs-dump.py} ${etcJson} > $out
-+        '';
-       in
-       pkgs.runCommand "etc-metadata.erofs" {
--        nativeBuildInputs = [ pkgs.composefs pkgs.erofs-utils ];
-+        nativeBuildInputs = with pkgs.buildPackages; [ composefs erofs-utils ];
-       } ''
-         mkcomposefs --from-file ${etcDump} $out
-         fsck.erofs $out
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Run any of the IntelliJ IDEs. You may have to set anti aliasing to greyscale. Xorg will crash.
+
+### Expected behavior
+Xorg doesn't crash.
+
+### Additional context
+This is the bug: https://bugs.launchpad.net/ubuntu/+source/xorg-server/+bug/2060354
+
+It looks like a security fix caused this regression.
+
+Ubuntu has already applied patches that fix this for Xorg and Xwayland:
+
+see this message from the above Ubuntu thread:
+> I have prepared test packages for ubuntu 22.04 LTS/jammy in the https://launchpad.net/~ubuntu-security-proposed/+archive/ubuntu/ppa/+packages PPA for both xorg-server:
+>  https://launchpad.net/~ubuntu-security-proposed/+archive/ubuntu/ppa/+sourcepub/15921802/+listing-archive-extra
+> and for xwayland:
+>  https://launchpad.net/~ubuntu-security-proposed/+archive/ubuntu/ppa/+sourcepub/15921798/+listing-archive-extra
+> I was able to reproduce the crash under Xwayland in a jammy vm with both intellij and the glyph_memleak.c reproducer, and using the proposed upstream patch seems to address the crash, but more testing is welcome.
+
+NixOS should use the same patches until this is fixed upstream in XOrg.
+
+### Notify maintainers
+@vcunat
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305695

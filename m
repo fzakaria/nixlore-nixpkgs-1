@@ -1,27 +1,28 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-serve: init at 0.2.0
-Date: Sun, 21 Apr 2024 20:17:14 +0000
-Message-ID: <304618.rc1573904838@nixpkgs.nixlore.dev>
-In-Reply-To: <304618.rc1570482515@nixpkgs.nixlore.dev>
-References: <304618@nixpkgs.nixlore.dev> <304618.rc1570482515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.kserve: init at 0.12.1
+Date: Sun, 21 Apr 2024 20:31:21 +0000
+Message-ID: <304646.c2068189729@nixpkgs.nixlore.dev>
+In-Reply-To: <304646@nixpkgs.nixlore.dev>
+References: <304646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304618#discussion_r1573904838
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304646#issuecomment-2068189729
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quick-serve/package.nix b/pkgs/by-name/qu/quick-serve/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  cargoHash = "sha256-Cogt3eS97CM0Ym0k1C74NfIzNeC3ajIWdTsvwZtRL0U=";
-> +
-> +  patches = [./remove-e2e-test-path.patch];
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    autoPatchelfHook
-> +    wget
+Result of `nixpkgs-review pr 304646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah sorry missed that somehow. will have to go back through some of the readmes. fixed now
+  10 packages built:
+
+- python311Packages.cloudevents
+- python311Packages.cloudevents.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python311Packages.timing-asgi
+- python311Packages.timing-asgi.dist
+- python312Packages.cloudevents
+- python312Packages.cloudevents.dist
+- python312Packages.timing-asgi
+- python312Packages.timing-asgi.dist

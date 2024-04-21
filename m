@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensplat: init at 1.1.2
-Date: Sun, 21 Apr 2024 23:57:02 +0000
-Message-ID: <305300.r2013572085@nixpkgs.nixlore.dev>
-In-Reply-To: <305300@nixpkgs.nixlore.dev>
-References: <305300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvchecker: 2.14 -> 2.14.1
+Date: Sun, 21 Apr 2024 23:57:41 +0000
+Message-ID: <305524.merged.1713743861@nixpkgs.nixlore.dev>
+In-Reply-To: <305524@nixpkgs.nixlore.dev>
+References: <305524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305300#pullrequestreview-2013572085
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305524
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as fd1279914d34ce0eaf321f3ca3b1e9bf69633706.

@@ -1,49 +1,130 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.backports-shutil-get-terminal-size: rename from 'backports_shutil_get_terminal_size'
-Date: Sun, 21 Apr 2024 18:28:43 +0000
-Message-ID: <305808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.backports-shutil-get-terminal-size: rename from 'backports_shutil_get_terminal_size'
+Date: Sun, 21 Apr 2024 18:28:44 +0000
+Message-ID: <305808.patch.0ced46e7812f@nixpkgs.nixlore.dev>
+In-Reply-To: <305808@nixpkgs.nixlore.dev>
+References: <305808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305808/commits/0ced46e7812fb4fe2e23ea3964a49da17142de18
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 35 +++++++++++++++++++
+ .../default.nix                               | 35 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 37 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/development/python-modules/backports-shutil-get-terminal-size/default.nix
+ delete mode 100644 pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305808
-base-commit: 0a9614a8544b7ca4a333b49067686667e8f6a77b
+diff --git a/pkgs/development/python-modules/backports-shutil-get-terminal-size/default.nix b/pkgs/development/python-modules/backports-shutil-get-terminal-size/default.nix
+new file mode 100644
+index 000000000000..237cde584ebd
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-shutil-get-terminal-size/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest
++, pythonOlder
++}:
++
++if !(pythonOlder "3.3") then null else buildPythonPackage {
++  pname = "backports-shutil-get-terminal-size";
++  version = "unstable-2016-02-21";
++
++  # there have been numerous fixes committed since the initial release.
++  # Most notably fixing a problem where the backport would always return
++  # terminal size 0. See https://trac.sagemath.org/ticket/25320#comment:5.
++  # Unfortunately the maintainer seems inactive and has not responded to
++  # a request for a new release since 2016:
++  # https://github.com/chrippa/backports.shutil_get_terminal_size/issues/7
++  src = fetchFromGitHub {
++    owner = "chrippa";
++    repo = "backports.shutil_get_terminal_size";
++    rev = "159e269450dbf37c3a837f6ea7e628d59acbb96a";
++    sha256 = "17sgv8vg0xxfdnca45l1mmwwvj29gich5c8kqznnj51kfccch7sg";
++  };
++
++  nativeCheckInputs = [
++    pytest
++  ];
++
++  meta = with lib; {
++    description = "A backport of the get_terminal_size function from Python 3.3’s shutil.";
++    homepage = "https://github.com/chrippa/backports.shutil_get_terminal_size";
++    license = with licenses; [ mit ];
++    maintainers = teams.sage.members;
++  };
++}
+diff --git a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix b/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
+deleted file mode 100644
+index aec6077dd766..000000000000
+--- a/pkgs/development/python-modules/backports_shutil_get_terminal_size/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pytest
+-, pythonOlder
+-}:
+-
+-if !(pythonOlder "3.3") then null else buildPythonPackage {
+-  pname = "backports.shutil_get_terminal_size";
+-  version = "unstable-2016-02-21";
+-
+-  # there have been numerous fixes committed since the initial release.
+-  # Most notably fixing a problem where the backport would always return
+-  # terminal size 0. See https://trac.sagemath.org/ticket/25320#comment:5.
+-  # Unfortunately the maintainer seems inactive and has not responded to
+-  # a request for a new release since 2016:
+-  # https://github.com/chrippa/backports.shutil_get_terminal_size/issues/7
+-  src = fetchFromGitHub {
+-    owner = "chrippa";
+-    repo = "backports.shutil_get_terminal_size";
+-    rev = "159e269450dbf37c3a837f6ea7e628d59acbb96a";
+-    sha256 = "17sgv8vg0xxfdnca45l1mmwwvj29gich5c8kqznnj51kfccch7sg";
+-  };
+-
+-  nativeCheckInputs = [
+-    pytest
+-  ];
+-
+-  meta = with lib; {
+-    description = "A backport of the get_terminal_size function from Python 3.3’s shutil.";
+-    homepage = "https://github.com/chrippa/backports.shutil_get_terminal_size";
+-    license = with licenses; [ mit ];
+-    maintainers = teams.sage.members;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4a4a5addeac0..26d99eb9265f 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -57,6 +57,7 @@ mapAliases ({
+   Babel = babel; # added 2022-05-06
+   backports_csv = throw "backports_csv has been removed, since we no longer need to backport to python2"; # added 2023-07-28
+   backports_functools_lru_cache = throw "backports_functools_lru_cache has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
++  backports_shutil_get_terminal_size = backports-shutil-get-terminal-size; # added 2024-04-21
+   backports_tempfile = throw "backports_tempfile has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
+   backports_unittest-mock = throw "backports_unittest-mock has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
+   backports_weakref = throw "backports_weakref has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ccfa2087a5f..552601b19d89 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1352,7 +1352,7 @@ self: super: with self; {
+ 
+   backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
+ 
+-  backports_shutil_get_terminal_size = callPackage ../development/python-modules/backports_shutil_get_terminal_size { };
++  backports-shutil-get-terminal-size = callPackage ../development/python-modules/backports-shutil-get-terminal-size { };
+ 
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
+ 

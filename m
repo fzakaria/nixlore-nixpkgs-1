@@ -1,49 +1,57 @@
-From: "virchau13" <virchau13@users.noreply.github.com>
+From: "Vir Chaudhury" <virchau13@hexular.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] isolate: add module and module tests
-Date: Sun, 21 Apr 2024 22:18:36 +0000
-Message-ID: <305853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] isolate: add more outputs included in v2
+Date: Sun, 21 Apr 2024 22:18:37 +0000
+Message-ID: <305853.patch.0642b6635090@nixpkgs.nixlore.dev>
+In-Reply-To: <305853@nixpkgs.nixlore.dev>
+References: <305853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305853/commits/0642b6635090c3e9e29707eb42d9af6a2277e4a3
 X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a new module for the already-existing `isolate` package. Isolate v2 includes systemd cgroupsv2 support, so a module is required for systemd configuration.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/isolate/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305853
-base-commit: 5cb9d83fb84a1d3bc19132cb6103ceceeafa754a
+diff --git a/pkgs/tools/security/isolate/default.nix b/pkgs/tools/security/isolate/default.nix
+index b745af75d8b7..cae0cb59fb05 100644
+--- a/pkgs/tools/security/isolate/default.nix
++++ b/pkgs/tools/security/isolate/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , asciidoc
+ , libcap
++, pkg-config
++, systemdLibs
+ , installShellFiles
+ }:
+ 
+@@ -20,21 +22,21 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     asciidoc
+     installShellFiles
++    pkg-config
+   ];
+ 
+   buildInputs = [
+     libcap.dev
++    systemdLibs.dev
+   ];
+ 
+-  buildFlags = [
+-    "isolate"
+-    "isolate.1"
+-  ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     install -Dm755 ./isolate $out/bin/isolate
++    install -Dm755 ./isolate-cg-keeper $out/bin/isolate-cg-keeper
++    install -Dm755 ./isolate-check-environment $out/bin/isolate-check-environment
+     installManPage isolate.1
+ 
+     runHook postInstall

@@ -1,31 +1,58 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kdePackages.breeze-grub: don't have extra outputs
-Date: Sun, 21 Apr 2024 18:27:06 +0000
-Message-ID: <305807.patch.40a38eb40f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haruna: don't use mkKdeDerivation
+Date: Sun, 21 Apr 2024 18:27:07 +0000
+Message-ID: <305807.patch.96294a1f8fca@nixpkgs.nixlore.dev>
 In-Reply-To: <305807@nixpkgs.nixlore.dev>
 References: <305807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305807/commits/40a38eb40f5fe38a34480e45096ebe52d3c5f0aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305807/commits/96294a1f8fca025ebec54ef6aeccda0cb08cde62
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It doesn't use any of the features anyway, except by accident
 ---
- pkgs/kde/plasma/breeze-grub/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/video/haruna/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/kde/plasma/breeze-grub/default.nix b/pkgs/kde/plasma/breeze-grub/default.nix
-index a5fe01b4cad7..5dd3d199e44a 100644
---- a/pkgs/kde/plasma/breeze-grub/default.nix
-+++ b/pkgs/kde/plasma/breeze-grub/default.nix
-@@ -6,6 +6,8 @@ mkKdeDerivation {
-   nativeBuildInputs = [];
-   buildInputs = [];
+diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
+index 14b0ca9497bc..273b26808af5 100644
+--- a/pkgs/applications/video/haruna/default.nix
++++ b/pkgs/applications/video/haruna/default.nix
+@@ -1,6 +1,6 @@
+ { lib
++, stdenv
+ , fetchFromGitLab
+-, mkKdeDerivation
+ , breeze-icons
+ , breeze
+ , cmake
+@@ -15,7 +15,7 @@
+ , kirigami
+ , kxmlgui
+ , kdoctools
+-, mpv
++, mpvqt
+ , pkg-config
+ , wrapQtAppsHook
+ , qqc2-desktop-style
+@@ -23,7 +23,7 @@
+ , yt-dlp
+ }:
  
-+  outputs = ["out"];
-+
-   installPhase = ''
-     runHook preInstall
+-mkKdeDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "haruna";
+   version = "1.0.2";
+ 
+@@ -56,7 +56,7 @@ mkKdeDerivation rec {
+     kirigami
+     kxmlgui
+     kdoctools
+-    mpv
++    mpvqt
+     qtbase
+   ];
  

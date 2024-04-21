@@ -1,55 +1,112 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.ranger-nvim: init at 2024-02-09
-Date: Sun, 21 Apr 2024 13:23:29 +0000
-Message-ID: <305738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.ranger-nvim: init at 2024-02-09
+Date: Sun, 21 Apr 2024 13:23:30 +0000
+Message-ID: <305738.patch.46ba1beea6c7@nixpkgs.nixlore.dev>
+In-Reply-To: <305738@nixpkgs.nixlore.dev>
+References: <305738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305738/commits/46ba1beea6c7e771447c2e0626d857a3898c9ecc
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/kelly-lin/ranger.nvim
-
 ---
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++++
+ .../editors/vim/plugins/overrides.nix         |  9 ++++++++
+ .../patches/ranger.nvim/fix-paths.patch       | 22 +++++++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names      |  1 +
+ 4 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/patches/ranger.nvim/fix-paths.patch
 
-To create an entry in `generated.nix` I ran `vimPluginsUpdater`, so here is the output for other plugins if this would be helpful.
-https://gist.github.com/PerchunPak/d2527caa85ab3a5838e16283acd77001
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - Added to my configuration and it works.
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305738
-base-commit: 7cd5d6556fd4356af2c360210e1e35859a3d2bfb
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c466fa55354e..9a7a06afaead 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9653,6 +9653,18 @@ final: prev:
+     meta.homepage = "https://github.com/winston0410/range-highlight.nvim/";
+   };
+ 
++  ranger-nvim = buildVimPlugin {
++    pname = "ranger.nvim";
++    version = "2024-02-09";
++    src = fetchFromGitHub {
++      owner = "kelly-lin";
++      repo = "ranger.nvim";
++      rev = "d3b032feee6b3b0cf923222f260523e2bd7f3ad3";
++      sha256 = "07c0rri7v0z9hjdj3vqsqjms43y2a9kqqac2s5is7ksz2hqi5yzj";
++    };
++    meta.homepage = "https://github.com/kelly-lin/ranger.nvim/";
++  };
++
+   ranger-vim = buildVimPlugin {
+     pname = "ranger.vim";
+     version = "2021-12-13";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index fb98d04ee0e7..34dab6d4605f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -40,6 +40,7 @@
+ , pandoc
+ , parinfer-rust
+ , phpactor
++, ranger
+ , ripgrep
+ , skim
+ , sqlite
+@@ -1381,6 +1382,14 @@
+     dependencies = with self; [ cmd-parser-nvim ];
+   };
+ 
++  ranger-nvim = super.ranger-nvim.overrideAttrs {
++    patches = [ ./patches/ranger.nvim/fix-paths.patch ];
++
++    postPatch = ''
++      substituteInPlace lua/ranger-nvim.lua --replace '@ranger@' ${ranger}
++    '';
++  };
++
+   refactoring-nvim = super.refactoring-nvim.overrideAttrs {
+     dependencies = with self; [ nvim-treesitter plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/patches/ranger.nvim/fix-paths.patch b/pkgs/applications/editors/vim/plugins/patches/ranger.nvim/fix-paths.patch
+new file mode 100644
+index 000000000000..496df312b4c7
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/patches/ranger.nvim/fix-paths.patch
+@@ -0,0 +1,22 @@
++diff --git a/lua/ranger-nvim.lua b/lua/ranger-nvim.lua
++index 3b18880..78eb9db 100644
++--- a/lua/ranger-nvim.lua
+++++ b/lua/ranger-nvim.lua
++@@ -109,7 +109,7 @@ local function build_ranger_cmd(select_current_file)
++ 	end
++ 	local selectfile_flag = select_current_file and " --selectfile=" .. selected_file or ""
++ 	return string.format(
++-		"ranger --choosefiles=%s %s %s",
+++		"@ranger@ --choosefiles=%s %s %s",
++ 		SELECTED_FILEPATH,
++ 		selectfile_flag,
++ 		create_ranger_cmd_flags(create_cmd_values(opts.keybinds))
++@@ -182,7 +182,7 @@ end
++ ---Opens ranger and open selected files on exit.
++ ---@param select_current_file boolean|nil open ranger and select the current file. Defaults to true.
++ function M.open(select_current_file)
++-	if vim.fn.executable("ranger") ~= 1 then
+++	if vim.fn.executable("@ranger@") ~= 1 then
++ 		vim.api.nvim_err_write(
++ 			"ranger executable not found, please check that ranger is installed and is in your path\n"
++ 		)
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 696152328e1f..f50dec18ed24 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -811,6 +811,7 @@ https://gitlab.com/HiPhish/rainbow-delimiters.nvim,HEAD,
+ https://github.com/kien/rainbow_parentheses.vim/,,
+ https://github.com/vim-scripts/random.vim/,,
+ https://github.com/winston0410/range-highlight.nvim/,,
++https://github.com/kelly-lin/ranger.nvim/,,
+ https://github.com/rafaqz/ranger.vim/,,
+ https://github.com/vim-scripts/rcshell.vim/,,
+ https://github.com/ryvnf/readline.vim/,,

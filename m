@@ -1,15 +1,24 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] use botan3 in more places
-Date: Sun, 21 Apr 2024 13:12:42 +0000
-Message-ID: <298670.c2068038948@nixpkgs.nixlore.dev>
-In-Reply-To: <298670@nixpkgs.nixlore.dev>
-References: <298670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] replace `libtiff_4_5` with `libtiff_and_tools`, update `hylafaxplus`
+Date: Sun, 21 Apr 2024 17:42:02 +0000
+Message-ID: <298561.rc1573865945@nixpkgs.nixlore.dev>
+In-Reply-To: <298561.rc1571073682@nixpkgs.nixlore.dev>
+References: <298561@nixpkgs.nixlore.dev> <298561.rc1571073682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298670#issuecomment-2068038948
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298561#discussion_r1573865945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @reckenrode I added a patch for botan3 which should fix your error. I can't reproduce with my MacOS SDK.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23151,8 +23151,16 @@ with pkgs;
+>  
+>    libtifiles2 = callPackage ../development/libraries/libtifiles2 { };
+>  
+> -  libtiff = callPackage ../development/libraries/libtiff { };
+> -  libtiff_4_5 = callPackage ../development/libraries/libtiff/4.5.nix { };
+> +  inherit
+
+I mean the CI check would just fail for this PR which maybe doesn't justify doing such dances but whatever.

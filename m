@@ -1,19 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add mdDoc back in to provide proper warning; set explicit timeline for removal
-Date: Sun, 21 Apr 2024 14:11:20 +0000
-Message-ID: <304277.c2068058767@nixpkgs.nixlore.dev>
-In-Reply-To: <304277@nixpkgs.nixlore.dev>
-References: <304277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.gremlinpython: 3.6.4 -> 3.7.1
+Date: Sun, 21 Apr 2024 16:18:51 +0000
+Message-ID: <304080.c2068123333@nixpkgs.nixlore.dev>
+In-Reply-To: <304080@nixpkgs.nixlore.dev>
+References: <304080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304277#issuecomment-2068058767
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304080#issuecomment-2068123333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should get rid of `deprecated.nix`, in a separate PR, and avoid it here.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can't quite remove it anytime soon, but this should help:
-
-- #305752
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3818

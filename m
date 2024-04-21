@@ -1,20 +1,19 @@
-From: "npatsakula" <npatsakula@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
-Date: Sun, 21 Apr 2024 16:38:58 +0000
-Message-ID: <302427.c2068129241@nixpkgs.nixlore.dev>
-In-Reply-To: <302427@nixpkgs.nixlore.dev>
-References: <302427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Rhisat2: fix build
+Date: Sun, 21 Apr 2024 16:42:47 +0000
+Message-ID: <302192.c2068130292@nixpkgs.nixlore.dev>
+In-Reply-To: <302192@nixpkgs.nixlore.dev>
+References: <302192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2068129241
-X-GitHub-Login: npatsakula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302192#issuecomment-2068130292
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> aarch64-darwin is still failing, did you forget to push the change?
+> > on `aarch64-darwin` i get
+> 
+> looks like rPackages.XML needs fixing
 
-Hello @pbsds! My bad, looks like I need your help:
-
-1. I don't understand this [error message](https://github.com/NixOS/nixpkgs/pull/302427/checks?check_run_id=24033577077) and I am unable to associate it to particular package test.
-2. I can't reproduce this test on my `aarch64-darwin` machine, It compiles without errors (I'm using this package from flake).
+yeah that one would have quite a bit of impact for macOS builds, still a lot reverse depends to be expected. https://stat.ethz.ch/pipermail/r-package-devel/2024q1/010374.html

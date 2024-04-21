@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-04-21
-Date: Sun, 21 Apr 2024 15:20:35 +0000
-Message-ID: <305265.merged.1713712835@nixpkgs.nixlore.dev>
-In-Reply-To: <305265@nixpkgs.nixlore.dev>
-References: <305265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knock: update repo from github to codeberg
+Date: Sun, 21 Apr 2024 15:28:30 +0000
+Message-ID: <305360.r2013465300@nixpkgs.nixlore.dev>
+In-Reply-To: <305360@nixpkgs.nixlore.dev>
+References: <305360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305265
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305360#pullrequestreview-2013465300
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 343cb4bffaf5f9bf505cab26aeb3b86b9a580920.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

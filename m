@@ -1,38 +1,19 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "gabbieblue" <gabbieblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-icon-theme: 2024-04-08 -> 2024-04-22
-Date: Sun, 21 Apr 2024 20:59:56 +0000
-Message-ID: <305835.patch.9791d7aa862e@nixpkgs.nixlore.dev>
-In-Reply-To: <305835@nixpkgs.nixlore.dev>
-References: <305835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: fix typo in abstractions.section.md
+Date: Sun, 21 Apr 2024 21:00:52 +0000
+Message-ID: <305836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305835/commits/9791d7aa862edddbc0ff46d4bfd39118e5023f7c
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305836
+X-GitHub-Login: gabbieblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/whitesur-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I found this while perusing the manual thinking about whether or not to install NixOS on my new laptop. It threw me for a loop for a second but as best I can tell this meant to be ".org" like the rest of the example, and not ".com"
 
-diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
-index e9ca757add20..70f5357a89f8 100644
---- a/pkgs/data/icons/whitesur-icon-theme/default.nix
-+++ b/pkgs/data/icons/whitesur-icon-theme/default.nix
-@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: theme variants" [
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2024.04.08";
-+  version = "2024-04-22";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Baf0BowyR4P7MDx+LmH6MHlANl+9lXlCaQispN4/i9o=";
-+    hash = "sha256-CnAnD5ky+LNcyE59O/iGeoe+1JyhtPM/XUHwU5d8FA4=";
-   };
- 
-   nativeBuildInputs = [ gtk3 jdupes ];
+Please let me know if this isn't the right place for this PR, I don't use GitHub and I couldn't find any instructions telling me otherwise
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305836
+base-commit: b4bcfd112787f0eb79bbfd8306302802ec885003

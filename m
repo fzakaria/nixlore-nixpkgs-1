@@ -1,100 +1,51 @@
-From: "Vir Chaudhury" <virchau13@hexular.net>
+From: "txgk" <txgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/isolate: add tests
-Date: Sun, 21 Apr 2024 22:18:40 +0000
-Message-ID: <305853.patch.4a0a12efc243@nixpkgs.nixlore.dev>
-In-Reply-To: <305853@nixpkgs.nixlore.dev>
-References: <305853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gumbo: update project link
+Date: Sun, 21 Apr 2024 22:33:09 +0000
+Message-ID: <305854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305853/commits/4a0a12efc2433642f6fa28d7837983a3c83796aa
-X-GitHub-Login: virchau13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305854
+X-GitHub-Login: txgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix               |  1 +
- nixos/tests/isolate.nix                 | 38 +++++++++++++++++++++++++
- pkgs/tools/security/isolate/default.nix |  5 ++++
- 3 files changed, 44 insertions(+)
- create mode 100644 nixos/tests/isolate.nix
+## Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 232f10d7c24d..3cf491581694 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -399,6 +399,7 @@ in {
-   honk = runTest ./honk.nix;
-   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests {});
-   invidious = handleTest ./invidious.nix {};
-+  isolate = handleTest ./isolate.nix {};
-   livebook-service = handleTest ./livebook-service.nix {};
-   pyload = handleTest ./pyload.nix {};
-   oci-containers = handleTestOn ["aarch64-linux" "x86_64-linux"] ./oci-containers.nix {};
-diff --git a/nixos/tests/isolate.nix b/nixos/tests/isolate.nix
-new file mode 100644
-index 000000000000..327231be1cd4
---- /dev/null
-+++ b/nixos/tests/isolate.nix
-@@ -0,0 +1,38 @@
-+import ./make-test-python.nix ({ lib, ... }:
-+{
-+  name = "isolate";
-+  meta.maintainers = with lib.maintainers; [ virchau13 ];
-+
-+  nodes.machine =
-+    { ... }:
-+    {
-+      security.isolate = {
-+        enable = true;
-+      };
-+    };
-+
-+  testScript = ''
-+    bash_path = machine.succeed('realpath $(which bash)').strip()
-+    sleep_path = machine.succeed('realpath $(which sleep)').strip()
-+    def sleep_test(walltime, sleeptime):
-+        return f'isolate --no-default-dirs --wall-time {walltime} ' + \
-+            f'--dir=/box={box_path} --dir=/nix=/nix --run -- ' + \
-+            f"{bash_path} -c 'exec -a sleep {sleep_path} {sleeptime}'"
-+
-+    def sleep_test_cg(walltime, sleeptime):
-+        return f'isolate --cg --no-default-dirs --wall-time {walltime} ' + \
-+            f'--dir=/box={box_path} --dir=/nix=/nix --processes=2 --run -- ' + \
-+            f"{bash_path} -c '( exec -a sleep {sleep_path} {sleeptime} )'"
-+
-+    with subtest("without cgroups"):
-+        box_path = machine.succeed('isolate --init').strip()
-+        machine.succeed(sleep_test(1, 0.5))
-+        machine.fail(sleep_test(0.5, 1))
-+        machine.succeed('isolate --cleanup')
-+    with subtest("with cgroups"):
-+        box_path = machine.succeed('isolate --cg --init').strip()
-+        machine.succeed(sleep_test_cg(1, 0.5))
-+        machine.fail(sleep_test_cg(0.5, 1))
-+        machine.succeed('isolate --cg --cleanup')
-+  '';
-+})
-diff --git a/pkgs/tools/security/isolate/default.nix b/pkgs/tools/security/isolate/default.nix
-index ab8cfd91cf57..a1d67c49d531 100644
---- a/pkgs/tools/security/isolate/default.nix
-+++ b/pkgs/tools/security/isolate/default.nix
-@@ -6,6 +6,7 @@
- , pkg-config
- , systemdLibs
- , installShellFiles
-+, nixosTests
- }:
- 
- stdenv.mkDerivation rec {
-@@ -45,6 +46,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    isolate = nixosTests.isolate;
-+  };
-+
-   meta = {
-     description = "Sandbox for securely executing untrusted programs";
-     mainProgram = "isolate";
+Updated URLs to match new project.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+CC: @ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305854
+base-commit: eb3ce1cf0c5d552c237a45f9e5569cb3b15d6fa4

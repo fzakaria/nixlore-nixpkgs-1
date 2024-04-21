@@ -1,17 +1,25 @@
-From: "ajamtli" <ajamtli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/qemu-vm: add option to specify security model to use for a shared directory
-Date: Sun, 21 Apr 2024 17:36:17 +0000
-Message-ID: <287821.c2068144070@nixpkgs.nixlore.dev>
-In-Reply-To: <287821@nixpkgs.nixlore.dev>
-References: <287821@nixpkgs.nixlore.dev>
+Date: Sun, 21 Apr 2024 19:05:09 +0000
+Message-ID: <287821.rc1573887577@nixpkgs.nixlore.dev>
+In-Reply-To: <287821.rc1573331925@nixpkgs.nixlore.dev>
+References: <287821@nixpkgs.nixlore.dev> <287821.rc1573331925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287821#issuecomment-2068144070
-X-GitHub-Login: ajamtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287821#discussion_r1573887577
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After some digging I figured out the Nix build sandbox is [disabling](https://github.com/NixOS/nix/blob/8c4c2156bd786156a57219e78aa14a363ca8f041/src/libstore/unix/build/local-derivation-goal.cc#L1682) extended attributes as a security measure. So, changing the default to `mapped-xattr` is ok as long as all directories that are part of the NixOS testing instrumentation are set explicitely to `none`. It shouldn't matter anyway, as those are short-lived files that only exist while the test is running.
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1091,6 +1103,7 @@ in
+>        nix-store = mkIf cfg.mountHostNixStore {
+>          source = builtins.storeDir;
+>          target = "/nix/store";
+> +        securityModel = "none";
+>        };
+>        xchg = {
+>          source = ''"$TMPDIR"/xchg'';
 
-Great work figuring that one out! Thanks a lot for your help!
+Still missing two more `securityModel = "none";`....

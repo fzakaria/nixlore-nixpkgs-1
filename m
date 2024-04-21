@@ -1,47 +1,84 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] one_gadget: 1.8.1 -> 1.9.0
-Date: Sun, 21 Apr 2024 03:54:14 +0000
-Message-ID: <305666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] one_gadget: 1.8.1 -> 1.9.0
+Date: Sun, 21 Apr 2024 03:54:15 +0000
+Message-ID: <305666.patch.f1459c34bd99@nixpkgs.nixlore.dev>
+In-Reply-To: <305666@nixpkgs.nixlore.dev>
+References: <305666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305666/commits/f1459c34bd995f599228332671fe5b087d3849f0
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/one_gadget/Gemfile.lock | 6 +++---
+ pkgs/development/tools/misc/one_gadget/default.nix  | 1 +
+ pkgs/development/tools/misc/one_gadget/gemset.nix   | 8 ++++----
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305666
-base-commit: bda3c4760150ec14b336fa13b5c103a6aae83054
+diff --git a/pkgs/development/tools/misc/one_gadget/Gemfile.lock b/pkgs/development/tools/misc/one_gadget/Gemfile.lock
+index 202e17ebdb77..0a62128d508d 100644
+--- a/pkgs/development/tools/misc/one_gadget/Gemfile.lock
++++ b/pkgs/development/tools/misc/one_gadget/Gemfile.lock
+@@ -1,10 +1,10 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    bindata (2.4.15)
++    bindata (2.5.0)
+     elftools (1.1.3)
+       bindata (~> 2)
+-    one_gadget (1.8.1)
++    one_gadget (1.9.0)
+       elftools (>= 1.0.2, < 1.2.0)
+ 
+ PLATFORMS
+@@ -14,4 +14,4 @@ DEPENDENCIES
+   one_gadget
+ 
+ BUNDLED WITH
+-   2.4.19
++   2.5.7
+diff --git a/pkgs/development/tools/misc/one_gadget/default.nix b/pkgs/development/tools/misc/one_gadget/default.nix
+index 6ad2c909c39a..4bf550cea52a 100644
+--- a/pkgs/development/tools/misc/one_gadget/default.nix
++++ b/pkgs/development/tools/misc/one_gadget/default.nix
+@@ -18,6 +18,7 @@ bundlerApp {
+     homepage    = "https://github.com/david942j/one_gadget";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ artemist nicknovitski ];
++    mainProgram = "one_gadget";
+     platforms   = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/tools/misc/one_gadget/gemset.nix b/pkgs/development/tools/misc/one_gadget/gemset.nix
+index 98227bdbe7e5..c1127a8b6c6a 100644
+--- a/pkgs/development/tools/misc/one_gadget/gemset.nix
++++ b/pkgs/development/tools/misc/one_gadget/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "04y4zgh4bbcb8wmkxwfqg4saky1d1f3xw8z6yk543q13h8ky8rz5";
++      sha256 = "08r67nglsqnxrbn803szf5bdnqhchhq8kf2by94f37fcl65wpp19";
+       type = "gem";
+     };
+-    version = "2.4.15";
++    version = "2.5.0";
+   };
+   elftools = {
+     dependencies = ["bindata"];
+@@ -26,9 +26,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0dwsmjhr9i8gwwbbpiyddbhcx74cvqqk90a5l8zbsjhjfs679irc";
++      sha256 = "1j9478h929jm5hq2fs3v8y37a7y2hhpli90mbps7yvka4ykci7mw";
+       type = "gem";
+     };
+-    version = "1.8.1";
++    version = "1.9.0";
+   };
+ }

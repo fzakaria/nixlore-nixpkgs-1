@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] lbd: init at 0-unstable-2024-02-17
-Date: Sun, 21 Apr 2024 19:48:44 +0000
-Message-ID: <305798.merged.1713728924@nixpkgs.nixlore.dev>
-In-Reply-To: <305798@nixpkgs.nixlore.dev>
-References: <305798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] find-billy: add maintainer annaaurora
+Date: Sun, 21 Apr 2024 19:49:21 +0000
+Message-ID: <305792.merged.1713728961@nixpkgs.nixlore.dev>
+In-Reply-To: <305792@nixpkgs.nixlore.dev>
+References: <305792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305792
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9547e21b2e445e063268489ff4a1c2b9e8ce9cc6.
+Merged into master as 4854bac6d7efb373ab31457ca07bcb208456bff8.

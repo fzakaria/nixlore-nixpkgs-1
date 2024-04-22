@@ -1,15 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "thenhnn" <thenhnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openmolcas
-Date: Mon, 22 Apr 2024 07:57:48 +0000
-Message-ID: <305058.closed.1713772668@nixpkgs.nixlore.dev>
-In-Reply-To: <305058@nixpkgs.nixlore.dev>
-References: <305058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/filesender: init
+Date: Mon, 22 Apr 2024 09:00:30 +0000
+Message-ID: <305132.rc1574398451@nixpkgs.nixlore.dev>
+In-Reply-To: <305132.rc1573922044@nixpkgs.nixlore.dev>
+References: <305132@nixpkgs.nixlore.dev> <305132.rc1573922044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305058
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305132#discussion_r1574398451
+X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-apps/filesender.nix b/nixos/modules/services/web-apps/filesender.nix
+> @@ -0,0 +1,261 @@
+> [...]
+> +        }
+> +      ];
+> +    };
+> +
+> +    services.filesender.settings = lib.mkMerge [
+> +      (lib.mkIf cfg.database.createLocally {
+> +        db_host = "/run/postgresql";
+> +        db_port = "5432";
+
+Yeah, PostgreSQL ignores them but Filesender requires them to be a string.
+
+Port is used when connecting to socket to define it name.

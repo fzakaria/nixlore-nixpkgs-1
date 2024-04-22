@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtklock: 2.1.0 -> 3.0.0; gtk-session-lock: init at 0.2.0
-Date: Mon, 22 Apr 2024 16:37:44 +0000
-Message-ID: <305361.rc1575057288@nixpkgs.nixlore.dev>
-In-Reply-To: <305361.rc1574997902@nixpkgs.nixlore.dev>
-References: <305361@nixpkgs.nixlore.dev> <305361.rc1574997902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
+Date: Mon, 22 Apr 2024 17:15:12 +0000
+Message-ID: <305391.c2070296756@nixpkgs.nixlore.dev>
+In-Reply-To: <305391@nixpkgs.nixlore.dev>
+References: <305391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305361#discussion_r1575057288
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#issuecomment-2070296756
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk-session-lock/package.nix b/pkgs/by-name/gt/gtk-session-lock/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    pkg-config
-> +    gobject-introspection
-> +    vala
-> +  ];
-> +
-> +  buildInputs = [
-> +    gtk3
-> +    wayland-scanner
-
-I've set `strictDeps`, if it belongs to `nativeBuildInputs` it should fail?
+Thanks for the upstream fix. I applied the patch on top of sources we are using for Apache and it looks good :+1:

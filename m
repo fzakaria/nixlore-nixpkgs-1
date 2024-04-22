@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.31-16334-fba1db29b -> 0.0.31-16364-dff7352e2
-Date: Mon, 22 Apr 2024 13:09:39 +0000
-Message-ID: <305469.merged.1713791379@nixpkgs.nixlore.dev>
-In-Reply-To: <305469@nixpkgs.nixlore.dev>
-References: <305469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
+Date: Mon, 22 Apr 2024 13:27:22 +0000
+Message-ID: <305152.c2069429564@nixpkgs.nixlore.dev>
+In-Reply-To: <305152@nixpkgs.nixlore.dev>
+References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305469
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152#issuecomment-2069429564
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b0e42429a8c4b83308161a113a5c533626e8511.
+@ofborg eval

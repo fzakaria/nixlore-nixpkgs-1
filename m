@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: unstable-2024-04-04 -> unstable-2024-04-16
-Date: Mon, 22 Apr 2024 04:09:13 +0000
-Message-ID: <305531.merged.1713758953@nixpkgs.nixlore.dev>
-In-Reply-To: <305531@nixpkgs.nixlore.dev>
-References: <305531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixd: 1.2.3 -> 2.0.2
+Date: Mon, 22 Apr 2024 05:54:07 +0000
+Message-ID: <305285.c2068545447@nixpkgs.nixlore.dev>
+In-Reply-To: <305285@nixpkgs.nixlore.dev>
+References: <305285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305531
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305285#issuecomment-2068545447
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baab40619ea40e2be444aa260ad0ade6c2156fc1.
+Result of `nixpkgs-review pr 305285` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nixd

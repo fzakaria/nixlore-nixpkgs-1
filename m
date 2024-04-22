@@ -1,34 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.qcs-api-client: 0.25.0 -> 0.25.1
-Date: Mon, 22 Apr 2024 02:31:22 +0000
-Message-ID: <305883.patch.db195a8bedc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.pyquil: 4.8.0 -> 4.9.2
+Date: Mon, 22 Apr 2024 02:31:23 +0000
+Message-ID: <305883.patch.cb2a4266c1fb@nixpkgs.nixlore.dev>
 In-Reply-To: <305883@nixpkgs.nixlore.dev>
 References: <305883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305883/commits/db195a8bedc44d62266582a8aacbf64c0b294607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305883/commits/cb2a4266c1fbb6d578e2de5d7fe68e28fabe5749
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/qcs-api-client-python/compare/refs/tags/v0.25.0...v0.25.1
+Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v4.8.0...v4.9.2
 
-Changelog: https://github.com/rigetti/qcs-api-client-python/releases/tag/v0.25.1
+Changelog: https://github.com/rigetti/pyquil/blob/v4.9.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/qcs-api-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyquil/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index 98e3b05812f1..dca4664778a7 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -23,16 +23,16 @@
+diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
+index dc718777af70..77f2f3df334e 100644
+--- a/pkgs/development/python-modules/pyquil/default.nix
++++ b/pkgs/development/python-modules/pyquil/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   deprecated,
+   fetchFromGitHub,
+-  importlib-metadata,
+   ipython,
+   lark,
+   matplotlib-inline,
+@@ -12,7 +11,6 @@
+   numpy,
+   packaging,
+   poetry-core,
+-  pydantic,
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+@@ -27,20 +25,21 @@
+   types-deprecated,
+   types-python-dateutil,
+   types-retry,
++  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "qcs-api-client";
--  version = "0.25.0";
-+  version = "0.25.1";
+   pname = "pyquil";
+-  version = "4.8.0";
++  version = "4.9.2";
    pyproject = true;
  
 -  disabled = pythonOlder "3.7";
@@ -36,10 +57,28 @@ index 98e3b05812f1..dca4664778a7 100644
  
    src = fetchFromGitHub {
      owner = "rigetti";
-     repo = "qcs-api-client-python";
+     repo = "pyquil";
      rev = "refs/tags/v${version}";
--    hash = "sha256-dKjiicrPLRlaIwHwSqpY5dBMTzrZD4xfw3h54IN3rh0=";
-+    hash = "sha256-GtHAV4BvBdexjJxlT1jcNklSogYor2aWoQI2QNs/dOQ=";
+-    hash = "sha256-MGI+R3oteqDWsXP+SlAGSRGiQiAj44YG6V7o90A4Krc=";
++    hash = "sha256-TxmQ9QXTTr4Xv37WmgArfK8Q5H1zAu8qx8wRsvK+vVM=";
    };
  
-   patches = [
+   pythonRelaxDeps = [
+@@ -61,7 +60,6 @@ buildPythonPackage rec {
+     networkx
+     numpy
+     packaging
+-    pydantic
+     qcs-sdk-python
+     rpcq
+     scipy
+@@ -69,7 +67,8 @@ buildPythonPackage rec {
+     types-deprecated
+     types-python-dateutil
+     types-retry
+-  ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
++    typing-extensions
++  ];
+ 
+   nativeCheckInputs = [
+     nest-asyncio

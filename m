@@ -1,17 +1,15 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
-Date: Mon, 22 Apr 2024 13:50:31 +0000
-Message-ID: <300735.c2069516429@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 14:20:51 +0000
+Message-ID: <300735.c2069630761@nixpkgs.nixlore.dev>
 In-Reply-To: <300735@nixpkgs.nixlore.dev>
 References: <300735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2069516429
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2069630761
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenzleutgeb you should only get this warning if the `lib.mdDoc` function is actually used somewhere within the code you're evaluating. Unfortunately, due to how `builtins.trace` works, there is no easy way to find out where that use site is, which can indeed be annoying if it's not in your own code but somewhere in your dependencies (indeed the definition of `lib.warn` in `lib/trivial.nix` [has a TODO item attached to it](https://github.com/NixOS/nixpkgs/blob/e8e9c5c3b1253e9347ff97a066a60746113cbfd8/lib/trivial.nix#L673-L674) that essentially says "figure out a way to show users where the warning came from").
-
-but from quickly looking at your repo, a reasonable bet is that you're getting it since `dream2nix` [still has some uses of `mdDoc` in it](https://github.com/search?q=repo%3Anix-community%2Fdream2nix%20mdDoc&type=code), and you depend on it.
+@stuebinm The offending option is actually printed: https://github.com/ngi-nix/ngipkgs/actions/runs/8780863139/job/24091654727#step:4:108 It seems that this occurrence of `lib.mdDoc` has been removed in the meantime, so I'll try updating the nixpkgs input of that Flake. We evaluate all of NixOS, i.e. all default modules of it, since we're generating option documentation, so it's not really relevant to trace down single occurrences. If it's somewhere in NixOS, it will fail our build.

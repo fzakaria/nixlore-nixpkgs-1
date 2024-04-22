@@ -1,52 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_gnome.gnome-boxes:_45.0_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:06 +0000
-Message-ID: <306080.patch.113994dfc7f3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_071/100]_gnome.gnome-applets:_3.50.0_=E2=86=92_3.52.0?=
+Date: Mon, 22 Apr 2024 18:34:07 +0000
+Message-ID: <306080.patch.8f6b296241e1@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/113994dfc7f3c61aaf6bf7f69e4bc19e266de56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/8f6b296241e11ed98052eefde2ad832a9d775eed
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-boxes/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/gnome-applets/-/compare/3.50.0...3.52.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/misc/gnome-applets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
-index 24b889fb58c3..ff100511687a 100644
---- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
-@@ -44,15 +44,16 @@
- , vte
- , glib-networking
- , qemu-utils
-+, libportal-gtk3
- }:
+diff --git a/pkgs/desktops/gnome/misc/gnome-applets/default.nix b/pkgs/desktops/gnome/misc/gnome-applets/default.nix
+index 194ad991c5b3..ffdad44de53c 100644
+--- a/pkgs/desktops/gnome/misc/gnome-applets/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-applets/default.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-boxes";
--  version = "45.0";
-+  version = "46.0";
+   pname = "gnome-applets";
+-  version = "3.50.0";
++  version = "3.52.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "zGMIDu+hR6hHKrGl/wh7l6J6tyOk7gBe1B6Mndd5jkE=";
-+    hash = "sha256-Z+616YkpSViyXDl8/FYV/2X0QxXHAAEPC54zbm80B8s=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "b3kagx8WQ+YvOJ7sCLHqPfHzr+1DqzQJb6Ic+njcgKU=";
++    hash = "sha256-bz07QoZW/21bHT7lzLfs49Kxi1S/BFes9DtxHlXi1iw=";
    };
  
-   patches = [
-@@ -114,6 +115,7 @@ stdenv.mkDerivation rec {
-     vte
-     webkitgtk_4_1
-     yajl
-+    libportal-gtk3
-   ];
- 
-   preFixup = ''
+   nativeBuildInputs = [

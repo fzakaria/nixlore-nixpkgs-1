@@ -1,53 +1,51 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] envoy: 1.27.4 -> 1.27.5
-Date: Mon, 22 Apr 2024 16:01:57 +0000
-Message-ID: <306041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] envoy: 1.27.4 -> 1.27.5
+Date: Mon, 22 Apr 2024 16:01:58 +0000
+Message-ID: <306041.patch.9d94470bd0f4@nixpkgs.nixlore.dev>
+In-Reply-To: <306041@nixpkgs.nixlore.dev>
+References: <306041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306041/commits/9d94470bd0f423546fe77430f533788bfd75da93
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes [CVE-2024-32475](https://github.com/envoyproxy/envoy/security/advisories/GHSA-3mh5-6q8v-25wj).
-
-Also fixes build failure with newer Go versions.
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/306009
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Malte Poll <1780588+malt3@users.noreply.github.com>
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/servers/http/envoy/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306041
-base-commit: a69432f36a048fa40f192244a9bca949f271a3c2
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index c30a3c47beb5..df1ac2fb250b 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -25,9 +25,9 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.27.4";
+-    rev = "9134d6a65e5c2c714d503807eb31a8490471fc5f";
+-    hash = "sha256-yM+KafKYHnyMED0/Ajc+E81ECPmmyqBSkjluvb/9880=";
++    version = "1.27.5";
++    rev = "be4f1cfd31c79fc05651efa2f88429b3c03d1d9e";
++    hash = "sha256-+sjNqq91YfyW83aq/8WoSo7Jl5QZUmtWtsajnLLMgDc=";
+   };
+ 
+   # these need to be updated for any changes to fetchAttrs
+@@ -179,8 +179,13 @@ buildBazelPackage {
+     #       |         ^
+     "--define=tcmalloc=disabled"
+   ]);
++
+   bazelFetchFlags = [
+     "--define=wasm=${wasmRuntime}"
++
++    # https://github.com/bazelbuild/rules_go/issues/3844
++    "--repo_env=GOPROXY=https://proxy.golang.org,direct"
++    "--repo_env=GOSUMDB=sum.golang.org"
+   ];
+ 
+   passthru.tests = {

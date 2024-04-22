@@ -1,17 +1,19 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv-migrate: 1.7.1 -> 1.8.0
-Date: Mon, 22 Apr 2024 07:21:34 +0000
-Message-ID: <305907.r2013945980@nixpkgs.nixlore.dev>
-In-Reply-To: <305907@nixpkgs.nixlore.dev>
-References: <305907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.11.0 -> 0.12.0
+Date: Mon, 22 Apr 2024 07:22:57 +0000
+Message-ID: <305932.c2068667539@nixpkgs.nixlore.dev>
+In-Reply-To: <305932@nixpkgs.nixlore.dev>
+References: <305932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305907#pullrequestreview-2013945980
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305932#issuecomment-2068667539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 305932` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>
+  1 package built:
+
+- csharp-ls

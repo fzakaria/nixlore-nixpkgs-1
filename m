@@ -1,16 +1,15 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulsar : could git-remote-https be broken?
-Date: Sun, 21 Apr 2024 20:23:42 +0000
-Message-ID: <303142.c2068187827@nixpkgs.nixlore.dev>
-In-Reply-To: <303142@nixpkgs.nixlore.dev>
-References: <303142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgpack-tools: include darwin
+Date: Mon, 22 Apr 2024 03:26:24 +0000
+Message-ID: <303169.c2068416351@nixpkgs.nixlore.dev>
+In-Reply-To: <303169@nixpkgs.nixlore.dev>
+References: <303169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303142#issuecomment-2068187827
-X-GitHub-Login: COLAMAroro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169#issuecomment-2068416351
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it wasn't as hard as I thought it was going to be.
-Probably not going to be able to backport because of the bump from 1.109.0 to 1.114.0, but feel free to try out the patch in #305825, targeting Unstable :)
+It works on x86_64-darwin.

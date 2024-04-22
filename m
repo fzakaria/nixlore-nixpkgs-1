@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ranger: 1.9.3 -> 1.9.3-unstable-2023-08-23
-Date: Mon, 22 Apr 2024 13:23:48 +0000
-Message-ID: <280143.rc1574753326@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 13:33:20 +0000
+Message-ID: <280143.rc1574767947@nixpkgs.nixlore.dev>
 In-Reply-To: <280143.rc1574750831@nixpkgs.nixlore.dev>
 References: <280143@nixpkgs.nixlore.dev> <280143.rc1574750831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280143#discussion_r1574753326
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280143#discussion_r1574767947
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The ranger file manager was updated from the latest release (which is a few
 
-Usually not needed, otherwise we'll have a very long list :(
+I've seen this done for package that may contain breaking changes. I'd say switching from a tagged release to tracking master is potentially a breaking change, but I'm neutral about this.

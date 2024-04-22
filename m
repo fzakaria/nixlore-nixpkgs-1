@@ -1,17 +1,15 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
-Date: Mon, 22 Apr 2024 17:26:25 +0000
-Message-ID: <305391.r2015409711@nixpkgs.nixlore.dev>
-In-Reply-To: <305391@nixpkgs.nixlore.dev>
-References: <305391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
+Date: Mon, 22 Apr 2024 18:26:17 +0000
+Message-ID: <305152.merged.1713810377@nixpkgs.nixlore.dev>
+In-Reply-To: <305152@nixpkgs.nixlore.dev>
+References: <305152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#pullrequestreview-2015409711
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cpu <cpu@users.noreply.github.com>
+Merged into staging as bda7382006d1b0e2f69b8ff37548af1db44f2bd6.

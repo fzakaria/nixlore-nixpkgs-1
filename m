@@ -1,65 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.crc: format with nixfmt
+Subject: [PATCH 0/3] python312Packages.pick: 2.2.0 -> 2.3.0
 Date: Mon, 22 Apr 2024 20:59:41 +0000
-Message-ID: <306105.patch.10cf59f9a189@nixpkgs.nixlore.dev>
-In-Reply-To: <306105@nixpkgs.nixlore.dev>
-References: <306105@nixpkgs.nixlore.dev>
+Message-ID: <306106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306105/commits/10cf59f9a1897dcd5cd1725eeca52272d17a3756
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306106
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/crc/default.nix            | 29 +++++++------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+Diff: https://github.com/wong2/pick/compare/refs/tags/v2.2.0...v2.3.0
 
-diff --git a/pkgs/development/python-modules/crc/default.nix b/pkgs/development/python-modules/crc/default.nix
-index c3983be0efef..41452149eaff 100644
---- a/pkgs/development/python-modules/crc/default.nix
-+++ b/pkgs/development/python-modules/crc/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, poetry-core
--, pytestCheckHook
--, pythonOlder
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -20,21 +21,13 @@ buildPythonPackage rec {
-     hash = "sha256-y30tnGG+G9dWBO8MUFYm2IGHiGIPbv4kB2VwhV0/C74=";
-   };
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "crc"
--  ];
-+  pythonImportsCheck = [ "crc" ];
- 
--  disabledTestPaths = [
--    "test/bench"
--  ];
-+  disabledTestPaths = [ "test/bench" ];
- 
-   meta = with lib; {
-     description = "Python module for calculating and verifying predefined & custom CRC's";
+Changelog: https://github.com/wong2/pick/releases/tag/v2.3.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306106
+base-commit: 2a7a80ac27f403e10c1bdbd7cab3a1653a33816b

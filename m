@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: remove /nix/store prefix from backblaze-b2 --help ?
-Date: Sun, 21 Apr 2024 23:00:17 +0000
-Message-ID: <288102.closed.1713740417@nixpkgs.nixlore.dev>
-In-Reply-To: <288102@nixpkgs.nixlore.dev>
-References: <288102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 8.2.4 -> 8.2.6
+Date: Mon, 22 Apr 2024 09:31:14 +0000
+Message-ID: <288435.merged.1713778274@nixpkgs.nixlore.dev>
+In-Reply-To: <288435@nixpkgs.nixlore.dev>
+References: <288435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288102
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 62da21bd8fce41b0aec3940845fce8959c6fc077.

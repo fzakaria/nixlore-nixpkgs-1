@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Tobi34" <Tobi34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
-Date: Mon, 22 Apr 2024 19:32:13 +0000
-Message-ID: <305876.c2070770928@nixpkgs.nixlore.dev>
-In-Reply-To: <305876@nixpkgs.nixlore.dev>
-References: <305876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot-chat: 0.13.2024022301 -> 0.14.2024032901
+Date: Mon, 22 Apr 2024 19:32:19 +0000
+Message-ID: <305830.c2070771229@nixpkgs.nixlore.dev>
+In-Reply-To: <305830@nixpkgs.nixlore.dev>
+References: <305830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#issuecomment-2070770928
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305830#issuecomment-2070771229
+X-GitHub-Login: Tobi34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like there's eval errors, idk what the errors are since I'm on mobile but they need to be fixed.
-
-eval errors due to a bad merge in staging but had to wait till fix merged https://github.com/NixOS/nixpkgs/pull/306036.
-
-@ofborg eval
+#305830 and  #305633 are my first pull requests on github and nixpkgs. How will these continue ?

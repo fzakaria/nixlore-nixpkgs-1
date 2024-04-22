@@ -1,23 +1,15 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autopsy: init at 4.21.0
-Date: Mon, 22 Apr 2024 19:52:45 +0000
-Message-ID: <305130.c2070836239@nixpkgs.nixlore.dev>
-In-Reply-To: <305130@nixpkgs.nixlore.dev>
-References: <305130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ayatana-indicator-sound: init & add to Lomiri
+Date: Mon, 22 Apr 2024 20:08:07 +0000
+Message-ID: <305127.c2070864205@nixpkgs.nixlore.dev>
+In-Reply-To: <305127@nixpkgs.nixlore.dev>
+References: <305127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305130#issuecomment-2070836239
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305127#issuecomment-2070864205
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked sourceProvenance for `binaryNativeCode`. While most dependencies are JAR files with precompiled bytecode, the release also contains some precompiled native binaries, mostly for windows, but also some ELF files for linux (listed below). I suspect some of the jar files to also contain compiled native code.
-
-```
-platform/modules/lib/amd64/linux/libjnidispatch-nb.so
-autopsy/markmckinnon/Export_Srudb_Linux
-autopsy/markmckinnon/parse_prefetch_linux
-autopsy/modules/lib/amd64/libheifconvert.so
-autopsy/modules/lib/x86_64/libheifconvert.so
-```
+Okay, lomiri VM test is seemingly consistently failing on aarch64 ofborg when it tries to use OCR on indicator-client. That app behaves pretty inconsistently with only a keyboard so it kind of sucks for this kind of testing, but it *used* to work well enough in previous runs. Might be better to put some time into that ydotool module PR, so I can rewrite the indicator part of the test to not have to rely on indicator-client…

@@ -1,21 +1,23 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix typo in abstractions.section.md
-Date: Mon, 22 Apr 2024 17:51:08 +0000
-Message-ID: <305836.r2015457825@nixpkgs.nixlore.dev>
-In-Reply-To: <305836@nixpkgs.nixlore.dev>
-References: <305836@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud: `Failed to get an iterator for log entries: Logreader application only supports "file" log_type`
+Date: Mon, 22 Apr 2024 17:53:10 +0000
+Message-ID: <306003.c2070430200@nixpkgs.nixlore.dev>
+In-Reply-To: <306003@nixpkgs.nixlore.dev>
+References: <306003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305836#pullrequestreview-2015457825
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306003#issuecomment-2070430200
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I guess it is not possible to disable logreader when installing nextcloud,
+> if the log_type is not set to file, or something like this?
 
-Awesome, thank you for your contribution! Indeed, this should be fixed. I acknowledge that this typo can cause confusion.
+The information which app is _enabled_ is part of the application state, not the configuration. Precisely, the information is in the `oc_appconfig` table. So we can't do much about that.
 
-I would merge this if I had the permissions.
+> [...] restore this behavior
 
-Reviewed-by: iblech <iblech@users.noreply.github.com>
+There's nothing to restore though. The logreader attempted to read on NC27 already, but failed silently.
+The default is still syslog. Errors can be found via `journalctl -t Nextcloud` (or `journalctl -u phpfpm-nextcloud`) by default.

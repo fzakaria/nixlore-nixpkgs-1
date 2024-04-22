@@ -1,15 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wire-desktop: mac 3.32.4589 -> 3.35.4861, linux 3.32.3079 -> 3.35.3348
-Date: Sat, 20 Apr 2024 21:41:57 +0000
-Message-ID: <293769.merged.1713649317@nixpkgs.nixlore.dev>
-In-Reply-To: <293769@nixpkgs.nixlore.dev>
-References: <293769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] testers.nixosTest: Deprecate
+Date: Mon, 22 Apr 2024 17:18:51 +0000
+Message-ID: <293891.rc1575111793@nixpkgs.nixlore.dev>
+In-Reply-To: <293891.rc1516358652@nixpkgs.nixlore.dev>
+References: <293891@nixpkgs.nixlore.dev> <293891.rc1516358652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293769
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293891#discussion_r1575111793
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8100ca5e4d982e642420815331e35720632f353.
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -118,6 +118,7 @@
+>         * make sense for this evaluation of Nixpkgs.
+>         */
+>        nixosTesting =
+> +        lib.warn "testers.nixosTest is deprecated. Use testers.runNixOSTest instead."
+
+Never mind, looks like that doesn't work either..
+
+Thinking about this again, I believe we need to not expose the attribute at all if `config.allowAliases = false` (which then also prevents uses in Nixpkgs).

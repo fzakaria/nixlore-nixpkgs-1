@@ -1,17 +1,20 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
-Date: Mon, 22 Apr 2024 04:29:41 +0000
-Message-ID: <305876.r2013737586@nixpkgs.nixlore.dev>
-In-Reply-To: <305876@nixpkgs.nixlore.dev>
-References: <305876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uxsim: init at 1.1.1
+Date: Mon, 22 Apr 2024 04:33:56 +0000
+Message-ID: <305902.c2068470422@nixpkgs.nixlore.dev>
+In-Reply-To: <305902@nixpkgs.nixlore.dev>
+References: <305902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#pullrequestreview-2013737586
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305902#issuecomment-2068470422
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 305902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+  2 packages built:
+
+- python311Packages.uxsim
+- python311Packages.uxsim.dist

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: 0.9.29 -> 0.9.31
-Date: Mon, 22 Apr 2024 01:25:37 +0000
-Message-ID: <299789.merged.1713749137@nixpkgs.nixlore.dev>
-In-Reply-To: <299789@nixpkgs.nixlore.dev>
-References: <299789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Mesa reword mass build
+Date: Mon, 22 Apr 2024 07:41:24 +0000
+Message-ID: <299572.c2068702227@nixpkgs.nixlore.dev>
+In-Reply-To: <299572@nixpkgs.nixlore.dev>
+References: <299572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299789
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299572#issuecomment-2068702227
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b2232a9f49e52e8f7fd459f831475b480e5d13f7.
+Merged.  All but the `[mass-rebuild]` commits were there already.  For those two I just resolved trivial conflict and amended commit message.

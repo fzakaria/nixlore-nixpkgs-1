@@ -1,41 +1,33 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_python3Packages.pygobject:_3.48.1_=E2=86=92_3.4?= =?utf-8?q?8.2?=
-Date: Mon, 22 Apr 2024 18:34:32 +0000
-Message-ID: <306080.patch.b11de316f0cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.gst-python: reenable tests
+Date: Mon, 22 Apr 2024 18:34:33 +0000
+Message-ID: <306080.patch.c7444c4b5406@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/b11de316f0cfcacf961677344371ed5312851c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/c7444c4b54063403b327ec2cb5c470e35afbceb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.48.1...3.48.2
 ---
- pkgs/development/python-modules/pygobject/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gst-python/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 97dd108470f3..c80d7a6dda56 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 6e9667b8f581..374fbe4f1a1c 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -51,9 +51,7 @@ buildPythonPackage rec {
+     "-Dpython=${python.pythonOnBuildForHost.interpreter}"
+   ];
  
- buildPythonPackage rec {
-   pname = "pygobject";
--  version = "3.48.1";
-+  version = "3.48.2";
+-  # Reenable pending upstream fix in pygobject
+-  # https://gitlab.gnome.org/GNOME/pygobject/-/issues/624
+-  doCheck = false;
++  doCheck = true;
  
-   outputs = [ "out" "dev" ];
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-OgosDA8lkxtYQGScVINLnlimMUjTf6n2MIiHtwJ+FcI=";
-+    hash = "sha256-B5SutKm+MaCSrCBiG19U7CgPkYWUPTKLEFza5imK0ac=";
-   };
- 
-   depsBuildBuild = [
+   # TODO: Meson setup hook does not like buildPythonPackage
+   # https://github.com/NixOS/nixpkgs/issues/47390

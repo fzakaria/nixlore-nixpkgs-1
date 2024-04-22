@@ -1,43 +1,23 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump peter-evans/create-pull-request from 6.0.2 to 6.0.4
-Date: Mon, 22 Apr 2024 11:32:01 +0000
-Message-ID: <305980.patch.8533a6f3f89a@nixpkgs.nixlore.dev>
-In-Reply-To: <305980@nixpkgs.nixlore.dev>
-References: <305980@nixpkgs.nixlore.dev>
+Subject: Re: skanpage: failing to start on sway
+Date: Mon, 22 Apr 2024 11:34:03 +0000
+Message-ID: <305959.c2069164942@nixpkgs.nixlore.dev>
+In-Reply-To: <305959@nixpkgs.nixlore.dev>
+References: <305959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305980/commits/8533a6f3f89ab0a482dc452d83522c3e8254fdb6
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305959#issuecomment-2069164942
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 6.0.2 to 6.0.4.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/70a41aba780001da0a30141984ae2a0c95d8704e...9153d834b60caba6d51c9b9510b087acf9f33f83)
+Setting the style to breeze using qt.style doesn't change the qt5 skanpage, kde skanpage now fails with
+```
+QQmlApplicationEngine failed to load component
+qrc:/qml/MainWindow.qml: module "breeze" is not installed
+```
 
----
-updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+(despite actually having set the style, as well as having installed kdePackages.breeze when it didn't work at first, but that had no effect)
 
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/update-terraform-providers.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index 9b7ec5cc59b0..e91e70c6b3fd 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -46,7 +46,7 @@ jobs:
-         run: |
-           git clean -f
-       - name: create PR
--        uses: peter-evans/create-pull-request@70a41aba780001da0a30141984ae2a0c95d8704e # v6.0.2
-+        uses: peter-evans/create-pull-request@9153d834b60caba6d51c9b9510b087acf9f33f83 # v6.0.4
-         with:
-           body: |
-             Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+To note: My own QT6 application (swaymux) has worked perfectly at any point in these experiments, and same holds true for other kde apps like dolphin (although the styling does weird things if i set breeze, but that isn't the point right now). Literally only skanpage is giving me trouble...

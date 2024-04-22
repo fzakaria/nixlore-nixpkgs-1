@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/akkoma: Fix media proxy URLs after upgrade
-Date: Mon, 22 Apr 2024 20:25:41 +0000
-Message-ID: <305155.r2015742632@nixpkgs.nixlore.dev>
-In-Reply-To: <305155@nixpkgs.nixlore.dev>
-References: <305155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.mBvs: fixed build
+Date: Mon, 22 Apr 2024 20:41:06 +0000
+Message-ID: <305311.c2070916147@nixpkgs.nixlore.dev>
+In-Reply-To: <305311@nixpkgs.nixlore.dev>
+References: <305311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305155#pullrequestreview-2015742632
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305311#issuecomment-2070916147
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change looks coherent to me. @tcmal and @illdefined can you check since you reviewed the last change?
+Seems to be working on x86_64-linux. I ran some examples.

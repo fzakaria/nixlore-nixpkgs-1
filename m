@@ -1,39 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_084/100]_gnome.gnome-font-viewer:_45.0_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:20 +0000
-Message-ID: <306080.patch.30300a0e03c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_libgweather:_4.4.0_=E2=86=92_4.4.2?=
+Date: Mon, 22 Apr 2024 18:34:21 +0000
+Message-ID: <306080.patch.e055a4c51d6a@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/30300a0e03c882e90ad1fdf9cd6d897fc3a9f2c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/e055a4c51d6a474c1ed212d8956b0d759a36ab51
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-font-viewer/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/libgweather/-/compare/4.4.0...4.4.2
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/gnome-font-viewer/default.nix | 4 ++--
+ pkgs/development/libraries/libgweather/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-index 9e5003ae2f35..5a0f8d82cb53 100644
---- a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
+index 53c4b5f259b7..5c88a71688fd 100644
+--- a/pkgs/development/libraries/libgweather/default.nix
++++ b/pkgs/development/libraries/libgweather/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-font-viewer";
--  version = "45.0";
-+  version = "46.0";
+   pname = "libgweather";
+-  version = "4.4.0";
++  version = "4.4.2";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "l8traN2mDeCrMDg4NYbx5LwdpaSPRAJb1rvnTqBcKwg=";
-+    hash = "sha256-WS9AHkhdAswETUh7tcjgTJYdpoViFnaKWfH/mL0tU3w=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "Nm6Gb/KnCLiUz+qUdbjo/1TLPitHfqcqit4Nq+5fSKQ=";
++    hash = "sha256-puQntHcK2kiUXzqpBq9xD8gzz/DULfkfGCgwJ0DXlOw=";
    };
  
-   doCheck = true;
+   patches = [

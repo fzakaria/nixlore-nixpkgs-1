@@ -1,36 +1,40 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_056/100]_gst=5Fall=5F1.gst-libav:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
-Date: Mon, 22 Apr 2024 18:33:52 +0000
-Message-ID: <306080.patch.c1be5e36e37c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_057/100]_gst=5Fall=5F1.gst-editing-services:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
+Date: Mon, 22 Apr 2024 18:33:53 +0000
+Message-ID: <306080.patch.61e2fc94b27b@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/c1be5e36e37c44934d89da598a9141720cd997db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/61e2fc94b27b82e0fae883d9f7428bbb33a19eae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/libav/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index ae54995a1c3e..3fab7d0be63c 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index adb737bb1be7..4c292a60c205 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -18,7 +18,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-libav";
+   pname = "gst-editing-services";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-GS99J9IcHnxywzmiZHqbDCR/7cYupQKRFfjD4i67h9g=";
-+    hash = "sha256-VJt4IftaTIZtYZeIhJYBUQbMbslv+xKmTm76kaplYv0=";
+-    hash = "sha256-NVOtOALczeDA7xRhiBrNm1W934rfdR3ky1G3+MtQRA0=";
++    hash = "sha256-3WZlw2ABHhafwQfMSnIYFWEm+VUXC/Pot3pnZrRAFzM=";
    };
  
-   outputs = [ "out" "dev" ];
+   nativeBuildInputs = [

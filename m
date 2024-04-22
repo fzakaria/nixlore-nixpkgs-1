@@ -1,15 +1,33 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wehat-uos: link license to prevent being garbage collected
-Date: Mon, 22 Apr 2024 16:41:24 +0000
-Message-ID: <305929.c2070176492@nixpkgs.nixlore.dev>
-In-Reply-To: <305929@nixpkgs.nixlore.dev>
-References: <305929@nixpkgs.nixlore.dev>
+Subject: Package request: cyberdrop-dl
+Date: Mon, 22 Apr 2024 16:42:15 +0000
+Message-ID: <306050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305929#issuecomment-2070176492
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306050
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`keep-outputs = true;` brings extra overhead though, as we only have to keep those in `requireFile` and others can still be retrieved from source or cache.
+**Project description**
+
+Bulk downloader for multiple file hosts.
+
+Poetry based python project.
+
+**Metadata**
+
+* homepage URL: https://github.com/Jules-WinnfieldX/CyberDropDownloader
+* source URL: https://github.com/Jules-WinnfieldX/CyberDropDownloader
+* license: gpl3
+* platforms: linux, darwin
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306050

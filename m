@@ -1,15 +1,48 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] rocmPackages: use compressed device binaries to save space
-Date: Mon, 22 Apr 2024 06:22:41 +0000
-Message-ID: <305920.c2068578914@nixpkgs.nixlore.dev>
-In-Reply-To: <305920@nixpkgs.nixlore.dev>
-References: <305920@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.pydevd
+Date: Mon, 22 Apr 2024 06:23:37 +0000
+Message-ID: <305923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920#issuecomment-2068578914
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305923
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should probably backport https://github.com/llvm/llvm-project/commit/61b13e0dfe1b476d9bf0fe477983be8471cfd26b for good measure, will try after `composable_kernel` finishes building.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. `nix-shell -p python311Packages.pydevd`
+
+### Build log
+
+[same as hydra](https://hydra.nixos.org/build/256854657/log)
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.7, NixOS, 24.05 (Uakari), 24.05pre614481.5c24cf2f0a12`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305923

@@ -1,32 +1,26 @@
-From: "dmyTRUEk" <dmyTRUEk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.pipe
-Date: Mon, 22 Apr 2024 15:23:04 +0000
-Message-ID: <306028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: Fix FreeBSD build
+Date: Mon, 22 Apr 2024 15:23:21 +0000
+Message-ID: <306027.rc1574950090@nixpkgs.nixlore.dev>
+In-Reply-To: <306027.patch.81931f54c2cc@nixpkgs.nixlore.dev>
+References: <306027@nixpkgs.nixlore.dev> <306027.patch.81931f54c2cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306028
-X-GitHub-Login: dmyTRUEk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306027#discussion_r1574950090
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+> @@ -124,6 +124,7 @@ stdenv.mkDerivation (rec {
+>    # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
+>    # support linker scripts so the external cxxabi needs to be symlinked in
 
-A Python library to use infix notation in Python 
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/pipe/
-* source URL: https://github.com/JulienPalard/Pipe
-* license: MIT
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306028
+```suggestion
+  # support linker scripts so the external cxxabi needs to be symlinked in.
+  #
+  # Older versions (at least 12) install the headers in `$out`. They will be
+  # moved to `$dev` eventually either way, but we move them now so the
+  # `lndir` invocation succeeds.
+```

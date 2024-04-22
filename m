@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: unstable-2024-04-15 -> unstable-2024-04-20
-Date: Mon, 22 Apr 2024 09:32:33 +0000
-Message-ID: <305850.merged.1713778353@nixpkgs.nixlore.dev>
-In-Reply-To: <305850@nixpkgs.nixlore.dev>
-References: <305850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: unstable-2024-04-12 -> unstable-2024-04-19
+Date: Mon, 22 Apr 2024 09:32:41 +0000
+Message-ID: <305849.r2014261497@nixpkgs.nixlore.dev>
+In-Reply-To: <305849@nixpkgs.nixlore.dev>
+References: <305849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305849#pullrequestreview-2014261497
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf016a4440c156b8defe403782b1ae6aa5ecff2e.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

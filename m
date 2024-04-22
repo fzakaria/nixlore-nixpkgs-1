@@ -1,15 +1,17 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lx-music-desktop: init at 2.7.0
-Date: Mon, 22 Apr 2024 13:49:49 +0000
-Message-ID: <306002.c2069513572@nixpkgs.nixlore.dev>
-In-Reply-To: <306002@nixpkgs.nixlore.dev>
-References: <306002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove discouraged enablePHP config from abstractions example
+Date: Mon, 22 Apr 2024 13:58:58 +0000
+Message-ID: <305966.c2069547625@nixpkgs.nixlore.dev>
+In-Reply-To: <305966@nixpkgs.nixlore.dev>
+References: <305966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306002#issuecomment-2069513572
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305966#issuecomment-2069547625
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried. This package involves Node.js native modules, but I don't know how to rebuild them against Electron provided by nixpkgs. It seems that `buildNpmPackage` is unable to achieve this goal. IIRC `buildNpmPackage` indeed builds those modules, but it uses sources from Node.js itself instead of Electron. Any relevant advice will be appreciated.
+Thanks for your feedback - now on the correct PR :)
+
+This is my first contribution to the Nix ecosystem. How will we proceed from here? I also read about backporting, is this something a maintainer (you?) will do, or is this on me after the PR got merged?

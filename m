@@ -1,48 +1,42 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxipng: 9.0.0 -> 9.1.1
-Date: Mon, 22 Apr 2024 08:48:05 +0000
-Message-ID: <305955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxipng: 9.0.0 -> 9.1.1
+Date: Mon, 22 Apr 2024 08:48:06 +0000
+Message-ID: <305955.patch.75d3b62efc6d@nixpkgs.nixlore.dev>
+In-Reply-To: <305955@nixpkgs.nixlore.dev>
+References: <305955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305955/commits/75d3b62efc6d2fee3626841ca11917a93bb636c9
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- https://github.com/shssoichiro/oxipng/releases/tag/v9.1.0
-- https://github.com/shssoichiro/oxipng/releases/tag/v9.1.1
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/shssoichiro/oxipng/releases/tag/v9.1.0
 ---
+ pkgs/tools/graphics/oxipng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305955
-base-commit: c11f3bdd812051a60739a4cc9ed450e8ce8b2527
+diff --git a/pkgs/tools/graphics/oxipng/default.nix b/pkgs/tools/graphics/oxipng/default.nix
+index 23f9692597a3..4650db3e506d 100644
+--- a/pkgs/tools/graphics/oxipng/default.nix
++++ b/pkgs/tools/graphics/oxipng/default.nix
+@@ -1,15 +1,15 @@
+ { lib, stdenv, fetchCrate, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  version = "9.0.0";
++  version = "9.1.1";
+   pname = "oxipng";
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    hash = "sha256-1OpSweosYiqtLqCcAw1EsAtBAYVc/VH8kRtVSpmTytM=";
++    hash = "sha256-I+1yQQEzhGApvHxPM8W1wySQtDglGp3V4vkwoTd92EU=";
+   };
+ 
+-  cargoHash = "sha256-kPdAfqMNOoQPSdv+VLRDUr6AXGPy47UnldXwvpwKp6s=";
++  cargoHash = "sha256-miXrQVFahz9WYRCduSF5+RSY4j/XNEt8lnSuOohBUFU=";
+ 
+   doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
+ 

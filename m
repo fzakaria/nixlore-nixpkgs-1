@@ -1,29 +1,17 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "mattchrist" <mattchrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-plus-icons: unstable-2023-12-07 -> 5.3.1
-Date: Mon, 22 Apr 2024 12:27:10 +0000
-Message-ID: <305716.rc1574670151@nixpkgs.nixlore.dev>
-In-Reply-To: <305716.patch.23211a90d8f7@nixpkgs.nixlore.dev>
-References: <305716@nixpkgs.nixlore.dev> <305716.patch.23211a90d8f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] brscan5: 1.3.0-0 -> 1.3.1-0
+Date: Mon, 22 Apr 2024 12:37:18 +0000
+Message-ID: <305774.r2014639482@nixpkgs.nixlore.dev>
+In-Reply-To: <305774@nixpkgs.nixlore.dev>
+References: <305774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305716#discussion_r1574670151
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305774#pullrequestreview-2014639482
+X-GitHub-Login: mattchrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gruvbox-plus-icons/package.nix b/pkgs/by-name/gr/gruvbox-plus-icons/package.nix
-> @@ -8,15 +8,15 @@
-> [...]
-> +  version = "5.3.1";
->  
->    src = fetchFromGitHub {
->      owner = "SylEleuth";
->      repo = "gruvbox-plus-icon-pack";
-> -    rev = "f3109979fe93b31ea14eb2d5c04247a895302ea0";
-> -    sha256 = "sha256-EijTEDkPmcDcMhCuL6fOWjU9eXFUwmeOEwfGlxadb1U=";
-> +    rev = "v${version}";
+Approved.
 
-```suggestion
-    rev = "v${finalAttrs.version}";
-```
+Reviewed-by: mattchrist <mattchrist@users.noreply.github.com>

@@ -1,19 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.nord: update repo and metadata
-Date: Sun, 21 Apr 2024 09:15:54 +0000
-Message-ID: <290575.r2013360287@nixpkgs.nixlore.dev>
-In-Reply-To: <290575@nixpkgs.nixlore.dev>
-References: <290575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
+Date: Mon, 22 Apr 2024 09:20:24 +0000
+Message-ID: <290979.c2068905186@nixpkgs.nixlore.dev>
+In-Reply-To: <290979@nixpkgs.nixlore.dev>
+References: <290979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290575#pullrequestreview-2013360287
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#issuecomment-2068905186
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Right, thanks for the reminder. Adding it later today.
 
-lgtm
+Just for the sake of notifying; this was pushed that very same day already.
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+cc/ @SomeoneSerge

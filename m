@@ -1,37 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_gnome.sushi:_45.0_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:31 +0000
-Message-ID: <306080.patch.ff0df2d5d3b3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_096/100]_python3Packages.pygobject:_3.48.1_=E2=86=92_3.4?= =?utf-8?q?8.2?=
+Date: Mon, 22 Apr 2024 18:34:32 +0000
+Message-ID: <306080.patch.b11de316f0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/ff0df2d5d3b349323f78363ec42f521816605a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/b11de316f0cfcacf961677344371ed5312851c55
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/sushi/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.48.1...3.48.2
 ---
- pkgs/desktops/gnome/core/sushi/default.nix | 4 ++--
+ pkgs/development/python-modules/pygobject/3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
-index 0765b7af0be7..1d94a52605ca 100644
---- a/pkgs/desktops/gnome/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome/core/sushi/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index 97dd108470f3..c80d7a6dda56 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -17,7 +17,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "sushi";
--  version = "45.0";
-+  version = "46.0";
+ buildPythonPackage rec {
+   pname = "pygobject";
+-  version = "3.48.1";
++  version = "3.48.2";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/sushi/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "al8UsFo0cf5DhTzCsOGuVITX+fhvfqN2F5gpub9Kwd0=";
-+    hash = "sha256-lghbqqQwqyFCxgaqtcR+L7sv0+two1ITfmXFmlig8sY=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-OgosDA8lkxtYQGScVINLnlimMUjTf6n2MIiHtwJ+FcI=";
++    hash = "sha256-B5SutKm+MaCSrCBiG19U7CgPkYWUPTKLEFza5imK0ac=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [

@@ -1,27 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/python: explain format parameter
-Date: Mon, 22 Apr 2024 22:36:48 +0000
-Message-ID: <306119.rc1575424790@nixpkgs.nixlore.dev>
-In-Reply-To: <306119.patch.c29c87fe61bc@nixpkgs.nixlore.dev>
-References: <306119@nixpkgs.nixlore.dev> <306119.patch.c29c87fe61bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pynotifier: init at 0.5.0
+Date: Mon, 22 Apr 2024 22:42:32 +0000
+Message-ID: <306122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306119#discussion_r1575424790
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306122
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -174,10 +174,20 @@ following are specific to `buildPythonPackage`:
-> [...]
-> +  use the existing [hooks](#setup-hooks) or provide your own logic to build and install the
->    package. This can be useful for packages that don't support the pyproject
->    format. When unset, the legacy `setuptools` hooks are used for backwards
-> -  compatibility.
-> +  compatibility, however, this behavior can be modified with the `format` parameter.
-> +* `format`: If `pyproject` is set to true, this value will be set to `"pyproject"`. If
-> +  `pyproject` is set to false, `format` will be set to `"other"`. If `pyproject`
-> +  is unset, `format` allows for these following values:
+## Description of changes
 
-There's a bit of overlap between the descriptions of `pyproject` and `format`. Wasn't sure the best way to remedy the duplication.
+fixes https://github.com/NixOS/nixpkgs/issues/241694
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306122
+base-commit: 0bc0740fa3c2bb5cc322f87f119711ef5de59f5d

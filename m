@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.notus-scanner: 22.6.2 -> 22.6.3
-Date: Mon, 22 Apr 2024 14:03:21 +0000
-Message-ID: <306005.patch.a3be55a33cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <306005@nixpkgs.nixlore.dev>
-References: <306005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] rocmPackages: use compressed device binaries to save space
+Date: Mon, 22 Apr 2024 14:06:01 +0000
+Message-ID: <305920.c2069574208@nixpkgs.nixlore.dev>
+In-Reply-To: <305920@nixpkgs.nixlore.dev>
+References: <305920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306005/commits/a3be55a33cb7d137e0f452acdeaa65e5419d381a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920#issuecomment-2069574208
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notus-scanner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I tried cherry-picking it, but it seems like the corresponding binary cache hasn't been built so I would need to build 99 derivations :sweat_smile: I guess I'll just wait in the meantime while I upstream the code and see if I can get some feedback from AMD folks.
 
-diff --git a/pkgs/development/python-modules/notus-scanner/default.nix b/pkgs/development/python-modules/notus-scanner/default.nix
-index 51a41bedc920..f93093089ea2 100644
---- a/pkgs/development/python-modules/notus-scanner/default.nix
-+++ b/pkgs/development/python-modules/notus-scanner/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "notus-scanner";
--  version = "22.6.2";
-+  version = "22.6.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-V70cFSfQ9SuLhCSUa8DuYA7qaabwiK9IbIkYcQMgVUk=";
-+    hash = "sha256-LYYof/s0OvXMbEH7jyFIymUVrWYUd/6lychIzfPlylc=";
-   };
- 
-   pythonRelaxDeps = [
+If you can give me a branch with it picked I can run the build for you on my beefy machine

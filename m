@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvchecker: 2.14 -> 2.14.1
-Date: Sun, 21 Apr 2024 23:57:41 +0000
-Message-ID: <305524.merged.1713743861@nixpkgs.nixlore.dev>
-In-Reply-To: <305524@nixpkgs.nixlore.dev>
-References: <305524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.191.0 -> 0.195.0
+Date: Mon, 22 Apr 2024 00:11:40 +0000
+Message-ID: <305544.merged.1713744700@nixpkgs.nixlore.dev>
+In-Reply-To: <305544@nixpkgs.nixlore.dev>
+References: <305544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305544
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd1279914d34ce0eaf321f3ca3b1e9bf69633706.
+Merged into master as 5fb4842fc427d897418236025eeb04efeb10969f.

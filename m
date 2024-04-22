@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wljoywake: init at 0.3
-Date: Thu, 18 Apr 2024 10:57:51 +0000
-Message-ID: <281746.rc1570488808@nixpkgs.nixlore.dev>
-In-Reply-To: <281746@nixpkgs.nixlore.dev>
-References: <281746@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 16:24:23 +0000
+Message-ID: <281746.rc1575040240@nixpkgs.nixlore.dev>
+In-Reply-To: <281746.rc1570488808@nixpkgs.nixlore.dev>
+References: <281746@nixpkgs.nixlore.dev> <281746.rc1570488808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281746#discussion_r1570488808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281746#discussion_r1575040240
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wayland-protocols
 > +    wayland-scanner
 
-wayland-scanner goes to nativeBuildInputs
+Done

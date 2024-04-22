@@ -1,49 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.hydra-nvim: 2023-02-06 -> 2024-03-15
-Date: Mon, 22 Apr 2024 10:03:52 +0000
-Message-ID: <305961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.hydra-nvim: 2023-02-06 -> 2024-03-15
+Date: Mon, 22 Apr 2024 10:03:53 +0000
+Message-ID: <305961.patch.32a833183e73@nixpkgs.nixlore.dev>
+In-Reply-To: <305961@nixpkgs.nixlore.dev>
+References: <305961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305961/commits/32a833183e7398451fef612ea5a7cbb83ad3615f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Switch to the maintained fork of [hydra.nvim](https://github.com/nvimtools/hydra.nvim).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
+ pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305961
-base-commit: 8a3f95b79ba3083cfff90752296ef8a52a6bec9a
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c51621873ea3..633e7b1a6c9c 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4703,14 +4703,14 @@ final: prev:
+ 
+   hydra-nvim = buildVimPlugin {
+     pname = "hydra.nvim";
+-    version = "2023-02-06";
++    version = "2024-03-15";
+     src = fetchFromGitHub {
+-      owner = "anuvyklack";
++      owner = "nvimtools";
+       repo = "hydra.nvim";
+-      rev = "3ced42c0b6a6c85583ff0f221635a7f4c1ab0dd0";
+-      sha256 = "1dwhi2543drbncrqx80nsi5hw48d6my4wbsp71gx6m0clkp4469h";
++      rev = "8578056a2226ed49fc608167edc143a87f75d809";
++      sha256 = "sha256-Qxp2FigXlupAw/ZwZRVJ+hRKzVRtupV6L4a6jOslwI0=";
+     };
+-    meta.homepage = "https://github.com/anuvyklack/hydra.nvim/";
++    meta.homepage = "https://github.com/nvimtools/hydra.nvim/";
+   };
+ 
+   i3config-vim = buildVimPlugin {
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 07fff8a3a62b..9d1655abeaab 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -393,7 +393,7 @@ https://github.com/smoka7/hop.nvim/,,
+ https://github.com/rktjmp/hotpot.nvim/,,
+ https://github.com/lewis6991/hover.nvim/,HEAD,
+ https://github.com/othree/html5.vim/,HEAD,
+-https://github.com/anuvyklack/hydra.nvim/,HEAD,
++https://github.com/nvimtools/hydra.nvim/,HEAD,
+ https://github.com/mboughaba/i3config.vim/,,
+ https://github.com/cocopon/iceberg.vim/,,
+ https://github.com/idris-hackers/idris-vim/,,

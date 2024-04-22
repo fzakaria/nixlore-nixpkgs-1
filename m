@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biglybt: init at 3.5.0.0
-Date: Sat, 20 Apr 2024 20:10:03 +0000
-Message-ID: <287104.merged.1713643803@nixpkgs.nixlore.dev>
-In-Reply-To: <287104@nixpkgs.nixlore.dev>
-References: <287104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
+Date: Mon, 22 Apr 2024 16:27:08 +0000
+Message-ID: <287236.r2015267565@nixpkgs.nixlore.dev>
+In-Reply-To: <287236@nixpkgs.nixlore.dev>
+References: <287236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287104
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#pullrequestreview-2015267565
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024e5735ed94d6e61a9346c47366c4bc856e7416.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

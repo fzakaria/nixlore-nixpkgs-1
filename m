@@ -1,32 +1,49 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mwprocapture: fix incorrect hash
-Date: Mon, 22 Apr 2024 12:34:33 +0000
-Message-ID: <305990.patch.6c309c37abc0@nixpkgs.nixlore.dev>
-In-Reply-To: <305990@nixpkgs.nixlore.dev>
-References: <305990@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.ddterm: `Please install packages that provide the following files: Handy-1.typelib` error
+Date: Mon, 22 Apr 2024 12:34:54 +0000
+Message-ID: <305991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305990/commits/6c309c37abc0def6877310d044f4c6822b2fc8f2
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305991
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mwprocapture 1.3.0.4390 driver has been republished by Magewell without a version change.
----
- pkgs/os-specific/linux/mwprocapture/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+When the ddterm is toggled, the following error appears in a notification:
+`Please install packages that provide the following files: Handy-1.typelib`.
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index a90a8716cca9..2b4628762f10 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${subVersion}.tar.gz";
--    sha256 = "sha256-HOVAR9auc8ulENPLoI0scdCMZoSbDYkTaCLgZoFG7eU=";
-+    sha256 = "sha256-a2cU7PYQh1KR5eeMhMNx2Sc3HHd7QvCG9+BoJyVPp1Y=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install and enable gnomeExtensions.ddterm.
+2. Toggle it with the configured hotkey.
+
+### Expected behavior
+`ddterm` should appear.
+
+### Notify maintainers
+
+@piegamesde
+Thanks!
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05.20240419.5c24cf2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/v4pcs3nzx54m5bmxd39win0rgl2d2hbx-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305991

@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libcxx: Fix FreeBSD build
-Date: Mon, 22 Apr 2024 01:15:35 +0000
-Message-ID: <305408.c2068313639@nixpkgs.nixlore.dev>
-In-Reply-To: <305408@nixpkgs.nixlore.dev>
-References: <305408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXmu: 1.1.4 -> 1.2.1
+Date: Mon, 22 Apr 2024 02:17:49 +0000
+Message-ID: <305393.merged.1713752269@nixpkgs.nixlore.dev>
+In-Reply-To: <305393@nixpkgs.nixlore.dev>
+References: <305393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305408#issuecomment-2068313639
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305393
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ghostofannalee these sorts of mistakes are quite likely --- I don't begrudge the author. That is why @RossComputerGuy doing the deduplication is such a good thing! --- it's best to make that mistake much less likely than try to just be more vigilant than is feasible.
+Merged into staging as 832d8d50dd5b2bfadb11e968b954395297171c4f.

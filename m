@@ -1,50 +1,47 @@
-From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
+From: "Sebastian Wendel" <nixpkgs.aiX5ph@srx.digital>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/prometheus-github-exporter: init
-Date: Mon, 22 Apr 2024 12:57:14 +0000
-Message-ID: <305997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-github-exporter: init at 1.1.0
+Date: Mon, 22 Apr 2024 12:57:15 +0000
+Message-ID: <305997.patch.bfb984b2f108@nixpkgs.nixlore.dev>
+In-Reply-To: <305997@nixpkgs.nixlore.dev>
+References: <305997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305997/commits/bfb984b2f1082bd5111dde28d6877accf8bf5361
 X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prometheus Github Exporter package, module and test
-
-## Description of changes
-
-This PR introduces the `prometheus-github-exporter` package and its accompanying NixOS module `services.prometheus.exporters.github` to the Nixpkgs collection. The [prometheus-github-exporter](https://github.com/githubexporter/github-exporter) exposes basic metrics for your repositories from the GitHub API, to a Prometheus compatible endpoint.
-
-## Things done
-
-- Added `prometheus-github-exporter` package, allowing users to easily deploy this tool in a Nix environment.
-- Created a NixOS module `services.prometheus.exporters.github`, facilitating simple configuration and deployment of the service within NixOS systems.
-- Implemented a NixOS test for the `services.prometheus.exporters.github` module to ensure its correct operation and integration within the NixOS ecosystem.
-
 ---
+ .../pr/prometheus-github-exporter/package.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-github-exporter/package.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305997
-base-commit: bd509c2feca5f063e5f4f16510def335aaa165e1
+diff --git a/pkgs/by-name/pr/prometheus-github-exporter/package.nix b/pkgs/by-name/pr/prometheus-github-exporter/package.nix
+new file mode 100644
+index 000000000000..a06079590442
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-github-exporter/package.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub, }:
++buildGoModule rec {
++  pname = "prometheus-github-exporter";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "githubexporter";
++    repo = "github-exporter";
++    rev = "${version}";
++    hash = "sha256-sHmugAVi9wGh0sR6tPDXp0FlRG96WY4/MXMHv2TC50E=";
++  };
++
++  vendorHash = "sha256-ZO9Dq9tuNP+262eEwBzptBMNtGIxkc7y4MCwMnRSTnE=";
++
++  meta = with lib; {
++    homepage = "https://github.com/githubexporter/github-exporter";
++    description = "Github Exporter for Prometheus";
++    license = licenses.mit;
++    mainProgram = "github-exporter";
++    maintainers = with maintainers; [ swendel ];
++  };
++}

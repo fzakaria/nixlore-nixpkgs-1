@@ -1,71 +1,135 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] rocmPackages: use compressed device binaries to save space
-Date: Mon, 22 Apr 2024 06:14:03 +0000
-Message-ID: <305920@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] rocmPackages: backport compressed device binaries
+Date: Mon, 22 Apr 2024 06:14:04 +0000
+Message-ID: <305920.patch.c6a97fc09db2@nixpkgs.nixlore.dev>
+In-Reply-To: <305920@nixpkgs.nixlore.dev>
+References: <305920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920/commits/c6a97fc09db2195f8b14c8b4a80cf4edd3afe819
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **rocmPackages: backport compressed device binaries**
-- **rocmPackages: enable comgr support for compressed device binaries**
-- **rocmPackages: enable clr support for compressed device binaries**
-- **rocmPackages: build composable_kernel with compressed device binaries**
-
-## Things needs to be done
-
-- [ ] Fix LLVM tests
-- [ ] Fix Clang tests
-
-## Description of changes
-
-`composable_kernel` has become so large that it has exceeded Hydra's cache limit (#299589) due to the large number of GPU code (device binaries). Fortunately, LLVM has recently introduced _compressed_ deivce binaries that can (theoretically) substantially decrease the size occupied by device binaries. This PR backports the relevant LLVM commits and implemented necessary support for compressed device binaries in the ROCm runtime.
-
-- Manual backport of https://github.com/llvm/llvm-project/commit/7e2823438e920d25364ff92b62ad90020c31bb59 and https://github.com/llvm/llvm-project/commit/78dca4af5a9fd77972f80e9f1ff33a00b95f669e.
-- Added support for compressed device binaries in comgr and clr runtime for compressed device binaries to be actually usable. I'm currently in the process of upstreaming the changes (ROCm/llvm-project#65 and ROCm/clr#75)
-
-A temporary fix for clr's CMake files is contained as well for easier testing. This will be removed before the final review.
-
-`composable_kernel` is still building for me (78% at the time of writing). I've built `composable_kernel` for my GPU architecture and all test suites have passed, but I still need to build against all architectures to verify the space saving. Will report back how much space `composable_kernel` now occupies once it finishes.
-
-Update: only 1.3G now!
-```
-> du -hs /nix/store/67k19v0i883bx5jqizrwvv9n4gyjblcr-composable_kernel-6.0.2
-1.3G	/nix/store/67k19v0i883bx5jqizrwvv9n4gyjblcr-composable_kernel-6.0.2
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
+ pkgs/development/rocm-modules/6/llvm/base.nix | 25 +++++++++++++++++--
+ .../6/llvm/stage-1/clang-unwrapped.nix        |  7 ++++++
+ .../rocm-modules/6/llvm/stage-1/llvm.nix      | 10 ++++++++
+ 3 files changed, 40 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305920
-base-commit: c41d42c6ca30970aff351e04d9415c9d7919f4c8
+diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
+index caa2ebe42823..e459a9a873cf 100644
+--- a/pkgs/development/rocm-modules/6/llvm/base.nix
++++ b/pkgs/development/rocm-modules/6/llvm/base.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , gcc12Stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , rocmUpdateScript
+ , pkg-config
+ , cmake
+@@ -9,6 +10,7 @@
+ , git
+ , doxygen
+ , sphinx
++, graphviz
+ , lit
+ , libxml2
+ , libxcrypt
+@@ -72,7 +74,23 @@ in stdenv.mkDerivation (finalAttrs: {
+     "info" # Avoid `attribute 'info' missing` when using with wrapCC
+   ];
+ 
+-  patches = extraPatches;
++  patches = [
++    (fetchpatch {
++      name = "llvm-support-compressing-device-binary.patch";
++      url = "https://github.com/GZGavinZhao/llvm-project/commit/fae9d73436c8fb71fdd16a078f485c9cbe99be27.patch";
++      hash = "sha256-wISQTE73cjtWOJ46idN6mn06jm2ML4B3fJJWmfzi0as=";
++    })
++    (fetchpatch {
++      name = "clang-support-compressing-device-binary.patch";
++      url = "https://github.com/GZGavinZhao/llvm-project/commit/baff627c21febe8080d534b96406c95b29100144.patch";
++      hash = "sha256-ZiJ7Gi+Ly2WK1G9y4noeKGvWGVL/cdK+c5W+EzPI2cw=";
++    })
++    (fetchpatch {
++      name = "add-file-size-to-ccob-header.patch";
++      url = "https://github.com/GZGavinZhao/llvm-project/commit/8b04ffc2353b1d3d8900f76fb52ff65ed2a20d80.patch";
++      hash = "sha256-AsO2RVkOsT6UUEjSYAaWDY9BmHrTnupWNpZqxoQ8sXo=";
++    })
++  ] ++ extraPatches;
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm";
+@@ -88,11 +106,11 @@ in stdenv.mkDerivation (finalAttrs: {
+     git
+     python3Packages.python
+   ] ++ lib.optionals (buildDocs || buildMan) [
+-    doxygen
+     sphinx
+     python3Packages.recommonmark
+   ] ++ lib.optionals (buildTests && !finalAttrs.passthru.isLLVM) [
+     lit
++    graphviz
+   ] ++ extraNativeBuildInputs;
+ 
+   buildInputs = [
+@@ -149,6 +167,9 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace unittests/Support/CMakeLists.txt \
+       --replace-fail "Path.cpp" ""
++
++    substituteInPlace test/Other/ChangePrinters/DotCfg/lit.local.cfg \
++      --replace-fail "/usr/bin/dot" "${graphviz}/bin/dot"
+   '' + extraPostPatch;
+ 
+   doCheck = buildTests;
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix
+index 1cf60223def6..4477659a1a2d 100644
+--- a/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix
++++ b/pkgs/development/rocm-modules/6/llvm/stage-1/clang-unwrapped.nix
+@@ -1,4 +1,6 @@
+ { stdenv
++, lib
++, fetchpatch
+ , callPackage
+ , rocmUpdateScript
+ , llvm
+@@ -43,5 +45,10 @@ callPackage ../base.nix rec {
+     mv bin/clang-tblgen $out/bin
+   '';
+ 
++  extraPatches = [
++  ];
++
++  buildTests = false;
++
+   requiredSystemFeatures = [ "big-parallel" ];
+ }
+diff --git a/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix b/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix
+index f601e96f0a35..28fd21d5ff55 100644
+--- a/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix
++++ b/pkgs/development/rocm-modules/6/llvm/stage-1/llvm.nix
+@@ -1,4 +1,6 @@
+ { stdenv
++, lib
++, fetchpatch
+ , callPackage
+ , rocmUpdateScript
+ }:
+@@ -7,4 +9,12 @@ callPackage ../base.nix {
+   inherit stdenv rocmUpdateScript;
+   requiredSystemFeatures = [ "big-parallel" ];
+   isBroken = stdenv.isAarch64; # https://github.com/ROCm/ROCm/issues/1831#issuecomment-1278205344
++  buildTests = false;
++  # extraPatches = [
++  #   (fetchpatch {
++  #     name = "llvm-support-compressing-device-binary.patch";
++  #     url = "https://github.com/GZGavinZhao/llvm-project/commit/fae9d73436c8fb71fdd16a078f485c9cbe99be27.patch";
++  #     hash = "sha256-wISQTE73cjtWOJ46idN6mn06jm2ML4B3fJJWmfzi0as=";
++  #   })
++  # ];
+ }

@@ -1,20 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: 1.27.3 -> 1.27.5
-Date: Mon, 22 Apr 2024 15:30:49 +0000
-Message-ID: <306009.c2069905102@nixpkgs.nixlore.dev>
-In-Reply-To: <306009@nixpkgs.nixlore.dev>
-References: <306009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux: 0.23.0 -> 0.24.0
+Date: Mon, 22 Apr 2024 15:31:32 +0000
+Message-ID: <305900.r2015127697@nixpkgs.nixlore.dev>
+In-Reply-To: <305900@nixpkgs.nixlore.dev>
+References: <305900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306009#issuecomment-2069905102
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305900#pullrequestreview-2015127697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- envoy
-- pomerium
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

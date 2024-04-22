@@ -1,64 +1,56 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <167609412+ghostofannalee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcxx:_m?= =?utf-8?q?erge_static_libc++ab=E2=80=A6?=
-Date: Mon, 22 Apr 2024 01:41:06 +0000
-Message-ID: <305876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_{12,13,14,15,16,17,18,git}.libcxx: merge libc++abi.a into libc++.a
+Date: Mon, 22 Apr 2024 01:41:07 +0000
+Message-ID: <305876.patch.dc240c816ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <305876@nixpkgs.nixlore.dev>
+References: <305876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876/commits/dc240c816ec87ab90ccecd1ab9daee6ebcf7173c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…i.a into libc++.a
-
-https://discourse.nixos.org/t/tracking-down-what-broke-boehm-gc-static-aarch64-apple-darwin/42234/1
-
-merge libc++abi.a, if it exists, into libc++.a so static builds behave similar to shared object builds and only require using -lc++
-
-add a test in `tests.cc-wrapper` to test that can link (and run) hello world linking via `$CC hello.o -lc++` and `$CC hello.o -l:libc++.a`
-
-https://reviews.llvm.org/D96070#2552492
-
-testing:
-```
-nix-build -A pkgsStatic.pkgsLLVM.boehmgc
-nix-build -A tests.cc-wrapper
-```
-works on linux.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+merge libc++abi.a, if it exists, into libc++.a so static builds behave
+similar to shared object builds and only require using -lc++
 ---
+ .../compilers/llvm/common/libcxx/default.nix  | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305876
-base-commit: 16d70d7b4fb9b1fa50a1301da84e6bf145f48377
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+index 0e91f50551c5..caaec4756989 100644
+--- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+@@ -123,9 +123,30 @@ stdenv.mkDerivation (rec {
+   # libc++.so is a linker script which expands to multiple libraries,
+   # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
+   # support linker scripts so the external cxxabi needs to be symlinked in
+-  postInstall = lib.optionalString (cxxabi != null) ''
++  postInstall = ''
++    libcxxabi=$out/lib/libc++abi.a
++  '' + lib.optionalString (cxxabi != null) ''
+     lndir ${lib.getDev cxxabi}/include $dev/include/c++/v1
+     lndir ${lib.getLib cxxabi}/lib $out/lib
++    libcxxabi=$out/lib/lib${cxxabi.libName}.a
++  ''
++  # LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY=ON doesn't work for LLVM < 16 or
++  # external cxxabi libraries so merge libc++abi.a into libc++.a ourselves.
++  + ''
++    if [[ -f $out/lib/libc++.a && -e $libcxxabi ]]; then
++      scratch="$(mktemp -d)"
++      mv $out/lib/libc++.a $scratch/libcxx.a
++      cp -d $libcxxabi $scratch/libcxxabi.a
++      $AR -M <<MRI
++      create libcxx.a
++      addlib $scratch/libcxx.a
++      addlib $scratch/libcxxabi.a
++      save
++      end
++    MRI
++      mv libcxx.a $out/lib/libc++.a
++      rm -rf $scratch
++    fi
+   '';
+ 
+   passthru = {

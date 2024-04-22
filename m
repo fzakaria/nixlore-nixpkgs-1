@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave ARM compatibility - Raspberry Pi
-Date: Sun, 21 Apr 2024 06:14:03 +0000
-Message-ID: <278278.closed.1713680043@nixpkgs.nixlore.dev>
-In-Reply-To: <278278@nixpkgs.nixlore.dev>
-References: <278278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overseerr: init at 1.33.2
+Date: Mon, 22 Apr 2024 14:02:14 +0000
+Message-ID: <278526.c2069559830@nixpkgs.nixlore.dev>
+In-Reply-To: <278526@nixpkgs.nixlore.dev>
+References: <278526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278278
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278526#issuecomment-2069559830
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+fair, done @nu-nu-ko

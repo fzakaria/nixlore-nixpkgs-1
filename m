@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackage: don't rely on non-portable builtins
-Date: Tue, 16 Apr 2024 21:45:57 +0000
-Message-ID: <285360.c2059971167@nixpkgs.nixlore.dev>
-In-Reply-To: <285360@nixpkgs.nixlore.dev>
-References: <285360@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gnomeExtensions.ddterm_48_=E2=86=92_50?=
+Date: Mon, 22 Apr 2024 12:28:45 +0000
+Message-ID: <285288.closed.1713788925@nixpkgs.nixlore.dev>
+In-Reply-To: <285288@nixpkgs.nixlore.dev>
+References: <285288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285360#issuecomment-2059971167
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285288
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of it is checked with Nix 2.3, but unfortunately I think ofborg itself doesn't use 2.3.
+Closed.

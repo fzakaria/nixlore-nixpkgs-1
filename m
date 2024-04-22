@@ -1,39 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_060/100]_gnome.gnome-nibbles:_4.0.2_=E2=86=92_4.0.3?=
-Date: Mon, 22 Apr 2024 18:33:56 +0000
-Message-ID: <306080.patch.2bd2a4941565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_pangomm=5F2=5F48:_2.50.2_=E2=86=92_2.52.0?=
+Date: Mon, 22 Apr 2024 18:33:57 +0000
+Message-ID: <306080.patch.322ae8846b48@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/2bd2a4941565e7332e29aeedd980159cabb2f8b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/322ae8846b48fde9d962a042734e65fa887f436d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.0.2...4.0.3
+https://gitlab.gnome.org/GNOME/pangomm/-/compare/2.50.2...2.52.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/games/gnome-nibbles/default.nix | 4 ++--
+ pkgs/development/libraries/pangomm/2.48.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-index c0a9e3d2692a..c94da0452192 100644
---- a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/libraries/pangomm/2.48.nix b/pkgs/development/libraries/pangomm/2.48.nix
+index 0e8bbe80dd84..fa4148e06aa0 100644
+--- a/pkgs/development/libraries/pangomm/2.48.nix
++++ b/pkgs/development/libraries/pangomm/2.48.nix
+@@ -14,13 +14,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-nibbles";
--  version = "4.0.2";
-+  version = "4.0.3";
+ stdenv.mkDerivation rec {
+   pname = "pangomm";
+-  version= "2.50.2";
++  version= "2.52.0";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
--    sha256 = "SF+Mnq03/xr/ANXFfZk40PXc/xyocDHyKkrjhS6HU8U=";
-+    hash = "sha256-vwhTiyW0RfuSpgCZ9ylPZv0yscAhpPSKOJAh4XvLHzs=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-G8WrTqMoBEJYDWgxgibas2zu38Moj52DcRz3z6tQqfs=";
++    hash = "sha256-NKE0EmpkhP8S93Q1jDbsxE0OnfCU4bg3ltl3S7fSSUc=";
    };
  
    nativeBuildInputs = [

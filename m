@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.16.6 -> 0.17.0
-Date: Mon, 22 Apr 2024 01:05:04 +0000
-Message-ID: <305706.merged.1713747904@nixpkgs.nixlore.dev>
-In-Reply-To: <305706@nixpkgs.nixlore.dev>
-References: <305706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document status of deprecated.nix and move it
+Date: Mon, 22 Apr 2024 01:58:19 +0000
+Message-ID: <305752.r2013647495@nixpkgs.nixlore.dev>
+In-Reply-To: <305752@nixpkgs.nixlore.dev>
+References: <305752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305706
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305752#pullrequestreview-2013647495
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f672451260ed1699bc454b76dec2002c748107ac.
+Thank you! This is helpful.

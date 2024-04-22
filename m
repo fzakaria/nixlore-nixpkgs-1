@@ -1,41 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_080/100]_glibmm=5F2=5F68:_2.78.1_=E2=86=92_2.80.0?=
-Date: Mon, 22 Apr 2024 18:34:16 +0000
-Message-ID: <306080.patch.4d715ca164c4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_081/100]_gnome.gnome-weather:_45.0_=E2=86=92_46.0?=
+Date: Mon, 22 Apr 2024 18:34:17 +0000
+Message-ID: <306080.patch.958de054768c@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/4d715ca164c440246f343b1394e7bc58973e6c60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/958de054768cc4d7c3bb9a256a1b508d4794b403
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glibmm/-/compare/2.78.1...2.80.0
+https://gitlab.gnome.org/GNOME/gnome-weather/-/compare/45.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/glibmm/2.68.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-weather/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/2.68.nix b/pkgs/development/libraries/glibmm/2.68.nix
-index c3c444f407e0..acace1c6a5bf 100644
---- a/pkgs/development/libraries/glibmm/2.68.nix
-+++ b/pkgs/development/libraries/glibmm/2.68.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-weather/default.nix b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
+index c4b5743cb516..ce015e879b2e 100644
+--- a/pkgs/desktops/gnome/apps/gnome-weather/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
+@@ -19,11 +19,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "glibmm";
--  version = "2.78.1";
-+  version = "2.80.0";
- 
-   outputs = [ "out" "dev" ];
+   pname = "gnome-weather";
+-  version = "45.0";
++  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-9HPyl10mw0CeES7RHtNkBvs4Q/qXXfV1wi1MuEMIX2E=";
-+    hash = "sha256-U5sKKeFalmdsTwWUVBJQVmxcpE2l1Nh6NzL6LQeQnko=";
+     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "MMAClwKIPcjYFg5t4dYRaHfNbCW8lQ1OSQKmq0Z7L6Q=";
++    hash = "sha256-FTgmcFzPZy4U8v5N/Hgvjom3xMvkqv6VpVMvveej1J0=";
    };
  
    nativeBuildInputs = [

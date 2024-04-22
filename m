@@ -1,30 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] gnome.gnome-color-manager: freeze
-Date: Mon, 22 Apr 2024 18:33:55 +0000
-Message-ID: <306080.patch.e3018bf06a67@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_gnome.gnome-nibbles:_4.0.2_=E2=86=92_4.0.3?=
+Date: Mon, 22 Apr 2024 18:33:56 +0000
+Message-ID: <306080.patch.2bd2a4941565@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/e3018bf06a67692487f6a5581a80a487deb9b579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/2bd2a4941565e7332e29aeedd980159cabb2f8b0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/gnome-color-manager/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.0.2...4.0.3
 
-diff --git a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-index 7c9d3df9f1c0..786e19277e8d 100644
---- a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-       attrPath = "gnome.${pname}";
-+      freeze = true;
-     };
+Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+---
+ pkgs/desktops/gnome/games/gnome-nibbles/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
+index c0a9e3d2692a..c94da0452192 100644
+--- a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
++++ b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-nibbles";
+-  version = "4.0.2";
++  version = "4.0.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
+-    sha256 = "SF+Mnq03/xr/ANXFfZk40PXc/xyocDHyKkrjhS6HU8U=";
++    hash = "sha256-vwhTiyW0RfuSpgCZ9ylPZv0yscAhpPSKOJAh4XvLHzs=";
    };
  
+   nativeBuildInputs = [

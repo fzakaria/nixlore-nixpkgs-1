@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brmodelo: make deterministic and clean up
-Date: Mon, 22 Apr 2024 21:34:10 +0000
-Message-ID: <297196.merged.1713821650@nixpkgs.nixlore.dev>
-In-Reply-To: <297196@nixpkgs.nixlore.dev>
-References: <297196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jedit: 5.2.0 -> 5.6.0-unstable-2023-11-19, adopt and rewrite
+Date: Mon, 22 Apr 2024 21:35:40 +0000
+Message-ID: <297255.c2070993131@nixpkgs.nixlore.dev>
+In-Reply-To: <297255@nixpkgs.nixlore.dev>
+References: <297255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297196
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297255#issuecomment-2070993131
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52359fe80a7f238a4c1c0bcea7145b4e0c7968ee.
+If this doesn't work we can probably just go back to manually fetching.

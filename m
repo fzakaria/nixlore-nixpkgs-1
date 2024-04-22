@@ -1,73 +1,87 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] bustle: remove
-Date: Mon, 22 Apr 2024 18:34:34 +0000
-Message-ID: <306080.patch.3b9574b5573e@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] bustle: init at 0.9.2
+Date: Mon, 22 Apr 2024 18:34:35 +0000
+Message-ID: <306080.patch.ff2ebe417488@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/3b9574b5573ed4fc0648256e183d5be9ad23080f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/ff2ebe417488e523910ede563f7a1716884e1d3a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Haskell version is abandoned and no longer compiles.
+https://gitlab.gnome.org/World/bustle
 ---
- .../haskell-modules/configuration-common.nix     | 16 ----------------
- pkgs/top-level/all-packages.nix                  |  2 --
- pkgs/top-level/release-haskell.nix               |  1 -
- 3 files changed, 19 deletions(-)
+ pkgs/by-name/bu/bustle/package.nix | 61 ++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bustle/package.nix
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 00dcc3b7a5d8..2f20dfbc448c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -940,22 +940,6 @@ self: super: {
-   # https://github.com/Euterpea/Euterpea2/issues/40
-   Euterpea = doJailbreak super.Euterpea;
- 
--  # Install icons, metadata and cli program.
--  bustle = appendPatches [
--    # Fix build with libpcap 1.10.2
--    # https://gitlab.freedesktop.org/bustle/bustle/-/merge_requests/21
--    (pkgs.fetchpatch {
--      url = "https://gitlab.freedesktop.org/bustle/bustle/-/commit/77e2de892cd359f779c84739682431a66eb8cf31.patch";
--      hash = "sha256-sPb6/Z/ANids53aL9VsMHa/v5y+TA1ZY3jwAXlEH3Ec=";
--    })
--  ] (overrideCabal (drv: {
--    buildDepends = [ pkgs.libpcap ];
--    buildTools = with pkgs.buildPackages; [ gettext perl help2man ];
--    postInstall = ''
--      make install PREFIX=$out
--    '';
--  }) super.bustle);
--
-   # Byte-compile elisp code for Emacs.
-   ghc-mod = overrideCabal (drv: {
-     preCheck = "export HOME=$TMPDIR";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d6ad9c7dc3b..dce9d199aeee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4464,8 +4464,6 @@ with pkgs;
- 
-   bundletool = callPackage ../development/tools/bundletool { };
- 
--  bustle = haskellPackages.bustle;
--
-   bwm_ng = callPackage ../tools/networking/bwm-ng { };
- 
-   bwbasic = callPackage ../development/interpreters/bwbasic { };
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index ed1d3240d1cf..f9faf6ac89c8 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -266,7 +266,6 @@ let
-         agda
-         arion
-         bench
--        bustle
-         blucontrol
-         cabal-install
-         cabal2nix
+diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
+new file mode 100644
+index 000000000000..1e57c9122f8a
+--- /dev/null
++++ b/pkgs/by-name/bu/bustle/package.nix
+@@ -0,0 +1,61 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, cargo
++, meson
++, ninja
++, pkg-config
++, desktop-file-utils
++, rustPlatform
++, rustc
++, wrapGAppsHook4
++, glib
++, gtk4
++, libadwaita
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bustle";
++  version = "0.9.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "bustle";
++    rev = finalAttrs.version;
++    hash = "sha256-/B1rY8epcP0OFv+kVgv4Jx6x/oK3XpNnZcpSGvdIPx0=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit (finalAttrs) src;
++    name = "bustle-${finalAttrs.version}";
++    hash = "sha256-r29Z+6P+yuCpOBUE3vkESd15lcGXs5+ZTBiQ9nW6DJ4=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    meson
++    ninja
++    pkg-config
++    desktop-file-utils
++    rustPlatform.cargoSetupHook
++    rustc
++    wrapGAppsHook4
++    glib
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++  ];
++
++  meta = with lib; {
++    description = "Graphical D-Bus message analyser and profiler";
++    homepage = "https://gitlab.gnome.org/World/bustle";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ jtojnar ];
++    mainProgram = "bustle";
++    platforms = platforms.all;
++  };
++})

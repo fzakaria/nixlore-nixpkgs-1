@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_libre.r8125: 9.012.03 -> 9.013.02
-Date: Mon, 22 Apr 2024 19:06:29 +0000
-Message-ID: <305184.closed.1713812789@nixpkgs.nixlore.dev>
-In-Reply-To: <305184@nixpkgs.nixlore.dev>
-References: <305184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_hardened.r8125: 9.012.03 -> 9.013.02
+Date: Mon, 22 Apr 2024 19:06:33 +0000
+Message-ID: <305183.c2070689804@nixpkgs.nixlore.dev>
+In-Reply-To: <305183@nixpkgs.nixlore.dev>
+References: <305183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305183#issuecomment-2070689804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/305182

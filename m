@@ -1,36 +1,63 @@
 From: "matus.benko" <matus.benko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mockoon: 8.0.0 -> 8.1.1
-Date: Mon, 22 Apr 2024 19:39:20 +0000
-Message-ID: <306091.patch.0fbbf07434f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mockoon: remove update.sh
+Date: Mon, 22 Apr 2024 19:39:21 +0000
+Message-ID: <306091.patch.008949186673@nixpkgs.nixlore.dev>
 In-Reply-To: <306091@nixpkgs.nixlore.dev>
 References: <306091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091/commits/0fbbf07434f9b35185fd26b86f819970c5b2a6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091/commits/008949186673ecf3a392069e61915d87c2ca3277
 X-GitHub-Login: PrimaMateria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mockoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/mockoon/default.nix |  2 --
+ pkgs/tools/networking/mockoon/update.sh   | 24 -----------------------
+ 2 files changed, 26 deletions(-)
+ delete mode 100755 pkgs/tools/networking/mockoon/update.sh
 
 diff --git a/pkgs/tools/networking/mockoon/default.nix b/pkgs/tools/networking/mockoon/default.nix
-index dcf6291abc6b..60109b353068 100644
+index 60109b353068..60f454b1aab9 100644
 --- a/pkgs/tools/networking/mockoon/default.nix
 +++ b/pkgs/tools/networking/mockoon/default.nix
-@@ -6,11 +6,11 @@
+@@ -31,8 +31,6 @@ appimageTools.wrapType2 {
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
  
- let
-   pname = "mockoon";
--  version = "8.0.0";
-+  version = "8.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mockoon/mockoon/releases/download/v${version}/mockoon-${version}.x86_64.AppImage";
--    hash = "sha256-mhUjV8yFXS76kJDj28VeIv4/PlnKos/Ugo9k3RHnRaM=";
-+    hash = "sha256-USL/arTewBOe6xiN5iIB5eayU62xHY47y5OS8YWtIUs=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+-  passthru.updateScript = ./update.sh;
+-
+   meta = with lib; {
+     description = "The easiest and quickest way to run mock APIs locally";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+diff --git a/pkgs/tools/networking/mockoon/update.sh b/pkgs/tools/networking/mockoon/update.sh
+deleted file mode 100755
+index 19ef17369593..000000000000
+--- a/pkgs/tools/networking/mockoon/update.sh
++++ /dev/null
+@@ -1,24 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
+-#shellcheck shell=bash
+-
+-set -eu -o pipefail
+-
+-version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-    https://api.github.com/repos/mockoon/mockoon/releases/latest | jq -e -r .tag_name)
+-# remove 'v' prefix
+-version="${version#v}"
+-
+-pname=$(nix-instantiate --eval -A mockoon.pname)
+-# remove surrounding double quoutes
+-pname="${pname//\"}"
+-# extract version from pname
+-old_version=$(awk -F'-' '{print $NF}' <<< "${pname}")
+-
+-if [[ $version == "$old_version" ]]; then
+-    echo "New version same as old version, nothing to do." >&2
+-    exit 0
+-fi
+-
+-script_dir=$(dirname "$0")
+-sed -i "s/version = \"${old_version}\";/version = \"${version}\";/" "${script_dir}/default.nix"

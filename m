@@ -1,15 +1,15 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a Nixpkgs system for non-NixOS Linux and NetBSD
-Date: Mon, 22 Apr 2024 19:52:54 +0000
-Message-ID: <306038.c2070836775@nixpkgs.nixlore.dev>
-In-Reply-To: <306038@nixpkgs.nixlore.dev>
-References: <306038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.40.1.8227-c0dd5a73e -> 1.40.2.8395-c67dce28e
+Date: Mon, 22 Apr 2024 20:09:23 +0000
+Message-ID: <305861.merged.1713816563@nixpkgs.nixlore.dev>
+In-Reply-To: <305861@nixpkgs.nixlore.dev>
+References: <305861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306038#issuecomment-2070836775
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305861
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean standalone packages for use without Nix installed or the Nix store packed anywhere.
+Merged into master as ecccf9b8fe5575814d49262e6dbf573eed62bbb8.

@@ -1,22 +1,15 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.9 -> 0.0.12
-Date: Mon, 22 Apr 2024 11:50:24 +0000
-Message-ID: <305055.rc1574624072@nixpkgs.nixlore.dev>
-In-Reply-To: <305055.rc1574233192@nixpkgs.nixlore.dev>
-References: <305055@nixpkgs.nixlore.dev> <305055.rc1574233192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vhba: 20211218 -> 20240202
+Date: Mon, 22 Apr 2024 12:03:18 +0000
+Message-ID: <305046.merged.1713787398@nixpkgs.nixlore.dev>
+In-Reply-To: <305046@nixpkgs.nixlore.dev>
+References: <305046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305055#discussion_r1574624072
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305046
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-> @@ -17,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
->  
->    propagatedBuildInputs = with python3.pkgs; [
->      pyqt5
-> +    pyqt6
-
-yeah nope, can't get the pkg to compile with qt6.qtbase owing to a similar error.
+Merged into release-23.11 as d4df7c26d03e94dbdabbd350cb89c9565cae07bb.

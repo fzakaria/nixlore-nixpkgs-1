@@ -1,41 +1,31 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_gnome.gnome-panel:_3.50.0_=E2=86=92_3.52.0?=
-Date: Mon, 22 Apr 2024 18:34:10 +0000
-Message-ID: <306080.patch.70b9788e8d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] libcloudproviders: replace sha256 with hash
+Date: Mon, 22 Apr 2024 18:34:11 +0000
+Message-ID: <306080.patch.74d9460882cc@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/70b9788e8d8d1b3976a6e84d40af5b34fba715a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/74d9460882cce499e239b7644512b594173e5e66
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-panel/-/compare/3.50.0...3.52.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/misc/gnome-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libcloudproviders/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-index 4d988de173a2..352383d8578e 100644
---- a/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-panel";
--  version = "3.50.0";
-+  version = "3.52.0";
- 
-   outputs = [ "out" "dev" "man" ];
+diff --git a/pkgs/development/libraries/libcloudproviders/default.nix b/pkgs/development/libraries/libcloudproviders/default.nix
+index 6161ea78174d..8b6722d9cde7 100644
+--- a/pkgs/development/libraries/libcloudproviders/default.nix
++++ b/pkgs/development/libraries/libcloudproviders/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-Al7IidBCYtQclb7oW+ZCG6OmBQ4mm5zpn2ksrUmi6xM=";
-+    hash = "sha256-nim6iHPN5A1AwpNKRk+PQ7ousbUisZFEfKon3XhTxdQ=";
+     url = "mirror://gnome/sources/libcloudproviders/${lib.versions.majorMinor version}/libcloudproviders-${version}.tar.xz";
+-    sha256 = "O3URCzpP3vTFxaRA5IcB/gVNKuBh0VbIkTa7W6BedLc=";
++    hash = "sha256-O3URCzpP3vTFxaRA5IcB/gVNKuBh0VbIkTa7W6BedLc=";
    };
  
-   patches = [
+   outputs = [ "out" "dev" "devdoc" ];

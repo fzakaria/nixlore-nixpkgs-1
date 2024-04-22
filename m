@@ -1,39 +1,20 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirit: 0-unstable-2024-03-20 -> 0-unstable-2024-04-18
-Date: Mon, 22 Apr 2024 07:29:12 +0000
-Message-ID: <305936.patch.8f696cee9428@nixpkgs.nixlore.dev>
-In-Reply-To: <305936@nixpkgs.nixlore.dev>
-References: <305936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] stdenv: make inputDerivation never fixed-output
+Date: Mon, 22 Apr 2024 07:29:58 +0000
+Message-ID: <305937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305936/commits/8f696cee9428b56a0b3a3c16cc8b0bbd317c65ec
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305937
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #304213.
 
-diff --git a/pkgs/by-name/sp/spirit/package.nix b/pkgs/by-name/sp/spirit/package.nix
-index 2dbd712eac19..ada3c2e9e021 100644
---- a/pkgs/by-name/sp/spirit/package.nix
-+++ b/pkgs/by-name/sp/spirit/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule {
-   pname = "spirit";
--  version = "0-unstable-2024-03-20";
-+  version = "0-unstable-2024-04-18";
- 
-   src = fetchFromGitHub {
-     owner = "cashapp";
-     repo = "spirit";
--    rev = "10e4bba0a89ef3b372046dc367c2b2d12e9d0c0b";
--    hash = "sha256-tw+gHSxIHKEsHaVuknylk4zWsTRKGVNci9WimDC9y1A=";
-+    rev = "886ee21e7338faef6612495b27d409713a202082";
-+    hash = "sha256-xXObprJCo9evArCX5ezqrD+lagiHMO4SwycY+pTkHPg=";
-   };
- 
-   vendorHash = "sha256-r6iQs5kgOniHCN8KteQ17rPhQ/73Exuqlu6qWgKEIzs=";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305937
+base-commit: 9547e21b2e445e063268489ff4a1c2b9e8ce9cc6

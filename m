@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeron, aeron-cpp: 1.43.0 -> 1.44.1
-Date: Mon, 22 Apr 2024 14:24:32 +0000
-Message-ID: <305024.merged.1713795872@nixpkgs.nixlore.dev>
-In-Reply-To: <305024@nixpkgs.nixlore.dev>
-References: <305024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 0.7.0 -> 0.9.0
+Date: Mon, 22 Apr 2024 16:05:35 +0000
+Message-ID: <304782.merged.1713801935@nixpkgs.nixlore.dev>
+In-Reply-To: <304782@nixpkgs.nixlore.dev>
+References: <304782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305024
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304782
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06fc87533759bb6243ca4114a1edd7f7d8068396.
+Merged into master as ed9b67d4de73fe729ff14ceaa0ab070eb2c35ac1.

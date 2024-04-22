@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.janeStreet: remove at 0.11 & more clean-up
-Date: Mon, 22 Apr 2024 05:31:48 +0000
-Message-ID: <302798.c2068522888@nixpkgs.nixlore.dev>
-In-Reply-To: <302798@nixpkgs.nixlore.dev>
-References: <302798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python3.pkgs.sphinx: disable flaky test
+Date: Mon, 22 Apr 2024 06:44:51 +0000
+Message-ID: <302770.merged.1713768291@nixpkgs.nixlore.dev>
+In-Reply-To: <302770@nixpkgs.nixlore.dev>
+References: <302770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302798#issuecomment-2068522888
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302770
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. Sorry for messing this up. It shall be fixed soon.
+Merged into staging as d8076340ddc31677bc80258d058fc28d83867f62.

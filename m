@@ -1,18 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "17steen" <17steen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] motif: fix build with clang
-Date: Mon, 22 Apr 2024 09:21:15 +0000
-Message-ID: <302635.c2068906995@nixpkgs.nixlore.dev>
-In-Reply-To: <302635@nixpkgs.nixlore.dev>
-References: <302635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
+Date: Mon, 22 Apr 2024 09:24:08 +0000
+Message-ID: <302959.r2014242334@nixpkgs.nixlore.dev>
+In-Reply-To: <302959@nixpkgs.nixlore.dev>
+References: <302959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302635#issuecomment-2068906995
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#pullrequestreview-2014242334
+X-GitHub-Login: 17steen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For aarch64-darwin it still fails for me with lots of
-```
-TextF.c:*: error: call to undeclared function...
-```
+Approved.
+
+Not sure I'm versed enough in Nix to give a proper review,
+
+Now from looking at it it looks good, i'm wondering why choosing to package a development build instead of the stable branch (stable-1.5), but that's your choice of course
+
+Reviewed-by: 17steen <17steen@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.11.0 -> 0.12.0
-Date: Mon, 22 Apr 2024 07:22:57 +0000
-Message-ID: <305932.c2068667539@nixpkgs.nixlore.dev>
-In-Reply-To: <305932@nixpkgs.nixlore.dev>
-References: <305932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyfritzhome: 0.6.10 -> 0.6.11
+Date: Mon, 22 Apr 2024 07:23:20 +0000
+Message-ID: <305860.merged.1713770600@nixpkgs.nixlore.dev>
+In-Reply-To: <305860@nixpkgs.nixlore.dev>
+References: <305860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305932#issuecomment-2068667539
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305860
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305932` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- csharp-ls
+Merged into master as f3be87126c7435f7940c1df63132f8534f57b8d5.

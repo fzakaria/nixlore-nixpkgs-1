@@ -1,101 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.awswrangler: format with nixfmt
-Date: Mon, 22 Apr 2024 18:54:34 +0000
-Message-ID: <306087.patch.31748b91a2c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.awswrangler: refactor
+Date: Mon, 22 Apr 2024 18:54:35 +0000
+Message-ID: <306087.patch.f3d0985a0818@nixpkgs.nixlore.dev>
 In-Reply-To: <306087@nixpkgs.nixlore.dev>
 References: <306087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306087/commits/31748b91a2c16d2404f14f893fe2d6bed8e73f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306087/commits/f3d0985a0818d5f6df073c592944bf99008d9f1a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/awswrangler/default.nix    | 61 +++++++++----------
- 1 file changed, 28 insertions(+), 33 deletions(-)
+ .../python-modules/awswrangler/default.nix    | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
-index 1925fe1e5735..1b2f6a72aa38 100644
+index 1b2f6a72aa38..b222c5703cd4 100644
 --- a/pkgs/development/python-modules/awswrangler/default.nix
 +++ b/pkgs/development/python-modules/awswrangler/default.nix
-@@ -1,27 +1,28 @@
--{ backoff
--, sparqlwrapper
--, boto3
--, buildPythonPackage
--, fetchFromGitHub
--, gremlinpython
--, jsonpath-ng
--, lib
--, moto
--, openpyxl
--, opensearch-py
--, pandas
--, pg8000
--, poetry-core
--, progressbar2
--, pyarrow
--, pymysql
--, pyodbc
--, pyparsing
--, pytestCheckHook
--, pythonOlder
--, pythonRelaxDepsHook
--, redshift-connector
--, requests-aws4auth
-+{
-+  backoff,
-+  sparqlwrapper,
-+  boto3,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gremlinpython,
-+  jsonpath-ng,
-+  lib,
-+  moto,
-+  openpyxl,
-+  opensearch-py,
-+  pandas,
-+  pg8000,
-+  poetry-core,
-+  progressbar2,
-+  pyarrow,
-+  pymysql,
-+  pyodbc,
-+  pyparsing,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  redshift-connector,
-+  requests-aws4auth,
- }:
+@@ -39,12 +39,15 @@ buildPythonPackage rec {
+     hash = "sha256-gm6ieteW+NcY+AOLcMZLUPcSi2Z/Mo27rzd1i9imp5I=";
+   };
  
- buildPythonPackage rec {
-@@ -43,9 +44,7 @@ buildPythonPackage rec {
-     pythonRelaxDepsHook
++  pythonRelaxDeps = [ "packaging" ];
++
+   build-system = [
+     poetry-core
+-    pythonRelaxDepsHook
    ];
  
--  pythonRelaxDeps = [
--    "packaging"
--  ];
-+  pythonRelaxDeps = [ "packaging" ];
+-  pythonRelaxDeps = [ "packaging" ];
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
  
    dependencies = [
      boto3
-@@ -78,12 +77,8 @@ buildPythonPackage rec {
+@@ -61,12 +64,21 @@ buildPythonPackage rec {
+     requests-aws4auth
    ];
  
-   passthru.optional-dependencies = {
--    sqlserver = [
--      pyodbc
--    ];
--    sparql = [
--      sparqlwrapper
--    ];
++  passthru.optional-dependencies = {
 +    sqlserver = [ pyodbc ];
 +    sparql = [ sparqlwrapper ];
-   };
++  };
++
+   nativeCheckInputs = [
+     moto
+     pyparsing
+     pytestCheckHook
+   ];
  
++  pythonImportsCheck = [
++    "awswrangler"
++  ];
++
+   pytestFlagsArray = [
+     # Subset of tests that run in upstream CI (many others require credentials)
+     # https://github.com/aws/aws-sdk-pandas/blob/20fec775515e9e256e8cee5aee12966516608840/.github/workflows/minimal-tests.yml#L36-L43
+@@ -76,11 +88,6 @@ buildPythonPackage rec {
+     "tests/unit/test_moto.py"
+   ];
+ 
+-  passthru.optional-dependencies = {
+-    sqlserver = [ pyodbc ];
+-    sparql = [ sparqlwrapper ];
+-  };
+-
    meta = with lib; {
+     description = "Pandas on AWS";
+     homepage = "https://github.com/aws/aws-sdk-pandas";

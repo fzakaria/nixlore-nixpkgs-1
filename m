@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fishPlugin.fish-git-abbr: init at 0.2.1-unstable-2023-06-19
-Date: Mon, 22 Apr 2024 05:39:41 +0000
-Message-ID: <297873.c2068530910@nixpkgs.nixlore.dev>
-In-Reply-To: <297873@nixpkgs.nixlore.dev>
-References: <297873@nixpkgs.nixlore.dev>
+Subject: Re: Darwin build failure: elmPackage.elm
+Date: Mon, 22 Apr 2024 09:20:51 +0000
+Message-ID: <297775.c2068906166@nixpkgs.nixlore.dev>
+In-Reply-To: <297775@nixpkgs.nixlore.dev>
+References: <297775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873#issuecomment-2068530910
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297775#issuecomment-2068906166
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3821
+It looks like it's trying to invoke an executable `security` and it's not available?

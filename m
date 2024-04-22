@@ -1,25 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.12 -> 0.0.1-rc.14
-Date: Mon, 22 Apr 2024 18:35:35 +0000
-Message-ID: <304336.rc1575207024@nixpkgs.nixlore.dev>
-In-Reply-To: <304336.patch.d90d1b703c10@nixpkgs.nixlore.dev>
-References: <304336@nixpkgs.nixlore.dev> <304336.patch.d90d1b703c10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb: add doc output
+Date: Mon, 22 Apr 2024 18:53:10 +0000
+Message-ID: <304403.c2070643189@nixpkgs.nixlore.dev>
+In-Reply-To: <304403@nixpkgs.nixlore.dev>
+References: <304403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304336#discussion_r1575207024
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304403#issuecomment-2070643189
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
-> @@ -21,7 +21,10 @@ buildNpmPackage rec {
->    #
->    # when `node-gyp` tries to build the dep. The below allows `npm` to download the prebuilt binary.
->    makeCacheWritable = stdenv.isDarwin;
-> -  nativeBuildInputs = lib.optional stdenv.isDarwin cacert;
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [
-> +    cacert
-> +    patchelf
+Re optional: https://discourse.nixos.org/t/lib-optional-considered-harmful/7081/5
 
-Why do we need patchelf on darwin?
+(which is to say: please don't make review comments like this as long as we don't have policy for it. If you care enough, please make the policy)

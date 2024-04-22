@@ -1,25 +1,17 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.trivial: rename NIX_ABORT_ON_WARN to NIXPKGS_ABORT_ON_WARN
-Date: Mon, 22 Apr 2024 21:26:49 +0000
-Message-ID: <306026.rc1575376461@nixpkgs.nixlore.dev>
-In-Reply-To: <306026.rc1575143646@nixpkgs.nixlore.dev>
-References: <306026@nixpkgs.nixlore.dev> <306026.rc1575143646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-homeassistant-analytics: init at 0.6.0
+Date: Mon, 22 Apr 2024 21:33:20 +0000
+Message-ID: <305896.r2015840878@nixpkgs.nixlore.dev>
+In-Reply-To: <305896@nixpkgs.nixlore.dev>
+References: <305896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306026#discussion_r1575376461
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305896#pullrequestreview-2015840878
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -698,8 +711,9 @@ in {
->      ```
->    */
->    warn =
-> -    if lib.elem (builtins.getEnv "NIX_ABORT_ON_WARN") ["1" "true" "yes"]
-> -    then msg: builtins.trace "[1;31mwarning: ${msg}[0m" (abort "NIX_ABORT_ON_WARN=true; warnings are treated as unrecoverable errors.")
-> +    if lib.elem (builtins.getEnv "NIXPKGS_ABORT_ON_WARN") [ "1" "true" "yes" ]
-> +    || lib.elem (builtins.getEnv "NIX_ABORT_ON_WARN") [ "1" "true" "yes" ]
+Approved.
 
-I've added one
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

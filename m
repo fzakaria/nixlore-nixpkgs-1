@@ -1,19 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jzbor" <jzbor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: document extensions in description, fix release notes
-Date: Mon, 22 Apr 2024 16:43:59 +0000
-Message-ID: <306039.c2070185725@nixpkgs.nixlore.dev>
-In-Reply-To: <306039@nixpkgs.nixlore.dev>
-References: <306039@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud: `Failed to get an iterator for log entries: Logreader application only supports "file" log_type`
+Date: Mon, 22 Apr 2024 16:45:07 +0000
+Message-ID: <306003.c2070189568@nixpkgs.nixlore.dev>
+In-Reply-To: <306003@nixpkgs.nixlore.dev>
+References: <306003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306039#issuecomment-2070185725
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306003#issuecomment-2070189568
+X-GitHub-Login: jzbor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
+Hi, I would prefer reading my logs in the journal/syslog and do not really care about the built-in logreader app. Is it possible to restore this behavior? I was also looking at the `systemd` logging backend, but it seems to require a php extension that is not currently in nixpkgs.

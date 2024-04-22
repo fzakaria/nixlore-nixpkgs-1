@@ -1,15 +1,21 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-mkdocs-simple-hooks
-Date: Mon, 22 Apr 2024 10:19:52 +0000
-Message-ID: <305962.c2069024859@nixpkgs.nixlore.dev>
-In-Reply-To: <305962@nixpkgs.nixlore.dev>
-References: <305962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] First update to release notes
+Date: Mon, 22 Apr 2024 10:24:27 +0000
+Message-ID: <305965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305962#issuecomment-2069024859
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305965
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we can just remove this package? It's only required by ntfy-sh currently, which [doesn't use it anymore since 2.9.0](https://github.com/binwiederhier/ntfy/releases/tag/v2.9.0). Also, according to those release notes, hooks are a native part of mkdocs since 1.4, so I want to propose to just remove this.
+A small first batch of release note edits, just to make sure that we're on the same page, to try out the process, to keep the granularity small and thus minimize the chance of merge conflicts.
+
+I've grouped similar changes into separate commits.
+
+@jonringer @wegank @krbylit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305965
+base-commit: 8e54038847aa80ee2b1ffa9e313b0ab918f1903c

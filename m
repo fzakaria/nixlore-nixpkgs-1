@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vale-ls: init at 0.3.7-unstable-2024-03-13
-Date: Mon, 22 Apr 2024 16:12:48 +0000
-Message-ID: <304375.c2070072237@nixpkgs.nixlore.dev>
-In-Reply-To: <304375@nixpkgs.nixlore.dev>
-References: <304375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump actions/checkout from 4.1.1 to 4.1.2
+Date: Mon, 22 Apr 2024 16:49:45 +0000
+Message-ID: <304248.c2070205957@nixpkgs.nixlore.dev>
+In-Reply-To: <304248@nixpkgs.nixlore.dev>
+References: <304248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304375#issuecomment-2070072237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304248#issuecomment-2070205957
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1600
+Looks like actions/checkout is up-to-date now, so this is no longer needed.

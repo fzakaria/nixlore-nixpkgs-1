@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord updates
-Date: Mon, 22 Apr 2024 12:59:10 +0000
-Message-ID: <305758.c2069345169@nixpkgs.nixlore.dev>
-In-Reply-To: <305758@nixpkgs.nixlore.dev>
-References: <305758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-rs: 0.11.0+fixup -> 0.12.4
+Date: Mon, 22 Apr 2024 14:51:23 +0000
+Message-ID: <305665.r2014999052@nixpkgs.nixlore.dev>
+In-Reply-To: <305665@nixpkgs.nixlore.dev>
+References: <305665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305758#issuecomment-2069345169
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305665#pullrequestreview-2014999052
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #305998
+Approved.
+
+Diff looks good to me, thank you! I'll squash when merging, but I'm testing aarch64-darwin and x86_64-darwin first (ofborg timed out)
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

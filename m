@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
-Date: Mon, 22 Apr 2024 01:54:16 +0000
-Message-ID: <303764.rc1574033491@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 02:17:31 +0000
+Message-ID: <303764.rc1574044450@nixpkgs.nixlore.dev>
 In-Reply-To: <303764.rc1568180895@nixpkgs.nixlore.dev>
 References: <303764@nixpkgs.nixlore.dev> <303764.rc1568180895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1574033491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1574044450
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Determine if you need to reboot your NixOS machine";
 > +      requires = [ "nixos-upgrade.service" ];
 
-It's definitely still needed. Not everyone enabling auto upgrades wants to use nixos-needsreboot.
+There is still no assertion.

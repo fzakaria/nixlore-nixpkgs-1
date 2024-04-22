@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_8.r8125: 9.012.03 -> 9.013.02
-Date: Mon, 22 Apr 2024 19:06:15 +0000
-Message-ID: <305182.merged.1713812775@nixpkgs.nixlore.dev>
-In-Reply-To: <305182@nixpkgs.nixlore.dev>
-References: <305182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_libre.r8125: 9.012.03 -> 9.013.02
+Date: Mon, 22 Apr 2024 19:06:29 +0000
+Message-ID: <305184.c2070689577@nixpkgs.nixlore.dev>
+In-Reply-To: <305184@nixpkgs.nixlore.dev>
+References: <305184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305184#issuecomment-2070689577
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96d17eb015f27f14397e637e0480b064def2f396.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/305182

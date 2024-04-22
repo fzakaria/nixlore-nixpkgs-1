@@ -1,42 +1,210 @@
-From: "kilianar" <mail@kilianar.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxipng: 9.0.0 -> 9.1.1
-Date: Mon, 22 Apr 2024 08:48:06 +0000
-Message-ID: <305955.patch.75d3b62efc6d@nixpkgs.nixlore.dev>
-In-Reply-To: <305955@nixpkgs.nixlore.dev>
-References: <305955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.imageio: 2.34.0 -> 2.34.1
+Date: Mon, 22 Apr 2024 08:51:52 +0000
+Message-ID: <305915.c2068847828@nixpkgs.nixlore.dev>
+In-Reply-To: <305915@nixpkgs.nixlore.dev>
+References: <305915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305955/commits/75d3b62efc6d2fee3626841ca11917a93bb636c9
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2068847828
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shssoichiro/oxipng/releases/tag/v9.1.0
----
- pkgs/tools/graphics/oxipng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 305915` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/oxipng/default.nix b/pkgs/tools/graphics/oxipng/default.nix
-index 23f9692597a3..4650db3e506d 100644
---- a/pkgs/tools/graphics/oxipng/default.nix
-+++ b/pkgs/tools/graphics/oxipng/default.nix
-@@ -1,15 +1,15 @@
- { lib, stdenv, fetchCrate, rustPlatform }:
- 
- rustPlatform.buildRustPackage rec {
--  version = "9.0.0";
-+  version = "9.1.1";
-   pname = "oxipng";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-1OpSweosYiqtLqCcAw1EsAtBAYVc/VH8kRtVSpmTytM=";
-+    hash = "sha256-I+1yQQEzhGApvHxPM8W1wySQtDglGp3V4vkwoTd92EU=";
-   };
- 
--  cargoHash = "sha256-kPdAfqMNOoQPSdv+VLRDUr6AXGPy47UnldXwvpwKp6s=";
-+  cargoHash = "sha256-miXrQVFahz9WYRCduSF5+RSY4j/XNEt8lnSuOohBUFU=";
- 
-   doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
- 
+  34 packages marked as broken and skipped:
+
+- intensity-normalization
+- intensity-normalization.dist
+- napari
+- napari.dist
+- ome_zarr
+- ome_zarr.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.intensity-normalization
+- python311Packages.intensity-normalization.dist
+- python311Packages.napari
+- python311Packages.napari.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- tts
+- tts.dist
+
+  34 packages failed to build:
+
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python312Packages.dask-image
+- python312Packages.dask-image.dist
+- python312Packages.glymur
+- python312Packages.glymur.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+
+  118 packages built:
+
+- backgroundremover
+- backgroundremover.dist
+- deface
+- deface.dist
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- hydrus
+- hydrus.doc
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.batchgenerators
+- python312Packages.batchgenerators.dist
+- python312Packages.dremel3dpy
+- python312Packages.dremel3dpy.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.env-canada
+- python312Packages.env-canada.dist
+- python312Packages.handout
+- python312Packages.handout.dist
+- python312Packages.imagecorruptions
+- python312Packages.imagecorruptions.dist
+- python312Packages.imageio
+- python312Packages.imageio.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.lime
+- python312Packages.lime.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mung
+- python312Packages.mung.dist
+- python312Packages.muscima
+- python312Packages.muscima.dist
+- python312Packages.napari-svg
+- python312Packages.napari-svg.dist
+- python312Packages.omrdatasettools
+- python312Packages.omrdatasettools.dist
+- python312Packages.pims
+- python312Packages.pims.dist
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.scikit-image
+- python312Packages.scikit-image.dist
+- python312Packages.slicedimage
+- python312Packages.slicedimage.dist
+- python312Packages.test-tube
+- python312Packages.test-tube.dist
+- rclip
+- rclip.dist

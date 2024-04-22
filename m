@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-23.05] gccCrossStageStatic: enable dynamic libraries, rename it
-Date: Wed, 03 Jan 2024 03:42:38 +0000
-Message-ID: <261076.closed.1704253358@nixpkgs.nixlore.dev>
-In-Reply-To: <261076@nixpkgs.nixlore.dev>
-References: <261076@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop not using wayland when available
+Date: Mon, 22 Apr 2024 19:36:06 +0000
+Message-ID: <261101.c2070783228@nixpkgs.nixlore.dev>
+In-Reply-To: <261101@nixpkgs.nixlore.dev>
+References: <261101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261076
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261101#issuecomment-2070783228
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this appears to be resolved

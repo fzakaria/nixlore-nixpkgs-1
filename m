@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.imageio: 2.34.0 -> 2.34.1
-Date: Mon, 22 Apr 2024 19:27:21 +0000
-Message-ID: <305915.c2070755234@nixpkgs.nixlore.dev>
-In-Reply-To: <305915@nixpkgs.nixlore.dev>
-References: <305915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vgmstream plugin to audacious
+Date: Mon, 22 Apr 2024 19:32:00 +0000
+Message-ID: <306025.c2070770181@nixpkgs.nixlore.dev>
+In-Reply-To: <306025@nixpkgs.nixlore.dev>
+References: <306025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2070755234
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306025#issuecomment-2070770181
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How many of these build failures are due to `spacy`? Try marking it broken.
+Good point, I apologize. I've updated the commit message.

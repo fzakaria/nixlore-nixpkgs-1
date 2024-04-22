@@ -1,30 +1,20 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.yyjsonr: fixed build
-Date: Mon, 22 Apr 2024 17:55:49 +0000
-Message-ID: <306069.patch.2d3e15710edb@nixpkgs.nixlore.dev>
-In-Reply-To: <306069@nixpkgs.nixlore.dev>
-References: <306069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] libseccomp: 2.5.4 -> 2.5.5
+Date: Mon, 22 Apr 2024 17:59:15 +0000
+Message-ID: <306070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306069/commits/2d3e15710edb0eb2517c7954b89a563a7d191e91
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306070
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `staging-23.11`, triggered by a label in #272452.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index ecc3d2d66b42..50661614a2e7 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -358,6 +358,7 @@ let
-     gert = [ pkgs.libgit2 ];
-     haven = with pkgs; [ zlib.dev ];
-     h5vc = with pkgs; [ zlib.dev bzip2.dev xz.dev ];
-+    yyjsonr = with pkgs; [ zlib.dev ];
-     highs = [ pkgs.which pkgs.cmake ];
-     rbedrock = [ pkgs.zlib.dev pkgs.which pkgs.cmake ];
-     HiCseg = [ pkgs.gsl ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306070
+base-commit: 6ced2345054e74746327d83a823b2d68b2d82c76

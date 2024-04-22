@@ -1,85 +1,210 @@
-From: "Gavin Zhao" <git@gzgz.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] rocmPackages.clr: update to 6.1.2 and support compressed device binaries
-Date: Mon, 22 Apr 2024 06:14:17 +0000
-Message-ID: <305920.patch.58a3847b50c1@nixpkgs.nixlore.dev>
-In-Reply-To: <305920@nixpkgs.nixlore.dev>
-References: <305920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.imageio: 2.34.0 -> 2.34.1
+Date: Mon, 22 Apr 2024 06:14:39 +0000
+Message-ID: <305915.c2068569339@nixpkgs.nixlore.dev>
+In-Reply-To: <305915@nixpkgs.nixlore.dev>
+References: <305915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920/commits/58a3847b50c1a1d913e7be269231889abcad4eb2
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2068569339
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Gavin Zhao <git@gzgz.dev>
----
- .../rocm-modules/6/clr/default.nix            | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+Result of `nixpkgs-review pr 305915` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
-index b37357955567..675a292846f5 100644
---- a/pkgs/development/rocm-modules/6/clr/default.nix
-+++ b/pkgs/development/rocm-modules/6/clr/default.nix
-@@ -47,7 +47,7 @@ let
-   });
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "clr";
--  version = "6.0.2";
-+  version = "6.1.2";
- 
-   outputs = [
-     "out"
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     owner = "ROCm";
-     repo = "clr";
-     rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-ZMpA7vCW2CcpGdBLZfPimMHcgjhN1PHuewJiYwZMgGY=";
-+    hash = "sha256-epapcXwa+uzTVNT/Sw4fTBm6Jl+noSoys5VQWmafNmE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -101,20 +101,20 @@ in stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   patches = [
--    (fetchpatch {
--      name = "add-missing-operators.patch";
--      url = "https://github.com/ROCm/clr/commit/86bd518981b364c138f9901b28a529899d8654f3.patch";
--      hash = "sha256-lbswri+zKLxif0hPp4aeJDeVfadhWZz4z+m+G2XcCPI=";
--    })
--    (fetchpatch {
--      name = "static-functions.patch";
--      url = "https://github.com/ROCm/clr/commit/77c581a3ebd47b5e2908973b70adea66891159ee.patch";
--      hash = "sha256-auBedbd7rghlKav7A9V6l64J7VmtE9GizIdi5gWj+fs=";
--    })
-+    # (fetchpatch {
-+    #   name = "add-missing-operators.patch";
-+    #   url = "https://github.com/ROCm/clr/commit/86bd518981b364c138f9901b28a529899d8654f3.patch";
-+    #   hash = "sha256-lbswri+zKLxif0hPp4aeJDeVfadhWZz4z+m+G2XcCPI=";
-+    # })
-+    # (fetchpatch {
-+    #   name = "static-functions.patch";
-+    #   url = "https://github.com/ROCm/clr/commit/77c581a3ebd47b5e2908973b70adea66891159ee.patch";
-+    #   hash = "sha256-auBedbd7rghlKav7A9V6l64J7VmtE9GizIdi5gWj+fs=";
-+    # })
-     (fetchpatch {
-       name = "extend-hip-isa-compatibility-check.patch";
--      url = "https://salsa.debian.org/rocm-team/rocm-hipamd/-/raw/d6d20142c37e1dff820950b16ff8f0523241d935/debian/patches/0026-extend-hip-isa-compatibility-check.patch";
--      hash = "sha256-eG0ALZZQLRzD7zJueJFhi2emontmYy6xx8Rsm346nQI=";
-+      url = "https://github.com/GZGavinZhao/clr/commit/83d3ac45eab395f34e6391cfdcc06c76cd75cb14.patch";
-+      hash = "sha256-DzcRBc3S9MJyal6RLKJZqq5XBsHEUCNVtxiccBY45m0=";
-     })
-     (fetchpatch {
-       name = "improve-rocclr-isa-compatibility-check.patch";
-@@ -123,8 +123,8 @@ in stdenv.mkDerivation (finalAttrs: {
-     })
-     (fetchpatch {
-       name = "clr-support-compressed-device-binaries.patch";
--      url = "https://github.com/GZGavinZhao/clr/commit/17e701c0f4217c8b7313d67e15f59a1854d22048.patch";
--      hash = "sha256-FPoLAXQjNlqwya6l5QIVQPgb1r6/HbB49xU5aDat3Ds=";
-+      url = "https://github.com/GZGavinZhao/clr/commit/ac22d50951b1aec238cd4600767fc3039c3afe90.patch";
-+      hash = "sha256-Bj3hA6UKa0mUIxOhkuPPREpH+ulcUZgkme0PktNpEwU=";
-     })
-   ];
- 
+  6 packages marked as broken and skipped:
+
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+- python312Packages.sunpy
+- python312Packages.sunpy.dist
+
+  42 packages failed to build:
+
+- deface
+- deface.dist
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+- ome_zarr (python311Packages.ome-zarr)
+- ome_zarr.dist (python311Packages.ome-zarr.dist)
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.niworkflows
+- python311Packages.niworkflows.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.dask-image
+- python312Packages.dask-image.dist
+- python312Packages.glymur
+- python312Packages.glymur.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.ome-zarr
+- python312Packages.ome-zarr.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  138 packages built:
+
+- backgroundremover
+- backgroundremover.dist
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hydrus
+- hydrus.doc
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.webdataset
+- python311Packages.webdataset.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.batchgenerators
+- python312Packages.batchgenerators.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.dremel3dpy
+- python312Packages.dremel3dpy.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.env-canada
+- python312Packages.env-canada.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.handout
+- python312Packages.handout.dist
+- python312Packages.imagecorruptions
+- python312Packages.imagecorruptions.dist
+- python312Packages.imageio
+- python312Packages.imageio.dist
+- python312Packages.lime
+- python312Packages.lime.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mung
+- python312Packages.mung.dist
+- python312Packages.muscima
+- python312Packages.muscima.dist
+- python312Packages.napari-svg
+- python312Packages.napari-svg.dist
+- python312Packages.omrdatasettools
+- python312Packages.omrdatasettools.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.pims
+- python312Packages.pims.dist
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.scikit-image
+- python312Packages.scikit-image.dist
+- python312Packages.slicedimage
+- python312Packages.slicedimage.dist
+- python312Packages.test-tube
+- python312Packages.test-tube.dist
+- python312Packages.webdataset
+- python312Packages.webdataset.dist
+- rclip
+- rclip.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist

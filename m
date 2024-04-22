@@ -1,38 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] gst_all_1.gst-plugins-ugly: remove now-unnecessary opencore-amr
-Date: Mon, 22 Apr 2024 14:37:39 +0000
-Message-ID: <306016.patch.73d8996fa773@nixpkgs.nixlore.dev>
-In-Reply-To: <306016@nixpkgs.nixlore.dev>
-References: <306016@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
+Date: Mon, 22 Apr 2024 14:37:42 +0000
+Message-ID: <305876.c2069695576@nixpkgs.nixlore.dev>
+In-Reply-To: <305876@nixpkgs.nixlore.dev>
+References: <305876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306016/commits/73d8996fa773bb07170a50de672acf94fbd5ef91
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#issuecomment-2069695576
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/ugly/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index 52643f57903a..40b6e169c225 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -15,7 +15,6 @@
- , x264
- , libintl
- , lib
--, opencore-amr
- , IOKit
- , CoreFoundation
- , DiskArbitration
-@@ -49,7 +48,6 @@ stdenv.mkDerivation rec {
-     gst-plugins-base
-     orc
-     libintl
--    opencore-amr
-   ] ++ lib.optionals enableGplPlugins [
-     a52dec
-     libcdio
+updated to use `LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY=ON`. verified that it adds `libc++abi.a` -- it adds to the start of `libc++.a` where i was appending. works fine for freebsd too (eg: doesn't break the build) `pkgsCross.x86_64-freebsd.libcxx` (with unrelated fix) and `pkgsCross.x86_64-freebsd.llvmPackages_16.libcxx` even though there is no  `libcxxrt.a`.

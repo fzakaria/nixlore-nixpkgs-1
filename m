@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd: move packages into their own modules
-Date: Mon, 22 Apr 2024 01:13:09 +0000
-Message-ID: <305864.rc1573999537@nixpkgs.nixlore.dev>
-In-Reply-To: <305864.patch.f0b2aa735403@nixpkgs.nixlore.dev>
-References: <305864@nixpkgs.nixlore.dev> <305864.patch.f0b2aa735403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use fixpoint instead of rec
+Date: Mon, 22 Apr 2024 01:16:54 +0000
+Message-ID: <305867.c2068314609@nixpkgs.nixlore.dev>
+In-Reply-To: <305867@nixpkgs.nixlore.dev>
+References: <305867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305864#discussion_r1573999537
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305867#issuecomment-2068314609
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-> @@ -28,9 +26,12 @@ let
-> [...]
-> -    inherit (self) mkDerivation;
-> -  in {
-> +  f = (self: lib.packagesFromDirectoryRecursive {
-> +    callPackage = self.callPackage;
-> +    directory = ./pkgs;
-> +  } // (let inherit (self) mkDerivation; in {
-> +
-> +  inherit defaultMakeFlags fetchNetBSD netbsdSetupHook;
+> Probably should make sure that it at least doesn't cause any rebuilds.
 
-Can we move these 3 from the let block above directly into the inherit? I think nothing else is using them / if things are, we can get them via `self.<name>` instead? we can remove the `let..in` then.
+The eval check should label the issue with the number of rebuilds, but I’m not expecting any.

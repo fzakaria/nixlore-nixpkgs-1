@@ -1,15 +1,15 @@
-From: "jzbor" <jzbor@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud: `Failed to get an iterator for log entries: Logreader application only supports "file" log_type`
-Date: Mon, 22 Apr 2024 16:45:07 +0000
-Message-ID: <306003.c2070189568@nixpkgs.nixlore.dev>
-In-Reply-To: <306003@nixpkgs.nixlore.dev>
-References: <306003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: Fix CVE-2024-32657
+Date: Mon, 22 Apr 2024 16:45:27 +0000
+Message-ID: <306017.c2070190742@nixpkgs.nixlore.dev>
+In-Reply-To: <306017@nixpkgs.nixlore.dev>
+References: <306017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306003#issuecomment-2070189568
-X-GitHub-Login: jzbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306017#issuecomment-2070190742
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I would prefer reading my logs in the journal/syslog and do not really care about the built-in logreader app. Is it possible to restore this behavior? I was also looking at the `systemd` logging backend, but it seems to require a php extension that is not currently in nixpkgs.
+@ofborg test

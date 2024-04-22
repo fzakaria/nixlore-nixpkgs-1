@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ducc0: 0.33.0 -> 0.34.0
-Date: Mon, 22 Apr 2024 08:29:21 +0000
-Message-ID: <305270.merged.1713774561@nixpkgs.nixlore.dev>
-In-Reply-To: <305270@nixpkgs.nixlore.dev>
-References: <305270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-stocks: 1.0.16 -> 1.0.17
+Date: Mon, 22 Apr 2024 11:01:39 +0000
+Message-ID: <305292.r2014451975@nixpkgs.nixlore.dev>
+In-Reply-To: <305292@nixpkgs.nixlore.dev>
+References: <305292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305270
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305292#pullrequestreview-2014451975
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fc05e600a7025a2cdde63e78a04f4874da14457.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

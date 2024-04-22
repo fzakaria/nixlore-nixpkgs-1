@@ -1,87 +1,49 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_cambalache:_0.16.0_=E2=86=92_0.90.2?=
-Date: Mon, 22 Apr 2024 18:34:36 +0000
-Message-ID: <306080.patch.aa69c6056a27@nixpkgs.nixlore.dev>
-In-Reply-To: <306080@nixpkgs.nixlore.dev>
-References: <306080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.zoomerjoin: fixed build
+Date: Mon, 22 Apr 2024 18:48:45 +0000
+Message-ID: <306085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/aa69c6056a27aaeddd26e7b7661eefb51f9e2e7d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306085
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blogs.gnome.org/xjuan/2024/04/06/cambalache-0-90-0-released/
----
- pkgs/development/tools/cambalache/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
-index 757ab10583a7..66ee1edbd1d5 100644
---- a/pkgs/development/tools/cambalache/default.nix
-+++ b/pkgs/development/tools/cambalache/default.nix
-@@ -8,11 +8,11 @@
- , gobject-introspection
- , desktop-file-utils
- , shared-mime-info
--, wrapGAppsHook
-+, wrapGAppsHook4
- , glib
- , gtk3
- , gtk4
--, gtksourceview4
-+, gtksourceview5
- , libadwaita
- , libhandy
- , webkitgtk_4_1
-@@ -22,7 +22,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cambalache";
--  version = "0.16.0";
-+  version = "0.90.2";
- 
-   format = "other";
- 
-@@ -30,9 +30,9 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jpu";
--    repo = pname;
-+    repo = "cambalache";
-     rev = version;
--    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
-+    hash = "sha256-m3rearoCFQUzdZMXY2xyKf4dgdq7G4QlUbetrIqW83U=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection # for setup hook
-     desktop-file-utils # for update-desktop-database
-     shared-mime-info # for update-mime-database
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   pythonPath = with python3.pkgs; [
-@@ -54,7 +54,7 @@ python3.pkgs.buildPythonApplication rec {
-     glib
-     gtk3
-     gtk4
--    gtksourceview4
-+    gtksourceview5
-     webkitgtk_4_1
-     webkitgtk_6_0
-     # For extra widgets support.
-@@ -70,8 +70,8 @@ python3.pkgs.buildPythonApplication rec {
-     # those programs are used at runtime not build time
-     # https://gitlab.gnome.org/jpu/cambalache/-/blob/0.12.1/meson.build#L79-80
-     substituteInPlace ./meson.build \
--      --replace "find_program('broadwayd', required: true)" "" \
--      --replace "find_program('gtk4-broadwayd', required: true)" ""
-+      --replace-fail "find_program('broadwayd', required: true)" "" \
-+      --replace-fail "find_program('gtk4-broadwayd', required: true)" ""
-   '';
- 
-   preFixup = ''
+Fixed build by patching configure and adding cargo to nativeBuildInputs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306085
+base-commit: 46cbb7276a5fa6703355a2e0fd429ca9508937a2

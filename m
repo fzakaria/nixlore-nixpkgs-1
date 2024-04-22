@@ -1,17 +1,17 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.Rhisat2: fix build
-Date: Mon, 22 Apr 2024 20:08:24 +0000
-Message-ID: <302192.c2070864666@nixpkgs.nixlore.dev>
-In-Reply-To: <302192@nixpkgs.nixlore.dev>
-References: <302192@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: Don't search for config when using list-generations
+Date: Mon, 22 Apr 2024 22:05:21 +0000
+Message-ID: <302267.c2071029855@nixpkgs.nixlore.dev>
+In-Reply-To: <302267@nixpkgs.nixlore.dev>
+References: <302267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302192#issuecomment-2070864666
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302267#issuecomment-2071029855
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weird, it's not the same error message as ofborg's. It clearly says `* DONE (XML)`. Are you sure it's related?
+Just to be clear, @doronbehar: how would you normally use `nixos-rebuild switch` here?
 
-rPackages.XML alone does not build on my M2 machine for the code base at this PR stage. Maybe ofborg does not rebuild XML package (maybe updated?)
+I might have jumped the gun in changing the name of the issue, and maybe it's more like "nixos-rebuild: better error messages when missing configuration.nix and flakes both"

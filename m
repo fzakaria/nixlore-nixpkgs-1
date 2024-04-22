@@ -1,39 +1,48 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pantheon.elementary-notifications: Fix build with Vala 0.56.16
-Date: Mon, 22 Apr 2024 18:34:23 +0000
-Message-ID: <306080.patch.851cfda4bdff@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] cinnamon.cinnamon-control-center: Disable onlineaccounts
+Date: Mon, 22 Apr 2024 18:34:24 +0000
+Message-ID: <306080.patch.8bef75736d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/851cfda4bdff06a45384e3a2fc28451b73c2be1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/8bef75736d7d283b08f80bb80aef01304311cfcd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the mentioned issue for details.
-
-Note that it is no longer possible to build this with older Vala after this change,
-so I don't really know if this is actually an elementary issue.
+FTBFS with GOA 3.49.2+.
 ---
- .../pantheon/services/elementary-notifications/default.nix  | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/desktops/cinnamon/cinnamon-control-center/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-index 475503bfe420..43716abfd93f 100644
---- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
-@@ -44,6 +44,12 @@ stdenv.mkDerivation rec {
-     libhandy
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+index e0aee4bde640..4e60d67a95fd 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+@@ -9,7 +9,6 @@
+ , gtk3
+ , libnotify
+ , libxml2
+-, gnome-online-accounts
+ , colord
+ , polkit
+ , libxkbfile
+@@ -59,7 +58,6 @@ stdenv.mkDerivation rec {
+     colord
+     libgudev
+     libwacom
+-    gnome-online-accounts
+     tzdata
+     networkmanager
+     libnma
+@@ -85,6 +83,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     # use locales from cinnamon-translations
+     "--localedir=${cinnamon-translations}/share/locale"
++    # https://github.com/linuxmint/cinnamon-control-center/issues/326
++    "-Donlineaccounts=false"
    ];
  
-+  postPatch = ''
-+    # https://github.com/elementary/notifications/issues/222
-+    substituteInPlace src/FdoActionGroup.vala \
-+      --replace-fail "out VariantType" "out unowned VariantType"
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+   nativeBuildInputs = [

@@ -1,195 +1,31 @@
 From: "nhnn" <nhnn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests: add filesender test
-Date: Mon, 22 Apr 2024 11:40:12 +0000
-Message-ID: <305982.patch.0dd57666794b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/doc: add filesender module mention
+Date: Mon, 22 Apr 2024 11:40:13 +0000
+Message-ID: <305982.patch.8961921611fe@nixpkgs.nixlore.dev>
 In-Reply-To: <305982@nixpkgs.nixlore.dev>
 References: <305982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305982/commits/0dd57666794b5e17bd16993a891412175561f4b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305982/commits/8961921611fe72fb431e9edaa9bbb5b0552c2908
 X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix  |   1 +
- nixos/tests/filesender.nix | 157 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 158 insertions(+)
- create mode 100644 nixos/tests/filesender.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7d120d6bc09e..6d9429b389b3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -305,6 +305,7 @@ in {
-   fenics = handleTest ./fenics.nix {};
-   ferm = handleTest ./ferm.nix {};
-   ferretdb = handleTest ./ferretdb.nix {};
-+  filesender = handleTest ./filesender.nix {};
-   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
-   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
-   firefox-beta = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-beta; };
-diff --git a/nixos/tests/filesender.nix b/nixos/tests/filesender.nix
-new file mode 100644
-index 000000000000..885daf4a7c8f
---- /dev/null
-+++ b/nixos/tests/filesender.nix
-@@ -0,0 +1,157 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }: {
-+  name = "filesender";
-+  meta = with lib.maintainers; {
-+    maintainers = [ nhnn ];
-+  };
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index a8cefa0da604..8c5d76aa54cc 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -165,6 +165,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [prometheus-nats-exporter](https://github.com/nats-io/prometheus-nats-exporter), a Prometheus exporter for NATS. Available as [services.prometheus.exporters.nats](#opt-services.prometheus.exporters.nats.enable).
+ 
++- [Filesender](https://filesender.org/), a file sharing software. Available as [services.filesender](#opt-services.filesender.enable).
 +
-+  nodes.filesender = { nodes, ... }: {
-+    networking.firewall.allowedTCPPorts = [ 80 ];
-+
-+    services.filesender.enable = true;
-+    services.filesender.localDomain = "filesender";
-+    services.filesender.settings = {
-+      auth_sp_saml_authentication_source = "default";
-+      auth_sp_saml_uid_attribute = "uid";
-+      storage_filesystem_path = "/tmp";
-+      site_url = "http://filesender";
-+      force_ssl = false;
-+      admin = "";
-+      admin_email = "admin@localhost";
-+      email_reply_to = "noreply@nixos.org";
-+    };
-+    services.simplesamlphp.filesender = {
-+      settings = {
-+        baseurlpath = "http://filesender/saml";
-+        "module.enable".exampleauth = true;
-+      };
-+      authSources = {
-+        admin = [ "core:AdminPassword" ];
-+        default = {
-+          "" = [ "exampleauth:UserPass" ];
-+          "user:password" = {
-+            uid = [ "user" ];
-+            cn = [ "user" ];
-+            mail = [ "user@nixos.org" ];
-+          };
-+        };
-+      };
-+    };
-+  };
-+
-+  nodes.client =
-+    { pkgs
-+    , nodes
-+    , ...
-+    }:
-+    let
-+      filesenderIP = (builtins.head (nodes.filesender.networking.interfaces.eth1.ipv4.addresses)).address;
-+    in
-+    {
-+      networking.hosts.${filesenderIP} = [ "filesender" ];
-+
-+      environment.systemPackages =
-+        let
-+          username = "user";
-+          password = "password";
-+          browser-test =
-+            pkgs.writers.writePython3Bin "browser-test"
-+              {
-+                libraries = [ pkgs.python3Packages.selenium ];
-+                flakeIgnore = [ "E124" "E501" ];
-+              } ''
-+              from selenium.webdriver.common.by import By
-+              from selenium.webdriver import Firefox
-+              from selenium.webdriver.firefox.options import Options
-+              from selenium.webdriver.firefox.firefox_profile import FirefoxProfile
-+              from selenium.webdriver.firefox.service import Service
-+              from selenium.webdriver.support.ui import WebDriverWait
-+              from selenium.webdriver.support import expected_conditions as EC
-+              from subprocess import STDOUT
-+              import string
-+              import random
-+              import logging
-+              import time
-+
-+              selenium_logger = logging.getLogger("selenium")
-+              selenium_logger.setLevel(logging.DEBUG)
-+              selenium_logger.addHandler(logging.StreamHandler())
-+
-+              profile = FirefoxProfile()
-+              profile.set_preference("browser.download.folderList", 2)
-+              profile.set_preference("browser.download.manager.showWhenStarting", False)
-+              profile.set_preference("browser.download.dir", "/tmp/firefox")
-+              profile.set_preference("browser.helperApps.neverAsk.saveToDisk", "text/plain;text/txt")
-+
-+              options = Options()
-+              options.profile = profile
-+              options.add_argument('--headless')
-+              service = Service(log_output=STDOUT)
-+              driver = Firefox(options=options)
-+              driver.set_window_size(1024, 768)
-+              driver.implicitly_wait(30)
-+
-+              driver.get('http://filesender/')
-+
-+              wait = WebDriverWait(driver, 20)
-+              wait.until(EC.title_contains("FileSender"))
-+
-+              driver.find_element(By.ID, "btn_logon").click()
-+
-+              wait.until(EC.title_contains("Enter your username and password"))
-+
-+              driver.find_element(By.ID, 'username').send_keys(
-+                  '${username}'
-+              )
-+              driver.find_element(By.ID, 'password').send_keys(
-+                  '${password}'
-+              )
-+              driver.find_element(By.ID, "submit_button").click()
-+
-+              wait.until(EC.title_contains("FileSender"))
-+
-+              wait.until(EC.presence_of_element_located((By.ID, "topmenu_logoff")))
-+
-+              test_string = "".join(random.choices(string.ascii_uppercase + string.digits, k=20))
-+              with open("/tmp/test_file.txt", "w") as file:
-+                  file.write(test_string)
-+
-+              driver.find_element(By.ID, "files").send_keys("/tmp/test_file.txt")
-+
-+              time.sleep(2)
-+
-+              driver.find_element(By.CSS_SELECTOR, '.start').click()
-+
-+              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".download_link")))
-+
-+              download_link = driver.find_element(By.CSS_SELECTOR, '.download_link > textarea').get_attribute('value').strip()
-+
-+              driver.get(download_link)
-+
-+              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".download")))
-+              driver.find_element(By.CSS_SELECTOR, '.download').click()
-+
-+              wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".ui-dialog-buttonset > button:nth-child(2)")))
-+              driver.find_element(By.CSS_SELECTOR, ".ui-dialog-buttonset > button:nth-child(2)").click()
-+
-+              driver.close()
-+              driver.quit()
-+            '';
-+        in
-+        [
-+          pkgs.firefox-unwrapped
-+          pkgs.geckodriver
-+          browser-test
-+        ];
-+    };
-+
-+  testScript = ''
-+    start_all()
-+    filesender.wait_for_file("/run/phpfpm/filesender.sock")
-+    filesender.wait_for_open_port(80)
-+
-+    if "If you have received an invitation to access this site as a guest" not in client.wait_until_succeeds("curl -sS -f http://filesender"):
-+      raise Exception("filesender returned invalid html")
-+
-+    client.succeed("browser-test")
-+  '';
-+})
+ ## Backward Incompatibilities {#sec-release-24.05-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

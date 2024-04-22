@@ -1,41 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_062/100]_libpeas:_2.0.1_=E2=86=92_2.0.2?=
-Date: Mon, 22 Apr 2024 18:33:58 +0000
-Message-ID: <306080.patch.8eba5a14fa25@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_063/100]_gnome.gnome-clocks:_45.0_=E2=86=92_46.0?=
+Date: Mon, 22 Apr 2024 18:33:59 +0000
+Message-ID: <306080.patch.5583c20b0b35@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/8eba5a14fa25816d1c1f28b722f52d6577d98a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/5583c20b0b35437ba5baf9adaa18f9ccaf919d1e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.gnome.org/sources/libpeas/2.0/libpeas-2.0.2.news
+https://gitlab.gnome.org/GNOME/gnome-clocks/-/compare/45.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/libpeas/2.x.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-clocks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpeas/2.x.nix b/pkgs/development/libraries/libpeas/2.x.nix
-index 38e4fe055085..c769ccbaa1ea 100644
---- a/pkgs/development/libraries/libpeas/2.x.nix
-+++ b/pkgs/development/libraries/libpeas/2.x.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+index 3e719ef12218..f81db21cfe4a 100644
+--- a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
+@@ -25,11 +25,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libpeas";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gnome-clocks";
+-  version = "45.0";
++  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ndwdUfOGY9pN9SFjBRt7LOo6JCz67p9afhQPB4TIqnc=";
-+    hash = "sha256-8w3/7WPKL0BHe0DhccCjH4DZFCW6Hh5HMg7mQlSA7MM=";
+     url = "mirror://gnome/sources/gnome-clocks/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "/I60/ZUw8eZB3ADuIIbufTVKegCwoNFyLjBdXJqrkbU=";
++    hash = "sha256-6qPFeM3O+XVOZotWJnCbc/NSZxAjX0tyB20v9JpPmcc=";
    };
  
-   patches = [
+   nativeBuildInputs = [

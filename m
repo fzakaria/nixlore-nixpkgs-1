@@ -1,22 +1,17 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.9 -> 0.0.12
-Date: Mon, 22 Apr 2024 07:09:06 +0000
-Message-ID: <305055.rc1574233192@nixpkgs.nixlore.dev>
-In-Reply-To: <305055.patch.ce6fec65864a@nixpkgs.nixlore.dev>
-References: <305055@nixpkgs.nixlore.dev> <305055.patch.ce6fec65864a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F5=5F2.ocaml:_5.2.0-?= =?utf-8?q?=CE=B21_=E2=86=92_5.2.0-=CE=B22?=
+Date: Mon, 22 Apr 2024 07:09:57 +0000
+Message-ID: <304972.r2013924847@nixpkgs.nixlore.dev>
+In-Reply-To: <304972@nixpkgs.nixlore.dev>
+References: <304972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305055#discussion_r1574233192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304972#pullrequestreview-2013924847
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
-> @@ -17,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
->  
->    propagatedBuildInputs = with python3.pkgs; [
->      pyqt5
-> +    pyqt6
+Approved.
 
-Do we need both 5 and 6?
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

@@ -1,43 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.ovoenergy: 1.3.1 -> 2.0.0
-Date: Mon, 22 Apr 2024 06:42:56 +0000
-Message-ID: <305927.patch.4f63d0846fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.ovoenergy: refactor
+Date: Mon, 22 Apr 2024 06:42:57 +0000
+Message-ID: <305927.patch.161c71f5b756@nixpkgs.nixlore.dev>
 In-Reply-To: <305927@nixpkgs.nixlore.dev>
 References: <305927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305927/commits/4f63d0846fbf14ed361c84040bbc7c14dfe035f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305927/commits/161c71f5b756209c381fcf8553c6e8339b0b7133
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmo001/ovoenergy/compare/refs/tags/1.3.1...2.0.0
-
-Changelog: https://github.com/timmo001/ovoenergy/releases/tag/2.0.0
 ---
- pkgs/development/python-modules/ovoenergy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ovoenergy/default.nix      | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ovoenergy/default.nix b/pkgs/development/python-modules/ovoenergy/default.nix
-index bcbedefa18f7..d6765a6c519c 100644
+index d6765a6c519c..805d2bf94ac5 100644
 --- a/pkgs/development/python-modules/ovoenergy/default.nix
 +++ b/pkgs/development/python-modules/ovoenergy/default.nix
-@@ -11,7 +11,7 @@
+@@ -4,38 +4,36 @@
+ , click
+ , fetchFromGitHub
+ , incremental
+-, pydantic
+ , pythonOlder
++, setuptools
+ , typer
+ }:
  
  buildPythonPackage rec {
    pname = "ovoenergy";
--  version = "1.3.1";
-+  version = "2.0.0";
-   format = "setuptools";
+   version = "2.0.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
      owner = "timmo001";
-     repo = pname;
+-    repo = pname;
++    repo = "ovoenergy";
      rev = "refs/tags/${version}";
--    hash = "sha256-oeNwBmzlkE8JewSwuFG8OYigyispP4xdwO3s2CAcfW4=";
-+    hash = "sha256-ZcTSf7UejEUqQo0qEXP3fWjZYRx0a3ZBNVkwS2dL3Yk=";
+     hash = "sha256-ZcTSf7UejEUqQo0qEXP3fWjZYRx0a3ZBNVkwS2dL3Yk=";
    };
  
++  build-system = [
++    setuptools
++  ];
++
    nativeBuildInputs = [
+     incremental
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "typer==0.6.1" "typer"
+-  '';
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     click
+-    pydantic
+     typer
+   ];
+ 

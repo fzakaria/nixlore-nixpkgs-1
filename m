@@ -1,34 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ISibboI" <ISibboI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: 0.20.1-unstable-2024-03-31 -> 0.20.1-unstable-2024-04-10
-Date: Mon, 22 Apr 2024 14:10:03 +0000
-Message-ID: <306006.patch.0d6aa92c11b3@nixpkgs.nixlore.dev>
-In-Reply-To: <306006@nixpkgs.nixlore.dev>
-References: <306006@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud: `Failed to get an iterator for log entries: Logreader application only supports "file" log_type`
+Date: Mon, 22 Apr 2024 14:13:11 +0000
+Message-ID: <306003.c2069601350@nixpkgs.nixlore.dev>
+In-Reply-To: <306003@nixpkgs.nixlore.dev>
+References: <306003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306006/commits/0d6aa92c11b36ab0bc2a9d34f041e2ffe0b449dc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306003#issuecomment-2069601350
+X-GitHub-Login: ISibboI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/invidious/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I understand. I think the current defaults are great. Sad, that the
+logreader app cannot read syslog.
 
-diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
-index 93c5784c9c1b..16b0b50a8f6e 100644
---- a/pkgs/servers/invidious/versions.json
-+++ b/pkgs/servers/invidious/versions.json
-@@ -1,8 +1,8 @@
- {
-   "invidious": {
--    "rev": "08390acd0c17875fddb84cabba54197a5b5740e4",
--    "hash": "sha256-75C/ImX/PYikVdSO4rZM/aYyEgx6pU90BHNeRFfcsDM=",
--    "version": "0.20.1-unstable-2024-03-31"
-+    "rev": "b673695aa2704b880562399ac78659ad23b7940d",
-+    "hash": "sha256-2vYCQNAf+o1Z2HFMk4sIlKNBFAsiLZe0Iw34oThC2Vs=",
-+    "version": "0.20.1-unstable-2024-04-10"
-   },
-   "videojs": {
-     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
+I guess it is not possible to disable logreader when installing nextcloud,
+if the log_type is not set to file, or something like this?
+
+On Mon, 22 Apr 2024, 16.43 Maximilian Bosch, ***@***.***>
+wrote:
+
+> There are two options:
+>
+>    - switch the log type to file if you want to use the logreader
+>    application (allows you to read logs inside the Nextcloud admin panel)
+>    - If you don't need that and want to get rid of the error from your
+>    admin panel, disable the logreader app.
+>
+> Not much we can do about that. I think it's reasonable to have write stuff
+> to the journal by default (which is the case for most services) and the app
+> is featured, so enabled by default apparently.
+>
+> I don't see anything actionable here, so I think this can be closed.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/306003#issuecomment-2069488821>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AASATXSNFCCMPTQKPNJFFXTY6UHYPAVCNFSM6AAAAABGSZO4QCVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDANRZGQ4DQOBSGE>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>

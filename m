@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libcxx: Fix FreeBSD build
-Date: Mon, 22 Apr 2024 14:31:17 +0000
-Message-ID: <305408.c2069670966@nixpkgs.nixlore.dev>
-In-Reply-To: <305408@nixpkgs.nixlore.dev>
-References: <305408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixd: 1.2.3 -> 2.0.2
+Date: Mon, 22 Apr 2024 14:37:00 +0000
+Message-ID: <305285.r2014957143@nixpkgs.nixlore.dev>
+In-Reply-To: <305285@nixpkgs.nixlore.dev>
+References: <305285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305408#issuecomment-2069670966
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305285#pullrequestreview-2014957143
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ghostofannalee Even if libc++ 12 puts it in `$out`, Nix will move it to `$dev` in the fixup stage. So I think we can just fix this by moving it to `$dev` earlier.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

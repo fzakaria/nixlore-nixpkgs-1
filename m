@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 1.6.1 -> 1.6.2
-Date: Mon, 22 Apr 2024 21:42:37 +0000
-Message-ID: <306064.merged.1713822157@nixpkgs.nixlore.dev>
-In-Reply-To: <306064@nixpkgs.nixlore.dev>
-References: <306064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.11 -> 0.12
+Date: Mon, 22 Apr 2024 22:18:05 +0000
+Message-ID: <306077.c2071045009@nixpkgs.nixlore.dev>
+In-Reply-To: <306077@nixpkgs.nixlore.dev>
+References: <306077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306064
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306077#issuecomment-2071045009
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1e612c627bc555f5570b7d65a7283f28eb5ce8.
+Technically, the PR is not about fixing builds, but bumping default Zig version to 0.12 (which should be in a separate PR), and marking builds [that succeed on Hydra](https://hydra.nixos.org/eval/1805832?filter=zig&compare=1805823&full=#tabs-still-succeed) as broken (which I don't really agree with).
+
+The reason why builds are broken locally could, unfortunately, be obscure on macOS. I'm aware that having Xcode Command Line Tools, or even XQuartz installed, can break some builds. Instead of marking them as broken, I'd suggest seeing if the build works in a fresh macOS and Nix installation on a virtual machine.

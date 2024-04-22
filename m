@@ -1,87 +1,78 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] gnome-online-accounts-gtk: init at 3.50.1
-Date: Mon, 22 Apr 2024 18:34:25 +0000
-Message-ID: <306080.patch.fae132c6e3b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] cinnamon.cinnamon-common: Do not install online accounts module
+Date: Mon, 22 Apr 2024 18:34:26 +0000
+Message-ID: <306080.patch.7fbd6fefeafe@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/fae132c6e3b5784069f7ee8540db2c3135a0330f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/7fbd6fefeafeb8f7520f37188a6d4398bce09c21
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/xapp-project/gnome-online-accounts-gtk
+Use GNOME Online Accounts GTK instead.
 ---
- .../x11/desktop-managers/cinnamon.nix         |  1 +
- .../gn/gnome-online-accounts-gtk/package.nix  | 48 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
+ .../cinnamon/cinnamon-common/default.nix      | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 8c29b41c8cf8..774fdd4636aa 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -157,6 +157,7 @@ in
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 957739980746..114a75fc23d1 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -9,6 +9,7 @@
+ , cjs
+ , evolution-data-server
+ , fetchFromGitHub
++, fetchpatch
+ , gdk-pixbuf
+ , gettext
+ , libgnomekbd
+@@ -83,6 +84,13 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./use-sane-install-dir.patch
+     ./libdir.patch
++
++    # Switch to GNOME Online Accounts GTK
++    (fetchpatch {
++      url = "https://github.com/linuxmint/cinnamon/commit/d22f889c376734f0ca5d904885c2772e790fbadc.patch";
++      includes = [ "files/usr/share/cinnamon/cinnamon-settings/cinnamon-settings.py" ];
++      hash = "sha256-xutJqxtzk3/BUQGZY/tnBkRyAfZZY7AckaGC6b7Sfn8=";
++    })
+   ];
  
-         # packages
-         nemo-with-extensions
-+        gnome-online-accounts-gtk
-         cinnamon-control-center
-         cinnamon-settings-daemon
-         libgnomekbd
-diff --git a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
-new file mode 100644
-index 000000000000..0cf51ced6f5d
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
-@@ -0,0 +1,48 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook4
-+, glib
-+, glib-networking
-+, gnome-online-accounts
-+, gtk4
-+, libadwaita
-+}:
+   buildInputs = [
+@@ -140,13 +148,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+ 
+-  # Use locales from cinnamon-translations.
+-  # FIXME: Upstream does not respect localedir option from Meson currently.
+-  # https://github.com/linuxmint/cinnamon/pull/11244#issuecomment-1305855783
+-  postInstall = ''
+-    ln -s ${cinnamon-translations}/share/locale $out/share/locale
+-  '';
+-
+   postPatch = ''
+     find . -type f -exec sed -i \
+       -e s,/usr/share/cinnamon,$out/share/cinnamon,g \
+@@ -173,6 +174,18 @@ stdenv.mkDerivation rec {
+     patchShebangs src/data-to-c.pl
+   '';
+ 
++  postInstall = ''
++    # Use locales from cinnamon-translations.
++    ln -s ${cinnamon-translations}/share/locale $out/share/locale
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gnome-online-accounts-gtk";
-+  version = "3.50.1";
++    # Do not install online accounts module, with a -Donlineaccounts=false c-c-c
++    # this just shows an empty page.
++    rm -f $out/share/cinnamon/cinnamon-settings/modules/cs_online_accounts.py
 +
-+  src = fetchFromGitHub {
-+    owner = "xapp-project";
-+    repo = "gnome-online-accounts-gtk";
-+    rev = finalAttrs.version;
-+    hash = "sha256-lirL1bsAZfuE669BdPo03M85O5eZzU/D/hfGp+LxvSo=";
-+  };
++    # g-o-a-gtk already provides its own desktop item.
++    rm -f $out/share/applications/cinnamon-settings-online-accounts.desktop
++  '';
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    glib-networking
-+    gnome-online-accounts
-+    gtk4
-+    libadwaita # for goa-backend
-+  ];
-+
-+  meta = with lib; {
-+    description = "Online accounts configuration utility";
-+    homepage = "https://github.com/xapp-project/gnome-online-accounts-gtk";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = teams.cinnamon.members;
-+  };
-+})
+   preFixup = ''
+     # https://github.com/NixOS/nixpkgs/issues/101881
+     gappsWrapperArgs+=(

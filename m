@@ -1,87 +1,87 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] bustle: init at 0.9.2
-Date: Mon, 22 Apr 2024 18:34:35 +0000
-Message-ID: <306080.patch.ff2ebe417488@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_cambalache:_0.16.0_=E2=86=92_0.90.2?=
+Date: Mon, 22 Apr 2024 18:34:36 +0000
+Message-ID: <306080.patch.aa69c6056a27@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/ff2ebe417488e523910ede563f7a1716884e1d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/aa69c6056a27aaeddd26e7b7661eefb51f9e2e7d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/bustle
+https://blogs.gnome.org/xjuan/2024/04/06/cambalache-0-90-0-released/
 ---
- pkgs/by-name/bu/bustle/package.nix | 61 ++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/bu/bustle/package.nix
+ pkgs/development/tools/cambalache/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
-new file mode 100644
-index 000000000000..1e57c9122f8a
---- /dev/null
-+++ b/pkgs/by-name/bu/bustle/package.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, cargo
-+, meson
-+, ninja
-+, pkg-config
-+, desktop-file-utils
-+, rustPlatform
-+, rustc
+diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
+index 757ab10583a7..66ee1edbd1d5 100644
+--- a/pkgs/development/tools/cambalache/default.nix
++++ b/pkgs/development/tools/cambalache/default.nix
+@@ -8,11 +8,11 @@
+ , gobject-introspection
+ , desktop-file-utils
+ , shared-mime-info
+-, wrapGAppsHook
 +, wrapGAppsHook4
-+, glib
-+, gtk4
-+, libadwaita
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bustle";
-+  version = "0.9.2";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "World";
-+    repo = "bustle";
-+    rev = finalAttrs.version;
-+    hash = "sha256-/B1rY8epcP0OFv+kVgv4Jx6x/oK3XpNnZcpSGvdIPx0=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) src;
-+    name = "bustle-${finalAttrs.version}";
-+    hash = "sha256-r29Z+6P+yuCpOBUE3vkESd15lcGXs5+ZTBiQ9nW6DJ4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo
-+    meson
-+    ninja
-+    pkg-config
-+    desktop-file-utils
-+    rustPlatform.cargoSetupHook
-+    rustc
+ , glib
+ , gtk3
+ , gtk4
+-, gtksourceview4
++, gtksourceview5
+ , libadwaita
+ , libhandy
+ , webkitgtk_4_1
+@@ -22,7 +22,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cambalache";
+-  version = "0.16.0";
++  version = "0.90.2";
+ 
+   format = "other";
+ 
+@@ -30,9 +30,9 @@ python3.pkgs.buildPythonApplication rec {
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "jpu";
+-    repo = pname;
++    repo = "cambalache";
+     rev = version;
+-    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
++    hash = "sha256-m3rearoCFQUzdZMXY2xyKf4dgdq7G4QlUbetrIqW83U=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,7 +42,7 @@ python3.pkgs.buildPythonApplication rec {
+     gobject-introspection # for setup hook
+     desktop-file-utils # for update-desktop-database
+     shared-mime-info # for update-mime-database
+-    wrapGAppsHook
 +    wrapGAppsHook4
-+    glib
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  meta = with lib; {
-+    description = "Graphical D-Bus message analyser and profiler";
-+    homepage = "https://gitlab.gnome.org/World/bustle";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ jtojnar ];
-+    mainProgram = "bustle";
-+    platforms = platforms.all;
-+  };
-+})
+   ];
+ 
+   pythonPath = with python3.pkgs; [
+@@ -54,7 +54,7 @@ python3.pkgs.buildPythonApplication rec {
+     glib
+     gtk3
+     gtk4
+-    gtksourceview4
++    gtksourceview5
+     webkitgtk_4_1
+     webkitgtk_6_0
+     # For extra widgets support.
+@@ -70,8 +70,8 @@ python3.pkgs.buildPythonApplication rec {
+     # those programs are used at runtime not build time
+     # https://gitlab.gnome.org/jpu/cambalache/-/blob/0.12.1/meson.build#L79-80
+     substituteInPlace ./meson.build \
+-      --replace "find_program('broadwayd', required: true)" "" \
+-      --replace "find_program('gtk4-broadwayd', required: true)" ""
++      --replace-fail "find_program('broadwayd', required: true)" "" \
++      --replace-fail "find_program('gtk4-broadwayd', required: true)" ""
+   '';
+ 
+   preFixup = ''

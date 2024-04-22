@@ -1,48 +1,87 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] cinnamon.cinnamon-control-center: Disable onlineaccounts
-Date: Mon, 22 Apr 2024 18:34:24 +0000
-Message-ID: <306080.patch.8bef75736d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] gnome-online-accounts-gtk: init at 3.50.1
+Date: Mon, 22 Apr 2024 18:34:25 +0000
+Message-ID: <306080.patch.fae132c6e3b5@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/8bef75736d7d283b08f80bb80aef01304311cfcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/fae132c6e3b5784069f7ee8540db2c3135a0330f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTBFS with GOA 3.49.2+.
+https://github.com/xapp-project/gnome-online-accounts-gtk
 ---
- pkgs/desktops/cinnamon/cinnamon-control-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../x11/desktop-managers/cinnamon.nix         |  1 +
+ .../gn/gnome-online-accounts-gtk/package.nix  | 48 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-index e0aee4bde640..4e60d67a95fd 100644
---- a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
-@@ -9,7 +9,6 @@
- , gtk3
- , libnotify
- , libxml2
--, gnome-online-accounts
- , colord
- , polkit
- , libxkbfile
-@@ -59,7 +58,6 @@ stdenv.mkDerivation rec {
-     colord
-     libgudev
-     libwacom
--    gnome-online-accounts
-     tzdata
-     networkmanager
-     libnma
-@@ -85,6 +83,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # use locales from cinnamon-translations
-     "--localedir=${cinnamon-translations}/share/locale"
-+    # https://github.com/linuxmint/cinnamon-control-center/issues/326
-+    "-Donlineaccounts=false"
-   ];
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 8c29b41c8cf8..774fdd4636aa 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -157,6 +157,7 @@ in
  
-   nativeBuildInputs = [
+         # packages
+         nemo-with-extensions
++        gnome-online-accounts-gtk
+         cinnamon-control-center
+         cinnamon-settings-daemon
+         libgnomekbd
+diff --git a/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
+new file mode 100644
+index 000000000000..0cf51ced6f5d
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-online-accounts-gtk/package.nix
+@@ -0,0 +1,48 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, wrapGAppsHook4
++, glib
++, glib-networking
++, gnome-online-accounts
++, gtk4
++, libadwaita
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gnome-online-accounts-gtk";
++  version = "3.50.1";
++
++  src = fetchFromGitHub {
++    owner = "xapp-project";
++    repo = "gnome-online-accounts-gtk";
++    rev = finalAttrs.version;
++    hash = "sha256-lirL1bsAZfuE669BdPo03M85O5eZzU/D/hfGp+LxvSo=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    glib
++    glib-networking
++    gnome-online-accounts
++    gtk4
++    libadwaita # for goa-backend
++  ];
++
++  meta = with lib; {
++    description = "Online accounts configuration utility";
++    homepage = "https://github.com/xapp-project/gnome-online-accounts-gtk";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.cinnamon.members;
++  };
++})

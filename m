@@ -1,57 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.imageio: 2.34.0 -> 2.34.1
-Date: Mon, 22 Apr 2024 05:43:03 +0000
-Message-ID: <305915.patch.659817a5320b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.spacy: mark as broken
+Date: Mon, 22 Apr 2024 05:43:04 +0000
+Message-ID: <305915.patch.3f5b73f97707@nixpkgs.nixlore.dev>
 In-Reply-To: <305915@nixpkgs.nixlore.dev>
 References: <305915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915/commits/659817a5320bcde67feb9d97c918d46855f09f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915/commits/3f5b73f97707c18e83cece9e149039495bd5892a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/imageio/imageio/compare/refs/tags/v2.34.0...v2.34.1
-
-Changelog: https://github.com/imageio/imageio/blob/v2.34.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/imageio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/spacy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index 1817429600a3..a5a71c38bc97 100644
---- a/pkgs/development/python-modules/imageio/default.nix
-+++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "imageio";
--  version = "2.34.0";
-+  version = "2.34.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = "imageio";
-     repo = "imageio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+I5KmKSLi8ARbDH06em71LWhmqziAaDfaBp4hU67/jg=";
-+    hash = "sha256-/VZUifiz8iImq+JLvckFDr7YMIqu0Xro2t3GFj0obg0=";
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 8e2bd3cb4870..31fc7e658b17 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -135,5 +135,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/explosion/spaCy/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
++    # Cython.Compiler.Errors.CompileError: spacy/ml/parser_model.pyx
++    broken = true;
    };
- 
-   patches = lib.optionals (!stdenv.isDarwin) [
-@@ -50,11 +50,11 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     pillow
-   ];
+ }

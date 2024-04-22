@@ -1,15 +1,22 @@
-From: "andrew222651" <andrew222651@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.plugins.addPlugins doesn't seem to work with IntelliJ Idea Ultimate 2024.1
-Date: Mon, 22 Apr 2024 18:26:34 +0000
-Message-ID: <304951.c2070550280@nixpkgs.nixlore.dev>
-In-Reply-To: <304951@nixpkgs.nixlore.dev>
-References: <304951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.9 -> 0.0.12
+Date: Mon, 22 Apr 2024 18:45:27 +0000
+Message-ID: <305055.rc1575218933@nixpkgs.nixlore.dev>
+In-Reply-To: <305055.rc1574233192@nixpkgs.nixlore.dev>
+References: <305055@nixpkgs.nixlore.dev> <305055.rc1574233192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304951#issuecomment-2070550280
-X-GitHub-Login: andrew222651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305055#discussion_r1575218933
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GenericNerdyUsername @rjandev
+> diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
+> @@ -17,6 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = with python3.pkgs; [
+>      pyqt5
+> +    pyqt6
+
+Okay, no problem :)

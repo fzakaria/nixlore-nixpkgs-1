@@ -1,34 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] budgie.budgie-gsettings-overrides: Drop tap-to-click override
-Date: Mon, 22 Apr 2024 18:34:22 +0000
-Message-ID: <306080.patch.1b1c76625134@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pantheon.elementary-notifications: Fix build with Vala 0.56.16
+Date: Mon, 22 Apr 2024 18:34:23 +0000
+Message-ID: <306080.patch.851cfda4bdff@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/1b1c76625134b91877af8464238c7fbd9a577c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/851cfda4bdff06a45384e3a2fc28451b73c2be1b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tap-to-click defaults to true on upstream since GNOME 46.
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/merge_requests/71
----
- pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+See the mentioned issue for details.
 
-diff --git a/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
-index d853a584a7a4..a9f427450883 100644
---- a/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
-+++ b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
-@@ -31,9 +31,6 @@ let
-     document-font-name="Noto Sans 10"
-     monospace-font-name="Hack 10"
+Note that it is no longer possible to build this with older Vala after this change,
+so I don't really know if this is actually an elementary issue.
+---
+ .../pantheon/services/elementary-notifications/default.nix  | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+index 475503bfe420..43716abfd93f 100644
+--- a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+@@ -44,6 +44,12 @@ stdenv.mkDerivation rec {
+     libhandy
+   ];
  
--    [org.gnome.desktop.peripherals.touchpad:Budgie]
--    tap-to-click=true
--
-     [org.gnome.desktop.wm.preferences:Budgie]
-     titlebar-font="Noto Sans Bold 10"
- 
++  postPatch = ''
++    # https://github.com/elementary/notifications/issues/222
++    substituteInPlace src/FdoActionGroup.vala \
++      --replace-fail "out VariantType" "out unowned VariantType"
++  '';
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };

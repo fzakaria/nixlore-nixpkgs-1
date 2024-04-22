@@ -1,23 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-homeassistant-analytics: init at 0.6.0
-Date: Mon, 22 Apr 2024 15:28:15 +0000
-Message-ID: <305896.c2069891073@nixpkgs.nixlore.dev>
-In-Reply-To: <305896@nixpkgs.nixlore.dev>
-References: <305896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: move packages into their own modules
+Date: Mon, 22 Apr 2024 15:29:40 +0000
+Message-ID: <305864.merged.1713799780@nixpkgs.nixlore.dev>
+In-Reply-To: <305864@nixpkgs.nixlore.dev>
+References: <305864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305896#issuecomment-2069891073
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305864
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.analytics_insights
-- python311Packages.python-homeassistant-analytics
-- python311Packages.python-homeassistant-analytics.dist
-- python312Packages.python-homeassistant-analytics
-- python312Packages.python-homeassistant-analytics.dist
+Merged into master as da831a4b42e700299a35cb8e68fe66e313093dea.

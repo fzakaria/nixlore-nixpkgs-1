@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] llvmPackages_{12,13,14,15,16,17,git}.{libcxx,libcxxabi}: merge libcxxabi into libcxx
-Date: Sun, 21 Apr 2024 05:03:12 +0000
-Message-ID: <292043.c2067905664@nixpkgs.nixlore.dev>
-In-Reply-To: <292043@nixpkgs.nixlore.dev>
-References: <292043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: fix nginx options and make slskd.yml writable
+Date: Mon, 22 Apr 2024 01:01:22 +0000
+Message-ID: <291684.c2068304506@nixpkgs.nixlore.dev>
+In-Reply-To: <291684@nixpkgs.nixlore.dev>
+References: <291684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292043#issuecomment-2067905664
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291684#issuecomment-2068304506
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't fully confirmed it yet, but I suspect this commit broke statically building boehm-gc on aarch64-darwin http://discourse.nixos.org/t/tracking-down-what-broke-boehm-gc-static-aarch64-apple-darwin/42234/2
-
-yes, as noted https://discourse.nixos.org/t/tracking-down-what-broke-boehm-gc-static-aarch64-apple-darwin/42234/3 LLVM doesn't provide a mechanism for static builds that avoid having to specify `-lc++abi`. It's possible to just merge the libc++abi.a archive into libc++.a though that would be somewhat divergent behaviour as with vanilla LLVM static builds specifying  both `-lc++ -lc++abi` is required.
-
-[edit] PR https://github.com/NixOS/nixpkgs/pull/305876 merges libc++abi.a into libc++.a
+I'm not sure if we should remove the `environmentFile` option. It can be used to set other options that users may want to hide (i.e., soulseek username), and the removal introduces a breaking change.

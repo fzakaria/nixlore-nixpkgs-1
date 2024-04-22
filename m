@@ -1,134 +1,264 @@
 From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos: support systemd-veritysetup-generator
-Date: Mon, 22 Apr 2024 13:15:38 +0000
-Message-ID: <305999.patch.84608bf5729c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/verity-protected-root: init
+Date: Mon, 22 Apr 2024 13:15:39 +0000
+Message-ID: <305999.patch.7950d4b85b30@nixpkgs.nixlore.dev>
 In-Reply-To: <305999@nixpkgs.nixlore.dev>
 References: <305999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305999/commits/84608bf5729c87d8d83ec6f88f4e8ccfc5e388de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305999/commits/7950d4b85b30776cfeaef82d756108635ce94956
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 62 ++++++++++++++++----
- 1 file changed, 51 insertions(+), 11 deletions(-)
+ nixos/tests/all-tests.nix             |   1 +
+ nixos/tests/verity-protected-root.nix | 226 ++++++++++++++++++++++++++
+ 2 files changed, 227 insertions(+)
+ create mode 100644 nixos/tests/verity-protected-root.nix
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 00441b693d67..5f5827b6ff7b 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -72,7 +72,12 @@ let
-     "timers.target"
-     "umount.target"
-     "systemd-bsod.service"
--  ] ++ cfg.additionalUpstreamUnits;
-+  ] ++ cfg.additionalUpstreamUnits
-+  ++ lib.optional (cfg.root == "verity") [
-+    "veritysetup-pre.target"
-+    "veritysetup.target"
-+    "remote-veritysetup.target"
-+  ];
- 
-   upstreamWants = [
-     "sysinit.target.wants"
-@@ -211,7 +216,7 @@ in {
-     };
- 
-     root = lib.mkOption {
--      type = lib.types.enum [ "fstab" "gpt-auto" ];
-+      type = lib.types.enum [ "fstab" "gpt-auto" "verity" ];
-       default = "fstab";
-       example = "gpt-auto";
-       description = ''
-@@ -223,6 +228,25 @@ in {
-       '';
-     };
- 
-+    verityRootHash = lib.mkOption {
-+      type = lib.types.str;
-+      default = "";
-+      example = "6ed332bcfa615381511d4d5ba44a293bb476f368f7e9e304f0dff50230d1a85b";
-+      description = ''
-+        The root hash of the verity-protected root file system.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fe02a97d6ff1..7f720188efa5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -991,6 +991,7 @@ in {
+   vaultwarden = handleTest ./vaultwarden.nix {};
+   vector = handleTest ./vector.nix {};
+   vengi-tools = handleTest ./vengi-tools.nix {};
++  verity-protected-root = runTest ./verity-protected-root.nix;
+   victoriametrics = handleTest ./victoriametrics.nix {};
+   vikunja = handleTest ./vikunja.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
+diff --git a/nixos/tests/verity-protected-root.nix b/nixos/tests/verity-protected-root.nix
+new file mode 100644
+index 000000000000..3f4c9ef75881
+--- /dev/null
++++ b/nixos/tests/verity-protected-root.nix
+@@ -0,0 +1,226 @@
++# Tests a NixOS system with a read-only root filesystem that's integrity-protected
++# through DM-verity. The root filesystem is mounted read-only, and for NixOS activation
++# to suceed, an overlay tmpfs is mounted on top of it.
++# This test uses systemd-repart to create a bootable disk image, as it supplies handy
++# utilities for creating verity partitions, but it can also be setup manually through
++# `systemd-veritysetup`.
 +
-+        If set, the root file system will be mounted via DM-verity through
-+        {manpage}`systemd-veritysetup-generator(8)` and no other root file
-+        system mount option such as `fileSystems."/"` should be supplied.
++{ lib, pkgs, ... }:
 +
-+        Note that currently, for NixOS activation to succeed, certain parts of the root
-+        file system must be writable, so writable (overlay) mounts need to be put in place
-+        for activation to succeed. Furthermore, for dm-verity to work, the required udev rules
-+        need to be put in place, which can conveniently be done by enabling the
-+        {option}`boot.initrd.services.lvm.enable` option.
-+      '';
++let
++  rootPartitionLabel = "root";
++  imageId = "verity-root-image";
++  imageVersion = "1-rc1";
++
++  # Use a random, but fixed root hash placeholder to allow us specifying the "real" root hash
++  # after the image is first built.
++  roothashPlaceholder = "61fe0f0c98eff2a595dd2f63a5e481a0a25387261fa9e34c37e3a4910edf32b8";
++in
++{
++  name = "verity-root";
++
++  meta.maintainers = with lib.maintainers; [ msanft ];
++
++  nodes.machine = { config, lib, pkgs, ... }: {
++
++    imports = [ ../modules/image/repart.nix ];
++
++    virtualisation.directBoot.enable = false;
++    virtualisation.mountHostNixStore = false;
++    virtualisation.useEFIBoot = true;
++
++    # Disable boot loaders, as a UKI is used, which contains systemd-stub.
++    # TODO(raitobezarius): revisit this when #244907 lands
++    boot.loader.grub.enable = false;
++
++    system.image.id = imageId;
++    system.image.version = imageVersion;
++
++    # Override defaults from the test harness.
++    # Normally, users won't need to do this, as the option defaults to an empty attrset.
++    fileSystems = lib.mkForce { };
++    virtualisation.fileSystems = lib.mkForce { };
++
++    # Provides 'veritysetup' to check if the verity-protected device
++    # has been mapped correctly.
++    environment.systemPackages = with pkgs; [ cryptsetup ];
++
++    boot.initrd = {
++      kernelModules = [ "overlay" ];
++      supportedFilesystems = [ "erofs" ];
++
++      # This adds some udev rules that are required for dm-verity to work.
++      services.lvm.enable = true;
++
++      systemd = {
++        enable = true;
++
++        root = "verity";
++        verityRootHash = roothashPlaceholder;
++
++        # We manually supply the config for systemd-tmpfiles, as the NixOS module doesn't
++        # support tmpfiles config in the initrd, but the service is running anyways.
++        contents."/etc/tmpfiles.d/mountpoints.conf".text = ''
++          d /run/etc 0755 root root -
++          d /run/etc/upper 0755 root root -
++          d /run/etc/work 0755 root root -
++          d /run/var 0755 root root -
++          d /run/var/upper 0755 root root -
++          d /run/var/work 0755 root root -
++          d /run/tmp 0755 root root -
++          d /run/tmp/upper 0755 root root -
++          d /run/tmp/work 0755 root root -
++        '';
++
++        # We directly define the mount units here, as we need to specify dependencies very
++        # granularly, and systemd-fstab-generator doesn't give us that flexibility.
++        mounts = [
++          {
++            where = "/sysroot/etc";
++            what = "overlay";
++            type = "overlay";
++            options = "lowerdir=/sysroot${config.system.build.etc}/etc,upperdir=/run/etc/upper,workdir=/run/etc/work";
++            wantedBy = [ "initrd-fs.target" "initrd-switch-root.target" "default.target" ];
++            before = [ "initrd-fs.target" ];
++            after = [ "systemd-tmpfiles-setup.service" ];
++            unitConfig.RequiresMountsFor = "/sysroot/nix/store";
++            unitConfig.DefaultDependencies = false;
++          }
++          {
++            where = "/sysroot/var";
++            what = "overlay";
++            type = "overlay";
++            options = "lowerdir=/sysroot/var,upperdir=/run/var/upper,workdir=/run/var/work";
++            wantedBy = [ "initrd-fs.target" "initrd-switch-root.target" "default.target" ];
++            before = [ "initrd-fs.target" ];
++            after = [ "systemd-tmpfiles-setup.service" ];
++            unitConfig.RequiresMountsFor = "/sysroot/nix/store";
++            unitConfig.DefaultDependencies = false;
++          }
++          {
++            where = "/sysroot/tmp";
++            what = "overlay";
++            type = "overlay";
++            options = "lowerdir=/sysroot/tmp,upperdir=/run/tmp/upper,workdir=/run/tmp/work";
++            wantedBy = [ "initrd-fs.target" "initrd-switch-root.target" "default.target" ];
++            before = [ "initrd-fs.target" ];
++            after = [ "systemd-tmpfiles-setup.service" ];
++            unitConfig.RequiresMountsFor = "/sysroot/nix/store";
++            unitConfig.DefaultDependencies = false;
++          }
++        ];
++      };
 +    };
 +
-     emergencyAccess = mkOption {
-       type = with types; oneOf [ bool (nullOr (passwdEntry str)) ];
-       description = ''
-@@ -237,7 +261,7 @@ in {
- 
-     initrdBin = mkOption {
-       type = types.listOf types.package;
--      default = [];
-+      default = [ ];
-       description = ''
-         Packages to include in /bin for the stage 1 emergency shell.
-       '';
-@@ -356,7 +380,15 @@ in {
-     assertions = [
-       {
-         assertion = cfg.root == "fstab" -> any (fs: fs.mountPoint == "/") (builtins.attrValues config.fileSystems);
--        message = "The ‘fileSystems’ option does not specify your root file system.";
-+        message = "The `fileSystems` option does not specify your root file system.";
-+      }
-+      {
-+        assertion = cfg.root == "verity" -> cfg.verityRootHash != "";
-+        message = "The `verityRootHash` option must be set when `root` is set to `verity`.";
-+      }
-+      {
-+        assertion = cfg.root == "verity" -> !(builtins.hasAttr "/" config.fileSystems);
-+        message = "The `fileSystems.\"/\"` option should not be set when `root` is set to `verity`.";
-       }
-     ] ++ map (name: {
-       assertion = lib.attrByPath name (throw "impossible") config.boot.initrd == "";
-@@ -388,14 +420,19 @@ in {
-       # systemd-cryptenroll
-     ] ++ lib.optional cfg.enableTpm2 "tpm-tis"
-     ++ lib.optional (cfg.enableTpm2 && !(pkgs.stdenv.hostPlatform.isRiscV64 || pkgs.stdenv.hostPlatform.isArmv7)) "tpm-crb"
--    ++ lib.optional cfg.package.withEfi "efivarfs";
--
--    boot.kernelParams = [
--      "root=${config.boot.initrd.systemd.root}"
--    ] ++ lib.optional (config.boot.resumeDevice != "") "resume=${config.boot.resumeDevice}"
-+    ++ lib.optional cfg.package.withEfi "efivarfs"
-+    ++ lib.optional (cfg.root == "verity") "dm-verity";
++    # boot.kernelParams = [ "systemd.log_level=debug" ];
 +
-+    boot.kernelParams =
-+      lib.optional (cfg.root != "verity") "root=${config.boot.initrd.systemd.root}"
-+      ++ lib.optional (cfg.root == "verity") "systemd.verity=yes"
-+      ++ lib.optional (cfg.root == "verity") "roothash=${cfg.verityRootHash}"
-+      ++ lib.optional (config.boot.resumeDevice != "") "resume=${config.boot.resumeDevice}"
-       # `systemd` mounts root in initrd as read-only unless "rw" is on the kernel command line.
--      # For NixOS activation to succeed, we need to have root writable in initrd.
--      ++ lib.optional (config.boot.initrd.systemd.root == "gpt-auto") "rw";
-+      # For NixOS activation to succeed, we need to have root writable in initrd. So unless root
-+      # is verity-protected (and thus read-only), where the user will have to take care of putting
-+      # overlay mounts in place, let's add "rw" to the kernel command line.
-+      ++ lib.optional (config.boot.initrd.systemd.root == "gpt-auto" && cfg.root != "verity") "rw";
- 
-     boot.initrd.systemd = {
-       # bashInteractive is easier to use and also required by debug-shell.service
-@@ -486,6 +523,9 @@ in {
-         # fido2 support
-         "${cfg.package}/lib/cryptsetup/libcryptsetup-token-systemd-fido2.so"
-         "${pkgs.libfido2}/lib/libfido2.so.1"
-+      ] ++ optionals (cfg.root == "verity") [
-+        "${cfg.package}/lib/systemd/systemd-veritysetup"
-+        "${cfg.package}/lib/systemd/system-generators/systemd-veritysetup-generator"
-       ] ++ jobScripts;
- 
-       targets.initrd.aliases = ["default.target"];
++    image.repart = {
++      name = imageId;
++      # OVMF does not work with the default repart sector size of 4096
++      sectorSize = 512;
++      partitions = {
++        # ESP
++        "00-esp" = {
++          contents =
++            let
++              efiArch = config.nixpkgs.hostPlatform.efiArch;
++            in
++            {
++              "/EFI/BOOT/BOOT${lib.toUpper efiArch}.EFI".source =
++                "${pkgs.systemd}/lib/systemd/boot/efi/systemd-boot${efiArch}.efi";
++
++              "/EFI/Linux/${config.system.boot.loader.ukiFile}".source =
++                "${config.system.build.uki}/${config.system.boot.loader.ukiFile}";
++            };
++          repartConfig = {
++            Type = "esp";
++            Format = "vfat";
++            # Minimize = "guess" seems to not work very vell for vfat
++            # partitons. It's better to set a sensible default instead. The
++            # aarch64 kernel seems to generally be a little bigger than the
++            # x86_64 kernel. To stay on the safe side, leave some more slack
++            # for every platform other than x86_64.
++            SizeMinBytes = if config.nixpkgs.hostPlatform.isx86_64 then "64M" else "96M";
++          };
++        };
++
++        # Root Partition
++        "10-root" = {
++          storePaths = [ config.system.build.toplevel ];
++          repartConfig = {
++            Type = "root";
++            Format = "erofs";
++            Label = "root";
++            Verity = "data";
++            VerityMatchKey = "root";
++            Minimize = "best";
++            # We need to ensure that mountpoints are available.
++            MakeDirectories = "/bin /boot /dev /etc /home /lib /lib64 /mnt /nix /opt /proc /root /run /srv /sys /tmp /usr /var";
++          };
++        };
++
++        # Verity hashtree for the root partition
++        "20-root-verity" = {
++          repartConfig = {
++            Type = "root-verity";
++            Label = "root-verity";
++            Verity = "hash";
++            VerityMatchKey = "root";
++            Minimize = "best";
++          };
++        };
++      };
++    };
++  };
++
++  testScript =
++    let
++      # We override the build of the image by extending it with code to replace the placeholder with the real root hash.
++      # This way, we can build the image first and then set the root hash afterwards in a single derivation.
++      buildOverride = oldAttrs: {
++        nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.jq ];
++        postInstall = ''
++          # Replace the placeholder with the real root hash.
++          realRoothash=$(${pkgs.jq}/bin/jq -r "[.[] | select(.roothash != null)] | .[0].roothash" $out/repart-output.json)
++          sed -i "0,/${roothashPlaceholder}/ s/${roothashPlaceholder}/$realRoothash/" $out/${oldAttrs.pname}_${oldAttrs.version}.raw
++        '';
++      };
++    in
++    { nodes, ... }: ''
++      import os
++      import subprocess
++      import tempfile
++
++      tmp_disk_image = tempfile.NamedTemporaryFile()
++
++      subprocess.run([
++        "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img",
++        "create",
++        "-f",
++        "qcow2",
++        "-b",
++        "${nodes.machine.system.build.image.overrideAttrs (buildOverride)}/${nodes.machine.image.repart.imageFile}",
++        "-F",
++        "raw",
++        tmp_disk_image.name,
++      ])
++
++      # Set NIX_DISK_IMAGE so that the qemu script finds the right disk image.
++      os.environ['NIX_DISK_IMAGE'] = tmp_disk_image.name
++
++      os_release = machine.succeed("cat /etc/os-release")
++      assert 'IMAGE_ID="${imageId}"' in os_release
++      assert 'IMAGE_VERSION="${imageVersion}"' in os_release
++
++      bootctl_status = machine.succeed("bootctl status")
++      assert "Boot Loader Specification Type #2 (.efi)" in bootctl_status
++
++      verity_status = machine.succeed("veritysetup status root")
++      assert "type:        VERITY" in verity_status
++      assert "status:      verified" in verity_status
++
++      commandline = machine.succeed("cat /proc/cmdline")
++      roothash = commandline.split("roothash=")[1].split(" ")[0]
++      assert roothash in verity_status
++    '';
++}

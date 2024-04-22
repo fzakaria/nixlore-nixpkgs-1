@@ -1,51 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <167609412+ghostofannalee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.libcxx: Fix FreeBSD build
-Date: Mon, 22 Apr 2024 15:19:04 +0000
-Message-ID: <306027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.libcxx: Fix FreeBSD build
+Date: Mon, 22 Apr 2024 15:19:05 +0000
+Message-ID: <306027.patch.81931f54c2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <306027@nixpkgs.nixlore.dev>
+References: <306027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306027/commits/81931f54c2ccd1736e019905125bf516f2b64da7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-older LLVMs (12) don't install headers into $dev, so move headers if $out/include exists before the lndir step
-
-cc: @Ericson2314 @RossComputerGuy
-https://github.com/NixOS/nixpkgs/pull/305408
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+older LLVMs (12) don't install headers into $dev, so move headers if
+$out/include exists before the lndir step
 ---
+ pkgs/development/compilers/llvm/common/libcxx/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306027
-base-commit: 854dabd0de01b989f6ccb4771797b8fb2b7cea50
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+index 0e91f50551c5..7ee523f35bf1 100644
+--- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+@@ -123,7 +123,12 @@ stdenv.mkDerivation (rec {
+   # libc++.so is a linker script which expands to multiple libraries,
+   # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
+   # support linker scripts so the external cxxabi needs to be symlinked in
++  #
++  # Older versions (at least 12) install the headers in $out. They will be
++  # moved to $dev eventually either way, but we move them now so the lndir
++  # invocation succeeds.
+   postInstall = lib.optionalString (cxxabi != null) ''
++    moveToOutput include "$dev"
+     lndir ${lib.getDev cxxabi}/include $dev/include/c++/v1
+     lndir ${lib.getLib cxxabi}/lib $out/lib
+   '';

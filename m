@@ -1,32 +1,58 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-scas: fix build if clang
-Date: Mon, 22 Apr 2024 13:08:24 +0000
-Message-ID: <305821.rc1574731165@nixpkgs.nixlore.dev>
-In-Reply-To: <305821.rc1573907435@nixpkgs.nixlore.dev>
-References: <305821@nixpkgs.nixlore.dev> <305821.rc1573907435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: support `systemd-veritysetup-generator`
+Date: Mon, 22 Apr 2024 13:15:37 +0000
+Message-ID: <305999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305821#discussion_r1574731165
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305999
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16423,7 +16423,9 @@ with pkgs;
->  
->    knightos-mktiupgrade = callPackage ../development/tools/knightos/mktiupgrade { };
->  
-> -  knightos-scas = callPackage ../development/tools/knightos/scas { };
-> +  knightos-scas = callPackage ../development/tools/knightos/scas {
-> +    stdenv = if stdenv.cc.isClang then llvmPackages_15.stdenv else stdenv;
+## Description of changes
 
-Pinning LLVM versions adds technical debt that will have to be paid back later. It would be better to fix or mitigate the issue, so the package can continue building with newer versions of clang.
+This adds support for using verity-protected root filesystems on NixOS, implemented by [`systemd-veritysetup-generator`](https://www.freedesktop.org/software/systemd/man/latest/systemd-veritysetup-generator.html). This generator looks for verity partitions (e.g. as created by `systemd-repart`) and mounts them automatically. It acts as an alternative to the other generators supported at the moment. (Namely `systemd-gpt-auto-generator` and `systemd-fstab-generator`).
 
-> Maybe their is a change in llvm16 in header search path
+The tentative API looks as follows:
+```nix
+config.boot.initrd.systemd.root = "verity" # This option specifies how root should be mounted at all.
+config.boot.initrd.systemd.verityRootHash = "..." # This option specifies the root hash of the verity partition, which systemd uses to identify the correct device to mount.
+```
+I'm not sure yet whether this API is good. I couldn't think of anything else you'd need to have configurability of yet, but I'm happy to get some feedback on this.
 
-Clang started rejecting implicit function declarations as errors. This was probably always a warning that was ignored, but now it’s an error.
+Closes #285254
 
-Part of the problem was jumping to clang 16 from 11, so we had to deal with all the breaking changes at once, but clang 16 was also a very breaking release in general. 
+## Things done
 
-Going forward, Darwin will be updating annually after the xx.05 release of NixOS, so hopefully it will be easier to deal with breakage incrementally. I plan to open the PR for the clang 18.1 update as soon as the release is out.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305999
+base-commit: ddb94deafad959c7a3ad1e34bbf2184fcec1a0f9

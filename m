@@ -1,53 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] gjs: disable introspection tests
-Date: Mon, 22 Apr 2024 18:34:27 +0000
-Message-ID: <306080.patch.fefffee2b13f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_092/100]_gtk4:_4.14.1_=E2=86=92_4.14.2?=
+Date: Mon, 22 Apr 2024 18:34:28 +0000
+Message-ID: <306080.patch.6173115fc7d2@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/fefffee2b13f18a4d2b9617a6df4587c1c647bc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/6173115fc7d234af170c9172bb1d3768ad602abb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/gtk/-/compare/4.14.1...4.14.2
 ---
- pkgs/development/libraries/gjs/default.nix           |  4 ++++
- .../libraries/gjs/disable-introspection-test.patch   | 12 ++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/libraries/gjs/disable-introspection-test.patch
+ pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index b09b64a43b52..604435cee510 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -47,6 +47,10 @@ in stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 1b36e6940327..dbafeaecb094 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -70,7 +70,7 @@ in
  
-     # Allow installing installed tests to a separate output.
-     ./installed-tests-path.patch
-+
-+    # Disable introspection test in installed tests
-+    # (minijasmine:1317): GLib-GIO-WARNING **: 17:33:39.556: Error creating IO channel for /proc/self/mountinfo: No such file or directory (g-io-error-quark, 1)
-+    ./disable-introspection-test.patch
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.14.1";
++  version = "4.14.2";
  
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gjs/disable-introspection-test.patch b/pkgs/development/libraries/gjs/disable-introspection-test.patch
-new file mode 100644
-index 000000000000..1c438dd6b401
---- /dev/null
-+++ b/pkgs/development/libraries/gjs/disable-introspection-test.patch
-@@ -0,0 +1,12 @@
-+diff --git a/installed-tests/js/meson.build b/installed-tests/js/meson.build
-+index 07759690..43c87c59 100644
-+--- a/installed-tests/js/meson.build
-++++ b/installed-tests/js/meson.build
-+@@ -123,7 +123,6 @@ jasmine_tests = [
-+     'GTypeClass',
-+     'Importer',
-+     'Importer2',
-+-    'Introspection',
-+     'Lang',
-+     'LegacyByteArray',
-+     'LegacyClass',
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    hash = "sha256-/O+z8TL4zEcRqe+ls1PJrpu17v8CRvp028Ly+Dm54wg=";
++    hash = "sha256-ImBM7yiYp55fIUO7eu4rfR+i65RpianRM47PnIrg4HI=";
+   };
+ 
+   depsBuildBuild = [

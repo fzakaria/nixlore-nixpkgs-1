@@ -1,39 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_gnome.baobab:_45.0_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:19 +0000
-Message-ID: <306080.patch.d83bcbd4552b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_gnome.gnome-font-viewer:_45.0_=E2=86=92_46.0?=
+Date: Mon, 22 Apr 2024 18:34:20 +0000
+Message-ID: <306080.patch.30300a0e03c8@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/d83bcbd4552b5be7ccf27987987a480d9dfdcc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/30300a0e03c882e90ad1fdf9cd6d897fc3a9f2c2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/baobab/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/gnome-font-viewer/-/compare/45.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/baobab/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-font-viewer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
-index aad394c2d960..d550a042aeac 100644
---- a/pkgs/desktops/gnome/core/baobab/default.nix
-+++ b/pkgs/desktops/gnome/core/baobab/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
+index 9e5003ae2f35..5a0f8d82cb53 100644
+--- a/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-font-viewer/default.nix
 @@ -18,11 +18,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "baobab";
+   pname = "gnome-font-viewer";
 -  version = "45.0";
 +  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "p9LPMIpsg57gsL8HT49f1g1iri8GSpSzxhDWVgt1joY=";
-+    hash = "sha256-zk3vXILQVnGlAJ9768+FrJhnXZ2BYNKK2RgbJppy43w=";
+     url = "mirror://gnome/sources/gnome-font-viewer/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "l8traN2mDeCrMDg4NYbx5LwdpaSPRAJb1rvnTqBcKwg=";
++    hash = "sha256-WS9AHkhdAswETUh7tcjgTJYdpoViFnaKWfH/mL0tU3w=";
    };
  
-   nativeBuildInputs = [
+   doCheck = true;

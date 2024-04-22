@@ -1,12 +1,12 @@
 From: "nhnn" <nhnn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] filesender: init at 2.47
-Date: Mon, 22 Apr 2024 11:40:10 +0000
-Message-ID: <305982.patch.53af4a1877be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/filesender: init module
+Date: Mon, 22 Apr 2024 11:40:11 +0000
+Message-ID: <305982.patch.7c23ec964ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <305982@nixpkgs.nixlore.dev>
 References: <305982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305982/commits/53af4a1877be8ca1fa75a7fd8969edc8392215cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305982/commits/7c23ec964ba640940d997f911a8a047abdd95358
 X-GitHub-Login: thenhnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,222 +14,282 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/fi/filesender/package.nix        | 41 +++++++++
- .../fi/filesender/separate_config_dir.patch   | 92 +++++++++++++++++++
- .../fi/filesender/separate_log_dir.patch      | 60 ++++++++++++
- 3 files changed, 193 insertions(+)
- create mode 100644 pkgs/by-name/fi/filesender/package.nix
- create mode 100644 pkgs/by-name/fi/filesender/separate_config_dir.patch
- create mode 100644 pkgs/by-name/fi/filesender/separate_log_dir.patch
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/filesender.nix  | 256 ++++++++++++++++++
+ 2 files changed, 257 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/filesender.nix
 
-diff --git a/pkgs/by-name/fi/filesender/package.nix b/pkgs/by-name/fi/filesender/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9fc036f9213a..6afe1f73f268 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1324,6 +1324,7 @@
+   ./services/web-apps/dolibarr.nix
+   ./services/web-apps/engelsystem.nix
+   ./services/web-apps/ethercalc.nix
++  ./services/web-apps/filesender.nix
+   ./services/web-apps/fluidd.nix
+   ./services/web-apps/freshrss.nix
+   ./services/web-apps/galene.nix
+diff --git a/nixos/modules/services/web-apps/filesender.nix b/nixos/modules/services/web-apps/filesender.nix
 new file mode 100644
-index 000000000000..9d41ac5b088e
+index 000000000000..633f3e923ac6
 --- /dev/null
-+++ b/pkgs/by-name/fi/filesender/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  lib,
-+  nixosTests,
++++ b/nixos/modules/services/web-apps/filesender.nix
+@@ -0,0 +1,256 @@
++{ config
++, lib
++, pkgs
++, ...
 +}:
-+stdenv.mkDerivation rec {
-+  pname = "filesender";
-+  version = "2.47";
++let
++  format = pkgs.formats.php { finalVariable = "$config"; };
 +
-+  src = fetchFromGitHub {
-+    owner = "filesender";
-+    repo = "filesender";
-+    rev = "filesender-${version}";
-+    hash = "sha256-49Yq2JFXA5Izl+QnGvc8hXOHIw52L09CwikGa3+F20s=";
-+  };
++  cfg = config.services.filesender;
++  simpleSamlCfg = config.services.simplesamlphp.filesender;
++  fpm = config.services.phpfpm.pools.filesender;
 +
-+  patches = [
-+    # /nix/store is read-only, but filesender searches config inside of installation directory.
-+    # This patch changes search directory to FILESENDER_CONFIG_DIR environment variable.
-+    ./separate_config_dir.patch
-+    # same as above, but for logs
-+    ./separate_log_dir.patch
-+  ];
++  phpPackage = pkgs.php.withExtensions (
++    { enabled
++    , all
++    }: with all;
++    [
++      xml
++      mbstring
++    ]
++    ++ enabled
++  );
 +
-+  installPhase = ''
-+    mkdir -p $out/
-+    cp -R . $out/
++  filesenderConfigDirectory = pkgs.runCommand "filesender-config" {} ''
++    mkdir $out
++    cp ${format.generate "config.php" cfg.settings} $out/config.php
 +  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) filesender;
++in
++{
++  meta = {
++    maintainers = with lib.maintainers; [ nhnn ];
 +  };
 +
-+  meta = {
-+    description = "Web application for sending large files to other users";
-+    homepage = "https://filesender.org/";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [nhnn];
++  options.services.filesender = with lib; {
++    enable = mkEnableOption "Filesender";
++    package = mkPackageOption pkgs "filesender" { };
++    user = lib.mkOption {
++      description = "User under which filesender runs.";
++      type = lib.types.str;
++      default = "filesender";
++    };
++    database = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Create the PostgreSQL database and database user locally.
++        '';
++      };
++      hostname = mkOption {
++        type = types.str;
++        default = "/run/postgresql";
++        description = "Database hostname.";
++      };
++      port = mkOption {
++        type = types.port;
++        default = 5432;
++        description = "Database port.";
++      };
++      name = mkOption {
++        type = types.str;
++        default = "filesender";
++        description = "Database name.";
++      };
++      user = mkOption {
++        type = types.str;
++        default = "filesender";
++        description = "Database user.";
++      };
++      passwordFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/run/keys/filesender-dbpassword";
++        description = ''
++          A file containing the password corresponding to
++          [](#opt-services.filesender.database.user).
++        '';
++      };
++    };
++    settings = mkOption {
++      type = lib.types.submodule {
++        freeformType = format.type;
++        options = {
++          site_url = mkOption {
++            type = types.str;
++            description = "Site URL. Used in emails, to build URLs for logging in, logging out, build URL for upload endpoint for web workers, to include scripts etc.";
++          };
++          admin = mkOption {
++            type = types.commas;
++            description = ''
++              UIDs (as per the configured saml_uid_attribute) of FileSender administrators.
++              Accounts with these UIDs can access the Admin page through the web UI.
++            '';
++          };
++          admin_email = mkOption {
++            type = types.commas;
++            description = ''
++              Email address of FileSender administrator(s).
++              Emails regarding disk full etc. are sent here.
++              You should use a role-address here.
++            '';
++          };
++          storage_filesystem_path = mkOption {
++            type = types.nullOr types.str;
++            description = "When using storage type filesystem this is the absolute path to the file system where uploaded files are stored until they expire. Your FileSender storage root.";
++          };
++          log_facilities = mkOption {
++            type = format.type;
++            default = [
++              {
++                type = "syslog";
++              }
++            ];
++            description = "Defines where FileSender logging is sent. You can sent logging to a file, to syslog or to the default PHP log facility (as configured through your webserver's PHP module). The directive takes an array of one or more logging targets. Logging can be sent to multiple targets simultaneously. Each logging target is a list containing the name of the logging target and a number of attributes which vary per log target. See below for the exact definiation of each log target.";
++          };
++        };
++      };
++      default = { };
++      description = ''
++        Configuration options used by Filesender.
++        See [](https://docs.filesender.org/filesender/v2.0/admin/configuration/)
++        for available options.
++      '';
++    };
++
++    configureNginx = mkOption {
++      type = types.bool;
++      default = true;
++      description = "Configure nginx as a reverse proxy for Filesender.";
++    };
++    localDomain = mkOption {
++      type = types.str;
++      example = "filesender.example.org";
++      description = "The domain serving your Filesender instance.";
++    };
++    poolSettings = mkOption {
++      type = with types; attrsOf (oneOf [ str int bool ]);
++      default = {
++        "pm" = "dynamic";
++        "pm.max_children" = "32";
++        "pm.start_servers" = "2";
++        "pm.min_spare_servers" = "2";
++        "pm.max_spare_servers" = "4";
++        "pm.max_requests" = "500";
++      };
++      description = ''
++        Options for Filesender's PHP pool. See the documentation on `php-fpm.conf` for details on configuration directives.
++      '';
++    };
++  };
++  config = lib.mkIf cfg.enable {
++    services.simplesamlphp.filesender = {
++      localDomain = cfg.localDomain;
++    };
++
++    services.phpfpm = {
++      pools.filesender = {
++        user = cfg.user;
++        group = config.services.nginx.group;
++        inherit phpPackage;
++        phpEnv = {
++          FILESENDER_CONFIG_DIR = filesenderConfigDirectory;
++          SIMPLESAMLPHP_CONFIG_DIR = simpleSamlCfg.configDir;
++        };
++        settings = {
++          "listen.owner" = config.services.nginx.user;
++          "listen.group" = config.services.nginx.group;
++        } // cfg.poolSettings;
++      };
++    };
++
++    services.nginx = lib.mkIf cfg.configureNginx {
++      enable = true;
++      virtualHosts.${cfg.localDomain} = {
++        root = "${cfg.package}/www";
++        extraConfig = ''
++          index index.php;
++        '';
++        locations = {
++          "/".extraConfig = ''
++            try_files $uri $uri/ /index.php?args;
++          '';
++          "~ [^/]\\.php(/|$)" = {
++            extraConfig = ''
++              fastcgi_split_path_info  ^(.+\.php)(/.+)$;
++              fastcgi_pass  unix:${fpm.socket};
++              include ${pkgs.nginx}/conf/fastcgi.conf;
++              fastcgi_intercept_errors on;
++              fastcgi_param PATH_INFO       $fastcgi_path_info;
++              fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
++            '';
++          };
++          "~ /\\.".extraConfig = "deny all;";
++        };
++      };
++    };
++
++    services.postgresql = lib.mkIf cfg.database.createLocally {
++      enable = true;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        {
++          name = cfg.database.user;
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
++    services.filesender.settings = lib.mkMerge [
++      (lib.mkIf cfg.database.createLocally {
++        db_host = "/run/postgresql";
++        db_port = "5432";
++        db_password = "test";
++      })
++      (lib.mkIf (!cfg.database.createLocally) {
++        db_host = cfg.database.hostname;
++        db_port = toString cfg.database.port;
++        db_password._secret = cfg.database.passwordFile;
++      })
++      {
++        db_type = "pgsql";
++        db_username = cfg.database.user;
++        db_database = cfg.database.name;
++        "auth_sp_saml_simplesamlphp_url" = "/saml";
++        "auth_sp_saml_simplesamlphp_location" = "${simpleSamlCfg.libDir}";
++      }
++    ];
++
++    systemd.services.filesender-initdb = {
++      description = "Init filesender DB";
++
++      wantedBy = [ "multi-user.target" "phpfpm-filesender.service" ];
++      after = [ "postgresql.service" ];
++
++      restartIfChanged = true;
++
++      serviceConfig = {
++        Environment = [
++          "FILESENDER_CONFIG_DIR=${filesenderConfigDirectory}"
++          "SIMPLESAMLPHP_CONFIG_DIR=${simpleSamlCfg.configDir}"
++        ];
++        Type = "oneshot";
++        Group = config.services.nginx.group;
++        User = "filesender";
++        ExecStart = "${phpPackage}/bin/php ${cfg.package}/scripts/upgrade/database.php";
++      };
++    };
++
++    users.extraUsers.filesender = lib.mkIf (cfg.user == "filesender") {
++      home = "/var/lib/filesender";
++      group = config.services.nginx.group;
++      createHome = true;
++      isSystemUser = true;
++    };
 +  };
 +}
-diff --git a/pkgs/by-name/fi/filesender/separate_config_dir.patch b/pkgs/by-name/fi/filesender/separate_config_dir.patch
-new file mode 100644
-index 000000000000..d1626ca14215
---- /dev/null
-+++ b/pkgs/by-name/fi/filesender/separate_config_dir.patch
-@@ -0,0 +1,92 @@
-+diff --git a/classes/utils/Config.class.php b/classes/utils/Config.class.php
-+index 163d1c82..58fc20a2 100644
-+--- a/classes/utils/Config.class.php
-++++ b/classes/utils/Config.class.php
-+@@ -30,7 +30,7 @@
-+  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-+  */
-+ 
-+-if (!defined('FILESENDER_BASE')) {        // Require environment (fatal)
-++if (!defined('FILESENDER_BASE') || !defined("FILESENDER_CONFIG_DIR")) {        // Require environment (fatal)
-+     die('Missing environment');
-+ }
-+ 
-+@@ -116,7 +116,7 @@ class Config
-+         }
-+         
-+         // Check if main config exists
-+-        $main_config_file = FILESENDER_BASE.'/config/config.php';
-++        $main_config_file = FILESENDER_CONFIG_DIR.'/config.php';
-+         if (!file_exists($main_config_file)) {
-+             throw new ConfigFileMissingException($main_config_file);
-+         }
-+@@ -136,7 +136,7 @@ class Config
-+ 
-+ 
-+         // load password file if it is there
-+-        $pass_config_file = FILESENDER_BASE.'/config/config-passwords.php';
-++        $pass_config_file = FILESENDER_CONFIG_DIR.'/config-passwords.php';
-+         if (file_exists($pass_config_file)) {
-+             $config = array();
-+             include_once($pass_config_file);
-+@@ -153,7 +153,7 @@ class Config
-+                 throw new ConfigBadParameterException('virtualhost');
-+             }
-+             
-+-            $config_file = FILESENDER_BASE.'/config/'.$virtualhost.'/config.php';
-++            $config_file = FILESENDER_CONFIG_DIR.$virtualhost.'/config.php';
-+             if (!file_exists($config_file)) {
-+                 throw new ConfigFileMissingException($config_file);
-+             } // Should exist even if empty
-+@@ -174,7 +174,7 @@ class Config
-+                         }
-+                         foreach ($regex_and_configs as $regex => $extra_config_name) {
-+                                 if (preg_match('`'.$regex.'`', $auth_attrs[$attr])) {
-+-                                        $extra_config_file = FILESENDER_BASE.'/config/config-' . $extra_config_name . '.php';
-++                                        $extra_config_file = FILESENDER_CONFIG_DIR.'/config-' . $extra_config_name . '.php';
-+                                         if (file_exists($extra_config_file)) {
-+                                                 $config = array();
-+                                                 include_once($extra_config_file);
-+@@ -203,7 +203,7 @@ class Config
-+         // Load config overrides if any
-+         $overrides_cfg = self::get('config_overrides');
-+         if ($overrides_cfg) {
-+-            $overrides_file = FILESENDER_BASE.'/config/'.($virtualhost ? $virtualhost.'/' : '').'config_overrides.json';
-++            $overrides_file = FILESENDER_CONFIG_DIR.($virtualhost ? $virtualhost.'/' : '').'config_overrides.json';
-+             
-+             $overrides = file_exists($overrides_file) ? json_decode(trim(file_get_contents($overrides_file))) : new StdClass();
-+             
-+@@ -430,7 +430,7 @@ class Config
-+     public static function getVirtualhosts()
-+     {
-+         $virtualhosts = array();
-+-        foreach (scandir(FILESENDER_BASE.'/config') as $item) {
-++        foreach (scandir(FILESENDER_CONFIG_DIR) as $item) {
-+             if (!preg_match('`^(.+)\.conf\.php$`', $item, $match)) {
-+                 continue;
-+             }
-+diff --git a/includes/ConfigValidation.php b/includes/ConfigValidation.php
-+index 5c1e7f61..cd34c625 100644
-+--- a/includes/ConfigValidation.php
-++++ b/includes/ConfigValidation.php
-+@@ -33,7 +33,7 @@
-+ // Require environment (fatal)
-+ if(!defined('FILESENDER_BASE')) die('Missing environment');
-+ 
-+-if(!file_exists(FILESENDER_BASE.'/config/config.php'))
-++if(!file_exists(FILESENDER_CONFIG_DIR.'/config.php'))
-+     die('Configuration file not found');
-+ 
-+ ConfigValidator::addCheck('site_url', 'string');
-+diff --git a/includes/init.php b/includes/init.php
-+index ba7fa82f..f2f51b8f 100644
-+--- a/includes/init.php
-++++ b/includes/init.php
-+@@ -35,6 +35,7 @@ if(PHP_INT_SIZE !== 8) {
-+ }
-+ 
-+ define('FILESENDER_BASE', dirname( __DIR__ ));
-++define('FILESENDER_CONFIG_DIR', getenv('FILESENDER_CONFIG_DIR', true) ?: (FILESENDER_BASE.'/config'));
-+ 
-+ // Include classes autoloader
-+ require_once(FILESENDER_BASE.'/classes/autoload.php');
-diff --git a/pkgs/by-name/fi/filesender/separate_log_dir.patch b/pkgs/by-name/fi/filesender/separate_log_dir.patch
-new file mode 100644
-index 000000000000..c961c6a2b469
---- /dev/null
-+++ b/pkgs/by-name/fi/filesender/separate_log_dir.patch
-@@ -0,0 +1,60 @@
-+diff --git a/config/csrf-protector-config.php b/config/csrf-protector-config.php
-+index 83759ca4..ea4a3173 100755
-+--- a/config/csrf-protector-config.php
-++++ b/config/csrf-protector-config.php
-+@@ -40,7 +40,7 @@ return array(
-+ 	 // The following should be set correctly from your config.php
-+ 	 // information
-+ 	"jsUrl" => $config['site_url'] . "/js/csrfprotector.js",
-+-	"logDirectory" => FILESENDER_BASE.'/log/',
-++	"logDirectory" => FILESENDER_LOG_DIR,
-+ 
-+         // I found that leaving this with the _ as default
-+         // caused the implicit token to be stripped
-+diff --git a/docs/v2.0/admin/configuration/index.md b/docs/v2.0/admin/configuration/index.md
-+index 8f2a24b3..3351f046 100644
-+--- a/docs/v2.0/admin/configuration/index.md
-++++ b/docs/v2.0/admin/configuration/index.md
-+@@ -2877,7 +2877,7 @@ This is only for old, existing transfers which have no roundtriptoken set.
-+ * __description:__ defines where FileSender logging is sent.  You can sent logging to a file, to syslog or to the default PHP log facility (as configured through your webserver's PHP module).  The directive takes an array of one or more logging targets. Logging can be sent to multiple targets simultaneously.  Each logging target is a list containing the name of the logging target and a number of attributes which vary per log target.  See below for the exact definiation of each log target.
-+ * __mandatory:__ no
-+ * __type:__ array of log targets.  Each target has a type and a number of parameters
-+-* __default:__  array('type' => 'file', 'path' => FILESENDER_BASE.'/log/', 'rotate' => 'hourly'))
-++* __default:__  array('type' => 'file', 'path' => FILESENDER_LOG_DIR, 'rotate' => 'hourly'))
-+ * __available:__ since version 2.0
-+ * __1.x name:__
-+ * __comment:__
-+@@ -2960,7 +2960,7 @@ This will log everything to a file in log that is rotated every hour
-+ $config['log_facilities'] =
-+         array(array(
-+             'type' => 'file',
-+-            'path' => FILESENDER_BASE.'/log/',
-++            'path' => FILESENDER_LOG_DIR,
-+             'rotate' => 'hourly'
-+         ));
-+ </code></pre>
-+diff --git a/includes/ConfigDefaults.php b/includes/ConfigDefaults.php
-+index 3143d544..6b682008 100644
-+--- a/includes/ConfigDefaults.php
-++++ b/includes/ConfigDefaults.php
-+@@ -224,7 +224,7 @@ $default = array(
-+     'log_facilities' => array(
-+         array(
-+             'type' => 'file',
-+-            'path' => FILESENDER_BASE.'/log/',
-++            'path' => FILESENDER_LOG_DIR,
-+             'rotate' => 'hourly'
-+         )
-+     ),
-+diff --git a/includes/init.php b/includes/init.php
-+index f2f51b8f..31812c54 100644
-+--- a/includes/init.php
-++++ b/includes/init.php
-+@@ -36,6 +36,7 @@ if(PHP_INT_SIZE !== 8) {
-+ 
-+ define('FILESENDER_BASE', dirname( __DIR__ ));
-+ define('FILESENDER_CONFIG_DIR', getenv('FILESENDER_CONFIG_DIR', true) ?: (FILESENDER_BASE.'/config'));
-++define('FILESENDER_LOG_DIR', getenv('FILESENDER_LOG_DIR', true) ?: (FILESENDER_BASE.'/log'));
-+ 
-+ // Include classes autoloader
-+ require_once(FILESENDER_BASE.'/classes/autoload.php');

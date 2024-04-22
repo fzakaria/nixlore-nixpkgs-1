@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellarium: 23.4 -> 24.1
-Date: Sat, 20 Apr 2024 03:05:15 +0000
-Message-ID: <299214.merged.1713582315@nixpkgs.nixlore.dev>
-In-Reply-To: <299214@nixpkgs.nixlore.dev>
-References: <299214@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig_0_11
+Date: Mon, 22 Apr 2024 12:37:47 +0000
+Message-ID: <299091.c2069290374@nixpkgs.nixlore.dev>
+In-Reply-To: <299091@nixpkgs.nixlore.dev>
+References: <299091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299214
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299091#issuecomment-2069290374
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebdd21f2079dfb6ff0ff0b4ef97c7ab427f711ee.
+Looks like Zig builds on darwin now? https://hydra.nixos.org/eval/1805832?filter=zig&compare=1805823&full=#tabs-still-succeed?

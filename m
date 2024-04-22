@@ -1,57 +1,133 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "Felix Uhl" <github@mail.felix-uhl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig: 0.11 -> 0.12
-Date: Mon, 22 Apr 2024 18:25:45 +0000
-Message-ID: <306077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig: 0.11 -> 0.12
+Date: Mon, 22 Apr 2024 18:25:46 +0000
+Message-ID: <306077.patch.a38793e44f83@nixpkgs.nixlore.dev>
+In-Reply-To: <306077@nixpkgs.nixlore.dev>
+References: <306077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306077/commits/a38793e44f83d767545f5bcb80b51b9b82e8ef8f
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrades the default version of zig to zig_0_12, which builds reproducibly on darwin, ~~and marks all older versions as broken on darwin.~~
+This upgrades the default version of zig to zig_0_12, which builds
+reproducibly on darwin.
 
 Fixes #299091.
 
-Also pins all packages compatible with zig 0.12 to that version.
+Also upgrades all packages compatible with zig 0.12 to that version.
 I tried to upgrade packages currently pinning 0.11 as well, but only a
 few worked.
-
-Supersedes #304369
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/hooks/zig.section.md             |  4 ++--
+ pkgs/tools/misc/clipbuzz/default.nix |  6 +++---
+ pkgs/top-level/all-packages.nix      | 15 ++++++++++++---
+ 3 files changed, 17 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306077
-base-commit: 4c85d13a3ac6c71ba0ef3ca9544fa28abb7ceb52
+diff --git a/doc/hooks/zig.section.md b/doc/hooks/zig.section.md
+index 1a09491649d7..8bef293769e5 100644
+--- a/doc/hooks/zig.section.md
++++ b/doc/hooks/zig.section.md
+@@ -9,14 +9,14 @@ In Nixpkgs, `zig.hook` overrides the default build, check and install phases.
+ ```nix
+ { lib
+ , stdenv
+-, zig_0_11
++, zig
+ }:
+ 
+ stdenv.mkDerivation {
+   # . . .
+ 
+   nativeBuildInputs = [
+-    zig_0_11.hook
++    zig.hook
+   ];
+ 
+   zigBuildFlags = [ "-Dman-pages=true" ];
+diff --git a/pkgs/tools/misc/clipbuzz/default.nix b/pkgs/tools/misc/clipbuzz/default.nix
+index 9e1e3724b899..1d4b614846a6 100644
+--- a/pkgs/tools/misc/clipbuzz/default.nix
++++ b/pkgs/tools/misc/clipbuzz/default.nix
+@@ -3,7 +3,7 @@
+ , fetchzip
+ , libX11
+ , libXfixes
+-, zig_0_11
++, zig
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -15,14 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-2//IwthAjGyVSZaXjgpM1pUJGYWZVkrJ6JyrVbzOtr8=";
+   };
+ 
+-  nativeBuildInputs = [ zig_0_11.hook ];
++  nativeBuildInputs = [ zig.hook ];
+ 
+   buildInputs = [
+     libX11
+     libXfixes
+   ];
+ 
+-  meta =  {
++  meta = {
+     description = "Buzz on new X11 clipboard events";
+     homepage = "https://trong.loang.net/~cnx/clipbuzz";
+     license = lib.licenses.unlicense;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 80b6ef933604..218a97385567 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14765,7 +14765,9 @@ with pkgs;
+ 
+   clipboard-jh = callPackage ../tools/misc/clipboard-jh { };
+ 
+-  clipbuzz = callPackage ../tools/misc/clipbuzz { };
++  clipbuzz = callPackage ../tools/misc/clipbuzz {
++    zig = zig_0_12;
++  };
+ 
+   xclip = callPackage ../tools/misc/xclip { };
+ 
+@@ -16764,6 +16766,7 @@ with pkgs;
+   };
+   cargo-insta = callPackage ../development/tools/rust/cargo-insta { };
+   cargo-lambda = callPackage ../development/tools/rust/cargo-lambda {
++    zig = zig_0_12;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   };
+   cargo-limit = callPackage ../development/tools/rust/cargo-limit { };
+@@ -16836,7 +16839,9 @@ with pkgs;
+ 
+   cargo-public-api = callPackage ../development/tools/rust/cargo-public-api { };
+ 
+-  cargo-zigbuild = callPackage ../development/tools/rust/cargo-zigbuild { };
++  cargo-zigbuild = callPackage ../development/tools/rust/cargo-zigbuild {
++    zig = zig_0_12;
++  };
+ 
+   cauwugo = callPackage ../development/tools/rust/cauwugo { };
+ 
+@@ -20210,6 +20215,10 @@ with pkgs;
+ 
+   babl = callPackage ../development/libraries/babl { };
+ 
++  backlight-auto = callPackage ../by-name/ba/backlight-auto/package.nix {
++    zig = zig_0_11;
++  };
++
+   backward-cpp = callPackage ../development/libraries/backward-cpp { };
+ 
+   bamf = callPackage ../development/libraries/bamf { };
+@@ -25169,7 +25178,7 @@ with pkgs;
+   zig_0_12 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.12.nix {
+     llvmPackages = llvmPackages_17;
+   };
+-  zig = zig_0_11;
++  zig = zig_0_12;
+ 
+   zig-shell-completions = callPackage ../development/compilers/zig/shell-completions.nix { };
+ 

@@ -1,41 +1,37 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_092/100]_gtk4:_4.14.1_=E2=86=92_4.14.2?=
-Date: Mon, 22 Apr 2024 18:34:28 +0000
-Message-ID: <306080.patch.6173115fc7d2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_093/100]_loupe:_46.0_=E2=86=92_46.1?=
+Date: Mon, 22 Apr 2024 18:34:29 +0000
+Message-ID: <306080.patch.6bfc41b0c21d@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/6173115fc7d234af170c9172bb1d3768ad602abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/6bfc41b0c21d3822dc66bb4cce7955f7a893f032
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/4.14.1...4.14.2
+https://gitlab.gnome.org/GNOME/loupe/-/compare/46.0...46.1
 ---
- pkgs/development/libraries/gtk/4.x.nix | 4 ++--
+ pkgs/by-name/lo/loupe/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 1b36e6940327..dbafeaecb094 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -70,7 +70,7 @@ in
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
+index c67702e71f04..1cbb7a0b5651 100644
+--- a/pkgs/by-name/lo/loupe/package.nix
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -22,11 +22,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk4";
--  version = "4.14.1";
-+  version = "4.14.2";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
-   outputBin = "dev";
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "loupe";
+-  version = "46.0";
++  version = "46.1";
  
    src = fetchurl {
-     url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
--    hash = "sha256-/O+z8TL4zEcRqe+ls1PJrpu17v8CRvp028Ly+Dm54wg=";
-+    hash = "sha256-ImBM7yiYp55fIUO7eu4rfR+i65RpianRM47PnIrg4HI=";
+     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BRqkXPCrNiCT+/kYYxQL5zfbV7yx93vB4Aq5clWiUr0=";
++    hash = "sha256-GvOA//Ur3xzOF7ZsJ5hk/hGqUykbc9RJy9+NPiqTA1I=";
    };
  
-   depsBuildBuild = [
+   patches = [

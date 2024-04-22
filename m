@@ -1,55 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "i0dk1" <i0dk1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libupnp: 1.14.18 -> 1.14.25
-Date: Mon, 22 Apr 2024 22:51:33 +0000
-Message-ID: <306123.patch.6d5f473cd662@nixpkgs.nixlore.dev>
-In-Reply-To: <306123@nixpkgs.nixlore.dev>
-References: <306123@nixpkgs.nixlore.dev>
+Subject: Package request: openFrameworks
+Date: Mon, 22 Apr 2024 22:51:34 +0000
+Message-ID: <306124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306123/commits/6d5f473cd662b61a71969a0ee10ec693cc5dd8bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306124
+X-GitHub-Login: i0dk1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libupnp/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/li/libupnp/package.nix b/pkgs/by-name/li/libupnp/package.nix
-index fe04627bb624..300f98ae4cb8 100644
---- a/pkgs/by-name/li/libupnp/package.nix
-+++ b/pkgs/by-name/li/libupnp/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libupnp";
--  version = "1.14.18";
-+  version = "1.14.25";
- 
-   outputs = [
-     "out"
-@@ -17,8 +17,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "pupnp";
-     repo = "pupnp";
--    rev = "release-${version}";
--    sha256 = "sha256-eQKtZioZjI53J1fsoer032pzqebbK5IabOnkAXwBPos=";
-+    tag = "release-${version}";
-+    hash = "sha256-emMZKskaFYmLnIZLduHlZ5I3praaBgXY2JHLDAGPO28=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,6 +33,12 @@ stdenv.mkDerivation rec {
-       --replace '\''${prefix}/' ""
-   '';
- 
-+  # Fix broken cmake files
-+  # https://gitlab.archlinux.org/archlinux/packaging/packages/libupnp/-/commit/69a99f8ccd4c6f335db9b5842f0facde585721eb
-+  postFixup = ''
-+    sed -e 's|/COMPONENT||g' -e 's|/UPNP_Development||g' -i ${placeholder "dev"}/lib/cmake/*/*.cmake
-+  '';
-+
-   meta = {
-     description = "Open source UPnP development kit for Linux";
- 
+openFrameworks is an open source C++ toolkit for creative coding.
+
+**Metadata**
+
+* homepage URL: [https://openframeworks.cc/](https://openframeworks.cc/)
+* source URL: [https://github.com/openframeworks/openFrameworks](https://github.com/openframeworks/openFrameworks)
+* license: MIT
+* platforms: Linux, macOS, Windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306124

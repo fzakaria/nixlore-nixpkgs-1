@@ -1,16 +1,29 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envoy: flag as vulnerable to CVE-2024-30255
-Date: Mon, 22 Apr 2024 13:09:05 +0000
-Message-ID: <303204.c2069367875@nixpkgs.nixlore.dev>
-In-Reply-To: <303204@nixpkgs.nixlore.dev>
-References: <303204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goread: init at 1.6.4
+Date: Mon, 22 Apr 2024 15:29:09 +0000
+Message-ID: <303237.rc1574960110@nixpkgs.nixlore.dev>
+In-Reply-To: <303237.patch.9283eaf699dc@nixpkgs.nixlore.dev>
+References: <303237@nixpkgs.nixlore.dev> <303237.patch.9283eaf699dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303204#issuecomment-2069367875
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303237#discussion_r1574960110
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen and I will update the patch version of envoy to v1.27.5 with the latest Go version.
-We are also working on support for envoy v1.30.1.
+> diff --git a/pkgs/by-name/go/goread/package.nix b/pkgs/by-name/go/goread/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Beautiful program to read your RSS/Atom feeds right in the terminal!";
+> +    homepage = "https://github.com/TypicalAM/goread";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ kanielrkirby ];
+> +    mainProgram = "goread";
+> +    descriptionLong = ''
+
+```suggestion
+    longDescription = ''
+```

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eflanagan0" <eflanagan0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024-04-18 - minor updates
-Date: Mon, 22 Apr 2024 13:27:22 +0000
-Message-ID: <305152.c2069429564@nixpkgs.nixlore.dev>
-In-Reply-To: <305152@nixpkgs.nixlore.dev>
-References: <305152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx, libmodsecurity update metadata to owasp-modsecurity
+Date: Mon, 22 Apr 2024 13:34:43 +0000
+Message-ID: <305313.c2069457378@nixpkgs.nixlore.dev>
+In-Reply-To: <305313@nixpkgs.nixlore.dev>
+References: <305313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305152#issuecomment-2069429564
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305313#issuecomment-2069457378
+X-GitHub-Login: eflanagan0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@RaitoBezarius  thank you for the review! I'm new to contributing. Could you provide the specific example of how these changes do not conform to CONTRIBUTING?

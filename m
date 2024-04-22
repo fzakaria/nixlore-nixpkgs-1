@@ -1,15 +1,15 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffutils-3.10 armv6l-linux linux on qemu
-Date: Mon, 22 Apr 2024 18:04:26 +0000
-Message-ID: <302050.c2070471193@nixpkgs.nixlore.dev>
-In-Reply-To: <302050@nixpkgs.nixlore.dev>
-References: <302050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poke: 3.2 -> 4.0
+Date: Mon, 22 Apr 2024 21:34:43 +0000
+Message-ID: <301825.c2070991893@nixpkgs.nixlore.dev>
+In-Reply-To: <301825@nixpkgs.nixlore.dev>
+References: <301825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302050#issuecomment-2070471193
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301825#issuecomment-2070991893
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when the issue is resolved with qemu the patch could be resolved no ?
+Thank you @sirius94! We already have an existing PR opened here though: #300595

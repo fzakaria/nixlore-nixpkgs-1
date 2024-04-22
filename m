@@ -1,224 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.imageio: 2.34.0 -> 2.34.1
-Date: Mon, 22 Apr 2024 08:02:39 +0000
-Message-ID: <305915.c2068745646@nixpkgs.nixlore.dev>
-In-Reply-To: <305915@nixpkgs.nixlore.dev>
-References: <305915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.model-bakery: 1.17.0 -> 1.18.0
+Date: Mon, 22 Apr 2024 08:07:19 +0000
+Message-ID: <305942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2068745646
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/model-bakers/model_bakery/compare/refs/tags/1.17.0...1.18.0
 
-  14 packages marked as broken and skipped:
+Changelog: https://github.com/model-bakers/model_bakery/blob/1.18.0/CHANGELOG.md
 
-- python311Packages.caffeWithCuda
-- python311Packages.caffeWithCuda.bin
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
-- python311Packages.stytra
-- python311Packages.stytra.dist
-- python311Packages.sunpy
-- python311Packages.sunpy.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
-- python312Packages.sunpy
-- python312Packages.sunpy.dist
-- tts
-- tts.dist
+## Description of changes
 
-  38 packages failed to build:
+## Things done
 
-- napari (python311Packages.napari)
-- napari.dist (python311Packages.napari.dist)
-- ome_zarr (python311Packages.ome-zarr)
-- ome_zarr.dist (python311Packages.ome-zarr.dist)
-- python311Packages.dask-image
-- python311Packages.dask-image.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.niworkflows
-- python311Packages.niworkflows.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.dask-image
-- python312Packages.dask-image.dist
-- python312Packages.glymur
-- python312Packages.glymur.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.ome-zarr
-- python312Packages.ome-zarr.dist
-- python312Packages.sfepy
-- python312Packages.sfepy.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  148 packages built:
+---
 
-- backgroundremover
-- backgroundremover.dist
-- deface
-- deface.dist
-- easyocr (python311Packages.easyocr)
-- easyocr.dist (python311Packages.easyocr.dist)
-- home-assistant-component-tests.dremel_3d_printer
-- home-assistant-component-tests.environment_canada
-- hydrus
-- hydrus.doc
-- intensity-normalization (python311Packages.intensity-normalization)
-- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
-- python311Packages.albumentations
-- python311Packages.albumentations.dist
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.batchgenerators
-- python311Packages.batchgenerators.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.caffe
-- python311Packages.caffe.bin
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dremel3dpy
-- python311Packages.dremel3dpy.dist
-- python311Packages.env-canada
-- python311Packages.env-canada.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.glymur
-- python311Packages.glymur.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.handout
-- python311Packages.handout.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imageio
-- python311Packages.imageio.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.lime
-- python311Packages.lime.dist
-- python311Packages.moviepy
-- python311Packages.moviepy.dist
-- python311Packages.mung
-- python311Packages.mung.dist
-- python311Packages.muscima
-- python311Packages.muscima.dist
-- python311Packages.napari-console
-- python311Packages.napari-console.dist
-- python311Packages.napari-svg
-- python311Packages.napari-svg.dist
-- python311Packages.omrdatasettools
-- python311Packages.omrdatasettools.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.pims
-- python311Packages.pims.dist
-- python311Packages.psd-tools
-- python311Packages.psd-tools.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.pyrender
-- python311Packages.pyrender.dist
-- python311Packages.pyvista
-- python311Packages.pyvista.dist
-- python311Packages.scikit-image
-- python311Packages.scikit-image.dist
-- python311Packages.sfepy
-- python311Packages.sfepy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slicedimage
-- python311Packages.slicedimage.dist
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python311Packages.test-tube
-- python311Packages.test-tube.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.webdataset
-- python311Packages.webdataset.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.aplpy
-- python312Packages.aplpy.dist
-- python312Packages.batchgenerators
-- python312Packages.batchgenerators.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.dremel3dpy
-- python312Packages.dremel3dpy.dist
-- python312Packages.easyocr
-- python312Packages.easyocr.dist
-- python312Packages.env-canada
-- python312Packages.env-canada.dist
-- python312Packages.handout
-- python312Packages.handout.dist
-- python312Packages.imagecorruptions
-- python312Packages.imagecorruptions.dist
-- python312Packages.imageio
-- python312Packages.imageio.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.lime
-- python312Packages.lime.dist
-- python312Packages.moviepy
-- python312Packages.moviepy.dist
-- python312Packages.mung
-- python312Packages.mung.dist
-- python312Packages.muscima
-- python312Packages.muscima.dist
-- python312Packages.napari-svg
-- python312Packages.napari-svg.dist
-- python312Packages.omrdatasettools
-- python312Packages.omrdatasettools.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.pims
-- python312Packages.pims.dist
-- python312Packages.psd-tools
-- python312Packages.psd-tools.dist
-- python312Packages.pyrender
-- python312Packages.pyrender.dist
-- python312Packages.pyvista
-- python312Packages.pyvista.dist
-- python312Packages.scikit-image
-- python312Packages.scikit-image.dist
-- python312Packages.slicedimage
-- python312Packages.slicedimage.dist
-- python312Packages.test-tube
-- python312Packages.test-tube.dist
-- python312Packages.webdataset
-- python312Packages.webdataset.dist
-- rclip
-- rclip.dist
-- tartube
-- tartube-yt-dlp
-- tartube-yt-dlp.dist
-- tartube.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305942
+base-commit: 152e23f469cee8360bb22d4818964a0708e38432

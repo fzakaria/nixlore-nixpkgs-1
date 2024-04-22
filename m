@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbd: init at 0-unstable-2024-02-17
-Date: Sun, 21 Apr 2024 17:26:34 +0000
-Message-ID: <289525.c2068141634@nixpkgs.nixlore.dev>
-In-Reply-To: <289525@nixpkgs.nixlore.dev>
-References: <289525@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pythonImportsCheckHook: doesn't work with .pth files
+Date: Mon, 22 Apr 2024 13:21:30 +0000
+Message-ID: <289340.c2069408270@nixpkgs.nixlore.dev>
+In-Reply-To: <289340@nixpkgs.nixlore.dev>
+References: <289340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289525#issuecomment-2068141634
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289340#issuecomment-2069408270
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #305798
+> IIRC our withPackages merges inputs into a single site-packages and tests for conflicts
+
+Ah yes, it does. I was thinking of a more general definition of an "environment", as you did mention "venv" before. :)

@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rpi5: init at 6.1.63-stable_20231123
-Date: Mon, 22 Apr 2024 10:00:38 +0000
-Message-ID: <284391.c2068986368@nixpkgs.nixlore.dev>
-In-Reply-To: <284391@nixpkgs.nixlore.dev>
-References: <284391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maubot: fix missing pkg_resources module, update plugins
+Date: Mon, 22 Apr 2024 12:07:13 +0000
+Message-ID: <284203.c2069228298@nixpkgs.nixlore.dev>
+In-Reply-To: <284203@nixpkgs.nixlore.dev>
+References: <284203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284391#issuecomment-2068986368
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284203#issuecomment-2069228298
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this another argument to merge it here and not nixos-hardware?
-
-It's an argument for having Hydra on nixos-hardware.
+Would be great, having this merged, as currently the package does not work

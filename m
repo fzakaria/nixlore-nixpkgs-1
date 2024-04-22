@@ -1,23 +1,19 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-homeassistant-analytics: init at 0.6.0
-Date: Mon, 22 Apr 2024 15:23:22 +0000
-Message-ID: <305896.rc1574950103@nixpkgs.nixlore.dev>
-In-Reply-To: <305896.rc1574288942@nixpkgs.nixlore.dev>
-References: <305896@nixpkgs.nixlore.dev> <305896.rc1574288942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptscript: 0.1.1 -> 0.5.0
+Date: Mon, 22 Apr 2024 15:24:33 +0000
+Message-ID: <305899.c2069876674@nixpkgs.nixlore.dev>
+In-Reply-To: <305899@nixpkgs.nixlore.dev>
+References: <305899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305896#discussion_r1574950103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305899#issuecomment-2069876674
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -162,7 +162,8 @@
->        sqlalchemy
->      ];
->      "analytics_insights" = ps: with ps; [
-> -    ]; # missing inputs: python-homeassistant-analytics
-> +      python-homeassistant-analytics
+Result of `nixpkgs-review pr 305899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Regenerated with `parse-requirements.py`
+  1 package built:
+
+- gptscript

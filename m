@@ -1,17 +1,15 @@
-From: "eflanagan0" <eflanagan0@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modsecurity_standalone: rules-updater.pl is broken
-Date: Mon, 22 Apr 2024 16:04:32 +0000
-Message-ID: <301053.c2070037851@nixpkgs.nixlore.dev>
-In-Reply-To: <301053@nixpkgs.nixlore.dev>
-References: <301053@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Remove all uses of `lib.mdDoc`
+Date: Mon, 22 Apr 2024 16:25:42 +0000
+Message-ID: <300735.c2070119579@nixpkgs.nixlore.dev>
+In-Reply-To: <300735@nixpkgs.nixlore.dev>
+References: <300735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301053#issuecomment-2070037851
-X-GitHub-Login: eflanagan0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300735#issuecomment-2070119579
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens because of a missing Perl dependency.
-A solution might entail adding LWP like other derivations do.
-See: https://github.com/NixOS/nixpkgs/blob/ab3fc0538d2012d5da74fb6a28c78f2c37831998/pkgs/by-name/sl/slimserver/package.nix#L34
+seems like it was fixed in #305379, so you'd need a commit after d9ad2e5a1a4ed119546f026aad1f167b1678b061

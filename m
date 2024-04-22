@@ -1,40 +1,52 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_057/100]_gst=5Fall=5F1.gst-editing-services:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
-Date: Mon, 22 Apr 2024 18:33:53 +0000
-Message-ID: <306080.patch.61e2fc94b27b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_python3Packages.gst-python:_1.22.9_=E2=86=92_1.?= =?utf-8?q?24.1?=
+Date: Mon, 22 Apr 2024 18:33:54 +0000
+Message-ID: <306080.patch.15cc3e49168c@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/61e2fc94b27b82e0fae883d9f7428bbb33a19eae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/15cc3e49168c0566a786be754df00047173dc9eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+disable checks until fixes land in pygobject3
 ---
- pkgs/development/libraries/gstreamer/ges/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gst-python/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index adb737bb1be7..4c292a60c205 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 7b557a605a5b..6e9667b8f581 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -14,7 +14,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "gst-editing-services";
+ buildPythonPackage rec {
+   pname = "gst-python";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   format = "other";
+ 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-NVOtOALczeDA7xRhiBrNm1W934rfdR3ky1G3+MtQRA0=";
-+    hash = "sha256-3WZlw2ABHhafwQfMSnIYFWEm+VUXC/Pot3pnZrRAFzM=";
+     url = "https://gstreamer.freedesktop.org/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-P51cb/79omhwN0S1kqazmDqmcjJzsSIOy8tiwqWAAAk=";
++    hash = "sha256-WiNzJ4PtrgPMIWTGknwFR3u7OnAI+JOSkbhVRzeBplE=";
    };
  
-   nativeBuildInputs = [
+   # Python 2.x is not supported.
+@@ -51,7 +51,9 @@ buildPythonPackage rec {
+     "-Dpython=${python.pythonOnBuildForHost.interpreter}"
+   ];
+ 
+-  doCheck = true;
++  # Reenable pending upstream fix in pygobject
++  # https://gitlab.gnome.org/GNOME/pygobject/-/issues/624
++  doCheck = false;
+ 
+   # TODO: Meson setup hook does not like buildPythonPackage
+   # https://github.com/NixOS/nixpkgs/issues/47390

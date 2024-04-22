@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.arrow-nvim: init at 2024-04-19
-Date: Mon, 22 Apr 2024 08:34:08 +0000
-Message-ID: <302077.merged.1713774848@nixpkgs.nixlore.dev>
-In-Reply-To: <302077@nixpkgs.nixlore.dev>
-References: <302077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: 2.6.8 -> 2.6.9
+Date: Mon, 22 Apr 2024 09:34:02 +0000
+Message-ID: <302378.merged.1713778442@nixpkgs.nixlore.dev>
+In-Reply-To: <302378@nixpkgs.nixlore.dev>
+References: <302378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302077
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302378
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af270165beea00ab87abbeae1d2ac54c08e48a44.
+Merged into staging as 9823ba92d0f076af1a892a39534d39fcc585e0b1.

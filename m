@@ -1,47 +1,37 @@
-From: "Nanotwerp" <Nanotwerp@gmail.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nixos/gnome-remote-desktop: support gnome 46 features
-Date: Mon, 22 Apr 2024 18:34:30 +0000
-Message-ID: <306080.patch.33cafd77e739@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_gnome.sushi:_45.0_=E2=86=92_46.0?=
+Date: Mon, 22 Apr 2024 18:34:31 +0000
+Message-ID: <306080.patch.ff0df2d5d3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/33cafd77e7392deb7ae776ce04bcd61ea8fc7eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/ff0df2d5d3b349323f78363ec42f521816605a06
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package to environment.systemPackages, services.dbus.packages, create gnome-remote-desktop user and group (fixes for GNOME 46)
-
-This adds the `g-r-d` package to environment.systemPackages (allowing the usage of the `grdctl` command along with enabling `g-r-d`'s polkit rule), makes its dbus-related files recognizable to dbus, and creates the `gnome-remote-desktop` user and group necessary for systemd's running of the `gnome-remote-desktop-daemon` with the `--system` subcommand and enabling Remote Login.
+https://gitlab.gnome.org/GNOME/sushi/-/compare/45.0...46.0
 ---
- .../desktops/gnome/gnome-remote-desktop.nix         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/desktops/gnome/core/sushi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix b/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix
-index 85b565e8c9e3..67af93dd007f 100644
---- a/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix
-+++ b/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix
-@@ -26,8 +26,21 @@ with lib;
-   ###### implementation
-   config = mkIf config.services.gnome.gnome-remote-desktop.enable {
-     services.pipewire.enable = true;
-+    services.dbus.packages = [ pkgs.gnome.gnome-remote-desktop ];
-+
-+    environment.systemPackages = [ pkgs.gnome.gnome-remote-desktop ];
+diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
+index 0765b7af0be7..1d94a52605ca 100644
+--- a/pkgs/desktops/gnome/core/sushi/default.nix
++++ b/pkgs/desktops/gnome/core/sushi/default.nix
+@@ -23,11 +23,11 @@
  
-     systemd.packages = [ pkgs.gnome.gnome-remote-desktop ];
-     systemd.tmpfiles.packages = [ pkgs.gnome.gnome-remote-desktop ];
-+
-+    # TODO: if possible, switch to using provided g-r-d sysusers.d
-+    users = {
-+      users.gnome-remote-desktop = {
-+        isSystemUser = true;
-+        group = "gnome-remote-desktop";
-+        home = "/var/lib/gnome-remote-desktop";
-+      };
-+      groups.gnome-remote-desktop = { };
-+    };
+ stdenv.mkDerivation rec {
+   pname = "sushi";
+-  version = "45.0";
++  version = "46.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/sushi/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "al8UsFo0cf5DhTzCsOGuVITX+fhvfqN2F5gpub9Kwd0=";
++    hash = "sha256-lghbqqQwqyFCxgaqtcR+L7sv0+two1ITfmXFmlig8sY=";
    };
- }
+ 
+   nativeBuildInputs = [

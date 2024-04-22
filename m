@@ -1,76 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ChrisEPhifer" <ChrisEPhifer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trivy: format with nixfmt
-Date: Mon, 22 Apr 2024 20:52:48 +0000
-Message-ID: <306101.patch.dd159fd21ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <306101@nixpkgs.nixlore.dev>
-References: <306101@nixpkgs.nixlore.dev>
+Subject: Re: Regression in `tree-sitter-rust-grammar` between `nixos-23.05` and `nixos-23.11`
+Date: Mon, 22 Apr 2024 20:54:11 +0000
+Message-ID: <306100.c2070935355@nixpkgs.nixlore.dev>
+In-Reply-To: <306100@nixpkgs.nixlore.dev>
+References: <306100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306101/commits/dd159fd21ae9f0005226198920524fe30acb90bb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306100#issuecomment-2070935355
+X-GitHub-Login: ChrisEPhifer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/trivy/default.nix | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-index 2e6cdcee433a..f29cf3b0046f 100644
---- a/pkgs/tools/admin/trivy/default.nix
-+++ b/pkgs/tools/admin/trivy/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, stdenv
--, buildPackages
--, buildGoModule
--, fetchFromGitHub
--, installShellFiles
--, testers
--, trivy
-+{
-+  lib,
-+  stdenv,
-+  buildPackages,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  testers,
-+  trivy,
- }:
- 
- buildGoModule rec {
-@@ -14,7 +15,7 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
--    repo = pname;
-+    repo = "trivy";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-0FV67+m09PCkPZfnkepkvBA4mFYIkJSMT5v0tDwalW8=";
-   };
-@@ -39,7 +40,11 @@ buildGoModule rec {
- 
-   postInstall =
-     let
--      trivy = if stdenv.buildPlatform.canExecute stdenv.hostPlatform then placeholder "out" else buildPackages.trivy;
-+      trivy =
-+        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-+          placeholder "out"
-+        else
-+          buildPackages.trivy;
-     in
-     ''
-       installShellCompletion --cmd trivy \
-@@ -69,6 +74,9 @@ buildGoModule rec {
-     '';
-     mainProgram = "trivy";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ fab jk ];
-+    maintainers = with maintainers; [
-+      fab
-+      jk
-+    ];
-   };
- }
+For what it's worth, I was able to use a newer version of `tree-sitter-grammars.tree-sitter-rust` using `overrideAttrs` in the 'real' environment that inspired this issue.

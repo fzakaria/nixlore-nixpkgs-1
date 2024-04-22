@@ -1,21 +1,27 @@
-From: "rajeevn1" <rajeevn1@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: foundry-rs
-Date: Mon, 22 Apr 2024 14:52:09 +0000
-Message-ID: <306023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbsd: move packages into their own modules
+Date: Mon, 22 Apr 2024 14:54:22 +0000
+Message-ID: <305864.rc1574899718@nixpkgs.nixlore.dev>
+In-Reply-To: <305864.rc1573999537@nixpkgs.nixlore.dev>
+References: <305864@nixpkgs.nixlore.dev> <305864.rc1573999537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306023
-X-GitHub-Login: rajeevn1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305864#discussion_r1574899718
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Foundry is a blazing fast, portable and modular toolkit for Ethereum application development
+> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+> @@ -28,9 +26,12 @@ let
+> [...]
+> -    inherit (self) mkDerivation;
+> -  in {
+> +  f = (self: lib.packagesFromDirectoryRecursive {
+> +    callPackage = self.callPackage;
+> +    directory = ./pkgs;
+> +  } // (let inherit (self) mkDerivation; in {
+> +
+> +  inherit defaultMakeFlags fetchNetBSD netbsdSetupHook;
 
-* homepage URL: https://getfoundry.sh/
-* source URL: https://github.com/foundry-rs/foundry
-* license: apache-2.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306023
+done

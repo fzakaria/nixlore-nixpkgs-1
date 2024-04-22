@@ -1,25 +1,18 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "hmanhng" <hmanhng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromedriver,{,ungoogled-}chromium: 123.0.6312.{86,105} -> 123.0.6312.122
-Date: Mon, 22 Apr 2024 17:30:11 +0000
-Message-ID: <303377.rc1575128471@nixpkgs.nixlore.dev>
-In-Reply-To: <303377.patch.9072edec01ee@nixpkgs.nixlore.dev>
-References: <303377@nixpkgs.nixlore.dev> <303377.patch.9072edec01ee@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Sui
+Date: Mon, 22 Apr 2024 20:13:00 +0000
+Message-ID: <303467.c2070872103@nixpkgs.nixlore.dev>
+In-Reply-To: <303467@nixpkgs.nixlore.dev>
+References: <303467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303377#discussion_r1575128471
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303467#issuecomment-2070872103
+X-GitHub-Login: hmanhng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-> @@ -28,12 +28,12 @@
->          version = "2024-02-19";
->        };
->        ungoogled-patches = {
-> -        hash = "sha256-81SoZBOAAV0cAVzz3yOzBstRW3vWjmkFoFNjYdPnme4=";
-> -        rev = "123.0.6312.105-1";
-> +        hash = "sha256-ojKIAkJB/gfg6scCxUYNAGx4lsquAaCySBDcUCFLqSU=";
-> +        rev = "d5773b0fb696ef107cc6df6a94cbe732c9e905f9";
+> It will be, however this cargo thing is what we have to solve first. I'll look into it later.
 
-I accidentally used the commit on master here instead of the proper tag.
+I get the following error
+`ln: failed to create symbolic link '/nix/store/n8axkcpp0j7jf7cabax62jik03vrln85-cargo-vendor-dir/tokio-macros-2.2.0/5l99p53ifbax62jik03vrln85-cargo-vendor-dir/tokio-macros-2.2.0/5l99p53if38q8y1xcjm2amv9jdmmhs1z-tokio-macros-2.2.0': Permission denied`

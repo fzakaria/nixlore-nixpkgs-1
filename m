@@ -1,16 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixdoc: 3.0.2 -> 3.0.4
-Date: Mon, 22 Apr 2024 11:25:51 +0000
-Message-ID: <305768.c2069149332@nixpkgs.nixlore.dev>
-In-Reply-To: <305768@nixpkgs.nixlore.dev>
-References: <305768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] argc: support cross-compilation
+Date: Mon, 22 Apr 2024 11:39:36 +0000
+Message-ID: <305729.c2069175732@nixpkgs.nixlore.dev>
+In-Reply-To: <305729@nixpkgs.nixlore.dev>
+References: <305729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305768#issuecomment-2069149332
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305729#issuecomment-2069175732
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil. I am fixing the issue.
-We should add a check in the nixdoc CI that builds the nixpkgs manual there against any PR to avoid future breakages.
+The Darwin cross-compilation test cases are affected by #273442 and fails to evaluate (infinite recursion). Here are the reason why I still add them:
+- OfBorg ignores evaluation failure of `<pkg>.passthru.tests`, and shows green as long as the package itself builds.
+- Potential fixes are being worked on. Darwin argc.tests should benefit from them.

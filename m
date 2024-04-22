@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: build fixes for ghcjs platform
-Date: Mon, 22 Apr 2024 12:17:10 +0000
-Message-ID: <304325.closed.1713788230@nixpkgs.nixlore.dev>
-In-Reply-To: <304325@nixpkgs.nixlore.dev>
-References: <304325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.aqua: init at 2024.1
+Date: Mon, 22 Apr 2024 15:06:37 +0000
+Message-ID: <304506.c2069808545@nixpkgs.nixlore.dev>
+In-Reply-To: <304506@nixpkgs.nixlore.dev>
+References: <304506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304325
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304506#issuecomment-2069808545
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 304506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jetbrains.aqua

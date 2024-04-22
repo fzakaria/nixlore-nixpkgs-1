@@ -1,15 +1,17 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a Nixpkgs system for non-NixOS Linux and NetBSD
-Date: Mon, 22 Apr 2024 20:26:02 +0000
-Message-ID: <306038.c2070892339@nixpkgs.nixlore.dev>
-In-Reply-To: <306038@nixpkgs.nixlore.dev>
-References: <306038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2024.4.0 -> 2024.4.5
+Date: Mon, 22 Apr 2024 20:52:29 +0000
+Message-ID: <305819.c2070932585@nixpkgs.nixlore.dev>
+In-Reply-To: <305819@nixpkgs.nixlore.dev>
+References: <305819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306038#issuecomment-2070892339
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305819#issuecomment-2070932585
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For one off things, you can just copy the resultant binary from the nix store -- just copy whatever is in the `~/result` folder. https://stackoverflow.com/questions/68684970/how-to-build-and-distribute-binary-packages-with-nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3823

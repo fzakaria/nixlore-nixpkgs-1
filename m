@@ -1,21 +1,15 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: remove
-Date: Mon, 22 Apr 2024 07:46:59 +0000
-Message-ID: <305268.c2068712572@nixpkgs.nixlore.dev>
-In-Reply-To: <305268@nixpkgs.nixlore.dev>
-References: <305268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pcsclite, pcsc{-d,tools}: fix cross, {systemd,udev,dbus}Support flags
+Date: Mon, 22 Apr 2024 08:25:24 +0000
+Message-ID: <305260.merged.1713774324@nixpkgs.nixlore.dev>
+In-Reply-To: <305260@nixpkgs.nixlore.dev>
+References: <305260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268#issuecomment-2068712572
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305260
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also remove this:
-> 
-> ```
-> ./pkgs/test/config.nix:              tempAllow pkgs.authy "2.1.0" [ "electron-9.4.4" ];
-> ```
-
-looks like there was only this package in the file. I've removed the file itself and its respective reference. Thanks for catching it.
+Merged into staging as 6b812ac18700c0d9347bc9cf9c26cf86ff07cc6e.

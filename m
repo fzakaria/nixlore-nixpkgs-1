@@ -1,69 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_gnome.file-roller:_43.1_=E2=86=92_44?=
-Date: Mon, 22 Apr 2024 18:34:14 +0000
-Message-ID: <306080.patch.dc4e9efcd8b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_glibmm:_2.66.6_=E2=86=92_2.66.7?=
+Date: Mon, 22 Apr 2024 18:34:15 +0000
+Message-ID: <306080.patch.f092c070f33c@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/dc4e9efcd8b4c27e6f691d27e450c925956e6bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/f092c070f33c78edea11567169015e800a14b2cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/file-roller/-/compare/43.1...44
-
-now using gtk4/libadwaita
+https://gitlab.gnome.org/GNOME/glibmm/-/compare/2.66.6...2.66.7
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/apps/file-roller/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/glibmm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
-index 650a2a2d2b0c..144939657b88 100644
---- a/pkgs/desktops/gnome/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
-@@ -15,21 +15,22 @@
- , cpio
- , glib
- , gnome
--, gtk3
-+, gtk4
-+, libadwaita
- , libhandy
- , json-glib
- , libarchive
--, libportal-gtk3
-+, libportal-gtk4
- , nautilus
- }:
+diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
+index 8800070ab61f..f9f8a4568a57 100644
+--- a/pkgs/development/libraries/glibmm/default.nix
++++ b/pkgs/development/libraries/glibmm/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "file-roller";
--  version = "43.1";
-+  version = "44";
+ stdenv.mkDerivation rec {
+   pname = "glibmm";
+-  version = "2.66.6";
++  version = "2.66.7";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
--    sha256 = "hJlAI5lyk76zRdl5Pbj18Lu0H6oVXG/7SDKPIDlXrQg=";
-+    hash = "sha256-WxwOai5951OSvUJFUMHlZD3Rz2wzP7HtanZBmilQeqQ=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-U1h0JZgYHlNR17+NoHK/k+bdXxeNJ2QNTkYryPFOFS8=";
++    hash = "sha256-/gLB5fWCWUDYK1a27DGhLAbAXBWDz+Yvk00HY+HlQrM=";
    };
  
-   nativeBuildInputs = [
-@@ -48,11 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cpio
-     glib
--    gtk3
-+    gtk4
-+    libadwaita
-     libhandy
-     json-glib
-     libarchive
--    libportal-gtk3
-+    libportal-gtk4
-     nautilus
-   ];
- 
+   outputs = [ "out" "dev" ];

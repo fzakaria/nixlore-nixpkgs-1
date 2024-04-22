@@ -1,33 +1,50 @@
-From: "Hamed Benazha" <90040880+hbenazha@users.noreply.github.com>
+From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yazi-unwrapped: Also use rust-jemalloc-sys on darwin
-Date: Mon, 22 Apr 2024 12:55:23 +0000
-Message-ID: <305996.patch.ee9b29d17f33@nixpkgs.nixlore.dev>
-In-Reply-To: <305996@nixpkgs.nixlore.dev>
-References: <305996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/prometheus-github-exporter: init
+Date: Mon, 22 Apr 2024 12:57:14 +0000
+Message-ID: <305997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996/commits/ee9b29d17f33308c21ac60d64dd3e6d8c8595ae4
-X-GitHub-Login: hbenazha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305997
+X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: XYenon <register@xyenon.bid>
----
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Prometheus Github Exporter package, module and test
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index 8f0a3c8c7103..12350c612341 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -26,8 +26,7 @@ rustPlatform.buildRustPackage rec {
-   env.YAZI_GEN_COMPLETIONS = true;
- 
-   nativeBuildInputs = [ installShellFiles ];
--  buildInputs = lib.optionals stdenv.isDarwin [Foundation]
--                ++ lib.optionals (!stdenv.isDarwin) [rust-jemalloc-sys];
-+  buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.isDarwin [ Foundation ];
- 
-   postInstall = ''
-     installShellCompletion --cmd yazi \
+## Description of changes
+
+This PR introduces the `prometheus-github-exporter` package and its accompanying NixOS module `services.prometheus.exporters.github` to the Nixpkgs collection. The [prometheus-github-exporter](https://github.com/githubexporter/github-exporter) exposes basic metrics for your repositories from the GitHub API, to a Prometheus compatible endpoint.
+
+## Things done
+
+- Added `prometheus-github-exporter` package, allowing users to easily deploy this tool in a Nix environment.
+- Created a NixOS module `services.prometheus.exporters.github`, facilitating simple configuration and deployment of the service within NixOS systems.
+- Implemented a NixOS test for the `services.prometheus.exporters.github` module to ensure its correct operation and integration within the NixOS ecosystem.
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305997
+base-commit: bd509c2feca5f063e5f4f16510def335aaa165e1

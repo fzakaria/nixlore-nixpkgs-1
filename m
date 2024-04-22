@@ -1,29 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] caper: init at 0.9
-Date: Mon, 22 Apr 2024 15:15:08 +0000
-Message-ID: <274558.rc1574936570@nixpkgs.nixlore.dev>
-In-Reply-To: <274558.patch.640ef7805e2a@nixpkgs.nixlore.dev>
-References: <274558@nixpkgs.nixlore.dev> <274558.patch.640ef7805e2a@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 15:15:37 +0000
+Message-ID: <274558.r2015071483@nixpkgs.nixlore.dev>
+In-Reply-To: <274558@nixpkgs.nixlore.dev>
+References: <274558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274558#discussion_r1574936570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274558#pullrequestreview-2015071483
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caper/package.nix b/pkgs/by-name/ca/caper/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "caper";
-> +  version = "0.9";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "niksu";
-> +    repo = "caper";
-> +    rev = "460a5a8890c924f2d9384e12adf7155b384b8d6e";
-
-```suggestion
-    rev = "v${version}";
-```
+Changes requested.

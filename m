@@ -1,51 +1,206 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use fixpoint instead of rec
-Date: Mon, 22 Apr 2024 00:46:02 +0000
-Message-ID: <305867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_{12,13,14,15,16,17,18,git}: use fixpoint instead of rec
+Date: Mon, 22 Apr 2024 00:46:03 +0000
+Message-ID: <305867.patch.99df680e0319@nixpkgs.nixlore.dev>
+In-Reply-To: <305867@nixpkgs.nixlore.dev>
+References: <305867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305867/commits/99df680e03194c035885675a6ccd71a94e18a231
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Currently, overriding llvmPackages.libllvm doesn’t work correctly. The original version of libllvm will also be built because it is referenced by libclang. Switching to the fixpoint allows the override to be propagated to clang as expected. This will be needed for future Darwin stdenv bootstrap improvements.
-
-I’m targeting master because it shouldn’t cause any rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently, overriding llvmPackages.libllvm doesn’t work correctly. The
+original version of libllvm will also be built because it is referenced
+by libclang. Switching to the fixpoint allows the override to be
+propagated to clang as expected. This will be needed for future Darwin
+stdenv bootstrap improvements.
 ---
+ pkgs/development/compilers/llvm/12/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/13/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/14/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/15/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/16/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/17/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/18/default.nix  | 4 ++--
+ pkgs/development/compilers/llvm/git/default.nix | 4 ++--
+ 8 files changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305867
-base-commit: 671845329428f122d02f6253e63ecb57976103c0
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index 0d9202df8aee..45955dc5e1b3 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -56,7 +56,7 @@ let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -74,7 +74,7 @@ let
+         ./clang/gnu-install-dirs.patch
+         (substituteAll {
+           src = ../common/clang/clang-11-15-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit clang-tools-extra_src llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index ecdbd14e98e7..018fb0c63850 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -82,7 +82,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -105,7 +105,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-11-15-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+index fb1b8743b6eb..588dc8fffefd 100644
+--- a/pkgs/development/compilers/llvm/14/default.nix
++++ b/pkgs/development/compilers/llvm/14/default.nix
+@@ -78,7 +78,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -96,7 +96,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-11-15-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
+index ce8426857ebe..bfcbe2b86e24 100644
+--- a/pkgs/development/compilers/llvm/15/default.nix
++++ b/pkgs/development/compilers/llvm/15/default.nix
+@@ -84,7 +84,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -102,7 +102,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-11-15-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
+index 5716267426b2..5dd07d77cf8c 100644
+--- a/pkgs/development/compilers/llvm/16/default.nix
++++ b/pkgs/development/compilers/llvm/16/default.nix
+@@ -85,7 +85,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -103,7 +103,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+-         libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
+index 2f60666536f3..9f4be2261b0c 100644
+--- a/pkgs/development/compilers/llvm/17/default.nix
++++ b/pkgs/development/compilers/llvm/17/default.nix
+@@ -80,7 +80,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -98,7 +98,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
+index 0a30288755e6..4d2b160a23ff 100644
+--- a/pkgs/development/compilers/llvm/18/default.nix
++++ b/pkgs/development/compilers/llvm/18/default.nix
+@@ -80,7 +80,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -98,7 +98,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index 56fae64d59d8..1a34130679db 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -85,7 +85,7 @@ in let
+     then tools.bintools
+     else bootBintools;
+ 
+-  in rec {
++  in {
+ 
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+@@ -103,7 +103,7 @@ in let
+         ../common/clang/add-nostdlibinc-flag.patch
+         (substituteAll {
+           src = ../common/clang/clang-at-least-16-LLVMgold-path.patch;
+-          libllvmLibdir = "${libllvm.lib}/lib";
++          libllvmLibdir = "${tools.libllvm.lib}/lib";
+         })
+       ];
+       inherit llvm_meta;

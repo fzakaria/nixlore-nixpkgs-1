@@ -1,89 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.levenshtein: 0.25.0 -> 0.25.1
-Date: Mon, 22 Apr 2024 08:44:58 +0000
-Message-ID: <305943.c2068833268@nixpkgs.nixlore.dev>
-In-Reply-To: <305943@nixpkgs.nixlore.dev>
-References: <305943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stirling-pdf: 0.22.8 -> 0.23.0
+Date: Mon, 22 Apr 2024 08:46:52 +0000
+Message-ID: <305954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305943#issuecomment-2068833268
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305954
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+Release logs: https://github.com/stirling-Tools/stirling-PDF/releases/tag/v0.23.0
 
-- python311Packages.pynitrokey
-- python311Packages.pynitrokey.dist
-- python312Packages.pynitrokey
-- python312Packages.pynitrokey.dist
+## Things done
 
-  6 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python311Packages.pdf2docx
-- python311Packages.pdf2docx.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
+---
 
-  55 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- adl
-- anime-downloader
-- anime-downloader.dist
-- apostrophe
-- atomic-operator
-- atomic-operator.dist
-- creds
-- creds.dist
-- ibus-engines.uniemoji
-- knowsmore
-- knowsmore.dist
-- ledger-autosync
-- ledger-autosync.dist
-- nitrokey-app2
-- nitrokey-app2.dist
-- osc-cli
-- osc-cli.dist
-- puddletag
-- puddletag.dist
-- pynitrokey
-- pynitrokey.dist
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.fire
-- python311Packages.fire.dist
-- python311Packages.fuzzywuzzy
-- python311Packages.fuzzywuzzy.dist
-- python311Packages.levenshtein
-- python311Packages.levenshtein.dist
-- python311Packages.nkdfu
-- python311Packages.nkdfu.dist
-- python311Packages.thefuzz
-- python311Packages.thefuzz.dist
-- trytond (python311Packages.trytond)
-- trytond.dist (python311Packages.trytond.dist)
-- python311Packages.videocr
-- python311Packages.videocr.dist
-- python312Packages.fire
-- python312Packages.fire.dist
-- python312Packages.fuzzywuzzy
-- python312Packages.fuzzywuzzy.dist
-- python312Packages.levenshtein
-- python312Packages.levenshtein.dist
-- python312Packages.nkdfu
-- python312Packages.nkdfu.dist
-- python312Packages.thefuzz
-- python312Packages.thefuzz.dist
-- python312Packages.trytond
-- python312Packages.trytond.dist
-- python312Packages.videocr
-- python312Packages.videocr.dist
-- sublime-music
-- sublime-music.dist
-- ulauncher
-- ulauncher.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/305954
+base-commit: be137fd0d047c1f7e36009c90d6e18c30972d475

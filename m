@@ -1,78 +1,53 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] cinnamon.cinnamon-common: Do not install online accounts module
-Date: Mon, 22 Apr 2024 18:34:26 +0000
-Message-ID: <306080.patch.7fbd6fefeafe@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gjs: disable introspection tests
+Date: Mon, 22 Apr 2024 18:34:27 +0000
+Message-ID: <306080.patch.fefffee2b13f@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/7fbd6fefeafeb8f7520f37188a6d4398bce09c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/fefffee2b13f18a4d2b9617a6df4587c1c647bc1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use GNOME Online Accounts GTK instead.
 ---
- .../cinnamon/cinnamon-common/default.nix      | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/gjs/default.nix           |  4 ++++
+ .../libraries/gjs/disable-introspection-test.patch   | 12 ++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/gjs/disable-introspection-test.patch
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 957739980746..114a75fc23d1 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -9,6 +9,7 @@
- , cjs
- , evolution-data-server
- , fetchFromGitHub
-+, fetchpatch
- , gdk-pixbuf
- , gettext
- , libgnomekbd
-@@ -83,6 +84,13 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./use-sane-install-dir.patch
-     ./libdir.patch
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index b09b64a43b52..604435cee510 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -47,6 +47,10 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+     # Allow installing installed tests to a separate output.
+     ./installed-tests-path.patch
 +
-+    # Switch to GNOME Online Accounts GTK
-+    (fetchpatch {
-+      url = "https://github.com/linuxmint/cinnamon/commit/d22f889c376734f0ca5d904885c2772e790fbadc.patch";
-+      includes = [ "files/usr/share/cinnamon/cinnamon-settings/cinnamon-settings.py" ];
-+      hash = "sha256-xutJqxtzk3/BUQGZY/tnBkRyAfZZY7AckaGC6b7Sfn8=";
-+    })
++    # Disable introspection test in installed tests
++    # (minijasmine:1317): GLib-GIO-WARNING **: 17:33:39.556: Error creating IO channel for /proc/self/mountinfo: No such file or directory (g-io-error-quark, 1)
++    ./disable-introspection-test.patch
    ];
  
-   buildInputs = [
-@@ -140,13 +148,6 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ];
- 
--  # Use locales from cinnamon-translations.
--  # FIXME: Upstream does not respect localedir option from Meson currently.
--  # https://github.com/linuxmint/cinnamon/pull/11244#issuecomment-1305855783
--  postInstall = ''
--    ln -s ${cinnamon-translations}/share/locale $out/share/locale
--  '';
--
-   postPatch = ''
-     find . -type f -exec sed -i \
-       -e s,/usr/share/cinnamon,$out/share/cinnamon,g \
-@@ -173,6 +174,18 @@ stdenv.mkDerivation rec {
-     patchShebangs src/data-to-c.pl
-   '';
- 
-+  postInstall = ''
-+    # Use locales from cinnamon-translations.
-+    ln -s ${cinnamon-translations}/share/locale $out/share/locale
-+
-+    # Do not install online accounts module, with a -Donlineaccounts=false c-c-c
-+    # this just shows an empty page.
-+    rm -f $out/share/cinnamon/cinnamon-settings/modules/cs_online_accounts.py
-+
-+    # g-o-a-gtk already provides its own desktop item.
-+    rm -f $out/share/applications/cinnamon-settings-online-accounts.desktop
-+  '';
-+
-   preFixup = ''
-     # https://github.com/NixOS/nixpkgs/issues/101881
-     gappsWrapperArgs+=(
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gjs/disable-introspection-test.patch b/pkgs/development/libraries/gjs/disable-introspection-test.patch
+new file mode 100644
+index 000000000000..1c438dd6b401
+--- /dev/null
++++ b/pkgs/development/libraries/gjs/disable-introspection-test.patch
+@@ -0,0 +1,12 @@
++diff --git a/installed-tests/js/meson.build b/installed-tests/js/meson.build
++index 07759690..43c87c59 100644
++--- a/installed-tests/js/meson.build
+++++ b/installed-tests/js/meson.build
++@@ -123,7 +123,6 @@ jasmine_tests = [
++     'GTypeClass',
++     'Importer',
++     'Importer2',
++-    'Introspection',
++     'Lang',
++     'LegacyByteArray',
++     'LegacyClass',

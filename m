@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "technobaboo" <technobaboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Mesa reword mass build
-Date: Mon, 22 Apr 2024 07:41:24 +0000
-Message-ID: <299572.closed.1713771684@nixpkgs.nixlore.dev>
-In-Reply-To: <299572@nixpkgs.nixlore.dev>
-References: <299572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wivrn: init at 0.15
+Date: Mon, 22 Apr 2024 13:19:47 +0000
+Message-ID: <299830.c2069402128@nixpkgs.nixlore.dev>
+In-Reply-To: <299830@nixpkgs.nixlore.dev>
+References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299572
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#issuecomment-2069402128
+X-GitHub-Login: technobaboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is there anything left to do before this can be merged? it's proven to work and all

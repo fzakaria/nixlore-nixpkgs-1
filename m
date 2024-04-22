@@ -1,51 +1,49 @@
-From: "jgoux" <jgoux@users.noreply.github.com>
+From: "Julien Goux" <hi@jgoux.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] infisical: set official infisical team as maintainers
-Date: Mon, 22 Apr 2024 07:05:52 +0000
-Message-ID: <305931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] infisical: remove jgoux from maintainers
+Date: Mon, 22 Apr 2024 07:05:53 +0000
+Message-ID: <305931.patch.a9054ee8f6a4@nixpkgs.nixlore.dev>
+In-Reply-To: <305931@nixpkgs.nixlore.dev>
+References: <305931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931/commits/a9054ee8f6a42dd672c3031c59394ece30e19a34
 X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@akhilmhdh from the Infisical team accepted to maintain the package officially.
-
-I'm removing myself and the other maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix              | 6 ------
+ pkgs/development/tools/infisical/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305931
-base-commit: 5eade37305c7bab9a35c578c4798af454e9eacee
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index faa621e90559..a54d1c54a198 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9385,12 +9385,6 @@
+     githubId = 6445082;
+     name = "Joseph Lukasik";
+   };
+-  jgoux = {
+-    email = "hi@jgoux.dev";
+-    github = "jgoux";
+-    githubId = 1443499;
+-    name = "Julien Goux";
+-  };
+   jhh = {
+     email = "jeff@j3ff.io";
+     github = "jhh";
+diff --git a/pkgs/development/tools/infisical/default.nix b/pkgs/development/tools/infisical/default.nix
+index 849144616f92..cf7efdca7849 100644
+--- a/pkgs/development/tools/infisical/default.nix
++++ b/pkgs/development/tools/infisical/default.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation {
+     changelog = "https://github.com/infisical/infisical/releases/tag/infisical-cli%2Fv${version}";
+     license = licenses.mit;
+     mainProgram = "infisical";
+-    maintainers = [ maintainers.ivanmoreau maintainers.jgoux ];
++    maintainers = [ maintainers.ivanmoreau ];
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"

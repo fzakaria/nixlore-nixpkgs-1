@@ -1,16 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [staging-next] gst_all_1.*,python3Packages.gst-python: follow-up for 1.22.9 -> 1.24.2 bump
-Date: Mon, 22 Apr 2024 19:21:19 +0000
-Message-ID: <306016.c2070736292@nixpkgs.nixlore.dev>
-In-Reply-To: <306016@nixpkgs.nixlore.dev>
-References: <306016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spamassassin: 4.0.0 -> 4.0.1
+Date: Mon, 22 Apr 2024 19:21:25 +0000
+Message-ID: <305800.merged.1713813685@nixpkgs.nixlore.dev>
+In-Reply-To: <305800@nixpkgs.nixlore.dev>
+References: <305800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306016#issuecomment-2070736292
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305800
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-(requesting since eval failed due to unrelated reasons on staging earlier)
+Merged into master as 07f3a13157c65b871e701ecf1eefaa00cb34187a.

@@ -1,51 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.pick: 2.2.0 -> 2.3.0
-Date: Mon, 22 Apr 2024 20:59:41 +0000
-Message-ID: <306106@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.zha: 0.0.5 -> 0.0.8
+Date: Mon, 22 Apr 2024 20:59:42 +0000
+Message-ID: <306105.patch.b34f1264706e@nixpkgs.nixlore.dev>
+In-Reply-To: <306105@nixpkgs.nixlore.dev>
+References: <306105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306106
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306105/commits/b34f1264706e1449e836de4b2a9d6bb8b76a90a2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wong2/pick/compare/refs/tags/v2.2.0...v2.3.0
-
-Changelog: https://github.com/wong2/pick/releases/tag/v2.3.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.8
 ---
+ pkgs/development/python-modules/zha/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306106
-base-commit: 2a7a80ac27f403e10c1bdbd7cab3a1653a33816b
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 6e749edb9f25..d6d23f46611a 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -26,7 +26,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "0.0.5";
++  version = "0.0.8";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-47dlWMzY1vPmHIDCy8a0xzk2G+OPq6vEK5OpP1c8vw4=";
++    hash = "sha256-xOaqwgL8NqB3pHNa6U/wextntI5aMivHLaIhSRqvgRU=";
+   };
+ 
+   postPatch = ''
+@@ -49,8 +49,6 @@ buildPythonPackage rec {
+     "zha-quirks"
+   ];
+ 
+-
+-
+   nativeBuildInputs = [
+     pythonRelaxDepsHook
+   ];
+@@ -94,6 +92,7 @@ buildPythonPackage rec {
+     "test_check_available_unsuccessful"
+     "test_device_counter_sensors"
+     "test_device_tracker"
++    "test_device_unavailable_skips_entity_polling"
+     "test_elec_measurement_sensor_polling"
+     "test_electrical_measurement_init"
+     "test_group_member_assume_state"

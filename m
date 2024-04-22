@@ -1,39 +1,19 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trurl: 0.10 -> 0.12
-Date: Mon, 22 Apr 2024 19:59:01 +0000
-Message-ID: <306094.patch.824e196d796d@nixpkgs.nixlore.dev>
-In-Reply-To: <306094@nixpkgs.nixlore.dev>
-References: <306094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-semver-checks: 0.30.0 -> 0.31.0
+Date: Mon, 22 Apr 2024 20:04:48 +0000
+Message-ID: <306089.c2070858886@nixpkgs.nixlore.dev>
+In-Reply-To: <306089@nixpkgs.nixlore.dev>
+References: <306089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306094/commits/824e196d796d2371d159acc9a9f906e8866923bd
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306089#issuecomment-2070858886
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- pkgs/tools/networking/trurl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 306089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
-index 3f5b4caff91a..68dbe001d513 100644
---- a/pkgs/tools/networking/trurl/default.nix
-+++ b/pkgs/tools/networking/trurl/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trurl";
--  version = "0.10";
-+  version = "0.12";
- 
-   src = fetchFromGitHub {
-     owner = "curl";
-     repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-/eivtsxNzW6IlX08Zfnj06C1kdaaRs4yvqLlbBuo8ec=";
-+    hash = "sha256-r+z+7aE/frr1qWaBXyyO2L+aNa8CnhRqLg/jwwamIPg=";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+  1 package built:
+
+- cargo-semver-checks

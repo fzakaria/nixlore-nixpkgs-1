@@ -1,12 +1,12 @@
 From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdm: fix shell completions
-Date: Mon, 22 Apr 2024 21:11:55 +0000
-Message-ID: <303871.rc1575364007@nixpkgs.nixlore.dev>
+Date: Mon, 22 Apr 2024 21:20:09 +0000
+Message-ID: <303871.rc1575371074@nixpkgs.nixlore.dev>
 In-Reply-To: <303871.rc1574718891@nixpkgs.nixlore.dev>
 References: <303871@nixpkgs.nixlore.dev> <303871.rc1574718891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303871#discussion_r1575364007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303871#discussion_r1575371074
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,14 @@ Content-Transfer-Encoding: 8bit
 > +    # touches the network (pypi.org)
 > +    "test_build_with_no_isolation"
 
-It seems something fixed it, it has been building for the past couple days only
+Actually I still have it failing if I build it locally 😕
 
-https://github.com/NixOS/nixpkgs/assets/32458727/e8cb849c-6662-4ac6-8016-938aab801450
-
-Going to remove this change
+```
+pdm> =========================== short test summary info ============================
+pdm> SKIPPED [1] tests/test_utils.py:180: Windows test
+pdm> FAILED tests/cli/test_build.py::test_build_with_no_isolation[False] - AssertionError: assert 1 == 0
+pdm>  +  where 1 = RunResult(exit_code=1, stdout='Building sdist...\n', stderr='See /private/tmp/nix-build-pdm-2.13.2.drv-0/pytest-of-_ni...\nModuleNotFoundError: No module named \'first\'\nWARNING: Add \'-v\' to see the detailed traceback\n', exception=Non
+e).exit_code
+pdm>  +  and   0 = int(False)
+pdm> ============ 1 failed, 840 passed, 1 skipped, 10 warnings in 41.09s ============
+```

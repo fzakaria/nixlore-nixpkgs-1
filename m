@@ -1,41 +1,37 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_067/100]_gnome.evince:_45.0_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:03 +0000
-Message-ID: <306080.patch.06109fe76711@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_068/100]_gnome.gnome-characters:_45.0_=E2=86=92_46.0?=
+Date: Mon, 22 Apr 2024 18:34:04 +0000
+Message-ID: <306080.patch.38aabcc9593d@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/06109fe767119fcf5026633035f816b45ada8871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/38aabcc9593d23fd58bbf111578ad2533fe1f1b2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evince/-/compare/45.0...46.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+https://gitlab.gnome.org/GNOME/gnome-characters/-/compare/45.0...46.0
 ---
- pkgs/desktops/gnome/core/evince/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-characters/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
-index f02f2e323e25..01f2d9d49062 100644
---- a/pkgs/desktops/gnome/core/evince/default.nix
-+++ b/pkgs/desktops/gnome/core/evince/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-characters/default.nix b/pkgs/desktops/gnome/apps/gnome-characters/default.nix
+index 570bdccafd82..ebb28da3cfd0 100644
+--- a/pkgs/desktops/gnome/apps/gnome-characters/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-characters/default.nix
+@@ -21,11 +21,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evince";
+   pname = "gnome-characters";
 -  version = "45.0";
 +  version = "46.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/evince/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0YZH1Cdcvd8NMoF7HQTjBzQqhb6RTsTa0tgIKq+KpKg=";
-+    hash = "sha256-r/avaTksBJVr+tl23sXRWDtB1aM06TeZX3w8oHQN4iE=";
+     url = "mirror://gnome/sources/gnome-characters/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "P9VPzBTSkbd//xLe7/8A2jg+CmQAr1B9FgX7y0m4x0E=";
++    hash = "sha256-pOjixRC/SCBLmZSk581TeEQkbnTIqYb52+BOIj9dgnw=";
    };
  
-   depsBuildBuild = [
+   nativeBuildInputs = [

@@ -1,39 +1,69 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_gtranslator:_45.3_=E2=86=92_46.0?=
-Date: Mon, 22 Apr 2024 18:34:13 +0000
-Message-ID: <306080.patch.98eb4410d2dc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_gnome.file-roller:_43.1_=E2=86=92_44?=
+Date: Mon, 22 Apr 2024 18:34:14 +0000
+Message-ID: <306080.patch.dc4e9efcd8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <306080@nixpkgs.nixlore.dev>
 References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/98eb4410d2dce68dca0d1900981dad9a516966f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080/commits/dc4e9efcd8b4c27e6f691d27e450c925956e6bee
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtranslator/-/compare/45.3...46.0
+https://gitlab.gnome.org/GNOME/file-roller/-/compare/43.1...44
+
+now using gtk4/libadwaita
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/tools/text/gtranslator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/apps/file-roller/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/gtranslator/default.nix b/pkgs/tools/text/gtranslator/default.nix
-index 8795ff33806a..e89972c4b52f 100644
---- a/pkgs/tools/text/gtranslator/default.nix
-+++ b/pkgs/tools/text/gtranslator/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index 650a2a2d2b0c..144939657b88 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -15,21 +15,22 @@
+ , cpio
+ , glib
+ , gnome
+-, gtk3
++, gtk4
++, libadwaita
+ , libhandy
+ , json-glib
+ , libarchive
+-, libportal-gtk3
++, libportal-gtk4
+ , nautilus
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gtranslator";
--  version = "45.3";
-+  version = "46.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "file-roller";
+-  version = "43.1";
++  version = "44";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "MBAgTfXHpa4Cf1owsVRNaXfUF/Dku53il/CtGoAzGHM=";
-+    hash = "sha256-CjC/D9gtiPmiBmWei19Z6qk/uA9nUwu/lGHFv2ocC+s=";
+     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
+-    sha256 = "hJlAI5lyk76zRdl5Pbj18Lu0H6oVXG/7SDKPIDlXrQg=";
++    hash = "sha256-WxwOai5951OSvUJFUMHlZD3Rz2wzP7HtanZBmilQeqQ=";
    };
  
    nativeBuildInputs = [
+@@ -48,11 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     cpio
+     glib
+-    gtk3
++    gtk4
++    libadwaita
+     libhandy
+     json-glib
+     libarchive
+-    libportal-gtk3
++    libportal-gtk4
+     nautilus
+   ];
+ 

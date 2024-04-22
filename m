@@ -1,170 +1,75 @@
-From: "Teo Camarasu" <teofilcamarasu@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-modules/generic-builder.nix: Allow running Haskell tests as passthru.tests
-Date: Mon, 22 Apr 2024 09:01:28 +0000
-Message-ID: <305958.patch.074ab499fa30@nixpkgs.nixlore.dev>
-In-Reply-To: <305958@nixpkgs.nixlore.dev>
-References: <305958@nixpkgs.nixlore.dev>
+Subject: skanpage: failing to start on sway
+Date: Mon, 22 Apr 2024 09:07:25 +0000
+Message-ID: <305959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305958/commits/074ab499fa309c92b3e6b4e674bf450c149b2268
-X-GitHub-Login: TeofilC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305959
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We add an `enableSeperateTestOutput` option to the Haskell builder.
-When enabled, we install the test suites into a `tests` output and
-create a passthru tests.checks deriviation that will run the test suites.
+### Describe the bug
+The kde package skanpage (both kde package and qt5 versions) fail to start if kde is not fully installed. The KDE package fails to find a wayland platform plugin (hinting at missing qt wrapping), while the qt5 version complains about missing kirigami before doing absolutely nothing but not terminating or opening a gui either.
 
-We take the list of test suites from `testTargets` if it is defined, and
-probe Cabal for all the test suites otherwise.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. don't be on kde (i am on a relatively minimalistic sway, using vulkan renderer)
+2. add skanpage to the packages (either kde or qt5 versions; not specifying will default to qt5 version)
+3. launch skanpage from cli to get log
+4. crash
+
+### Expected behavior
+Skanpage should start as usual.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+kdePackages.skanpage log:
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: xcb, linuxfb, minimalegl, eglfs, offscreen, minimal, vnc, vkkhrdisplay.
+
+
+Aborted (core dumped)
+```
+libsForQt5.skanpage log:
+```
+QQmlApplicationEngine failed to load component
+qrc:/qml/MainWindow.qml:389:9: Type Kirigami.AboutItem unavailable
+file:///nix/store/mi0xg41b2rwxcqv87x8v7zhvycd8axkf-kirigami2-5.115.0/lib/qt-5.15.12/qml/org/kde/kirigami.2/AboutItem.qml:200:17: Type UrlButton unavailable
+file:///nix/store/mi0xg41b2rwxcqv87x8v7zhvycd8axkf-kirigami2-5.115.0/lib/qt-5.15.12/qml/org/kde/kirigami.2/UrlButton.qml:9:1: invalid version plugin, expected <major>.<minor>
+^C
+```
+If more information about my specific setup is required, https://git.grimmauld.de/Grimmauld/grimm-nixos-laptop/src/commit/984fe942d35b99e8e75df74a1563ffc56e5e503f might help, but i am happy to answer any questions that help resolving this.
+
+### Notify maintainers
+
+@K900 pinging you here, you were the one to init skanpage on kdePackages, it hasn't seen any non-trivial traffic since. The Qt5 skanpage does not have maintainers.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.6-zen1, NixOS, 24.05 (Uakari), 24.05.20240419.5c24cf2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.2`
+ - channels(root): `"nixos"`
+ - channels(grimmauld): `""`
+ - nixpkgs: `/nix/store/v4pcs3nzx54m5bmxd39win0rgl2d2hbx-source`
+```
 ---
- .../haskell-modules/configuration-nix.nix     |  2 +
- .../haskell-modules/generic-builder.nix       | 64 ++++++++++++++++++-
- .../haskell-modules/lib/compose.nix           |  4 ++
- .../haskell-modules/lib/default.nix           |  1 +
- 4 files changed, 69 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index f88ad83dd957..a871fc2bf0b2 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -2294,6 +2294,8 @@ builtins.intersectAttrs super {
- 
-   # Workaround for flaky test: https://github.com/basvandijk/threads/issues/10
-   threads = appendPatch ./patches/threads-flaky-test.patch super.threads;
-+
-+  PSQueue = enableSeparateTestOutput (overrideCabal (drv: {doCheck = true;}) super.PSQueue);
- }
- 
- // lib.optionalAttrs pkgs.config.allowAliases (
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 4d12e580a9c5..e13745a62b0f 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -210,6 +210,10 @@ in
-   enableSeparateDataOutput ? false,
-   enableSeparateDocOutput ? doHaddock,
-   enableSeparateIntermediatesOutput ? false,
-+  # When enabled test suites are not run in the main deriviation.
-+  # Instead they are built, installed in the 'tests' output, and
-+  # a passthru.test derivation is created for test suites.
-+  enableSeparateTestOutput ? false,
-   # Don't fail at configure time if there are multiple versions of the
-   # same package in the (recursive) dependencies of the package being
-   # built. Will delay failures, if any, to compile time.
-@@ -647,7 +651,8 @@ lib.fix (
-       ++ (optional enableSeparateDataOutput "data")
-       ++ (optional enableSeparateDocOutput "doc")
-       ++ (optional enableSeparateBinOutput "bin")
--      ++ (optional enableSeparateIntermediatesOutput "intermediates");
-+      ++ (optional enableSeparateIntermediatesOutput "intermediates")
-+      ++ (optional enableSeparateTestOutput "test");
- 
-       setOutputFlags = false;
- 
-@@ -857,7 +862,7 @@ lib.fix (
-       # - If it is empty, it'll be unset during test suite execution.
-       # - Otherwise GHC_PACKAGE_PATH will have the package db used for configuring
-       #   plus GHC's core packages.
--      checkPhase = ''
-+      ${if enableSeparateTestOutput then null else "checkPhase"} = ''
-         runHook preCheck
-         checkFlagsArray+=(
-           "--show-details=streaming"
-@@ -934,6 +939,26 @@ lib.fix (
-           mkdir -p $doc
-         ''}
-         ${optionalString enableSeparateDataOutput "mkdir -p $data"}
-+        ${optionalString enableSeparateTestOutput (
-+          # if no testTargets are specified but this flag is enabled, then we should query Cabal for the list of all test suites and install them
-+          if testTargets == [ ] || testTargets == [ "" ] then
-+            ''
-+              mkdir -p $test/bin
-+              # TODO: fix this. This only works with some random versions of Cabal
-+              tests="$(${setupCommand} test $buildFlags -v0 --test-wrapper=echo)"
-+              for t in $tests; do
-+                install $t "$test"/bin/
-+              done
-+            ''
-+          # otherwise just install the test suites specified by testTargets
-+          else
-+            ''
-+              mkdir -p $test/bin
-+              for t in ${testTargetsString}; do
-+                install dist/build/$t/$t $test/bin/
-+              done
-+            ''
-+        )}
- 
-         runHook postInstall
-       '';
-@@ -1002,6 +1027,41 @@ lib.fix (
-             benchmarkToolDepends
-             ;
-         };
-+        tests =
-+          passthru.tests or { }
-+          // lib.optionalAttrs enableSeparateTestOutput {
-+            checks = (
-+              stdenv.mkDerivation {
-+                name = "${pname}-check";
-+                inherit
-+                  src
-+                  preCheck
-+                  postCheck
-+                  patches
-+                  ;
-+                inherit (drv) meta LANG buildInputs;
-+                phases = [
-+                  "unpackPhase"
-+                  "patchPhase"
-+                  "checkPhase"
-+                  "installPhase"
-+                ];
-+                checkPhase = ''
-+                  runHook preCheck
-+                  for t in ${drv.test}/bin/*; do
-+                   $t $checkFlags ${lib.concatStringsSep " " testFlags} 2> >(tee $(basename $t)-stderr) | tee $(basename $t)-stdout
-+                  done
-+                  runHook postCheck
-+                '';
-+                installPhase = ''
-+                  mkdir $out
-+                  cp *-stderr $out/
-+                  cp *-stdout $out/
-+                '';
-+              }
-+              // lib.optionalAttrs (drv ? LOCALE_ARCHIVE) { inherit (drv) LOCALE_ARCHIVE; }
-+            );
-+          };
- 
-         # Attributes for the old definition of `shellFor`. Should be removed but
-         # this predates the warning at the top of `getCabalDeps`.
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index 372a9417906a..75a85d493529 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -337,6 +337,10 @@ rec {
-     enableSeparateBinOutput = true;
-   });
- 
-+  enableSeparateTestOutput = overrideCabal (drv: {
-+    enableSeparateTestOutput = true;
-+  });
-+
-   appendPatch = x: appendPatches [ x ];
-   appendPatches =
-     xs:
-diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
-index 665d8429631d..8948cb1cb7ce 100644
---- a/pkgs/development/haskell-modules/lib/default.nix
-+++ b/pkgs/development/haskell-modules/lib/default.nix
-@@ -214,6 +214,7 @@ rec {
-   disableStaticLibraries = compose.disableStaticLibraries;
- 
-   enableSeparateBinOutput = compose.enableSeparateBinOutput;
-+  enableSeparateTestOutput = compose.enableSeparateTestOutput;
- 
-   appendPatch = drv: x: compose.appendPatch x drv;
-   appendPatches = drv: xs: compose.appendPatches xs drv;
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/305959

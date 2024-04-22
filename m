@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: use stripJavaArchivesHook in trivial cases
-Date: Sun, 21 Apr 2024 20:46:49 +0000
-Message-ID: <297566.r2013515103@nixpkgs.nixlore.dev>
-In-Reply-To: <297566@nixpkgs.nixlore.dev>
-References: <297566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fishPlugin.fish-git-abbr: init at 0.2.1-unstable-2023-06-19
+Date: Mon, 22 Apr 2024 05:39:41 +0000
+Message-ID: <297873.c2068530910@nixpkgs.nixlore.dev>
+In-Reply-To: <297873@nixpkgs.nixlore.dev>
+References: <297873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566#pullrequestreview-2013515103
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873#issuecomment-2068530910
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3821

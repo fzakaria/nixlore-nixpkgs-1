@@ -1,32 +1,15 @@
-From: "drnfc" <drnfc@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3packages.basedpyright
-Date: Mon, 22 Apr 2024 23:38:30 +0000
-Message-ID: <306129@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: procmail aarch64 cross build failure.
+Date: Mon, 22 Apr 2024 23:42:53 +0000
+Message-ID: <306096.c2071131049@nixpkgs.nixlore.dev>
+In-Reply-To: <306096@nixpkgs.nixlore.dev>
+References: <306096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306129
-X-GitHub-Login: drnfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306096#issuecomment-2071131049
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Basedpyright is a fork of [pyright](https://github.com/microsoft/pyright) with various type checking improvements, improved vscode support and pylance features built into the language server.
-
-**Metadata**
-
-* homepage URL: https://detachhead.github.io/basedpyright/#/
-* source URL: https://github.com/detachhead/basedpyright
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306129
+@danielbarter this is working for me on bd7bcaddfb5538cf67c75793d97a0dacc6a1d35b — are you still seeing this issue on latest master?

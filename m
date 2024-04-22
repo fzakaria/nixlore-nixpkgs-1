@@ -1,54 +1,70 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mathemagix: init at 11126
-Date: Mon, 22 Apr 2024 08:38:23 +0000
-Message-ID: <305952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mathemagix: init at 11126
+Date: Mon, 22 Apr 2024 08:38:24 +0000
+Message-ID: <305952.patch.63ca0c72717e@nixpkgs.nixlore.dev>
+In-Reply-To: <305952@nixpkgs.nixlore.dev>
+References: <305952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305952/commits/63ca0c72717e58c0fb787f7ce6091e5d83154b97
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO:
-
-- [x] ~~Currently broken because it tries to write in the user directory at the end of compilation... investigation ongoing.~~ Fixed
-- [x] Add supported platforms (linux only)
-- [x] Fix https://discourse.nixos.org/t/building-mathemagix/43846/4
-- [ ] Licencing (I wrote the author on the 22 April in the morning... no news so far)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/mathemagix/package.nix | 45 ++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mathemagix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/305952
-base-commit: 402425418271a56fc0f8d474507de6d2e2607f62
+diff --git a/pkgs/by-name/ma/mathemagix/package.nix b/pkgs/by-name/ma/mathemagix/package.nix
+new file mode 100644
+index 000000000000..5735bf8d0d64
+--- /dev/null
++++ b/pkgs/by-name/ma/mathemagix/package.nix
+@@ -0,0 +1,45 @@
++{
++  stdenv,
++  lib,
++  fetchsvn,
++  readline,
++  ncurses,
++  bison,
++  libtool,
++  gmp,
++  mpfr,
++}:
++
++stdenv.mkDerivation {
++  pname = "mathemagix";
++  version = "11126";
++
++  src = fetchsvn {
++    url = "https://subversion.renater.fr/anonscm/svn/mmx/";
++    rev = 11126;
++    hash = "sha256-AFnYd5oFg/wgaHPjfZmqXNljEpoFW4h6f3UG+KZauEs=";
++  };
++
++  nativeBuildInputs = [
++    readline
++    ncurses
++    bison
++    libtool
++    gmp
++    mpfr
++  ];
++
++  preConfigure = ''
++    export HOME="$PWD"
++  '';
++
++  configureFlags = [ "--prefix=${placeholder "out"}" ];
++
++  meta = {
++    description = "Mathemagix is a free computer algebra and analysis system. It consists of a high level language with a compiler and a series of mathematical libraries, some of which are written in C++.";
++    homepage = "http://www.mathemagix.org/";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ drupol ];
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulldown-cmark: 0.10.2 -> 0.10.3
-Date: Tue, 23 Apr 2024 13:46:33 +0000
-Message-ID: <306290.patch.346735c7ea5c@nixpkgs.nixlore.dev>
-In-Reply-To: <306290@nixpkgs.nixlore.dev>
-References: <306290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: fix PublishAOT failing on .NET7 and above
+Date: Tue, 23 Apr 2024 13:48:43 +0000
+Message-ID: <306161.c2072371052@nixpkgs.nixlore.dev>
+In-Reply-To: <306161@nixpkgs.nixlore.dev>
+References: <306161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306290/commits/346735c7ea5ce4cbdfb846fda044ac5a6993dae0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306161#issuecomment-2072371052
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/pulldown-cmark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In patch-nupkgs we do `--add-rpath` instead of `--set-rpath`.  I wonder if we should do the same here?
 
-diff --git a/pkgs/tools/typesetting/pulldown-cmark/default.nix b/pkgs/tools/typesetting/pulldown-cmark/default.nix
-index b63cc05cd2af..b77c5984a7a7 100644
---- a/pkgs/tools/typesetting/pulldown-cmark/default.nix
-+++ b/pkgs/tools/typesetting/pulldown-cmark/default.nix
-@@ -5,14 +5,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pulldown-cmark";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-jRQ2BnaElhciyBPQiHw680uFC6FXs+rP8rJGWH5ZbCc=";
-+    hash = "sha256-lJTMMXjuam872p+3+uesODd3s3/IJFg476AssikhI48=";
-   };
- 
--  cargoHash = "sha256-UsdssFfy7cTM0wrfLDLrzbKudB5vqFINInJAteH5OTk=";
-+  cargoHash = "sha256-P0Wem+iEnjq+iyJYw0QqwFQ7UuG/BMKEUernykjg44o=";
- 
-   meta = {
-     description = "A pull parser for CommonMark written in Rust";
+https://github.com/NixOS/nixpkgs/blob/6d7edef8d2def6997ea8f2ec03f3b0d8223531b4/pkgs/development/compilers/dotnet/patch-nupkgs.nix#L66
+
+I do plan on unifying all this package patching stuff at some point.
+
+Also I'm currently working on a minimal AOT test:
+
+https://github.com/corngood/nixpkgs/commit/dotnet-tests

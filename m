@@ -1,42 +1,55 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: use rpath instead of LD_LIBRARY_PATH
-Date: Tue, 23 Apr 2024 19:50:07 +0000
-Message-ID: <306364.patch.b3dff3993727@nixpkgs.nixlore.dev>
-In-Reply-To: <306364@nixpkgs.nixlore.dev>
-References: <306364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fretboard: 5.4 -> 6.1
+Date: Tue, 23 Apr 2024 19:56:39 +0000
+Message-ID: <306365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306364/commits/b3dff39937275c744118b979141b6953391b64a2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306365
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for runtime dependencies
+## Description of changes
 
-(cherry picked from commit 785ff0841c3d6ba705834101974b97b28988dc87)
+https://github.com/bragefuglseth/fretboard/releases/tag/v6.0
+https://github.com/bragefuglseth/fretboard/releases/tag/v6.1
+https://github.com/bragefuglseth/fretboard/compare/v5.4...v6.1
+
+Updates to libadwaita v1.5 and adds translations.
+
+In the nix file, I have switched to the `finalAttrs` pattern, updated the homepage link and sorted the meta fields.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/instant-messengers/signal-desktop/generic.nix   | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index b29d4d3c9c64..c1ca934437a7 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -120,6 +120,8 @@ in stdenv.mkDerivation rec {
-     libappindicator-gtk3
-     libnotify
-     libdbusmenu
-+    pipewire
-+    stdenv.cc.cc
-     xdg-utils
-     wayland
-   ];
-@@ -158,7 +160,6 @@ in stdenv.mkDerivation rec {
- 
-   preFixup = ''
-     gappsWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc pipewire ] }"
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-     )
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306365
+base-commit: e50548dc95ae9bbd78ff92b98b7f4634fbc5d85c

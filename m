@@ -1,19 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vfkit
-Date: Tue, 23 Apr 2024 14:05:07 +0000
-Message-ID: <306179.c2072408590@nixpkgs.nixlore.dev>
-In-Reply-To: <306179@nixpkgs.nixlore.dev>
-References: <306179@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python-gpt4all
+Date: Tue, 23 Apr 2024 14:09:14 +0000
+Message-ID: <306217.c2072417759@nixpkgs.nixlore.dev>
+In-Reply-To: <306217@nixpkgs.nixlore.dev>
+References: <306217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306179#issuecomment-2072408590
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306217#issuecomment-2072417759
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is (apparently) required by Podman 5.0.x and Darwin. See: #305868
- 
-> I can confirm this is required
+CC @polygon @drupol as they both maintain gpt4all.
 
-The reason I said "apparently" was because although I had observed that I needed to install `vfkit` to get Podman to work, I wasn't 100% sure there wasn't an alternative configuration.
+No idea at all how gpt4all works but for the beginning, I guess this would have to be patched out and pointed at ${pkgs.gpt4all} https://github.com/nomic-ai/gpt4all/blob/main/gpt4all-bindings/python/setup.py#L9-L16

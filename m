@@ -1,15 +1,15 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig_0_11
-Date: Mon, 22 Apr 2024 18:28:41 +0000
-Message-ID: <299091.c2070557607@nixpkgs.nixlore.dev>
-In-Reply-To: <299091@nixpkgs.nixlore.dev>
-References: <299091@nixpkgs.nixlore.dev>
+Subject: Re: kcmutils: add option to remove dependency on `qtspeech` and other accessiblity packages
+Date: Tue, 23 Apr 2024 20:45:28 +0000
+Message-ID: <299101.closed.1713905128@nixpkgs.nixlore.dev>
+In-Reply-To: <299101@nixpkgs.nixlore.dev>
+References: <299101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299091#issuecomment-2070557607
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299101
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, it seems 0.12 builds successfully and reproducibly now, apparently there was an upstream fix for this. I opened a PR.
+Closed.

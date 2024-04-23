@@ -1,35 +1,87 @@
 From: "Tommimon" <37435103+Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mantainers: add Tommimon
-Date: Tue, 23 Apr 2024 08:29:53 +0000
-Message-ID: <306216.patch.cb2b1427ef4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mcontrolcenter: init at 0.4.1 Co-authored-by: Nadim Kobeissi <nadim@symbolic.software>
+Date: Tue, 23 Apr 2024 08:29:54 +0000
+Message-ID: <306216.patch.cf77d47c8327@nixpkgs.nixlore.dev>
 In-Reply-To: <306216@nixpkgs.nixlore.dev>
 References: <306216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216/commits/cb2b1427ef4df2514f38d18a2a6ad992aecacc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216/commits/cf77d47c83270103be226a7175a2bcd2508be10d
 X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/mc/mcontrolcenter/package.nix | 62 ++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcontrolcenter/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ff48ec64b1ed..bb2879f18940 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20484,6 +20484,12 @@
-     email = "tomaszierl@outlook.com";
-     name = "Tomkoid";
-   };
-+  Tommimon = {
-+    name = "Tommaso Montanari";
-+    email = "sefymw7q8@mozmail.com";
-+    github = "Tommimon";
-+    githubId = 37435103;
+diff --git a/pkgs/by-name/mc/mcontrolcenter/package.nix b/pkgs/by-name/mc/mcontrolcenter/package.nix
+new file mode 100644
+index 000000000000..1b128387f2b6
+--- /dev/null
++++ b/pkgs/by-name/mc/mcontrolcenter/package.nix
+@@ -0,0 +1,62 @@
++{ lib, stdenv, libsForQt5, makeDesktopItem, copyDesktopItems, fetchFromGitHub, cmake, kmod }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mcontrolcenter";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "dmitry-s93";
++    repo = "MControlCenter";
++    rev = finalAttrs.version;
++    hash = "sha256-SV78OVRGzy2zFLT3xqeUtbjlh81Z97PVao18P3h/8dI=";
 +  };
-   tomodachi94 = {
-     email = "tomodachi94+nixpkgs@protonmail.com";
-     matrix = "@tomodachi94:matrix.org";
++
++  postPatch = ''
++    substituteInPlace src/helper/helper.cpp \
++      --replace-fail "/usr/sbin/modprobe" "${kmod}/bin/modprobe"
++    substituteInPlace src/helper/mcontrolcenter.helper.service \
++      --replace-fail "/usr" "$out"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "MControlCenter";
++      exec = "mcontrolcenter";
++      icon = "mcontrolcenter";
++      comment = finalAttrs.meta.description;
++      desktopName = "MControlCenter";
++      categories = [ "System" ];
++    })
++  ];
++
++  nativeBuildInputs = [
++    libsForQt5.wrapQtAppsHook
++    libsForQt5.qttools
++    copyDesktopItems
++    cmake
++  ];
++
++  buildInputs = [
++    libsForQt5.qtbase
++    kmod
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 mcontrolcenter $out/bin/mcontrolcenter
++    install -Dm755 helper/mcontrolcenter-helper $out/libexec/mcontrolcenter-helper
++    install -Dm644 ../resources/mcontrolcenter.svg $out/share/icons/hicolor/scalable/apps/mcontrolcenter.svg
++    install -Dm644 ../src/helper/mcontrolcenter-helper.conf $out/share/dbus-1/system.d/mcontrolcenter-helper.conf
++    install -Dm644 ../src/helper/mcontrolcenter.helper.service $out/share/dbus-1/system-services/mcontrolcenter.helper.service
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/dmitry-s93/MControlCenter";
++    description = "Tool to change the settings of MSI laptops running Linux";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.Tommimon ];
++    mainProgram = "mcontrolcenter";
++  };
++})

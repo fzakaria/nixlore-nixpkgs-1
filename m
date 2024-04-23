@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libirecovery: 1.1.0 -> 1.2.0
-Date: Tue, 23 Apr 2024 04:43:36 +0000
-Message-ID: <306180.patch.982730bfc2a7@nixpkgs.nixlore.dev>
-In-Reply-To: <306180@nixpkgs.nixlore.dev>
-References: <306180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] spamassassin: 4.0.0 -> 4.0.1
+Date: Tue, 23 Apr 2024 05:04:09 +0000
+Message-ID: <306181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306180/commits/982730bfc2a7ccf0ff37de554e55c15b431d24f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306181
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libirecovery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #305800.
 
-diff --git a/pkgs/development/libraries/libirecovery/default.nix b/pkgs/development/libraries/libirecovery/default.nix
-index c2a8e16e1d48..45a4a2b93acf 100644
---- a/pkgs/development/libraries/libirecovery/default.nix
-+++ b/pkgs/development/libraries/libirecovery/default.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libirecovery";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "libimobiledevice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-84xwSOLwPU2Py6X2r6FYESxdc1EuuD6xHEXTUUEdvTE=";
-+    hash = "sha256-3C66oNjIZA6Byf1Y2cVQUSLz6Css1y4xFZuQmo7QxMo=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306181
+base-commit: b500489fd3cf653eafc075f9362423ad5cdd8676

@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
-Date: Tue, 23 Apr 2024 09:28:51 +0000
-Message-ID: <302013.merged.1713864531@nixpkgs.nixlore.dev>
-In-Reply-To: <302013@nixpkgs.nixlore.dev>
-References: <302013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: enabled wayland support
+Date: Tue, 23 Apr 2024 12:01:45 +0000
+Message-ID: <301944.merged.1713873705@nixpkgs.nixlore.dev>
+In-Reply-To: <301944@nixpkgs.nixlore.dev>
+References: <301944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301944
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58121a5117c984a27102c2f1ddd23ad5b4d4742.
+Merged into master as 65f3d712db1cb7227759c606c72f59c519c22413.

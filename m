@@ -1,15 +1,15 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: fix version format
-Date: Tue, 23 Apr 2024 16:04:46 +0000
-Message-ID: <306317.c2072825014@nixpkgs.nixlore.dev>
-In-Reply-To: <306317@nixpkgs.nixlore.dev>
-References: <306317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: Use cmakeFlagsArray instead of cmakeFlags
+Date: Tue, 23 Apr 2024 16:09:18 +0000
+Message-ID: <306296.c2072834573@nixpkgs.nixlore.dev>
+In-Reply-To: <306296@nixpkgs.nixlore.dev>
+References: <306296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306317#issuecomment-2072825014
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306296#issuecomment-2072834573
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why, but I can't add @aaronjheng as a reviewer to this PR...
+thanks for this. It most likely broke when enabling __structuredAttrs. Would you mind adding a test in pkgs/applications/editors/neovim/tests/default.nix to check that it can work with PUC lua ?

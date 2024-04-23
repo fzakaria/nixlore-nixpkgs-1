@@ -1,35 +1,17 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ffado: Add comment about Python 3.11 override
-Date: Tue, 23 Apr 2024 22:35:33 +0000
-Message-ID: <306407.patch.45c85e2b1d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <306407@nixpkgs.nixlore.dev>
-References: <306407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulldown-cmark: 0.10.2 -> 0.10.3
+Date: Tue, 23 Apr 2024 22:40:02 +0000
+Message-ID: <306290.r2018445624@nixpkgs.nixlore.dev>
+In-Reply-To: <306290@nixpkgs.nixlore.dev>
+References: <306290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306407/commits/45c85e2b1d6d3a26b9bc846e0146b1d6f498000c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306290#pullrequestreview-2018445624
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was introduced in 20001b719e1927d687c4909cf522e64cb93379e1
----
- pkgs/os-specific/linux/ffado/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-index 34bb094bfae8..207e0a6fe30d 100644
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ b/pkgs/os-specific/linux/ffado/default.nix
-@@ -55,7 +55,10 @@ mkDerivation rec {
- 
-   nativeBuildInputs =
-     [
--      (scons.override { python3Packages = python311.pkgs; })
-+      (scons.override {
-+        # SConstruct script depends on distutils removed in Python 3.12
-+        python3Packages = python311.pkgs;
-+      })
-       pkg-config
-       which
-     ]
+Reviewed-by: CobaltCause <CobaltCause@users.noreply.github.com>

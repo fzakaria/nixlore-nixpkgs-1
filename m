@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.10.0 -> 0.10.1
-Date: Tue, 23 Apr 2024 06:11:01 +0000
-Message-ID: <306186.c2071482240@nixpkgs.nixlore.dev>
-In-Reply-To: <306186@nixpkgs.nixlore.dev>
-References: <306186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notus-scanner: 22.6.2 -> 22.6.3
+Date: Tue, 23 Apr 2024 06:11:09 +0000
+Message-ID: <306104.c2071482379@nixpkgs.nixlore.dev>
+In-Reply-To: <306104@nixpkgs.nixlore.dev>
+References: <306104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306186#issuecomment-2071482240
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306104#issuecomment-2071482379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 306104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- waybar
+- notus-scanner (python311Packages.notus-scanner)
+- notus-scanner.dist (python311Packages.notus-scanner.dist)
+- python312Packages.notus-scanner
+- python312Packages.notus-scanner.dist

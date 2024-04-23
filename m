@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mathemagix: init at 11126
-Date: Tue, 23 Apr 2024 15:32:25 +0000
-Message-ID: <305952.rc1576469565@nixpkgs.nixlore.dev>
-In-Reply-To: <305952.patch.647738b3277a@nixpkgs.nixlore.dev>
-References: <305952@nixpkgs.nixlore.dev> <305952.patch.647738b3277a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
+Date: Tue, 23 Apr 2024 15:32:46 +0000
+Message-ID: <305876.c2072724636@nixpkgs.nixlore.dev>
+In-Reply-To: <305876@nixpkgs.nixlore.dev>
+References: <305876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305952#discussion_r1576469565
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#issuecomment-2072724636
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mathemagix/package.nix b/pkgs/by-name/ma/mathemagix/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  src = fetchsvn {
-> +    url = "https://subversion.renater.fr/anonscm/svn/mmx/";
-> +    rev = 11126;
-> +    hash = "sha256-AFnYd5oFg/wgaHPjfZmqXNljEpoFW4h6f3UG+KZauEs=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-
-Some of these should be put inside `buildInputs`? Please enable `strictDeps` and try again.
+this is more than i have time to deal with.

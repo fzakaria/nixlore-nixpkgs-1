@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [staging-next] gst_all_1.*,python3Packages.gst-python: follow-up for 1.22.9 -> 1.24.2 bump
-Date: Tue, 23 Apr 2024 09:35:29 +0000
-Message-ID: <306016.c2071854249@nixpkgs.nixlore.dev>
-In-Reply-To: <306016@nixpkgs.nixlore.dev>
-References: <306016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 9.6 -> 9.7
+Date: Tue, 23 Apr 2024 09:45:44 +0000
+Message-ID: <305816.merged.1713865544@nixpkgs.nixlore.dev>
+In-Reply-To: <305816@nixpkgs.nixlore.dev>
+References: <305816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306016#issuecomment-2071854249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305816
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the hotdoc update reverted it looked OK, so I took that.  Hopefully this stabilization of everything won't be too rough.
+Merged into master as 58f072f4a8d9f1ee4701ed39a4cf6017d33fb1d9.

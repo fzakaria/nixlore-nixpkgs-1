@@ -1,214 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar: pkgs/os-specific -> pkgs/by-name
+Subject: [PATCH 1/1] cnspec: 11.0.2 -> 11.1.0
 Date: Tue, 23 Apr 2024 20:45:17 +0000
-Message-ID: <306387.patch.01c6349c14b2@nixpkgs.nixlore.dev>
-In-Reply-To: <306387@nixpkgs.nixlore.dev>
-References: <306387@nixpkgs.nixlore.dev>
+Message-ID: <306388.patch.2bad8389679f@nixpkgs.nixlore.dev>
+In-Reply-To: <306388@nixpkgs.nixlore.dev>
+References: <306388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306387/commits/01c6349c14b20bb7b71841bb6b060f37de5c1336
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306388/commits/2bad8389679f93b86dfa0bc120b36a22e5e1aa8b
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/sketchybar/package.nix        | 88 +++++++++++++++++++
- .../os-specific/darwin/sketchybar/default.nix | 77 ----------------
- pkgs/top-level/all-packages.nix               |  4 -
- 3 files changed, 88 insertions(+), 81 deletions(-)
- create mode 100644 pkgs/by-name/sk/sketchybar/package.nix
- delete mode 100644 pkgs/os-specific/darwin/sketchybar/default.nix
+Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.0.2...v11.1.0
 
-diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
-new file mode 100644
-index 000000000000..37a9849b2830
---- /dev/null
-+++ b/pkgs/by-name/sk/sketchybar/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  overrideSDK,
-+  stdenv,
-+  darwin,
-+  fetchFromGitHub,
-+  testers,
-+  nix-update-script,
-+}:
-+
-+let
-+  inherit (stdenv.hostPlatform) system;
-+  inherit (darwin.apple_sdk_11_0.frameworks)
-+    AppKit
-+    Carbon
-+    CoreAudio
-+    CoreWLAN
-+    CoreVideo
-+    DisplayServices
-+    IOKit
-+    MediaRemote
-+    SkyLight
-+    ;
-+
-+  target =
-+    {
-+      "aarch64-darwin" = "arm64";
-+      "x86_64-darwin" = "x86";
-+    }
-+    .${system} or (throw "Unsupported system: ${system}");
-+
-+  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-+in
-+stdenv'.mkDerivation (finalAttrs: {
-+  pname = "sketchybar";
-+  version = "2.21.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "FelixKratz";
-+    repo = "SketchyBar";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
-+  };
-+
-+  buildInputs = [
-+    AppKit
-+    Carbon
-+    CoreAudio
-+    CoreWLAN
-+    CoreVideo
-+    DisplayServices
-+    IOKit
-+    MediaRemote
-+    SkyLight
-+  ];
-+
-+  makeFlags = [ target ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp ./bin/sketchybar $out/bin/sketchybar
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      version = "sketchybar-v${finalAttrs.version}";
-+    };
-+
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "A highly customizable macOS status bar replacement";
-+    homepage = "https://github.com/FelixKratz/SketchyBar";
-+    license = lib.licenses.gpl3;
-+    mainProgram = "sketchybar";
-+    maintainers = with lib.maintainers; [
-+      azuwis
-+      khaneliman
-+    ];
-+    platforms = lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-deleted file mode 100644
-index 0cc820986c08..000000000000
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, AppKit
--, Carbon
--, CoreAudio
--, CoreWLAN
--, CoreVideo
--, DisplayServices
--, IOKit
--, MediaRemote
--, SkyLight
--, testers
--, nix-update-script
--}:
--
--let
--  inherit (stdenv.hostPlatform) system;
--  target = {
--    "aarch64-darwin" = "arm64";
--    "x86_64-darwin" = "x86";
--  }.${system} or (throw "Unsupported system: ${system}");
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "sketchybar";
--  version = "2.21.0";
--
--  src = fetchFromGitHub {
--    owner = "FelixKratz";
--    repo = "SketchyBar";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
--  };
--
--  buildInputs = [
--    AppKit
--    Carbon
--    CoreAudio
--    CoreWLAN
--    CoreVideo
--    DisplayServices
--    IOKit
--    MediaRemote
--    SkyLight
--  ];
--
--  makeFlags = [
--    target
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp ./bin/sketchybar $out/bin/sketchybar
--
--    runHook postInstall
--  '';
--
--  passthru = {
--    tests.version = testers.testVersion {
--      package = finalAttrs.finalPackage;
--      version = "sketchybar-v${finalAttrs.version}";
--    };
--
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "A highly customizable macOS status bar replacement";
--    homepage = "https://github.com/FelixKratz/SketchyBar";
--    license = lib.licenses.gpl3;
--    mainProgram = "sketchybar";
--    maintainers = with lib.maintainers; [ azuwis khaneliman ];
--    platforms = lib.platforms.darwin;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 722de009a98e..d18fcebb2dfc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13079,10 +13079,6 @@ with pkgs;
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.1.0
+---
+ pkgs/tools/security/cnspec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
+index 50b1860535eb..022ea754c7a4 100644
+--- a/pkgs/tools/security/cnspec/default.nix
++++ b/pkgs/tools/security/cnspec/default.nix
+@@ -6,18 +6,18 @@
  
-   sixpair = callPackage ../tools/misc/sixpair { };
+ buildGoModule rec {
+   pname = "cnspec";
+-  version = "11.0.2";
++  version = "11.1.0";
  
--  sketchybar = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/sketchybar {
--    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Carbon CoreAudio CoreWLAN CoreVideo DisplayServices IOKit MediaRemote SkyLight;
--  };
--
-   skippy-xd = callPackage ../tools/X11/skippy-xd { };
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TSTOhfFNFwuF9kNf1q2HVcoxhKS1pKW4kSorSPyyeQU=";
++    hash = "sha256-fmvjjakKvsXBhXAfHp9+3X4vbgOPkBD9P9o6/UEdlGo=";
+   };
  
-   sks = callPackage ../servers/sks {
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-Uuz/ghtd/1ol1ugDI7pz5Fyv6U5PpOdcoerU/qx4MPA=";
++  vendorHash = "sha256-q31SCURhtAWqD8IsQXYHek6l7DbbTNKS6J//z3ckD3M=";
+ 
+   subPackages = [ "apps/cnspec" ];
+ 

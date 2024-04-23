@@ -1,15 +1,16 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spamassassin: 4.0.0 -> 4.0.1
-Date: Tue, 23 Apr 2024 00:46:52 +0000
-Message-ID: <305800.c2071196213@nixpkgs.nixlore.dev>
-In-Reply-To: <305800@nixpkgs.nixlore.dev>
-References: <305800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.47.0 -> 4.48.1
+Date: Tue, 23 Apr 2024 01:07:39 +0000
+Message-ID: <305987.r2016050069@nixpkgs.nixlore.dev>
+In-Reply-To: <305987@nixpkgs.nixlore.dev>
+References: <305987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305800#issuecomment-2071196213
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305987#pullrequestreview-2016050069
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be backported to nixos-unstable?
+This seems to be broken, due to a missing file in output.
+Blocked on https://github.com/firecow/gitlab-ci-local/pull/1195.

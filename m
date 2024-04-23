@@ -1,49 +1,56 @@
-From: "fleeco" <fleeco@users.noreply.github.com>
+From: "steveflee" <steveflee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Removes patch from build. Upstream implemented it into source
-Date: Tue, 23 Apr 2024 03:14:44 +0000
-Message-ID: <306165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Removes patch from build. Upstream implemented it into source
+Date: Tue, 23 Apr 2024 03:14:45 +0000
+Message-ID: <306165.patch.729820f4d634@nixpkgs.nixlore.dev>
+In-Reply-To: <306165@nixpkgs.nixlore.dev>
+References: <306165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306165/commits/729820f4d634a88b76b1d40b117436d839072625
 X-GitHub-Login: fleeco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There was a patch that was done to support the 6.4 kernel.  Upstream applied the fix themselves.
-
-You can see their fix [here](https://github.com/gnif/LookingGlass/commit/e32b292cc1ba089db6ed28e4d5eb0fc8cc4c2235)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/306165
-base-commit: 093698a9fa8324c92732368a361163342a888911
+ pkgs/os-specific/linux/kvmfr/default.nix         |  3 ---
+ .../linux/kvmfr/linux-6-4-compat.patch           | 16 ----------------
+ 2 files changed, 19 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/kvmfr/linux-6-4-compat.patch
+
+diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
+index a77d1290ca80..3224fc137db1 100644
+--- a/pkgs/os-specific/linux/kvmfr/default.nix
++++ b/pkgs/os-specific/linux/kvmfr/default.nix
+@@ -6,9 +6,6 @@ stdenv.mkDerivation {
+ 
+   src = looking-glass-client.src;
+   sourceRoot = "${looking-glass-client.src.name}/module";
+-  patches = lib.optional (kernel.kernelAtLeast "6.4") [
+-    ./linux-6-4-compat.patch
+-  ];
+   hardeningDisable = [ "pic" "format" ];
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+diff --git a/pkgs/os-specific/linux/kvmfr/linux-6-4-compat.patch b/pkgs/os-specific/linux/kvmfr/linux-6-4-compat.patch
+deleted file mode 100644
+index e57d1d27c36c..000000000000
+--- a/pkgs/os-specific/linux/kvmfr/linux-6-4-compat.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/kvmfr.c b/kvmfr.c
+-index 121aae5b..2f4c9e1a 100644
+---- a/kvmfr.c
+-+++ b/kvmfr.c
+-@@ -539,7 +539,11 @@ static int __init kvmfr_module_init(void)
+-   if (kvmfr->major < 0)
+-     goto out_free;
+- 
+-+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 4, 0)
+-   kvmfr->pClass = class_create(THIS_MODULE, KVMFR_DEV_NAME);
+-+#else
+-+  kvmfr->pClass = class_create(KVMFR_DEV_NAME);
+-+#endif
+-   if (IS_ERR(kvmfr->pClass))
+-     goto out_unreg;
+- 

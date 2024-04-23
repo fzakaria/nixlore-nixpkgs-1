@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: enable CDI in docker settings
-Date: Tue, 23 Apr 2024 20:01:01 +0000
-Message-ID: <306337.rc1576826646@nixpkgs.nixlore.dev>
-In-Reply-To: <306337.patch.eb59699fbb5b@nixpkgs.nixlore.dev>
-References: <306337@nixpkgs.nixlore.dev> <306337.patch.eb59699fbb5b@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 20:03:52 +0000
+Message-ID: <306337.rc1576829583@nixpkgs.nixlore.dev>
+In-Reply-To: <306337.rc1576826646@nixpkgs.nixlore.dev>
+References: <306337@nixpkgs.nixlore.dev> <306337.rc1576826646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306337#discussion_r1576826646
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306337#discussion_r1576829583
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      features.cdi = true;
 > +    };
 
-Does docker<25 ignore this setting or does it display errors or warnings?
+Yes, I checked with Docker 24, and it ignores the setting.

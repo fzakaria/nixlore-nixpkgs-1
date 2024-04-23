@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vorporeal" <vorporeal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ki: init at 0-unstable-2023-11-08
-Date: Tue, 23 Apr 2024 21:09:07 +0000
-Message-ID: <301701.c2073448292@nixpkgs.nixlore.dev>
-In-Reply-To: <301701@nixpkgs.nixlore.dev>
-References: <301701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: enabled wayland support
+Date: Tue, 23 Apr 2024 21:32:48 +0000
+Message-ID: <301944.c2073494226@nixpkgs.nixlore.dev>
+In-Reply-To: <301944@nixpkgs.nixlore.dev>
+References: <301944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301701#issuecomment-2073448292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301944#issuecomment-2073494226
+X-GitHub-Login: vorporeal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Warp developer here - we don't recommend using `WARP_ENABLE_WAYLAND`, as we're still working on addressing stability/correctness issues (e.g.: windows not rendering) when using Wayland (vs. XWayland).
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3825
+A bug caused in the most recent Warp release caused native Wayland support to be enabled for all users - https://github.com/warpdotdev/Warp/issues/4810 makes it clear that there are still issues for us to address.

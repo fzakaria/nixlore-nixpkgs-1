@@ -1,39 +1,47 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] xcb-imdkit: 1.0.7 -> 1.0.8
-Date: Tue, 23 Apr 2024 11:03:00 +0000
-Message-ID: <306257.patch.2948a0415080@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] fcitx5: 5.1.8 -> 5.1.9
+Date: Tue, 23 Apr 2024 11:03:01 +0000
+Message-ID: <306257.patch.61e1e2e0f6d9@nixpkgs.nixlore.dev>
 In-Reply-To: <306257@nixpkgs.nixlore.dev>
 References: <306257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306257/commits/2948a041508075018127b253a607505670750c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306257/commits/61e1e2e0f6d9c3d743c7dce24b21ae3e645e1e00
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/xcb-imdkit/compare/1.0.7...1.0.8
+Diff: https://github.com/fcitx/fcitx5/compare/5.1.8...5.1.9
 ---
- pkgs/development/libraries/xcb-imdkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
-index 0483d2718541..1286b5e2157c 100644
---- a/pkgs/development/libraries/xcb-imdkit/default.nix
-+++ b/pkgs/development/libraries/xcb-imdkit/default.nix
-@@ -10,13 +10,13 @@
- 
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 865134947be5..a7680189b508 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchurl
+ , fetchFromGitHub
+-, fetchpatch
+ , pkg-config
+ , cmake
+ , extra-cmake-modules
+@@ -44,13 +43,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "xcb-imdkit";
--  version = "1.0.7";
-+  version = "1.0.8";
+   pname = "fcitx5";
+-  version = "5.1.8";
++  version = "5.1.9";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "xcb-imdkit";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-trfKWCMIuYV0XyCcIsNP8LCTc0MYotXvslRvp76YnKU=";
-+    hash = "sha256-ANU3suG62G0M5ZUWaNcwD4ot/EYSK7236zGVQZIjjuE=";
+-    hash = "sha256-MeknggrpOzpkT1EXZCftIrlevuMEEHM5d8vszKRp+DI=";
++    hash = "sha256-zapkhDM8rrZwJhaafFVsBjjkK/bRJsZqUkq9RyOqV3E=";
    };
  
-   nativeBuildInputs = [
+   prePatch = ''

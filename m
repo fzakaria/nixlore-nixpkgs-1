@@ -1,31 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mathemagix: init at 11126
-Date: Tue, 23 Apr 2024 15:39:52 +0000
-Message-ID: <305952.rc1576480964@nixpkgs.nixlore.dev>
-In-Reply-To: <305952.patch.647738b3277a@nixpkgs.nixlore.dev>
-References: <305952@nixpkgs.nixlore.dev> <305952.patch.647738b3277a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
+Date: Tue, 23 Apr 2024 15:55:49 +0000
+Message-ID: <305876.c2072806188@nixpkgs.nixlore.dev>
+In-Reply-To: <305876@nixpkgs.nixlore.dev>
+References: <305876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305952#discussion_r1576480964
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#issuecomment-2072806188
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mathemagix/package.nix b/pkgs/by-name/ma/mathemagix/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +stdenv.mkDerivation {
-> +  pname = "mathemagix";
-> +  version = "11126";
-> +
-> +  src = fetchsvn {
-> +    url = "https://subversion.renater.fr/anonscm/svn/mmx/";
-> +    rev = 11126;
+I certainly didn't mean for upstream changes to be a blocker for this PR. I meant
 
-```suggestion
-    rev = lib.toInt finalAttrs.version;
-```
+- Should we use `LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY` when version >= 16 and `cxxabi == null`? A question, not a rhetorical one.
 
-(not necessary, needing finalAttrs)
+- Should we let them know that `LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY` doesn't work with a different c++ ABI library?

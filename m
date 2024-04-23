@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: 2024.3.2 -> 2024.4.1
-Date: Tue, 23 Apr 2024 08:56:11 +0000
-Message-ID: <306223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: 2024.3.2 -> 2024.4.1
+Date: Tue, 23 Apr 2024 08:56:12 +0000
+Message-ID: <306223.patch.9dc94cac7d28@nixpkgs.nixlore.dev>
+In-Reply-To: <306223@nixpkgs.nixlore.dev>
+References: <306223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306223/commits/9dc94cac7d2882f4f6f6715ebfa7f74da74a44e9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/esphome/esphome/releases/tag/2024.4.0
 https://github.com/esphome/esphome/releases/tag/2024.4.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
+ pkgs/tools/misc/esphome/default.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306223
-base-commit: c6d4afecd024e0b4162d37970caa16bc5df52c47
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index 6d72dc40ca0d..d8428e365fcd 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -5,12 +5,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20240319.0";
++  version = "20240412.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jiEXZWw8A4RcsRbypFpWkt8O3Ib1cNcOQO1zHt96aQU=";
++    hash = "sha256-MT/EpZ8kDKHhJGF4njdh6Q+xe8GF4FYxaoIighSguiQ=";
+   };
+ 
+   # no tests
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 972ac63e83dc..fee055c15f0f 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -19,14 +19,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "2024.3.2";
++  version = "2024.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WeTajznndw01jXIEnOiSEy9psLuMeAC6j7UmHg0+Fys=";
++    hash = "sha256-+3zrVTuMo4hSzkUC4lIUce2KfDD8z/8YYgghHjTpKtU=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

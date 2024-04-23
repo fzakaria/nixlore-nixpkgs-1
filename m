@@ -1,22 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcxxrt: add static lib to output
-Date: Tue, 23 Apr 2024 15:28:34 +0000
-Message-ID: <306238.rc1576462882@nixpkgs.nixlore.dev>
-In-Reply-To: <306238.rc1576197061@nixpkgs.nixlore.dev>
-References: <306238@nixpkgs.nixlore.dev> <306238.rc1576197061@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 15:28:37 +0000
+Message-ID: <306238.closed.1713886117@nixpkgs.nixlore.dev>
+In-Reply-To: <306238@nixpkgs.nixlore.dev>
+References: <306238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306238#discussion_r1576462882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306238
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcxxrt/default.nix b/pkgs/development/libraries/libcxxrt/default.nix
-> @@ -17,6 +17,7 @@ stdenv.mkDerivation {
->      mkdir -p $out/include $out/lib
->      cp ../src/cxxabi.h $out/include
->      cp lib/libcxxrt${stdenv.hostPlatform.extensions.library} $out/lib
-> +    cp lib/libcxxrt.a $out/lib
-
-this seems slightly overly pedantic to me tho i suppose what i have breaks in the windows case. but this is more work then i care to do so closing.
+Closed without merging.

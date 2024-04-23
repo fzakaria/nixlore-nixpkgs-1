@@ -1,74 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.deebot-client: format with nixfmt
-Date: Tue, 23 Apr 2024 15:34:34 +0000
-Message-ID: <306312.patch.8776a735784f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.deebot-client: update disabled
+Date: Tue, 23 Apr 2024 15:34:35 +0000
+Message-ID: <306312.patch.f428e2321bd8@nixpkgs.nixlore.dev>
 In-Reply-To: <306312@nixpkgs.nixlore.dev>
 References: <306312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306312/commits/8776a735784f9bdc558b55c86e6c6561c6ad219d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306312/commits/f428e2321bd8be8c4dd1aaf295b132f9d5afa8d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/deebot-client/default.nix  | 41 +++++++++----------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index ced44ec96fd3..4ca422d4d5b1 100644
+index 4ca422d4d5b1..31c5b2d4e959 100644
 --- a/pkgs/development/python-modules/deebot-client/default.nix
 +++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -1,21 +1,22 @@
--{ lib
--, aiohttp
--, aiomqtt
--, buildPythonPackage
--, cachetools
--, defusedxml
--, docker
--, fetchFromGitHub
--, numpy
--, pillow
--, pycountry
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, setuptools-scm
--, svg-py
--, testfixtures
-+{
-+  lib,
-+  aiohttp,
-+  aiomqtt,
-+  buildPythonPackage,
-+  cachetools,
-+  defusedxml,
-+  docker,
-+  fetchFromGitHub,
-+  numpy,
-+  pillow,
-+  pycountry,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  setuptools-scm,
-+  svg-py,
-+  testfixtures,
- }:
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+   version = "7.0.0";
+   pyproject = true;
  
- buildPythonPackage rec {
-@@ -55,9 +56,7 @@ buildPythonPackage rec {
-     testfixtures
-   ];
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
  
--  pythonImportsCheck = [
--    "deebot_client"
--  ];
-+  pythonImportsCheck = [ "deebot_client" ];
- 
-   disabledTests = [
-     # Tests require running container
+   src = fetchFromGitHub {
+     owner = "DeebotUniverse";

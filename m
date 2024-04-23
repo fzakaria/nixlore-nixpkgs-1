@@ -1,29 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] doc/release-notes: towards uniform style
-Date: Tue, 23 Apr 2024 15:19:14 +0000
-Message-ID: <306235.rc1576448573@nixpkgs.nixlore.dev>
-In-Reply-To: <306235.patch.e38abf28809c@nixpkgs.nixlore.dev>
-References: <306235@nixpkgs.nixlore.dev> <306235.patch.e38abf28809c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcxxrt: add static lib to output
+Date: Tue, 23 Apr 2024 15:28:34 +0000
+Message-ID: <306238.rc1576462882@nixpkgs.nixlore.dev>
+In-Reply-To: <306238.rc1576197061@nixpkgs.nixlore.dev>
+References: <306238@nixpkgs.nixlore.dev> <306238.rc1576197061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306235#discussion_r1576448573
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306238#discussion_r1576462882
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -450,36 +450,36 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
-> [...]
-> -- (TODO awaiting feedback on code-casing package names) MATE has been updated to 1.28.
-> +- (TODO awaiting feedback on code-casing package names) MATE has been updated to `1.28`.
->    - To properly support panel plugins built with Wayland (in-process) support, we are introducing `services.xserver.desktopManager.mate.extraPanelApplets` option, please use that for installing panel applets.
->    - Similarly, please use `services.xserver.desktopManager.mate.extraCajaExtensions` option for installing Caja extensions.
->    - To use the Wayland session, enable `services.xserver.desktopManager.mate.enableWaylandSession`. This is opt-in for now as it is in early stage and introduces a new set of Wayfire closure. Due to [known issues with LightDM](https://github.com/canonical/lightdm/issues/63), we suggest using SDDM for display manager.
-> 
-> -- The (TODO awaiting feedback on code-casing package names) Budgie module installs gnome-terminal by default (instead of mate-terminal).
-> +- `budgie` module installs `gnome.gnome-terminal` by default (instead of `mate.mate-terminal`).
+> diff --git a/pkgs/development/libraries/libcxxrt/default.nix b/pkgs/development/libraries/libcxxrt/default.nix
+> @@ -17,6 +17,7 @@ stdenv.mkDerivation {
+>      mkdir -p $out/include $out/lib
+>      cp ../src/cxxabi.h $out/include
+>      cp lib/libcxxrt${stdenv.hostPlatform.extensions.library} $out/lib
+> +    cp lib/libcxxrt.a $out/lib
 
-could also use the option path: `services.xserver.desktopManager.budgie`.
-
-not sure what is the preferred "way"
+this seems slightly overly pedantic to me tho i suppose what i have breaks in the windows case. but this is more work then i care to do so closing.

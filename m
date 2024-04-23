@@ -1,51 +1,214 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnspec: 11.0.2 -> 11.1.0
-Date: Tue, 23 Apr 2024 20:45:16 +0000
-Message-ID: <306388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar: pkgs/os-specific -> pkgs/by-name
+Date: Tue, 23 Apr 2024 20:45:17 +0000
+Message-ID: <306387.patch.01c6349c14b2@nixpkgs.nixlore.dev>
+In-Reply-To: <306387@nixpkgs.nixlore.dev>
+References: <306387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306388
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306387/commits/01c6349c14b20bb7b71841bb6b060f37de5c1336
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.0.2...v11.1.0
-
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sk/sketchybar/package.nix        | 88 +++++++++++++++++++
+ .../os-specific/darwin/sketchybar/default.nix | 77 ----------------
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 88 insertions(+), 81 deletions(-)
+ create mode 100644 pkgs/by-name/sk/sketchybar/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/sketchybar/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306388
-base-commit: 0e7e9561350c68125627534b7c0f2d3cd5d32151
+diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
+new file mode 100644
+index 000000000000..37a9849b2830
+--- /dev/null
++++ b/pkgs/by-name/sk/sketchybar/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  overrideSDK,
++  stdenv,
++  darwin,
++  fetchFromGitHub,
++  testers,
++  nix-update-script,
++}:
++
++let
++  inherit (stdenv.hostPlatform) system;
++  inherit (darwin.apple_sdk_11_0.frameworks)
++    AppKit
++    Carbon
++    CoreAudio
++    CoreWLAN
++    CoreVideo
++    DisplayServices
++    IOKit
++    MediaRemote
++    SkyLight
++    ;
++
++  target =
++    {
++      "aarch64-darwin" = "arm64";
++      "x86_64-darwin" = "x86";
++    }
++    .${system} or (throw "Unsupported system: ${system}");
++
++  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
++  pname = "sketchybar";
++  version = "2.21.0";
++
++  src = fetchFromGitHub {
++    owner = "FelixKratz";
++    repo = "SketchyBar";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
++  };
++
++  buildInputs = [
++    AppKit
++    Carbon
++    CoreAudio
++    CoreWLAN
++    CoreVideo
++    DisplayServices
++    IOKit
++    MediaRemote
++    SkyLight
++  ];
++
++  makeFlags = [ target ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp ./bin/sketchybar $out/bin/sketchybar
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      version = "sketchybar-v${finalAttrs.version}";
++    };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "A highly customizable macOS status bar replacement";
++    homepage = "https://github.com/FelixKratz/SketchyBar";
++    license = lib.licenses.gpl3;
++    mainProgram = "sketchybar";
++    maintainers = with lib.maintainers; [
++      azuwis
++      khaneliman
++    ];
++    platforms = lib.platforms.darwin;
++  };
++})
+diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
+deleted file mode 100644
+index 0cc820986c08..000000000000
+--- a/pkgs/os-specific/darwin/sketchybar/default.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, AppKit
+-, Carbon
+-, CoreAudio
+-, CoreWLAN
+-, CoreVideo
+-, DisplayServices
+-, IOKit
+-, MediaRemote
+-, SkyLight
+-, testers
+-, nix-update-script
+-}:
+-
+-let
+-  inherit (stdenv.hostPlatform) system;
+-  target = {
+-    "aarch64-darwin" = "arm64";
+-    "x86_64-darwin" = "x86";
+-  }.${system} or (throw "Unsupported system: ${system}");
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sketchybar";
+-  version = "2.21.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "FelixKratz";
+-    repo = "SketchyBar";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
+-  };
+-
+-  buildInputs = [
+-    AppKit
+-    Carbon
+-    CoreAudio
+-    CoreWLAN
+-    CoreVideo
+-    DisplayServices
+-    IOKit
+-    MediaRemote
+-    SkyLight
+-  ];
+-
+-  makeFlags = [
+-    target
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp ./bin/sketchybar $out/bin/sketchybar
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-      version = "sketchybar-v${finalAttrs.version}";
+-    };
+-
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "A highly customizable macOS status bar replacement";
+-    homepage = "https://github.com/FelixKratz/SketchyBar";
+-    license = lib.licenses.gpl3;
+-    mainProgram = "sketchybar";
+-    maintainers = with lib.maintainers; [ azuwis khaneliman ];
+-    platforms = lib.platforms.darwin;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 722de009a98e..d18fcebb2dfc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13079,10 +13079,6 @@ with pkgs;
+ 
+   sixpair = callPackage ../tools/misc/sixpair { };
+ 
+-  sketchybar = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/sketchybar {
+-    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Carbon CoreAudio CoreWLAN CoreVideo DisplayServices IOKit MediaRemote SkyLight;
+-  };
+-
+   skippy-xd = callPackage ../tools/X11/skippy-xd { };
+ 
+   sks = callPackage ../servers/sks {

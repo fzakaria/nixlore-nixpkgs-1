@@ -1,24 +1,26 @@
-From: "hbenazha" <hbenazha@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: use system jemalloc
-Date: Tue, 23 Apr 2024 11:22:40 +0000
-Message-ID: <305996.rc1576086131@nixpkgs.nixlore.dev>
-In-Reply-To: <305996.rc1575601055@nixpkgs.nixlore.dev>
-References: <305996@nixpkgs.nixlore.dev> <305996.rc1575601055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-alloy: init at 1.0.0
+Date: Tue, 23 Apr 2024 11:34:43 +0000
+Message-ID: <306048.rc1576099700@nixpkgs.nixlore.dev>
+In-Reply-To: <306048.rc1576056933@nixpkgs.nixlore.dev>
+References: <306048@nixpkgs.nixlore.dev> <306048.rc1576056933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996#discussion_r1576086131
-X-GitHub-Login: hbenazha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306048#discussion_r1576099700
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-> @@ -25,7 +26,8 @@ rustPlatform.buildRustPackage rec {
->    env.YAZI_GEN_COMPLETIONS = true;
->  
->    nativeBuildInputs = [ installShellFiles ];
-> -  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
-> +  buildInputs = lib.optionals stdenv.isDarwin [Foundation]
-> +                ++ lib.optionals (!stdenv.isDarwin) [rust-jemalloc-sys];
+> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+> @@ -0,0 +1,113 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, fetchYarnDeps
+> +, buildGoModule
+> +, systemd
+> +, yarn
+> +, fixup-yarn-lock
 
-Thank you for trying it on darwin. I'll commit your change
+Yeah I ran into this error too, seems to be a very recent change: https://github.com/NixOS/nixpkgs/pull/281902

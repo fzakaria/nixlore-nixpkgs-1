@@ -1,19 +1,16 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-studio-for-platform: init at 2023.2.1.20
-Date: Mon, 22 Apr 2024 21:42:54 +0000
-Message-ID: <278361.c2071002366@nixpkgs.nixlore.dev>
-In-Reply-To: <278361@nixpkgs.nixlore.dev>
-References: <278361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: eliminate extra postgres package for local databases
+Date: Tue, 23 Apr 2024 10:21:28 +0000
+Message-ID: <278152.c2071943885@nixpkgs.nixlore.dev>
+In-Reply-To: <278152@nixpkgs.nixlore.dev>
+References: <278152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278361#issuecomment-2071002366
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278152#issuecomment-2071943885
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you need testers for this PR, let me know. I'm running NixOS on x86_64 Linux, and have several AOSP trees to work with. I have around 32GB of RAM.
-> 
-> I was just about to start work on a branch, but no need now. Good luck!
-
-@shymega Sure! I've just updated this PR with both the stable and canary releases, and from my usage everything seems to be working correctly, but it would be great to know if you come across any issues.
+fwiw if I miss PRs affecting stuff I maintain, feel free to ping me!
+Will take a look soonish and merge, overall this looks very reasonable.

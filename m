@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rtl8852au: init at 70bdde2
-Date: Tue, 23 Apr 2024 05:09:36 +0000
-Message-ID: <279702.merged.1713848976@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 10:18:54 +0000
+Message-ID: <279702.c2071939460@nixpkgs.nixlore.dev>
 In-Reply-To: <279702@nixpkgs.nixlore.dev>
 References: <279702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#issuecomment-2071939460
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a456955a262b419a35590c3e56a183f57e65949.
+Thanks everyone. I'll now start working on the RTL8852BU PR here: https://github.com/NixOS/nixpkgs/pull/306247.

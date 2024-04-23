@@ -1,18 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar: pkgs/os-specific -> pkgs/by-name
+Subject: [PATCH 0/1] cnspec: 11.0.2 -> 11.1.0
 Date: Tue, 23 Apr 2024 20:45:16 +0000
-Message-ID: <306387@nixpkgs.nixlore.dev>
+Message-ID: <306388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306387
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306388
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.0.2...v11.1.0
+
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.1.0
+
 ## Description of changes
-Looking to take advantage of nixpkgs-merge-bot for some of the packages I maintain. Moving these to by-name.
-Splitting off https://github.com/NixOS/nixpkgs/pull/303961
 
 ## Things done
 
@@ -45,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/306387
-base-commit: 759b885493f1254e8eaeae303f315d5186025d74
+GitHub: https://github.com/NixOS/nixpkgs/pull/306388
+base-commit: 0e7e9561350c68125627534b7c0f2d3cd5d32151

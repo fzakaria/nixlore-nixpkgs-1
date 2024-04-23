@@ -1,27 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/getty: add option to autologin once per boot
-Date: Mon, 22 Apr 2024 16:39:31 +0000
-Message-ID: <286310.rc1575059348@nixpkgs.nixlore.dev>
-In-Reply-To: <286310.rc1477345082@nixpkgs.nixlore.dev>
-References: <286310@nixpkgs.nixlore.dev> <286310.rc1477345082@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch --upgrade` behaviour should be consistent when installing the bootloader fails
+Date: Tue, 23 Apr 2024 00:33:11 +0000
+Message-ID: <286552.c2071173512@nixpkgs.nixlore.dev>
+In-Reply-To: <286552@nixpkgs.nixlore.dev>
+References: <286552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286310#discussion_r1575059348
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286552#issuecomment-2071173512
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/ttys/getty.nix b/nixos/modules/services/ttys/getty.nix
-> @@ -7,14 +7,26 @@ let
-> [...]
->      "--autologin" cfg.autologinUser
->    ] ++ optionals (cfg.loginOptions != null) [
->      "--login-options" cfg.loginOptions
->    ] ++ cfg.extraArgs;
->  
->    gettyCmd = args:
-> -    "@${pkgs.util-linux}/sbin/agetty agetty ${escapeShellArgs baseArgs} ${args}";
-> +    "${pkgs.util-linux}/sbin/agetty ${escapeShellArgs baseArgs} ${args}";
+I'll add a note that assuming ownership of the default fallback location is likely undesirable "spec-wise", though also somewhat understandable pragmatically.
 
-It looks like it, in that case the change is 100% harmless.
+(This ownership of the default fallback location is a `systemd-boot` issue. Likely an upstream one. And isn't the point of resolving this discussion...)

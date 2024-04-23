@@ -1,23 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: leiningen always uses java from package 'jdk"
-Date: Tue, 23 Apr 2024 12:51:07 +0000
-Message-ID: <306267.c2072218107@nixpkgs.nixlore.dev>
-In-Reply-To: <306267@nixpkgs.nixlore.dev>
-References: <306267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] githooks: init at 3.0.1
+Date: Tue, 23 Apr 2024 12:53:17 +0000
+Message-ID: <306125.rc1576204071@nixpkgs.nixlore.dev>
+In-Reply-To: <306125.rc1576114978@nixpkgs.nixlore.dev>
+References: <306125@nixpkgs.nixlore.dev> <306125.rc1576114978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306267#issuecomment-2072218107
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306125#discussion_r1576204071
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to override jdk argument, with your desired java version, as long as it's compatible to leiningen. Be aware that this will result in a cache miss and you will need to build it on your machine.
+> diff --git a/pkgs/by-name/gi/githooks/package.nix b/pkgs/by-name/gi/githooks/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    "-w" # Disable DWARF generation.
+> +  ];
+> +
+> +  tags = ["package_manager_enabled"];
+> +
+> +  doCheck = false;
+> +
+> +  postConfigure = ''
 
-So 
-```nix
-(pkgs.leinigen.override { jdk = pkgs.jdk19; })
-```
-It's handwritten on smartphone, so might need small adjustments, but that should override the jdk. Jdk19 should be replaced with the jdk you plan to use.
-
-Idk leiningen, by I would also more suspect the JAVA_CMD few lines later to control the used java version, not the propagatedBuildInput.
+Yes we need to configure some build files before building.

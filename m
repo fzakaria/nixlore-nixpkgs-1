@@ -1,17 +1,17 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: use system jemalloc
-Date: Tue, 23 Apr 2024 17:28:53 +0000
-Message-ID: <305996.r2017865926@nixpkgs.nixlore.dev>
-In-Reply-To: <305996@nixpkgs.nixlore.dev>
-References: <305996@nixpkgs.nixlore.dev>
+Subject: Re: Add a Nixpkgs system for non-NixOS Linux and NetBSD
+Date: Tue, 23 Apr 2024 18:04:11 +0000
+Message-ID: <306038.c2073059570@nixpkgs.nixlore.dev>
+In-Reply-To: <306038@nixpkgs.nixlore.dev>
+References: <306038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996#pullrequestreview-2017865926
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306038#issuecomment-2073059570
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> For one off things, you can just copy the resultant binary from the nix store -- just copy whatever is in the `~/result` folder. https://stackoverflow.com/questions/68684970/how-to-build-and-distribute-binary-packages-with-nix
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+That still requires Nix to be installed and the Nix store to exist.

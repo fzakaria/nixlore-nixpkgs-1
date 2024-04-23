@@ -1,26 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gauge: add plugin support
-Date: Mon, 22 Apr 2024 10:37:16 +0000
-Message-ID: <295283.r2014403713@nixpkgs.nixlore.dev>
-In-Reply-To: <295283@nixpkgs.nixlore.dev>
-References: <295283@nixpkgs.nixlore.dev>
+Subject: Re: lesspipe: cross-compilation regressed
+Date: Tue, 23 Apr 2024 03:41:26 +0000
+Message-ID: <295072.c2071350473@nixpkgs.nixlore.dev>
+In-Reply-To: <295072@nixpkgs.nixlore.dev>
+References: <295072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283#pullrequestreview-2014403713
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295072#issuecomment-2071350473
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just checked today, `pkgsCross.aarch64-multiplatform.xdg-utils` built fine on `nixos-unstable` 6143fc5eeb9c4f00163267708e26191d1e918932.
 
-Reviewed points:
-- diff looking good to me
-- release note entry also looking good to me
-- successfully built a custom `gauge.withPlugins` as hinted in the PR description
-- nixpkgs-review also happy
-- approved by existing gauge maintainer.
+Assumed fixed.
 
-In my opinion, this looks ready to be merged and I would be willing to hit the merge button soon.
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+@abathur: if the issue you have "tracked in" still needs to be solved on Nixpkgs's side, would it be too much to ask you to open a new issue detailing this one in details? Thanks!

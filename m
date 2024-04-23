@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glasskube: 0.1.0 -> 0.2.0
-Date: Tue, 23 Apr 2024 08:39:12 +0000
-Message-ID: <305945.c2071741545@nixpkgs.nixlore.dev>
-In-Reply-To: <305945@nixpkgs.nixlore.dev>
-References: <305945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wehat-uos: link license to prevent being garbage collected
+Date: Tue, 23 Apr 2024 08:51:26 +0000
+Message-ID: <305929.r2016644825@nixpkgs.nixlore.dev>
+In-Reply-To: <305929@nixpkgs.nixlore.dev>
+References: <305929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305945#issuecomment-2071741545
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305929#pullrequestreview-2016644825
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #306219
+Approved.
+
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>

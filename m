@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Mon, 22 Apr 2024 21:13:53 +0000
-Message-ID: <271071.rc1575365528@nixpkgs.nixlore.dev>
-In-Reply-To: <271071.rc1573914355@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev> <271071.rc1573914355@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset` should have a way to filter directories
+Date: Tue, 23 Apr 2024 23:25:17 +0000
+Message-ID: <271307.c2073647910@nixpkgs.nixlore.dev>
+In-Reply-To: <271307@nixpkgs.nixlore.dev>
+References: <271307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1575365528
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271307#issuecomment-2073647910
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-> @@ -43,16 +40,15 @@ let
-> [...]
->    inherit (lib.attrsets) removeAttrs;
->  
-> -  pname = if args ? name && args.name != null then args.name else args.pname;
-> -  versionStr = optionalString (version != null) ("-" + version);
-> -  name = pname + versionStr;
-> +  name = args.name or "${args.pname}-${args.version}";
-> +  executableName = args.pname or args.name;
-> +  nameAttrs = lib.filterAttrs (key: value: builtins.elem key [ "name" "pname" "version" ]) args;
+Hi @infinisil, I've been taking a look at this proposal based on your comments in https://github.com/NixOS/nixpkgs/pull/306371
 
-they're not removed, they're singled out. we pass them into the final drv
+This basically seems like an even more powerful `fileFilter`, but without as much misuse potential as my proposed change (since it will be obvious to the user that they are recursing through everything if they used `recurseInto = { ... }: true;`). This does indeed strike me as a better solution :)

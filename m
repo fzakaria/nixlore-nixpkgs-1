@@ -1,50 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
-Date: Tue, 23 Apr 2024 01:05:09 +0000
-Message-ID: <302013.c2071211531@nixpkgs.nixlore.dev>
-In-Reply-To: <302013@nixpkgs.nixlore.dev>
-References: <302013@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffutils-3.10 armv6l-linux linux on qemu
+Date: Tue, 23 Apr 2024 07:33:55 +0000
+Message-ID: <302050.c2071624469@nixpkgs.nixlore.dev>
+In-Reply-To: <302050@nixpkgs.nixlore.dev>
+References: <302050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#issuecomment-2071211531
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302050#issuecomment-2071624469
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302013` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yes if:
 
-  6 packages marked as broken and skipped:
+1. It is indeed a qemu bug
+2. and qemu is informed about the bug
+3. qemu cares about the bug and fixes it
 
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python312Packages.bentoml
-- python312Packages.bentoml.dist
+So far all we have is @AlexandreTunstall's  [guess that it is a qemu bug](https://github.com/NixOS/nixpkgs/issues/300550#issuecomment-2032136788), but not enough info to [upstream it to qemu](https://www.qemu.org/contribute/report-a-bug/).
 
-  2 packages failed to build:
-
-- anki-sync-server
-- windmill
-
-  18 packages built:
-
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- mnemosyne
-- mnemosyne.dist
-- python311Packages.git-versioner
-- python311Packages.git-versioner.dist
-- python311Packages.pip-system-certs
-- python311Packages.pip-system-certs.dist
-- python311Packages.pip-tools
-- python311Packages.pip-tools.dist
-- python312Packages.git-versioner
-- python312Packages.git-versioner.dist
-- python312Packages.pip-system-certs
-- python312Packages.pip-system-certs.dist
-- python312Packages.pip-tools
-- python312Packages.pip-tools.dist
+A good first step would be to try to reproduce the bug without nix tooling so that qemu devs can grok it.

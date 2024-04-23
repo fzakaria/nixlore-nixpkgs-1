@@ -1,51 +1,64 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.10.0 -> 0.10.1
-Date: Tue, 23 Apr 2024 05:59:34 +0000
-Message-ID: <306186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.10.0 -> 0.10.1
+Date: Tue, 23 Apr 2024 05:59:35 +0000
+Message-ID: <306186.patch.db92283eff57@nixpkgs.nixlore.dev>
+In-Reply-To: <306186@nixpkgs.nixlore.dev>
+References: <306186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306186/commits/db92283eff575ac2a78d7b2d65d2dad4f7acf14a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/Alexays/Waybar/compare/0.10.0...0.10.1
 
 Changelog: https://github.com/alexays/waybar/releases/tag/0.10.1
-
-cc @FlorianFranzen @lovesegfault @minijackson @rodrgz @Synthetica9 @khaneliman
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/waybar/default.nix | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306186
-base-commit: 72bc2ea5d1a591c44c4b63f7f96f282508f7eb8f
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index d4122e6571d9..f5d93ff4f027 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -74,27 +74,16 @@ let
+     rev = "0.10.1";
+     hash = "sha256-iIYKvpOWafPJB5XhDOSIW9Mb4I3A4pcgIIPQdQYEqUw=";
+   };
+-
+-  wireplumber_0_4 = wireplumber.overrideAttrs (attrs: rec {
+-    version = "0.4.17";
+-    src = fetchFromGitLab {
+-      domain = "gitlab.freedesktop.org";
+-      owner = "pipewire";
+-      repo = "wireplumber";
+-      rev = version;
+-      hash = "sha256-vhpQT67+849WV1SFthQdUeFnYe/okudTQJoL3y+wXwI=";
+-    };
+-  });
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waybar";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+     rev = finalAttrs.version;
+-    hash = "sha256-p1VRrKT2kTDy48gDXPMHlLbfcokAOFeTZXGzTeO1SAE=";
++    hash = "sha256-xDeY0Bnwr+jCS0IpseWNgryQ3yV7RJ1VNNbOkT/xl5c=";
+   };
+ 
+   postUnpack = lib.optional cavaSupport ''
+@@ -151,7 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional traySupport libdbusmenu-gtk3
+   ++ lib.optional udevSupport udev
+   ++ lib.optional upowerSupport upower
+-  ++ lib.optional wireplumberSupport wireplumber_0_4
++  ++ lib.optional wireplumberSupport wireplumber
+   ++ lib.optional (cavaSupport || pipewireSupport) pipewire
+   ++ lib.optional (!stdenv.isLinux) libinotify-kqueue;
+ 

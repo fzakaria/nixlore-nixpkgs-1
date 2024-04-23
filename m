@@ -1,139 +1,56 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flips: 0-unstable-2023-03-15 -> 0-unstable-2024-04-17
-Date: Tue, 23 Apr 2024 11:25:49 +0000
-Message-ID: <306263.patch.3ebaf59838f0@nixpkgs.nixlore.dev>
-In-Reply-To: <306263@nixpkgs.nixlore.dev>
-References: <306263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glfw-wayland-minecraft: update to glfw 3.4
+Date: Tue, 23 Apr 2024 11:30:21 +0000
+Message-ID: <306264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306263/commits/3ebaf59838f03c3eea5a2bd1d4a7f8e016ab9820
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306264
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add AndersonTorres as maintainer
----
- .../flips/000-use-system-libdivsufsort.patch  | 15 +++++
- pkgs/by-name/fl/flips/package.nix             | 58 ++++++++++++-------
- .../fl/flips/use-system-libdivsufsort.patch   | 15 -----
- 3 files changed, 52 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/fl/flips/000-use-system-libdivsufsort.patch
- delete mode 100644 pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
 
-diff --git a/pkgs/by-name/fl/flips/000-use-system-libdivsufsort.patch b/pkgs/by-name/fl/flips/000-use-system-libdivsufsort.patch
-new file mode 100644
-index 000000000000..d621fe3a9f40
---- /dev/null
-+++ b/pkgs/by-name/fl/flips/000-use-system-libdivsufsort.patch
-@@ -0,0 +1,15 @@
-+diff --git a/Makefile b/Makefile
-+index b3d5aeb..a5acc08 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -83,9 +83,7 @@ endif
-+ 
-+ MOREFLAGS := $(CFLAGS_$(TARGET))
-+ 
-+-DIVSUF := $(SRCDIR)/libdivsufsort-2.0.1
-+-SOURCES += $(DIVSUF)/lib/divsufsort.c $(DIVSUF)/lib/sssort.c $(DIVSUF)/lib/trsort.c
-+-MOREFLAGS += -I$(DIVSUF)/include -DHAVE_CONFIG_H -D__STDC_FORMAT_MACROS
-++MOREFLAGS += -ldivsufsort
-+ 
-+ ifeq ($(TARGET),gtk)
-+   CFLAGS_G += -fopenmp
-diff --git a/pkgs/by-name/fl/flips/package.nix b/pkgs/by-name/fl/flips/package.nix
-index d697a10fad62..ec5d5a369384 100644
---- a/pkgs/by-name/fl/flips/package.nix
-+++ b/pkgs/by-name/fl/flips/package.nix
-@@ -1,32 +1,48 @@
--{ lib, stdenv, fetchFromGitHub, gtk3, libdivsufsort, pkg-config, wrapGAppsHook3 }:
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gtk3,
-+  libdivsufsort,
-+  pkg-config,
-+  stdenv,
-+  wrapGAppsHook3
-+}:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "flips";
--  version = "unstable-2023-03-15";
-+  version = "0-unstable-2024-04-17";
- 
-   src = fetchFromGitHub {
-     owner = "Alcaro";
-     repo = "Flips";
--    rev = "fdd5c6e34285beef5b9be759c9b91390df486c66";
--    hash = "sha256-uuHgpt7aWqiMTUILm5tAEGGeZrls3g/DdylYQgsfpTw=";
-+    rev = "20b0da9ab95d23da89f821bbddedb11b8e0e6531";
-+    hash = "sha256-/i/0FvZqMvG4FFIKaOtUe0A5BfG4NXjpBfLYIQOFky8=";
-   };
- 
--  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
--  buildInputs = [ gtk3 libdivsufsort ];
--  patches = [ ./use-system-libdivsufsort.patch ];
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--  buildPhase = ''
--    runHook preBuild
--    ./make.sh
--    runHook postBuild
--  '';
--
--  meta = with lib; {
--    description = "Patcher for IPS and BPS files";
-+  patches = [ ./000-use-system-libdivsufsort.patch ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    libdivsufsort
-+  ];
-+
-+  strictDeps = true;
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  meta = {
-     homepage = "https://github.com/Alcaro/Flips";
--    license = licenses.gpl3Plus;
--    maintainers = [ ];
--    platforms = platforms.linux;
-+    description = "A patcher for IPS and BPS files";
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "flips";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
-diff --git a/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch b/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
-deleted file mode 100644
-index d621fe3a9f40..000000000000
---- a/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/Makefile b/Makefile
--index b3d5aeb..a5acc08 100644
----- a/Makefile
--+++ b/Makefile
--@@ -83,9 +83,7 @@ endif
-- 
-- MOREFLAGS := $(CFLAGS_$(TARGET))
-- 
---DIVSUF := $(SRCDIR)/libdivsufsort-2.0.1
---SOURCES += $(DIVSUF)/lib/divsufsort.c $(DIVSUF)/lib/sssort.c $(DIVSUF)/lib/trsort.c
---MOREFLAGS += -I$(DIVSUF)/include -DHAVE_CONFIG_H -D__STDC_FORMAT_MACROS
--+MOREFLAGS += -ldivsufsort
-- 
-- ifeq ($(TARGET),gtk)
--   CFLAGS_G += -fopenmp
+## Description of changes
+
+The set-cursor patch is taken from: <https://github.com/Admicos/minecraft-wayland/pull/56>
+
+And other changes including fractional scaling is already upstreamed in 3.4 thus not needed anymore. I override the patch on the original glfw to de-duplicate the packaging code.
+
+I tested with `prismlauncher.override { withWaylandGLFW = true; }`, Minecraft 1.20.2, Java 17, on KDE 6 wayland session with a 125% scaled display. The game is indeed a native wayland window (checked in KWin debug console), and the cursor setting on opening game GUI (https://github.com/NixOS/nixpkgs/pull/293296#issuecomment-2002562523) is working correctly instead of crashing like the unpatched glfw.
+
+The set-cursor patch itself seems quite reasonable and probably is suitable for upstreaming? CC @DanShaders. Also I'm not sure if it's a good idea to patch unconditionally or conditionally on the glfw package, rather than a separated `glfw-wayland-minecraft`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306264
+base-commit: 3b797493a8cffaeb74ef52b373c9978fc7a70db7

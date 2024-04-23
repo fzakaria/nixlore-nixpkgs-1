@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] adbtuifm: init at 0.5.8
-Date: Tue, 23 Apr 2024 07:41:42 +0000
-Message-ID: <305495.merged.1713858102@nixpkgs.nixlore.dev>
-In-Reply-To: <305495@nixpkgs.nixlore.dev>
-References: <305495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 2.2.5 -> 2.2.10
+Date: Tue, 23 Apr 2024 08:27:18 +0000
+Message-ID: <305512.merged.1713860838@nixpkgs.nixlore.dev>
+In-Reply-To: <305512@nixpkgs.nixlore.dev>
+References: <305512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305512
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e68f2a37797d6d335829954ee9d94789625d7b94.
+Merged into master as c11f3bdd812051a60739a4cc9ed450e8ce8b2527.

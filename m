@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6 packages do not handle webp or avif image formats
-Date: Tue, 23 Apr 2024 07:14:19 +0000
-Message-ID: <304523.c2071593288@nixpkgs.nixlore.dev>
-In-Reply-To: <304523@nixpkgs.nixlore.dev>
-References: <304523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 6.0.2 to 6.0.3
+Date: Tue, 23 Apr 2024 13:53:12 +0000
+Message-ID: <304247.c2072381374@nixpkgs.nixlore.dev>
+In-Reply-To: <304247@nixpkgs.nixlore.dev>
+References: <304247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304523#issuecomment-2071593288
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304247#issuecomment-2072381374
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could do that, yeah. Do you want to submit a PR?
+Looks like peter-evans/create-pull-request is up-to-date now, so this is no longer needed.

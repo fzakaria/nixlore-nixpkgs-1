@@ -1,34 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: fix static build
-Date: Tue, 23 Apr 2024 13:29:40 +0000
-Message-ID: <306285.patch.1d4388214d85@nixpkgs.nixlore.dev>
-In-Reply-To: <306285@nixpkgs.nixlore.dev>
-References: <306285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 5.15.1 -> 5.15.3
+Date: Tue, 23 Apr 2024 13:30:06 +0000
+Message-ID: <306245.r2017281010@nixpkgs.nixlore.dev>
+In-Reply-To: <306245@nixpkgs.nixlore.dev>
+References: <306245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306285/commits/1d4388214d8515d3dfb438adf46703ed2878a542
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306245#pullrequestreview-2017281010
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed for nixos-anywhere
----
- pkgs/os-specific/linux/iproute/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 031dbfa700bc..c44ae627c8d1 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -46,7 +46,9 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
-   nativeBuildInputs = [ bison flex pkg-config ];
--  buildInputs = [ db iptables elfutils libmnl ];
-+  buildInputs = [ db iptables libmnl ]
-+    # needed to uploaded bpf programs
-+    ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ elfutils ];
- 
-   enableParallelBuilding = true;
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

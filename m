@@ -1,50 +1,62 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/71] python3Packages.chainer: fixup
-Date: Tue, 23 Apr 2024 03:55:11 +0000
-Message-ID: <306172.patch.3d91912b072a@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/71] blender: switch from addOpenGLRunpath to autoAddDriverRunpath
+Date: Tue, 23 Apr 2024 03:55:12 +0000
+Message-ID: <306172.patch.1ecf02a4aad4@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/3d91912b072af55b8b6a6582f14d10245e8959ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/1ecf02a4aad45ad8c0c7e83e071c5623f426ec77
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chainer/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/blender/default.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
-index 0ca1a2343941..e991ca82f3fa 100644
---- a/pkgs/development/python-modules/chainer/default.nix
-+++ b/pkgs/development/python-modules/chainer/default.nix
-@@ -10,6 +10,7 @@
-   numpy,
-   protobuf,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   six,
-   typing-extensions,
-@@ -20,7 +21,8 @@ buildPythonPackage rec {
-   version = "7.8.1.post1";
-   format = "setuptools";
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 09762d8eddac..99adaecb5b49 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -5,7 +5,7 @@
+   OpenAL,
+   OpenGL,
+   SDL,
+-  addDriverRunpath,
++  autoAddDriverRunpath,
+   alembic,
+   blender,
+   boost,
+@@ -226,7 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
+       python3Packages.wrapPython
+     ]
+     ++ lib.optionals cudaSupport [
+-      addDriverRunpath
++      autoAddDriverRunpath
+       cudaPackages.cuda_nvcc
+     ]
+     ++ lib.optionals waylandSupport [
+@@ -347,18 +347,9 @@ stdenv.mkDerivation (finalAttrs: {
+         --add-flags '--python-use-system-env'
+     '';
  
--  disabled = pythonOlder "3.7";
-+  # Uses NumPy's distutils, which are removed in Python 3.12.
-+  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
+-  # Set RUNPATH so that libcuda and libnvrtc in /run/opengl-driver(-32)/lib can be
+-  # found. See the explanation in libglvnd.
+-  postFixup =
+-    lib.optionalString cudaSupport ''
+-      for program in $out/bin/blender $out/bin/.blender-wrapped; do
+-        isELF "$program" || continue
+-        addDriverRunpath "$program"
+-      done
+-    ''
+-    + lib.optionalString stdenv.isDarwin ''
+-      makeWrapper $out/Applications/Blender.app/Contents/MacOS/Blender $out/bin/blender
+-    '';
++  postFixup = lib.optionalString stdenv.isDarwin ''
++    makeWrapper $out/Applications/Blender.app/Contents/MacOS/Blender $out/bin/blender
++  '';
  
-   src = fetchFromGitHub {
-     owner = "chainer";
-@@ -58,6 +60,9 @@ buildPythonPackage rec {
-     "ideep"
-   ];
- 
-+  # The checks require access to the GPU.
-+  doCheck = config.cudaSupport;
-+
-   pythonImportsCheck = [ "chainer" ];
- 
-   meta = with lib; {
+   passthru = {
+     python = python3;

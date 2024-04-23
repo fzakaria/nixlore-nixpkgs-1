@@ -1,26 +1,17 @@
-From: "claudiiii" <claudiiii@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: init at 1.0.0
-Date: Tue, 23 Apr 2024 11:34:43 +0000
-Message-ID: <306048.rc1576099700@nixpkgs.nixlore.dev>
-In-Reply-To: <306048.rc1576056933@nixpkgs.nixlore.dev>
-References: <306048@nixpkgs.nixlore.dev> <306048.rc1576056933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: don't pass buildFlagsArray as file
+Date: Tue, 23 Apr 2024 11:51:33 +0000
+Message-ID: <305908.r2017018759@nixpkgs.nixlore.dev>
+In-Reply-To: <305908@nixpkgs.nixlore.dev>
+References: <305908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306048#discussion_r1576099700
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305908#pullrequestreview-2017018759
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-> @@ -0,0 +1,113 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, fetchYarnDeps
-> +, buildGoModule
-> +, systemd
-> +, yarn
-> +, fixup-yarn-lock
+Approved.
 
-Yeah I ran into this error too, seems to be a very recent change: https://github.com/NixOS/nixpkgs/pull/281902
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenmath: unstable-2024-04-08 -> unstable-2024-04-19
-Date: Tue, 23 Apr 2024 12:55:12 +0000
-Message-ID: <306183.merged.1713876912@nixpkgs.nixlore.dev>
-In-Reply-To: <306183@nixpkgs.nixlore.dev>
-References: <306183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrap-terminal: fix eval
+Date: Tue, 23 Apr 2024 12:56:12 +0000
+Message-ID: <306274.merged.1713876972@nixpkgs.nixlore.dev>
+In-Reply-To: <306274@nixpkgs.nixlore.dev>
+References: <306274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306183
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306274
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e95a16df9f818ca446d2adcea35359eb9c688e0c.
+Merged into master as 448ecffcb42ecccd42675e4e089479065a65a9b1.

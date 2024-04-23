@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawterm: unstable-2024-04-05 -> unstable-2024-04-23
-Date: Tue, 23 Apr 2024 06:17:05 +0000
-Message-ID: <306188.patch.3bd366138304@nixpkgs.nixlore.dev>
-In-Reply-To: <306188@nixpkgs.nixlore.dev>
-References: <306188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pydrawise: 2024.3.0 -> 2024.4.0
+Date: Tue, 23 Apr 2024 06:21:56 +0000
+Message-ID: <306166.c2071494481@nixpkgs.nixlore.dev>
+In-Reply-To: <306166@nixpkgs.nixlore.dev>
+References: <306166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306188/commits/3bd366138304f90f4e9ead6d7d96928e341d52ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306166#issuecomment-2071494481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/drawterm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 306166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
-index e6d401ebc237..48d4720a735e 100644
---- a/pkgs/tools/admin/drawterm/default.nix
-+++ b/pkgs/tools/admin/drawterm/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "unstable-2024-04-05";
-+  version = "unstable-2024-04-23";
- 
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "c3d7782a0cbb0aee91edae9b2850d053f27a6f0e";
--    hash = "sha256-2Iluv/cRouAvKyH5W8llAJm+SrofFkE2N5WnnFf++EU=";
-+    rev = "c0951f2a3182d8b70ffe579bfd9da24c2b86e232";
-+    hash = "sha256-7y2Mte6R4yeayxdFSFGb9Q5M/GQwqyFb+AW/BFsQeZc=";
-   };
- 
-   enableParallelBuilding = true;
+  5 packages built:
+
+- home-assistant-component-tests.hydrawise
+- python311Packages.pydrawise
+- python311Packages.pydrawise.dist
+- python312Packages.pydrawise
+- python312Packages.pydrawise.dist

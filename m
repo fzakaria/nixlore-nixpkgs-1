@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pymongo: 4.6.2 -> 4.6.3
-Date: Tue, 23 Apr 2024 18:34:43 +0000
-Message-ID: <306343.closed.1713897283@nixpkgs.nixlore.dev>
-In-Reply-To: <306343@nixpkgs.nixlore.dev>
-References: <306343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 1.21.11-1 -> 7.0.0
+Date: Tue, 23 Apr 2024 18:35:28 +0000
+Message-ID: <306341.c2073139135@nixpkgs.nixlore.dev>
+In-Reply-To: <306341@nixpkgs.nixlore.dev>
+References: <306341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306343
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306341#issuecomment-2073139135
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The hash is leaking into the api version. Trying to track this down.
+
+```
+AssertionError: /api/forgejo/v1/version should not return 'development' but should contain a gitea compatibility version string. Got '73c190a+gitea-1.22.0' instead.
+```

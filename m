@@ -1,17 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Tarball job optimizations
-Date: Tue, 23 Apr 2024 06:46:58 +0000
-Message-ID: <306095.c2071531690@nixpkgs.nixlore.dev>
-In-Reply-To: <306095@nixpkgs.nixlore.dev>
-References: <306095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.awswrangler: 3.7.2 -> 3.7.3
+Date: Tue, 23 Apr 2024 06:47:46 +0000
+Message-ID: <306087.c2071534496@nixpkgs.nixlore.dev>
+In-Reply-To: <306087@nixpkgs.nixlore.dev>
+References: <306087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306095#issuecomment-2071531690
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306087#issuecomment-2071534496
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Building a list of tarballs? We throw it out anyway!
+Result of `nixpkgs-review pr 306087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I haven't looked now so far, but I thought that some of the expensive parts were there in order to evaluate stuff that normally doesn't get evaluated due to laziness, so that we find more evaluation errors.
+  4 packages built:
+
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist

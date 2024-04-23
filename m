@@ -1,51 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.stone: 3.3.1 -> 3.3.3
-Date: Tue, 23 Apr 2024 15:38:04 +0000
-Message-ID: <306314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.stone: refactor
+Date: Tue, 23 Apr 2024 15:38:05 +0000
+Message-ID: <306314.patch.ac67a0600536@nixpkgs.nixlore.dev>
+In-Reply-To: <306314@nixpkgs.nixlore.dev>
+References: <306314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306314/commits/ac67a0600536c473fe3d26becb911dbf51c4ed4f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dropbox/stone/compare/refs/tags/v3.3.1...v3.3.3
-
-Changelog: https://github.com/dropbox/stone/releases/tag/v3.3.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/stone/default.nix          | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306314
-base-commit: 10deeda9c1a6b64ce3c1777247357c98ef9de68d
+diff --git a/pkgs/development/python-modules/stone/default.nix b/pkgs/development/python-modules/stone/default.nix
+index 888c98cd6279..a5adeb1ef0fd 100644
+--- a/pkgs/development/python-modules/stone/default.nix
++++ b/pkgs/development/python-modules/stone/default.nix
+@@ -4,20 +4,21 @@
+ , mock
+ , ply
+ , pytestCheckHook
+-, six
+ , pythonOlder
++, setuptools
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "stone";
+   version = "3.3.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "dropbox";
+-    repo = pname;
++    repo = "stone";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-0FWdYbv+paVU3Wj6g9OrSNUB0pH8fLwTkhVIBPeFB/U=";
+   };
+@@ -25,12 +26,16 @@ buildPythonPackage rec {
+   postPatch = ''
+     # https://github.com/dropbox/stone/issues/288
+     substituteInPlace stone/frontend/ir_generator.py \
+-      --replace "inspect.getargspec" "inspect.getfullargspec"
++      --replace-fail "inspect.getargspec" "inspect.getfullargspec"
+     substituteInPlace setup.py \
+-      --replace "'pytest-runner == 5.2.0'," ""
++      --replace-fail "'pytest-runner == 5.2.0'," ""
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     ply
+     six
+   ];
+@@ -50,10 +55,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Official Api Spec Language for Dropbox";
+-    mainProgram = "stone";
+     homepage = "https://github.com/dropbox/stone";
+     changelog = "https://github.com/dropbox/stone/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
++    mainProgram = "stone";
+   };
+ }

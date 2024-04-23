@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: fix cross compilation
-Date: Mon, 22 Apr 2024 19:11:50 +0000
-Message-ID: <298001.c2070706686@nixpkgs.nixlore.dev>
-In-Reply-To: <298001@nixpkgs.nixlore.dev>
-References: <298001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add a name option to all systemd units
+Date: Tue, 23 Apr 2024 09:58:51 +0000
+Message-ID: <297726.merged.1713866331@nixpkgs.nixlore.dev>
+In-Reply-To: <297726@nixpkgs.nixlore.dev>
+References: <297726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298001#issuecomment-2070706686
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297726
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-does-nixos-rebuild-want-me-to-install-a-library/43733/14
+Merged into master as 5a2d4496d31e30b9ca709dcd3cb43c930a1b26ac.

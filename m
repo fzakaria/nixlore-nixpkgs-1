@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nawk: 20240311 -> 20240422
-Date: Tue, 23 Apr 2024 20:27:57 +0000
-Message-ID: <305939.merged.1713904077@nixpkgs.nixlore.dev>
-In-Reply-To: <305939@nixpkgs.nixlore.dev>
-References: <305939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxipng: 9.0.0 -> 9.1.1
+Date: Tue, 23 Apr 2024 20:28:16 +0000
+Message-ID: <305955.r2018243297@nixpkgs.nixlore.dev>
+In-Reply-To: <305955@nixpkgs.nixlore.dev>
+References: <305955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305939
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305955#pullrequestreview-2018243297
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374f26f9fb2b1d63807947e5d1d9e937870dcef0.
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64 & macos 12 x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

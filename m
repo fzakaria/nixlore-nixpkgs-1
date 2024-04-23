@@ -1,72 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.psrpcore: format with nixfmt
-Date: Tue, 23 Apr 2024 20:47:49 +0000
-Message-ID: <306390.patch.80ad1d77acba@nixpkgs.nixlore.dev>
-In-Reply-To: <306390@nixpkgs.nixlore.dev>
-References: <306390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bambu-studio, orca-slicer: prevent collision of LICENSE
+Date: Tue, 23 Apr 2024 20:48:12 +0000
+Message-ID: <306391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306390/commits/80ad1d77acba973ba8322c2d9a1fa1b648ada993
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306391
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/psrpcore/default.nix       | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
-index b3e9c391fc7c..102d9ce9b7c0 100644
---- a/pkgs/development/python-modules/psrpcore/default.nix
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, buildPythonPackage
--, cryptography
--, fetchFromGitHub
--, powershell
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, xmldiff
-+{
-+  lib,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchFromGitHub,
-+  powershell,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  xmldiff,
- }:
- 
- buildPythonPackage rec {
-@@ -23,13 +24,9 @@ buildPythonPackage rec {
-     hash = "sha256-YThumRHMOTyhP6/EmNEew47v/X4Y1aYg1nvgZJz2XUg=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    cryptography
--  ];
-+  dependencies = [ cryptography ];
- 
-   nativeCheckInputs = [
-     powershell
-@@ -37,9 +34,7 @@ buildPythonPackage rec {
-     xmldiff
-   ];
- 
--  pythonImportsCheck = [
--    "psrpcore"
--  ];
-+  pythonImportsCheck = [ "psrpcore" ];
- 
-   meta = with lib; {
-     description = "Library for the PowerShell Remoting Protocol (PSRP)";
+follow up to https://github.com/NixOS/nixpkgs/pull/300901
+
+we can drop formatting commits if people prefer
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306391
+base-commit: 0e7e9561350c68125627534b7c0f2d3cd5d32151

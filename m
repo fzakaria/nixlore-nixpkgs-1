@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.9.1 -> 0.10.1
-Date: Tue, 23 Apr 2024 23:11:43 +0000
-Message-ID: <306393.c2073636220@nixpkgs.nixlore.dev>
-In-Reply-To: <306393@nixpkgs.nixlore.dev>
-References: <306393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffado: Remove Qt dependency
+Date: Tue, 23 Apr 2024 23:11:48 +0000
+Message-ID: <306407.c2073636290@nixpkgs.nixlore.dev>
+In-Reply-To: <306407@nixpkgs.nixlore.dev>
+References: <306407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306393#issuecomment-2073636220
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306407#issuecomment-2073636290
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+Hiding whitespace changes (or using difftastic) will help.

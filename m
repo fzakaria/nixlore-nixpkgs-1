@@ -1,69 +1,49 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.21.11-1 -> 7.0.0
-Date: Tue, 23 Apr 2024 20:34:47 +0000
-Message-ID: <306341.r2018253284@nixpkgs.nixlore.dev>
-In-Reply-To: <306341@nixpkgs.nixlore.dev>
-References: <306341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sketchybar-app-font: pkgs/data/fonts -> pkgs/by-name
+Date: Tue, 23 Apr 2024 20:35:56 +0000
+Message-ID: <306377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306341#pullrequestreview-2018253284
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306377
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 8b9ee46ff5d3..15d603ea28a1 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -141,7 +141,7 @@ let
-         assert "BEGIN PGP PUBLIC KEY BLOCK" in server.succeed("curl http://localhost:3000/api/v1/signing-key.gpg")
- 
-         api_version = json.loads(server.succeed("curl http://localhost:3000/api/forgejo/v1/version")).get("version")
--        assert "development" != api_version and "-gitea-" in api_version, (
-+        assert "development" != api_version and "+gitea-" in api_version, (
-             "/api/forgejo/v1/version should not return 'development' "
-             + f"but should contain a gitea compatibility version string. Got '{api_version}' instead."
-         )
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 30c22ec8af1c..6ffad74b6fd0 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -46,21 +46,18 @@ buildGoModule rec {
-     owner = "forgejo";
-     repo = "forgejo";
-     rev = "v${version}";
--    hash = "sha256-FpNMCSZSMiRtxQ4lNfOVt70kHe1SdHZr6F5XOdJz/hM=";
-+    hash = "sha256-+M+Qr4fYLTOEhVu9HfJ7DtGqbWrKcsZszed6PfoZuFI=";
-     # Forgejo has multiple different version strings that need to be provided
-     # via ldflags.  main.ForgejoVersion for example is a combination of a
-     # hardcoded gitea compatibility version string (in the Makefile) and
-     # git describe and is easiest to get by invoking the Makefile.
-     # So we do that, store it the src FOD to then extend the ldflags array
-     # in preConfigure.
--    # The `echo -e >> Makefile` is temporary and already part of the next
--    # major release.  Furthermore, the ldflags will change next major release
--    # and need to be updated accordingly.
-     leaveDotGit = true;
-+    deepClone = true;
-     postFetch = ''
-       cd "$out"
--      echo -e 'show-version-full:\n\t@echo ''${FORGEJO_VERSION}' >> Makefile
--      make show-version-full > FULL_VERSION
-+      make show-version-api > FULL_VERSION
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
-@@ -98,7 +95,7 @@ buildGoModule rec {
-   ];
- 
-   preConfigure = ''
--    export ldflags+=" -X code.gitea.io/gitea/routers/api/forgejo/v1.ForgejoVersion=$(cat FULL_VERSION) -X main.ForgejoVersion=$(cat FULL_VERSION)"
-+    export ldflags+=" -X main.ForgejoVersion=$(cat FULL_VERSION)"
-   '';
- 
-   preBuild = ''
-```
+## Description of changes
+Looking to take advantage of nixpkgs-merge-bot for some of the packages I maintain. Moving these to by-name.
+Splitting off https://github.com/NixOS/nixpkgs/pull/303961
 
-There is also another failing test command. Will look into that one as well.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306377
+base-commit: 44cbc4f74962a2e39f0c35b415bc628a6a6b50db

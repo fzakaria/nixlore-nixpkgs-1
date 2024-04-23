@@ -1,23 +1,15 @@
-From: "LilleAila" <LilleAila@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vesktop: add --enable-wayland-ime flag to NIXOS_OZONE_WL
-Date: Tue, 23 Apr 2024 16:10:46 +0000
-Message-ID: <306310.rc1576526595@nixpkgs.nixlore.dev>
-In-Reply-To: <306310.rc1576516668@nixpkgs.nixlore.dev>
-References: <306310@nixpkgs.nixlore.dev> <306310.rc1576516668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] world-wall-clock: init at 0.1.4
+Date: Tue, 23 Apr 2024 16:11:48 +0000
+Message-ID: <306171.c2072839769@nixpkgs.nixlore.dev>
+In-Reply-To: <306171@nixpkgs.nixlore.dev>
+References: <306171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306310#discussion_r1576526595
-X-GitHub-Login: LilleAila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306171#issuecomment-2072839769
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -128,6 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
->        makeWrapper ${electron}/bin/electron $out/bin/vesktop \
->          --add-flags $out/opt/Vesktop/resources/app.asar \
->          ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
-> +        ${lib.optionalString withWaylandIME "--add-flags \"--enable-wayland-ime\""} \
->          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-
-The value is set to false by default, so users who do not want it should not get any extra overhead.
+I noticed that packages like these are now supposed to be declared in the `pkgs/by-name` filetree, so I added a commit to move it there instead of linking to `pkgs/applications/misc` filetree from the top-level `all-packages.nix`.

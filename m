@@ -1,22 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teto/haskell tools nvim enable tests
-Date: Tue, 23 Apr 2024 08:26:28 +0000
-Message-ID: <302147.c2071717444@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 10:26:59 +0000
+Message-ID: <302147.c2071953160@nixpkgs.nixlore.dev>
 In-Reply-To: <302147@nixpkgs.nixlore.dev>
 References: <302147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302147#issuecomment-2071717444
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302147#issuecomment-2071953160
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any case in which we would want to be able to build a Neovim plugin for any other lua versions?
+> How do you set copy_directories (= plugin/after/doc...) today ? 
 
-None I can think of. 
+It defaults to adding the rtp directories if they exist (if you leave the input empty).
 
-> One of the labels is neovim (indicating that it's a Neovim plugin).
-> This is either set via an input or picked up from the GitHub repo metadata.
+> isn't there a neovim input already ?
 
-I think defining it by an input that then enables the label makes more sense. How do you set `copy_directories` (= plugin/after/doc...) today ? isn't there a `neovim` input already ?
+No. I decided to cater to neovim plugins by default, making it possible to disable neovim specific behaviour by setting the inputs explicitly.

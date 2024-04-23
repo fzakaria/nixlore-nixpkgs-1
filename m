@@ -1,60 +1,78 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moneydance: 2023.3_5064 -> 2024.1_5118
-Date: Tue, 23 Apr 2024 20:19:52 +0000
-Message-ID: <306372.patch.9a2258930a8f@nixpkgs.nixlore.dev>
-In-Reply-To: <306372@nixpkgs.nixlore.dev>
-References: <306372@nixpkgs.nixlore.dev>
+Subject: Unable to run container jobs using `services.github-runners`
+Date: Tue, 23 Apr 2024 20:20:29 +0000
+Message-ID: <306373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306372/commits/9a2258930a8f71adba6f512b8a041c489c26c919
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306373
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moneydance/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-index 5222684f706b..0c86365380f4 100644
---- a/pkgs/by-name/mo/moneydance/package.nix
-+++ b/pkgs/by-name/mo/moneydance/package.nix
-@@ -1,16 +1,22 @@
--{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, jvmFlags ? [ ] }:
--let jdk = openjdk21.override { enableJavaFX = true; };
--in stdenv.mkDerivation (finalAttrs: {
-+{ lib, stdenv, fetchzip, makeWrapper, openjdk22, openjfx22, jvmFlags ? [ ] }:
-+let
-+  openjfx = openjfx22;
-+  jdk = openjdk22.override {
-+    enableJavaFX = true;
-+    inherit openjfx;
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "moneydance";
--  version = "2023.3_5064";
-+  version = "2024.1_5118";
- 
-   src = fetchzip {
--    url = "https://infinitekind.com/stabledl/${finalAttrs.version}/moneydance-linux.tar.gz";
--    hash = "sha256-jHr1V/gV1seenw2Q0/G405lTiabEYEsOS8p/XyByrtM=";
-+    url = "https://infinitekind.com/stabledl/2024_5118/moneydance-linux.tar.gz";
-+    hash = "sha256-wwSb3CuhuXB4I9jq+TpLPbd1k9UzqQbAaZkGKgi+nns=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ jdk openjfx21 ];
-+  buildInputs = [ jdk openjfx ];
- 
-   # Note the double escaping in the call to makeWrapper. The escapeShellArgs
-   # call quotes each element of the flags list as a word[1] and returns a
-@@ -43,6 +49,7 @@ in stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://infinitekind.com/moneydance";
-+    changelog = "https://infinitekind.com/stabledl/2024_5118/changelog.txt";
-     description = "An easy to use and full-featured personal finance app that doesn't compromise your privacy";
-     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-     license = lib.licenses.unfree;
+Jobs fail when using a `container:` declaration in GitHub workflows, using a non-NixOS image.
+
+The container is well built and run, but the all the GitHub Actions run inside it will crash with:
+
+```
+/nix/store/jk6qarf9kzfl49v7mgpyhwmg1znhcax0-docker-24.0.5/bin/docker exec  6b346de7d0c9f8d99cdca256f1119c5d2af04625baa91e3ad1d0f4afbf978953 sh -c "cat /etc/*release | grep ^ID"
+OCI runtime exec failed: exec failed: unable to start container process: exec: "/__e/node20/bin/node": stat /__e/node20/bin/node: no such file or directory: unknown
+```
+
+Adding a rudimentary log step reveals that the node executable is there:
+
+```
+ls -l /__e
+total 0
+lrwxrwxrwx 1 root root 57 Jan  1  1970 node20 -> /nix/store/6wq28hcbiclvmwgphry7jsy3w7mzypqc-nodejs-20.9.0
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Set up a GitHub runner using `services.github-runners`.
+2. Define a GitHub action like this one:
+
+```yaml
+jobs:
+  build:
+    container:
+      image: ubuntu:latest
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+```
+
+### Expected behavior
+
+GitHub Actions should execute OK even when run under containers.
+
+### Additional context
+
+My suspicion is that we have a non-NixOS container (e.g. `debian`) that is trying to run to a NixOS executable (since the path to the symlink above does point to the Nix store). 
+
+### Notify maintainers
+
+@veehaitch , @thomasjm 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+Will fill it later, since I don't have access to the runner at this moment.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306373

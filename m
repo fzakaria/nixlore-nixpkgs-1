@@ -1,48 +1,31 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/71] ucx: switch to CUDA stubs outputs
-Date: Tue, 23 Apr 2024 03:54:22 +0000
-Message-ID: <306172.patch.2f3121afd7e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/71] ucc: switch to CUDA stubs outputs
+Date: Tue, 23 Apr 2024 03:54:23 +0000
+Message-ID: <306172.patch.6827d973a389@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/2f3121afd7e060419f91bc1cecee246f7a272305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/6827d973a389cd52b1296b3defe61380c0b3924f
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ucx/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/ucc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-index 8f134cd594e3..ea9ba982da14 100644
---- a/pkgs/development/libraries/ucx/default.nix
-+++ b/pkgs/development/libraries/ucx/default.nix
-@@ -48,23 +48,19 @@ stdenv.mkDerivation rec {
-     rdma-core
-     zlib
-   ] ++ lib.optionals enableCuda [
-+    cudaPackages.cuda_cudart
-     cudaPackages.cuda_cudart
-     cudaPackages.cuda_nvml_dev
- 
-   ] ++ lib.optionals enableRocm rocmList;
- 
--  LDFLAGS = lib.optionals enableCuda [
--    # Fake libnvidia-ml.so (the real one is deployed impurely)
--    "-L${lib.getLib cudaPackages.cuda_nvml_dev}/lib/stubs"
--  ];
--
-   configureFlags = [
-     "--with-rdmacm=${lib.getDev rdma-core}"
-     "--with-dc"
-     "--with-rc"
-     "--with-dm"
-     "--with-verbs=${lib.getDev rdma-core}"
--  ] ++ lib.optionals enableCuda [ "--with-cuda=${cudaPackages.cuda_cudart}" ]
-+  ] ++ lib.optionals enableCuda [ "--with-cuda=${lib.getOutput "stubs" cudaPackages.cuda_cudart}" ]
-   ++ lib.optional enableRocm "--with-rocm=${rocm}";
+diff --git a/pkgs/development/libraries/ucc/default.nix b/pkgs/development/libraries/ucc/default.nix
+index 52d9ad2ff7d6..74dc491a0bb0 100644
+--- a/pkgs/development/libraries/ucc/default.nix
++++ b/pkgs/development/libraries/ucc/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+    ++ lib.optional enableSse41 "--with-sse41"
+    ++ lib.optional enableSse42 "--with-sse42"
+    ++ lib.optional enableAvx "--with-avx"
+-   ++ lib.optional enableCuda "--with-cuda=${cudaPackages.cuda_cudart}";
++   ++ lib.optional enableCuda "--with-cuda=${lib.getOutput "stubs" cudaPackages.cuda_cudart}";
  
    postInstall = ''
+     find $out/lib/ -name "*.la" -exec rm -f \{} \;

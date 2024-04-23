@@ -1,78 +1,53 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/71] python3Packages.tensorrt: fixup
-Date: Tue, 23 Apr 2024 03:54:26 +0000
-Message-ID: <306172.patch.950c598f621c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/71] ctranslate2: switch from rec to finalAttrs
+Date: Tue, 23 Apr 2024 03:54:27 +0000
+Message-ID: <306172.patch.06e79ad647b3@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/950c598f621c3e0890947bb2246f5c2b75954082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/06e79ad647b328d1f5ce53218a3b391d8be513e3
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tensorrt/default.nix       | 26 ++++++-------------
- 1 file changed, 8 insertions(+), 18 deletions(-)
+ pkgs/development/libraries/ctranslate2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorrt/default.nix b/pkgs/development/python-modules/tensorrt/default.nix
-index b69986fdc7e7..00716917631e 100644
---- a/pkgs/development/python-modules/tensorrt/default.nix
-+++ b/pkgs/development/python-modules/tensorrt/default.nix
-@@ -4,40 +4,30 @@
-   autoAddDriverRunpath,
-   buildPythonPackage,
-   autoPatchelfHook,
--  unzip,
-   cudaPackages,
- }:
- 
+diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
+index 4668404f9794..94cefc99e7d1 100644
+--- a/pkgs/development/libraries/ctranslate2/default.nix
++++ b/pkgs/development/libraries/ctranslate2/default.nix
+@@ -22,14 +22,14 @@
  let
--  pyVersion = "${lib.versions.major python.version}${lib.versions.minor python.version}";
-+  pyVersion = lib.versions.majorMinor python.version;
-+  version = cudaPackages.utils.majorMinorPatch cudaPackages.tensorrt.version;
+   cmakeBool = b: if b then "ON" else "OFF";
  in
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "tensorrt";
--  version = lib.optionalString (cudaPackages ? tensorrt) cudaPackages.tensorrt.version;
-+  inherit version;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ctranslate2";
+   version = "4.4.0";
  
--  src = cudaPackages.tensorrt.src;
-+  src = "${cudaPackages.tensorrt.python}/python/tensorrt-${version}-cp${pyVersion}-none-linux_x86_64.whl";
- 
-   format = "wheel";
--  # We unpack the wheel ourselves because of the odd packaging.
--  dontUseWheelUnpack = true;
- 
-   nativeBuildInputs = [
--    unzip
-     autoPatchelfHook
-     autoAddDriverRunpath
-   ];
- 
--  preUnpack = ''
--    mkdir -p dist
--    tar --strip-components=2 -xf "$src" --directory=dist \
--      "TensorRT-${version}/python/tensorrt-${version}-cp${pyVersion}-none-linux_x86_64.whl"
--  '';
--
--  sourceRoot = ".";
--
-   buildInputs = [
--    cudaPackages.cudnn
-     cudaPackages.tensorrt
-+    # NOTE: Make sure to use the version of CUDNN which satisfies the requirements of TensorRT.
-+    cudaPackages.tensorrt.passthru.cudnn
-   ];
- 
-   pythonImportsCheck = [ "tensorrt" ];
-@@ -48,6 +38,6 @@ buildPythonPackage rec {
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ aidalgol ];
--    broken = !(cudaPackages ? tensorrt) || !(cudaPackages ? cudnn);
-+    broken = !(cudaPackages ? tensorrt);
+   src = fetchFromGitHub {
+     owner = "OpenNMT";
+     repo = "CTranslate2";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-E/ulk+Oo1zEP+sCKMZuMVSoO0MDjQ2opTflSwLmCJMw=";
+     fetchSubmodules = true;
    };
- }
+@@ -86,11 +86,11 @@ stdenv.mkDerivation rec {
+     description = "Fast inference engine for Transformer models";
+     mainProgram = "ct2-translator";
+     homepage = "https://github.com/OpenNMT/CTranslate2";
+-    changelog = "https://github.com/OpenNMT/CTranslate2/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/OpenNMT/CTranslate2/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa misuzu ];
+     broken =
+       (lib.versionOlder cudaPackages.cudaVersion "11.4")
+       || !(withCuDNN -> withCUDA);
+   };
+-}
++})

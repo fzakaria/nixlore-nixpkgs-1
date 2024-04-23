@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: support `systemd-veritysetup-generator`
-Date: Tue, 23 Apr 2024 09:55:22 +0000
-Message-ID: <305999.c2071896162@nixpkgs.nixlore.dev>
-In-Reply-To: <305999@nixpkgs.nixlore.dev>
-References: <305999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.8.1 -> 2.9.0
+Date: Tue, 23 Apr 2024 10:31:26 +0000
+Message-ID: <306033.r2016863859@nixpkgs.nixlore.dev>
+In-Reply-To: <306033@nixpkgs.nixlore.dev>
+References: <306033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305999#issuecomment-2071896162
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306033#pullrequestreview-2016863859
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a nice way into the right direction! Also thanks for writing a test for it :heart: .
+Approved.
+
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>

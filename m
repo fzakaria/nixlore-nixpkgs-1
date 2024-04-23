@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.maestral: 1.9.2 -> 1.9.3
-Date: Tue, 23 Apr 2024 02:17:38 +0000
-Message-ID: <306156.patch.9bf3beeac858@nixpkgs.nixlore.dev>
-In-Reply-To: <306156@nixpkgs.nixlore.dev>
-References: <306156@nixpkgs.nixlore.dev>
+Subject: tabby: support vulkan backend and consider defaulting to it
+Date: Tue, 23 Apr 2024 02:27:49 +0000
+Message-ID: <306157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306156/commits/9bf3beeac858e0673cb01ec9b5136b1fdb50ac83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306157
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/maestral/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Using tabby is complicated by needing a different configuration depending on the hardware and versions of kernel modules in use on the host machine.
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 4a733bb60a6f..5e658bdea69f 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "maestral";
--  version = "1.9.2";
-+  version = "1.9.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "SamSchott";
-     repo = "maestral";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Bb0yE2OKdlZd6ZsTEWOD+hMuV41fZanesY49L+v4BBE=";
-+    hash = "sha256-h7RDaCVICi3wl6/b1s01cINhFirDOpOXoxTPZIBH3jE=";
-   };
- 
-   propagatedBuildInputs = [
+tabby recently gained support for a vulkan backend which cares much less about having specific versions of nvidia or AMD kernel modules and supports both vendors with one build.
+
+Making the vulkan backend the default once it's supported would be neat!
+
+I tried it out with this [modified tabby/default.nix](https://github.com/LunNova/nixos-configs/blob/68d17af7441e75fd70c82ec8db7e909e063cff9a/packages/tabby/default.nix) and it seems to work but I made a mess of the cuda/rocm support in the process.
+
+cc @ghthor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306157

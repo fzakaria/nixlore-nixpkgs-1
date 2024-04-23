@@ -1,13 +1,13 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] adbtuifm: init at 0.5.8
-Date: Tue, 23 Apr 2024 04:27:48 +0000
-Message-ID: <305495.rc1575623846@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 04:38:21 +0000
+Message-ID: <305495.rc1575629460@nixpkgs.nixlore.dev>
 In-Reply-To: <305495.rc1575418786@nixpkgs.nixlore.dev>
 References: <305495@nixpkgs.nixlore.dev> <305495.rc1575418786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495#discussion_r1575623846
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495#discussion_r1575629460
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "adbtuifm is a TUI-based file manager for the Android Debug Bridge, to make transfers between the device and client easier";
 
-Okay, I can fix that. 
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
 
-As a general question, for small changes like this for a PR on nixpkgs, would it be better to have multiple commits fixing different issues or rather to rebase every time something needs to be changed?
+one commit per "unit"

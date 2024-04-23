@@ -1,49 +1,368 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastfetch: pkgs/tools/misc -> pkgs/by-name
-Date: Tue, 23 Apr 2024 20:38:49 +0000
-Message-ID: <306380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastfetch: pkgs/tools/misc -> pkgs/by-name
+Date: Tue, 23 Apr 2024 20:38:50 +0000
+Message-ID: <306380.patch.3b0afb7cccff@nixpkgs.nixlore.dev>
+In-Reply-To: <306380@nixpkgs.nixlore.dev>
+References: <306380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306380/commits/3b0afb7cccff5aa2867755990854af8d8c8ae668
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Looking to take advantage of nixpkgs-merge-bot for some of the packages I maintain. Moving these to by-name.
-Splitting off https://github.com/NixOS/nixpkgs/pull/303961
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/fastfetch/package.nix | 161 ++++++++++++++++++++++++++
+ pkgs/tools/misc/fastfetch/default.nix | 158 -------------------------
+ pkgs/top-level/all-packages.nix       |   4 -
+ 3 files changed, 161 insertions(+), 162 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fastfetch/package.nix
+ delete mode 100644 pkgs/tools/misc/fastfetch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306380
-base-commit: 44cbc4f74962a2e39f0c35b415bc628a6a6b50db
+diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
+new file mode 100644
+index 000000000000..3524b3db3231
+--- /dev/null
++++ b/pkgs/by-name/fa/fastfetch/package.nix
+@@ -0,0 +1,161 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, chafa
++, cmake
++, darwin
++, dbus
++, dconf
++, ddcutil
++, glib
++, hwdata
++, imagemagick_light
++, libXrandr
++, libglvnd
++, libpulseaudio
++, libselinux
++, libsepol
++, libxcb
++, makeBinaryWrapper
++, networkmanager
++, nix-update-script
++, ocl-icd
++, opencl-headers
++, overrideSDK
++, pcre
++, pcre2
++, pkg-config
++, python3
++, rpm
++, sqlite
++, testers
++, util-linux
++, vulkan-loader
++, wayland
++, xfce
++, xorg
++, yyjson
++, zlib
++, rpmSupport ? false
++, vulkanSupport ? true
++, waylandSupport ? true
++, x11Support ? true
++}:
++let
++  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
++  pname = "fastfetch";
++  version = "2.9.2";
++
++  src = fetchFromGitHub {
++    owner = "fastfetch-cli";
++    repo = "fastfetch";
++    rev = finalAttrs.version;
++    hash = "sha256-SEt/qw8ixlgRY2+fqyCmhqzLVoAw/BMl//JqQxbuB0s=";
++  };
++
++  outputs = [ "out" "man" ];
++
++  nativeBuildInputs = [
++    cmake
++    makeBinaryWrapper
++    pkg-config
++    python3
++  ];
++
++  buildInputs = [
++    chafa
++    imagemagick_light
++    pcre
++    pcre2
++    sqlite
++    yyjson
++  ] ++ lib.optionals stdenv.isLinux [
++    dbus
++    dconf
++    ddcutil
++    glib
++    hwdata
++    libpulseaudio
++    libselinux
++    libsepol
++    networkmanager
++    ocl-icd
++    opencl-headers
++    util-linux
++    zlib
++  ] ++ lib.optionals rpmSupport [
++    rpm
++  ] ++ lib.optionals vulkanSupport [
++    vulkan-loader
++  ] ++ lib.optionals waylandSupport [
++    wayland
++  ] ++ lib.optionals x11Support [
++    libXrandr
++    libglvnd
++    libxcb
++    xorg.libXau
++    xorg.libXdmcp
++    xorg.libXext
++  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [
++    xfce.xfconf
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
++    Apple80211
++    AppKit
++    AVFoundation
++    Cocoa
++    CoreDisplay
++    CoreVideo
++    CoreWLAN
++    DisplayServices
++    IOBluetooth
++    MediaRemote
++    OpenCL
++    SystemConfiguration
++    darwin.moltenvk
++  ]);
++
++  cmakeFlags = [
++    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
++    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
++    (lib.cmakeBool "ENABLE_DRM" false)
++    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
++    (lib.cmakeBool "ENABLE_OSMESA" false)
++    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
++    (lib.cmakeBool "ENABLE_GLX" x11Support)
++    (lib.cmakeBool "ENABLE_RPM" rpmSupport)
++    (lib.cmakeBool "ENABLE_VULKAN" x11Support)
++    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
++    (lib.cmakeBool "ENABLE_X11" x11Support)
++    (lib.cmakeBool "ENABLE_XCB" x11Support)
++    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
++    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
++    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/fastfetch \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
++    wrapProgram $out/bin/flashfetch \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "fastfetch -v | cut -d '(' -f 1";
++      version = "fastfetch ${finalAttrs.version}";
++    };
++  };
++
++  meta = {
++    description = "Like neofetch, but much faster because written in C";
++    homepage = "https://github.com/fastfetch-cli/fastfetch";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gerg-l khaneliman federicoschonborn ];
++    platforms = lib.platforms.all;
++    mainProgram = "fastfetch";
++  };
++})
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+deleted file mode 100644
+index 27da89ceb31a..000000000000
+--- a/pkgs/tools/misc/fastfetch/default.nix
++++ /dev/null
+@@ -1,158 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, chafa
+-, cmake
+-, darwin
+-, dbus
+-, dconf
+-, ddcutil
+-, glib
+-, hwdata
+-, imagemagick_light
+-, libXrandr
+-, libglvnd
+-, libpulseaudio
+-, libselinux
+-, libsepol
+-, libxcb
+-, makeBinaryWrapper
+-, networkmanager
+-, nix-update-script
+-, ocl-icd
+-, opencl-headers
+-, pcre
+-, pcre2
+-, pkg-config
+-, python3
+-, rpm
+-, sqlite
+-, testers
+-, util-linux
+-, vulkan-loader
+-, wayland
+-, xfce
+-, xorg
+-, yyjson
+-, zlib
+-, rpmSupport ? false
+-, vulkanSupport ? true
+-, waylandSupport ? true
+-, x11Support ? true
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "fastfetch";
+-  version = "2.9.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "fastfetch-cli";
+-    repo = "fastfetch";
+-    rev = finalAttrs.version;
+-    hash = "sha256-SEt/qw8ixlgRY2+fqyCmhqzLVoAw/BMl//JqQxbuB0s=";
+-  };
+-
+-  outputs = [ "out" "man" ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    makeBinaryWrapper
+-    pkg-config
+-    python3
+-  ];
+-
+-  buildInputs = [
+-    chafa
+-    imagemagick_light
+-    pcre
+-    pcre2
+-    sqlite
+-    yyjson
+-  ] ++ lib.optionals stdenv.isLinux [
+-    dbus
+-    dconf
+-    ddcutil
+-    glib
+-    hwdata
+-    libpulseaudio
+-    libselinux
+-    libsepol
+-    networkmanager
+-    ocl-icd
+-    opencl-headers
+-    util-linux
+-    zlib
+-  ] ++ lib.optionals rpmSupport [
+-    rpm
+-  ] ++ lib.optionals vulkanSupport [
+-    vulkan-loader
+-  ] ++ lib.optionals waylandSupport [
+-    wayland
+-  ] ++ lib.optionals x11Support [
+-    libXrandr
+-    libglvnd
+-    libxcb
+-    xorg.libXau
+-    xorg.libXdmcp
+-    xorg.libXext
+-  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [
+-    xfce.xfconf
+-  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
+-    Apple80211
+-    AppKit
+-    AVFoundation
+-    Cocoa
+-    CoreDisplay
+-    CoreVideo
+-    CoreWLAN
+-    DisplayServices
+-    IOBluetooth
+-    MediaRemote
+-    OpenCL
+-    SystemConfiguration
+-    darwin.moltenvk
+-  ]);
+-
+-  cmakeFlags = [
+-    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
+-    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
+-    (lib.cmakeBool "ENABLE_DRM" false)
+-    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
+-    (lib.cmakeBool "ENABLE_OSMESA" false)
+-    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
+-    (lib.cmakeBool "ENABLE_GLX" x11Support)
+-    (lib.cmakeBool "ENABLE_RPM" rpmSupport)
+-    (lib.cmakeBool "ENABLE_VULKAN" x11Support)
+-    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
+-    (lib.cmakeBool "ENABLE_X11" x11Support)
+-    (lib.cmakeBool "ENABLE_XCB" x11Support)
+-    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
+-    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
+-    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
+-  ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/fastfetch \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
+-    wrapProgram $out/bin/flashfetch \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-      command = "fastfetch -v | cut -d '(' -f 1";
+-      version = "fastfetch ${finalAttrs.version}";
+-    };
+-  };
+-
+-  meta = {
+-    description = "Like neofetch, but much faster because written in C";
+-    homepage = "https://github.com/fastfetch-cli/fastfetch";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ gerg-l khaneliman federicoschonborn ];
+-    platforms = lib.platforms.all;
+-    mainProgram = "fastfetch";
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9c7406319b1..dda4b2cbb394 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1781,10 +1781,6 @@ with pkgs;
+ 
+   dysk = callPackage ../tools/filesystems/dysk { };
+ 
+-  fastfetch = callPackage ../tools/misc/fastfetch {
+-    stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+-  };
+-
+   fscan = callPackage ../tools/security/fscan { };
+ 
+   copier = callPackage ../tools/misc/copier { };

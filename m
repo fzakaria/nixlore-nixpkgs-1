@@ -1,31 +1,46 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/71] obs-studio-plugins.obs-backgroundremoval: CUDA fixups
-Date: Tue, 23 Apr 2024 03:54:49 +0000
-Message-ID: <306172.patch.8ec18acdae26@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/71] openmvs: boost comes with ZSTD from 1.69
+Date: Tue, 23 Apr 2024 03:54:50 +0000
+Message-ID: <306172.patch.82135950c979@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/8ec18acdae266da9d89952e1094c606b54a4e4c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/82135950c979a6cd4488de740233ff94e2ada5a2
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/obs-backgroundremoval/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/misc/openmvs/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-index 638d0785f4c8..1ecb4bf242bd 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-backgroundremoval/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/science/misc/openmvs/default.nix b/pkgs/applications/science/misc/openmvs/default.nix
+index 57c4367d2a82..607888a524b4 100644
+--- a/pkgs/applications/science/misc/openmvs/default.nix
++++ b/pkgs/applications/science/misc/openmvs/default.nix
+@@ -17,14 +17,7 @@
+ , pkg-config
+ , stdenv
+ , vcg
+-, zstd
+ }:
+-
+-let
+-  boostWithZstd = boost.overrideAttrs (old: {
+-    buildInputs = old.buildInputs ++ [ zstd ];
+-  });
+-in
+ stdenv.mkDerivation rec {
+   version = "2.2.0";
+   pname = "openmvs";
+@@ -41,7 +34,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = lib.optional (!stdenv.isx86_64) "-DOpenMVS_USE_SSE=OFF";
  
-   nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ obs-studio onnxruntime opencv qt6.qtbase curl ];
-+  buildInputs = [ obs-studio onnxruntime (lib.getOutput "cxxdev" opencv) qt6.qtbase curl ];
- 
-   dontWrapQtApps = true;
- 
+   buildInputs = [
+-    boostWithZstd
++    boost
+     breakpad
+     ceres-solver
+     cgal

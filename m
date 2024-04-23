@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.11.0 -> 0.12.0
-Date: Tue, 23 Apr 2024 14:36:28 +0000
-Message-ID: <305932.merged.1713882988@nixpkgs.nixlore.dev>
-In-Reply-To: <305932@nixpkgs.nixlore.dev>
-References: <305932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notus-scanner: 22.6.2 -> 22.6.3
+Date: Tue, 23 Apr 2024 14:46:08 +0000
+Message-ID: <306005.closed.1713883568@nixpkgs.nixlore.dev>
+In-Reply-To: <306005@nixpkgs.nixlore.dev>
+References: <306005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305932
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5333d0a09e24c6ad3c39b32ada1e409f0b67ec2.
+Closed without merging.

@@ -1,32 +1,19 @@
-From: "lucasbergman" <lucasbergman@users.noreply.github.com>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moneydance: 2023.3_5064 -> 2024.1_5118
-Date: Tue, 23 Apr 2024 20:57:39 +0000
-Message-ID: <306372.rc1576884719@nixpkgs.nixlore.dev>
-In-Reply-To: <306372.patch.9a2258930a8f@nixpkgs.nixlore.dev>
-References: <306372@nixpkgs.nixlore.dev> <306372.patch.9a2258930a8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make parent dir available in fileset.fileFilter
+Date: Tue, 23 Apr 2024 20:57:49 +0000
+Message-ID: <306371.c2073432084@nixpkgs.nixlore.dev>
+In-Reply-To: <306371@nixpkgs.nixlore.dev>
+References: <306371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306372#discussion_r1576884719
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306371#issuecomment-2073432084
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-> @@ -34,6 +41,7 @@ in stdenv.mkDerivation (finalAttrs: {
->      mkdir -p $out/libexec $out/bin
->      cp -p $src/lib/* $out/libexec/
->      makeWrapper ${jdk}/bin/java $out/bin/moneydance \
-> +      --set _JAVA_OPTIONS "${lib.optionalString antialiasFont "-Dswing.aatext=TRUE -Dawt.useSystemAAFontSettings=on"}" \
+Re: performance, it seems like passing the path unaltered (as I do in this PR) is close to zero cost for any use cases that don't do anything with `dir`. The benchmarks seem to confirm this.
 
-To keep all the JVM flags in one place, would it make sense to stick this up closer to line 30 where the main command line is constructed? Basically, something like:
+> In your example, it would have to recurse throughout all bin directories, even though they won't be included in the result.
 
-```
-finalJvmFlags = [
-  "-client"
-  ...
-] ++ (lib.optionals antialiasFont [
-  "-Dswing.aatext=TRUE"
-  "-Dawt.useSystemAAFontSettings=on"
-]) ++ jvmFlags ++ [ "Moneydance" ];
-```
+I'm a little confused... doesn't fileFilter already recurse through all directories? Since it passes every file to the predicate?

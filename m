@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus: add support for software TPMs
-Date: Tue, 23 Apr 2024 13:27:32 +0000
-Message-ID: <306239.c2072324511@nixpkgs.nixlore.dev>
-In-Reply-To: <306239@nixpkgs.nixlore.dev>
-References: <306239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.8 -> 2.1.9
+Date: Tue, 23 Apr 2024 13:28:09 +0000
+Message-ID: <306187.r2017275518@nixpkgs.nixlore.dev>
+In-Reply-To: <306187@nixpkgs.nixlore.dev>
+References: <306187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306239#issuecomment-2072324511
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306187#pullrequestreview-2017275518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably related to the `virtualisation.tpm` implementation. CC @RaitoBezarius as the author of that feature.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,107 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.dulwich: forma twith nixfmt
-Date: Tue, 23 Apr 2024 13:50:50 +0000
-Message-ID: <306291.patch.c220a30c6058@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.scmrepo: 3.3.1 -> 3.3.2
+Date: Tue, 23 Apr 2024 13:50:51 +0000
+Message-ID: <306291.patch.202686c284e7@nixpkgs.nixlore.dev>
 In-Reply-To: <306291@nixpkgs.nixlore.dev>
 References: <306291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291/commits/c220a30c605861a6087f32bcaf1e75f9aed6dfb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291/commits/202686c284e7596bc9b8a153da599adc7e3a5b2a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dulwich/default.nix        | 56 +++++++++----------
- 1 file changed, 27 insertions(+), 29 deletions(-)
+Diff: https://github.com/iterative/scmrepo/compare/refs/tags/3.3.1...3.3.2
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index ec048f0d4cad..35f98ab6eb6d 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -1,22 +1,23 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, certifi
--, fastimport
--, fetchFromGitHub
--, gevent
--, geventhttpclient
--, git
--, glibcLocales
--, gnupg
--, gpgme
--, paramiko
--, pytest-xdist
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, setuptools-rust
--, urllib3
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  certifi,
-+  fastimport,
-+  fetchFromGitHub,
-+  gevent,
-+  geventhttpclient,
-+  git,
-+  glibcLocales,
-+  gnupg,
-+  gpgme,
-+  paramiko,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  setuptools-rust,
-+  urllib3,
- }:
+Changelog: https://github.com/iterative/scmrepo/releases/tag/3.3.2
+---
+ pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
+index e902cac51101..fc748ef6eca0 100644
+--- a/pkgs/development/python-modules/scmrepo/default.nix
++++ b/pkgs/development/python-modules/scmrepo/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-@@ -44,16 +45,12 @@ buildPythonPackage rec {
-   ];
+   pname = "scmrepo";
+-  version = "3.3.1";
++  version = "3.3.2";
+   pyproject = true;
  
-   passthru.optional-dependencies = {
--    fastimport = [
--      fastimport
--    ];
-+    fastimport = [ fastimport ];
-     pgp = [
-       gpgme
-       gnupg
-     ];
--    paramiko = [
--      paramiko
--    ];
-+    paramiko = [ paramiko ];
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = "scmrepo";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-swv5uWsyM4mEXlurizUewnbdAOtjWgvzCO9IPfz2ZPE=";
++    hash = "sha256-8lKiJCvER4Vg6L11WAykmgg37LWiYMsswS38Dtmb2Rc=";
    };
  
-   nativeCheckInputs = [
-@@ -74,9 +71,7 @@ buildPythonPackage rec {
-     "tests/test_greenthreads.py"
-   ];
- 
--  pythonImportsCheck = [
--    "dulwich"
--  ];
-+  pythonImportsCheck = [ "dulwich" ];
- 
-   meta = with lib; {
-     description = "Implementation of the Git file formats and protocols";
-@@ -86,7 +81,10 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://www.dulwich.io/";
-     changelog = "https://github.com/jelmer/dulwich/blob/dulwich-${version}/NEWS";
--    license = with licenses; [ asl20 gpl2Plus ];
-+    license = with licenses; [
-+      asl20
-+      gpl2Plus
-+    ];
-     maintainers = with maintainers; [ koral ];
-   };
- }
+   build-system = [

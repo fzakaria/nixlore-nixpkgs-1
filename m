@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "hbenazha" <hbenazha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll-nox: add alias
-Date: Tue, 23 Apr 2024 11:18:02 +0000
-Message-ID: <305863.merged.1713871082@nixpkgs.nixlore.dev>
-In-Reply-To: <305863@nixpkgs.nixlore.dev>
-References: <305863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi-unwrapped: use system jemalloc
+Date: Tue, 23 Apr 2024 11:22:40 +0000
+Message-ID: <305996.rc1576086131@nixpkgs.nixlore.dev>
+In-Reply-To: <305996.rc1575601055@nixpkgs.nixlore.dev>
+References: <305996@nixpkgs.nixlore.dev> <305996.rc1575601055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305863
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996#discussion_r1576086131
+X-GitHub-Login: hbenazha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b797493a8cffaeb74ef52b373c9978fc7a70db7.
+> diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+> @@ -25,7 +26,8 @@ rustPlatform.buildRustPackage rec {
+>    env.YAZI_GEN_COMPLETIONS = true;
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+> -  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
+> +  buildInputs = lib.optionals stdenv.isDarwin [Foundation]
+> +                ++ lib.optionals (!stdenv.isDarwin) [rust-jemalloc-sys];
+
+Thank you for trying it on darwin. I'll commit your change

@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeve: 0.4.3 -> 0.5.0
-Date: Tue, 23 Apr 2024 10:35:42 +0000
-Message-ID: <306252.patch.4a43776f8252@nixpkgs.nixlore.dev>
-In-Reply-To: <306252@nixpkgs.nixlore.dev>
-References: <306252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Merge_request:_vmagent_=E2=86=92_victoriametrics?=
+Date: Tue, 23 Apr 2024 10:36:33 +0000
+Message-ID: <306253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306252/commits/4a43776f8252750d194037a927276bc0713bbf01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306253
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xe/xeve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
-index 5132656e58c2..efcc31e3905b 100644
---- a/pkgs/by-name/xe/xeve/package.nix
-+++ b/pkgs/by-name/xe/xeve/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xeve";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "mpeg5";
-     repo = "xeve";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8YueEx2oIh24jV38bzpDlCVHNZB7HDOXeP5MANM8zBc=";
-+    hash = "sha256-8jXntm/yFme9ZPImdW54jAr11hEsU1K+N5/7RLmITPs=";
-   };
- 
-   postPatch = ''
+Initially, I opened this issue to get _vmagent_ removed in favour of _victoriametrics_.
+Instead, we propose that _vmagent_ be based on the _victoriametrics_ package.
+
+---
+
+## Original issue description for reference
+
+The _[vmagent](https://github.com/NixOS/nixpkgs/blob/6143fc5eeb9c4f00163267708e26191d1e918932/pkgs/servers/monitoring/vmagent/default.nix)_ package provides a subset of the programs provided by the _[victoriametrics](https://github.com/NixOS/nixpkgs/blob/6143fc5eeb9c4f00163267708e26191d1e918932/pkgs/by-name/vi/victoriametrics/package.nix)_ package.
+This package should be removed (and aliased to _victoriametrics_).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306253

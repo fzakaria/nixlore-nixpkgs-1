@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.deebot-client: 6.0.2 -> 7.0.0
-Date: Tue, 23 Apr 2024 17:10:53 +0000
-Message-ID: <306312.c2072959007@nixpkgs.nixlore.dev>
-In-Reply-To: <306312@nixpkgs.nixlore.dev>
-References: <306312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.29.4 -> 1.30.0
+Date: Tue, 23 Apr 2024 17:13:53 +0000
+Message-ID: <306233.merged.1713892433@nixpkgs.nixlore.dev>
+In-Reply-To: <306233@nixpkgs.nixlore.dev>
+References: <306233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306312#issuecomment-2072959007
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306233
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python311Packages.deebot-client
-- python311Packages.deebot-client.dist
-
-  2 packages built:
-
-- python312Packages.deebot-client
-- python312Packages.deebot-client.dist
+Merged into master as b9f6d690f574bd535bd0a1b856e47f33be545cd1.

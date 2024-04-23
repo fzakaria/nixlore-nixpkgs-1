@@ -1,72 +1,86 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/71] cuda-redist-lib: init at 0.1.0
-Date: Tue, 23 Apr 2024 03:54:14 +0000
-Message-ID: <306172.patch.f3cbcbea10fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/71] cuda-redist-feature-detector: init at 0.1.0
+Date: Tue, 23 Apr 2024 03:54:15 +0000
+Message-ID: <306172.patch.6324a9c4c599@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/f3cbcbea10fca143bdf7f0e5ce6b0b31f0ae2b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/6324a9c4c599b909626382ad299ec6d7f99418d1
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cuda-redist-lib/.gitignore    |   2 +
- pkgs/by-name/cu/cuda-redist-lib/README.md     |  30 ++
- .../cuda_redist_lib/__init__.py               |   0
- .../cuda_redist_lib/__main__.py               |  41 +++
- .../cuda_redist_lib/extra_pydantic.py         | 108 +++++++
- .../cuda_redist_lib/extra_types.py            | 146 +++++++++
- .../cuda-redist-lib/cuda_redist_lib/index.py  | 166 +++++++++++
- .../cuda-redist-lib/cuda_redist_lib/logger.py |  26 ++
- .../cuda_redist_lib/manifest.py               | 278 ++++++++++++++++++
- .../cuda-redist-lib/cuda_redist_lib/py.typed  |   0
- .../cuda_redist_lib/utilities.py              |  34 +++
- pkgs/by-name/cu/cuda-redist-lib/package.nix   |  88 ++++++
- .../by-name/cu/cuda-redist-lib/pyproject.toml |  41 +++
- .../cu/cuda-redist-lib/tensorrt/README.md     |  28 ++
- .../cu/cuda-redist-lib/tensorrt/helper.sh     | 118 ++++++++
- .../tensorrt/redistrib_10.0.1.json            |  55 ++++
- .../tensorrt/redistrib_10.1.0.json            |  55 ++++
- .../tensorrt/redistrib_10.2.0.json            |  47 +++
- 18 files changed, 1263 insertions(+)
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/.gitignore
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/README.md
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__init__.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__main__.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_pydantic.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_types.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/index.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/logger.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/manifest.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/py.typed
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/utilities.py
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/package.nix
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/pyproject.toml
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/tensorrt/README.md
- create mode 100755 pkgs/by-name/cu/cuda-redist-lib/tensorrt/helper.sh
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.0.1.json
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.1.0.json
- create mode 100644 pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.2.0.json
+ .../cuda-redist-feature-detector/.gitignore   |   2 +
+ .../cu/cuda-redist-feature-detector/README.md |  30 ++++
+ .../cuda_redist_feature_detector/__init__.py  |   0
+ .../cuda_redist_feature_detector/__main__.py  |  71 ++++++++++
+ .../cuda_versions_in_lib.py                   |  18 +++
+ .../detectors/__init__.py                     |  25 ++++
+ .../detectors/cuda_architectures.py           |  81 +++++++++++
+ .../detectors/cuda_versions_in_lib.py         |  44 ++++++
+ .../detectors/dir.py                          |  44 ++++++
+ .../detectors/dynamic_library.py              |  36 +++++
+ .../detectors/executable.py                   |  52 +++++++
+ .../detectors/groupable_feature_detector.py   | 102 ++++++++++++++
+ .../detectors/header.py                       |  40 ++++++
+ .../detectors/needed_libs.py                  |  75 ++++++++++
+ .../detectors/provided_libs.py                |  72 ++++++++++
+ .../detectors/python_module.py                |  63 +++++++++
+ .../detectors/static_library.py               |  36 +++++
+ .../detectors/stubs.py                        |  45 ++++++
+ .../detectors/types/__init__.py               |  18 +++
+ .../detectors/utilities/__init__.py           |  13 ++
+ .../detectors/utilities/_cached_path.py       | 101 ++++++++++++++
+ .../cuda_redist_feature_detector/outputs.py   | 130 ++++++++++++++++++
+ .../cuda_redist_feature_detector/py.typed     |   0
+ .../cuda-redist-feature-detector/package.nix  |  76 ++++++++++
+ .../pyproject.toml                            |  41 ++++++
+ 25 files changed, 1215 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/.gitignore
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/README.md
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__init__.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__main__.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/cuda_versions_in_lib.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/__init__.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_architectures.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_versions_in_lib.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dir.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dynamic_library.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/executable.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/groupable_feature_detector.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/header.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/needed_libs.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/provided_libs.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/python_module.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/static_library.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/stubs.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/types/__init__.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/__init__.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/_cached_path.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/outputs.py
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/py.typed
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/package.nix
+ create mode 100644 pkgs/by-name/cu/cuda-redist-feature-detector/pyproject.toml
 
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/.gitignore b/pkgs/by-name/cu/cuda-redist-lib/.gitignore
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/.gitignore b/pkgs/by-name/cu/cuda-redist-feature-detector/.gitignore
 new file mode 100644
 index 000000000000..95cbd0f0a2c9
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/.gitignore
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/.gitignore
 @@ -0,0 +1,2 @@
 +.ruff_cache
 +__pycache__
 \ No newline at end of file
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/README.md b/pkgs/by-name/cu/cuda-redist-lib/README.md
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/README.md b/pkgs/by-name/cu/cuda-redist-feature-detector/README.md
 new file mode 100644
-index 000000000000..e4b3d9dfef54
+index 000000000000..8ee852bc6405
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/README.md
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/README.md
 @@ -0,0 +1,30 @@
-+# `cuda-redist-lib`
++# `cuda-redist-feature-detector`
 +
 +## Roadmap
 +
@@ -76,879 +90,1218 @@ index 000000000000..e4b3d9dfef54
 +
 +## Overview
 +
-+This package provides library functions which help maintain the CUDA redistributable packages in Nixpkgs. It is meant to be used as part of the process of updating the manifests or supported CUDA versions in Nixpkgs. It is not meant to be used directly by users.
++This package provides a script which helps maintain the CUDA redistributable packages in Nixpkgs. It is meant to be used as part of the process of updating the manifests or supported CUDA versions in Nixpkgs. It is not meant to be used directly by users.
 +
-+### `mk-index-of-sha256-and-relative-path`
++### Implemented Feature Detectors
 +
-+Available as the default executable of `cuda-redist-lib`, the `mk-index-of-sha256-and-relative-path` script retrieves and processes the manifests from NVIDIA's website. 
++These live in `cuda_redist_feature_detector/detectors`.
 +
-+> [!Note]
-+>
-+> The `tensorrt` directory contains hand-made manifests meant to mimic the structure of NVIDIA's manifests for their other redistributables. They add TensorRT to the generated index.
-+
-+The result is a deeply-nested JSON object where the keys are various fields, and the leaves of the tree are the SRI hashes of the tarballs and the relative path to the tarball, if we cannot reconstruct it from the context of the tree. The result is written to `pkgs/by-name/cu/cuda-redist-index/modules/data/indices/sha256-and-relative-path.json`, as is required by the `mk-index-of-package-info` script packaged in `pkgs/by-name/cu/cuda-redist-index`. 
++- `cuda_architectures.py`: Runs `cuobjdump` on the unpacked archive to find the CUDA architectures it supports.
++- `cuda_versions_in_lib.py`: Checks for subdirectories in `lib` named after CUDA versions.
++- `dynamic_library.py`: Checks if the unpacked archive contains a `lib` directory with dynamic libraries.
++- `executable.py`: Checks if the unpacked archive contains executables in `bin`.
++- `header.py`: Checks if the unpacked archive contains a `include` directory with headers.
++- `needed_libs.py`: Runs `patchelf --print-needed` on the unpacked archive to find the libraries it needs.
++- `provided_libs.py`: Runs `patchelf --print-soname` on the unpacked archive to find the libraries it provides.
++- `python_module.py`: Checks if the unpacked archive contains a `site-packages` directory with Python modules.
++- `static_library.py`: Checks if the unpacked archive contains a `lib` directory with static libraries.
++- `stubs.py`: Checks if the unpacked archive contains a `stubs` or `lib/stubs` directory.
 +
 +## Usage
 +
-+Make or update the indices with (from the root directory of Nixpkgs):
-+
-+```bash
-+nix run --builders "" --offline -L .#cuda-redist-lib
-+git add pkgs/by-name/cu/cuda-redist-index/modules/data/indices/sha256-and-relative-path.json
-+```
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__init__.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__init__.py
++TODO(@connorbaker)
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__init__.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__init__.py
 new file mode 100644
 index 000000000000..e69de29bb2d1
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__main__.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__main__.py
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__main__.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__main__.py
 new file mode 100644
-index 000000000000..2c179862b74a
+index 000000000000..8f68fa8c5837
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/__main__.py
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/__main__.py
+@@ -0,0 +1,71 @@
++import concurrent.futures
 +import json
-+import os
++import sys
++from argparse import ArgumentParser, Namespace
++from functools import partial
++from logging import Logger
 +from pathlib import Path
++from typing import Any, Final
 +
-+from cuda_redist_lib.index import mk_index
++from cuda_redist_lib.logger import get_logger
++from pydantic import BaseModel
++
++from cuda_redist_feature_detector.cuda_versions_in_lib import FeatureCudaVersionsInLib
++from cuda_redist_feature_detector.outputs import FeatureOutputs
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++def setup_argparse() -> ArgumentParser:
++    parser: ArgumentParser = ArgumentParser()
++    mutex_group = parser.add_mutually_exclusive_group(required=True)
++    mutex_group.add_argument(
++        "--store-path", type=Path, help="Store path to provide to the feature detector. Outputs a feature blob."
++    )
++    mutex_group.add_argument(
++        "--stdin", action="store_true", help="Read store paths from stdin. Outputs a map from store path to features."
++    )
++    return parser
++
++
++def process_store_path(store_path: Path) -> dict[str, Any]:
++    outputs = FeatureOutputs.of(store_path)
++    cuda_versions_in_lib = FeatureCudaVersionsInLib.of(store_path)
++    dump_model = partial(BaseModel.model_dump, by_alias=True, exclude_none=True, exclude_unset=True, mode="json")
++    return {
++        "outputs": dump_model(outputs),
++        "cudaVersionsInLib": dump_model(cuda_versions_in_lib) if cuda_versions_in_lib else None,
++    }
 +
 +
 +def main() -> None:
-+    TENSORRT_MANIFEST_DIR: None | str = os.getenv("TENSORRT_MANIFEST_DIR", None)
-+    if not TENSORRT_MANIFEST_DIR:
-+        raise ValueError("TENSORRT_MANIFEST_DIR must be set")
++    args: Namespace = setup_argparse().parse_args()
++    if args.store_path:
++        features = process_store_path(args.store_path)
++        print(json.dumps(features, indent=2, sort_keys=True))
++        return
 +
-+    with open(
-+        Path(".")
-+        / "pkgs"
-+        / "by-name"
-+        / "cu"
-+        / "cuda-redist-index"
-+        / "modules"
-+        / "data"
-+        / "indices"
-+        / "sha256-and-relative-path.json",
-+        "w",
-+        encoding="utf-8",
-+    ) as file:
-+        json.dump(
-+            mk_index().model_dump(
-+                by_alias=True,
-+                exclude_none=True,
-+                exclude_unset=True,
-+                mode="json",
-+            ),
-+            file,
-+            indent=2,
-+            sort_keys=True,
-+        )
-+        file.write("\n")
++    # Case where we handle stdin
++    feature_map: dict[str, dict[str, Any]] = {}
++    with concurrent.futures.ProcessPoolExecutor() as executor:
++        # Get all of the manifests in parallel.
++        futures = {
++            executor.submit(process_store_path, Path(store_path)): store_path
++            for store_path in map(str.rstrip, sys.stdin)
++        }
++        num_tasks = len(futures)
++        logger.info("Processing %d store paths...", num_tasks)
++        for future in concurrent.futures.as_completed(futures):
++            store_path = futures[future]
++            try:
++                feature = future.result()
++                feature_map[store_path] = feature
++                logger.info("Processed %s", store_path)
++            except Exception as e:
++                raise RuntimeError(f"Error processing {store_path}: {e}")
++
++    print(json.dumps(feature_map, indent=2, sort_keys=True))
 +
 +
 +if __name__ == "__main__":
 +    main()
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_pydantic.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_pydantic.py
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/cuda_versions_in_lib.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/cuda_versions_in_lib.py
 new file mode 100644
-index 000000000000..74ffb4a8d643
+index 000000000000..661dfcf5da01
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_pydantic.py
-@@ -0,0 +1,108 @@
-+# NOTE: Open bugs in Pydantic like https://github.com/pydantic/pydantic/issues/8984 prevent the full switch to the type
-+# keyword introduced in Python 3.12.
-+from collections.abc import ItemsView, Iterator, KeysView, Mapping, Sequence, ValuesView
-+from functools import partial
-+from typing import (
-+    Any,
-+    Final,
-+    overload,
-+)
-+
-+from pydantic import BaseModel, ConfigDict, DirectoryPath, FilePath, HttpUrl, RootModel, TypeAdapter
-+from pydantic.alias_generators import to_camel
-+
-+ModelConfig: Final[ConfigDict] = ConfigDict(
-+    alias_generator=to_camel,
-+    populate_by_name=True,
-+    revalidate_instances="always",
-+    strict=True,
-+    validate_assignment=True,
-+    validate_default=True,
-+)
-+
-+ModelConfigForbidExtra: Final[ConfigDict] = ModelConfig | ConfigDict(extra="forbid")
-+
-+ModelConfigAllowExtra: Final[ConfigDict] = ModelConfig | ConfigDict(extra="allow")
-+
-+# NOTE: pydantic.errors.PydanticUserError: Cannot use `config` when the type is a BaseModel, dataclass or TypedDict.
-+# These types can have their own config and setting the config via the `config` parameter to TypeAdapter will not
-+# override it, thus the `config` you passed to TypeAdapter becomes meaningless, which is probably not what you want.
-+PydanticTypeAdapter: Final[partial[TypeAdapter[Any]]] = partial(TypeAdapter, config=ModelConfig)
-+
-+FilePathTA: Final[TypeAdapter[FilePath]] = PydanticTypeAdapter(FilePath)
-+DirectoryPathTA: Final[TypeAdapter[DirectoryPath]] = PydanticTypeAdapter(DirectoryPath)
-+HttpUrlTA: Final[TypeAdapter[HttpUrl]] = PydanticTypeAdapter(HttpUrl)
-+
-+
-+class PydanticSequence[T](RootModel[Sequence[T]]):
-+    """
-+    Root model for a sequence.
-+    """
-+
-+    model_config = ModelConfig
-+
-+    root: Sequence[T]
-+
-+    def __len__(self) -> int:
-+        return self.root.__len__()
-+
-+    def __getitem__(self, index: int) -> T:
-+        return self.root.__getitem__(index)
-+
-+    def __iter__(self) -> Iterator[T]:  # pyright: ignore[reportIncompatibleMethodOverride]
-+        return self.root.__iter__()
-+
-+    def __contains__(self, item: T) -> bool:
-+        return self.root.__contains__(item)
-+
-+
-+class PydanticMapping[K, V](RootModel[Mapping[K, V]]):
-+    """
-+    Root model for a mapping.
-+    """
-+
-+    model_config = ModelConfig
-+
-+    root: Mapping[K, V]
-+
-+    @overload
-+    def get(self, __key: K) -> V | None: ...
-+
-+    @overload
-+    def get(self, __key: K, __default: V) -> V: ...
-+
-+    @overload
-+    def get[T](self, __key: K, __default: T) -> V | T: ...
-+
-+    def get[T](self, key: K, default: T = None) -> V | T:  # pyright: ignore[reportInconsistentOverload]
-+        "D.get(k[,d]) -> D[k] if k in D, else d.  d defaults to None."
-+        return self.root.get(key, default)
-+
-+    def keys(self) -> KeysView[K]:
-+        "D.keys() -> a set-like object providing a view on D's keys"
-+        return KeysView(self.root)
-+
-+    def items(self) -> ItemsView[K, V]:
-+        "D.items() -> a set-like object providing a view on D's items"
-+        return ItemsView(self.root)
-+
-+    def values(self) -> ValuesView[V]:
-+        "D.values() -> an object providing a view on D's values"
-+        return ValuesView(self.root)
-+
-+    def __len__(self) -> int:
-+        return self.root.__len__()
-+
-+    def __contains__(self, key: K) -> bool:
-+        return self.root.__contains__(key)
-+
-+    def __getitem__(self, key: K) -> V:
-+        return self.root.__getitem__(key)
-+
-+
-+class PydanticObject(BaseModel):
-+    """
-+    Base model.
-+    """
-+
-+    model_config = ModelConfigForbidExtra
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_types.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_types.py
-new file mode 100644
-index 000000000000..9ff910320f35
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/extra_types.py
-@@ -0,0 +1,146 @@
-+# NOTE: Open bugs in Pydantic like https://github.com/pydantic/pydantic/issues/8984 prevent the full switch to the type
-+# keyword introduced in Python 3.12.
-+from collections.abc import Set
-+from typing import (
-+    Annotated,
-+    Final,
-+    Literal,
-+    get_args,
-+)
-+
-+from pydantic import Field, TypeAdapter
-+
-+from cuda_redist_lib.extra_pydantic import PydanticTypeAdapter
-+
-+type IgnoredRedistPlatform = Literal["windows-x86_64"]
-+IgnoredRedistPlatforms: Final[Set[IgnoredRedistPlatform]] = set(get_args(IgnoredRedistPlatform.__value__))
-+
-+type RedistPlatform = Literal[
-+    "source",  # Source-agnostic
-+    "linux-aarch64",
-+    "linux-ppc64le",
-+    "linux-sbsa",
-+    "linux-x86_64",
-+]
-+RedistPlatforms: Final[Set[RedistPlatform]] = set(get_args(RedistPlatform.__value__))
-+
-+type RedistName = Literal[
-+    "cublasmp",
-+    "cuda",
-+    "cudnn",
-+    "cudss",
-+    "cuquantum",
-+    "cusolvermp",
-+    "cusparselt",
-+    "cutensor",
-+    # NOTE: Some of the earlier manifests don't follow our scheme.
-+    # "nvidia-driver"
-+    "nvjpeg2000",
-+    "nvpl",
-+    "nvtiff",
-+    # TensorRT is a special case.
-+    "tensorrt",
-+]
-+RedistNames: Final[Set[RedistName]] = set(get_args(RedistName.__value__))
-+
-+RedistUrlPrefix: Final[str] = "https://developer.download.nvidia.com/compute"
-+
-+type Md5 = Annotated[
-+    str,
-+    Field(
-+        description="An MD5 hash.",
-+        examples=["0123456789abcdef0123456789abcdef"],
-+        pattern=r"[0-9a-f]{32}",
-+    ),
-+]
-+Md5TA: Final[TypeAdapter[Md5]] = PydanticTypeAdapter(Md5)
-+
-+type Sha256 = Annotated[
-+    str,
-+    Field(
-+        description="A SHA256 hash.",
-+        examples=["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"],
-+        pattern=r"[0-9a-f]{64}",
-+    ),
-+]
-+Sha256TA: Final[TypeAdapter[Sha256]] = PydanticTypeAdapter(Sha256)
-+
-+type SriHash = Annotated[
-+    str,
-+    Field(
-+        description="An SRI hash.",
-+        examples=["sha256-LxcXgwe1OCRfwDsEsNLIkeNsOcx3KuF5Sj+g2dY6WD0="],
-+        pattern=r"(?<algorithm>md5|sha1|sha256|sha512)-[A-Za-z0-9+/]+={0,2}",
-+    ),
-+]
-+SriHashTA: Final[TypeAdapter[SriHash]] = PydanticTypeAdapter(SriHash)
-+
-+type CudaVariant = Annotated[
-+    str,
-+    Field(
-+        description="A CUDA variant (only including major versions).",
-+        examples=["cuda10", "cuda11", "cuda12"],
-+        pattern=r"cuda\d+",
-+    ),
-+]
-+CudaVariantTA: Final[TypeAdapter[CudaVariant]] = PydanticTypeAdapter(CudaVariant)
-+
-+type PackageName = Annotated[
-+    str,
-+    Field(
-+        description="The name of a package.",
-+        examples=["cublasmp", "cuda", "cudnn", "cudss", "cuquantum", "cusolvermp", "cusparselt", "cutensor"],
-+        pattern=r"[_a-z]+",
-+    ),
-+]
-+PackageNameTA: Final[TypeAdapter[PackageName]] = PydanticTypeAdapter(PackageName)
-+
-+type Date = Annotated[
-+    str,
-+    Field(
-+        description="A date in the format YYYY-MM-DD.",
-+        examples=["2022-01-01", "2022-12-31"],
-+        pattern=r"\d{4}-\d{2}-\d{2}",
-+    ),
-+]
-+DateTA: Final[TypeAdapter[Date]] = PydanticTypeAdapter(Date)
-+
-+type MajorVersion = Annotated[
-+    str,
-+    Field(
-+        description="A major version number.",
-+        examples=["10", "11", "12"],
-+        pattern=r"\d+",
-+    ),
-+]
-+MajorVersionTA: Final[TypeAdapter[MajorVersion]] = PydanticTypeAdapter(MajorVersion)
-+
-+type Version = Annotated[
-+    str,
-+    Field(
-+        description="A version number with two-to-four components.",
-+        examples=["11.0.3", "450.00.1", "22.01.03"],
-+        pattern=r"\d+(?:\.\d+){1,3}",
-+    ),
-+]
-+VersionTA: Final[TypeAdapter[Version]] = PydanticTypeAdapter(Version)
-+
-+type LibSoName = Annotated[
-+    str,
-+    Field(
-+        description="The name of a shared object file.",
-+        examples=["libcuda.so", "libcuda.so.1", "libcuda.so.1.2.3"],
-+        pattern=r"\.so(?:\.\d+)*$",
-+    ),
-+]
-+LibSoNameTA: TypeAdapter[LibSoName] = PydanticTypeAdapter(LibSoName)
-+
-+type CudaArch = Annotated[
-+    str,
-+    Field(
-+        description="A CUDA architecture name.",
-+        examples=["sm_35", "sm_50", "sm_60", "sm_70", "sm_75", "sm_80", "sm_86", "sm_90a"],
-+        pattern=r"^sm_\d+[a-z]?$",
-+    ),
-+]
-+CudaArchTA: TypeAdapter[CudaArch] = PydanticTypeAdapter(CudaArch)
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/index.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/index.py
-new file mode 100644
-index 000000000000..a4ecb7662e21
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/index.py
-@@ -0,0 +1,166 @@
-+# NOTE: Open bugs in Pydantic like https://github.com/pydantic/pydantic/issues/8984 prevent the full switch to the type
-+# keyword introduced in Python 3.12.
-+from collections.abc import Mapping
-+from logging import Logger
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/cuda_versions_in_lib.py
+@@ -0,0 +1,18 @@
++from collections.abc import Sequence
 +from pathlib import Path
-+from typing import (
-+    Final,
-+    Self,
-+    TypeAlias,
-+)
++from typing import Self
 +
-+from cuda_redist_lib.extra_pydantic import PydanticMapping, PydanticObject
-+from cuda_redist_lib.extra_types import (
-+    CudaVariant,
-+    PackageName,
-+    RedistName,
-+    RedistNames,
-+    RedistPlatform,
-+    Sha256,
-+    Version,
-+)
-+from cuda_redist_lib.logger import get_logger
-+from cuda_redist_lib.manifest import (
-+    NvidiaManifest,
-+    NvidiaPackage,
-+    NvidiaReleaseV2,
-+    NvidiaReleaseV3,
-+    get_nvidia_manifest,
-+    get_nvidia_manifest_versions,
-+)
-+from cuda_redist_lib.utilities import mk_relative_path
++from cuda_redist_lib.extra_pydantic import PydanticSequence
 +
-+logger: Final[Logger] = get_logger(__name__)
++from cuda_redist_feature_detector.detectors import CudaVersionsInLibDetector
 +
 +
-+class PackageInfo(PydanticObject):
++class FeatureCudaVersionsInLib(PydanticSequence[str]):
 +    """
-+    A package in the manifest, with a hash and a relative path.
-+
-+    The relative path is None when it can be reconstructed from information in the index.
-+
-+    A case where the relative path is non-None: TensorRT, which does not follow the usual naming convention.
++    A sequence of subdirectories of `lib` named after CUDA versions present in a CUDA redistributable package.
 +    """
-+
-+    sha256: Sha256
-+    relative_path: None | Path = None
-+
-+
-+PackageVariants: TypeAlias = PydanticMapping[None | CudaVariant, PackageInfo]
-+
-+Packages: TypeAlias = PydanticMapping[RedistPlatform, PackageVariants]
-+
-+
-+class ReleaseInfo(PydanticObject):
-+    """
-+    Top-level values in the manifest from keys not prefixed with release_, augmented with the package_name.
-+    """
-+
-+    license_path: None | Path = None
-+    license: None | str = None
-+    name: None | str = None
-+    version: Version
 +
 +    @classmethod
-+    def mk(cls: type[Self], nvidia_release: NvidiaReleaseV2 | NvidiaReleaseV3) -> Self:
-+        """
-+        Creates an instance of ReleaseInfo from the provided manifest dictionary, removing the fields
-+        used to create the instance from the dictionary.
-+        """
-+        return cls.model_validate({
-+            "license_path": nvidia_release.license_path,
-+            "license": nvidia_release.license,
-+            "name": nvidia_release.name,
-+            "version": nvidia_release.version,
-+        })
-+
-+
-+class Release(PydanticObject):
-+    release_info: ReleaseInfo
-+    packages: Packages
-+
-+    @classmethod
-+    def mk(
-+        cls: type[Self],
-+        package_name: PackageName,
-+        nvidia_release: NvidiaReleaseV2 | NvidiaReleaseV3,
-+    ) -> Self:
-+        release_info = ReleaseInfo.mk(nvidia_release)
-+
-+        packages: dict[RedistPlatform, PackageVariants] = {
-+            platform: mk_package_hashes(
-+                package_name,
-+                release_info,
-+                platform,
-+                package_or_cuda_variants_to_packages,
-+            )
-+            for platform, package_or_cuda_variants_to_packages in nvidia_release.packages().items()
-+        }
-+
-+        return cls.model_validate({"release_info": release_info, "packages": packages})
-+
-+
-+Manifest: TypeAlias = PydanticMapping[PackageName, Release]
-+
-+VersionedManifests: TypeAlias = PydanticMapping[Version, Manifest]
-+
-+Index: TypeAlias = PydanticMapping[RedistName, VersionedManifests]
-+
-+
-+def mk_package_hashes(
-+    package_name: PackageName,
-+    release_info: ReleaseInfo,
-+    platform: RedistPlatform,
-+    package_or_cuda_variants_to_packages: NvidiaPackage | Mapping[CudaVariant, NvidiaPackage],
-+) -> PackageVariants:
-+    """
-+    Creates an instance of PackageInfo from the provided manifest dictionary, removing the fields
-+    used to create the instance from the dictionary.
-+    NOTE: Because the keys may be prefixed with "cuda", indicating multiple packages, we return a sequence of
-+    PackageInfo instances.
-+    """
-+    infos: dict[None | CudaVariant, PackageInfo] = {}
-+    for cuda_variant_name, nvidia_package in (
-+        {None: package_or_cuda_variants_to_packages}
-+        if isinstance(package_or_cuda_variants_to_packages, NvidiaPackage)
-+        else package_or_cuda_variants_to_packages
-+    ).items():
-+        sha256 = nvidia_package.sha256
-+
-+        # Verify that we can compute the correct relative path before throwing it away.
-+        actual_relative_path = nvidia_package.relative_path
-+        expected_relative_path = mk_relative_path(package_name, platform, release_info.version, cuda_variant_name)
-+        package_info: PackageInfo
-+        if actual_relative_path != expected_relative_path:
-+            # TensorRT will fail this check because it doesn't follow the usual naming convention.
-+            if release_info.name != "NVIDIA TensorRT":
-+                logger.info("Expected relative path to be %s, got %s", expected_relative_path, actual_relative_path)
-+            package_info = PackageInfo.model_validate({"sha256": sha256, "relative_path": actual_relative_path})
-+        else:
-+            package_info = PackageInfo.model_validate({"sha256": sha256, "relative_path": None})
-+
-+        infos[cuda_variant_name] = package_info
-+    return PackageVariants.model_validate(infos)
-+
-+
-+def mk_manifest(redist_name: RedistName, version: Version, nvidia_manifest: None | NvidiaManifest = None) -> Manifest:
-+    if nvidia_manifest is None:
-+        nvidia_manifest = get_nvidia_manifest(redist_name, version)
-+
-+    releases: dict[str, Release] = {
-+        package_name: release
-+        for package_name, nvidia_release in nvidia_manifest.releases().items()
-+        # Don't include releases for packages that have no packages for the platforms we care about.
-+        if len((release := Release.mk(package_name, nvidia_release)).packages) != 0
-+    }
-+
-+    return Manifest.model_validate(releases)
-+
-+
-+def mk_index() -> Index:
-+    return Index.model_validate({
-+        redist_name: {
-+            version: mk_manifest(redist_name, version) for version in get_nvidia_manifest_versions(redist_name)
-+        }
-+        for redist_name in RedistNames
-+    })
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/logger.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/logger.py
++    def of(cls, store_path: Path) -> Self:
++        paths: None | Sequence[Path] = CudaVersionsInLibDetector().find(store_path)
++        return cls([] if paths is None else [path.as_posix() for path in paths])
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/__init__.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/__init__.py
 new file mode 100644
-index 000000000000..28c70ad6124d
+index 000000000000..dad92897e6da
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/logger.py
-@@ -0,0 +1,26 @@
-+import logging
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/__init__.py
+@@ -0,0 +1,25 @@
++from .cuda_architectures import CudaArchitecturesDetector
++from .cuda_versions_in_lib import CudaVersionsInLibDetector
++from .dir import DirDetector
++from .dynamic_library import DynamicLibraryDetector
++from .executable import ExecutableDetector
++from .header import HeaderDetector
++from .needed_libs import NeededLibsDetector
++from .provided_libs import ProvidedLibsDetector
++from .python_module import PythonModuleDetector
++from .static_library import StaticLibraryDetector
++from .stubs import StubsDetector
 +
-+import rich.logging
-+
-+LOGGING_LEVEL = logging.INFO
-+
-+
-+def get_logger(name: str) -> logging.Logger:
-+    logger = logging.getLogger(name)
-+    logger.setLevel(LOGGING_LEVEL)
-+
-+    handler = rich.logging.RichHandler(
-+        console=rich.console.Console(
-+            color_system=None,
-+            emoji=False,
-+            highlight=False,
-+            markup=False,
-+            stderr=True,
-+        ),
-+        rich_tracebacks=True,
-+        show_time=False,
-+    )
-+    handler.setFormatter(logging.Formatter("%(message)s"))
-+    logger.addHandler(handler)
-+
-+    return logger
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/manifest.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/manifest.py
++__all__ = [
++    "CudaArchitecturesDetector",
++    "CudaVersionsInLibDetector",
++    "DirDetector",
++    "DynamicLibraryDetector",
++    "ExecutableDetector",
++    "HeaderDetector",
++    "NeededLibsDetector",
++    "ProvidedLibsDetector",
++    "PythonModuleDetector",
++    "StaticLibraryDetector",
++    "StubsDetector",
++]
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_architectures.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_architectures.py
 new file mode 100644
-index 000000000000..cc919f33605b
+index 000000000000..4e71a7d0eb4a
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/manifest.py
-@@ -0,0 +1,278 @@
-+# NOTE: Open bugs in Pydantic like https://github.com/pydantic/pydantic/issues/8984 prevent the full switch to the type
-+# keyword introduced in Python 3.12.
-+import os
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_architectures.py
+@@ -0,0 +1,81 @@
 +import re
-+from collections.abc import Mapping, Sequence
-+from io import TextIOWrapper
++import subprocess
++import time
++from collections.abc import Mapping, Sequence, Set
++from dataclasses import dataclass, field
 +from logging import Logger
 +from pathlib import Path
-+from typing import Annotated, Final, Self, override
-+from urllib import request
++from typing import Final, override
 +
-+from pydantic import Field, field_validator, model_validator
-+
-+from cuda_redist_lib.extra_pydantic import ModelConfigAllowExtra, PydanticObject
-+from cuda_redist_lib.extra_types import (
-+    CudaVariant,
-+    Date,
-+    IgnoredRedistPlatforms,
-+    MajorVersion,
-+    Md5,
-+    PackageName,
-+    PackageNameTA,
-+    RedistName,
-+    RedistPlatform,
-+    RedistPlatforms,
-+    RedistUrlPrefix,
-+    Sha256,
-+    Version,
-+    VersionTA,
-+)
++from cuda_redist_lib.extra_types import CudaArch, CudaArchTA
 +from cuda_redist_lib.logger import get_logger
++
++from .groupable_feature_detector import GroupableFeatureDetector
 +
 +logger: Final[Logger] = get_logger(__name__)
 +
 +
-+class NvidiaPackage(PydanticObject):
-+    relative_path: Annotated[Path, Field(description="Relative path to the package from the index URL.")]
-+    sha256: Annotated[Sha256, Field(description="SHA256 hash of the package.")]
-+    md5: Annotated[Md5, Field(description="MD5 hash of the package.")]
-+    size: Annotated[str, Field(description="Size of the package in bytes, as a string.", pattern=r"\d+")]
-+
-+
-+class NvidiaReleaseCommon(PydanticObject):
-+    name: Annotated[str, Field(description="Full name and description of the release.")]
-+    license: Annotated[str, Field(description="License under which the release is distributed.")]
-+    license_path: Annotated[None | Path, Field(description="Relative path to the license file.", default=None)]
-+    version: Annotated[Version, Field(description="Version of the release.")]
-+
-+    def packages(self) -> Mapping[RedistPlatform, NvidiaPackage | Mapping[CudaVariant, NvidiaPackage]]:
-+        raise NotImplementedError()
-+
-+
-+def check_extra_keys_are_platforms[T: NvidiaReleaseCommon](self: T) -> T:
++@dataclass
++class CudaArchitecturesDetector(GroupableFeatureDetector[CudaArch]):
 +    """
-+    Ensure that all redistributable platforms are present as keys. Additionally removes ignored platforms from the
-+    extra fields.
++    Either:
 +
-+    This is to avoid the scenario wherein the platforms are updated but this class is not.
++    - List of architectures supported by the given libraries.
++    - Mapping from subdirectory name to list of architectures supported by the libraries in that subdirectory.
 +    """
-+    if not self.__pydantic_extra__:
-+        raise ValueError("No redistributable platforms found.")
 +
-+    # Remove ignored platforms
-+    for platform in IgnoredRedistPlatforms & self.__pydantic_extra__.keys():
-+        del self.__pydantic_extra__[platform]  # pyright: ignore[reportArgumentType]
++    dir: Path = Path("lib")
++    ignored_dirs: Set[Path] = field(default_factory=lambda: set(map(Path, ("stubs", "cmake", "Win32", "x64"))))
 +
-+    # Check for keys which are not platforms
-+    if unexpected_keys := self.__pydantic_extra__.keys() - RedistPlatforms:
-+        unexpected_keys_str = ", ".join(sorted(unexpected_keys))
-+        raise ValueError(f"Unexpected platform key(s) encountered: {unexpected_keys_str}")
++    @staticmethod
++    @override
++    def path_feature_detector(path: Path) -> Set[CudaArch]:
++        """
++        Equivalent to the following bash snippet, sans ordering:
 +
-+    return self
++        ```console
++        $ cuobjdump libcublas.so | grep 'arch =' | sort -u
++        arch = sm_35
++        ...
++        arch = sm_86
++        arch = sm_90
++        ```
++        """
++        logger.debug("Running cuobjdmp on %s...", path)
++        start_time = time.time()
++        result = subprocess.run(
++            ["cuobjdump", path],
++            capture_output=True,
++            check=False,
++        )
++        end_time = time.time()
++        logger.debug("Ran cuobjdump on %s in %d seconds.", path, end_time - start_time)
 +
++        # Handle failure and the case where the library is GPU-agnostic.
++        if result.returncode != 0:
++            err_msg = result.stderr.decode("utf-8")
++            if "does not contain device code" in err_msg:
++                logger.debug("%s is GPU-agnostic.", path)
++                return set()
 +
-+# Does not have or use `cuda_variant` field
-+# Does not have a `source` platform
-+class NvidiaReleaseV2(NvidiaReleaseCommon):
-+    model_config = ModelConfigAllowExtra
-+    __pydantic_extra__: dict[  # pyright: ignore[reportIncompatibleVariableOverride]
-+        RedistPlatform,  # NOTE: This is an invariant we must maintain
-+        NvidiaPackage,
-+    ]
++            raise RuntimeError(f"Failed to run cuobjdump on {path}: {err_msg}")
 +
-+    @model_validator(mode="after")
-+    def check_extra_keys_are_platforms(self) -> Self:
-+        return check_extra_keys_are_platforms(self)
++        output = result.stdout.decode("utf-8")
++        architecture_strs: set[str] = set(re.findall(r"^arch = (.+)$", output, re.MULTILINE))
++        architectures: set[CudaArch] = set(map(CudaArchTA.validate_python, architecture_strs))
++        logger.debug("Found architectures: %s", architectures)
++        return architectures
++
++    @staticmethod
++    @override
++    def path_filter(path: Path) -> bool:
++        return path.suffix == ".so"
 +
 +    @override
-+    def packages(self) -> Mapping[RedistPlatform, NvidiaPackage]:
-+        return self.__pydantic_extra__
++    def find(self, store_path: Path) -> None | Sequence[CudaArch] | Mapping[str, Sequence[CudaArch]]:
++        logger.debug("Getting supported CUDA architectures for %s...", store_path)
++        start_time = time.time()
++        ret = super().find(store_path)
++        end_time = time.time()
++        logger.debug("Got supported CUDA architectures for %s in %d seconds.", store_path, end_time - start_time)
++        return ret
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_versions_in_lib.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_versions_in_lib.py
+new file mode 100644
+index 000000000000..9b3d041a5032
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/cuda_versions_in_lib.py
+@@ -0,0 +1,44 @@
++import re
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++
++logger: Final[Logger] = get_logger(__name__)
 +
 +
-+# Has `cuda_variant` field
-+class NvidiaReleaseV3(NvidiaReleaseCommon):
-+    model_config = ModelConfigAllowExtra
-+    __pydantic_extra__: dict[  # pyright: ignore[reportIncompatibleVariableOverride]
-+        RedistPlatform,  # NOTE: This is an invariant we must maintain
-+        NvidiaPackage | Mapping[CudaVariant, NvidiaPackage],  # NOTE: `source` does not use cuda variants
-+    ]
-+
-+    cuda_variant: Annotated[Sequence[MajorVersion], Field(description="CUDA variants supported by the release.")]
-+
-+    @field_validator("cuda_variant", mode="after")
-+    @classmethod
-+    def validate_cuda_variant(cls, value: Sequence[MajorVersion]) -> Sequence[MajorVersion]:
-+        if value == []:
-+            raise ValueError("`cuda_variant` cannot be an empty list.")
-+        return value
-+
-+    @model_validator(mode="after")
-+    def check_extra_keys_are_platforms(self) -> Self:
-+        return check_extra_keys_are_platforms(self)
-+
-+    @model_validator(mode="after")
-+    def check_source_is_present(self) -> Self:
-+        """
-+        Ensure that the `source` platform is exclusive with all the others.
-+        """
-+        if "source" in self.__pydantic_extra__:
-+            if len(self.__pydantic_extra__) > 1:
-+                raise ValueError("The `source` platform is exclusive with all the others.")
-+
-+            if self.cuda_variant != []:
-+                raise ValueError("The `source` platform requires `cuda_variant` be empty.")
-+
-+        return self
-+
-+    @model_validator(mode="after")
-+    def check_extra_have_cuda_variant_keys(self) -> Self:
-+        """
-+        Ensure the values of the extra fields are objects keyed by CUDA variant.
-+        """
-+        allowed_cuda_variants = {f"cuda{major_version}" for major_version in self.cuda_variant}
-+        for platform, variants in self.__pydantic_extra__.items():
-+            if platform == "source" and not isinstance(variants, NvidiaPackage):
-+                raise ValueError("The `source` platform must have a single package.")
-+            elif not isinstance(variants, Mapping):
-+                raise ValueError(f"Platform {platform} does not have a mapping of CUDA variants.")
-+
-+            # Check for keys which are not CUDA variants
-+            if unexpected_keys := variants.keys() - allowed_cuda_variants:
-+                unexpected_keys_str = ", ".join(sorted(unexpected_keys))
-+                raise ValueError(
-+                    f"Unexpected CUDA variant(s) encountered for platform {platform}: {unexpected_keys_str}"
-+                )
-+
-+        return self
++@dataclass
++class CudaVersionsInLibDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of non-empty directories under `lib` with the names of CUDA versions.
++    """
 +
 +    @override
-+    def packages(self) -> Mapping[RedistPlatform, NvidiaPackage | Mapping[CudaVariant, NvidiaPackage]]:
-+        return self.__pydantic_extra__
-+
-+
-+# A manifest contains many release objects.
-+class NvidiaManifest(PydanticObject):
-+    model_config = ModelConfigAllowExtra
-+    __pydantic_extra__: dict[  # pyright: ignore[reportIncompatibleVariableOverride]
-+        PackageName,  # NOTE: This is an invariant we must maintain
-+        NvidiaReleaseV3 | NvidiaReleaseV2,
-+    ]
-+
-+    release_date: Annotated[Date, Field(description="Date of the manifest.")]
-+    release_label: Annotated[None | Version, Field(description="Label of the manifest.", default=None)]
-+    release_product: Annotated[
-+        None | RedistName | str,  # NOTE: This should be RedistName, but cublasmp 0.1.0 release does not conform
-+        Field(
-+            description="Product name of the manifest.",
-+            default=None,
-+        ),
-+    ]
-+
-+    @model_validator(mode="after")
-+    def check_extra_keys_are_package_names(self) -> Self:
++    def find(self, store_path: Path) -> None | Sequence[Path]:
 +        """
-+        Ensure that all keys in `__pydantic_extra__` are package names.
++        Finds paths of non-empty directories under `lib` with the names of CUDA versions.
 +        """
-+        if not self.__pydantic_extra__:
-+            raise ValueError("No redistributable packages found.")
-+
-+        # Check for keys which are not package names
-+        for potential_package_name in self.__pydantic_extra__.keys():
-+            _ = PackageNameTA.validate_strings(potential_package_name)
-+
-+        return self
-+
-+    def releases(self) -> Mapping[PackageName, NvidiaReleaseV2 | NvidiaReleaseV3]:
-+        return self.__pydantic_extra__
-+
-+
-+# Returns true if the version should be ignored.
-+def is_ignored_nvidia_manifest(redist_name: RedistName, version: Version) -> None | str:
-+    match redist_name:
-+        # These CUDA manifests are old enough that they don't conform to the same structure as the newer ones.
-+        case "cuda" if version in {
-+            "11.0.3",
-+            "11.1.1",
-+            "11.2.0",
-+            "11.2.1",
-+            "11.2.2",
-+            "11.3.0",
-+            "11.3.1",
-+            "11.4.0",
-+            "11.4.1",
-+        }:
-+            return "does not conform to the expected structure"
-+        # The cuDNN manifests with four-component versions don't have a cuda_variant field.
-+        # The three-component versions are fine.
-+        case "cudnn" if len(version.split(".")) == 4:  # noqa: PLR2004
-+            return "uses lib directory structure instead of cuda variant"
-+        case _:
++        lib_dir = DirDetector(Path("lib")).find(store_path)
++        if lib_dir is None:
 +            return None
 +
++        cuda_version_pattern = re.compile(r"^\d+(?:\.\d+)?$")
++        lib_subdirs = sorted(
++            subdir.relative_to(lib_dir)
++            for path in lib_dir.iterdir()
++            if path.is_dir()
++            and (subdir := DirDetector(path).find(lib_dir)) is not None
++            and cuda_version_pattern.match(subdir.name)
++        )
 +
-+def get_nvidia_manifest_versions(redist_name: RedistName) -> Sequence[Version]:
-+    logger.info("Getting versions for %s", redist_name)
-+    regex_pattern = re.compile(
-+        r"""
-+        redistrib_           # Match 'redistrib_'
-+        (\d+(?:\.\d+){1,3})  # Capture a version number with 2-4 components
-+        \.json               # Match '.json'
-+        """,
-+        flags=re.VERBOSE,
-+    )
++        if [] != lib_subdirs:
++            logger.debug("Found non-empty subdirectories under `lib`: %s.", lib_subdirs)
++            return lib_subdirs
 +
-+    # Map major and minor component to the tuple of all components and the version string.
-+    version_dict: dict[tuple[int, ...], tuple[tuple[int, ...], Version]] = {}
-+
-+    # For CUDA, and CUDA only, we take only the latest minor version for each major version.
-+    # For other packages, like cuDNN, we take the latest patch version for each minor version.
-+    # An example of why we do this: between patch releases of cuDNN, NVIDIA may not offer support for all
-+    # architecutres! For instance, cuDNN 8.9.5 supports Jetson, but cuDNN 8.9.6 does not.
-+    num_components: int
-+    match redist_name:
-+        case "cuda":
-+            num_components = 2
-+        case _:
-+            num_components = 3
-+
-+    listing: str
-+    match redist_name:
-+        case "tensorrt":
-+            listing = "\n".join(
-+                redistrib_path.name
-+                for redistrib_path in Path(os.environ["TENSORRT_MANIFEST_DIR"]).iterdir()
-+                if redistrib_path.is_file()
-+            )
-+        case _:
-+            with request.urlopen(f"{RedistUrlPrefix}/{redist_name}/redist/index.html") as response:
-+                listing = response.read().decode("utf-8")
-+
-+    for raw_version_match in regex_pattern.finditer(listing):
-+        raw_version: str = raw_version_match.group(1)
-+        version = VersionTA.validate_strings(raw_version)
-+
-+        reason = is_ignored_nvidia_manifest(redist_name, version)
-+        if reason:
-+            logger.info("Ignoring manifest %s version %s: %s", redist_name, version, reason)
-+            continue
-+
-+        # Take only the latest minor version for each major version.
-+        components = tuple(map(int, version.split(".")))
-+        existing_components, _ = version_dict.get(components[:num_components], (None, None))
-+        if existing_components is None or components > existing_components:
-+            version_dict[components[:num_components]] = (components, version)
-+
-+    return [version for _, version in version_dict.values()]
-+
-+
-+def get_nvidia_manifest(redist_name: RedistName, version: Version) -> NvidiaManifest:
-+    logger.info("Getting manifest for %s %s", redist_name, version)
-+    context: TextIOWrapper
-+    match redist_name:
-+        case "tensorrt":
-+            context = (Path(os.environ["TENSORRT_MANIFEST_DIR"]) / f"redistrib_{version}.json").open(encoding="utf-8")
-+        case _:
-+            context = request.urlopen(f"{RedistUrlPrefix}/{redist_name}/redist/redistrib_{version}.json")
-+
-+    return NvidiaManifest.model_validate_json(context.read())
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/py.typed b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/py.typed
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dir.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dir.py
 new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/utilities.py b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/utilities.py
-new file mode 100644
-index 000000000000..5197e2f5d0cf
+index 000000000000..6591d4572f8c
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/cuda_redist_lib/utilities.py
-@@ -0,0 +1,34 @@
-+# NOTE: Open bugs in Pydantic like https://github.com/pydantic/pydantic/issues/8984 prevent the full switch to the type
-+# keyword introduced in Python 3.12.
-+import base64
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dir.py
+@@ -0,0 +1,44 @@
++from dataclasses import dataclass
++from itertools import chain
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .types import FeatureDetector
++from .utilities import (
++    cached_path_exists,
++    cached_path_has_contents,
++    cached_path_is_dir,
++)
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class DirDetector(FeatureDetector[Path]):
++    """
++    Detects the presence of non-empty directory.
++    """
++
++    dir: Path
++
++    @override
++    def find(self, store_path: Path) -> None | Path:
++        """
++        Finds the path to a non-empty directory within the given Nix store path.
++        """
++        dir_path = store_path / self.dir
++        satisfied = all(
++            all(test(parent) for test in (cached_path_exists, cached_path_has_contents, cached_path_is_dir))
++            # Get parents from root to path (reverse order), starting with the store path.
++            # This excludes the parents of the store path, like `/`, `/nix`, and `/nix/store`.
++            for parent in chain(dir_path.parents[::-1], (dir_path,))
++            if parent.is_relative_to(store_path)
++        )
++        if satisfied:
++            logger.debug("Found non-empty directory %s.", dir_path)
++        else:
++            logger.debug("Did not find non-empty directory %s.", dir_path)
++        return dir_path if satisfied else None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dynamic_library.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dynamic_library.py
+new file mode 100644
+index 000000000000..01a23aab68e4
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/dynamic_library.py
+@@ -0,0 +1,36 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class DynamicLibraryDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of a dynamic library in the `lib` directory.
++    """
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of dynamic libraries under `lib` within the given Nix store path.
++        """
++        lib_dir = DirDetector(Path("lib")).find(store_path)
++        if lib_dir is None:
++            return None
++
++        dynamic_libraries = cached_path_rglob(lib_dir, "*.so", files_only=True)
++        if [] != dynamic_libraries:
++            logger.debug("Found dynamic libraries: %s.", dynamic_libraries)
++            return dynamic_libraries
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/executable.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/executable.py
+new file mode 100644
+index 000000000000..e780d3513a74
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/executable.py
+@@ -0,0 +1,52 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class ExecutableDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of an executable in the `bin` directory.
++    """
++
++    @staticmethod
++    def file_is_unix_executable(file: Path) -> bool:
++        return bool(file.stat().st_mode | 0o111)
++
++    @staticmethod
++    def file_is_windows_executable(file: Path) -> bool:
++        # Yes, I know DLLs are not executables, but they are okay to exist in the bin directory.
++        return file.suffix in {".bat", ".dll", ".exe"}
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of executables under `bin` within the given Nix store path.
++        """
++        bin_dir = DirDetector(Path("bin")).find(store_path)
++        if bin_dir is None:
++            return None
++
++        executables = [
++            executable
++            for executable in cached_path_rglob(bin_dir, "*", files_only=True)
++            if any(
++                test(executable)
++                for test in (ExecutableDetector.file_is_unix_executable, ExecutableDetector.file_is_windows_executable)
++            )
++        ]
++        if [] != executables:
++            logger.debug("Found executables: %s.", executables)
++            return executables
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/groupable_feature_detector.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/groupable_feature_detector.py
+new file mode 100644
+index 000000000000..0cb602b6f4f2
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/groupable_feature_detector.py
+@@ -0,0 +1,102 @@
++from abc import abstractmethod
++from collections.abc import Iterable, Mapping, Sequence, Set
++from dataclasses import dataclass
++from functools import reduce
++from logging import Logger
++from pathlib import Path
++from typing import TYPE_CHECKING, Final, TypeVar, cast
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_is_dir, cached_path_iterdir
++
++logger: Final[Logger] = get_logger(__name__)
++
++if TYPE_CHECKING:
++    from _typeshed import SupportsRichComparison
++
++    RichlyComparable = TypeVar("RichlyComparable", bound=SupportsRichComparison)
++else:
++    RichlyComparable = TypeVar("RichlyComparable")
++
++
++@dataclass
++class GroupableFeatureDetector(FeatureDetector[Sequence[RichlyComparable] | Mapping[str, Sequence[RichlyComparable]]]):
++    """
++    A detector that detects a feature or a group of features. Given a directory, ensures that there are subdirectories
++    if and only if there are no files directly under the directory. In the case there are no subdirectories, the
++    detector will return a list of features. In the case there are subdirectories, the detector will return a
++    dictionary mapping each subdirectory to a list of features.
++    """
++
++    dir: Path
++    ignored_dirs: Set[Path]
++
++    @staticmethod
++    @abstractmethod
++    def path_feature_detector(path: Path) -> Set[RichlyComparable]:
++        raise NotImplementedError
++
++    @staticmethod
++    @abstractmethod
++    def path_filter(path: Path) -> bool:
++        raise NotImplementedError
++
++    def paths_func(self, paths: Iterable[Path]) -> Sequence[RichlyComparable]:
++        """
++        Operates on a list of paths and accumulates the results of `self.path_feature_detector` on each path.
++
++        Applies `self.path_filter` to each path before passing it to `self.path_feature_detector`.
++
++        Returns a sorted, deduplicated list of features.
++        """
++        return sorted(
++            reduce(
++                set.union,  # type: ignore[arg-type]
++                map(self.path_feature_detector, filter(self.path_filter, paths)),
++                cast(set[RichlyComparable], set()),
++            )
++        )
++
++    def find(self, store_path: Path) -> None | Sequence[RichlyComparable] | Mapping[str, Sequence[RichlyComparable]]:
++        # Ensure that store_path is a directory which exists and is non-empty.
++        absolute_dir: None | Path = DirDetector(self.dir).find(store_path)
++        if absolute_dir is None:
++            return None
++
++        # Get rid of the ignored directories.
++        absolute_ignored_dirs = {absolute_dir / ignored_dir for ignored_dir in self.ignored_dirs}
++
++        items: list[Path] = []
++
++        for item in cached_path_iterdir(absolute_dir):
++            if cached_path_is_dir(item):
++                if item in absolute_ignored_dirs:
++                    logger.debug("Skipping ignored directory %s...", item)
++                else:
++                    logger.debug("Found subdirectory %s...", item)
++                    items.append(item)
++            elif not self.path_filter(item):
++                logger.debug("Skipping ignored file %s...", item)
++            else:
++                logger.debug("Found file %s...", item)
++                items.append(item)
++
++        # If there are no items, return None.
++        if [] == items:
++            return None
++
++        # If there are no subdirectories, return a list of features.
++        if all(item.is_file() for item in items):
++            return self.paths_func(items)
++
++        # If there are no files, return a dictionary mapping each subdirectory to a list of features.
++        if all(item.is_dir() for item in items):
++            return {
++                subdir.relative_to(absolute_dir).as_posix(): self.paths_func(cached_path_iterdir(subdir))
++                for subdir in items
++            }
++
++        raise RuntimeError(f"Found both subdirectories and items directly under {absolute_dir}: {items}.")
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/header.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/header.py
+new file mode 100644
+index 000000000000..defc7c47b3ff
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/header.py
+@@ -0,0 +1,40 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class HeaderDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of headers in the `include` directory.
++    """
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of headers under `include` within the given Nix store path.
++        """
++        include_dir = DirDetector(Path("include")).find(store_path)
++        if include_dir is None:
++            return None
++
++        headers = [
++            header
++            for header in cached_path_rglob(include_dir, "*.*h*", files_only=True)
++            if header.suffix in {".h", ".hh", ".cuh", ".hpp", ".hxx"}
++        ]
++        if [] != headers:
++            logger.debug("Found headers: %s.", headers)
++            return headers
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/needed_libs.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/needed_libs.py
+new file mode 100644
+index 000000000000..1111447c6d4e
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/needed_libs.py
+@@ -0,0 +1,75 @@
++import subprocess
++import time
++from collections.abc import Mapping, Sequence, Set
++from dataclasses import dataclass, field
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.extra_types import LibSoName, LibSoNameTA
++from cuda_redist_lib.logger import get_logger
++
++from .groupable_feature_detector import GroupableFeatureDetector
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class NeededLibsDetector(GroupableFeatureDetector[LibSoName]):
++    """
++    Either:
++
++    - List of libs needed by the given libraries.
++    - Mapping from subdirectory name to list of libs needed by the libraries in that subdirectory.
++    """
++
++    dir: Path = Path("lib")
++    ignored_dirs: Set[Path] = field(default_factory=lambda: set(map(Path, ("stubs", "cmake", "Win32", "x64"))))
++
++    @staticmethod
++    @override
++    def path_feature_detector(path: Path) -> Set[LibSoName]:
++        """
++        Returns a values equivalent to the following bash snippet:
++
++        ```console
++        $ patchelf --print-needed ./libcusolver/lib/libcusolver.so
++        libdl.so.2
++        libcublas.so.11
++        libcublasLt.so.11
++        librt.so.1
++        libpthread.so.0
++        libm.so.6
++        libgcc_s.so.1
++        libc.so.6
++        ld-linux-x86-64.so.2
++        ```
++        """
++        logger.debug("Running patchelf --print-needed on %s...", path)
++        start_time = time.time()
++        result = subprocess.run(
++            ["patchelf", "--print-needed", path],
++            capture_output=True,
++            check=True,
++        )
++        end_time = time.time()
++        logger.debug("Ran patchelf --print-needed on %s in %s seconds.", path, end_time - start_time)
++        libs_needed: set[LibSoName] = {
++            LibSoNameTA.validate_python(name) for name in result.stdout.decode("utf-8").splitlines() if name
++        }
++        logger.debug("Libs needed: %s.", libs_needed)
++        return libs_needed
++
++    @staticmethod
++    @override
++    def path_filter(path: Path) -> bool:
++        return path.suffix == ".so"
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[LibSoName] | Mapping[str, Sequence[LibSoName]]:
++        logger.debug("Getting needed libs for %s...", store_path)
++        start_time = time.time()
++        ret = super().find(store_path)
++        end_time = time.time()
++        logger.debug("Got needed libs for %s in %s seconds.", store_path, end_time - start_time)
++        return ret
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/provided_libs.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/provided_libs.py
+new file mode 100644
+index 000000000000..683bd5286801
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/provided_libs.py
+@@ -0,0 +1,72 @@
++import subprocess
++import time
++from collections.abc import Mapping, Sequence, Set
++from dataclasses import dataclass, field
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.extra_types import LibSoName, LibSoNameTA
++from cuda_redist_lib.logger import get_logger
++
++from .groupable_feature_detector import GroupableFeatureDetector
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class ProvidedLibsDetector(GroupableFeatureDetector[LibSoName]):
++    """
++    Either:
++
++    - List of libs provided by the given libraries.
++    - Mapping from subdirectory name to list of libs provided by the libraries in that subdirectory.
++    """
++
++    dir: Path = Path("lib")
++    ignored_dirs: Set[Path] = field(default_factory=lambda: set(map(Path, ("stubs", "cmake", "Win32", "x64"))))
++
++    @staticmethod
++    @override
++    def path_feature_detector(path: Path) -> Set[LibSoName]:
++        """
++        Returns the soname of the given library.
++
++        The value is equivalent to the following bash snippet:
++
++        ```console
++        $ patchelf --print-soname ./libcusolver/lib/libcusolver.so
++        libcusolver.so.11
++        ```
++        """
++        logger.debug("Running patchelf --print-soname on %s...", path)
++        start_time = time.time()
++        result = subprocess.run(
++            ["patchelf", "--print-soname", path],
++            capture_output=True,
++            check=True,
++        )
++        end_time = time.time()
++        logger.debug("Ran patchelf --print-soname on %s in %s seconds.", path, end_time - start_time)
++        name: str = result.stdout.decode("utf-8").strip()
++        if name:
++            lib_so_name: LibSoName = LibSoNameTA.validate_python(name)
++            logger.debug("Lib soname: %s.", lib_so_name)
++            return set((lib_so_name,))
++        else:
++            logger.info("No lib soname found for %s.", path)
++            return set()
++
++    @staticmethod
++    @override
++    def path_filter(path: Path) -> bool:
++        return path.suffix == ".so"
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[LibSoName] | Mapping[str, Sequence[LibSoName]]:
++        logger.debug("Getting needed libs for %s...", store_path)
++        start_time = time.time()
++        ret = super().find(store_path)
++        end_time = time.time()
++        logger.debug("Got needed libs for %s in %s seconds.", store_path, end_time - start_time)
++        return ret
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/python_module.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/python_module.py
+new file mode 100644
+index 000000000000..73e5949faf88
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/python_module.py
+@@ -0,0 +1,63 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class PythonModuleDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of python modules in the `site-packages` directory under `lib`.
++    """
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of python modules under `site-packages` directory under `lib` within the given Nix store path.
++        """
++        lib_dir = DirDetector(Path("lib")).find(store_path)
++        if lib_dir is None:
++            return None
++
++        # Get the site-packages directory.
++        # There should only be one.
++        site_packages_dirs = [
++            subsubdir
++            for subdir in lib_dir.iterdir()
++            if subdir.is_dir() and subdir.name.startswith("python")
++            for subsubdir in subdir.iterdir()
++            if subsubdir.is_dir() and subsubdir.name == "site-packages"
++        ]
++
++        # If there are no lib subdirs, we can't have python modules.
++        if not site_packages_dirs:
++            logger.debug("No site-packages dir found.")
++            return None
++
++        # If there are multiple lib subdirs, we can't have python modules.
++        if len(site_packages_dirs) > 1:
++            raise RuntimeError(f"Found multiple site-packages dirs: {site_packages_dirs}")
++
++        # Get the python modules.
++        site_packages_dir = site_packages_dirs[0]
++
++        # Python modules must be non-empty.
++        if not any(site_packages_dir.iterdir()):
++            raise RuntimeError(f"Found empty site-packages dir: {site_packages_dir}")
++
++        # Get the python modules.
++        python_modules = cached_path_rglob(site_packages_dir, "*.py", files_only=True)
++        if [] != python_modules:
++            logger.debug("Found python modules: %s.", python_modules)
++            return python_modules
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/static_library.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/static_library.py
+new file mode 100644
+index 000000000000..9aa9e5aee438
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/static_library.py
+@@ -0,0 +1,36 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class StaticLibraryDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of a static library in the `lib` directory.
++    """
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of static libraries under `lib` within the given Nix store path.
++        """
++        lib_dir = DirDetector(Path("lib")).find(store_path)
++        if lib_dir is None:
++            return None
++
++        static_libraries = cached_path_rglob(lib_dir, "*.a", files_only=True)
++        if [] != static_libraries:
++            logger.debug("Found static libraries: %s.", static_libraries)
++            return static_libraries
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/stubs.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/stubs.py
+new file mode 100644
+index 000000000000..f6f30239ad85
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/stubs.py
+@@ -0,0 +1,45 @@
++from collections.abc import Sequence
++from dataclasses import dataclass
++from logging import Logger
++from pathlib import Path
++from typing import Final, override
++
++from cuda_redist_lib.logger import get_logger
++
++from .dir import DirDetector
++from .types import FeatureDetector
++from .utilities import cached_path_rglob
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++@dataclass
++class StubsDetector(FeatureDetector[Sequence[Path]]):
++    """
++    Detects the presence of stubs libraries in the `lib` or `stubs` directories.
++    """
++
++    @override
++    def find(self, store_path: Path) -> None | Sequence[Path]:
++        """
++        Finds paths of stub libraries under `lib` or `stubs` within the given Nix store path.
++        """
++        lib_stubs_dir = DirDetector(Path("lib") / "stubs").find(store_path)
++        stubs_dir = DirDetector(Path("stubs")).find(store_path)
++        if lib_stubs_dir is None and stubs_dir is None:
++            return None
++
++        libraries: list[Path] = []
++        if lib_stubs_dir is not None:
++            libraries.extend(cached_path_rglob(lib_stubs_dir, "*.so", files_only=True))
++            libraries.extend(cached_path_rglob(lib_stubs_dir, "*.a", files_only=True))
++        if stubs_dir is not None:
++            libraries.extend(cached_path_rglob(stubs_dir, "*.so", files_only=True))
++            libraries.extend(cached_path_rglob(stubs_dir, "*.a", files_only=True))
++
++        libraries.sort()
++        if [] != libraries:
++            logger.debug("Found stubs libraries: %s.", libraries)
++            return libraries
++
++        return None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/types/__init__.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/types/__init__.py
+new file mode 100644
+index 000000000000..eeadd0ccd5dc
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/types/__init__.py
+@@ -0,0 +1,18 @@
++from abc import ABC, abstractmethod
 +from pathlib import Path
 +
-+from cuda_redist_lib.extra_types import CudaVariant, PackageName, RedistPlatform, Sha256, SriHash, SriHashTA, Version
 +
-+
-+def sha256_to_sri_hash(sha256: Sha256) -> SriHash:
++class FeatureDetector[T](ABC):
 +    """
-+    Convert a Base16 SHA-256 hash to a Subresource Integrity (SRI) hash.
++    A generic feature detector which can detect the presence of a type `T` within a Nix store path.
++
++    1. Retrieves a list of paths of interest using `gather`.
++    2. Applies
 +    """
-+    sha256_bytes = bytes.fromhex(sha256)
-+    base64_hash = base64.b64encode(sha256_bytes).decode("utf-8")
-+    sri_hash = f"sha256-{base64_hash}"
-+    return SriHashTA.validate_strings(sri_hash)
 +
++    @abstractmethod
++    def find(self, store_path: Path) -> None | T:
++        raise NotImplementedError
 +
-+def mk_relative_path(
-+    package_name: PackageName,
-+    platform: RedistPlatform,
-+    version: Version,
-+    cuda_variant: None | CudaVariant,
-+) -> Path:
-+    return (
-+        Path(package_name)
-+        / platform
-+        / "-".join([
-+            package_name,
-+            platform,
-+            (version + (f"_{cuda_variant}" if cuda_variant is not None else "")),
-+            "archive.tar.xz",
-+        ])
-+    )
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/package.nix b/pkgs/by-name/cu/cuda-redist-lib/package.nix
++    def detect(self, store_path: Path) -> bool:
++        return self.find(store_path) is not None
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/__init__.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/__init__.py
 new file mode 100644
-index 000000000000..3049ce4f6c58
+index 000000000000..aeb332caa0b2
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/__init__.py
+@@ -0,0 +1,13 @@
++from ._cached_path import exists as cached_path_exists
++from ._cached_path import has_contents as cached_path_has_contents
++from ._cached_path import is_dir as cached_path_is_dir
++from ._cached_path import iterdir as cached_path_iterdir
++from ._cached_path import rglob as cached_path_rglob
++
++__all__ = [
++    "cached_path_exists",
++    "cached_path_has_contents",
++    "cached_path_is_dir",
++    "cached_path_iterdir",
++    "cached_path_rglob",
++]
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/_cached_path.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/_cached_path.py
+new file mode 100644
+index 000000000000..71242e79eadf
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/detectors/utilities/_cached_path.py
+@@ -0,0 +1,101 @@
++from functools import lru_cache
++from logging import Logger
++from pathlib import Path
++from typing import Final
++
++from cuda_redist_lib.logger import get_logger
++
++logger: Final[Logger] = get_logger(__name__)
++
++
++def cache_hit_ratio(hits: int, misses: int, _maxsize: None | int, _currsize: int) -> float:
++    calls = hits + misses
++    return hits / calls if calls else 0.0
++
++
++@lru_cache
++def _exists(path: Path) -> bool:
++    """
++    Returns whether the given path exists.
++    """
++    return path.exists()
++
++
++@lru_cache
++def _is_dir(path: Path) -> bool:
++    """
++    Returns whether the given path is a directory.
++    """
++    return path.is_dir()
++
++
++@lru_cache
++def _iterdir(path: Path) -> list[Path]:
++    """
++    Returns the contents of the given path.
++    """
++    return sorted(path.iterdir())
++
++
++@lru_cache
++def _has_contents(path: Path) -> bool:
++    """
++    Returns whether the given path has contents.
++    """
++    return any(True for _ in path.iterdir())
++
++
++@lru_cache
++def _rglob(path: Path, pattern: str, files_only: bool = False) -> list[Path]:
++    """
++    Returns a list of paths matching the given patterns.
++    """
++    matched = path.rglob(pattern)
++    if files_only:
++        matched = (path for path in matched if path.is_file())
++    return sorted(matched)
++
++
++def exists(path: Path) -> bool:
++    """
++    Returns whether the given path exists.
++    """
++    path_exists = _exists(path)
++    logger.debug("Path %s %s exist.", path, "does" if path_exists else "does not")
++    return path_exists
++
++
++def is_dir(path: Path) -> bool:
++    """
++    Returns whether the given path is a directory.
++    """
++    path_is_dir = _is_dir(path)
++    logger.debug("Path %s %s a directory.", path, "is" if path_is_dir else "is not")
++    return path_is_dir
++
++
++def iterdir(path: Path) -> list[Path]:
++    """
++    Returns the contents of the given path.
++    """
++    path_iterdir = _iterdir(path)
++    logger.debug("Path %s has %s contents.", path, len(path_iterdir))
++    return path_iterdir
++
++
++def has_contents(path: Path) -> bool:
++    """
++    Returns whether the given path has contents.
++    """
++    path_has_contents = _has_contents(path)
++    logger.debug("Path %s %s contents.", path, "has" if path_has_contents else "does not have")
++    return path_has_contents
++
++
++def rglob(path: Path, pattern: str, files_only: bool = False) -> list[Path]:
++    """
++    Returns a list of paths matching the given patterns.
++    """
++    matched = _rglob(path, pattern, files_only)
++    logger.debug("Path %s has %s matches for pattern %s.", path, len(matched), pattern)
++    return matched
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/outputs.py b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/outputs.py
+new file mode 100644
+index 000000000000..d5a32a85057a
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/outputs.py
+@@ -0,0 +1,130 @@
++from pathlib import Path
++from typing import Self
++
++from cuda_redist_lib.extra_pydantic import PydanticSequence
++
++from cuda_redist_feature_detector.detectors import (
++    DirDetector,
++    DynamicLibraryDetector,
++    ExecutableDetector,
++    StaticLibraryDetector,
++    StubsDetector,
++)
++
++
++class FeatureOutputs(PydanticSequence[str]):
++    """
++    Describes the different outputs a release can have.
++
++    A number of these checks are taken from
++    https://github.com/NixOS/nixpkgs/blob/d4d822f526f1f72a450da88bf35abe132181170f/pkgs/build-support/setup-hooks/multiple-outputs.sh.
++    """
++
++    @classmethod
++    def of(cls, store_path: Path) -> Self:
++        outputs: list[str] = ["out"]
++        for check, output in [
++            (cls.check_bin, "bin"),
++            (cls.check_dev, "dev"),
++            (cls.check_doc, "doc"),
++            (cls.check_include, "include"),
++            (cls.check_lib, "lib"),
++            (cls.check_python, "python"),
++            (cls.check_sample, "sample"),
++            (cls.check_static, "static"),
++            (cls.check_stubs, "stubs"),
++        ]:
++            if check(store_path):
++                outputs.append(output)
++        return cls(outputs)
++
++    @staticmethod
++    def check_bin(store_path: Path) -> bool:
++        """
++        A `bin` output requires that we have a non-empty `bin` directory containing at least one file with the
++        executable bit set.
++        """
++        return ExecutableDetector().detect(store_path)
++
++    @staticmethod
++    def check_dev(store_path: Path) -> bool:
++        """
++        A `dev` output requires that we have at least one of the following non-empty directories:
++
++        - `lib/pkgconfig`
++        - `share/pkgconfig`
++        - `lib/cmake`
++        - `share/aclocal`
++
++        NOTE: Absent from this list is `include`, which is handled by the `include` output. This is because the `dev`
++        output in Nixpkgs is used for development files and is selected as the default output to install if present.
++        Since we want to be able to access only the header files, they are present in a separate output.
++        """
++        return any(
++            DirDetector(dir).detect(store_path)
++            for dir in (
++                Path("include"),
++                Path("lib", "pkgconfig"),
++                Path("share", "pkgconfig"),
++                Path("lib", "cmake"),
++                Path("share", "aclocal"),
++            )
++        )
++
++    @staticmethod
++    def check_doc(store_path: Path) -> bool:
++        """
++        A `doc` output requires that we have at least one of the following non-empty directories:
++
++        - `share/info`
++        - `share/doc`
++        - `share/gtk-doc`
++        - `share/devhelp`
++        - `share/man`
++        """
++        return any(
++            DirDetector(Path("share") / dir).detect(store_path) for dir in ("info", "doc", "gtk-doc", "devhelp", "man")
++        )
++
++    @staticmethod
++    def check_include(store_path: Path) -> bool:
++        """
++        An `include` output requires that we have a non-empty `include` directory.
++        """
++        return DirDetector(Path("include")).detect(store_path)
++
++    @staticmethod
++    def check_lib(store_path: Path) -> bool:
++        """
++        A `lib` output requires that we have a non-empty lib directory containing at least one shared library.
++        """
++        return DynamicLibraryDetector().detect(store_path)
++
++    @staticmethod
++    def check_static(store_path: Path) -> bool:
++        """
++        A `static` output requires that we have a non-empty lib directory containing at least one static library.
++        """
++        return StaticLibraryDetector().detect(store_path)
++
++    @staticmethod
++    def check_stubs(store_path: Path) -> bool:
++        """
++        A `stubs` output requires that we have a non-empty `lib/stubs` or `stubs` directory containing at least one
++        shared or static library.
++        """
++        return StubsDetector().detect(store_path)
++
++    @staticmethod
++    def check_python(store_path: Path) -> bool:
++        """
++        A `python` output requires that we have a non-empty `python` directory.
++        """
++        return DirDetector(Path("python")).detect(store_path)
++
++    @staticmethod
++    def check_sample(store_path: Path) -> bool:
++        """
++        A `sample` output requires that we have a non-empty `samples` directory.
++        """
++        return DirDetector(Path("samples")).detect(store_path)
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/py.typed b/pkgs/by-name/cu/cuda-redist-feature-detector/cuda_redist_feature_detector/py.typed
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/package.nix b/pkgs/by-name/cu/cuda-redist-feature-detector/package.nix
+new file mode 100644
+index 000000000000..67ae9b321b16
+--- /dev/null
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/package.nix
+@@ -0,0 +1,76 @@
 +{ lib, python312Packages }:
 +let
 +  inherit (lib.fileset) toSource unions;
@@ -960,12 +1313,11 @@ index 000000000000..3049ce4f6c58
 +  {
 +    annotated-types,
 +    buildPythonPackage,
++    cuda-redist-lib,
 +    flit-core,
 +    lib,
-+    makeWrapper,
 +    pydantic,
 +    pyright,
-+    rich,
 +    ruff,
 +  }:
 +  let
@@ -977,16 +1329,14 @@ index 000000000000..3049ce4f6c58
 +        root = ./.;
 +        fileset = unions [
 +          ./pyproject.toml
-+          ./cuda_redist_lib
-+          ./tensorrt
++          ./cuda_redist_feature_detector
 +        ];
 +      };
-+      nativeBuildInputs = [ makeWrapper ];
 +      build-system = [ flit-core ];
 +      dependencies = [
 +        annotated-types
++        cuda-redist-lib
 +        pydantic
-+        rich
 +      ];
 +      pythonImportsCheck = [ finalAttrs.pname ];
 +      nativeCheckInputs = [
@@ -1014,56 +1364,47 @@ index 000000000000..3049ce4f6c58
 +        + ''
 +          echo "Typechecking with pyright"
 +          pyright --warnings
-+          echo "Verifying type completeness with pyright"
-+          pyright --verifytypes ${finalAttrs.pname} --ignoreexternal
 +        ''
 +        # postCheck
 +        + ''
 +          runHook postCheck
 +        '';
-+      postInstall = ''
-+        mkdir -p "$out/share"
-+        cp -r "$src/tensorrt" "$out/share"
-+        wrapProgram "$out/bin/mk-index-of-sha256-and-relative-path" \
-+          --set TENSORRT_MANIFEST_DIR "$out/share/tensorrt"
-+      '';
 +      meta = with lib; {
 +        description = pyprojectAttrs.project.description;
 +        homepage = pyprojectAttrs.project.urls.Homepage;
 +        maintainers = with maintainers; [ connorbaker ];
-+        mainProgram = "mk-index-of-sha256-and-relative-path";
 +      };
 +    };
 +  in
 +  buildPythonPackage finalAttrs
 +)
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/pyproject.toml b/pkgs/by-name/cu/cuda-redist-lib/pyproject.toml
+diff --git a/pkgs/by-name/cu/cuda-redist-feature-detector/pyproject.toml b/pkgs/by-name/cu/cuda-redist-feature-detector/pyproject.toml
 new file mode 100644
-index 000000000000..f502ed191305
+index 000000000000..46c93b6cca25
 --- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/pyproject.toml
++++ b/pkgs/by-name/cu/cuda-redist-feature-detector/pyproject.toml
 @@ -0,0 +1,41 @@
 +[build-system]
 +requires = ["flit_core >=3.2,<4"]
 +build-backend = "flit_core.buildapi"
 +
 +[project]
-+name = "cuda_redist_lib"
++name = "cuda_redist_feature_detector"
 +version = "0.1.0"
 +authors = [{ name = "Connor Baker", email = "connorbaker@tweag.io" }]
 +requires-python = ">=3.12"
 +license = { text = "BSD-3-Clause" }
 +description = "Library of functions for NVIDIA's redistributable manifests"
-+dependencies = ["annotated-types", "pydantic", "rich"]
++dependencies = ["annotated-types", "cuda-redist-lib", "pydantic"]
 +
 +[project.optional-dependencies]
 +dev = ["ruff"]
 +
 +[project.scripts]
-+mk-index-of-sha256-and-relative-path = "cuda_redist_lib:__main__.main"
++cuda-redist-feature-detector = "cuda_redist_feature_detector:__main__.main"
 +
 +[project.urls]
-+Homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/cu/cuda-redist-lib"
++Homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/cu/cuda-redist-feature-detector"
 +
 +[tool.ruff]
 +line-length = 120
@@ -1080,340 +1421,7 @@ index 000000000000..f502ed191305
 +]
 +
 +[tool.pyright]
-+include = ["./cuda_redist_lib"]
++include = ["./cuda_redist_feature_detector"]
 +pythonVersion = "3.12"
 +pythonPlatform = "Linux"
 +typeCheckingMode = "strict"
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/tensorrt/README.md b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/README.md
-new file mode 100644
-index 000000000000..5f282ec2c211
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/README.md
-@@ -0,0 +1,28 @@
-+# tensorrt
-+
-+These redistributable manifests are made by hand to allow TensorRT to be packaged with the same functionality the other NVIDIA redistributable libraries are packaged with.
-+
-+Only available from 10.0.0 and onwards, which is when NVIDIA stopped putting them behind a login wall.
-+
-+You can find them at: <https://github.com/NVIDIA/TensorRT?tab=readme-ov-file#optional---if-not-using-tensorrt-container-specify-the-tensorrt-ga-release-build-path>.
-+
-+Construct entries using the provider `helper.sh` script.
-+
-+As an example:
-+
-+```console
-+$ ./tensorrt/helper.sh 12.5 10.2.0.19 windows-x86_64
-+main: storePath: /nix/store/l2hq83ihj3bcm4z836cz2dw3ilkhwrpy-TensorRT-10.2.0.19.Windows.win10.cuda-12.5.zip
-+{
-+  "windows-x86_64": {
-+    "cuda12": {
-+      "md5": "70282ec501c9e395a3ffdd0d2baf9d95",
-+      "relative_path": "tensorrt/10.2.0/zip/TensorRT-10.2.0.19.Windows.win10.cuda-12.5.zip",
-+      "sha256": "4a9c6e279fd36559551a6d88e37d835db5ebdc950246160257b0b538960e57fa",
-+      "size": "1281366141"
-+    }
-+  }
-+}
-+```
-+
-+The `storePath` is useful for determining the date of the release.
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/tensorrt/helper.sh b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/helper.sh
-new file mode 100755
-index 000000000000..8c1f68acdcf6
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/helper.sh
-@@ -0,0 +1,118 @@
-+#!/usr/bin/env bash
-+
-+# Requires nix and jq
-+
-+set -euo pipefail
-+
-+mkRelativePath() {
-+  local -r cudaMajorMinorVersion=${1:?}
-+  local -r tensorrtMajorMinorPatchBuildVersion=${2:?}
-+  local -r redistArch=${3:?}
-+
-+  local -r tensorrtMajorMinorPatchVersion="$(echo "$tensorrtMajorMinorPatchBuildVersion" | cut -d. -f1-3)"
-+
-+  local archiveDir=""
-+  local archiveExtension=""
-+  local osName=""
-+  local platformName=""
-+  case "$redistArch" in
-+  linux-aarch64) archiveDir="tars" && archiveExtension="tar.gz" && osName="l4t" && platformName="aarch64-gnu" ;;
-+  linux-sbsa) archiveDir="tars" && archiveExtension="tar.gz" && osName="Ubuntu-22.04" && platformName="aarch64-gnu" ;;
-+  linux-x86_64) archiveDir="tars" && archiveExtension="tar.gz" && osName="Linux" && platformName="x86_64-gnu" ;;
-+  windows-x86_64) archiveDir="zip" && archiveExtension="zip" && osName="Windows" && platformName="win10" ;;
-+  *)
-+    echo "mkRelativePath: Unsupported redistArch: $redistArch" >&2
-+    exit 1
-+    ;;
-+  esac
-+
-+  # Windows info is different for 10.0.*
-+  if [[ $tensorrtMajorMinorPatchBuildVersion =~ 10.0.* && $redistArch == "windows-x86_64" ]]; then
-+    archiveDir="zips"
-+    osName="Windows10"
-+  fi
-+
-+  local -r relativePath="tensorrt/$tensorrtMajorMinorPatchVersion/$archiveDir/TensorRT-${tensorrtMajorMinorPatchBuildVersion}.${osName}.${platformName}.cuda-${cudaMajorMinorVersion}.${archiveExtension}"
-+  echo "$relativePath"
-+}
-+
-+getNixStorePath() {
-+  local -r relativePath=${1:?}
-+  local -r jsonBlob="$(nix store prefetch-file --json "https://developer.nvidia.com/downloads/compute/machine-learning/$relativePath")"
-+  if [[ -z $jsonBlob ]]; then
-+    echo "getNixStorePath: Failed to fetch jsonBlob for relativePath: $relativePath" >&2
-+    exit 1
-+  fi
-+  local -r storePath="$(echo "$jsonBlob" | jq -cr '.storePath')"
-+  echo "$storePath"
-+}
-+
-+printOutput() {
-+  local -r cudaMajorMinorVersion=${1:?}
-+  local -r redistArch=${2:?}
-+  local -r md5Hash=${3:?}
-+  local -r relativePath=${4:?}
-+  local -r sha256Hash=${5:?}
-+  local -r size=${6:?}
-+
-+  local -r cudaVariant="cuda$(echo "$cudaMajorMinorVersion" | cut -d. -f1)"
-+
-+  # Echo everything to stdout using JQ to format the output as JSON
-+  jq \
-+    --raw-output \
-+    --sort-keys \
-+    --null-input \
-+    --arg redistArch "$redistArch" \
-+    --arg cudaVariant "$cudaVariant" \
-+    --arg md5Hash "$md5Hash" \
-+    --arg relativePath "$relativePath" \
-+    --arg sha256Hash "$sha256Hash" \
-+    --arg size "$size" \
-+    '{
-+      $redistArch: {
-+        $cudaVariant: {
-+          md5: $md5Hash,
-+          relative_path: $relativePath,
-+          sha256: $sha256Hash,
-+          size: $size
-+        }
-+      }
-+    }'
-+}
-+
-+main() {
-+  local -r cudaMajorMinorVersion=${1:?}
-+  if [[ ! $cudaMajorMinorVersion =~ ^[0-9]+\.[0-9]+$ ]]; then
-+    echo "main: Invalid cudaMajorMinorVersion: $cudaMajorMinorVersion" >&2
-+    exit 1
-+  fi
-+
-+  local -r tensorrtMajorMinorPatchBuildVersion=${2:?}
-+  if [[ ! $tensorrtMajorMinorPatchBuildVersion =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+    echo "main: Invalid tensorrtMajorMinorPatchBuildVersion: $tensorrtMajorMinorPatchBuildVersion" >&2
-+    exit 1
-+  fi
-+
-+  local -r redistArch=${3:?}
-+  case "$redistArch" in
-+  linux-aarch64) ;;
-+  linux-sbsa) ;;
-+  linux-x86_64) ;;
-+  windows-x86_64) ;;
-+  *)
-+    echo "main: Unsupported redistArch: $redistArch" >&2
-+    exit 1
-+    ;;
-+  esac
-+
-+  local -r relativePath="$(mkRelativePath "$cudaMajorMinorVersion" "$tensorrtMajorMinorPatchBuildVersion" "$redistArch")"
-+  local -r storePath="$(getNixStorePath "$relativePath")"
-+  echo "main: storePath: $storePath" >&2
-+  local -r md5Hash="$(nix hash file --type md5 --base16 "$storePath")"
-+  local -r sha256Hash="$(nix hash file --type sha256 --base16 "$storePath")"
-+  local -r size="$(du -b "$storePath" | cut -f1)"
-+
-+  printOutput "$cudaMajorMinorVersion" "$redistArch" "$md5Hash" "$relativePath" "$sha256Hash" "$size"
-+}
-+
-+main "$@"
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.0.1.json b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.0.1.json
-new file mode 100644
-index 000000000000..20a111787ad5
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.0.1.json
-@@ -0,0 +1,55 @@
-+{
-+  "release_date": "2024-04-15",
-+  "release_label": "10.0.1",
-+  "release_product": "tensorrt",
-+  "tensorrt": {
-+    "name": "NVIDIA TensorRT",
-+    "license": "TensorRT",
-+    "version": "10.0.1.6",
-+    "cuda_variant": ["11", "12"],
-+    "linux-aarch64": {
-+      "cuda12": {
-+        "md5": "34a63595d03ef613a8c5e152f32cb3a7",
-+        "relative_path": "tensorrt/10.0.1/tars/TensorRT-10.0.1.6.l4t.aarch64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "27f0163f03e43ef4841143c6ed4e4c53381f111a62fd3d7f0bab5f9d92145e8b",
-+        "size": "666711593"
-+      }
-+    },
-+    "linux-sbsa": {
-+      "cuda12": {
-+        "md5": "17e6efd8e73c5aa519186afd17971cf4",
-+        "relative_path": "tensorrt/10.0.1/tars/TensorRT-10.0.1.6.Ubuntu-22.04.aarch64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "9415d499f75aceed0057cf2b85cf6f92cfc9a3ebde89bf70309e31e2f95b9468",
-+        "size": "2339317496"
-+      }
-+    },
-+    "linux-x86_64": {
-+      "cuda11": {
-+        "md5": "8a8044a8b33911380fd27d06d16197e4",
-+        "relative_path": "tensorrt/10.0.1/tars/TensorRT-10.0.1.6.Linux.x86_64-gnu.cuda-11.8.tar.gz",
-+        "sha256": "5a42364ee9ac80a76f540da8b22358ab28ff456c60bd0428f9020fe0dc0f7e32",
-+        "size": "2344859851"
-+      },
-+      "cuda12": {
-+        "md5": "b19adfb78e3c1d630f2ae67967de9399",
-+        "relative_path": "tensorrt/10.0.1/tars/TensorRT-10.0.1.6.Linux.x86_64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "a5cd2863793d69187ce4c73b2fffc1f470ff28cfd91e3640017e53b8916453d5",
-+        "size": "2349001911"
-+      }
-+    },
-+    "windows-x86_64": {
-+      "cuda11": {
-+        "md5": "9c5fc49bbc32ccafb3f2e8baf284668f",
-+        "relative_path": "tensorrt/10.0.1/zips/TensorRT-10.0.1.6.Windows10.win10.cuda-11.8.zip",
-+        "sha256": "1f6ab09315017d5d8aeb21c8dc33391c175d70b106262c456807f114bb40ef5b",
-+        "size": "1243178280"
-+      },
-+      "cuda12": {
-+        "md5": "997f478bcc86d42b82b4ea71ff1e26f4",
-+        "relative_path": "tensorrt/10.0.1/zips/TensorRT-10.0.1.6.Windows10.win10.cuda-12.4.zip",
-+        "sha256": "d667bd10b178e239b621a8929008ef3e27967d181bf07a39845a0f99edeec47a",
-+        "size": "1256712427"
-+      }
-+    }
-+  }
-+}
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.1.0.json b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.1.0.json
-new file mode 100644
-index 000000000000..60733fbd0ed9
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.1.0.json
-@@ -0,0 +1,55 @@
-+{
-+  "release_date": "2024-05-29",
-+  "release_label": "10.1.0",
-+  "release_product": "tensorrt",
-+  "tensorrt": {
-+    "name": "NVIDIA TensorRT",
-+    "license": "TensorRT",
-+    "version": "10.1.0.27",
-+    "cuda_variant": ["11", "12"],
-+    "linux-aarch64": {
-+      "cuda12": {
-+        "md5": "1408cef1b8cc3b84dd1e9d70c3b84243",
-+        "relative_path": "tensorrt/10.1.0/tars/TensorRT-10.1.0.27.l4t.aarch64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "508048d1ebf01f56265f0a15236c9570701ad5a59199a736ab43336a62be1be7",
-+        "size": "665980780"
-+      }
-+    },
-+    "linux-sbsa": {
-+      "cuda12": {
-+        "md5": "4bb9d517f83a5423c1baa619bcfd0e58",
-+        "relative_path": "tensorrt/10.1.0/tars/TensorRT-10.1.0.27.Ubuntu-22.04.aarch64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "6c37f3852ac278401b873a3e5df7afea51c43c4c5616aa2415b008d6cd69ddb3",
-+        "size": "2398575314"
-+      }
-+    },
-+    "linux-x86_64": {
-+      "cuda11": {
-+        "md5": "449d5d601a898f23e94cc15a8b91d8ac",
-+        "relative_path": "tensorrt/10.1.0/tars/TensorRT-10.1.0.27.Linux.x86_64-gnu.cuda-11.8.tar.gz",
-+        "sha256": "b82256748ee82b1c11f392492c5a21bbb43c33d631daf0ead6580809861c3566",
-+        "size": "2416878753"
-+      },
-+      "cuda12": {
-+        "md5": "a9edcabc460f3a1411985668a21a5fa5",
-+        "relative_path": "tensorrt/10.1.0/tars/TensorRT-10.1.0.27.Linux.x86_64-gnu.cuda-12.4.tar.gz",
-+        "sha256": "606436ed219c72d1a25a889b2b0ae5cb5a68499dd6f944da4cabb3c34c067d55",
-+        "size": "2415952766"
-+      }
-+    },
-+    "windows-x86_64": {
-+      "cuda11": {
-+        "md5": "d04087d1a86095dc1cf85de52fbcab12",
-+        "relative_path": "tensorrt/10.1.0/zip/TensorRT-10.1.0.27.Windows.win10.cuda-11.8.zip",
-+        "sha256": "108a90329d137303d65192589e1ae0066d9a63bf393e861c7caf72cd38e6c717",
-+        "size": "1270429150"
-+      },
-+      "cuda12": {
-+        "md5": "5d370bb8d57e970745520b0c49f30f99",
-+        "relative_path": "tensorrt/10.1.0/zip/TensorRT-10.1.0.27.Windows.win10.cuda-12.4.zip",
-+        "sha256": "2eb98008944945377eb328871a308704e95bf3bb295fc548784c6da41a70bbed",
-+        "size": "1269294617"
-+      }
-+    }
-+  }
-+}
-diff --git a/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.2.0.json b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.2.0.json
-new file mode 100644
-index 000000000000..54119063c0be
---- /dev/null
-+++ b/pkgs/by-name/cu/cuda-redist-lib/tensorrt/redistrib_10.2.0.json
-@@ -0,0 +1,47 @@
-+{
-+  "release_date": "2024-06-28",
-+  "release_label": "10.2.0",
-+  "release_product": "tensorrt",
-+  "tensorrt": {
-+    "name": "NVIDIA TensorRT",
-+    "license": "TensorRT",
-+    "version": "10.2.0.19",
-+    "cuda_variant": ["11", "12"],
-+    "linux-sbsa": {
-+      "cuda12": {
-+        "md5": "b25f83d0cc2a2984f120e94f7d7b9d49",
-+        "relative_path": "tensorrt/10.2.0/tars/TensorRT-10.2.0.19.Ubuntu-22.04.aarch64-gnu.cuda-12.5.tar.gz",
-+        "sha256": "be2e5c9427d5df818143c791b21514ab96087512deb2e8ed428e79d5cbf779dd",
-+        "size": "2423326645"
-+      }
-+    },
-+    "linux-x86_64": {
-+      "cuda11": {
-+        "md5": "6b592611baed8bf61e6d0cf3a5f0eeb8",
-+        "relative_path": "tensorrt/10.2.0/tars/TensorRT-10.2.0.19.Linux.x86_64-gnu.cuda-11.8.tar.gz",
-+        "sha256": "d8bc569e5801abf8d388820712afa13a9b6b3c75ce72c805cb4cac42eadf7c4d",
-+        "size": "4331498525"
-+      },
-+      "cuda12": {
-+        "md5": "b677e49afb760962c7e4e0120c589eba",
-+        "relative_path": "tensorrt/10.2.0/tars/TensorRT-10.2.0.19.Linux.x86_64-gnu.cuda-12.5.tar.gz",
-+        "sha256": "885ba84087d9633e07cdaf76b022a99c7460fbe42b487cabec6524409af2591b",
-+        "size": "4341436891"
-+      }
-+    },
-+    "windows-x86_64": {
-+      "cuda11": {
-+        "md5": "02fd3fa8a9a9aa6282d61c113ade3c98",
-+        "relative_path": "tensorrt/10.2.0/zip/TensorRT-10.2.0.19.Windows.win10.cuda-11.8.zip",
-+        "sha256": "846c83ea1bdef4c4f6b3c797d43b6545016dffb81cc0e1780c98465c8ecfec1c",
-+        "size": "1278939362"
-+      },
-+      "cuda12": {
-+        "md5": "70282ec501c9e395a3ffdd0d2baf9d95",
-+        "relative_path": "tensorrt/10.2.0/zip/TensorRT-10.2.0.19.Windows.win10.cuda-12.5.zip",
-+        "sha256": "4a9c6e279fd36559551a6d88e37d835db5ebdc950246160257b0b538960e57fa",
-+        "size": "1281366141"
-+      }
-+    }
-+  }
-+}

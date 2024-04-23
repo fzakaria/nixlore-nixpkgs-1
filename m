@@ -1,49 +1,63 @@
-From: "Raroh73" <Raroh73@users.noreply.github.com>
+From: "Raroh73" <96078496+Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.continue.continue 0.8.22 -> 0.8.25
-Date: Tue, 23 Apr 2024 17:20:44 +0000
-Message-ID: <306329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.continue.continue 0.8.22 -> 0.8.25
+Date: Tue, 23 Apr 2024 17:20:45 +0000
+Message-ID: <306329.patch.4e46453c79f7@nixpkgs.nixlore.dev>
+In-Reply-To: <306329@nixpkgs.nixlore.dev>
+References: <306329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306329/commits/4e46453c79f709e2ea4d473f3a77a524be4d420c
 X-GitHub-Login: Raroh73
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates extension. New version works without replace in ``postInstall``.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix         | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306329
-base-commit: b9f6d690f574bd535bd0a1b856e47f33be545cd1
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 24d0a32ef9cb..82f766d0d238 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -948,35 +948,30 @@ let
+             sources = {
+               "x86_64-linux" = {
+                 arch = "linux-x64";
+-                sha256 = "1y5g8ay9sfz7r21fhwb2wr28yng7w3f2l265ljnfkz8yv8qzqpgk";
++                hash = "sha256-GQH+KKteWbCz18AlTWjLWrVpPRxumi+iDPS5n+5xy/0=";
+               };
+               "x86_64-darwin" = {
+                 arch = "darwin-x64";
+-                sha256 = "14v9p5k9c9s9hfb1ymmkp66kmm9pvnvvljzrrs9wmajss5mlglf5";
++                hash = "sha256-xBwuAtvRdOgYkfxP0JaxhAQZx5AJWymDVQ50piTx608=";
+               };
+               "aarch64-linux" = {
+                 arch = "linux-arm64";
+-                sha256 = "1mngfy42crp8xs14s06rkyzv16ci12bq8y39miyy7wa3a343b0ii";
++                hash = "sha256-oLLKnNZ+E06PbUrhj5Y0HOdHhUs/fXd+3lZXX/P2C10=";
+               };
+               "aarch64-darwin" = {
+                 arch = "darwin-arm64";
+-                sha256 = "1gd1kr91s52kc8ldzy78cbn6gix1b8cvd6jh4sfrhq7k8yyn7g1l";
++                hash = "sha256-nWuyqOIELp8MrjzCFH3yu4pWm5KsNxmx3eacgStWKG0=";
+               };
+             };
+           in
+           {
+             name = "continue";
+             publisher = "Continue";
+-            version = "0.8.22";
++            version = "0.8.25";
+           }
+           // sources.${stdenv.system};
+         nativeBuildInputs = [ autoPatchelfHook ];
+         buildInputs = [ stdenv.cc.cc.lib ];
+-        postInstall = ''
+-          cd "$out/$installPrefix"
+-          substituteInPlace "out/extension.js" \
+-            --replace-fail 'await showTutorial();' '//await showTutorial();'
+-        '';
+         meta = {
+           description = "Open-source autopilot for software development - bring the power of ChatGPT to your IDE";
+           downloadPage = "https://marketplace.visualstudio.com/items?itemName=Continue.continue";

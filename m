@@ -1,24 +1,18 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi-unwrapped: use system jemalloc
-Date: Tue, 23 Apr 2024 03:45:06 +0000
-Message-ID: <305996.rc1575603288@nixpkgs.nixlore.dev>
-In-Reply-To: <305996.rc1575601055@nixpkgs.nixlore.dev>
-References: <305996@nixpkgs.nixlore.dev> <305996.rc1575601055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.10.0 -> 0.10.1
+Date: Tue, 23 Apr 2024 04:10:47 +0000
+Message-ID: <305797.c2071371479@nixpkgs.nixlore.dev>
+In-Reply-To: <305797@nixpkgs.nixlore.dev>
+References: <305797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996#discussion_r1575603288
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305797#issuecomment-2071371479
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-> @@ -25,7 +26,8 @@ rustPlatform.buildRustPackage rec {
->    env.YAZI_GEN_COMPLETIONS = true;
->  
->    nativeBuildInputs = [ installShellFiles ];
-> -  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
-> +  buildInputs = lib.optionals stdenv.isDarwin [Foundation]
-> +                ++ lib.optionals (!stdenv.isDarwin) [rust-jemalloc-sys];
-
-I have tried it on `x86_64-darwin`, and it works.
+```
+nix build github:sochotnicky/nixpkgs?ref=f200f28aef5e55ccf44a8496d1b7496e877a0ea0#supersonic-wayland
+```
+works for me

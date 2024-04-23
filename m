@@ -1,47 +1,157 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flips: 0-unstable-2023-03-15 -> 0-unstable-2024-04-17
-Date: Tue, 23 Apr 2024 11:25:47 +0000
-Message-ID: <306263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flips: migrate to by-name
+Date: Tue, 23 Apr 2024 11:25:48 +0000
+Message-ID: <306263.patch.ed0660c7ffbb@nixpkgs.nixlore.dev>
+In-Reply-To: <306263@nixpkgs.nixlore.dev>
+References: <306263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306263/commits/ed0660c7ffbb6879a000c606ea9fa9ede2d3bd49
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flips/package.nix             | 32 +++++++++++++++++++
+ .../fl/flips/use-system-libdivsufsort.patch   | 15 +++++++++
+ pkgs/tools/compression/flips/default.nix      | 32 -------------------
+ .../flips/use-system-libdivsufsort.patch      | 15 ---------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 5 files changed, 47 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/fl/flips/package.nix
+ create mode 100644 pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
+ delete mode 100644 pkgs/tools/compression/flips/default.nix
+ delete mode 100644 pkgs/tools/compression/flips/use-system-libdivsufsort.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306263
-base-commit: 7154858e82d91010bb1289727b606687f32d1b92
+diff --git a/pkgs/by-name/fl/flips/package.nix b/pkgs/by-name/fl/flips/package.nix
+new file mode 100644
+index 000000000000..d697a10fad62
+--- /dev/null
++++ b/pkgs/by-name/fl/flips/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, gtk3, libdivsufsort, pkg-config, wrapGAppsHook3 }:
++
++stdenv.mkDerivation {
++  pname = "flips";
++  version = "unstable-2023-03-15";
++
++  src = fetchFromGitHub {
++    owner = "Alcaro";
++    repo = "Flips";
++    rev = "fdd5c6e34285beef5b9be759c9b91390df486c66";
++    hash = "sha256-uuHgpt7aWqiMTUILm5tAEGGeZrls3g/DdylYQgsfpTw=";
++  };
++
++  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
++  buildInputs = [ gtk3 libdivsufsort ];
++  patches = [ ./use-system-libdivsufsort.patch ];
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++  buildPhase = ''
++    runHook preBuild
++    ./make.sh
++    runHook postBuild
++  '';
++
++  meta = with lib; {
++    description = "Patcher for IPS and BPS files";
++    homepage = "https://github.com/Alcaro/Flips";
++    license = licenses.gpl3Plus;
++    maintainers = [ ];
++    platforms = platforms.linux;
++    mainProgram = "flips";
++  };
++}
+diff --git a/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch b/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
+new file mode 100644
+index 000000000000..d621fe3a9f40
+--- /dev/null
++++ b/pkgs/by-name/fl/flips/use-system-libdivsufsort.patch
+@@ -0,0 +1,15 @@
++diff --git a/Makefile b/Makefile
++index b3d5aeb..a5acc08 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -83,9 +83,7 @@ endif
++ 
++ MOREFLAGS := $(CFLAGS_$(TARGET))
++ 
++-DIVSUF := $(SRCDIR)/libdivsufsort-2.0.1
++-SOURCES += $(DIVSUF)/lib/divsufsort.c $(DIVSUF)/lib/sssort.c $(DIVSUF)/lib/trsort.c
++-MOREFLAGS += -I$(DIVSUF)/include -DHAVE_CONFIG_H -D__STDC_FORMAT_MACROS
+++MOREFLAGS += -ldivsufsort
++ 
++ ifeq ($(TARGET),gtk)
++   CFLAGS_G += -fopenmp
+diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
+deleted file mode 100644
+index d697a10fad62..000000000000
+--- a/pkgs/tools/compression/flips/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, gtk3, libdivsufsort, pkg-config, wrapGAppsHook3 }:
+-
+-stdenv.mkDerivation {
+-  pname = "flips";
+-  version = "unstable-2023-03-15";
+-
+-  src = fetchFromGitHub {
+-    owner = "Alcaro";
+-    repo = "Flips";
+-    rev = "fdd5c6e34285beef5b9be759c9b91390df486c66";
+-    hash = "sha256-uuHgpt7aWqiMTUILm5tAEGGeZrls3g/DdylYQgsfpTw=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
+-  buildInputs = [ gtk3 libdivsufsort ];
+-  patches = [ ./use-system-libdivsufsort.patch ];
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-  buildPhase = ''
+-    runHook preBuild
+-    ./make.sh
+-    runHook postBuild
+-  '';
+-
+-  meta = with lib; {
+-    description = "Patcher for IPS and BPS files";
+-    homepage = "https://github.com/Alcaro/Flips";
+-    license = licenses.gpl3Plus;
+-    maintainers = [ ];
+-    platforms = platforms.linux;
+-    mainProgram = "flips";
+-  };
+-}
+diff --git a/pkgs/tools/compression/flips/use-system-libdivsufsort.patch b/pkgs/tools/compression/flips/use-system-libdivsufsort.patch
+deleted file mode 100644
+index d621fe3a9f40..000000000000
+--- a/pkgs/tools/compression/flips/use-system-libdivsufsort.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index b3d5aeb..a5acc08 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -83,9 +83,7 @@ endif
+- 
+- MOREFLAGS := $(CFLAGS_$(TARGET))
+- 
+--DIVSUF := $(SRCDIR)/libdivsufsort-2.0.1
+--SOURCES += $(DIVSUF)/lib/divsufsort.c $(DIVSUF)/lib/sssort.c $(DIVSUF)/lib/trsort.c
+--MOREFLAGS += -I$(DIVSUF)/include -DHAVE_CONFIG_H -D__STDC_FORMAT_MACROS
+-+MOREFLAGS += -ldivsufsort
+- 
+- ifeq ($(TARGET),gtk)
+-   CFLAGS_G += -fopenmp
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 36cdab06d6dc..a9d2a053dc28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7998,8 +7998,6 @@ with pkgs;
+ 
+   flip-link = callPackage ../development/tools/flip-link { };
+ 
+-  flips = callPackage ../tools/compression/flips { };
+-
+   flowblade = callPackage ../applications/video/flowblade { };
+ 
+   fontforge = lowPrio (callPackage ../tools/misc/fontforge {

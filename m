@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiounifi: 75 -> 76
-Date: Tue, 23 Apr 2024 07:26:05 +0000
-Message-ID: <306199.patch.d7a720efca55@nixpkgs.nixlore.dev>
-In-Reply-To: <306199@nixpkgs.nixlore.dev>
-References: <306199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.8 -> 2.1.9
+Date: Tue, 23 Apr 2024 07:26:49 +0000
+Message-ID: <306187.c2071612889@nixpkgs.nixlore.dev>
+In-Reply-To: <306187@nixpkgs.nixlore.dev>
+References: <306187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306199/commits/d7a720efca55299dcb6a2aa9a687b17ced6ea42c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306187#issuecomment-2071612889
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kane610/aiounifi/compare/refs/tags/v75...v76
+Result of `nixpkgs-review pr 306187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Kane610/aiounifi/releases/tag/v76
----
- pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 05784995f70e..e36d82b521c5 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "75";
-+  version = "76";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "aiounifi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IPm3/i+JJpjVfRFq+Yq1mfajHL/mOARk5koyy/t37NQ=";
-+    hash = "sha256-N9N7sMHBiEhYUFok4bTSJZyp5pkJzj9pMxahY6FTx+I=";
-   };
- 
-   postPatch = ''
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist

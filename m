@@ -1,17 +1,17 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: support `systemd-veritysetup-generator`
-Date: Tue, 23 Apr 2024 16:33:03 +0000
-Message-ID: <305999.r2017748493@nixpkgs.nixlore.dev>
-In-Reply-To: <305999@nixpkgs.nixlore.dev>
-References: <305999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi-unwrapped: use system jemalloc
+Date: Tue, 23 Apr 2024 17:28:53 +0000
+Message-ID: <305996.r2017865926@nixpkgs.nixlore.dev>
+In-Reply-To: <305996@nixpkgs.nixlore.dev>
+References: <305996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305999#pullrequestreview-2017748493
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305996#pullrequestreview-2017865926
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

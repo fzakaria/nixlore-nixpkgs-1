@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] jan: enable ozone wayland support
-Date: Tue, 23 Apr 2024 07:33:48 +0000
-Message-ID: <305239.c2071624264@nixpkgs.nixlore.dev>
-In-Reply-To: <305239@nixpkgs.nixlore.dev>
-References: <305239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] adbtuifm: init at 0.5.8
+Date: Tue, 23 Apr 2024 07:41:42 +0000
+Message-ID: <305495.merged.1713858102@nixpkgs.nixlore.dev>
+In-Reply-To: <305495@nixpkgs.nixlore.dev>
+References: <305495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305239#issuecomment-2071624264
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305495
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @rachidify !
-
-Any reason why you closed the issue without notice?
+Merged into master as e68f2a37797d6d335829954ee9d94789625d7b94.

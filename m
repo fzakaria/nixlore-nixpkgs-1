@@ -1,56 +1,49 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Forgejo module changes openssh settings even when using built in ssh server
-Date: Tue, 23 Apr 2024 07:59:54 +0000
-Message-ID: <306205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.arcpbf: fixed build
+Date: Tue, 23 Apr 2024 08:03:43 +0000
+Message-ID: <306206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306205
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306206
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The option to enable the built in ssh server is `services.forgejo.settings.server.START_SSH_SERVER`, however the module checks for `services.forgejo.settings.START_SSH_SERVER`
+Added cargo to nativebuildInputs to fix build.
 
-Here's the line that does the check:
-https://github.com/NixOS/nixpkgs/blob/6143fc5eeb9c4f00163267708e26191d1e918932/nixos/modules/services/misc/forgejo.nix#L631
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable forgejo and set `services.forgejo.settings.server.START_SSH_SERVER` to true
-2. Set `services.openssh.settings.AcceptEnv` to anything
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-There's no conflicting definition, and my system config builds just fine
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/39011842/bb32c0a3-e49a-4c1b-ad60-763ef722dffb)
-
-### Notify maintainers
-
-@emilylange @bendlas
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.86, NixOS, 23.11 (Tapir), 23.11.20240422.ea97158`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `""`
- - nixpkgs: `/nix/store/g861759ghxxwvyfdbv17xf3iahgm8rcb-source`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/306205
+GitHub: https://github.com/NixOS/nixpkgs/pull/306206
+base-commit: a09eb28a49455bb870a3597e57d25c474a83bd3a

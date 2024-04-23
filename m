@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.maestral: 1.9.2 -> 1.9.3
-Date: Tue, 23 Apr 2024 07:28:08 +0000
-Message-ID: <306156.closed.1713857288@nixpkgs.nixlore.dev>
-In-Reply-To: <306156@nixpkgs.nixlore.dev>
-References: <306156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: unstable-2024-04-08 -> unstable-2024-04-16
+Date: Tue, 23 Apr 2024 07:29:49 +0000
+Message-ID: <306194.r2016471103@nixpkgs.nixlore.dev>
+In-Reply-To: <306194@nixpkgs.nixlore.dev>
+References: <306194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306156
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306194#pullrequestreview-2016471103
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>

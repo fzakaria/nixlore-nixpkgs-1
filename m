@@ -1,17 +1,15 @@
-From: "cfergeau" <cfergeau@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vfkit
-Date: Tue, 23 Apr 2024 13:56:37 +0000
-Message-ID: <306179.c2072389209@nixpkgs.nixlore.dev>
-In-Reply-To: <306179@nixpkgs.nixlore.dev>
-References: <306179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kwin: 6.0.4 -> 6.0.4.1
+Date: Tue, 23 Apr 2024 14:03:02 +0000
+Message-ID: <306270.c2072403612@nixpkgs.nixlore.dev>
+In-Reply-To: <306270@nixpkgs.nixlore.dev>
+References: <306270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306179#issuecomment-2072389209
-X-GitHub-Login: cfergeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306270#issuecomment-2072403612
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is (apparently) required by Podman 5.0.x and Darwin. See: #305868
-
-I can confirm this is required by podman 5 on macOS in order to start the virtual machine `podman machine` uses to run containers
+@ofborg build kdePackages.kwin

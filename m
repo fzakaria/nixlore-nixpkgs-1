@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zenmap
-Date: Tue, 23 Apr 2024 16:54:56 +0000
-Message-ID: <304535.c2072922061@nixpkgs.nixlore.dev>
-In-Reply-To: <304535@nixpkgs.nixlore.dev>
-References: <304535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python312Packages.typer: 0.9.0 -> 0.12.3
+Date: Tue, 23 Apr 2024 18:46:03 +0000
+Message-ID: <304105.c2073181991@nixpkgs.nixlore.dev>
+In-Reply-To: <304105@nixpkgs.nixlore.dev>
+References: <304105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304535#issuecomment-2072922061
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304105#issuecomment-2073181991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we had it, but it got removed (or hidden) due to some deprecated dependency. (python2?)
+`typer` update was part of #305152.

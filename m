@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver: 23.4.3 -> 24.2.1
-Date: Tue, 23 Apr 2024 09:48:19 +0000
-Message-ID: <306060.r2016773305@nixpkgs.nixlore.dev>
-In-Reply-To: <306060@nixpkgs.nixlore.dev>
-References: <306060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: update passwordfile description field
+Date: Tue, 23 Apr 2024 10:16:29 +0000
+Message-ID: <306076.merged.1713867389@nixpkgs.nixlore.dev>
+In-Reply-To: <306076@nixpkgs.nixlore.dev>
+References: <306076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306060#pullrequestreview-2016773305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306076
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 0b4cb020ffa822f85a965c64f967a1fdab3ffa3f.

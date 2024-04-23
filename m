@@ -1,19 +1,22 @@
-From: "andrewhamon" <andrewhamon@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make parent dir available in fileset.fileFilter
-Date: Tue, 23 Apr 2024 20:57:49 +0000
-Message-ID: <306371.c2073432084@nixpkgs.nixlore.dev>
-In-Reply-To: <306371@nixpkgs.nixlore.dev>
-References: <306371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moneydance: 2023.3_5064 -> 2024.1_5118
+Date: Tue, 23 Apr 2024 21:01:12 +0000
+Message-ID: <306372.r2018288562@nixpkgs.nixlore.dev>
+In-Reply-To: <306372@nixpkgs.nixlore.dev>
+References: <306372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306371#issuecomment-2073432084
-X-GitHub-Login: andrewhamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306372#pullrequestreview-2018288562
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: performance, it seems like passing the path unaltered (as I do in this PR) is close to zero cost for any use cases that don't do anything with `dir`. The benchmarks seem to confirm this.
+Changes requested.
 
-> In your example, it would have to recurse throughout all bin directories, even though they won't be included in the result.
+Brilliant, @philiptaron, thanks for the update. (Pity they made the version numbering inconsistent for URL construction.) Just a couple of things:
 
-I'm a little confused... doesn't fileFilter already recurse through all directories? Since it passes every file to the predicate?
+1. Could you please split the version update and the AA change into two commits (this is feedback I got when I first uploaded this package)
+2. Consider sticking the antialias-related system properties with the rest of the JRE command line construction
+
+Thanks again.

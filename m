@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.smtpdfix: 0.5.1 -> 0.5.2
-Date: Tue, 23 Apr 2024 08:38:48 +0000
-Message-ID: <306218.patch.f2cf9c0dff80@nixpkgs.nixlore.dev>
-In-Reply-To: <306218@nixpkgs.nixlore.dev>
-References: <306218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] glasskube: 0.1.0 -> 0.2.0
+Date: Tue, 23 Apr 2024 08:39:11 +0000
+Message-ID: <306219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306218/commits/f2cf9c0dff8020a590c46c213dff37dcc4580bdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306219
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/smtpdfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #305945.
 
-diff --git a/pkgs/development/python-modules/smtpdfix/default.nix b/pkgs/development/python-modules/smtpdfix/default.nix
-index 5d34cd6693bf..3d541263c05a 100644
---- a/pkgs/development/python-modules/smtpdfix/default.nix
-+++ b/pkgs/development/python-modules/smtpdfix/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "smtpdfix";
--  version = "0.5.1";
-+  version = "0.5.2";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-882i0T6EySZ6jxOgoM11MU+ha41XfKjDDhUjeX7qvp4=";
-+    hash = "sha256-5NGs6Q83EqGRJ+2IdOaXqGFIwfSNKy2wwHIJaOjj7JU=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306219
+base-commit: b500489fd3cf653eafc075f9362423ad5cdd8676

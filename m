@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-alloy: init at 1.0.0
-Date: Tue, 23 Apr 2024 10:57:30 +0000
-Message-ID: <306048.r2016910658@nixpkgs.nixlore.dev>
-In-Reply-To: <306048@nixpkgs.nixlore.dev>
-References: <306048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.8.1 -> 2.9.0
+Date: Tue, 23 Apr 2024 11:08:07 +0000
+Message-ID: <306033.merged.1713870487@nixpkgs.nixlore.dev>
+In-Reply-To: <306033@nixpkgs.nixlore.dev>
+References: <306033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306048#pullrequestreview-2016910658
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306033
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as b53ce73d70bf254d078785aa3858fe3a053f2cfe.

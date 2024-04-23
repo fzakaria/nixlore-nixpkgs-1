@@ -1,15 +1,29 @@
-From: "j-brn" <j-brn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Removes patch from build. Upstream implemented it into source
-Date: Tue, 23 Apr 2024 07:06:36 +0000
-Message-ID: <306165.c2071581782@nixpkgs.nixlore.dev>
-In-Reply-To: <306165@nixpkgs.nixlore.dev>
-References: <306165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mmengine: 0.10.3 -> 0.10.4
+Date: Tue, 23 Apr 2024 07:08:18 +0000
+Message-ID: <306192.c2071584294@nixpkgs.nixlore.dev>
+In-Reply-To: <306192@nixpkgs.nixlore.dev>
+References: <306192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306165#issuecomment-2071581782
-X-GitHub-Login: j-brn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306192#issuecomment-2071584294
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/305018
+Result of `nixpkgs-review pr 306192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  4 packages built:
+
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist

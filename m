@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome/eog: add jxl support
-Date: Fri, 19 Apr 2024 16:47:45 +0000
-Message-ID: <269563.merged.1713545265@nixpkgs.nixlore.dev>
-In-Reply-To: <269563@nixpkgs.nixlore.dev>
-References: <269563@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.ffmpeg-python on Darwin
+Date: Tue, 23 Apr 2024 00:05:57 +0000
+Message-ID: <269705.c2071150184@nixpkgs.nixlore.dev>
+In-Reply-To: <269705@nixpkgs.nixlore.dev>
+References: <269705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269563
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269705#issuecomment-2071150184
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45a89f4ea3ccb6dc08b06f746a968992464d410f.
+This appears to be working now — I just built this package locally on f685a63133f8c87962626710f8d7344ae3bcf60a on aarch64-darwin and it is building in Hydra as well https://hydra.nixos.org/build/256945333.
+
+Closing; @al3xtjames please reopen if you're still experiencing this.

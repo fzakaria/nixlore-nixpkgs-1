@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus: add support for software TPMs
-Date: Tue, 23 Apr 2024 13:06:27 +0000
-Message-ID: <306239.c2072252951@nixpkgs.nixlore.dev>
-In-Reply-To: <306239@nixpkgs.nixlore.dev>
-References: <306239@nixpkgs.nixlore.dev>
+Subject: Re: ld: framework not found CoreFoundation when compiling with installed clang or gcc on apple silicon
+Date: Tue, 23 Apr 2024 13:07:17 +0000
+Message-ID: <306279.c2072258494@nixpkgs.nixlore.dev>
+In-Reply-To: <306279@nixpkgs.nixlore.dev>
+References: <306279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306239#issuecomment-2072252951
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306279#issuecomment-2072258494
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test incus.virtual-machine
+Moving this to Nixpkgs as it's the place where these packages are defined, and you're more likely to get a resolution there.

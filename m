@@ -1,44 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 5.15.1 -> 5.15.3
-Date: Tue, 23 Apr 2024 10:08:16 +0000
-Message-ID: <306245.patch.d1ba45bfb50b@nixpkgs.nixlore.dev>
-In-Reply-To: <306245@nixpkgs.nixlore.dev>
-References: <306245@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.python-novaclient
+Date: Tue, 23 Apr 2024 10:10:56 +0000
+Message-ID: <306246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306245/commits/d1ba45bfb50b0498440bc0750ccc3d6b0b4acf87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306246
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/v2ray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/networking/v2ray/default.nix b/pkgs/tools/networking/v2ray/default.nix
-index 0bd4f1fff80b..c46af01f7923 100644
---- a/pkgs/tools/networking/v2ray/default.nix
-+++ b/pkgs/tools/networking/v2ray/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "v2ray-core";
--  version = "5.15.1";
-+  version = "5.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${version}";
--    hash = "sha256-EENeJQfIKHtbh5dmWeUtnVepIGsBsXMs6Yhi/QzeRRs=";
-+    hash = "sha256-45VS+Hrl7egIS2PBrgmDsKgX6vKirEFyQUKy2TBxY4U=";
-   };
- 
-   # `nix-update` doesn't support `vendorHash` yet.
-   # https://github.com/Mic92/nix-update/pull/95
--  vendorHash = "sha256-SQ7DcrKYf4Wclp/HG8e7q5YPvVNj/kHV/pGmEyOU/BY=";
-+  vendorHash = "sha256-Z3jD7auUixTgrY9Cm0LoNRHIyEFbStMYpumTCqKv+x0=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Steps to reproduce the behavior:
+1. git checkout 06fc87533759bb6243ca4114a1edd7f7d8068396
+2. nix build .#python311Packages.python-novaclient
+
+### Build log
+```
+novaclient.tests.unit.test_shell.ParserTest.test_not_really_ambiguous_option
+----------------------------------------------------------------------------
+
+Captured traceback:
+~~~~~~~~~~~~~~~~~~~
+    Traceback (most recent call last):
+
+      File "/build/python-novaclient-18.6.0/novaclient/tests/unit/test_shell.py", line 351, in test_not_really_ambiguous_o>
+    args = self.parser.parse_args(['--tic'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/nix/store/glfr70gi7hfaj50mwj2431p8bg60fhqw-python3-3.11.9/lib/python3.11/argparse.py", line 1874, in parse_ar>
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/nix/store/glfr70gi7hfaj50mwj2431p8bg60fhqw-python3-3.11.9/lib/python3.11/argparse.py", line 1907, in parse_kn>
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/nix/store/glfr70gi7hfaj50mwj2431p8bg60fhqw-python3-3.11.9/lib/python3.11/argparse.py", line 1950, in _parse_k>
+    option_tuple = self._parse_optional(arg_string)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/nix/store/glfr70gi7hfaj50mwj2431p8bg60fhqw-python3-3.11.9/lib/python3.11/argparse.py", line 2269, in _parse_o>
+    option_tuples = self._get_option_tuples(arg_string)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/build/python-novaclient-18.6.0/novaclient/shell.py", line 235, in _get_option_tuples
+    normalizeds = [option.replace('_', '-')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+      File "/build/python-novaclient-18.6.0/novaclient/shell.py", line 236, in <listcomp>
+    for action, option, value in option_tuples]
+        ^^^^^^^^^^^^^^^^^^^^^
+
+    ValueError: too many values to unpack (expected 3)
+```
+full log: https://gist.github.com/katexochen/541641c9e99ca5d76cc4dada3351a9e0
+
+### Notify maintainers
+
+@SuperSandro2000
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.5, NixOS, 24.05 (Uakari), 24.05.20240412.cfd6b5f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/yy5l09gfsagkv8rswblknmsjc2gyr20d-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306246

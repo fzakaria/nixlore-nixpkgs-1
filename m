@@ -1,46 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.pydrawise: refactor
-Date: Tue, 23 Apr 2024 03:32:57 +0000
-Message-ID: <306166.patch.ccc521756cbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.pydrawise: format with nixfmt
+Date: Tue, 23 Apr 2024 03:32:58 +0000
+Message-ID: <306166.patch.4945c0d38567@nixpkgs.nixlore.dev>
 In-Reply-To: <306166@nixpkgs.nixlore.dev>
 References: <306166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306166/commits/ccc521756cbd3c8792ab0afeb8a4eb5eda9d2cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306166/commits/4945c0d38567ec01f0585c0300dea38d140ae070
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydrawise/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pydrawise/default.nix      | 35 +++++++++----------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pydrawise/default.nix b/pkgs/development/python-modules/pydrawise/default.nix
-index 8a5c030c67e2..c38c3927478b 100644
+index c38c3927478b..18752af1e057 100644
 --- a/pkgs/development/python-modules/pydrawise/default.nix
 +++ b/pkgs/development/python-modules/pydrawise/default.nix
-@@ -18,7 +18,7 @@
+@@ -1,18 +1,19 @@
+-{ lib
+-, aiohttp
+-, aioresponses
+-, apischema
+-, buildPythonPackage
+-, fetchFromGitHub
+-, freezegun
+-, gql
+-, graphql-core
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, setuptools
+-, setuptools-scm
++{
++  lib,
++  aiohttp,
++  aioresponses,
++  apischema,
++  buildPythonPackage,
++  fetchFromGitHub,
++  freezegun,
++  gql,
++  graphql-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  setuptools,
++  setuptools-scm,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pydrawise";
-   version = "2024.4.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     hash = "sha256-krePSrMMrMgKDHQSjzH7hSNnRmwyRe0qTDXc0r0+CPU=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
+@@ -49,9 +50,7 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     apischema
-     gql
+-  pythonImportsCheck = [
+-    "pydrawise"
+-  ];
++  pythonImportsCheck = [ "pydrawise" ];
+ 
+   meta = with lib; {
+     description = "Library for interacting with Hydrawise sprinkler controllers through the GraphQL API";

@@ -1,39 +1,39 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] fcitx5-configtool: 5.1.4 -> 5.1.5
-Date: Tue, 23 Apr 2024 11:03:04 +0000
-Message-ID: <306257.patch.5c10bd67aee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] fcitx5-gtk: 5.1.2 -> 5.1.3
+Date: Tue, 23 Apr 2024 11:03:05 +0000
+Message-ID: <306257.patch.b42d619b0dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <306257@nixpkgs.nixlore.dev>
 References: <306257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306257/commits/5c10bd67aee31c32099ebcd10811eb8ab081b46c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306257/commits/b42d619b0dc58fd1a02ee02c5414fd982969ff86
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-configtool/compare/5.1.4...5.1.5
+Diff: https://github.com/fcitx/fcitx5-gtk/compare/5.1.2...5.1.3
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-index f0553a5d52f7..7239a70ed94b 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-configtool.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+index 6be9e49886f8..0e23f7e5729f 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-gtk.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-configtool";
--  version = "5.1.4";
-+  version = "5.1.5";
+   pname = "fcitx5-gtk";
+-  version = "5.1.2";
++  version = "5.1.3";
  
    src = fetchFromGitHub {
      owner = "fcitx";
      repo = pname;
      rev = version;
--    sha256 = "sha256-jYO1jdiuDjt6e98qhwMpTQTnGxoIYWMKkORGJbmk3mk=";
-+    hash = "sha256-MMrhJwG3FApYopXys2CpavHBOm8h+wBoDN4T5e2bzH4=";
+-    sha256 = "sha256-iNqY/VORDEPR4rc0LjVgcojZlMcT+LBdrdOwBkC5Vkk=";
++    hash = "sha256-qckaD2VDlXyaXe52PTjYfKIJbsIBRgD5s3b9Oc6l/64=";
    };
  
-   cmakeFlags = [
+   outputs = [ "out" "dev" ];

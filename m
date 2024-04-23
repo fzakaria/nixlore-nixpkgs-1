@@ -1,43 +1,163 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python311Packages.dvclive: 3.45.0 -> 3.46.0
-Date: Tue, 23 Apr 2024 13:50:53 +0000
-Message-ID: <306291.patch.d7ab5cd0c436@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python311Packages.dvclive: format with nixfmt
+Date: Tue, 23 Apr 2024 13:50:54 +0000
+Message-ID: <306291.patch.ab6032f43a4f@nixpkgs.nixlore.dev>
 In-Reply-To: <306291@nixpkgs.nixlore.dev>
 References: <306291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291/commits/d7ab5cd0c4366b78a347cd4ff6c04fe000c2a4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291/commits/ab6032f43a4fa031b81e9d7c10d4128feb6a6da5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvclive/compare/refs/tags/3.45.0...3.46.0
-
-Changelog: https://github.com/iterative/dvclive/releases/tag/3.46.0
 ---
- pkgs/development/python-modules/dvclive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dvclive/default.nix        | 101 +++++++-----------
+ 1 file changed, 41 insertions(+), 60 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
-index 7090433431a9..fd78c6ca873d 100644
+index fd78c6ca873d..33adbdf07a08 100644
 --- a/pkgs/development/python-modules/dvclive/default.nix
 +++ b/pkgs/development/python-modules/dvclive/default.nix
-@@ -32,7 +32,7 @@
+@@ -1,33 +1,34 @@
+-{ lib
+-, buildPythonPackage
+-, datasets
+-, dvc
+-, dvc-render
+-, dvc-studio-client
+-, fastai
+-, fetchFromGitHub
+-, funcy
+-, gto
+-, jsonargparse
+-, lightgbm
+-, lightning
+-, matplotlib
+-, mmcv
+-, numpy
+-, optuna
+-, pandas
+-, pillow
+-, psutil
+-, pynvml
+-, pythonOlder
+-, ruamel-yaml
+-, scikit-learn
+-, scmrepo
+-, setuptools-scm
+-, tensorflow
+-, torch
+-, transformers
+-, xgboost
++{
++  lib,
++  buildPythonPackage,
++  datasets,
++  dvc,
++  dvc-render,
++  dvc-studio-client,
++  fastai,
++  fetchFromGitHub,
++  funcy,
++  gto,
++  jsonargparse,
++  lightgbm,
++  lightning,
++  matplotlib,
++  mmcv,
++  numpy,
++  optuna,
++  pandas,
++  pillow,
++  psutil,
++  pynvml,
++  pythonOlder,
++  ruamel-yaml,
++  scikit-learn,
++  scmrepo,
++  setuptools-scm,
++  tensorflow,
++  torch,
++  transformers,
++  xgboost,
+ }:
  
  buildPythonPackage rec {
-   pname = "dvclive";
--  version = "3.45.0";
-+  version = "3.46.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvclive";
-     rev = "refs/tags/${version}";
--    hash = "sha256-76PjBPr3m1y5osW024dkhuvuXl2FiZ5oxlJ1Ucq8msI=";
-+    hash = "sha256-yIViKlkCdoG2vSZdScL38fZd9musLRKzBd9wSR6lJdk=";
+@@ -44,9 +45,7 @@ buildPythonPackage rec {
+     hash = "sha256-yIViKlkCdoG2vSZdScL38fZd9musLRKzBd9wSR6lJdk=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
+ 
+   dependencies = [
+     dvc
+@@ -81,29 +80,17 @@ buildPythonPackage rec {
+       numpy
+       pillow
+     ];
+-    sklearn = [
+-      scikit-learn
+-    ];
++    sklearn = [ scikit-learn ];
+     plots = [
+       pandas
+       scikit-learn
+       numpy
+     ];
+-    markdown = [
+-      matplotlib
+-    ];
+-    mmcv = [
+-      mmcv
+-    ];
+-    tf = [
+-      tensorflow
+-    ];
+-    xgb = [
+-      xgboost
+-    ];
+-    lgbm = [
+-      lightgbm
+-    ];
++    markdown = [ matplotlib ];
++    mmcv = [ mmcv ];
++    tf = [ tensorflow ];
++    xgb = [ xgboost ];
++    lgbm = [ lightgbm ];
+     huggingface = [
+       datasets
+       transformers
+@@ -111,25 +98,19 @@ buildPythonPackage rec {
+     # catalyst = [
+     #   catalyst
+     # ];
+-    fastai = [
+-      fastai
+-    ];
++    fastai = [ fastai ];
+     lightning = [
+       lightning
+       torch
+       jsonargparse
+     ] ++ jsonargparse.optional-dependencies.signatures;
+-    optuna = [
+-      optuna
+-    ];
++    optuna = [ optuna ];
+   };
+ 
+   # Circular dependency with dvc
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "dvclive"
+-  ];
++  pythonImportsCheck = [ "dvclive" ];
+ 
+   meta = with lib; {
+     description = "Library for logging machine learning metrics and other metadata in simple file formats";

@@ -1,30 +1,24 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.loon_ggplot: fixed build
-Date: Tue, 23 Apr 2024 08:13:39 +0000
-Message-ID: <306211.patch.7866aaafbbdf@nixpkgs.nixlore.dev>
-In-Reply-To: <306211@nixpkgs.nixlore.dev>
-References: <306211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.azure-cosmos: refactor
+Date: Tue, 23 Apr 2024 08:13:58 +0000
+Message-ID: <306203.c2071693926@nixpkgs.nixlore.dev>
+In-Reply-To: <306203@nixpkgs.nixlore.dev>
+References: <306203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306211/commits/7866aaafbbdfbbe5ef293811480c9e0ce3029020
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306203#issuecomment-2071693926
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 306203` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index ecc3d2d66b42..2c42c2fdded7 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -795,6 +795,7 @@ let
-     "likeLTD"
-     "logmult"
-     "loon"
-+    "loon_ggplot"
-     "LS2Wstat"
-     "MareyMap"
-     "memgene"
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-cosmos
+- python311Packages.azure-cosmos.dist
+- python312Packages.azure-cosmos
+- python312Packages.azure-cosmos.dist

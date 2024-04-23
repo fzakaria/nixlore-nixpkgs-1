@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sgx-sdk: 2.21 -> 2.23
-Date: Mon, 22 Apr 2024 20:50:38 +0000
-Message-ID: <283405.merged.1713819038@nixpkgs.nixlore.dev>
-In-Reply-To: <283405@nixpkgs.nixlore.dev>
-References: <283405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_meshlab_2022.02_=E2=86=92_2023.12?=
+Date: Tue, 23 Apr 2024 12:41:35 +0000
+Message-ID: <283539.c2072198648@nixpkgs.nixlore.dev>
+In-Reply-To: <283539@nixpkgs.nixlore.dev>
+References: <283539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283405
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283539#issuecomment-2072198648
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60158aae64bd70d19c015287555fa54930586d7e.
+fixed in https://github.com/NixOS/nixpkgs/pull/299049

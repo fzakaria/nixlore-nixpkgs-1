@@ -1,25 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.imageio: 2.34.0 -> 2.34.1
-Date: Tue, 23 Apr 2024 06:41:23 +0000
-Message-ID: <305915.c2071518407@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 06:46:18 +0000
+Message-ID: <305915.c2071529110@nixpkgs.nixlore.dev>
 In-Reply-To: <305915@nixpkgs.nixlore.dev>
 References: <305915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2071518407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305915#issuecomment-2071529110
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 305915` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages marked as broken and skipped:
+  18 packages marked as broken and skipped:
 
-- python311Packages.caffeWithCuda
-- python311Packages.caffeWithCuda.bin
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
 - python311Packages.spacy
@@ -32,35 +28,37 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python311Packages.stytra.dist
 - python311Packages.sunpy
 - python311Packages.sunpy.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
 - python311Packages.textacy
 - python311Packages.textacy.dist
 - python311Packages.textnets
 - python311Packages.textnets.dist
 - python312Packages.sunpy
 - python312Packages.sunpy.dist
-- tts
-- tts.dist
 
-  24 packages failed to build:
+  30 packages failed to build:
 
+- deface
+- deface.dist
 - napari (python311Packages.napari)
 - napari.dist (python311Packages.napari.dist)
 - ome_zarr (python311Packages.ome-zarr)
 - ome_zarr.dist (python311Packages.ome-zarr.dist)
 - python311Packages.dask-image
 - python311Packages.dask-image.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
 - python311Packages.niworkflows
 - python311Packages.niworkflows.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
 - python312Packages.dask-image
 - python312Packages.dask-image.dist
 - python312Packages.glymur
 - python312Packages.glymur.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
 - python312Packages.gymnasium
 - python312Packages.gymnasium.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
 - python312Packages.ome-zarr
 - python312Packages.ome-zarr.dist
 - python312Packages.sfepy
@@ -70,20 +68,16 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python312Packages.torchrl
 - python312Packages.torchrl.dist
 
-  150 packages built:
+  138 packages built:
 
 - backgroundremover
 - backgroundremover.dist
-- deface
-- deface.dist
 - easyocr (python311Packages.easyocr)
 - easyocr.dist (python311Packages.easyocr.dist)
 - home-assistant-component-tests.dremel_3d_printer
 - home-assistant-component-tests.environment_canada
 - hydrus
 - hydrus.doc
-- intensity-normalization (python311Packages.intensity-normalization)
-- intensity-normalization.dist (python311Packages.intensity-normalization.dist)
 - python311Packages.albumentations
 - python311Packages.albumentations.dist
 - python311Packages.aplpy
@@ -92,10 +86,6 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python311Packages.batchgenerators.dist
 - python311Packages.bsuite
 - python311Packages.bsuite.dist
-- python311Packages.caffe
-- python311Packages.caffe.bin
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
 - python311Packages.dremel3dpy
 - python311Packages.dremel3dpy.dist
 - python311Packages.env-canada
@@ -114,8 +104,6 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python311Packages.imagecorruptions.dist
 - python311Packages.imageio
 - python311Packages.imageio.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.lime
@@ -158,8 +146,6 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python311Packages.spectral-cube.dist
 - python311Packages.test-tube
 - python311Packages.test-tube.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
 - python311Packages.webdataset
@@ -178,14 +164,14 @@ Result of `nixpkgs-review pr 305915` run on x86_64-linux [1](https://github.com/
 - python312Packages.easyocr.dist
 - python312Packages.env-canada
 - python312Packages.env-canada.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
 - python312Packages.handout
 - python312Packages.handout.dist
 - python312Packages.imagecorruptions
 - python312Packages.imagecorruptions.dist
 - python312Packages.imageio
 - python312Packages.imageio.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
 - python312Packages.lime
 - python312Packages.lime.dist
 - python312Packages.moviepy

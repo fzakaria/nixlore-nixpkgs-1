@@ -1,82 +1,49 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkdocs-simple-hooks: drop
-Date: Tue, 23 Apr 2024 08:10:54 +0000
-Message-ID: <306210.patch.5b01b5f56e71@nixpkgs.nixlore.dev>
-In-Reply-To: <306210@nixpkgs.nixlore.dev>
-References: <306210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.loon_ggplot: fixed build
+Date: Tue, 23 Apr 2024 08:13:38 +0000
+Message-ID: <306211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306210/commits/5b01b5f56e71e0efaca19947230d5fe99538b49d
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306211
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-simple-hooks/default.nix           | 43 -------------------
- pkgs/top-level/python-packages.nix            |  2 -
- 2 files changed, 45 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mkdocs-simple-hooks/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mkdocs-simple-hooks/default.nix b/pkgs/development/python-modules/mkdocs-simple-hooks/default.nix
-deleted file mode 100644
-index c623207d1dd8..000000000000
---- a/pkgs/development/python-modules/mkdocs-simple-hooks/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ lib
--, buildPythonPackage
--, isPy3k
--, fetchFromGitHub
--, mkdocs
--, pytestCheckHook
--}:
--
--buildPythonPackage rec {
--  pname = "mkdocs-simple-hooks";
--  version = "0.1.5";
--  format = "setuptools";
--
--  disabled = !isPy3k;
--
--  src = fetchFromGitHub {
--    owner = "aklajnert";
--    repo = "mkdocs-simple-hooks";
--    rev = "v${version}";
--    hash = "sha256-N6xZjCREjJlhR6f8m65WJswUQv/TTdTbk670+C46UWQ=";
--  };
--
--  propagatedBuildInputs = [
--    mkdocs
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pytestFlagsArray = [ "tests.py" ];
--
--  # disable failing tests
--  disabledTests = [
--    "test_no_hooks_defined"
--    "test_no_attribute"
--  ];
--
--  meta = with lib; {
--    description = "Define your own hooks for mkdocs, without having to create a new package.";
--    homepage = "https://github.com/aklajnert/mkdocs-simple-hooks";
--    license = licenses.mit;
--    maintainers = with maintainers; [ arjan-s ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a990c83f6d8..ca2506bf3c57 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7484,8 +7484,6 @@ self: super: with self; {
- 
-   mkdocs-rss-plugin = callPackage ../development/python-modules/mkdocs-rss-plugin { };
- 
--  mkdocs-simple-hooks = callPackage ../development/python-modules/mkdocs-simple-hooks { };
--
-   mkdocs-swagger-ui-tag = callPackage ../development/python-modules/mkdocs-swagger-ui-tag { };
- 
-   mkdocstrings = callPackage ../development/python-modules/mkdocstrings { };
+Fixed build by adding package to list of packages requiring X.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306211
+base-commit: e68f2a37797d6d335829954ee9d94789625d7b94

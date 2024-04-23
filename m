@@ -1,17 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_llvmPackages=5F{12,13,14,15,16,17,18,git}.libcx?= =?utf-8?q?x:_merge_static_libc++ab=E2=80=A6?=
-Date: Tue, 23 Apr 2024 13:51:09 +0000
-Message-ID: <305876.r2017337014@nixpkgs.nixlore.dev>
-In-Reply-To: <305876@nixpkgs.nixlore.dev>
-References: <305876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 6.0.2 to 6.0.4
+Date: Tue, 23 Apr 2024 13:52:06 +0000
+Message-ID: <305980.merged.1713880326@nixpkgs.nixlore.dev>
+In-Reply-To: <305980@nixpkgs.nixlore.dev>
+References: <305980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305876#pullrequestreview-2017337014
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+Merged into master as d6e4440a98e47275b620a710a1c26a132b6937a9.

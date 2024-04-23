@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.awswrangler: 3.7.2 -> 3.7.3
-Date: Tue, 23 Apr 2024 06:47:46 +0000
-Message-ID: <306087.c2071534496@nixpkgs.nixlore.dev>
-In-Reply-To: <306087@nixpkgs.nixlore.dev>
-References: <306087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: 2.3.0 -> 2.4.0
+Date: Tue, 23 Apr 2024 06:54:58 +0000
+Message-ID: <306158.r2016403881@nixpkgs.nixlore.dev>
+In-Reply-To: <306158@nixpkgs.nixlore.dev>
+References: <306158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306087#issuecomment-2071534496
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306158#pullrequestreview-2016403881
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
+Reviewed-by: shyim <shyim@users.noreply.github.com>

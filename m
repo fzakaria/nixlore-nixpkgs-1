@@ -1,71 +1,86 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/71] onnxruntime: move from rec to finalAttrs
-Date: Tue, 23 Apr 2024 03:54:32 +0000
-Message-ID: <306172.patch.2a9003c558ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/71] onnxruntime: make more use of lib.strings.cmake*
+Date: Tue, 23 Apr 2024 03:54:33 +0000
+Message-ID: <306172.patch.4edf3754478d@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/2a9003c558ec99e10402eb3f4668377c4067911e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/4edf3754478d4a538b6b0a8f695e6e02c8517d59
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/onnxruntime/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../libraries/onnxruntime/default.nix         | 56 ++++++++++---------
+ 1 file changed, 30 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 5b49c93c9ae1..6875d8aae957 100644
+index 6875d8aae957..47f86fee58a7 100644
 --- a/pkgs/development/libraries/onnxruntime/default.nix
 +++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -28,8 +28,6 @@
+@@ -177,33 +177,37 @@ effectiveStdenv.mkDerivation (finalAttrs: {
  
+   cmakeDir = "../cmake";
  
- let
--  version = "1.18.1";
--
-   abseil-cpp = abseil-cpp_202401;
+-  cmakeFlags = [
+-    "-DABSL_ENABLE_INSTALL=ON"
+-    "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
+-    "-DFETCHCONTENT_QUIET=OFF"
+-    "-DFETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=${abseil-cpp.src}"
+-    "-DFETCHCONTENT_SOURCE_DIR_DATE=${howard-hinnant-date}"
+-    "-DFETCHCONTENT_SOURCE_DIR_FLATBUFFERS=${flatbuffers_23.src}"
+-    "-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=${gtest.src}"
+-    "-DFETCHCONTENT_SOURCE_DIR_GOOGLE_NSYNC=${nsync.src}"
+-    "-DFETCHCONTENT_SOURCE_DIR_MP11=${mp11}"
+-    "-DFETCHCONTENT_SOURCE_DIR_ONNX=${onnx}"
+-    "-DFETCHCONTENT_SOURCE_DIR_RE2=${re2.src}"
+-    "-DFETCHCONTENT_SOURCE_DIR_SAFEINT=${safeint}"
+-    "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
+-    "-Donnxruntime_BUILD_SHARED_LIB=ON"
+-    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" finalAttrs.doCheck)
+-    "-Donnxruntime_ENABLE_LTO=ON"
+-    "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
+-    (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
+-    (lib.cmakeBool "onnxruntime_USE_NCCL" cudaSupport)
+-  ] ++ lib.optionals pythonSupport [
+-    "-Donnxruntime_ENABLE_PYTHON=ON"
++  cmakeFlags =
++  let
++    inherit (lib.strings) cmakeBool cmakeFeature cmakeOptionType;
++  in
++  [
++    (cmakeBool "ABSL_ENABLE_INSTALL" true)
++    (cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (cmakeBool "FETCHCONTENT_QUIET" false)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP" abseil-cpp.src.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_DATE" howard-hinnant-date.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_FLATBUFFERS" flatbuffers_23.src.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" gtest.src.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_GOOGLE_NSYNC" nsync.src.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_MP11" mp11.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_ONNX" onnx.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_PYTORCH_CPUINFO" cpuinfo.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_RE2" re2.outPath)
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_SAFEINT" safeint.outPath)
++    (cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
++    (cmakeBool "onnxruntime_BUILD_SHARED_LIB" true)
++    (cmakeBool "onnxruntime_BUILD_UNIT_TESTS" finalAttrs.doCheck)
++    (cmakeBool "onnxruntime_ENABLE_LTO" true)
++    (cmakeBool "onnxruntime_USE_FULL_PROTOBUF" false)
++    (cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
++    (cmakeBool "onnxruntime_USE_NCCL" cudaSupport)
++    (cmakeBool "onnxruntime_ENABLE_PYTHON" pythonSupport)
+   ] ++ lib.optionals cudaSupport [
+-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" "${cutlass}")
+-    (lib.cmakeFeature "onnxruntime_CUDNN_HOME" "${cudaPackages.cudnn}")
+-    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cmakeCudaArchitecturesString)
+-    (lib.cmakeFeature "onnxruntime_NVCC_THREADS" "1")
++    (cmakeOptionType "PATH" "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass.outPath)
++    (cmakeOptionType "PATH" "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)
++    (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cmakeCudaArchitecturesString)
++    (cmakeFeature "onnxruntime_NVCC_THREADS" "1")
+   ];
  
-   stdenv = throw "Use effectiveStdenv instead";
-@@ -87,14 +85,14 @@ let
-     hash = "sha256-mpaiCxiYR1WaSSkcEPTzvcREenJWklD+HRdTT5/pD54=";
-  };
- in
--effectiveStdenv.mkDerivation rec {
-+effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "onnxruntime";
--  inherit version;
-+  version = "1.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "onnxruntime";
--    rev = "refs/tags/v${version}";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-+zWtbLKekGhwdBU3bm1u2F7rYejQ62epE+HcHj05/8A=";
-     fetchSubmodules = true;
-   };
-@@ -194,7 +192,7 @@ effectiveStdenv.mkDerivation rec {
-     "-DFETCHCONTENT_SOURCE_DIR_SAFEINT=${safeint}"
-     "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
-     "-Donnxruntime_BUILD_SHARED_LIB=ON"
--    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" doCheck)
-+    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" finalAttrs.doCheck)
-     "-Donnxruntime_ENABLE_LTO=ON"
-     "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
-     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
-@@ -261,10 +259,10 @@ effectiveStdenv.mkDerivation rec {
-       compatibility.
-     '';
-     homepage = "https://github.com/microsoft/onnxruntime";
--    changelog = "https://github.com/microsoft/onnxruntime/releases/tag/v${version}";
-+    changelog = "https://github.com/microsoft/onnxruntime/releases/tag/v${finalAttrs.version}";
-     # https://github.com/microsoft/onnxruntime/blob/master/BUILD.md#architectures
-     platforms = platforms.unix;
-     license = licenses.mit;
-     maintainers = with maintainers; [ puffnfresh ck3d cbourjau ];
-   };
--}
-+})
+   env = lib.optionalAttrs effectiveStdenv.cc.isClang {

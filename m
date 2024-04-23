@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: fix broken service by referencing proper env
-Date: Tue, 23 Apr 2024 09:06:38 +0000
-Message-ID: <305993.c2071795598@nixpkgs.nixlore.dev>
-In-Reply-To: <305993@nixpkgs.nixlore.dev>
-References: <305993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [staging-next] gst_all_1.*,python3Packages.gst-python: follow-up for 1.22.9 -> 1.24.2 bump
+Date: Tue, 23 Apr 2024 09:15:13 +0000
+Message-ID: <306016.r2016700918@nixpkgs.nixlore.dev>
+In-Reply-To: <306016@nixpkgs.nixlore.dev>
+References: <306016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305993#issuecomment-2071795598
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306016#pullrequestreview-2016700918
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Changes requested.
+
+This PR breaks the `hotdoc` build for me.  Same error on x86_64-linux and aarch64-darwin:
+```
+hotdoc-0.16/lib/python3.11/site-packages/hotdoc/core/tests/test_page.py::TestPage::test_meta_schema - AssertionError: InvalidPageMetadata not raised
+```

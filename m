@@ -1,57 +1,96 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages: use CMake 3.9.2 when building clr
-Date: Tue, 23 Apr 2024 20:34:03 +0000
-Message-ID: <306375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages: use CMake 3.9.2 when building clr
+Date: Tue, 23 Apr 2024 20:34:04 +0000
+Message-ID: <306375.patch.da7ab2687510@nixpkgs.nixlore.dev>
+In-Reply-To: <306375@nixpkgs.nixlore.dev>
+References: <306375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306375/commits/da7ab268751048374dd023bb90cf23cb1fcb2e63
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #305641.
-
-## Description of changes
-
-Ensure CMake 3.9.2 is used to build clr, both for ROCm 5 and 6. The changes can be reverted once CMake 3.9.2 lands in unstable, if desired.
-
-I have tested that `rocsparse` (5 and 6), `rocfft` (6), and `composable_kernel` (6) all build.
-
-See #305641 for more details.
-
-cc @mschwaig
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
+ pkgs/development/rocm-modules/5/clr/default.nix | 13 ++++++++++++-
+ pkgs/development/rocm-modules/6/clr/default.nix | 13 ++++++++++++-
+ 2 files changed, 24 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306375
-base-commit: 44cbc4f74962a2e39f0c35b415bc628a6a6b50db
+diff --git a/pkgs/development/rocm-modules/5/clr/default.nix b/pkgs/development/rocm-modules/5/clr/default.nix
+index 3fcd551cd423..0c702dace2b8 100644
+--- a/pkgs/development/rocm-modules/5/clr/default.nix
++++ b/pkgs/development/rocm-modules/5/clr/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , callPackage
+ , fetchFromGitHub
++, fetchurl
+ , rocmUpdateScript
+ , makeWrapper
+ , cmake
+@@ -33,6 +34,16 @@ let
+     "--set HSA_PATH ${rocm-runtime}"
+     "--set ROCM_PATH $out"
+   ];
++
++  # https://github.com/NixOS/nixpkgs/issues/305641
++  # Not needed when 3.29.2 is in unstable
++  cmake' = cmake.overrideAttrs(old: rec {
++    version = "3.29.2";
++    src = fetchurl {
++      url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
++      hash = "sha256-NttLaSaqt0G6bksuotmckZMiITIwi03IJNQSPLcwNS4=";
++    };
++  });
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "clr";
+   version = "5.7.1";
+@@ -51,7 +62,7 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     makeWrapper
+-    cmake
++    cmake'
+     perl
+     python3Packages.python
+     python3Packages.cppheaderparser
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index 05acf86478d3..c5a3f641ff41 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -3,6 +3,7 @@
+ , callPackage
+ , fetchFromGitHub
+ , fetchpatch
++, fetchurl
+ , rocmUpdateScript
+ , makeWrapper
+ , cmake
+@@ -34,6 +35,16 @@ let
+     "--set HSA_PATH ${rocm-runtime}"
+     "--set ROCM_PATH $out"
+   ];
++
++  # https://github.com/NixOS/nixpkgs/issues/305641
++  # Not needed when 3.29.2 is in unstable
++  cmake' = cmake.overrideAttrs(old: rec {
++    version = "3.29.2";
++    src = fetchurl {
++      url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
++      hash = "sha256-NttLaSaqt0G6bksuotmckZMiITIwi03IJNQSPLcwNS4=";
++    };
++  });
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "clr";
+   version = "6.0.2";
+@@ -52,7 +63,7 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     makeWrapper
+-    cmake
++    cmake'
+     perl
+     python3Packages.python
+     python3Packages.cppheaderparser

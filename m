@@ -1,34 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.psrpcore: 0.2.2 -> 0.3.0
-Date: Tue, 23 Apr 2024 21:16:19 +0000
-Message-ID: <306390.c2073462272@nixpkgs.nixlore.dev>
-In-Reply-To: <306390@nixpkgs.nixlore.dev>
-References: <306390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.0.2 -> 11.1.0
+Date: Tue, 23 Apr 2024 21:16:22 +0000
+Message-ID: <306388.c2073462515@nixpkgs.nixlore.dev>
+In-Reply-To: <306388@nixpkgs.nixlore.dev>
+References: <306388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306390#issuecomment-2073462272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306388#issuecomment-2073462515
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 306388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built:
+  1 package built:
 
-- atomic-operator
-- atomic-operator.dist
-- crackmapexec
-- crackmapexec.dist
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- python311Packages.psrpcore
-- python311Packages.psrpcore.dist
-- python311Packages.pypsrp
-- python311Packages.pypsrp.dist
-- python312Packages.psrpcore
-- python312Packages.psrpcore.dist
-- python312Packages.pypsrp
-- python312Packages.pypsrp.dist
+- cnspec

@@ -1,106 +1,71 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/71] faiss: update cuda handling
-Date: Tue, 23 Apr 2024 03:54:31 +0000
-Message-ID: <306172.patch.42176a0c5e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/71] onnxruntime: move from rec to finalAttrs
+Date: Tue, 23 Apr 2024 03:54:32 +0000
+Message-ID: <306172.patch.2a9003c558ec@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/42176a0c5e30e5d96f5c69575e0b787aef804fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/2a9003c558ec99e10402eb3f4668377c4067911e
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/faiss/default.nix  | 59 +++++++++++--------
- 1 file changed, 33 insertions(+), 26 deletions(-)
+ pkgs/development/libraries/onnxruntime/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-index 78e2f5e89c02..c7fd071502c7 100644
---- a/pkgs/development/libraries/science/math/faiss/default.nix
-+++ b/pkgs/development/libraries/science/math/faiss/default.nix
-@@ -12,35 +12,32 @@
-   blas,
-   swig,
-   autoAddDriverRunpath,
--  optLevel ?
--    let
--      optLevels =
--        lib.optionals stdenv.hostPlatform.avx2Support [ "avx2" ]
--        ++ lib.optionals stdenv.hostPlatform.sse4_1Support [ "sse4" ]
--        ++ [ "generic" ];
--    in
--    # Choose the maximum available optimization level
--    builtins.head optLevels,
-+  optLevel ? null,
-   faiss, # To run demos in the tests
-   runCommand,
- }@inputs:
+diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+index 5b49c93c9ae1..6875d8aae957 100644
+--- a/pkgs/development/libraries/onnxruntime/default.nix
++++ b/pkgs/development/libraries/onnxruntime/default.nix
+@@ -28,8 +28,6 @@
+ 
  
  let
--  inherit (cudaPackages) backendStdenv flags;
+-  version = "1.18.1";
 -
--  stdenv = if cudaSupport then backendStdenv else inputs.stdenv;
--
--  cudaComponents = with cudaPackages; [
--    cuda_cudart # cuda_runtime.h
--    libcublas
--    libcurand
--    cuda_cccl
--
--    # cuda_profiler_api.h
--    (cudaPackages.cuda_profiler_api or cudaPackages.cuda_nvprof)
--  ];
-+  inherit (cudaPackages) flags;
-+
-+  stdenv = builtins.throw "Use effectiveStdenv instead of stdenv in this derivation.";
-+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv;
-+
-+  optLevel = builtins.throw "Use effectiveOptLevel instead of optLevel in this derivation.";
-+  effectiveOptLevel =
-+    if inputs.optLevel or null != null then
-+      inputs.optLevel
-+    else
-+      let
-+        optLevels =
-+          lib.optionals effectiveStdenv.hostPlatform.avx2Support [ "avx2" ]
-+          ++ lib.optionals effectiveStdenv.hostPlatform.sse4_1Support [ "sse4" ]
-+          ++ [ "generic" ];
-+      in
-+      # Choose the maximum available optimization level
-+      builtins.head optLevels;
+   abseil-cpp = abseil-cpp_202401;
+ 
+   stdenv = throw "Use effectiveStdenv instead";
+@@ -87,14 +85,14 @@ let
+     hash = "sha256-mpaiCxiYR1WaSSkcEPTzvcREenJWklD+HRdTT5/pD54=";
+  };
  in
--stdenv.mkDerivation (finalAttrs: {
+-effectiveStdenv.mkDerivation rec {
 +effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "faiss";
-   version = "1.8.0";
+   pname = "onnxruntime";
+-  inherit version;
++  version = "1.18.1";
  
-@@ -84,14 +81,24 @@ stdenv.mkDerivation (finalAttrs: {
-       swig
-     ]
-     ++ lib.optionals pythonSupport [ pythonPackages.numpy ]
--    ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
--    ++ lib.optionals cudaSupport cudaComponents;
-+    ++ lib.optionals effectiveStdenv.cc.isClang [ llvmPackages.openmp ]
-+    ++ lib.optionals cudaSupport [
-+      cudaPackages.cuda_cudart
-+      cudaPackages.libcublas
-+      cudaPackages.libcurand # <curand_kernel.h>
-+    ]
-+    ++ lib.optionals (cudaSupport && cudaPackages ? cuda_profiler_api) [
-+      cudaPackages.cuda_profiler_api # cuda_profiler_api.h
-+    ]
-+    ++ lib.optionals (cudaSupport && !(cudaPackages ? cuda_profiler_api)) [
-+      cudaPackages.cuda_nvprof # cuda_profiler_api.h
-+    ];
- 
-   cmakeFlags =
-     [
-       (lib.cmakeBool "FAISS_ENABLE_GPU" cudaSupport)
-       (lib.cmakeBool "FAISS_ENABLE_PYTHON" pythonSupport)
--      (lib.cmakeFeature "FAISS_OPT_LEVEL" optLevel)
-+      (lib.cmakeFeature "FAISS_OPT_LEVEL" effectiveOptLevel)
-     ]
-     ++ lib.optionals cudaSupport [
-       (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" flags.cmakeCudaArchitecturesString)
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "onnxruntime";
+-    rev = "refs/tags/v${version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     hash = "sha256-+zWtbLKekGhwdBU3bm1u2F7rYejQ62epE+HcHj05/8A=";
+     fetchSubmodules = true;
+   };
+@@ -194,7 +192,7 @@ effectiveStdenv.mkDerivation rec {
+     "-DFETCHCONTENT_SOURCE_DIR_SAFEINT=${safeint}"
+     "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
+     "-Donnxruntime_BUILD_SHARED_LIB=ON"
+-    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" doCheck)
++    (lib.cmakeBool "onnxruntime_BUILD_UNIT_TESTS" finalAttrs.doCheck)
+     "-Donnxruntime_ENABLE_LTO=ON"
+     "-Donnxruntime_USE_FULL_PROTOBUF=OFF"
+     (lib.cmakeBool "onnxruntime_USE_CUDA" cudaSupport)
+@@ -261,10 +259,10 @@ effectiveStdenv.mkDerivation rec {
+       compatibility.
+     '';
+     homepage = "https://github.com/microsoft/onnxruntime";
+-    changelog = "https://github.com/microsoft/onnxruntime/releases/tag/v${version}";
++    changelog = "https://github.com/microsoft/onnxruntime/releases/tag/v${finalAttrs.version}";
+     # https://github.com/microsoft/onnxruntime/blob/master/BUILD.md#architectures
+     platforms = platforms.unix;
+     license = licenses.mit;
+     maintainers = with maintainers; [ puffnfresh ck3d cbourjau ];
+   };
+-}
++})

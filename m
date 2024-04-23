@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Seadrive
-Date: Tue, 23 Apr 2024 08:00:13 +0000
-Message-ID: <303872.rc1575819618@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 08:36:07 +0000
+Message-ID: <303872.rc1575870196@nixpkgs.nixlore.dev>
 In-Reply-To: <303872.rc1575447745@nixpkgs.nixlore.dev>
 References: <303872@nixpkgs.nixlore.dev> <303872.rc1575447745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303872#discussion_r1575819618
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303872#discussion_r1575870196
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    qt5.qtwebengine
 > +  ] ++ seadrive-fuse.buildInputs;
 
-Oh. I see that...
+(fwiw I was the one telling to do so)
 
-It's still not clear if they are superset because of a coincidence or because that is semantically what it happening in the underlying build system
-
-I'd have to check upstream, but I won't have time today
+I'd argue that this reduces redundancy, a change in the deps of `-fuse` is likely to affect `-gui` as well I think.

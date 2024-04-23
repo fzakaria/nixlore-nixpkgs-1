@@ -1,15 +1,17 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld: framework not found CoreFoundation when compiling with installed clang or gcc on apple silicon
-Date: Tue, 23 Apr 2024 13:07:17 +0000
-Message-ID: <306279.c2072258494@nixpkgs.nixlore.dev>
-In-Reply-To: <306279@nixpkgs.nixlore.dev>
-References: <306279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.1.56 -> 0.1.57
+Date: Tue, 23 Apr 2024 13:08:12 +0000
+Message-ID: <306178.r2017209507@nixpkgs.nixlore.dev>
+In-Reply-To: <306178@nixpkgs.nixlore.dev>
+References: <306178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306279#issuecomment-2072258494
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306178#pullrequestreview-2017209507
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving this to Nixpkgs as it's the place where these packages are defined, and you're more likely to get a resolution there.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

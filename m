@@ -1,51 +1,58 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] testers: add more parameters, add testVersion to my maintained packages
-Date: Tue, 23 Apr 2024 15:12:49 +0000
-Message-ID: <306307@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] testers.testVersion: add parameter and executable parameters
+Date: Tue, 23 Apr 2024 15:12:50 +0000
+Message-ID: <306307.patch.dc51dfe6c373@nixpkgs.nixlore.dev>
+In-Reply-To: <306307@nixpkgs.nixlore.dev>
+References: <306307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306307/commits/dc51dfe6c3733bf23243c86c9d62c3cbf0690014
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 When any aspect of the command to show the version needed to change, the entire
 command would have to be declared in full. This allows directly customising
 those aspects individually.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/build-helpers/testers.chapter.md   | 5 ++++-
+ pkgs/build-support/testers/default.nix | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306307
-base-commit: 12d0d3d9d5f86c8f9fce96165ad759fd916856bb
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+index b734cbbbd4e2..3673b8e2b871 100644
+--- a/doc/build-helpers/testers.chapter.md
++++ b/doc/build-helpers/testers.chapter.md
+@@ -81,12 +81,15 @@ A common usage of the `version` attribute is to specify `version = "v${version}"
+ 
+   passthru.tests.version = testers.testVersion {
+     package = leetcode-cli;
+-    command = "leetcode -V";
++    parameter = "-V";
+     version = "leetcode ${version}";
+   };
+ }
+ ```
+ 
++By default, the executable name is derived from the package's `meta.mainProgram` or, failing that, `pname` or `name`. It can be explicitly declared using the `executable` parameter.
++The command ran to test the version can be fully customised via the `command` parameter. This voids the effect of `executable` and `parameter`.
++
+ :::
+ 
+ ## `testBuildFailure` {#tester-testBuildFailure}
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index 362622d9b7ee..1ea764b8dff3 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -57,7 +57,9 @@
+   # or doc/builders/testers.chapter.md
+   testVersion =
+     { package,
+-      command ? "${package.meta.mainProgram or package.pname or package.name} --version",
++      parameter ? "--version",
++      executable ? package.meta.mainProgram or package.pname or package.name,
++      command ? "${executable} ${parameter}",
+       version ? package.version,
+     }: runCommand "${package.name}-test-version" { nativeBuildInputs = [ package ]; meta.timeout = 60; } ''
+       if output=$(${command} 2>&1); then

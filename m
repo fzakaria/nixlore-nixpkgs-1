@@ -1,15 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] wivrn: init at 0.15
-Date: Mon, 22 Apr 2024 20:51:01 +0000
-Message-ID: <299830.c2070930501@nixpkgs.nixlore.dev>
+Date: Tue, 23 Apr 2024 02:54:45 +0000
+Message-ID: <299830.r2016144758@nixpkgs.nixlore.dev>
 In-Reply-To: <299830@nixpkgs.nixlore.dev>
 References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#issuecomment-2070930501
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#pullrequestreview-2016144758
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that I know of. Just waiting for reviewers to do their thing
+Approved.
+
+Reviewed-by: ckiee <ckiee@users.noreply.github.com>

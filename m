@@ -1,27 +1,23 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npth: install npth-config binary
-Date: Tue, 23 Apr 2024 07:35:56 +0000
-Message-ID: <302574.rc1575788200@nixpkgs.nixlore.dev>
-In-Reply-To: <302574.patch.d0111a46c5c6@nixpkgs.nixlore.dev>
-References: <302574@nixpkgs.nixlore.dev> <302574.patch.d0111a46c5c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threema-desktop: 1.2.31 -> 1.2.41, build from source
+Date: Tue, 23 Apr 2024 08:14:26 +0000
+Message-ID: <302578.c2071694734@nixpkgs.nixlore.dev>
+In-Reply-To: <302578@nixpkgs.nixlore.dev>
+References: <302578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302574#discussion_r1575788200
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302578#issuecomment-2071694734
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/npth/default.nix b/pkgs/development/libraries/npth/default.nix
-> @@ -18,13 +18,19 @@ stdenv.mkDerivation rec {
-> [...]
->    passthru.tests = {
->      musl = pkgsCross.musl64.npth;
->    };
->  
-> +  postInstall = ''
-> +    rm -rf $out/bin
-> +    install -Dm755 npth-config -t $dev/bin
-> +  '';
+I ran it and confirmed it to work with my current setup. Paired and everything :)
 
-@alyssais would that work?
+Could you potentially update the version?
+
+Result of `nixpkgs-review pr 302578` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- threema-desktop

@@ -1,41 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.homeassistant-stubs: 2024.4.3 -> 2024.4.4
-Date: Tue, 23 Apr 2024 21:30:20 +0000
-Message-ID: <306397.patch.994c15243adb@nixpkgs.nixlore.dev>
-In-Reply-To: <306397@nixpkgs.nixlore.dev>
-References: <306397@nixpkgs.nixlore.dev>
+Subject: docker-compose v1 fails to bring up any compose file with podman v5.0
+Date: Tue, 23 Apr 2024 21:36:22 +0000
+Message-ID: <306398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306397/commits/994c15243adb789297899018cc61423a15cc1344
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306398
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.4.4
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`docekr-compose up` v1 fails with
+```
+ERROR: runtime error: index out of range [0] with length 0
+```
+with even the trivial `docker-compose.yaml`
+```yaml
+version: '3.4'
+```
+when using podman v5.0 as the OCI container backend.
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index f8e4e49b13ff..d31cf8104dbe 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.4.3";
-+  version = "2024.4.4";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-uFQQNcRfo4m3GnfCbAe4yjdphkpqnhpqVr1EZP3bqVM=";
-+    hash = "sha256-BPmHorcyO6a7Ag7FQogkZYh2x3GoMRKiFh+9aSkjE7M=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use podman 5.0
+2. Run `docker-compose up` with a valid `docker-compose.yaml` using `docker-compose_1`
+
+### Expected behavior
+`docker-compose` should bring up services specified in the compose file.
+
+### Additional context
+[`arion`](https://github.com/hercules-ci/arion) still uses `docker-compose_1` under the hood, so affects deployments using it.
+
+https://github.com/hercules-ci/arion/issues/237
+
+### Notify maintainers
+@Frostman
+@NixOS/podman 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306398

@@ -1,69 +1,29 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.acm-terminal: 20230601.1326 -> 20231206.1141
-Date: Tue, 23 Apr 2024 02:52:57 +0000
-Message-ID: <306163.patch.31d3a72860f8@nixpkgs.nixlore.dev>
-In-Reply-To: <306163@nixpkgs.nixlore.dev>
-References: <306163@nixpkgs.nixlore.dev>
+Subject: Re: Regression in `tree-sitter-rust-grammar` between `nixos-23.05` and `nixos-23.11`
+Date: Tue, 23 Apr 2024 02:59:00 +0000
+Message-ID: <306100.c2071318290@nixpkgs.nixlore.dev>
+In-Reply-To: <306100@nixpkgs.nixlore.dev>
+References: <306100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306163/commits/31d3a72860f844a19073d4b145c53a07d77e1fef
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306100#issuecomment-2071318290
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/acm-terminal/default.nix  | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+>For 23.05:
+>
+>/nix/store/82zk8s70ldhyxhcbb2jf79rixakhg175-python3-3.11.5-env /nix/store/hr26vgsvvbf8fqgjskmsjpr767rj4a2i-tree-sitter-rust-grammar-0.20.8
+>For 23.11:
+>
+>/nix/store/6xa69x6kz9myai93dz0vl5545pmvkvzq-python3-3.11.8-env /nix/store/p7jv4h7ylmx877hkin0mx65kv2fk4s4s-tree-sitter-rust-grammar-0.20.8
+>Which suggests that I'm using tree-sitter-rust-grammar version 0.20.8 in both contexts (despite the differences in behavior).
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
-index bac7de0fea35..970174f20c9f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
-@@ -4,21 +4,21 @@
- , acm
- , popon
- , writeText
--, unstableGitUpdater
-+, writeScript
- }:
- 
- let
--  rev = "0dbbd7f401da1bedd1a9146df6127233d601435b";
-+  rev = "1851d8fa2a27d3fd8deeeb29cd21c3002b8351ba";
- in
- melpaBuild {
-   pname = "acm-terminal";
--  version = "20230601.1326"; # 13:26 UTC
-+  version = "20231206.1141";
- 
-   src = fetchFromGitHub {
-     owner = "twlz0ne";
-     repo = "acm-terminal";
-     inherit rev;
--    sha256 = "sha256-Opouy9A6z0YUT1zxZq1yHx+r/hwNE93JDwfa1fMWNgc=";
-+    sha256 = "sha256-EYhFrOo0j0JSNTdcZCbyM0iLxaymUXi1u6jZy8lTOaY=";
-   };
- 
-   commit = rev;
-@@ -32,7 +32,19 @@ melpaBuild {
-     (acm-terminal :repo "twlz0ne/acm-terminal" :fetcher github)
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = writeScript "update.sh" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts coreutils git gnused
-+    set -eu -o pipefail
-+    tmpdir="$(mktemp -d)"
-+    git clone --depth=1 https://github.com/twlz0ne/acm-terminal.git "$tmpdir"
-+    pushd "$tmpdir"
-+    commit=$(git show -s --pretty='format:%H')
-+    # Based on: https://github.com/melpa/melpa/blob/2d8716906a0c9e18d6c979d8450bf1d15dd785eb/package-build/package-build.el#L523-L533
-+    version=$(TZ=UTC git show -s --pretty='format:%cd' --date='format-local:%Y%m%d.%H%M' | sed 's|\.0*|.|')
-+    popd
-+    update-source-version emacsPackages.acm-terminal $version --rev="$commit"
-+  '';
- 
-   meta = with lib; {
-     description = "Patch for LSP bridge acm on Terminal";
+Currently, the `0.20.8` in those paths are referring to the `tree-sitter` version, not to the grammar version.
+
+The `tree-sitter-rust` grammar is different  in those releases:
+- 23.05 : https://github.com/tree-sitter/tree-sitter-rust/commit/fbf9e507d09d8b3c0bb9dfc4d46c31039a47dc4a ([ref](https://github.com/NixOS/nixpkgs/blob/release-23.05/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rust.json#L3))
+- 23.11 : https://github.com/tree-sitter/tree-sitter-rust/commit/48e053397b587de97790b055a1097b7c8a4ef846 ([ref](https://github.com/NixOS/nixpkgs/blob/release-23.11/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-rust.json#L3))
+
+I think we can fix the name of the grammars to be more explicit. If you're willing to open a PR, I can review it :)

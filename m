@@ -1,65 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.timecop: format with nixfmt
-Date: Tue, 23 Apr 2024 07:12:33 +0000
-Message-ID: <306196.patch.7a4f45d7cf88@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.onetimepass: refactor
+Date: Tue, 23 Apr 2024 07:12:34 +0000
+Message-ID: <306196.patch.b0cfbcb15991@nixpkgs.nixlore.dev>
 In-Reply-To: <306196@nixpkgs.nixlore.dev>
 References: <306196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306196/commits/7a4f45d7cf88320c487540c032b42acf53bacdf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306196/commits/b0cfbcb15991b7e01d9739e23925e1c98433c49c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- switch to unittestCheckHook
 ---
- .../python-modules/timecop/default.nix        | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ .../python-modules/onetimepass/default.nix    | 32 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/timecop/default.nix b/pkgs/development/python-modules/timecop/default.nix
-index d3ab9014e072..443b609fb4c4 100644
---- a/pkgs/development/python-modules/timecop/default.nix
-+++ b/pkgs/development/python-modules/timecop/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, pythonOlder
--, setuptools
--, unittestCheckHook
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  setuptools,
-+  unittestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/onetimepass/default.nix b/pkgs/development/python-modules/onetimepass/default.nix
+index 3bea443a36f2..48fc61f168b5 100644
+--- a/pkgs/development/python-modules/onetimepass/default.nix
++++ b/pkgs/development/python-modules/onetimepass/default.nix
+@@ -1,30 +1,48 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, six, timecop }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, six
++, timecop
++, unittestCheckHook
++}:
  
  buildPythonPackage rec {
-@@ -18,22 +19,16 @@ buildPythonPackage rec {
-     hash = "sha256-jYcA3gByT5RydMU8eK+PUnWe9TrRQ/chw+F6wTUqcX0=";
+   pname = "onetimepass";
+   version = "1.0.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tadeck";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0wmv62l3r8r4428gdzyj80lhgadfqvj220khz1wnm9alyzg60wkh";
++    repo = "onetimepass";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cHJg3vdUpWp5+HACIeTGrqkHKUDS//aQICSjPKgwu3I=";
    };
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     six
+   ];
  
--  nativeCheckInputs = [
--    unittestCheckHook
--  ];
-+  nativeCheckInputs = [ unittestCheckHook ];
+   nativeCheckInputs = [
+     timecop
++    unittestCheckHook
+   ];
  
-   # test_epoch fails, see https://github.com/bluekelp/pytimecop/issues/4
-   preCheck = ''
-     sed -i 's/test_epoch/_test_epoch/' timecop/tests/test_freeze.py
-   '';
- 
--  pythonImportsCheck = [
--    "timecop"
--  ];
-+  pythonImportsCheck = [ "timecop" ];
+-  pythonImportsCheck = [ "onetimepass" ];
++  pythonImportsCheck = [
++    "onetimepass"
++  ];
  
    meta = with lib; {
-     description = "A port of the most excellent TimeCop Ruby Gem for Python";
+     description = "One-time password library for HMAC-based (HOTP) and time-based (TOTP) passwords";
+     homepage = "https://github.com/tadeck/onetimepass";
++    changelog = "https://github.com/tadeck/onetimepass/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ zakame ];
+   };

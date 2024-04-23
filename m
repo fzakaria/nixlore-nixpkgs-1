@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NateEag" <NateEag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dynamodb-local: 2.3.0 -> 2.4.0
-Date: Tue, 23 Apr 2024 02:31:18 +0000
-Message-ID: <306158.patch.7d977fc9279c@nixpkgs.nixlore.dev>
-In-Reply-To: <306158@nixpkgs.nixlore.dev>
-References: <306158@nixpkgs.nixlore.dev>
+Subject: Package request: NetRadiant
+Date: Tue, 23 Apr 2024 02:35:32 +0000
+Message-ID: <306160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306158/commits/7d977fc9279c3287ba494a3e25ba77fc25bcfaa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306160
+X-GitHub-Login: NateEag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dy/dynamodb-local/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/dy/dynamodb-local/package.nix b/pkgs/by-name/dy/dynamodb-local/package.nix
-index 846f8cac68b4..39799fbf9f93 100644
---- a/pkgs/by-name/dy/dynamodb-local/package.nix
-+++ b/pkgs/by-name/dy/dynamodb-local/package.nix
-@@ -26,11 +26,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dynamodb-local";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchurl {
--    url = "https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_2024-03-14.tar.gz";
--    hash = "sha256-BmLbmT63CaETgu1a/Tcf0KyF+Xwol67yKVwSMa9fJbw=";
-+    url = "https://d1ni2b6xgvw0s0.cloudfront.net/v2.x/dynamodb_local_2024-04-17.tar.gz";
-+    hash = "sha256-sEsS5qX1qKNoH/zh+mXWZtUd0ycxDtSWtyq+Hkkzr0Q=";
-   };
- 
-   sourceRoot = ".";
+Level editor for the open-source arena FPS Xonotic.
+
+**Metadata**
+
+* homepage URL: https://netradiant.gitlab.io/
+* source URL: https://gitlab.com/xonotic/netradiant
+* license: gpl2, lgpl2, bsd
+* platforms: linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306160

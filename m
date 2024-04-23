@@ -1,30 +1,56 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.rcontroll: fixed build
-Date: Tue, 23 Apr 2024 07:58:19 +0000
-Message-ID: <306204.patch.c29863ad4414@nixpkgs.nixlore.dev>
-In-Reply-To: <306204@nixpkgs.nixlore.dev>
-References: <306204@nixpkgs.nixlore.dev>
+Subject: Forgejo module changes openssh settings even when using built in ssh server
+Date: Tue, 23 Apr 2024 07:59:54 +0000
+Message-ID: <306205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306204/commits/c29863ad44147fb16ab1167084d06f17face4455
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306205
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 507985cd0c4f..31d09f92d411 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -555,6 +555,7 @@ let
-     clustermq = [  pkgs.pkg-config ];
-     coga = [ pkgs.gsl.dev ];
-     mBvs = [ pkgs.gsl.dev ];
-+    rcontroll = [ pkgs.gsl.dev ];
-     deepSNV = with pkgs; [ xz.dev bzip2.dev zlib.dev ];
-     epialleleR = with pkgs; [ xz.dev bzip2.dev zlib.dev ];
-     gdalraster = with pkgs; [ gdal proj.dev sqlite.dev ];
+The option to enable the built in ssh server is `services.forgejo.settings.server.START_SSH_SERVER`, however the module checks for `services.forgejo.settings.START_SSH_SERVER`
+
+Here's the line that does the check:
+https://github.com/NixOS/nixpkgs/blob/6143fc5eeb9c4f00163267708e26191d1e918932/nixos/modules/services/misc/forgejo.nix#L631
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable forgejo and set `services.forgejo.settings.server.START_SSH_SERVER` to true
+2. Set `services.openssh.settings.AcceptEnv` to anything
+
+### Expected behavior
+There's no conflicting definition, and my system config builds just fine
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/39011842/bb32c0a3-e49a-4c1b-ad60-763ef722dffb)
+
+### Notify maintainers
+
+@emilylange @bendlas
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.86, NixOS, 23.11 (Tapir), 23.11.20240422.ea97158`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/g861759ghxxwvyfdbv17xf3iahgm8rcb-source`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306205

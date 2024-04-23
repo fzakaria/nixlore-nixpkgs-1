@@ -1,162 +1,173 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/71] rapids-cmake: init at 24.06.00
-Date: Tue, 23 Apr 2024 03:55:19 +0000
-Message-ID: <306172.patch.ad7e17f03302@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/71] cudaPackages.nvbench: init at 0-unstable-2024-05-31
+Date: Tue, 23 Apr 2024 03:55:20 +0000
+Message-ID: <306172.patch.da17174ff7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <306172@nixpkgs.nixlore.dev>
 References: <306172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/ad7e17f033023258083d44f6fabd39481dcfc9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172/commits/da17174ff7fc6b57827ec9094258d0eac10adc27
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rapids-cmake/package.nix | 137 +++++++++++++++++++++++
- 1 file changed, 137 insertions(+)
- create mode 100644 pkgs/by-name/ra/rapids-cmake/package.nix
+ .../cuda-modules/packages/nvbench.nix         | 148 ++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/packages/nvbench.nix
 
-diff --git a/pkgs/by-name/ra/rapids-cmake/package.nix b/pkgs/by-name/ra/rapids-cmake/package.nix
+diff --git a/pkgs/development/cuda-modules/packages/nvbench.nix b/pkgs/development/cuda-modules/packages/nvbench.nix
 new file mode 100644
-index 000000000000..97e3c941ba21
+index 000000000000..a596efb607ca
 --- /dev/null
-+++ b/pkgs/by-name/ra/rapids-cmake/package.nix
-@@ -0,0 +1,137 @@
-+# NOTE: Though NCCL is called within the cudaPackages package set, we avoid passing in
-+# the names of dependencies from that package set directly to avoid evaluation errors
-+# in the case redistributable packages are not available.
++++ b/pkgs/development/cuda-modules/packages/nvbench.nix
+@@ -0,0 +1,148 @@
 +{
-+  cmake,
-+  cpm-cmake,
-+  cudaPackages,
++  autoAddDriverRunpath,
++  addDriverRunpath,
++  backendStdenv,
++  cudaOlder,
++  cuda_cccl,
++  cuda_cudart,
++  cuda_cupti,
++  cuda_nvcc,
++  cuda_nvml_dev,
++  cudaMajorMinorVersion,
 +  fetchFromGitHub,
-+  fmt,
-+  git,
-+  jq,
 +  lib,
-+  nlohmann_json,
-+  stdenv,
++  rapids-cmake,
 +  # passthru.updateScript
 +  gitUpdater,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rapids-cmake";
-+  version = "24.06.00";
++let
++  inherit (lib.lists) optionals;
++  inherit (lib.strings)
++    cmakeBool
++    concatStringsSep
++    cmakeFeature
++    optionalString
++    ;
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  # TODO: These tests complain about missing libraries which are available when requiredSystemFeatures includes "cuda"
++  ignoredTests = [
++    "nvbench.test.cmake.test_export.build_tree"
++    "nvbench.test.cmake.test_export.install_tree"
++  ];
++
++in
++backendStdenv.mkDerivation (finalAttrs: {
++  name = "cuda${cudaMajorMinorVersion}-${finalAttrs.pname}-${finalAttrs.version}";
++  pname = "nvbench";
++  version = "0-unstable-2024-05-31";
 +
 +  src = fetchFromGitHub {
-+    owner = "rapidsai";
-+    repo = "rapids-cmake";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-sOVAAn8zdHOqkzT5kgHyPaNO9xSW0PF64O37OmpNp1k=";
++    owner = "NVIDIA";
++    repo = "nvbench";
++    rev = "a171514056e5d6a7f52a035dd6c812fa301d4f4f";
++    hash = "sha256-S8IVvJPUrPVmilw6ftqr+oia5uoVALmteBWORiASDBg=";
 +  };
 +
-+  nativeBuildInputs = [ jq ];
++  strictDeps = true;
++
++  outputs = [
++    "out"
++    "dev"
++    "lib"
++  ];
++
++  nativeBuildInputs = [
++    autoAddDriverRunpath
++    cuda_nvcc
++    rapids-cmake
++  ];
 +
 +  postPatch =
-+    ''
-+      echo "Patching rapids-cmake/cpm/detail/download.cmake to use our vendored CPM.cmake"
-+      cp -a "${cpm-cmake}/share/cpm/CPM.cmake" rapids-cmake/cpm/detail/download.cmake
-+      chmod -R u+w rapids-cmake/cpm/detail/download.cmake
-+      substituteInPlace rapids-cmake/cpm/init.cmake \
-+        --replace-fail \
-+          "rapids_cpm_download()" \
-+          ""
-+    ''
-+    # NOTE: Whenever a package in rapids-cmake has patches, it is configured to forcibly download and patch the source.
-+    #       We get around this by manually patching those calls out. The list of patches is maintained here:
-+    #       https://github.com/rapidsai/rapids-cmake/blob/6bb3c5875ee8a3a74aafbba24fa2b6d2a80a4133/rapids-cmake/cpm/versions.json
++    # Copy required components and update permissions
++    rapids-cmake.passthru.utilities.copyToCmakeDir
++    # Patch NVBench to use our vendored rapids-cmake
 +    + ''
-+      echo "Removing patches from rapids-cmake/cpm/versions.json"
-+      jq '(.packages |= map_values(del(.patches)))' rapids-cmake/cpm/versions.json > _tmp.json
-+      mv _tmp.json rapids-cmake/cpm/versions.json
++      echo "Patching cmake/NVBenchRapidsCMake.cmake to use our vendored rapids-cmake"
++      substituteInPlace cmake/NVBenchRapidsCMake.cmake \
++        --replace-fail \
++          'if(NOT EXISTS "''${CMAKE_CURRENT_BINARY_DIR}/NVBENCH_RAPIDS.cmake")' \
++          "if(FALSE)" \
++        --replace-fail \
++          'include("''${CMAKE_CURRENT_BINARY_DIR}/NVBENCH_RAPIDS.cmake")' \
++          'add_subdirectory("''${CMAKE_CURRENT_SOURCE_DIR}/cmake/rapids-cmake")'
++    ''
++    # Correct the assumptions about CUPTI's location.
++    # NOTE: `dev` and `include` are different outputs; `include` contains the actual headers, while `dev` uses
++    #       nix-support/* files to manage adding dependencies.
++    + ''
++      echo "Patching cmake/NVBenchCUPTI.cmake to fix paths"
++      substituteInPlace cmake/NVBenchCUPTI.cmake \
++        --replace-fail \
++          '"''${nvbench_cupti_root}/include"' \
++          '"${cuda_cupti.include}/include"'
 +    '';
 +
-+  dontConfigure = true;
-+  dontBuild = true;
++  enableParallelBuilding = true;
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/share/cmake/${finalAttrs.pname}"
-+    cp -a . "$out/share/cmake/${finalAttrs.pname}"
-+    runHook postInstall
++  buildInputs = [
++    cuda_cccl
++    cuda_cudart
++    cuda_cupti
++    cuda_nvml_dev
++  ];
++
++  # TODO: This should be handled by setup hooks in rapids-cmake.
++  cmakeFlags = rapids-cmake.passthru.data.cmakeFlags ++ [
++    (cmakeBool "NVBench_ENABLE_TESTING" finalAttrs.doCheckGpu)
++    # NOTE: NVBench_ENABLE_HEADER_TESTING can be done independently of GPU availability.
++    (cmakeBool "NVBench_ENABLE_HEADER_TESTING" finalAttrs.doCheck)
++    # NOTE: We do not use NVBench_ENABLE_DEVICE_TESTING because it requires a GPU with locked clocks.
++    (cmakeBool "NVBench_ENABLE_DEVICE_TESTING" false)
++
++    # Pass arguments to the ctest executable when run through the CMake test target.
++    # Nixpkgs uses `make test` so this is necessary unless we want a custom checkPhase.
++    # For more on the options available to ctest, see:
++    # https://cmake.org/cmake/help/book/mastering-cmake/chapter/Testing%20With%20CMake%20and%20CTest.html#testing-using-ctest
++    (cmakeFeature "CMAKE_CTEST_ARGUMENTS" (
++      concatStringsSep ";" [
++        # Run only tests with the CUDA label
++        "-L"
++        "CUDA"
++        # Exclude ignored tests
++        "-E"
++        "'${concatStringsSep "|" ignoredTests}'"
++      ]
++    ))
++  ];
++
++  doCheck = true;
++  doCheckGpu = false;
++
++  requiredSystemFeatures = optionals finalAttrs.doCheckGpu [ "cuda" ];
++
++  # NOTE: Because the test cases immediately create and try to run the binaries, we don't have an opportunity
++  # to patch them with autoAddDriverRunpath. To get around this, we add the driver runpath to the environment.
++  preCheck = optionalString finalAttrs.doCheckGpu ''
++    export LD_LIBRARY_PATH="$(readlink -mnv "${addDriverRunpath.driverLink}/lib")"
 +  '';
 +
-+  # NOTE: Without git, using this package throws errors when attempting to download something.
-+  #       Unfortunately, it's not easy to tell *what* it was trying to download.
-+  #       By including git, we at least get a log message that tells us what was attempted.
-+  # NOTE: Declaring these as host -> target dependencies means that when our package is included in a consumer's
-+  #       nativeBuildInputs, these dependencies will be included in the consumer's nativeBuildInputs as well.
-+  propagatedBuildInputs = [
-+    cmake
-+    git
-+  ];
-+
-+  # NOTE: We must declare these as target -> target dependencies to ensure that they are included in the
-+  #       consumer's buildInputs.
-+  depsTargetTargetPropagated = [
-+    fmt
-+    nlohmann_json
-+  ];
-+
-+  # TODO: Most of this should be done with setup hooks.
-+  passthru =
-+    let
-+      inherit (lib.strings) cmakeBool cmakeFeature;
-+      inherit (finalAttrs.finalPackage)
-+        data
-+        name
-+        outPath
-+        pname
-+        utilities
-+        version
-+        ;
-+    in
-+    {
-+      data = {
-+        cmakeFlags = [
-+          (cmakeBool "CPM_USE_LOCAL_PACKAGES" true)
-+          (cmakeBool "CPM_USE_LOCAL_PACKAGES_ONLY" true)
-+          (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
-+        ];
-+        rapids-cmake-dir = "${outPath}/share/cmake/${pname}";
-+      };
-+      utilities = {
-+        copyTo = path: ''
-+          if [[ -z "${path}" ]]; then
-+            echo "${name}: No path (or empty path) provided"
-+            exit 1
-+          fi
-+          echo "${name}: Copying to ${path}"
-+          cp -a "${data.rapids-cmake-dir}" "${path}"
-+          if (( $? != 0 )); then
-+            echo "${name}: Failed to copy ${data.rapids-cmake-dir} to ${path}"
-+            exit 1
-+          fi
-+          echo "${name}: Setting permissions on ${path}"
-+          chmod -R u+w "${path}"
-+          if (( $? != 0 )); then
-+            echo "${name}: Failed to set permissions on ${path}"
-+            exit 1
-+          fi
-+        '';
-+        # Copies the output to src/cmake/rapids-cmake.
-+        # Wrapped with newlines to make it easier to concatenate with other commands.
-+        copyToCmakeDir = utilities.copyTo "./cmake/${pname}";
-+      };
-+      updateScript = gitUpdater {
-+        inherit pname version;
-+        rev-prefix = "v";
-+      };
++  passthru = {
++    updateScript = gitUpdater {
++      inherit (finalAttrs) pname version;
++      rev-prefix = "v";
 +    };
++    tests.withGpu = finalAttrs.finalPackage.overrideAttrs { doCheckGpu = true; };
++  };
 +
 +  meta = with lib; {
-+    description = "A collection of CMake modules that are useful for all CUDA RAPIDS projects";
-+    homepage = "https://docs.rapids.ai/api/rapids-cmake/stable/";
++    description = "CUDA Kernel Benchmarking Library";
++    homepage = "https://github.com/NVIDIA/nvbench";
 +    license = licenses.asl20;
++    broken = cudaOlder "11.4" || !(finalAttrs.doCheckGpu -> finalAttrs.doCheck);
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
 +    maintainers = with maintainers; [ connorbaker ] ++ teams.cuda.members;
 +  };
 +})

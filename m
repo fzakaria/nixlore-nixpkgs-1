@@ -1,38 +1,38 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.11.64 -> 1.11.65
-Date: Tue, 23 Apr 2024 17:05:35 +0000
-Message-ID: <306327.patch.3164a8a3879c@nixpkgs.nixlore.dev>
-In-Reply-To: <306327@nixpkgs.nixlore.dev>
-References: <306327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.stone: 3.3.1 -> 3.3.3
+Date: Tue, 23 Apr 2024 17:10:47 +0000
+Message-ID: <306314.c2072958852@nixpkgs.nixlore.dev>
+In-Reply-To: <306314@nixpkgs.nixlore.dev>
+References: <306314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306327/commits/3164a8a3879c5cca1ba243d4b17766ffd8868b2f
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306314#issuecomment-2072958852
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.65
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 306314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index b7c9de0cc732..516c1182e22f 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.64";
-+  "version" = "1.11.65";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-U6vVuc7claPZI4idZmTXpm1GHm+VrmoaJNVgJU0GHMU=";
--    "desktopYarnHash" = "079jg178cq2m91fhzrdab8x33wrm5a97ga19g0268q118vbnv98l";
--    "webSrcHash" = "sha256-jphxYlSxHjck6XA3JXofC6AbVb+aVOjsbxLUqo1hRhY=";
--    "webYarnHash" = "0q91llgx8cy6zxinfqbnrcfkmclqx7czlp08f1ls43x0w2vd8447";
-+    "desktopSrcHash" = "sha256-aRlTM8j+lMB97QsmRlcvSZqLJ/2vmQIz1viTIoycmYA=";
-+    "desktopYarnHash" = "08scs091k0i6lwfpw0id4jxmmdix0jxvnm9fyjwzrsrzh6q6899y";
-+    "webSrcHash" = "sha256-aE7pmqLOa9aCaSaSOpX2NqcY0OKBjL5mZbKModbKxZg=";
-+    "webYarnHash" = "1b9q8v5jz6w2vvfkgq8nzajzs798ja2ff3wjv6d5m7sri8il7f0s";
-   };
- }
+  2 packages failed to build:
+
+- baserow
+- baserow.dist
+
+  15 packages built:
+
+- authentik
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.dropbox
+- python311Packages.dropbox.dist
+- python311Packages.dropbox.doc
+- python311Packages.stone
+- python311Packages.stone.dist
+- tandoor-recipes

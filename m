@@ -1,15 +1,30 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Enable intel-xe-kmd for mesa
-Date: Tue, 23 Apr 2024 17:55:12 +0000
-Message-ID: <294788.c2073042220@nixpkgs.nixlore.dev>
-In-Reply-To: <294788@nixpkgs.nixlore.dev>
-References: <294788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ssg: init at 0.0.8
+Date: Wed, 24 Apr 2024 17:39:19 +0000
+Message-ID: <294847.rc1578280629@nixpkgs.nixlore.dev>
+In-Reply-To: <294847.patch.d6a1db472229@nixpkgs.nixlore.dev>
+References: <294847@nixpkgs.nixlore.dev> <294847.patch.d6a1db472229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294788#issuecomment-2073042220
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294847#discussion_r1578280629
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context, mesa was updated  [by a direct commit](https://github.com/NixOS/nixpkgs/commit/3118b08635f5bd23d4daa1465571030683f38d1a), without a pr, to 24.0.5. (why Idk??)
+> diff --git a/pkgs/development/python-modules/ssg/default.nix b/pkgs/development/python-modules/ssg/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +, fetchpatch
+> +
+> +, python
+> +
+> +, unittestCheckHook
+> +
+> +, setuptools
+> +
+
+```suggestion
+, unittestCheckHook
+, setuptools
+```

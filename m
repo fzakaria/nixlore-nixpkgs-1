@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: snes9x-gtk
-Date: Wed, 24 Apr 2024 21:29:58 +0000
-Message-ID: <306639.c2075881960@nixpkgs.nixlore.dev>
-In-Reply-To: <306639@nixpkgs.nixlore.dev>
-References: <306639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/roundcube: eliminate extra postgres package for local databases
+Date: Wed, 24 Apr 2024 21:34:26 +0000
+Message-ID: <306642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306639#issuecomment-2075881960
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306642
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where is the build log?
+Bot-based backport to `release-23.11`, triggered by a label in #278152.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306642
+base-commit: f5ef96ef8f0cb2dd4fa6716d3361e017b1b3dccb

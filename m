@@ -1,27 +1,17 @@
-From: "zopsicle" <zopsicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 8.2 -> 8.3
-Date: Wed, 24 Apr 2024 14:04:51 +0000
-Message-ID: <306348.rc1577954714@nixpkgs.nixlore.dev>
-In-Reply-To: <306348.patch.818e4206559a@nixpkgs.nixlore.dev>
-References: <306348@nixpkgs.nixlore.dev> <306348.patch.818e4206559a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyathena: 3.6.0 -> 3.7.0
+Date: Wed, 24 Apr 2024 14:08:30 +0000
+Message-ID: <306405.r2019992149@nixpkgs.nixlore.dev>
+In-Reply-To: <306405@nixpkgs.nixlore.dev>
+References: <306405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306348#discussion_r1577954714
-X-GitHub-Login: zopsicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306405#pullrequestreview-2019992149
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -31,13 +31,13 @@ assert lib.assertMsg (stdenv.isLinux || !gamemodeSupport) "gamemodeSupport is on
-> [...]
->      owner = "PrismLauncher";
->      repo = "PrismLauncher";
->      rev = finalAttrs.version;
-> -    hash = "sha256-4VsoxZzi/EfEsnDvvwzg2xhj7j5B+k3gvaSqwJFDweE=";
-> +    hash = "sha256-1YGzCgNdzscnOVeNlHMFJa0RbMo6C2qQjtBOeDxHakI=";
->    };
->  
->    nativeBuildInputs = [ extra-cmake-modules cmake jdk17 ninja stripJavaArchivesHook ];
+Approved.
 
-Minecraft Java Edition 1.20.5 was released yesterday. It requires at least Java version 21, but this Nix package still depends on Java 17.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

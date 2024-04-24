@@ -1,42 +1,27 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Quarto and R
-Date: Wed, 24 Apr 2024 16:42:53 +0000
-Message-ID: <306240.c2075398582@nixpkgs.nixlore.dev>
-In-Reply-To: <306240@nixpkgs.nixlore.dev>
-References: <306240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
+Date: Wed, 24 Apr 2024 16:44:47 +0000
+Message-ID: <306447.rc1578214030@nixpkgs.nixlore.dev>
+In-Reply-To: <306447.rc1577317913@nixpkgs.nixlore.dev>
+References: <306447@nixpkgs.nixlore.dev> <306447.rc1577317913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306240#issuecomment-2075398582
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#discussion_r1578214030
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aman9das You should call `quarto` as a separate package. For example:
+> diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  '';
+> +
+> +  # Fixes https://ryantm.github.io/nixpkgs/languages-frameworks/gnome/#ssec-gnome-common-issues-double-wrapped
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +    makeWrapperArgs+=(--prefix PYTHONPATH : ${python3.pkgs.makePythonPath propagatedBuildInputs})
 
-```nix
-{ pkgs, config, lib, ... }:
-with pkgs;
-let
- rpkgs = with rPackages; [
-     tidyverse
-     quarto
-     MASS
-     quarto
-     ISLR2
-   ];
- my-r = rWrapper.override {
-   packages = rpkgs;
- };
- my-quarto = quarto.override {
-   extraRPackages = rpkgs;
- };
-in
-{
-  # R
-  environment.systemPackages = with pkgs; [
-    my-r
-    my-quarto
-  ];
-}
-```
+This fixes an issue with PyGobject not initializing properly.

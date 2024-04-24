@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.4.2 -> 1.5.1
-Date: Tue, 23 Apr 2024 17:01:51 +0000
-Message-ID: <288454.merged.1713891711@nixpkgs.nixlore.dev>
-In-Reply-To: <288454@nixpkgs.nixlore.dev>
-References: <288454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.5.3, build from source
+Date: Wed, 24 Apr 2024 08:19:37 +0000
+Message-ID: <288210.closed.1713946777@nixpkgs.nixlore.dev>
+In-Reply-To: <288210@nixpkgs.nixlore.dev>
+References: <288210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288454
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288210
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a814215b12f4c2451b402ee4326d6ee690e9f7d.
+Closed without merging.

@@ -1,27 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cert-viewer: install manual page
-Date: Wed, 24 Apr 2024 18:14:30 +0000
-Message-ID: <306249.rc1578324870@nixpkgs.nixlore.dev>
-In-Reply-To: <306249.patch.97faa99d9df7@nixpkgs.nixlore.dev>
-References: <306249@nixpkgs.nixlore.dev> <306249.patch.97faa99d9df7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-by-name.yml: Increase timeout for resolving merge commit
+Date: Wed, 24 Apr 2024 18:40:51 +0000
+Message-ID: <306515.r2020657148@nixpkgs.nixlore.dev>
+In-Reply-To: <306515@nixpkgs.nixlore.dev>
+References: <306515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306249#discussion_r1578324870
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306515#pullrequestreview-2020657148
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cert-viewer/package.nix b/pkgs/by-name/ce/cert-viewer/package.nix
-> @@ -16,6 +17,15 @@ buildGoModule rec {
-> [...]
->    vendorHash = "sha256-jNT04bYH5L/Zcfvel673zr2UJLayCO443tvBGZjrBZk=";
->  
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +  ];
-> +
-> +  postInstall = ''
-> +    $out/bin/cert-viewer --help-man > cert-viewer.1
+Approved.
 
-To support cross-compilation, perhaps we can use the build time cert-viewer to emit the man page?
+> @infinisil, do you think this is a good idea, or will we risk a bunch of by-name CI-jobs queueing up during GitHub outages?
+
+Yeah this looks totally okay. More queued jobs doesn't sound like a problem in practice
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

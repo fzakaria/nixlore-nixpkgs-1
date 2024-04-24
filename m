@@ -1,19 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Patch RPATH for pre-built node modules in vesktop, terra-station, standardnotes, and logseq
-Date: Wed, 24 Apr 2024 09:34:20 +0000
-Message-ID: <306421.r2019383414@nixpkgs.nixlore.dev>
-In-Reply-To: <306421@nixpkgs.nixlore.dev>
-References: <306421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atac: 0.12.0 -> 0.13.0
+Date: Wed, 24 Apr 2024 09:38:02 +0000
+Message-ID: <306323.r2019391076@nixpkgs.nixlore.dev>
+In-Reply-To: <306323@nixpkgs.nixlore.dev>
+References: <306323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421#pullrequestreview-2019383414
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306323#pullrequestreview-2019391076
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks for fixing!
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

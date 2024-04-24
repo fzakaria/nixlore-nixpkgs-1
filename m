@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.botocore-stubs: 1.34.90 -> 1.34.91
-Date: Wed, 24 Apr 2024 14:40:13 +0000
-Message-ID: <306555.patch.e7fa73d6b1bb@nixpkgs.nixlore.dev>
-In-Reply-To: <306555@nixpkgs.nixlore.dev>
-References: <306555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] fcitx5: 5.1.8 -> 5.1.9 and its addons
+Date: Wed, 24 Apr 2024 14:43:57 +0000
+Message-ID: <306257.c2075121770@nixpkgs.nixlore.dev>
+In-Reply-To: <306257@nixpkgs.nixlore.dev>
+References: <306257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306555/commits/e7fa73d6b1bb5505c0e29ae2839e2589961cb1b8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306257#issuecomment-2075121770
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For some reasons the fcitx5.src hash is incorrect for me, I assume upstream re-tagged this from https://github.com/fcitx/fcitx5/commit/04e6977fba67734be57c5eb25271377393a62e54 to https://github.com/fcitx/fcitx5/commit/6e665c93c278d44063139ebdfce18e80de82f58b
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 997673f02692..2899060807af 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.90";
-+  version = "1.34.91";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-5Z3YV2opY5yS2GAO37QSxR/hdCqKwLSN5jdXCyIKXyw=";
-+    hash = "sha256-3r7b8KpSv7YnkXUOsPNpWusNxvOksG/rPINHMad9nU0=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg build fcitx5

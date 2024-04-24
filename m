@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: use autoPatchelf, cleanup manual patchelf
-Date: Wed, 24 Apr 2024 17:33:59 +0000
-Message-ID: <306494.c2075481495@nixpkgs.nixlore.dev>
-In-Reply-To: <306494@nixpkgs.nixlore.dev>
-References: <306494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeve: 0.4.3 -> 0.5.0
+Date: Wed, 24 Apr 2024 17:36:28 +0000
+Message-ID: <306252.c2075485646@nixpkgs.nixlore.dev>
+In-Reply-To: <306252@nixpkgs.nixlore.dev>
+References: <306252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306494#issuecomment-2075481495
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306252#issuecomment-2075485646
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message
-
->The removed comment is no longer true, the bundled library no longer
-exists. Use the default hook again to allow autoPatchelf to pick up
-the bundled libraries
-
-is missing dot at the end.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,25 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.4.2 -> 0.4.3
-Date: Wed, 24 Apr 2024 15:29:12 +0000
-Message-ID: <304382.c2075220758@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 15:34:01 +0000
+Message-ID: <304382.c2075231314@nixpkgs.nixlore.dev>
 In-Reply-To: <304382@nixpkgs.nixlore.dev>
 References: <304382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304382#issuecomment-2075220758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304382#issuecomment-2075231314
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 304382` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages marked as broken and skipped:
+  14 packages marked as broken and skipped:
 
+- libretranslate
+- libretranslate.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
 - python311Packages.spacy-transformers
 - python311Packages.spacy-transformers.dist
 - python312Packages.cleanlab
@@ -27,8 +31,18 @@ Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.co
 - python312Packages.farm-haystack
 - python312Packages.farm-haystack.dist
 
-  26 packages failed to build:
+  40 packages failed to build:
 
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.gradio
 - python311Packages.gradio.dist
 - python311Packages.open-clip-torch
@@ -37,6 +51,8 @@ Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.co
 - python311Packages.skorch.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python312Packages.diffusers
 - python312Packages.diffusers.dist
 - python312Packages.effdet
@@ -47,14 +63,16 @@ Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.co
 - python312Packages.gradio-pdf
 - python312Packages.gradio-pdf.dist
 - python312Packages.gradio.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
 - python312Packages.skorch
 - python312Packages.skorch.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 - rclip
 - rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
   66 packages built:
 
@@ -62,8 +80,6 @@ Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.co
 - python311Packages.accelerate.dist
 - python311Packages.diffusers
 - python311Packages.diffusers.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
 - python311Packages.gradio-client
 - python311Packages.gradio-client.dist
 - python311Packages.gradio-pdf
@@ -106,6 +122,8 @@ Result of `nixpkgs-review pr 304382` run on aarch64-darwin [1](https://github.co
 - python312Packages.llama-index-llms-openai-like.dist
 - python312Packages.manifest-ml
 - python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
 - python312Packages.optimum
 - python312Packages.optimum.dist
 - python312Packages.outlines

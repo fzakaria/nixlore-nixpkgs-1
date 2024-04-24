@@ -1,27 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bmanuel" <bmanuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cert-viewer: install manual page
-Date: Wed, 24 Apr 2024 19:29:42 +0000
-Message-ID: <306249.rc1578411465@nixpkgs.nixlore.dev>
-In-Reply-To: <306249.rc1578324870@nixpkgs.nixlore.dev>
-References: <306249@nixpkgs.nixlore.dev> <306249.rc1578324870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: 1.5.0 -> 1.6.0
+Date: Wed, 24 Apr 2024 19:34:24 +0000
+Message-ID: <306546.rc1578418144@nixpkgs.nixlore.dev>
+In-Reply-To: <306546.patch.b7c4ffca6276@nixpkgs.nixlore.dev>
+References: <306546@nixpkgs.nixlore.dev> <306546.patch.b7c4ffca6276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306249#discussion_r1578411465
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1578418144
+X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/cert-viewer/package.nix b/pkgs/by-name/ce/cert-viewer/package.nix
-> @@ -16,6 +17,15 @@ buildGoModule rec {
+> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+> @@ -8,16 +8,16 @@
 > [...]
->    vendorHash = "sha256-jNT04bYH5L/Zcfvel673zr2UJLayCO443tvBGZjrBZk=";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-ci/0Ksmi0uNHIvpZlihWvGeNabzmk+k3fUeuMDVpFeE=";
+> +    sha256 = "sha256-UZ6WoUZcnqN9k277ikix91UTnqQsUgZW69vbSNNbyHU=";
+>    };
 >  
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +  ];
-> +
-> +  postInstall = ''
-> +    $out/bin/cert-viewer --help-man > cert-viewer.1
+> -  cargoHash = "sha256-IzgVF6SHJjOB48VehQ5taD5iWQXFKLcVBWTEl3ArkGQ=";
+> +  cargoHash = "sha256-DLOQnQJtrR7A/elOTVXEnIdLM/FuWYWAPqpbSAXHDMo=";
 
-PR: https://github.com/NixOS/nixpkgs/pull/306620
+Darwin builds are failing due to this hash. Needs investigation.

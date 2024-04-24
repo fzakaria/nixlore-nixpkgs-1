@@ -1,51 +1,60 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.{math-classes,corn}:_8.18.0_=E2=86=92_8?= =?utf-8?q?.19.0?=
-Date: Wed, 24 Apr 2024 08:55:07 +0000
-Message-ID: <306478@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.math-classes:_8.18.0_=E2=86=92_8.19.0?=
+Date: Wed, 24 Apr 2024 08:55:08 +0000
+Message-ID: <306478.patch.a9237a03a64f@nixpkgs.nixlore.dev>
+In-Reply-To: <306478@nixpkgs.nixlore.dev>
+References: <306478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306478/commits/a9237a03a64f2e46c18527279a08707637d68bc6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for recent versions of Coq.
-
-Tested build there: https://github.com/coq-community/coq-nix-toolbox/pull/212
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+coqPackages.corn: 8.18.0 → 8.19.0
 ---
+ pkgs/development/coq-modules/corn/default.nix         | 2 ++
+ pkgs/development/coq-modules/math-classes/default.nix | 2 ++
+ 2 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306478
-base-commit: e720f4ba1cf329585321eac53f503e2d031f6e40
+diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
+index 0ae9fc5ca62e..5e72d4a97e2a 100644
+--- a/pkgs/development/coq-modules/corn/default.nix
++++ b/pkgs/development/coq-modules/corn/default.nix
+@@ -4,6 +4,7 @@ mkCoqDerivation rec {
+   pname = "corn";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = (range "8.17" "8.19"); out = "8.19.0"; }
+     { case = (range "8.14" "8.18"); out = "8.18.0"; }
+     { case = (range "8.11" "8.17"); out = "8.16.0"; }
+     { case = (range "8.7"  "8.15"); out = "8.13.0"; }
+@@ -15,6 +16,7 @@ mkCoqDerivation rec {
+     "8.13.0".sha256 = "1wzr7mdsnf1rq7q0dvmv55vxzysy85b00ahwbs868bl7m8fk8x5b";
+     "8.16.0".sha256 = "sha256-ZE/EEIndxHfo/9Me5NX4ZfcH0ZAQ4sRfZY7LRZfLXBQ=";
+     "8.18.0".sha256 = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
++    "8.19.0".sha256 = "sha256-h5MlfRuv2hTbxGmpLUEGQO1YqQTwUNEHZzCfvdOU1TA=";
+   };
+ 
+   configureScript = "./configure.sh";
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+index 69d65d4b5587..4630f14dea02 100644
+--- a/pkgs/development/coq-modules/math-classes/default.nix
++++ b/pkgs/development/coq-modules/math-classes/default.nix
+@@ -5,6 +5,7 @@ mkCoqDerivation {
+   pname = "math-classes";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = range "8.17" "8.19"; out = "8.19.0"; }
+     { case = range "8.12" "8.18"; out = "8.18.0"; }
+     { case = range "8.12" "8.17"; out = "8.17.0"; }
+     { case = range "8.6"  "8.16"; out = "8.15.0"; }
+@@ -14,6 +15,7 @@ mkCoqDerivation {
+   release."8.15.0".sha256 = "10w1hm537k6jx8a8vghq1yx12rsa0sjk2ipv3scgir71ln30hllw";
+   release."8.17.0".sha256 = "sha256-WklL8pgYTd0l4TGt7h7tWj1qcFcXvoPn25+XKF1pIKA=";
+   release."8.18.0".sha256 = "sha256-0WwPss8+Vr37zX616xeuS4TvtImtSbToFQkQostIjO8=";
++  release."8.19.0".sha256 = "sha256-rsV96W9MPFi/DKsepNPm1QnC2DMemio+uALIgzVYw0w=";
+ 
+   propagatedBuildInputs = [ bignums ];
+ 

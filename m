@@ -1,47 +1,74 @@
-From: "Peefy" <Peefy@users.noreply.github.com>
+From: "peefy" <xpf6677@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcl-lsp: init at 0.8.3
-Date: Wed, 24 Apr 2024 14:02:12 +0000
-Message-ID: <306538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcl-lsp: init at 0.8.3
+Date: Wed, 24 Apr 2024 14:02:13 +0000
+Message-ID: <306538.patch.43143f2855dc@nixpkgs.nixlore.dev>
+In-Reply-To: <306538@nixpkgs.nixlore.dev>
+References: <306538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306538/commits/43143f2855dc56d77d590a0a1289cd9dbd0ab1eb
 X-GitHub-Login: Peefy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: peefy <xpf6677@163.com>
 ---
+ pkgs/by-name/kc/kcl-lsp/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/kc/kcl-lsp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306538
-base-commit: db7ab0edce51447670429b474e595174b3ac43c7
+diff --git a/pkgs/by-name/kc/kcl-lsp/package.nix b/pkgs/by-name/kc/kcl-lsp/package.nix
+new file mode 100644
+index 000000000000..1b6efb78efaa
+--- /dev/null
++++ b/pkgs/by-name/kc/kcl-lsp/package.nix
+@@ -0,0 +1,48 @@
++{ lib, stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "kcl-lsp";
++  version = "0.8.3";
++
++  src = if stdenv.isDarwin then
++    if stdenv.isAarch64 then
++      fetchurl {
++        url = "https://github.com/kcl-lang/kcl/releases/download/v${version}/kclvm-v${version}-darwin-arm64.tar.gz";
++        sha256 = "6204aa3659f87b618e08c60bab6c05c238aab20daa4f2fcc6b4c9b7160725a6e";
++      }
++    else
++      fetchurl {
++        url = "https://github.com/kcl-lang/kcl/releases/download/v${version}/kclvm-v${version}-darwin-amd64.tar.gz";
++        sha256 = "f1825109c6ab9f54c7559fc1dc706a773aa5f675bc16ef0b0fc68fa8be0378d0";
++      }
++  else if stdenv.isLinux then
++    if stdenv.isAarch64 then
++      fetchurl {
++        url = "https://github.com/kcl-lang/kcl/releases/download/v${version}/kclvm-v${version}-linux-arm64.tar.gz";
++        sha256 = "49698899fdce62f6806d8c11402cd10ea86e35762baae7283e5f5338dbb0bd58";
++      }
++    else
++      fetchurl {
++        url = "https://github.com/kcl-lang/kcl/releases/download/v${version}/kclvm-v${version}-linux-amd64.tar.gz";
++        sha256 = "52f49026a7767388ffa6147138d770314e1554ec437619abcde6f3bd0a1a1563";
++      }
++  else
++    throw "Unsupported system type";
++
++  dontBuild = true;
++
++  unpackPhase = "tar -xzf $src";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp kclvm/bin/kcl-language-server $out/bin/
++  '';
++
++  meta = with lib; {
++    description = "A language server for KCL programming language";
++    homepage = "https://github.com/kcl-lang/kcl";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ peefy ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}

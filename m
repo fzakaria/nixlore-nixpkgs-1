@@ -1,15 +1,20 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: JChemPaint
-Date: Wed, 24 Apr 2024 13:59:44 +0000
-Message-ID: <305551.closed.1713967184@nixpkgs.nixlore.dev>
-In-Reply-To: <305551@nixpkgs.nixlore.dev>
-References: <305551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx-language-server: init at 0.8.0
+Date: Wed, 24 Apr 2024 14:34:26 +0000
+Message-ID: <305262.c2075099995@nixpkgs.nixlore.dev>
+In-Reply-To: <305262@nixpkgs.nixlore.dev>
+References: <305262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305551
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305262#issuecomment-2075099995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 305262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nginx-language-server
+- nginx-language-server.dist

@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
-Date: Wed, 24 Apr 2024 07:10:07 +0000
-Message-ID: <305047.c2074231076@nixpkgs.nixlore.dev>
-In-Reply-To: <305047@nixpkgs.nixlore.dev>
-References: <305047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nodePackages.pnpm: 8.15.5 -> 9.1.0
+Date: Wed, 24 Apr 2024 07:28:34 +0000
+Message-ID: <305026.c2074263581@nixpkgs.nixlore.dev>
+In-Reply-To: <305026@nixpkgs.nixlore.dev>
+References: <305026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2074231076
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305026#issuecomment-2074263581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305047` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python311Packages.devito
-- python311Packages.devito.dist
-- python312Packages.devito
-- python312Packages.devito.dist
+If we can just ignore the version mismatch and things still build, i am all for that.

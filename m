@@ -1,12 +1,12 @@
 From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flashprog: 1.0.1 -> 1.1
-Date: Wed, 24 Apr 2024 11:25:07 +0000
-Message-ID: <306490.rc1577725007@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 11:26:46 +0000
+Message-ID: <306490.rc1577726758@nixpkgs.nixlore.dev>
 In-Reply-To: <306490.rc1577665587@nixpkgs.nixlore.dev>
 References: <306490@nixpkgs.nixlore.dev> <306490.rc1577665587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306490#discussion_r1577725007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306490#discussion_r1577726758
 X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-pm9g9iOJAKnzzY9couzt8RmqZFbIpKcO++zsUJ9o49U=";
 > +    rev = "20dc8e2c0e04b06db2cc6a3b9072917bff11bee5";
 
-When released there will be an tag v1.1 which will indicate the released commit. The tag p1.1 indicates where the branch of happened. See the history for v1.0 as reference: https://review.sourcearcade.org/plugins/gitiles/flashprog/+log/2ca11f9a4101ea230081d448ab2b570425b7f0bd
+> Not sure which conclusion to draw from that, does it mean you want to change the `rev` later before marking the PR as non-draft?
+
+I also think it would be good to change the rev of this PR to the v1.1 tag as soon it is available.

@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [23.11] vencord: 1.6.4 -> 1.7.8
-Date: Wed, 24 Apr 2024 10:00:20 +0000
-Message-ID: <305542.merged.1713952820@nixpkgs.nixlore.dev>
-In-Reply-To: <305542@nixpkgs.nixlore.dev>
-References: <305542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authy: remove
+Date: Wed, 24 Apr 2024 10:17:17 +0000
+Message-ID: <305268.c2074608745@nixpkgs.nixlore.dev>
+In-Reply-To: <305268@nixpkgs.nixlore.dev>
+References: <305268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305542
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268#issuecomment-2074608745
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 0f9be0aa60be17aceb9c1b5573139a6ec1261793.
+> looks like there was only this package in the file. I've removed the file itself and its respective reference. Thanks for catching it.
+
+Maybe we should choose another example for this? CC @roberth

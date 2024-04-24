@@ -1,19 +1,15 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mwprocapture: fix incorrect hash
-Date: Wed, 24 Apr 2024 03:05:03 +0000
-Message-ID: <306040.r2018723838@nixpkgs.nixlore.dev>
-In-Reply-To: <306040@nixpkgs.nixlore.dev>
-References: <306040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 9.6 -> 9.7
+Date: Wed, 24 Apr 2024 03:45:36 +0000
+Message-ID: <305816.c2073967307@nixpkgs.nixlore.dev>
+In-Reply-To: <305816@nixpkgs.nixlore.dev>
+References: <305816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306040#pullrequestreview-2018723838
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305816#issuecomment-2073967307
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on NixOS 23.11 using Magewell Pro Capture Quad HDMI (11100) with Linux 6.6 and 6.8.
-
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+Looks like the Darwin patches are broken again. Now that https://github.com/NixOS/nixpkgs/pull/287609 is finally on master, I’ll be switching it to build with the 11.0 SDK and a 10.7 deployment target (matching upstream’s deployment target). That will let me drop the patches and clean up the Darwin build.

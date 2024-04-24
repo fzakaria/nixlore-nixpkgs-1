@@ -1,35 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feishin: fix darwin builds
-Date: Wed, 24 Apr 2024 06:25:59 +0000
-Message-ID: <305344.rc1577333880@nixpkgs.nixlore.dev>
-In-Reply-To: <305344.patch.5124a8dbc45e@nixpkgs.nixlore.dev>
-References: <305344@nixpkgs.nixlore.dev> <305344.patch.5124a8dbc45e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] junest: init at 7.4.8
+Date: Wed, 24 Apr 2024 06:38:11 +0000
+Message-ID: <305418.rc1577346369@nixpkgs.nixlore.dev>
+In-Reply-To: <305418.r2018971216@nixpkgs.nixlore.dev>
+References: <305418@nixpkgs.nixlore.dev> <305418.r2018971216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305344#discussion_r1577333880
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305418#discussion_r1577346369
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
-> @@ -68,36 +77,58 @@ buildNpmPackage {
+> diff --git a/pkgs/os-specific/linux/junest/default.nix b/pkgs/os-specific/linux/junest/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    ${
-> +      if stdenv.isDarwin then
-> +        ''
-> +          mkdir -p $out/{Applications,bin}
-> +          cp -r release/build/**/Feishin.app $out/Applications/
-> +          makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin
-> +        ''
-> +      else
+> +  '';
+> +
+> +  meta = {
+> +    description = "Arch distro that runs on top of another without root";
+> +    homepage = "https://github.com/fsquillace/junest";
+> +    license = lib.licenses.gpl3;
+> +    mainProgram = "junest";
+> +    maintainers = with lib.maintainers; [ jdev082 ];
 
-```suggestion
-  '' + lib.optionalString stdenv.isDarwin ''
-    mkdir -p $out/{Applications,bin}
-    cp -r release/build/**/Feishin.app $out/Applications/
-    makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin
-  '' + lib.optionalString (!stdenv.isDarwin) ''
-```
-
-Please convert the `${if cond then a else b}` interpolations to string concatenations here, and also in `postPatch`, `postBuild`.
+I don't see you actually in the maintainers list, so you'll have to add yourself there as well, https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer

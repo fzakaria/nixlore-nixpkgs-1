@@ -1,15 +1,23 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/db-rest: init
-Date: Tue, 16 Apr 2024 14:26:41 +0000
-Message-ID: <268133.merged.1713277601@nixpkgs.nixlore.dev>
-In-Reply-To: <268133@nixpkgs.nixlore.dev>
-References: <268133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Wed, 24 Apr 2024 08:51:14 +0000
+Message-ID: <268378.rc1577532749@nixpkgs.nixlore.dev>
+In-Reply-To: <268378.rc1500541587@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev> <268378.rc1500541587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268133
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#discussion_r1577532749
+X-GitHub-Login: LoganBarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c92928fb0baef09bc24b19f85c0f49b8f6b2f54d.
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+
+I've familiarized myself with the contributing guidelines and I think my changes are holding to the spirit of them quite well.  I'm starting the process of moving my changes (which are starting to seem fairly stable) to [my nixpkgs fork + comfyui branch](https://github.com/LoganBarnett/nixpkgs/tree/comfyui).
+
+@fazo96 can I get write access to your branch? :)  I'm not a `nixpkgs` maintainer, so the [maintainer-edits feature](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork) probably won't apply to me, but I'm happy to try it as well.
+
+Alternatively we could target this pull request at my branch.  I could make a new pull request but I'd prefer to keep the review/conversation going in the same place as much as possible.
+
+@lboklin a friendly ping since you're working on adding more or less this exact code in nixified-ai.  There may be some merit in consolidating our efforts here or there.  I've glanced at the work you've got going and it looks like there's a few extra models / custom-nodes I can pull in - that should be pretty easy though.

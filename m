@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "RGBCube" <RGBCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ssh: expose UsePAM and PrintMotd as options
-Date: Wed, 24 Apr 2024 07:40:24 +0000
-Message-ID: <305742.merged.1713944424@nixpkgs.nixlore.dev>
-In-Reply-To: <305742@nixpkgs.nixlore.dev>
-References: <305742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: unstable-2023-12-07 -> 5.3.1
+Date: Wed, 24 Apr 2024 07:42:01 +0000
+Message-ID: <305716.r2019111564@nixpkgs.nixlore.dev>
+In-Reply-To: <305716@nixpkgs.nixlore.dev>
+References: <305716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305742
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305716#pullrequestreview-2019111564
+X-GitHub-Login: RGBCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecd2d35be0c6b3fa2b4e962959f567881355bd74.
+Approved.
+
+LGTM
+
+Reviewed-by: RGBCube <RGBCube@users.noreply.github.com>

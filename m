@@ -1,73 +1,38 @@
 From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emilua: 0.6.0 -> 0.7.1
-Date: Wed, 24 Apr 2024 00:08:03 +0000
-Message-ID: <306418.patch.3bd4a50a7878@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emilua: 0.6.0 -> 0.7.2
+Date: Wed, 24 Apr 2024 00:08:04 +0000
+Message-ID: <306418.patch.92e0923b31a4@nixpkgs.nixlore.dev>
 In-Reply-To: <306418@nixpkgs.nixlore.dev>
 References: <306418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306418/commits/3bd4a50a7878af2b88b0410339df57ce7a122d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306418/commits/92e0923b31a4c5c700830c7cf025ad4ec1db34bd
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/emilua/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/interpreters/emilua/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 03ba8d81cfcd..0592776973d9 100644
+index 0592776973d9..c2179fc062a6 100644
 --- a/pkgs/development/interpreters/emilua/default.nix
 +++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -20,6 +20,7 @@
- , cereal
- , cmake
- , asciidoctor
-+, makeWrapper
- }:
- 
- let
-@@ -33,13 +34,13 @@ let
+@@ -34,13 +34,13 @@ let
  in
  stdenv.mkDerivation rec {
    pname = "emilua";
--  version = "0.6.0";
-+  version = "0.7.1";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitLab {
        owner = "emilua";
        repo = "emilua";
        rev = "v${version}";
--      hash = "sha256-cW2b+jUQT60hCCirBzxZltzA7KvBihnzWNPkKDID6kU=";
-+      hash = "sha256-ox9pvHa1oYSAuNtYARPQdT3Erk9X7woQWIm2tVlboWU=";
+-      hash = "sha256-ox9pvHa1oYSAuNtYARPQdT3Erk9X7woQWIm2tVlboWU=";
++      hash = "sha256-gt+THEr3nilweDEDmEMwIsU4i9own4ICJlZD+z8XWRQ=";
    };
  
    buildInputs = [
-@@ -64,6 +65,7 @@ stdenv.mkDerivation rec {
-     meson
-     cmake
-     ninja
-+    makeWrapper
-   ];
- 
-   dontUseCmakeConfigure = true;
-@@ -90,12 +92,16 @@ stdenv.mkDerivation rec {
-     cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
-     popd
- 
--    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
-+    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/emilua \
-+      --run 'export EMILUA_PATH=$EMILUA_PATH''${EMILUA_PATH:+:}$(unset _tmp; for profile in $NIX_PROFILES; do _tmp="$profile/lib/emilua-${(with lib; concatStringsSep "." (take 2 (splitVersion version)))}''${_tmp:+:}$_tmp"; done; printf '%s' "$_tmp")'
-   '';
- 
-   meta = with lib; {
-     description = "Lua execution engine";
--    mainProgram = "emilua";
-     homepage = "https://emilua.org/";
-     license = licenses.boost;
-     maintainers = with maintainers; [ manipuladordedados ];

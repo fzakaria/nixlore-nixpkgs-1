@@ -1,98 +1,104 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pre-commit: Format using nixfmt-rfc-style
-Date: Wed, 24 Apr 2024 03:03:26 +0000
-Message-ID: <306444.patch.ae7c1f0fb4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pre-commit: fix import bug for built-in hooks
+Date: Wed, 24 Apr 2024 03:03:27 +0000
+Message-ID: <306444.patch.291e11d98f56@nixpkgs.nixlore.dev>
 In-Reply-To: <306444@nixpkgs.nixlore.dev>
 References: <306444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306444/commits/ae7c1f0fb4faf8c7a435d7537567b67e4932baf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306444/commits/291e11d98f56bc4838de6d4563f7b67b14bc313e
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+And add regression test.
+
+Closes #270805.
+
+Co-Authored-By: Matt Rixman <MatrixManAtYrService@users.noreply.github.com>
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 61 ++++++++++++++------------
- 1 file changed, 32 insertions(+), 29 deletions(-)
+ pkgs/by-name/pr/pre-commit/package.nix | 10 ++----
+ pkgs/by-name/pr/pre-commit/tests.nix   | 45 ++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/pr/pre-commit/tests.nix
 
 diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index d11b373aada0..517f6fc3ef85 100644
+index 517f6fc3ef85..c5c62a54499f 100644
 --- a/pkgs/by-name/pr/pre-commit/package.nix
 +++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -1,18 +1,19 @@
--{ lib
--, fetchFromGitHub
--, python3Packages
--, libiconv
--, cargo
--, coursier
--, dotnet-sdk
--, git
--, glibcLocales
--, go
--, nodejs
--, perl
--, cabal-install
--, testers
--, pre-commit
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  libiconv,
-+  cargo,
-+  coursier,
-+  dotnet-sdk,
-+  git,
-+  glibcLocales,
-+  go,
-+  nodejs,
-+  perl,
-+  cabal-install,
-+  testers,
-+  pre-commit,
- }:
+@@ -107,12 +107,6 @@ buildPythonApplication rec {
+     deactivate
+   '';
  
- with python3Packages;
-@@ -81,24 +82,26 @@ buildPythonApplication rec {
-     "--forked"
+-  # Propagating dependencies leaks them through $PYTHONPATH which causes issues
+-  # when used in nix-shell.
+-  postFixup = ''
+-    rm $out/nix-support/propagated-build-inputs
+-  '';
+-
+   disabledTests = [
+     # ERROR: The install method you used for conda--probably either `pip install conda`
+     # or `easy_install conda`--is not compatible with using conda as an application.
+@@ -182,8 +176,8 @@ buildPythonApplication rec {
+     "pre_commit"
    ];
  
--  preCheck = lib.optionalString (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)) ''
--    # Disable outline atomics for rust tests on aarch64-linux.
--    export RUSTFLAGS="-Ctarget-feature=-outline-atomics"
--  '' + ''
--    export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
--           GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
--           VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
-+  preCheck =
-+    lib.optionalString (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)) ''
-+      # Disable outline atomics for rust tests on aarch64-linux.
-+      export RUSTFLAGS="-Ctarget-feature=-outline-atomics"
-+    ''
-+    + ''
-+      export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
-+             GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
-+             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
+-  passthru.tests.version = testers.testVersion {
+-    package = pre-commit;
++  passthru.tests = callPackage ./tests.nix {
++    inherit git pre-commit;
+   };
  
--    # Resolve `.NET location: Not found` errors for dotnet tests
--    export DOTNET_ROOT="${dotnet-sdk.unwrapped}/share/dotnet"
-+      # Resolve `.NET location: Not found` errors for dotnet tests
-+      export DOTNET_ROOT="${dotnet-sdk.unwrapped}/share/dotnet"
- 
--    export HOME=$(mktemp -d)
-+      export HOME=$(mktemp -d)
- 
--    git init -b master
-+      git init -b master
- 
--    python -m venv --system-site-packages venv
--    source "$PWD/venv/bin/activate"
--  '';
-+      python -m venv --system-site-packages venv
-+      source "$PWD/venv/bin/activate"
-+    '';
- 
-   postCheck = ''
-     deactivate
+   meta = with lib; {
+diff --git a/pkgs/by-name/pr/pre-commit/tests.nix b/pkgs/by-name/pr/pre-commit/tests.nix
+new file mode 100644
+index 000000000000..a1b40bc2d8cc
+--- /dev/null
++++ b/pkgs/by-name/pr/pre-commit/tests.nix
+@@ -0,0 +1,45 @@
++{
++  git,
++  pre-commit,
++  runCommand,
++  testers,
++}:
++{
++  check-meta-hooks =
++    runCommand "check-meta-hooks"
++      {
++        nativeBuildInputs = [
++          git
++          pre-commit
++        ];
++      }
++      ''
++        cd "$(mktemp --directory)"
++        export HOME="$PWD"
++        cat << 'EOF' > .pre-commit-config.yaml
++        repos:
++          - repo: local
++            hooks:
++              - id: echo
++                name: echo
++                entry: echo
++                files: \.yaml$
++                language: system
++          - repo: meta
++            hooks:
++              - id: check-hooks-apply
++              - id: check-useless-excludes
++              - id: identity
++        EOF
++        git config --global user.email "you@example.com"
++        git config --global user.name "Your Name"
++        git init --initial-branch=main
++        git add .
++        pre-commit run --all-files
++        touch $out
++      '';
++
++  version = testers.testVersion {
++    package = pre-commit;
++  };
++}

@@ -1,41 +1,39 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages.nct6687d: add updateScript
-Date: Wed, 24 Apr 2024 02:22:35 +0000
-Message-ID: <306439.patch.2dc85cf8c010@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.nct6687d: unstable-2023-09-22 -> 0-unstable-2024-02-23
+Date: Wed, 24 Apr 2024 02:22:36 +0000
+Message-ID: <306439.patch.51a865e8e40a@nixpkgs.nixlore.dev>
 In-Reply-To: <306439@nixpkgs.nixlore.dev>
 References: <306439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306439/commits/2dc85cf8c0106a273f545d91e6445e314abc8300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306439/commits/51a865e8e40a0148800d6eb7a8fc4e317307280e
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nct6687d/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/os-specific/linux/nct6687d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-index 493d0e6af101..3a57cca1320f 100644
+index 3a57cca1320f..35e77c7922df 100644
 --- a/pkgs/os-specific/linux/nct6687d/default.nix
 +++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , kernel
-+, nix-update-script
- }:
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-@@ -30,6 +31,10 @@ stdenv.mkDerivation rec {
-   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-   installTargets = [ "modules_install" ];
+   pname = "nct6687d";
+-  version = "unstable-2023-09-22";
++  version = "0-unstable-2024-02-23";
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch=main" ];
-+  };
-+
-   meta = with lib; {
-     description = "Kernel module for the Nuvoton NCT6687-R chipset found on many B550/B650 motherboards from ASUS and MSI";
-     license = with licenses; [ gpl2Only ];
+   src = fetchFromGitHub {
+     owner = "Fred78290";
+     repo = "nct6687d";
+-    rev = "cdfe855342a9383a9c4c918d51576c36d989070d";
+-    hash = "sha256-iOLWxj4I6oYkNXFSkmw7meTQEnrIfb4Mw+/LkzgzDxM=";
++    rev = "0ee35ed9541bde22fe219305d1647b51ed010c5e";
++    hash = "sha256-g81U+ngnsOslBDCQP51uDDyHPpCv9T/j+KmFUAQfz/M=";
+   };
+ 
+   setSourceRoot = ''

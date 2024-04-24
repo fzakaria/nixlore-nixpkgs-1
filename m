@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/roundcube: eliminate extra postgres package for local databases
-Date: Tue, 23 Apr 2024 19:45:11 +0000
-Message-ID: <278152.rc1576808066@nixpkgs.nixlore.dev>
-In-Reply-To: <278152.patch.bdde25986287@nixpkgs.nixlore.dev>
-References: <278152@nixpkgs.nixlore.dev> <278152.patch.bdde25986287@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 00:38:01 +0000
+Message-ID: <278152.rc1577058565@nixpkgs.nixlore.dev>
+In-Reply-To: <278152.rc1576808066@nixpkgs.nixlore.dev>
+References: <278152@nixpkgs.nixlore.dev> <278152.rc1576808066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278152#discussion_r1576808066
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278152#discussion_r1577058565
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -          psql = "${lib.optionalString (!localDB) "PGPASSFILE=${cfg.database.passwordFile}"} ${pkgs.postgresql}/bin/psql ${lib.optionalString (!localDB) "-h ${cfg.database.host} -U ${cfg.database.username} "} ${cfg.database.dbname}";
 > +          postgresBinary = if cfg.database.host == "localhost" then "psql" else "${pkgs.postgresql}/bin/psql";
 
-On unstable `services.postgresql.package` has a default (`pkgs.postgresql`), so we should be able to use this option even if postgresql is unused. One distinction less to be made here.
+my case is `services.postgresql.package` is customized to `postgresql_14_jit` which isn't the default, but before this patch `pkgs.postgresql` would duplicate `14_jit` and make my system closure bigger,
 
-Also, this would now add pkgs.postgresql & services.postgresql.package to the closure and that's not necessarily the same.
+with this diff 14_jit's psql is used for roundcube's stuff which makes it happy since there's no extra postgres closure emanating from roundcube. maybe it's also better for protocol compat.
 
-So I'd suggest to just use `psql` and add it to the path (as you've already done it).
+what difference (or lack thereof) are you proposing? this is noticeable enough for me as i found this while pushing a new system closure and wondering why there's so much postgres (so it's not a micro-opt)

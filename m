@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: 3.8.4 -> 3.8.5
-Date: Wed, 24 Apr 2024 21:03:15 +0000
-Message-ID: <306637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: 3.8.4 -> 3.8.5
+Date: Wed, 24 Apr 2024 21:03:16 +0000
+Message-ID: <306637.patch.307ef900a9c9@nixpkgs.nixlore.dev>
+In-Reply-To: <306637@nixpkgs.nixlore.dev>
+References: <306637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306637/commits/307ef900a9c93d5df01e90b6105246c761046768
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,59 @@ Content-Transfer-Encoding: 8bit
 While at it added a trivial updater.
 
 Changes: https://gitlab.com/gnutls/gnutls/-/blob/3.8.5/NEWS
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gnutls/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306637
-base-commit: 9f7e6bb0719be83a19fa7265ddd20d5601e012d1
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index 728d4a82b23c..13bdb921ef71 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -44,6 +44,8 @@
+ , rsyslog
+ , openconnect
+ , samba
++
++, gitUpdater
+ }:
+ 
+ let
+@@ -58,11 +60,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnutls";
+-  version = "3.8.4";
++  version = "3.8.5";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
+-    hash = "sha256-K+pOFUeU8/ABgPoqXFH+iwBax6Mc1YvUTN+n8268Ops=";
++    hash = "sha256-ZiaaLP4OHC2r7Ie9u9irZW85bt2aQN0AaXjgA8+lK/w=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ]
+@@ -97,12 +99,6 @@ stdenv.mkDerivation rec {
+     sed 's:/usr/lib64/pkcs11/ /usr/lib/pkcs11/ /usr/lib/x86_64-linux-gnu/pkcs11/:`pkg-config --variable=p11_module_path p11-kit-1`:' -i tests/p11-kit-trust.sh
+   '' + lib.optionalString stdenv.hostPlatform.isMusl '' # See https://gitlab.com/gnutls/gnutls/-/issues/945
+     sed '2iecho "certtool tests skipped in musl build"\nexit 0' -i tests/cert-tests/certtool.sh
+-  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
+-    # Adapted from https://gitlab.com/gnutls/gnutls/-/commit/d214cd4570fb1559a20e941bb7ceac7df52e96d3
+-    # Can be removed with 3.8.5+.
+-    sed -i lib/nettle/backport/rsa-sign-tr.c -e \
+-      '/^#include <nettle\/rsa\.h>/i\
+-    #define nettle_rsa_compute_root_tr _gnutls_nettle_backport_rsa_compute_root_tr'
+   '';
+ 
+   preConfigure = "patchShebangs .";
+@@ -153,6 +149,11 @@ stdenv.mkDerivation rec {
+       --replace "-lunistring" ""
+   '';
+ 
++
++  passthru.updateScript = gitUpdater {
++    url = "https://gitlab.com/gnutls/gnutls.git";
++  };
++
+   passthru.tests = {
+     inherit ngtcp2-gnutls curlWithGnuTls ffmpeg emacs qemu knot-resolver samba openconnect;
+     inherit (ocamlPackages) ocamlnet;

@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "LilleAila" <LilleAila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc98.ghc-lib: fix the eval
-Date: Wed, 24 Apr 2024 13:16:38 +0000
-Message-ID: <306098.merged.1713964598@nixpkgs.nixlore.dev>
-In-Reply-To: <306098@nixpkgs.nixlore.dev>
-References: <306098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vesktop: add --enable-wayland-ime flag to NIXOS_OZONE_WL
+Date: Wed, 24 Apr 2024 13:20:14 +0000
+Message-ID: <306310.rc1577874195@nixpkgs.nixlore.dev>
+In-Reply-To: <306310.rc1576516668@nixpkgs.nixlore.dev>
+References: <306310@nixpkgs.nixlore.dev> <306310.rc1576516668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306098
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306310#discussion_r1577874195
+X-GitHub-Login: LilleAila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 4f6ebb60e63f3ccd1024eb2f31e653d2fe03fa66.
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -128,6 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        makeWrapper ${electron}/bin/electron $out/bin/vesktop \
+>          --add-flags $out/opt/Vesktop/resources/app.asar \
+>          ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
+> +        ${lib.optionalString withWaylandIME "--add-flags \"--enable-wayland-ime\""} \
+>          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+
+I moved that flag to `NIXOS_OZONE_WL` and removed the option I created.

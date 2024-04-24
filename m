@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] private-gpt: init at 0.5.0
-Date: Wed, 24 Apr 2024 13:07:27 +0000
-Message-ID: <305586.rc1577854214@nixpkgs.nixlore.dev>
-In-Reply-To: <305586.patch.0a3301fd910c@nixpkgs.nixlore.dev>
-References: <305586@nixpkgs.nixlore.dev> <305586.patch.0a3301fd910c@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 13:07:52 +0000
+Message-ID: <305586.rc1577854801@nixpkgs.nixlore.dev>
+In-Reply-To: <305586.rc1577854214@nixpkgs.nixlore.dev>
+References: <305586@nixpkgs.nixlore.dev> <305586.rc1577854214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586#discussion_r1577854214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586#discussion_r1577854801
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.optional-dependencies = with python3.pkgs; {
 
-```suggestion
-  passthru.optional-dependencies = with python.pkgs; {
-```
+Ideally, you wouldn't pull this through `python.pkgs` to allow for overrides.

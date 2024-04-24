@@ -1,55 +1,52 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_movim:_0.23.0.20240328_=E2=86=92_0.24?=
-Date: Wed, 24 Apr 2024 05:30:17 +0000
-Message-ID: <306454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_movim:_0.23.0.20240328_=E2=86=92_0.24?=
+Date: Wed, 24 Apr 2024 05:30:18 +0000
+Message-ID: <306454.patch.50934e28cd5a@nixpkgs.nixlore.dev>
+In-Reply-To: <306454@nixpkgs.nixlore.dev>
+References: <306454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306454/commits/50934e28cd5ab498419ddaa2bab703a7ce6f48f0
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this does *not* fix the `bcrypt` issue with Nixpkgs’s PHP being ahead of what Movim’s maintainers are using currently
+Note: this does *not* fix the `bcrypt` issue with Nixpkgs’s PHP being
+ahead of what Movim’s maintainers are using currently
 
 https://github.com/movim/movim/issues/1311
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/movim/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306454
-base-commit: 402425418271a56fc0f8d474507de6d2e2607f62
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index 6380baf3d46f..1c0d5863dfa1 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -39,13 +39,13 @@ let
+ in
+ php.buildComposerProject (finalAttrs: {
+   pname = "movim";
+-  version = "0.23.0.20240328";
++  version = "0.24";
+ 
+   src = fetchFromGitHub {
+     owner = "movim";
+     repo = "movim";
+-    rev = "c3a43cd7e3a1a3a6efd595470e6a85b2ec578cba";
+-    hash = "sha256-x0C4w3SRP3NMOhGSZOQALk6PNWUre4MvFW5cESr8Wvk=";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-t63POjywZLk5ulppuCedFhhEhOsnB90vy3k/HhM3MGc=";
+   };
+ 
+   php = php.buildEnv ({
+@@ -69,7 +69,7 @@ php.buildComposerProject (finalAttrs: {
+   # pinned commonmark
+   composerStrictValidation = false;
+ 
+-  vendorHash = "sha256-RFIi1I+gcagRgkDpgQeR1oGJeBGA7z9q3DCfW+ZDr2Y=";
++  vendorHash = "sha256-SinS5ocf4kLMBR2HF3tcdmEomw9ICUqTg2IXPJFoujU=";
+ 
+   postPatch = ''
+     # Our modules are already wrapped, removes missing *.so warnings;

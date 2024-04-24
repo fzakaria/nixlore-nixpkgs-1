@@ -1,44 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.99 -> 9.2.100
-Date: Wed, 24 Apr 2024 15:18:22 +0000
-Message-ID: <306561.c2075197903@nixpkgs.nixlore.dev>
-In-Reply-To: <306561@nixpkgs.nixlore.dev>
-References: <306561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.34 -> 1.35
+Date: Wed, 24 Apr 2024 15:19:20 +0000
+Message-ID: <306557.r2020184427@nixpkgs.nixlore.dev>
+In-Reply-To: <306557@nixpkgs.nixlore.dev>
+References: <306557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306561#issuecomment-2075197903
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306557#pullrequestreview-2020184427
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  26 packages built:
+LGTM.
 
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

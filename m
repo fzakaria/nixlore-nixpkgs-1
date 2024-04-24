@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] losslesscut-bin.x86_64-appimage: fix overriding
-Date: Wed, 24 Apr 2024 19:57:13 +0000
-Message-ID: <291190.c2075734772@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 23:25:50 +0000
+Message-ID: <291190.c2076023399@nixpkgs.nixlore.dev>
 In-Reply-To: <291190@nixpkgs.nixlore.dev>
 References: <291190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291190#issuecomment-2075734772
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291190#issuecomment-2076023399
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this still needed since #271071 was merged?
+> is this still needed since #271071 was merged?
+
+I'll change this PR to remove the overriding, then.

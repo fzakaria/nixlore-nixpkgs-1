@@ -1,17 +1,27 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcmanfm-qt: no window class name provided to `hyprland` window manager
-Date: Wed, 24 Apr 2024 19:25:59 +0000
-Message-ID: <306366.c2075679708@nixpkgs.nixlore.dev>
-In-Reply-To: <306366@nixpkgs.nixlore.dev>
-References: <306366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cert-viewer: install manual page
+Date: Wed, 24 Apr 2024 19:29:42 +0000
+Message-ID: <306249.rc1578411465@nixpkgs.nixlore.dev>
+In-Reply-To: <306249.rc1578324870@nixpkgs.nixlore.dev>
+References: <306249@nixpkgs.nixlore.dev> <306249.rc1578324870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306366#issuecomment-2075679708
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306249#discussion_r1578411465
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The consensus seems to be, that this is only the case in Nixos and that other distributions are not affected.
+> diff --git a/pkgs/by-name/ce/cert-viewer/package.nix b/pkgs/by-name/ce/cert-viewer/package.nix
+> @@ -16,6 +17,15 @@ buildGoModule rec {
+> [...]
+>    vendorHash = "sha256-jNT04bYH5L/Zcfvel673zr2UJLayCO443tvBGZjrBZk=";
+>  
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +  ];
+> +
+> +  postInstall = ''
+> +    $out/bin/cert-viewer --help-man > cert-viewer.1
 
-@fufexan @wozeparrot Do you have an idea how Nixos packaging could lead to the app id being suppressed?
+PR: https://github.com/NixOS/nixpkgs/pull/306620

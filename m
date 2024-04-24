@@ -1,15 +1,19 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmltoman: init at 0.6
-Date: Wed, 24 Apr 2024 08:10:46 +0000
-Message-ID: <305096.c2074343615@nixpkgs.nixlore.dev>
-In-Reply-To: <305096@nixpkgs.nixlore.dev>
-References: <305096@nixpkgs.nixlore.dev>
+Subject: Re: Package request: siyuan
+Date: Wed, 24 Apr 2024 08:22:05 +0000
+Message-ID: <305131.c2074372308@nixpkgs.nixlore.dev>
+In-Reply-To: <305131@nixpkgs.nixlore.dev>
+References: <305131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305096#issuecomment-2074343615
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305131#issuecomment-2074372308
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff any help here?
+Looked at the project, looks like it uses `pnpm` for lockfiles, which is unfortunate, as nixpkgs doesn't really support that officially. It also uses custom electron builder configs for different systems, which would complicate it a bit more. (Though, not many other source-built electron apps support anything other than linux)
+
+We could put a generated `package-lock.json` in-tree, but NPM lockfiles take up too much space IMO.
+
+I'll make an attempt at getting this to work, though.

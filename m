@@ -1,15 +1,19 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.8.5 -> 1.8.9
-Date: Wed, 24 Apr 2024 08:17:01 +0000
-Message-ID: <306463.c2074356298@nixpkgs.nixlore.dev>
-In-Reply-To: <306463@nixpkgs.nixlore.dev>
-References: <306463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcaselector: 2.3 -> 2.4
+Date: Wed, 24 Apr 2024 08:17:20 +0000
+Message-ID: <306429.c2074356910@nixpkgs.nixlore.dev>
+In-Reply-To: <306429@nixpkgs.nixlore.dev>
+References: <306429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306463#issuecomment-2074356298
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306429#issuecomment-2074356910
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I agree to merge, will try to resolve failing build of lunatask after rebuild
+Result of `nixpkgs-review pr 306429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mcaselector

@@ -1,20 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.8.5 -> 1.8.9
-Date: Wed, 24 Apr 2024 07:54:21 +0000
-Message-ID: <306463.c2074310919@nixpkgs.nixlore.dev>
-In-Reply-To: <306463@nixpkgs.nixlore.dev>
-References: <306463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_movim:_0.23.0.20240328_=E2=86=92_0.24?=
+Date: Wed, 24 Apr 2024 08:08:19 +0000
+Message-ID: <306454.r2019183929@nixpkgs.nixlore.dev>
+In-Reply-To: <306454@nixpkgs.nixlore.dev>
+References: <306454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306463#issuecomment-2074310919
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306454#pullrequestreview-2019183929
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lunatask maintainer @henkery - do you want to investigate here?
-badlion-client has no maintainer, so I'd merge this if @henkery doesn't mind.
+Approved.
 
----
-
-I'll merge this no sooner as 2024-04-25 12:00:00 UTC
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

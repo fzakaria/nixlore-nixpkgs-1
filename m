@@ -1,41 +1,27 @@
-From: "Yaya" <github@uwu.is>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-container-registry: 3.92.0 -> 3.93.0
-Date: Wed, 24 Apr 2024 19:41:56 +0000
-Message-ID: <306623.patch.d309651f6a1d@nixpkgs.nixlore.dev>
-In-Reply-To: <306623@nixpkgs.nixlore.dev>
-References: <306623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cert-viewer: use build-time version to generate manpage
+Date: Wed, 24 Apr 2024 19:45:09 +0000
+Message-ID: <306620.c2075715623@nixpkgs.nixlore.dev>
+In-Reply-To: <306620@nixpkgs.nixlore.dev>
+References: <306620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306623/commits/d309651f6a1d95f540e7f4c3f8b69d059832fcc8
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306620#issuecomment-2075715623
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/container-registry/-/blob/v3.93.0-gitlab/CHANGELOG.md
----
- .../gitlab/gitlab-container-registry/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Fixes cross-compile
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index c7f241aa0f42..c92cc3e0ddeb 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gitlab-container-registry";
--  version = "3.92.0";
-+  version = "3.93.0";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-NHpqfqv3RCbWZilhXLGnQTN+ytzifAix6mcLk5Bw124=";
-+    hash = "sha256-4jsnfkHXs9FSnyQ6JP/zmW51x8fHyQ0n+B8EPOoTSAA=";
-   };
- 
-   vendorHash = "sha256-KZWdM8Q8ipsgm7OoLyOuHo+4Vg2Nve+yZtTSUDgjOW4=";
+How did you test? I'm still getting failures:
+
+```
+$ gh pr checkout 306620
+$ nix-build -A pkgsCross.armv7l-hf-multiplatform.cert-viewer
+[...]
+Building subPackage .
+fork/exec /build/go-build1820111614/b001/exe/cert-viewer: exec format error
+```
+
+(And I verified that this cross-compilation worked on the commit before https://github.com/nixos/nixpkgs/pull/306249.)

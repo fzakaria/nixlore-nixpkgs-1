@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.coffea: 2024.2.2 -> 2024.4.1
-Date: Tue, 23 Apr 2024 21:19:19 +0000
-Message-ID: <303043.merged.1713907159@nixpkgs.nixlore.dev>
-In-Reply-To: <303043@nixpkgs.nixlore.dev>
-References: <303043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diffoscope: fix pypdf support, add r2pipe
+Date: Wed, 24 Apr 2024 13:22:01 +0000
+Message-ID: <302569.merged.1713964921@nixpkgs.nixlore.dev>
+In-Reply-To: <302569@nixpkgs.nixlore.dev>
+References: <302569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8db8bd9656ee3d373ce9445063c25c47f442118.
+Merged into master as 43129fa7763313ada48a0a12fd951f3f49a03d3e.

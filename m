@@ -1,31 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] junest: init at 7.4.8
-Date: Wed, 24 Apr 2024 09:41:32 +0000
-Message-ID: <305418.rc1577603133@nixpkgs.nixlore.dev>
-In-Reply-To: <305418@nixpkgs.nixlore.dev>
-References: <305418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [23.11] vencord: 1.6.4 -> 1.7.8
+Date: Wed, 24 Apr 2024 09:59:46 +0000
+Message-ID: <305542.c2074573333@nixpkgs.nixlore.dev>
+In-Reply-To: <305542@nixpkgs.nixlore.dev>
+References: <305542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305418#discussion_r1577603133
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305542#issuecomment-2074573333
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/junest/default.nix b/pkgs/os-specific/linux/junest/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  version = "7.4.8";
-> +  pname = "junest";
-> +  src = fetchFromGitHub {
-> +    owner = "fsquillace";
-> +    repo = "junest";
-> +    rev = "refs/tags/${version}";
-> +    sha256 = "sha256-9yrQ721fHUxXEZ0mh27SB8yoUH67ltOktUq3kr4qrBc=";
+Result of `nixpkgs-review pr 305542` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    hash = "sha256-9yrQ721fHUxXEZ0mh27SB8yoUH67ltOktUq3kr4qrBc=";
-```
+  4 packages built:
 
-https://nixos.org/manual/nixpkgs/unstable/#fetchfromgithub
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord

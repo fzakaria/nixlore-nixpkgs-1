@@ -1,34 +1,17 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs/top-level/config.nix: Refer to test
-Date: Wed, 24 Apr 2024 10:52:02 +0000
-Message-ID: <306498.patch.8f805a0660d0@nixpkgs.nixlore.dev>
-In-Reply-To: <306498@nixpkgs.nixlore.dev>
-References: <306498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.23.1 -> 0.23.2
+Date: Wed, 24 Apr 2024 10:55:44 +0000
+Message-ID: <306485.r2019543031@nixpkgs.nixlore.dev>
+In-Reply-To: <306485@nixpkgs.nixlore.dev>
+References: <306485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306498/commits/8f805a0660d0dca6c9b5bfc12bc2a85a14c0fa6f
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306485#pullrequestreview-2019543031
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/config.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 5c538abcf5ce..67a9a60dbaea 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -1,5 +1,11 @@
- # This file defines the structure of the `config` nixpkgs option.
- 
-+# This file is tested in `pkgs/test/config.nix`.
-+# Run tests with:
-+#
-+#     nix-build -A tests.config
-+#
-+
- { config, lib, ... }:
- 
- let
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

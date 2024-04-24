@@ -1,10 +1,10 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libcups2
-Date: Wed, 24 Apr 2024 15:26:52 +0000
-Message-ID: <306564@nixpkgs.nixlore.dev>
+Subject: Package request: libcups3
+Date: Wed, 24 Apr 2024 15:27:37 +0000
+Message-ID: <306565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306565
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,10 @@ OpenPrinting CUPS Library Sources
 
 **Metadata**
 
-* homepage URL: https://openprinting.github.io/cups/index.html
+* homepage URL: https://openprinting.github.io/cups/cups3.html
 * source URL: https://github.com/OpenPrinting/libcups
 * license: apache2
-* platforms: unix, linux
+* platforms: unix, linux, darwin
 
 ---
 
@@ -29,4 +29,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/306564
+GitHub: https://github.com/NixOS/nixpkgs/issues/306565

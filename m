@@ -1,52 +1,64 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/forgejo: Cleanup environment
-Date: Wed, 24 Apr 2024 05:48:54 +0000
-Message-ID: <306457.patch.9280d9d1bc56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/forgejo: Cleanup SSH settings
+Date: Wed, 24 Apr 2024 05:48:55 +0000
+Message-ID: <306457.patch.87c67e62f22b@nixpkgs.nixlore.dev>
 In-Reply-To: <306457@nixpkgs.nixlore.dev>
 References: <306457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457/commits/9280d9d1bc56fd4767251133dd50c0d17d662a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457/commits/87c67e62f22b33ffcc85f6f561f9576f2d64a3e5
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://codeberg.org/forgejo/forgejo/issues/497 has been resolved,
-these can now be `FORGEJO_` prefixed instead of `GITEA_`.
+Adds the necessary capabilities to bind to the port if SSH_PORT is lower
+than 1024, and also resolves issue #306205 by fixing the mentioned check
+as well as documenting the mentioned option.
 ---
- nixos/modules/services/misc/forgejo.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ nixos/modules/services/misc/forgejo.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-index 9a102918f35e..a0e0827d38b2 100644
+index a0e0827d38b2..5f5eb5bec986 100644
 --- a/nixos/modules/services/misc/forgejo.nix
 +++ b/nixos/modules/services/misc/forgejo.nix
-@@ -660,11 +660,9 @@ in
-       environment = {
-         USER = cfg.user;
-         HOME = cfg.stateDir;
--        # `GITEA_` prefix until https://codeberg.org/forgejo/forgejo/issues/497
--        # is resolved.
--        GITEA_WORK_DIR = cfg.stateDir;
--        GITEA_CUSTOM = cfg.customDir;
--      } // lib.listToAttrs (map (e: lib.nameValuePair e.env "%d/${e.env}") secrets);
-+        FORGEJO_WORK_DIR = cfg.stateDir;
-+        FORGEJO_CUSTOM = cfg.customDir;
-+      };
-     };
+@@ -325,6 +325,18 @@ in
+                 description = "Disable external SSH feature.";
+               };
  
-     services.openssh.settings.AcceptEnv = mkIf (!cfg.settings.START_SSH_SERVER or false) "GIT_PROTOCOL";
-@@ -690,10 +688,8 @@ in
-       environment = {
-         USER = cfg.user;
-         HOME = cfg.stateDir;
--        # `GITEA_` prefix until https://codeberg.org/forgejo/forgejo/issues/497
--        # is resolved.
--        GITEA_WORK_DIR = cfg.stateDir;
--        GITEA_CUSTOM = cfg.customDir;
-+        FORGEJO_WORK_DIR = cfg.stateDir;
-+        FORGEJO_CUSTOM = cfg.customDir;
++              START_SSH_SERVER = (mkEnableOption "START_SSH_SERVER" //{
++                description = ''
++                  When enabled, use Forgejo's built-in SSH server instead of the
++                  hosts' existing SSH server ({option}`services.openssh.enable`).
++                  ::: {.note}
++                  This likely requires manually changing the value of either
++                  {option}`services.openssh.ports` or
++                  {option}`services.forgejo.settings.server.SSH_LISTEN_PORT` so they don't collide.
++                  :::
++                '';
++              });
++
+               SSH_PORT = mkOption {
+                 type = types.port;
+                 default = 22;
+@@ -655,6 +667,10 @@ in
+         SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @setuid" "setrlimit" ];
+         # cfg.secrets
+         LoadCredential = map (e: "${e.env}:${e.path}") secrets;
++      } // lib.optionalAttrs (cfg.settings.server.SSH_PORT < 1024) {
++        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
++        PrivateUsers = false;
        };
  
-       serviceConfig = {
+       environment = {
+@@ -665,7 +681,7 @@ in
+       };
+     };
+ 
+-    services.openssh.settings.AcceptEnv = mkIf (!cfg.settings.START_SSH_SERVER or false) "GIT_PROTOCOL";
++    services.openssh.settings.AcceptEnv = mkIf (!cfg.settings.server.START_SSH_SERVER or false) "GIT_PROTOCOL";
+ 
+     users.users = mkIf (cfg.user == "forgejo") {
+       forgejo = {

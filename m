@@ -1,21 +1,15 @@
-From: "kuroko143" <kuroko143@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriden default shortcuts may stop working after relogin
-Date: Wed, 24 Apr 2024 02:38:47 +0000
-Message-ID: <305119.c2073892798@nixpkgs.nixlore.dev>
-In-Reply-To: <305119@nixpkgs.nixlore.dev>
-References: <305119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmltoman: init at 0.6
+Date: Wed, 24 Apr 2024 08:10:46 +0000
+Message-ID: <305096.c2074343615@nixpkgs.nixlore.dev>
+In-Reply-To: <305096@nixpkgs.nixlore.dev>
+References: <305096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305119#issuecomment-2073892798
-X-GitHub-Login: kuroko143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305096#issuecomment-2074343615
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So i tried this for the past 2 days.
-
-Print
-Meta+Print
-Meta+Period
-
-They reset after a reboot. So KDE should look into this? Unless it's a NixOS bug.
+@fabaff any help here?

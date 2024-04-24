@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "GitHub is still computing whether this PR can be merged" timeout cause CI-failure
-Date: Wed, 24 Apr 2024 18:41:05 +0000
-Message-ID: <306609.closed.1713984065@nixpkgs.nixlore.dev>
-In-Reply-To: <306609@nixpkgs.nixlore.dev>
-References: <306609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_{10..17}: remove
+Date: Wed, 24 Apr 2024 18:41:25 +0000
+Message-ID: <306575.c2075596369@nixpkgs.nixlore.dev>
+In-Reply-To: <306575@nixpkgs.nixlore.dev>
+References: <306575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306609
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306575#issuecomment-2075596369
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Oh crap how embarrassing, sorry for the noise!

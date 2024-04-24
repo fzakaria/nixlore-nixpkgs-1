@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.reptor: 0.18 -> 0.19
-Date: Wed, 24 Apr 2024 18:00:53 +0000
-Message-ID: <306601.patch.3b1c5562f4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <306601@nixpkgs.nixlore.dev>
-References: <306601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenki: 1.7.0 -> 1.8.0
+Date: Wed, 24 Apr 2024 18:02:22 +0000
+Message-ID: <306599.r2020584872@nixpkgs.nixlore.dev>
+In-Reply-To: <306599@nixpkgs.nixlore.dev>
+References: <306599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306601/commits/3b1c5562f4d1336cf408234c06e881570f02b3c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306599#pullrequestreview-2020584872
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reptor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/reptor/default.nix b/pkgs/development/python-modules/reptor/default.nix
-index 3c52cc3f49aa..a9051dc3eb5f 100644
---- a/pkgs/development/python-modules/reptor/default.nix
-+++ b/pkgs/development/python-modules/reptor/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "reptor";
--  version = "0.18";
-+  version = "0.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "Syslifters";
-     repo = "reptor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-sojU2Asop0b/b/gfKXoRseuT1zHEO00JNrRWhMYh0Vo=";
-+    hash = "sha256-7ZmMG1Fil8/JAks50baT/p1H7wHjap58+i81/DFlSAk=";
-   };
- 
-   pythonRelaxDeps = true;
+Binary works.
+
+Reviewed-by: virchau13 <virchau13@users.noreply.github.com>

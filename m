@@ -1,19 +1,15 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashprog: 1.0.1 -> 1.1
-Date: Wed, 24 Apr 2024 10:41:54 +0000
-Message-ID: <306490.r2019517934@nixpkgs.nixlore.dev>
-In-Reply-To: <306490@nixpkgs.nixlore.dev>
-References: <306490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: unstable-2024-04-16 -> unstable-2024-04-23
+Date: Wed, 24 Apr 2024 10:46:05 +0000
+Message-ID: <306376.c2074657952@nixpkgs.nixlore.dev>
+In-Reply-To: <306376@nixpkgs.nixlore.dev>
+References: <306376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306490#pullrequestreview-2019517934
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306376#issuecomment-2074657952
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: funkeleinhorn <funkeleinhorn@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

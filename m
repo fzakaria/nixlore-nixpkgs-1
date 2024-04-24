@@ -1,170 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tailscale-derper: init
-Date: Wed, 24 Apr 2024 13:36:18 +0000
-Message-ID: <306533.patch.d82d6897163d@nixpkgs.nixlore.dev>
-In-Reply-To: <306533@nixpkgs.nixlore.dev>
-References: <306533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-fluent: init at 0.4.0-unstable-2024-03-30
+Date: Wed, 24 Apr 2024 13:40:52 +0000
+Message-ID: <306534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306533/commits/d82d6897163dd1169eea907edb738aae6e30df42
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306534
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../services/networking/tailscale-derper.nix  | 132 ++++++++++++++++++
- 2 files changed, 133 insertions(+)
- create mode 100644 nixos/modules/services/networking/tailscale-derper.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index fe67d39e70f9..afb4d25de080 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1230,6 +1230,7 @@
-   ./services/networking/syncthing.nix
-   ./services/networking/tailscale.nix
-   ./services/networking/tailscale-auth.nix
-+  ./services/networking/tailscale-derper.nix
-   ./services/networking/tayga.nix
-   ./services/networking/tcpcrypt.nix
-   ./services/networking/teamspeak3.nix
-diff --git a/nixos/modules/services/networking/tailscale-derper.nix b/nixos/modules/services/networking/tailscale-derper.nix
-new file mode 100644
-index 000000000000..9549cc5c6640
---- /dev/null
-+++ b/nixos/modules/services/networking/tailscale-derper.nix
-@@ -0,0 +1,132 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.tailscale.derper;
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+
-+  options = {
-+    services.tailscale.derper = {
-+      enable = lib.mkEnableOption "Tailscale Derper. See upstream doc <https://tailscale.com/kb/1118/custom-derp-servers> how to configure it on clients";
-+
-+      domain = lib.mkOption {
-+        type = lib.types.str;
-+        description = "Domain name under which the derper server is reachable.";
-+      };
-+
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether to open the firewall for the specified port.
-+          Derper requires the used ports to be opened, otherwise it doesn't work as expected.
-+        '';
-+      };
-+
-+      package = lib.mkPackageOption pkgs [
-+        "tailscale"
-+        "derper"
-+      ] { };
-+
-+      stunPort = lib.mkOption {
-+        type = lib.types.port;
-+        default = 3478;
-+        description = ''
-+          STUN port to listen on.
-+          See online docs <https://tailscale.com/kb/1118/custom-derp-servers#prerequisites> on how to configure a different external port.
-+        '';
-+      };
-+
-+      port = lib.mkOption {
-+        type = lib.types.port;
-+        default = 8010;
-+        description = "The port the derper process will listen on. This is not the port tailscale will connect to.";
-+      };
-+
-+      verifyClients = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Whether to verify clients against a locally running tailscale daemon if they are allowed to connect to this node or not.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      # port 80 and 443 are opened by nginx already
-+      allowedUDPPorts = [ cfg.stunPort ];
-+    };
-+
-+    services = {
-+      nginx = {
-+        enable = true;
-+        upstreams.tailscale-derper = {
-+          servers."127.0.0.1:${toString cfg.port}" = { };
-+          extraConfig = ''
-+            keepalive 64;
-+          '';
-+        };
-+        virtualHosts."${cfg.domain}" = {
-+          addSSL = true; # this cannot be forceSSL as derper sends some information over port 80, too.
-+          locations."/" = {
-+            proxyPass = "http://tailscale-derper";
-+            proxyWebsockets = true;
-+            extraConfig = ''
-+              keepalive_timeout 0;
-+              proxy_buffering off;
-+            '';
-+          };
-+        };
-+      };
-+
-+      tailscale.enable = lib.mkIf cfg.verifyClients true;
-+    };
-+
-+    systemd.services.tailscale-derper = {
-+      serviceConfig = {
-+        ExecStart =
-+          "${lib.getExe' cfg.package "derper"} -a :${toString cfg.port} -c /var/lib/derper/derper.key -hostname=${cfg.domain} -stun-port ${toString cfg.stunPort}"
-+          + lib.optionalString cfg.verifyClients " -verify-clients";
-+        DynamicUser = true;
-+        Restart = "always";
-+        RestartSec = "5sec"; # don't crash loop immediately
-+        StateDirectory = "derper";
-+        Type = "simple";
-+
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = null;
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        MemoryDenyWriteExecute = true;
-+        PrivateDevices = true;
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service" ];
-+      };
-+      wantedBy = [ "multi-user.target" ];
-+    };
-+  };
-+}
+`fcitx5-fluent` is a fluent-design fcitx5 theme with blur effect and shadow. Homepage: https://github.com/Reverier-Xu/Fluent-fcitx5.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306534
+base-commit: 3dfa668ee500ed3abae674e72d42f62bc6664167

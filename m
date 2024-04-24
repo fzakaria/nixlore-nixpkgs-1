@@ -1,39 +1,29 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "virchau13" <virchau13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20240420-1 -> 20240424
-Date: Wed, 24 Apr 2024 18:24:00 +0000
-Message-ID: <306606.patch.fb5617f6ba7f@nixpkgs.nixlore.dev>
-In-Reply-To: <306606@nixpkgs.nixlore.dev>
-References: <306606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resticprofile: init at 0.27.0
+Date: Wed, 24 Apr 2024 18:25:58 +0000
+Message-ID: <306589.rc1578337297@nixpkgs.nixlore.dev>
+In-Reply-To: <306589.patch.9507e176ae0a@nixpkgs.nixlore.dev>
+References: <306589@nixpkgs.nixlore.dev> <306589.patch.9507e176ae0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306606/commits/fb5617f6ba7faf19e988c89d92da1c257c93cf81
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306589#discussion_r1578337297
+X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20240420-1...20240424
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/resticprofile/package.nix b/pkgs/by-name/re/resticprofile/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  preCheck = ''
+> +    rm battery_test.go # fetches battery data
+> +    rm update_test.go # uses network
+> +    rm config/path_test.go # gets confused by build env
+> +    rm lock/lock_test.go # needs ping
+> +    rm preventsleep/caffeinate_test.go # communicates with dbus
+> +    rm priority/ioprio_test.go # IDK
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 9f4c5a98c449..47b1e9ccad95 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20240420-1";
-+  version = "20240424";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-FRsJeLOm29nlouTMPv5mdnDYWD28ydWQxsakvLxJ4Lg=";
-+    hash = "sha256-kmVim3Kt6Uc/BW2dbBtceYKMf+Gvibpe+nHPs3+iZxo=";
-   };
- 
-   postPatch = ''
+```suggestion
+    rm priority/ioprio_test.go # tries to set nice(2) IO priority
+```

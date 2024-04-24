@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.31.0 -> 0.33.0
-Date: Wed, 24 Apr 2024 19:46:12 +0000
-Message-ID: <299982.c2075717921@nixpkgs.nixlore.dev>
-In-Reply-To: <299982@nixpkgs.nixlore.dev>
-References: <299982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
+Date: Wed, 24 Apr 2024 20:29:23 +0000
+Message-ID: <299580.c2075788137@nixpkgs.nixlore.dev>
+In-Reply-To: <299580@nixpkgs.nixlore.dev>
+References: <299580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299982#issuecomment-2075717921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#issuecomment-2075788137
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299982` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Not major, but a https://github.com/curl/curl/pull/13219 https://github.com/newsboat/newsboat/issues/2728
 
-  1 package built:
-
-- rye
+Looks easy enough to cherry-pick a fix patch: https://github.com/NixOS/nixpkgs/pull/306633 @jpotier Can you test if that fixes `newsboat` for you?

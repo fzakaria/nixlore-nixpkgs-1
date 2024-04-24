@@ -1,26 +1,29 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/forgejo: Small cleanups and service capability changes
-Date: Wed, 24 Apr 2024 16:17:16 +0000
-Message-ID: <306457.rc1578179219@nixpkgs.nixlore.dev>
-In-Reply-To: <306457.rc1578103576@nixpkgs.nixlore.dev>
-References: <306457@nixpkgs.nixlore.dev> <306457.rc1578103576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.stone: 3.3.1 -> 3.3.3
+Date: Wed, 24 Apr 2024 16:24:15 +0000
+Message-ID: <306314.r2020373101@nixpkgs.nixlore.dev>
+In-Reply-To: <306314@nixpkgs.nixlore.dev>
+References: <306314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457#discussion_r1578179219
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306314#pullrequestreview-2020373101
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-> @@ -322,6 +322,12 @@ in
->                  description = "Disable external SSH feature.";
->                };
->  
-> +              START_SSH_SERVER = mkOption {
-> +                type = types.bool;
-> +                default = false;
-> +                description = "When enabled, use the built-in SSH server.";
-> +              };
+Approved.
 
-My rationale behind adding the option to the documentation is that it's utilized inside the module itself. Since it's part of that, I feel that it's a good idea to also have it in the documentation, in case someone doesn't look at the upstream's configuration documentation. While that's not something you should do, it's bound to happen, and so I feel that the module should have documentation for at least every option that it uses internally.
+Failure is unrelated. Thanks.
+
+```
+https://github.com/NixOS/nixpkgs/pull/306314
+
+2 packages failed to build:
+baserow baserow.dist
+
+15 packages built:
+authentik git-annex-remote-dbx git-annex-remote-dbx.dist maestral maestral-gui maestral-gui.dist maestral.dist python311Packages.django-storages python311Packages.django-storages.dist python311Packages.dropbox python311Packages.dropbox.dist python311Packages.dropbox.doc python311Packages.stone python311Packages.stone.dist tandoor-recipes
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

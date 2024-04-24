@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.paperwork-backend
-Date: Wed, 24 Apr 2024 08:08:33 +0000
-Message-ID: <305476.closed.1713946113@nixpkgs.nixlore.dev>
-In-Reply-To: <305476@nixpkgs.nixlore.dev>
-References: <305476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-activewindow: init at 1.0.1
+Date: Wed, 24 Apr 2024 09:32:43 +0000
+Message-ID: <305404.r2019379908@nixpkgs.nixlore.dev>
+In-Reply-To: <305404@nixpkgs.nixlore.dev>
+References: <305404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305476
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305404#pullrequestreview-2019379908
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

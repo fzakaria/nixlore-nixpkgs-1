@@ -1,48 +1,67 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs_22: init at 22.0.0
-Date: Wed, 24 Apr 2024 18:38:55 +0000
-Message-ID: <306612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs_22: init at 22.0.0
+Date: Wed, 24 Apr 2024 18:38:56 +0000
+Message-ID: <306612.patch.ba733f800092@nixpkgs.nixlore.dev>
+In-Reply-To: <306612@nixpkgs.nixlore.dev>
+References: <306612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306612/commits/ba733f8000925e837e30765f273fec153426403d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/nodejs/node/releases/tag/v22.0.0
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v22.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix     | 10 +++++++---
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/v22.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306612
-base-commit: ee8fd5caf0f0eb516480c2fd1a3c7bc8f14b6699
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+new file mode 100644
+index 000000000000..a72f22b6f498
+--- /dev/null
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -0,0 +1,18 @@
++{ callPackage, openssl, python3, enableNpm ? true }:
++
++let
++  buildNodejs = callPackage ./nodejs.nix {
++    inherit openssl;
++    python = python3;
++  };
++in
++buildNodejs {
++  inherit enableNpm;
++  version = "22.0.0";
++  sha256 = "sha256-IuKPv/MfaQc7gCTLQnReUQX4QEHzR1smC5fVoUEDnRo=";
++  patches = [
++    ./disable-darwin-v8-system-instrumentation-node19.patch
++    ./bypass-darwin-xcrun-node16.patch
++    ./node-npm-build-npm-package-logic.patch
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cefd845762f1..6385e2bfff8e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10161,10 +10161,14 @@ with pkgs;
+   nodejs-slim_21 = callPackage ../development/web/nodejs/v21.nix { enableNpm = false; };
+   corepack_21 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_21; });
+ 
++  nodejs_22 = callPackage ../development/web/nodejs/v22.nix { };
++  nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { enableNpm = false; };
++  corepack_22 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_22; });
++
+   # Update this when adding the newest nodejs major version!
+-  nodejs_latest = nodejs_21;
+-  nodejs-slim_latest = nodejs-slim_21;
+-  corepack_latest = hiPrio corepack_21;
++  nodejs_latest = nodejs_22;
++  nodejs-slim_latest = nodejs-slim_22;
++  corepack_latest = hiPrio corepack_22;
+ 
+   buildNpmPackage = callPackage ../build-support/node/build-npm-package { };
+ 

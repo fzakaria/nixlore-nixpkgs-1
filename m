@@ -1,15 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: aacgain: autoreconf: error: 'configure.ac' is required
-Date: Wed, 24 Apr 2024 04:15:27 +0000
-Message-ID: <273907.c2073992090@nixpkgs.nixlore.dev>
-In-Reply-To: <273907@nixpkgs.nixlore.dev>
-References: <273907@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rtaudio_5.2.0_=E2=86=92_6.0.1?=
+Date: Wed, 24 Apr 2024 15:15:27 +0000
+Message-ID: <274031.c2075191681@nixpkgs.nixlore.dev>
+In-Reply-To: <274031@nixpkgs.nixlore.dev>
+References: <274031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273907#issuecomment-2073992090
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274031#issuecomment-2075191681
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mt103vps , this issue was closed about half a year ago. Could you please open a new issue and provide a bit more context? I just tried building `aacgain` on `nixos-unstable`, and everything worked out fine. Also, `beets-unstable` has been updated recently and works fine here!
+Pending on https://github.com/NixOS/nixpkgs/pull/245075

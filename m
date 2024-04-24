@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fretboard: 5.4 -> 6.1
-Date: Wed, 24 Apr 2024 22:01:35 +0000
-Message-ID: <306365.merged.1713996095@nixpkgs.nixlore.dev>
-In-Reply-To: <306365@nixpkgs.nixlore.dev>
-References: <306365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.pgenlibr: fixed build
+Date: Wed, 24 Apr 2024 22:03:05 +0000
+Message-ID: <306212.r2021020941@nixpkgs.nixlore.dev>
+In-Reply-To: <306212@nixpkgs.nixlore.dev>
+References: <306212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306365
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306212#pullrequestreview-2021020941
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 6487cc28213a466a1708b2fd350ef1dd8ea3ffc5.
+Approved.
+
+Builds and works on x86_64-linux
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

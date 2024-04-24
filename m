@@ -1,27 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Wed, 24 Apr 2024 16:44:47 +0000
-Message-ID: <306447.rc1578214030@nixpkgs.nixlore.dev>
-In-Reply-To: <306447.rc1577317913@nixpkgs.nixlore.dev>
-References: <306447@nixpkgs.nixlore.dev> <306447.rc1577317913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envoy: 1.27.5 -> 1.30.1
+Date: Wed, 24 Apr 2024 16:50:42 +0000
+Message-ID: <306529.c2075411341@nixpkgs.nixlore.dev>
+In-Reply-To: <306529@nixpkgs.nixlore.dev>
+References: <306529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#discussion_r1578214030
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306529#issuecomment-2075411341
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +  '';
-> +
-> +  # Fixes https://ryantm.github.io/nixpkgs/languages-frameworks/gnome/#ssec-gnome-common-issues-double-wrapped
-> +  dontWrapGApps = true;
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +    makeWrapperArgs+=(--prefix PYTHONPATH : ${python3.pkgs.makePythonPath propagatedBuildInputs})
+> How would we feel about supporting multiple envoy versions? 🥲
 
-This fixes an issue with PyGobject not initializing properly.
+I personally have nothing against that, except that the full 1.27 line will be EOL soon.
+
+Maybe we could keep the latest version supported by consul and the actually latest version of envoy?

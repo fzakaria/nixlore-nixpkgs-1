@@ -1,19 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
-Date: Wed, 24 Apr 2024 11:11:30 +0000
-Message-ID: <271071.c2074696571@nixpkgs.nixlore.dev>
-In-Reply-To: <271071@nixpkgs.nixlore.dev>
-References: <271071@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 11:20:44 +0000
+Message-ID: <271071.rc1577720317@nixpkgs.nixlore.dev>
+In-Reply-To: <271071.patch.340d601e84ba@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev> <271071.patch.340d601e84ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#issuecomment-2074696571
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1577720317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All commits that touch the same attrpath have already been squashed. 
+> diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+> @@ -73,7 +70,6 @@ rec {
+>      });
+>  
+>    defaultFhsEnvArgs = {
+> -    name = "appimage-env";
 
-I reworded the treewide commit, adding context, sorry for missing that. 
-The `don't set name to null` commits both fix eval errors and not build errors, as such i consider them separate from the treewide and did not squash them.
-The badlion-client commit has a different author, i avoid squashing it to preserve attribution.
+```suggestion
+```

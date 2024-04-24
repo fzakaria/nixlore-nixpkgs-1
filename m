@@ -1,17 +1,15 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.104 -> 1.1.107
-Date: Wed, 24 Apr 2024 12:01:20 +0000
-Message-ID: <305320.r2019663268@nixpkgs.nixlore.dev>
-In-Reply-To: <305320@nixpkgs.nixlore.dev>
-References: <305320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-icon-theme: 2023-06-25 -> 2024-04-19
+Date: Wed, 24 Apr 2024 13:02:07 +0000
+Message-ID: <305209.merged.1713963727@nixpkgs.nixlore.dev>
+In-Reply-To: <305209@nixpkgs.nixlore.dev>
+References: <305209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305320#pullrequestreview-2019663268
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305209
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matdibu <matdibu@users.noreply.github.com>
+Merged into master as 4fac14bbffc0ddffa10d2f1feafb5ac979b93be1.

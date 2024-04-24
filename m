@@ -1,16 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Wed, 24 Apr 2024 06:11:53 +0000
-Message-ID: <306447.r2018891008@nixpkgs.nixlore.dev>
-In-Reply-To: <306447@nixpkgs.nixlore.dev>
-References: <306447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mailchecker: 6.0.3 -> 6.0.4
+Date: Wed, 24 Apr 2024 06:18:41 +0000
+Message-ID: <306448.r2018940815@nixpkgs.nixlore.dev>
+In-Reply-To: <306448@nixpkgs.nixlore.dev>
+References: <306448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#pullrequestreview-2018891008
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306448#pullrequestreview-2018940815
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution! Some feedback below.
-Also, for future reference, it's easier to review if reformatting is its own separate commit, so that formatting vs logical changes are separable.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

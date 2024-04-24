@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clapper: 0.5.2 -> 0.6.0; clean up and move to finalAttrs
-Date: Wed, 24 Apr 2024 15:46:33 +0000
-Message-ID: <306548.rc1578123725@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 15:46:52 +0000
+Message-ID: <306548.rc1578124150@nixpkgs.nixlore.dev>
 In-Reply-To: <306548.patch.df998dfb81a5@nixpkgs.nixlore.dev>
 References: <306548@nixpkgs.nixlore.dev> <306548.patch.df998dfb81a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306548#discussion_r1578123725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306548#discussion_r1578124150
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 >      libadwaita
 > -    libsoup
 > +    libsoup_3
+>      wayland
+>      wayland-protocols
+> +    vala
 
-Is this still needed? I recalled gst_all_1 directly linked to it's libsoup_3
+Should go to `nativeBuildInputs`

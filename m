@@ -1,15 +1,25 @@
-From: "wereHamster" <wereHamster@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nodePackages.pnpm: 8.15.5 -> 9.1.0
-Date: Wed, 24 Apr 2024 03:13:18 +0000
-Message-ID: <305026.c2073931417@nixpkgs.nixlore.dev>
-In-Reply-To: <305026@nixpkgs.nixlore.dev>
-References: <305026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Wed, 24 Apr 2024 06:39:24 +0000
+Message-ID: <305047.c2074181280@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305026#issuecomment-2073931417
-X-GitHub-Login: wereHamster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2074181280
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it's worth it having both v8 and v9 major versions in nixpkgs? I think it may take a while for those (broken) packages to get updated to v9.
+Result of `nixpkgs-review pr 305047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+
+  2 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist

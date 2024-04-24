@@ -1,78 +1,44 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htb-toolkit: unstable-2024-01-17 -> 0-unstable-2024-04-22
-Date: Wed, 24 Apr 2024 15:12:40 +0000
-Message-ID: <306562.patch.caf54e3774aa@nixpkgs.nixlore.dev>
-In-Reply-To: <306562@nixpkgs.nixlore.dev>
-References: <306562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.99 -> 9.2.100
+Date: Wed, 24 Apr 2024 15:18:22 +0000
+Message-ID: <306561.c2075197903@nixpkgs.nixlore.dev>
+In-Reply-To: <306561@nixpkgs.nixlore.dev>
+References: <306561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306562/commits/caf54e3774aa244aa8355cd7ae1b4b53b3679d94
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306561#issuecomment-2075197903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/htb-toolkit/package.nix | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 306561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-index b833fed50580..cedbe645f941 100644
---- a/pkgs/by-name/ht/htb-toolkit/package.nix
-+++ b/pkgs/by-name/ht/htb-toolkit/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "htb-toolkit";
--  version = "unstable-2024-01-17";
-+  version = "0-unstable-2024-04-22";
- 
-   src = fetchFromGitHub {
-     owner = "D3vil0p3r";
-     repo = "htb-toolkit";
-     # https://github.com/D3vil0p3r/htb-toolkit/issues/3
--    rev = "54e11774ea8746ea540548082d3b25c22306b4fc";
--    hash = "sha256-QYUqdqFV9Qn+VbJTnz5hx5I0XV1nrzCoCKtRS7jBLsE=";
-+    rev = "921e4b352a9dd8b3bc8ac8774e13509abd179aef";
-+    hash = "sha256-o91p/m06pm9qoYZZVh+qHulqHO2G7xVJQPpEvRsq+8Q=";
-   };
- 
--  cargoHash = "sha256-XDE6A6EIAUbuzt8Zb/ROfDAPp0ZyN0WQ4D1gWHjRVhg=";
-+  cargoHash = "sha256-vTUiagI0eTrADr6zCMI5btLRvXgZSaohldg4jYmjfyA=";
- 
-   # Patch to disable prompt change of the shell when a target machine is run. Needed due to Nix declarative nature
-   patches = [
-@@ -39,24 +39,25 @@ rustPlatform.buildRustPackage {
-   ];
- 
-   buildInputs = [
--    gnome.gnome-keyring
-     openssl
-+  ] ++ lib.optionals stdenv.isLinux [
-+    gnome.gnome-keyring
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-   ];
- 
-   postPatch = ''
-     substituteInPlace src/manage.rs \
--      --replace /usr/share/htb-toolkit/icons/ $out/share/htb-toolkit/icons/
-+      --replace-fail /usr/share/icons/htb-toolkit/ $out/share/icons/htb-toolkit/
-     substituteInPlace src/utils.rs \
--      --replace /usr/bin/bash ${bash} \
--      --replace "\"base64\"" "\"${coreutils}/bin/base64\"" \
--      --replace "\"gunzip\"" "\"${gzip}/bin/gunzip\""
-+      --replace-fail "\"base64\"" "\"${coreutils}/bin/base64\"" \
-+      --replace-fail "\"gunzip\"" "\"${gzip}/bin/gunzip\""
-     substituteInPlace src/appkey.rs \
--      --replace secret-tool ${lib.getExe libsecret}
-+      --replace-fail secret-tool ${lib.getExe libsecret}
-     substituteInPlace src/vpn.rs \
--      --replace "arg(\"openvpn\")" "arg(\"${openvpn}/bin/openvpn\")" \
--      --replace "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
-+      --replace-fail "arg(\"openvpn\")" "arg(\"${openvpn}/bin/openvpn\")" \
-+      --replace-fail "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
-   '';
- 
-   meta = with lib; {
+  26 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

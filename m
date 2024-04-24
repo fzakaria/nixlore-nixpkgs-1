@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pipe: init at 2.2
-Date: Wed, 24 Apr 2024 14:33:06 +0000
-Message-ID: <306220.merged.1713969186@nixpkgs.nixlore.dev>
-In-Reply-To: <306220@nixpkgs.nixlore.dev>
-References: <306220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree.meta.homepage: update
+Date: Wed, 24 Apr 2024 14:33:40 +0000
+Message-ID: <306467.merged.1713969220@nixpkgs.nixlore.dev>
+In-Reply-To: <306467@nixpkgs.nixlore.dev>
+References: <306467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306220
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306467
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a32063e1b60f955584b506d37069ca54d77c204.
+Merged into master as cd9c4a9bcd2d536ce5abd60b8bd14b50975b6f82.

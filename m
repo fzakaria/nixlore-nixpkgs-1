@@ -1,29 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vale-ls: init at 0.3.7-unstable-2024-03-13
-Date: Tue, 23 Apr 2024 20:30:27 +0000
-Message-ID: <304375.rc1576858460@nixpkgs.nixlore.dev>
-In-Reply-To: <304375.patch.660c517c2d7a@nixpkgs.nixlore.dev>
-References: <304375@nixpkgs.nixlore.dev> <304375.patch.660c517c2d7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot: use module system to combine settings option
+Date: Wed, 24 Apr 2024 06:03:39 +0000
+Message-ID: <304373.rc1577314744@nixpkgs.nixlore.dev>
+In-Reply-To: <304373.rc1572815408@nixpkgs.nixlore.dev>
+References: <304373@nixpkgs.nixlore.dev> <304373.rc1572815408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304375#discussion_r1576858460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304373#discussion_r1577314744
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vale-ls/package.nix b/pkgs/by-name/va/vale-ls/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +, openssl
-> +, darwin
-> +, vale
-> +}:
-> +
-> +rustPlatform.buildRustPackage {
-> +  pname = "vale-ls";
-> +  version = "unstable-2024-03-13";
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -226,7 +226,7 @@ in {
+>        };
+>  
+>        settings = mkOption {
+> -        type = types.attrs;
+> +        type = types.submodule { freeformType = types.attrs; };
 
-```suggestion
-  version = "0.3.7-unstable-2024-03-13";
+I'm no good with NixOS option typing.  [The docs](https://nixos.org/manual/nixos/unstable/#sec-option-types-basic) seem to recommend
+```nix
+type = types.attrsOf types.anything;
+````
+or I understand your suggestion as
+```nix
+type = (pkgs.formats.yaml {}).type;
 ```
+
+Either way, I don't see sense in attempting much eval-time checking here, as we have detailed checks during build time (running `knotc conf-check`).

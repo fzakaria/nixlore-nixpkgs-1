@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.quil: 0.7.1 -> 0.9.1
-Date: Wed, 24 Apr 2024 21:10:11 +0000
-Message-ID: <305883.c2075848859@nixpkgs.nixlore.dev>
-In-Reply-To: <305883@nixpkgs.nixlore.dev>
-References: <305883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.unstable: build from master, re-init at 2.22.0.pre20240321_6fd2f42c
+Date: Wed, 24 Apr 2024 21:13:31 +0000
+Message-ID: <305951.c2075855010@nixpkgs.nixlore.dev>
+In-Reply-To: <305951@nixpkgs.nixlore.dev>
+References: <305951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305883#issuecomment-2075848859
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305951#issuecomment-2075855010
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, nixos x86_64.
+Added `.git` & `.latest` now.
 
-To get this building on darwin (tested macos 12 x86_64), `quil` needs `buildInput` `libiconv` and `qcs-sdk-python` needs `libiconv`, `Security` & `SystemConfiguration`.
+> I.e., something like meta.unstableOnly
+
+Sounds good, but I don't think that this should be an ad-hoc addition here. This looks relevant for every -git variant of a package (e.g. zfs or llvm). For now, I'm inclined to just backport all attributes, including .git.

@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-by-name.yml: Increase timeout for resolving merge commit
-Date: Wed, 24 Apr 2024 18:41:03 +0000
-Message-ID: <306515.merged.1713984063@nixpkgs.nixlore.dev>
-In-Reply-To: <306515@nixpkgs.nixlore.dev>
-References: <306515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: use rpath instead of LD_LIBRARY_PATH for runtime dependencies
+Date: Wed, 24 Apr 2024 18:43:09 +0000
+Message-ID: <306364.c2075599728@nixpkgs.nixlore.dev>
+In-Reply-To: <306364@nixpkgs.nixlore.dev>
+References: <306364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306515
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306364#issuecomment-2075599728
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d9758f5486afa3abe89a2e1c2baaa4e542929b3.
+Yeah that's also fine.

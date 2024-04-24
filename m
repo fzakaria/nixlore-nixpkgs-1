@@ -1,50 +1,110 @@
-From: "nicekoishi" <nicekoishi@users.noreply.github.com>
+From: "Lucas Portela" <contato.koish@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hunspellDicts.el_GR: init at 6.3.0.4
-Date: Wed, 24 Apr 2024 15:51:55 +0000
-Message-ID: <306576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hunspellDicts: add el_GR
+Date: Wed, 24 Apr 2024 15:51:56 +0000
+Message-ID: <306576.patch.9ef962945735@nixpkgs.nixlore.dev>
+In-Reply-To: <306576@nixpkgs.nixlore.dev>
+References: <306576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306576/commits/9ef9629457355dec79ad437a7a1c4565da15488d
 X-GitHub-Login: nicekoishi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds Greek Hunspell dictionary
-Fixes #304357
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/hunspell/dictionaries.nix       | 71 ++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306576
-base-commit: cadf473b34c67f3179876e1d79e9f28ae728e935
+diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+index 3f6127502d68..c26f6d3aa715 100644
+--- a/pkgs/development/libraries/hunspell/dictionaries.nix
++++ b/pkgs/development/libraries/hunspell/dictionaries.nix
+@@ -828,14 +828,14 @@ rec {
+   th_TH = th-th;
+   th-th = mkDict {
+     pname = "hunspell-dict-th-th";
+-    version = "experimental-2024-02-27";
++    version = "experimental-2024-04-15";
+     dictFileName = "th_TH";
+     readmeFile = "README.md";
+     src = fetchFromGitHub {
+       owner = "SyafiqHadzir";
+       repo = "Hunspell-TH";
+-      rev = "62d35f9211ca1eb4c367eac2ae57193efe6e88d2";
+-      sha256 = "sha256-t4m4u+qIgJPrKz58Cu2Q+knYm/+cvrNLzQsiiSRTB1A=";
++      rev = "419eb32115b936da9c949e35b35c29b8187f6c93";
++      sha256 = "sha256-aXjof5dcEoCmep3PtvVkBhcgcd2NtqUpUEu37wsi1Uk=";
+     };
+     meta = with lib; {
+       description = "Hunspell dictionary for Central Thai (Thailand)";
+@@ -967,4 +967,69 @@ rec {
+       platforms = platforms.all;
+     };
+   };
++
++  /* ROMANIAN */
++  ro_RO = ro-ro;
++  ro-ro = mkDict rec {
++    pname = "hunspell-dict-ro-ro";
++    version = "3.3.10";
++    shortName = "ro-ro";
++    dictFileName = "ro_RO";
++    fileName = "${dictFileName}.${version}.zip";
++    shortDescription = "Romanian (Romania)";
++    readmeFile = "README";
++
++    src = fetchurl {
++      url = "https://downloads.sourceforge.net/rospell/${fileName}";
++      hash = "sha256-fxKNZOoGyeZxHDCxGMCv7vsBTY8zyS2szfRVq6LQRRk=";
++    };
++
++    nativeBuildInputs = [ unzip ];
++    unpackCmd = ''
++      unzip $src ${dictFileName}.aff ${dictFileName}.dic ${readmeFile} -d ${dictFileName}
++    '';
++
++    meta = {
++      description = "Hunspell dictionary for ${shortDescription} from rospell";
++      homepage = "https://sourceforge.net/projects/rospell/";
++      license = with lib.licenses; [ gpl2Only ];
++      maintainers = with lib.maintainers; [ Andy3153 ];
++    };
++  };
++
++  /* Turkish */
++  tr_TR = tr-tr;
++  tr-tr = mkDict rec {
++    pname = "hunspell-dict-tr-tr";
++    version = "1.1.1";
++
++    src = fetchFromGitHub {
++      owner = "tdd-ai";
++      repo = "hunspell-tr";
++      rev = "7302eca5f3652fe7ae3d3ec06c44697c97342b4e";
++      hash = "sha256-r/I5T/1e7gcp2XZ4UvnpFmWMTsNqLZSCbkqPcgC13PE=";
++    };
++
++    dictFileName = "tr_TR";
++    readmeFile = "README.md";
++
++    meta = with lib; {
++      description = "Hunspell dictionary for Turkish (Turkey) from tdd-ai";
++      homepage = "https://github.com/tdd-ai/hunspell-tr/";
++      license = licenses.mpl20;
++      maintainers = with maintainers; [ samemrecebi ];
++      platforms = platforms.all;
++    };
++  };
++
++  /* GREEK */
++
++  el_GR = el-gr;
++  el-gr = mkDictFromLibreOffice {
++    shortName = "el-gr";
++    dictFileName = "el_GR";
++    shortDescription = "Greek (Greece)";
++    readmeFile = "README_el_GR.txt";
++    license = with lib.licenses; [ mpl11 gpl2 lgpl21 ];
++  };
+ }

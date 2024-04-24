@@ -1,74 +1,61 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indi-full: Indi 3rdparty refactor
-Date: Wed, 24 Apr 2024 22:47:59 +0000
-Message-ID: <306650.c2075974924@nixpkgs.nixlore.dev>
-In-Reply-To: <306650@nixpkgs.nixlore.dev>
-References: <306650@nixpkgs.nixlore.dev>
+Subject: Build failure: pikepdf
+Date: Wed, 24 Apr 2024 23:03:31 +0000
+Message-ID: <306651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306650#issuecomment-2075974924
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306651
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  56 packages built:
+Steps to reproduce the behavior:
+1. Build pikepdf
 
-- indi-full
-- indi-full-nonfree
-- indi3rdParty.indi-aagcloudwatcher-ng
-- indi3rdParty.indi-aok
-- indi3rdParty.indi-apogee
-- indi3rdParty.indi-armadillo-platypus
-- indi3rdParty.indi-asi
-- indi3rdParty.indi-astroasis
-- indi3rdParty.indi-astrolink4
-- indi3rdParty.indi-astromechfoc
-- indi3rdParty.indi-atik
-- indi3rdParty.indi-avalon
-- indi3rdParty.indi-avalonud
-- indi3rdParty.indi-beefocus
-- indi3rdParty.indi-bresserexos2
-- indi3rdParty.indi-celestronaux
-- indi3rdParty.indi-dreamfocuser
-- indi3rdParty.indi-dsi
-- indi3rdParty.indi-duino
-- indi3rdParty.indi-eqmod
-- indi3rdParty.indi-ffmv
-- indi3rdParty.indi-fishcamp
-- indi3rdParty.indi-fli
-- indi3rdParty.indi-gige
-- indi3rdParty.indi-gphoto
-- indi3rdParty.indi-gpsd
-- indi3rdParty.indi-gpsnmea
-- indi3rdParty.indi-inovaplx
-- indi3rdParty.indi-limesdr
-- indi3rdParty.indi-maxdomeii
-- indi3rdParty.indi-mgen
-- indi3rdParty.indi-mi
-- indi3rdParty.indi-nexdome
-- indi3rdParty.indi-nightscape
-- indi3rdParty.indi-nut
-- indi3rdParty.indi-ocs
-- indi3rdParty.indi-orion-ssg3
-- indi3rdParty.indi-pentax
-- indi3rdParty.indi-playerone
-- indi3rdParty.indi-qhy
-- indi3rdParty.indi-qsi
-- indi3rdParty.indi-rolloffino
-- indi3rdParty.indi-rtklib
-- indi3rdParty.indi-sbig
-- indi3rdParty.indi-shelyak
-- indi3rdParty.indi-spectracyber
-- indi3rdParty.indi-starbook
-- indi3rdParty.indi-starbook-ten
-- indi3rdParty.indi-svbony
-- indi3rdParty.indi-sx
-- indi3rdParty.indi-talon6
-- indi3rdParty.indi-toupbase
-- indi3rdParty.indi-webcam
-- indi3rdParty.indi-weewx-json
-- kstars
-- phd2
+### Build log
+```
+error: builder for '/nix/store/dzvr9f8mficrdm3wihrvb07zsdbfssi5-python3.9-pikepdf-8.13.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > adding 'pikepdf-8.13.0.dist-info/top_level.txt'
+       > adding 'pikepdf-8.13.0.dist-info/RECORD'
+       > removing build/bdist.macosx-11.0-arm64/wheel
+       > Successfully built pikepdf-8.13.0-cp39-cp39-macosx_11_0_arm64.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for pikepdf-8.13.0-cp39-cp39-macosx_11_0_arm64.whl
+       >   - lxml<5,>=4.8 not satisfied by version 5.1.0
+       For full logs, run 'nix log /nix/store/dzvr9f8mficrdm3wihrvb07zsdbfssi5-python3.9-pikepdf-8.13.0.drv'.
+```
+### Additional context
+
+Looks like this maybe fixed by upgrading to latest pikepdf see https://github.com/pikepdf/pikepdf/blob/main/docs/releasenotes/version8.rst (Relaxed dependency requirements on lxml.......)
+
+### Notify maintainers
+@Kiwi @dotlambda
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.4.0, macOS 14.4.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/7b7m3p9gc9da6cd7wgyabs3wg1832j0v-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306651

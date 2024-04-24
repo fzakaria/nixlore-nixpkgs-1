@@ -1,17 +1,15 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rocmPackages: extend ISA compatibility
-Date: Wed, 24 Apr 2024 16:06:51 +0000
-Message-ID: <298388.rc1578158286@nixpkgs.nixlore.dev>
-In-Reply-To: <298388.rc1545510480@nixpkgs.nixlore.dev>
-References: <298388@nixpkgs.nixlore.dev> <298388.rc1545510480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.2.4 -> 9.0.0
+Date: Wed, 24 Apr 2024 17:09:51 +0000
+Message-ID: <298097.c2075442298@nixpkgs.nixlore.dev>
+In-Reply-To: <298097@nixpkgs.nixlore.dev>
+References: <298097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388#discussion_r1578158286
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298097#issuecomment-2075442298
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/rocblas/default.nix b/pkgs/development/rocm-modules/6/rocblas/default.nix
-
-I am now checking if removing the early-engineering sample only gfx940 and gfx941 targets from just `rocblas` would get us below 3 GB.
+@ofborg test cage cagebreak cloud-init-hostname cloud-init mtp os-prober phosh sway systemd-initrd-luks-fido2 tinywl virtualbox

@@ -1,12 +1,12 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] nextcloud29: init at 29.0.0
-Date: Wed, 24 Apr 2024 17:36:28 +0000
-Message-ID: <306595.patch.3ebf8d0bf813@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nixos/nextcloud: set 29 as default version for >= 24.11
+Date: Wed, 24 Apr 2024 17:36:29 +0000
+Message-ID: <306595.patch.04e77105077c@nixpkgs.nixlore.dev>
 In-Reply-To: <306595@nixpkgs.nixlore.dev>
 References: <306595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595/commits/3ebf8d0bf813571a57b117466aa8c2b31c0dbb75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595/commits/04e77105077cc1bd2272fc6d67beb07c47499f23
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/servers/nextcloud/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix    | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 1093eb94b003..d51ff8f52b4d 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -61,6 +61,12 @@ in {
-     packages = nextcloud28Packages;
-   };
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index f179a9854eb9..13686c0a921e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -819,7 +819,8 @@ in {
+         ++ (optional (versionOlder cfg.package.version "25") (upgradeWarning 24 "22.11"))
+         ++ (optional (versionOlder cfg.package.version "26") (upgradeWarning 25 "23.05"))
+         ++ (optional (versionOlder cfg.package.version "27") (upgradeWarning 26 "23.11"))
+-        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"));
++        ++ (optional (versionOlder cfg.package.version "28") (upgradeWarning 27 "24.05"))
++        ++ (optional (versionOlder cfg.package.version "29") (upgradeWarning 28 "24.11"));
  
-+  nextcloud29 = generic {
-+    version = "29.0.0";
-+    hash = "sha256-6bU/ZDK29mRIfThpZF+hIaZM8O1q7oOqVgkD2vhrUr0=";
-+    packages = nextcloud29Packages;
-+  };
-+
-   # tip: get the sha with:
-   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7347355108f..5bf5a91c3ffe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11031,7 +11031,7 @@ with pkgs;
-   grocy = callPackage ../servers/grocy { };
+       services.nextcloud.package = with pkgs;
+         mkDefault (
+@@ -832,7 +833,8 @@ in {
+           else if versionOlder stateVersion "23.05" then nextcloud25
+           else if versionOlder stateVersion "23.11" then nextcloud26
+           else if versionOlder stateVersion "24.05" then nextcloud27
+-          else nextcloud28
++          else if versionOlder stateVersion "24.11" then nextcloud28
++          else nextcloud29
+         );
  
-   inherit (callPackages ../servers/nextcloud {})
--    nextcloud26 nextcloud27 nextcloud28;
-+    nextcloud26 nextcloud27 nextcloud28 nextcloud29;
- 
-   nextcloud26Packages = callPackage ../servers/nextcloud/packages {
-     apps = lib.importJSON ../servers/nextcloud/packages/26.json;
+       services.nextcloud.phpPackage = pkgs.php82;

@@ -1,47 +1,78 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] htb-toolkit: unstable-2024-01-17 -> 0-unstable-2024-04-22
-Date: Wed, 24 Apr 2024 15:12:39 +0000
-Message-ID: <306562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htb-toolkit: unstable-2024-01-17 -> 0-unstable-2024-04-22
+Date: Wed, 24 Apr 2024 15:12:40 +0000
+Message-ID: <306562.patch.caf54e3774aa@nixpkgs.nixlore.dev>
+In-Reply-To: <306562@nixpkgs.nixlore.dev>
+References: <306562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306562/commits/caf54e3774aa244aa8355cd7ae1b4b53b3679d94
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/htb-toolkit/package.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306562
-base-commit: 17d58b30575bb965966d67e8ca1070f9a71cfb41
+diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+index b833fed50580..cedbe645f941 100644
+--- a/pkgs/by-name/ht/htb-toolkit/package.nix
++++ b/pkgs/by-name/ht/htb-toolkit/package.nix
+@@ -17,17 +17,17 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "htb-toolkit";
+-  version = "unstable-2024-01-17";
++  version = "0-unstable-2024-04-22";
+ 
+   src = fetchFromGitHub {
+     owner = "D3vil0p3r";
+     repo = "htb-toolkit";
+     # https://github.com/D3vil0p3r/htb-toolkit/issues/3
+-    rev = "54e11774ea8746ea540548082d3b25c22306b4fc";
+-    hash = "sha256-QYUqdqFV9Qn+VbJTnz5hx5I0XV1nrzCoCKtRS7jBLsE=";
++    rev = "921e4b352a9dd8b3bc8ac8774e13509abd179aef";
++    hash = "sha256-o91p/m06pm9qoYZZVh+qHulqHO2G7xVJQPpEvRsq+8Q=";
+   };
+ 
+-  cargoHash = "sha256-XDE6A6EIAUbuzt8Zb/ROfDAPp0ZyN0WQ4D1gWHjRVhg=";
++  cargoHash = "sha256-vTUiagI0eTrADr6zCMI5btLRvXgZSaohldg4jYmjfyA=";
+ 
+   # Patch to disable prompt change of the shell when a target machine is run. Needed due to Nix declarative nature
+   patches = [
+@@ -39,24 +39,25 @@ rustPlatform.buildRustPackage {
+   ];
+ 
+   buildInputs = [
+-    gnome.gnome-keyring
+     openssl
++  ] ++ lib.optionals stdenv.isLinux [
++    gnome.gnome-keyring
+   ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
+   postPatch = ''
+     substituteInPlace src/manage.rs \
+-      --replace /usr/share/htb-toolkit/icons/ $out/share/htb-toolkit/icons/
++      --replace-fail /usr/share/icons/htb-toolkit/ $out/share/icons/htb-toolkit/
+     substituteInPlace src/utils.rs \
+-      --replace /usr/bin/bash ${bash} \
+-      --replace "\"base64\"" "\"${coreutils}/bin/base64\"" \
+-      --replace "\"gunzip\"" "\"${gzip}/bin/gunzip\""
++      --replace-fail "\"base64\"" "\"${coreutils}/bin/base64\"" \
++      --replace-fail "\"gunzip\"" "\"${gzip}/bin/gunzip\""
+     substituteInPlace src/appkey.rs \
+-      --replace secret-tool ${lib.getExe libsecret}
++      --replace-fail secret-tool ${lib.getExe libsecret}
+     substituteInPlace src/vpn.rs \
+-      --replace "arg(\"openvpn\")" "arg(\"${openvpn}/bin/openvpn\")" \
+-      --replace "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
++      --replace-fail "arg(\"openvpn\")" "arg(\"${openvpn}/bin/openvpn\")" \
++      --replace-fail "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
+   '';
+ 
+   meta = with lib; {

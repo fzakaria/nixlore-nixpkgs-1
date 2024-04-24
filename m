@@ -1,53 +1,232 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Wed, 24 Apr 2024 03:47:27 +0000
-Message-ID: <306447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soundconverter: 4.0.3 -> 4.0.4
+Date: Wed, 24 Apr 2024 03:47:28 +0000
+Message-ID: <306447.patch.ad2b823a3e62@nixpkgs.nixlore.dev>
+In-Reply-To: <306447@nixpkgs.nixlore.dev>
+References: <306447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447/commits/ad2b823a3e62a22c6bffb72b42b2a43729b32e41
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+https://github.com/kassoulet/soundconverter/releases/tag/4.0.4
 
-This upgrades the current soundconverter package to 4.0.5, as well as moves it to pkgs/by-name.
-It's originally based on #259343, and the previous commit is there to preserve the work done. I've also tested that the package works, and I see no issues at all.
+Resolves: https://github.com/NixOS/nixpkgs/issues/259338
 
-Per the comments on the original PR, I've removed 2 wrappers and solved the triple wrapper issue that blocked the previous one from being merged. I also added myself as a maintainer.
+Signed-off-by: Jakub Sokołowski <jakub@status.im>
 
-There's no formal changelog for the project, but you can see the changes after 4.0.3 at [this link](https://git.launchpad.net/soundconverter/log/?h=4.0.5) at the project's Launchpad repo.
-## Things done
+soundconverter: Move to pkgs/by-name
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Pyrox <pyrox@pyrox.dev>
 ---
+ .../audio/soundconverter/default.nix          | 86 ------------------
+ pkgs/by-name/so/soundconverter/package.nix    | 90 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 90 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/audio/soundconverter/default.nix
+ create mode 100644 pkgs/by-name/so/soundconverter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306447
-base-commit: 36cfb6b38a63e9e8be1fa2962b71db4003ba2777
+diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+deleted file mode 100644
+index 27238e36d088..000000000000
+--- a/pkgs/applications/audio/soundconverter/default.nix
++++ /dev/null
+@@ -1,86 +0,0 @@
+-{ lib, fetchurl
+-# Optional due to unfree license.
+-, faacSupport ? false
+-, glib, python3Packages, gtk3, wrapGAppsHook3
+-, gsettings-desktop-schemas, intltool, xvfb-run
+-, gobject-introspection, gst_all_1, fdk-aac-encoder }:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "soundconverter";
+-  version = "4.0.3";
+-
+-  src = fetchurl {
+-    url = "https://launchpad.net/soundconverter/trunk/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-hzIG/4LD3705erPYvXb7uoRwF9LtKKIKB3jrhpYMsZ0=";
+-  };
+-
+-  buildInputs = [
+-    gtk3
+-    fdk-aac-encoder
+-    gst_all_1.gst-libav
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-ugly
+-    (gst_all_1.gst-plugins-bad.override { inherit faacSupport; })
+-  ];
+-
+-  nativeBuildInputs = [
+-    intltool
+-    wrapGAppsHook3
+-    gobject-introspection
+-  ];
+-
+-  propagatedBuildInputs = [
+-    python3Packages.gst-python
+-    python3Packages.distutils-extra
+-    python3Packages.setuptools
+-    python3Packages.pygobject3
+-  ];
+-
+-  nativeCheckInputs = [
+-    xvfb-run
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace  bin/soundconverter --replace \
+-      "DATA_PATH = os.path.join(SOURCE_PATH, 'data')" \
+-      "DATA_PATH = '$out/share/soundconverter'"
+-  '';
+-
+-  preCheck = let
+-    self = { outPath = "$out"; name = "${pname}-${version}"; };
+-    xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
+-  in ''
+-    export HOME=$TMPDIR
+-    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
+-    # FIXME: Fails due to weird Gio.file_parse_name() behavior.
+-    sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
+-  '' + lib.optionalString (!faacSupport) ''
+-    substituteInPlace tests/testcases/integration.py --replace \
+-      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
+-      "for encoder in ['fdkaacenc', 'avenc_aac']:"
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    xvfb-run python tests/test.py
+-    runHook postCheck
+-  '';
+-
+-  # Necessary to set GDK_PIXBUF_MODULE_FILE.
+-  strictDeps = false;
+-
+-  meta = with lib; {
+-    homepage = "https://soundconverter.org/";
+-    description = "Leading audio file converter for the GNOME Desktop";
+-    mainProgram = "soundconverter";
+-    longDescription = ''
+-      SoundConverter reads anything the GStreamer library can read,
+-      and writes WAV, FLAC, MP3, AAC and Ogg Vorbis files.
+-      Uses Python and GTK+ GUI toolkit, and runs on X Window System.
+-    '';
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ jakubgs ];
+-  };
+-}
+diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
+new file mode 100644
+index 000000000000..ded93efb46ab
+--- /dev/null
++++ b/pkgs/by-name/so/soundconverter/package.nix
+@@ -0,0 +1,90 @@
++{ lib, fetchurl
++# Optional due to unfree license.
++, faacSupport ? false
++, glib, python3Packages, gtk3, wrapGAppsHook3
++, gsettings-desktop-schemas, intltool, xvfb-run
++, gobject-introspection, gst_all_1, fdk-aac-encoder }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "soundconverter";
++  version = "4.0.4";
++
++  src = fetchurl {
++    url = "https://launchpad.net/soundconverter/trunk/${version}/+download/${pname}-${version}.tar.gz";
++    hash = "sha256-15TeNxFQzE6pzADuBN8jEzpPPna4pt0x4GXsaxi0gr4=";
++  };
++
++  buildInputs = [
++    gtk3
++    fdk-aac-encoder
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-ugly
++    (gst_all_1.gst-plugins-bad.override { inherit faacSupport; })
++  ];
++
++  nativeBuildInputs = [
++    intltool
++    wrapGAppsHook3
++    gobject-introspection
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.gst-python
++    python3Packages.distutils-extra
++    python3Packages.setuptools
++    python3Packages.pygobject3
++  ];
++
++  nativeCheckInputs = [
++    xvfb-run
++  ];
++
++  postPatch = ''
++    substituteInPlace  bin/soundconverter --replace \
++      "DATA_PATH = os.path.join(SOURCE_PATH, 'data')" \
++      "DATA_PATH = '$out/share/soundconverter'"
++  '';
++
++  preCheck = let
++    self = { outPath = "$out"; name = "${pname}-${version}"; };
++    xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
++  in ''
++    export HOME=$TMPDIR
++    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
++    # FIXME: Fails due to weird Gio.file_parse_name() behavior.
++    sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
++  '' + lib.optionalString (!faacSupport) ''
++    substituteInPlace tests/testcases/gui_integration.py --replace \
++      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
++      "for encoder in ['fdkaacenc', 'avenc_aac']:"
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    xvfb-run python tests/test.py
++    runHook postCheck
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/soundconverter --prefix PYTHONPATH : "$PYTHONPATH"
++  '';
++
++  # Necessary to set GDK_PIXBUF_MODULE_FILE.
++  strictDeps = false;
++
++  meta = with lib; {
++    homepage = "https://soundconverter.org/";
++    description = "Leading audio file converter for the GNOME Desktop";
++    mainProgram = "soundconverter";
++    longDescription = ''
++      SoundConverter reads anything the GStreamer library can read,
++      and writes WAV, FLAC, MP3, AAC and Ogg Vorbis files.
++      Uses Python and GTK+ GUI toolkit, and runs on X Window System.
++    '';
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ jakubgs ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e09e4f57092..6dea08cbc09d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13209,8 +13209,6 @@ with pkgs;
+ 
+   sony-headphones-client = callPackage ../applications/audio/sony-headphones-client { };
+ 
+-  soundconverter = callPackage ../applications/audio/soundconverter { };
+-
+   soundkonverter = libsForQt5.soundkonverter;
+ 
+   soundwireserver = callPackage ../applications/audio/soundwireserver { };

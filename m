@@ -1,47 +1,70 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "Kamilla Ova" <me@kamillaova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rubyPackages.seccomp-tools: init at 1.6.1
-Date: Wed, 24 Apr 2024 14:11:30 +0000
-Message-ID: <306541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rubyPackages.seccomp-tools: init at 1.6.1
+Date: Wed, 24 Apr 2024 14:11:31 +0000
+Message-ID: <306541.patch.8782f915ff80@nixpkgs.nixlore.dev>
+In-Reply-To: <306541@nixpkgs.nixlore.dev>
+References: <306541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306541/commits/8782f915ff80a2f0fa71848bc1b272e649750255
 X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ruby-modules/with-packages/Gemfile        |  1 +
+ pkgs/top-level/ruby-packages.nix              | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306541
-base-commit: 2c3499cc542a16e8ee27362278f6ad294d274da4
+diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
+index 86b8618c92d3..9690544d9191 100644
+--- a/pkgs/development/ruby-modules/with-packages/Gemfile
++++ b/pkgs/development/ruby-modules/with-packages/Gemfile
+@@ -138,6 +138,7 @@ gem 'rubyzip'
+ gem 'rugged'
+ gem 'sassc'
+ gem 'scrypt'
++gem 'seccomp-tools'
+ gem 'semian'
+ gem 'sequel'
+ gem 'sequel_pg'
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index c220d1275051..0528d45bef84 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -2549,6 +2549,16 @@
+     };
+     version = "1.0.1";
+   };
++  os = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0gwd20smyhxbm687vdikfh1gpi96h8qb1x28s2pdcysf6dm6v0ap";
++      type = "gem";
++    };
++    version = "1.1.4";
++  };
+   ovirt-engine-sdk = {
+     dependencies = ["json"];
+     groups = ["default"];
+@@ -3452,6 +3462,17 @@
+     };
+     version = "3.0.7";
+   };
++  seccomp-tools = {
++    dependencies = ["os"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0v5zyby5glih0prddxm8wp6gn2glrnvf7y4r64k4iqfpdazdpsa3";
++      type = "gem";
++    };
++    version = "1.6.1";
++  };
+   semian = {
+     groups = ["default"];
+     platforms = [];

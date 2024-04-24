@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "amatrelan" <amatrelan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
-Date: Wed, 24 Apr 2024 15:39:11 +0000
-Message-ID: <296709.rc1578108090@nixpkgs.nixlore.dev>
-In-Reply-To: <296709.rc1578097617@nixpkgs.nixlore.dev>
-References: <296709@nixpkgs.nixlore.dev> <296709.rc1578097617@nixpkgs.nixlore.dev>
+Subject: Re: Spotify Permission denied error
+Date: Wed, 24 Apr 2024 18:04:35 +0000
+Message-ID: <296942.c2075536202@nixpkgs.nixlore.dev>
+In-Reply-To: <296942@nixpkgs.nixlore.dev>
+References: <296942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#discussion_r1578108090
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296942#issuecomment-2075536202
+X-GitHub-Login: amatrelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch b/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch
-> @@ -1,375 +0,0 @@
-> [...]
-> -     tests.setuid = pkgs.lib.genAttrs
-> -       ["i686-linux" "x86_64-linux"]
-> -       (system:
-> -diff --git a/tests/nixos/ca-fd-leak/default.nix b/tests/nixos/ca-fd-leak/default.nix
-> -new file mode 100644
-> -index 000000000..c252caa4d
-> ---- /dev/null
-> -+++ b/tests/nixos/ca-fd-leak/default.nix
-
-The entire patch will be deleted anyways, so that doesn't matter anymore, right?
+Not sure what fixed this for me, might be same as was with `Hyprland` that `/usr/share` rights was so that only root could touch that folder, so made it to `777` (bad idea) but now works on me.

@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ki: init at 0-unstable-2023-11-08
-Date: Wed, 24 Apr 2024 16:58:01 +0000
-Message-ID: <301701.r2020441383@nixpkgs.nixlore.dev>
-In-Reply-To: <301701@nixpkgs.nixlore.dev>
-References: <301701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: add codemirror.dlang.org to the list of dub mirrors
+Date: Wed, 24 Apr 2024 22:14:24 +0000
+Message-ID: <301963.c2075942050@nixpkgs.nixlore.dev>
+In-Reply-To: <301963@nixpkgs.nixlore.dev>
+References: <301963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301701#pullrequestreview-2020441383
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301963#issuecomment-2075942050
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+@tomfitzhenry should we make lib.fakeHash disable fetching from mirrors? if we did that, it shouldn't be possible for misbehaving mirrors to inject malicious code.

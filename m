@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robin-map: 1.2.2 -> 1.3.0
-Date: Wed, 24 Apr 2024 23:24:51 +0000
-Message-ID: <305667.merged.1714001091@nixpkgs.nixlore.dev>
-In-Reply-To: <305667@nixpkgs.nixlore.dev>
-References: <305667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: unstable-2023-12-07 -> 5.3.1
+Date: Wed, 24 Apr 2024 23:49:51 +0000
+Message-ID: <305716.r2021147414@nixpkgs.nixlore.dev>
+In-Reply-To: <305716@nixpkgs.nixlore.dev>
+References: <305716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305667
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305716#pullrequestreview-2021147414
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc73d4cce4e7d6f8a8c07e14d8fa1a1cac7cde9d.
+Approved.
+
+Reviewed-by: eureka-cpu <eureka-cpu@users.noreply.github.com>

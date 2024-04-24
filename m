@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.platformdirs: 4.2.0 -> 4.2.1
-Date: Wed, 24 Apr 2024 08:42:43 +0000
-Message-ID: <306458.closed.1713948163@nixpkgs.nixlore.dev>
-In-Reply-To: <306458@nixpkgs.nixlore.dev>
-References: <306458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.8.5 -> 1.8.9
+Date: Wed, 24 Apr 2024 08:44:40 +0000
+Message-ID: <306463.c2074417344@nixpkgs.nixlore.dev>
+In-Reply-To: <306463@nixpkgs.nixlore.dev>
+References: <306463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306458
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306463#issuecomment-2074417344
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Okay, as @henkery approved, lets merge this earlier than I said :laughing:

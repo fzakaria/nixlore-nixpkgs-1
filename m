@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: use autoPatchelf, cleanup manual patchelf
-Date: Wed, 24 Apr 2024 18:44:39 +0000
-Message-ID: <306494.c2075603154@nixpkgs.nixlore.dev>
-In-Reply-To: <306494@nixpkgs.nixlore.dev>
-References: <306494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 4.6.0 -> 4.7.1
+Date: Wed, 24 Apr 2024 18:50:11 +0000
+Message-ID: <306495.r2020675735@nixpkgs.nixlore.dev>
+In-Reply-To: <306495@nixpkgs.nixlore.dev>
+References: <306495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306494#issuecomment-2075603154
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306495#pullrequestreview-2020675735
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Fixed.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,35 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rotten777" <rotten777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ed: 1.20.1 -> 1.20.2
-Date: Wed, 24 Apr 2024 21:13:18 +0000
-Message-ID: <306638.patch.d4fb3aacf1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <306638@nixpkgs.nixlore.dev>
-References: <306638@nixpkgs.nixlore.dev>
+Subject: Build failure: snes9x-gtk
+Date: Wed, 24 Apr 2024 21:14:24 +0000
+Message-ID: <306639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306638/commits/d4fb3aacf1ebc39bf57234810ebfad53454981dc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306639
+X-GitHub-Login: rotten777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/ed/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/editors/ed/sources.nix b/pkgs/applications/editors/ed/sources.nix
-index 77e13da9eb15..de20aa1bf8a7 100644
---- a/pkgs/applications/editors/ed/sources.nix
-+++ b/pkgs/applications/editors/ed/sources.nix
-@@ -23,10 +23,10 @@ in
- {
-   ed = let
-     pname = "ed";
--    version = "1.20.1";
-+    version = "1.20.2";
-     src = fetchurl {
-       url = "mirror://gnu/ed/ed-${version}.tar.lz";
--      hash = "sha256-saRjspehQfmHbEsfzQFHf2Rc3tkhaAkOmjXbKvS6u8o=";
-+      hash = "sha256-Zf7HMY9IwsoX8zSsD0cD3v5iA3uxPMI5IN4He1+iRSM=";
-     };
-   in import ./generic.nix {
-     inherit pname version src meta;
+Steps to reproduce the behavior:
+1. added  snes9x-gtk to config and performed rebuild
+
+### Build log
+
+[snes9x-gtk build log.txt](https://github.com/NixOS/nixpkgs/files/15100372/snes9x-gtk.build.log.txt)
+
+### Additional context
+
+Running on unstable if that makes a difference
+
+### Notify maintainers
+
+@KamilaBorowska 
+@thiagokokada 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05pre615148.6143fc5eeb9c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306639

@@ -1,23 +1,27 @@
-From: "thenhnn" <thenhnn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/simplesamlphp: init
-Date: Wed, 24 Apr 2024 19:34:05 +0000
-Message-ID: <305981.rc1578417833@nixpkgs.nixlore.dev>
-In-Reply-To: <305981.rc1578355929@nixpkgs.nixlore.dev>
-References: <305981@nixpkgs.nixlore.dev> <305981.rc1578355929@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 19:39:12 +0000
+Message-ID: <305981.rc1578423867@nixpkgs.nixlore.dev>
+In-Reply-To: <305981.rc1578379483@nixpkgs.nixlore.dev>
+References: <305981@nixpkgs.nixlore.dev> <305981.rc1578379483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305981#discussion_r1578417833
-X-GitHub-Login: thenhnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305981#discussion_r1578423867
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
 > @@ -274,6 +274,85 @@ rec {
->  
->    };
->  
-> +  # Format for defining configuration of some PHP services, that use "config.php" approach.
-> +  php = {finalVariable}: let
+> [...]
+> +
+> +    inherit type;
+> +    lib = phpLib;
+> +
+> +    generate = name: value: pkgs.writeTextFile {
+> +      name = "config.php";
+> +      text = phpLib.phpFile "${finalVariable} = ${phpLib.buildPhpExpression value };";
+> +    };
 
-I probably can make separate PR, but I'm not sure if I can merge it from separate PR to this and Filesender properly. I will try.
+What's the problem with converting JSON objects to associative arrays and JSON lists to indexed arrays?

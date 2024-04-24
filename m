@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Wed, 24 Apr 2024 08:17:08 +0000
-Message-ID: <304812.c2074356501@nixpkgs.nixlore.dev>
-In-Reply-To: <304812@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
+Date: Wed, 24 Apr 2024 08:41:35 +0000
+Message-ID: <304809.c2074411341@nixpkgs.nixlore.dev>
+In-Reply-To: <304809@nixpkgs.nixlore.dev>
+References: <304809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2074356501
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809#issuecomment-2074411341
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Should I try updating the module or is there already some work on it?
+Hi @brettmc! I was wondering if it was not coming from clang which is the default CC compiler on MacOS. Have you tried with it instead of gcc?

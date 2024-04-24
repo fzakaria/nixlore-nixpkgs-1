@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 24.4.2 -> 24.4.3
-Date: Wed, 24 Apr 2024 02:41:52 +0000
-Message-ID: <306440.patch.5014cfd839d1@nixpkgs.nixlore.dev>
-In-Reply-To: <306440@nixpkgs.nixlore.dev>
-References: <306440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "workflows: add concurrency group to check-by-name workflow"
+Date: Wed, 24 Apr 2024 02:43:44 +0000
+Message-ID: <306430.c2073897166@nixpkgs.nixlore.dev>
+In-Reply-To: <306430@nixpkgs.nixlore.dev>
+References: <306430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306440/commits/5014cfd839d1a87bf017ee2c5fb07b0370e61192
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306430#issuecomment-2073897166
+X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [Ahh](https://github.com/NixOS/nixpkgs/actions/runs/8808862830):
+> 
+> > Canceling since a higher priority waiting request for 'check-by-name-refs/heads/master' exists
+> 
+> I guess we should use `${{ github.event.pull_request.number }}` instead.
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 2009c6f9a0bc..924f683b52aa 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -21,14 +21,14 @@
- let
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "24.4.2";
-+  version = "24.4.3";
- in
- stdenv.mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${version}/qownnotes-${version}.tar.xz";
--    hash = "sha256-HnWxIcOy7Te6Q5YfZYhvITpfsgeQw8Tt/Nr++wcpxEU=";
-+    hash = "sha256-dthb+FkytNiiS2s7VdMgYxvNbGeBx5gONOYkHHphigY=";
-   };
- 
-   nativeBuildInputs = [
+Ah that makes sense!

@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.8.5 -> 1.8.9
-Date: Wed, 24 Apr 2024 08:44:44 +0000
-Message-ID: <306463.merged.1713948284@nixpkgs.nixlore.dev>
-In-Reply-To: <306463@nixpkgs.nixlore.dev>
-References: <306463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME 46 fixes
+Date: Wed, 24 Apr 2024 08:51:26 +0000
+Message-ID: <306469.rc1577533015@nixpkgs.nixlore.dev>
+In-Reply-To: <306469.patch.c036e6cc9e93@nixpkgs.nixlore.dev>
+References: <306469@nixpkgs.nixlore.dev> <306469.patch.c036e6cc9e93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306463
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306469#discussion_r1577533015
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e720f4ba1cf329585321eac53f503e2d031f6e40.
+> diff --git a/pkgs/desktops/gnome/misc/gpaste/default.nix b/pkgs/desktops/gnome/misc/gpaste/default.nix
+> @@ -17,15 +17,13 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "Keruspe";
+> -    repo = "GPaste";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-MpoeLXGdLfas/E3x5ojJW5Dd3H8XZORtFaBHgRGJXxg=";
+> +  src = fetchurl {
+> +    url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+
+This really does look dodgy, thanks for the comment confirming you verified the contents.

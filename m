@@ -1,63 +1,40 @@
 From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] standardnotes: patch pre-built node modules
-Date: Wed, 24 Apr 2024 00:20:05 +0000
-Message-ID: <306421.patch.db8fa1117c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] logseq: patch pre-built node modules
+Date: Wed, 24 Apr 2024 00:20:06 +0000
+Message-ID: <306421.patch.1c6fe6529621@nixpkgs.nixlore.dev>
 In-Reply-To: <306421@nixpkgs.nixlore.dev>
 References: <306421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421/commits/db8fa1117c9e8a8a4d74b14145e149db3cdff54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421/commits/1c6fe6529621c8b27194e9a1e110b573ec202e9a
 X-GitHub-Login: mmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/standardnotes/default.nix         | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/logseq/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
-index e61f57c76448..bc44c8e9f620 100644
---- a/pkgs/applications/editors/standardnotes/default.nix
-+++ b/pkgs/applications/editors/standardnotes/default.nix
-@@ -4,6 +4,9 @@
- , dpkg
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index eacd64b06b55..0b316287a42d 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -5,6 +5,7 @@
  , makeWrapper
- , electron
-+, libsecret
-+, asar
-+, glib
- , desktop-file-utils
- , callPackage
+ # graphs will not sync without matching upstream's major electron version
+ , electron_27
++, autoPatchelfHook
+ , git
+ , nix-update-script
  }:
-@@ -28,16 +31,28 @@ stdenv.mkDerivation rec {
- 
+@@ -30,7 +31,8 @@ in {
+   dontConfigure = true;
    dontBuild = true;
  
--  nativeBuildInputs = [ makeWrapper dpkg desktop-file-utils ];
-+  nativeBuildInputs = [ makeWrapper dpkg desktop-file-utils asar ];
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper autoPatchelfHook ];
++  buildInputs = [ stdenv.cc.cc.lib ];
  
-   unpackPhase = "dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner";
- 
--  installPhase = ''
-+  installPhase = let
-+    libPath = lib.makeLibraryPath [
-+      libsecret
-+      glib
-+      stdenv.cc.cc.lib
-+    ];
-+  in
-+    ''
+   installPhase = ''
      runHook preInstall
- 
-     mkdir -p $out/bin $out/share/standardnotes
-     cp -R usr/share/{applications,icons} $out/share
-     cp -R opt/Standard\ Notes/resources/app.asar $out/share/standardnotes/
-+    asar e $out/share/standardnotes/app.asar asar-unpacked
-+    find asar-unpacked -name '*.node' -exec patchelf \
-+      --add-rpath "${libPath}" \
-+      {} \;
-+    asar p asar-unpacked $out/share/standardnotes/app.asar
- 
-     makeWrapper ${electron}/bin/electron $out/bin/standardnotes \
-       --add-flags $out/share/standardnotes/app.asar

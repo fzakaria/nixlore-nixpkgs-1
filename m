@@ -1,17 +1,19 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
-Date: Wed, 24 Apr 2024 20:29:23 +0000
-Message-ID: <299580.c2075788137@nixpkgs.nixlore.dev>
-In-Reply-To: <299580@nixpkgs.nixlore.dev>
-References: <299580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kernel: Expose the unpatched kernel
+Date: Wed, 24 Apr 2024 20:51:04 +0000
+Message-ID: <299736.r2020918611@nixpkgs.nixlore.dev>
+In-Reply-To: <299736@nixpkgs.nixlore.dev>
+References: <299736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#issuecomment-2075788137
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299736#pullrequestreview-2020918611
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not major, but a https://github.com/curl/curl/pull/13219 https://github.com/newsboat/newsboat/issues/2728
+I'm not a fan of this because it means that `pkgs.linuxPackages` will have different attributes depending on whether you get it within NixOS vs just Nixpkgs.
 
-Looks easy enough to cherry-pick a fix patch: https://github.com/NixOS/nixpkgs/pull/306633 @jpotier Can you test if that fixes `newsboat` for you?
+Also, if a `nixpkgs.overlays` entry changes the kernel version, `pkgs.linuxPackages.kernelVersion` might not be accurate anymore since it uses `super` (it might work but it depends on the order of overlays applied).
+
+Because of that I don't feel comfortable merging this myself (I'm not gonna stop others from doing that though) and would rather have a more proper solution like https://github.com/NixOS/nixpkgs/pull/302905.

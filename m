@@ -1,54 +1,49 @@
-From: "coolavery" <coolavery@users.noreply.github.com>
+From: "Avery" <git@avery.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] delfin: 0.4.2 -> 0.4.4
-Date: Wed, 24 Apr 2024 18:59:13 +0000
-Message-ID: <306614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add avery
+Date: Wed, 24 Apr 2024 18:59:14 +0000
+Message-ID: <306614.patch.a56b552a16e7@nixpkgs.nixlore.dev>
+In-Reply-To: <306614@nixpkgs.nixlore.dev>
+References: <306614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306614/commits/a56b552a16e7d8201d77607bc816554831c083e3
 X-GitHub-Login: coolavery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://codeberg.org/avery42/delfin/releases/tag/v0.4.4):
-
-- Fix video playback opening a separate window with MPV 0.38.0
-- Translation updates – thanks to Codeberg users gallegonovato, Medzik, ThetaDev, and Tuba2
-
-Also added myself to the list of maintainers, I'm happy to update this package as part of the upstream release process. Thanks @uninsane and @t4ccer for packaging this!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix    | 6 ++++++
+ pkgs/by-name/de/delfin/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306614
-base-commit: bbe2490a512b66964b48f6b431897dbed8164894
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d36aa8a6ba47..0c79e188b5f2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2028,6 +2028,12 @@
+     githubId = 687218;
+     name = "averelld";
+   };
++  avery = {
++    email = "nixpkgs@avery.cafe";
++    github = "coolavery";
++    githubId = 76545554;
++    name = "Avery";
++  };
+   avh4 = {
+     email = "gruen0aermel@gmail.com";
+     github = "avh4";
+diff --git a/pkgs/by-name/de/delfin/package.nix b/pkgs/by-name/de/delfin/package.nix
+index d46e5a94a614..19c3e1baf58b 100644
+--- a/pkgs/by-name/de/delfin/package.nix
++++ b/pkgs/by-name/de/delfin/package.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+     description = "Stream movies and TV shows from Jellyfin";
+     homepage = "https://www.delfin.avery.cafe/";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ colinsane ];
++    maintainers = with maintainers; [ colinsane avery ];
+     mainProgram = "delfin";
+     platforms = platforms.linux;
+   };

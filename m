@@ -1,22 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `lib.fileset` should have a way to filter directories
-Date: Wed, 24 Apr 2024 20:36:42 +0000
-Message-ID: <271307.c2075798286@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 21:24:04 +0000
+Message-ID: <271307.c2075872895@nixpkgs.nixlore.dev>
 In-Reply-To: <271307@nixpkgs.nixlore.dev>
 References: <271307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271307#issuecomment-2075798286
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271307#issuecomment-2075872895
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about this a bit more, I think it should be just like this for now:
-```nix
-  recurseInto = { components, ... }: <...>;
-  includeFile = { name, hasExt, type, ... }: <...>;
-```
-We shouldn't pass a `components` attribute to `includeFile` for the same reasons as explored in this issue and https://github.com/NixOS/nixpkgs/issues/269504. The `recurseInto`'s `components` should allow the same use cases without the problems.
+If `includeFile` doesn't receive `components` (or some other way to get the parent dir name of a file) then this is no more useful to me than the existing `fileFilter`.
 
-I think it should be `components` for consistency, because there's already [`lib.path.subpath.components`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.path.subpath.components) in the `lib.path` library.
+To reiterate, my use case is "select any  `*.rs` file iff it is inside a folder named `bin`".
+
+I thought the main reservation is the performance footgun for use cases that could be much better solved in a different way - with the proposed `directoryFilter` it will still be possible to do something stupid, but the performance characteristics would be blindingly obvious with this API in a way that it isn't with the `fileFilter`

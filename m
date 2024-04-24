@@ -1,18 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/forgejo: Small cleanups and service capability changes
-Date: Wed, 24 Apr 2024 15:40:55 +0000
-Message-ID: <306457.c2075253696@nixpkgs.nixlore.dev>
-In-Reply-To: <306457@nixpkgs.nixlore.dev>
-References: <306457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clapper: 0.5.2 -> 0.6.0; clean up and move to finalAttrs
+Date: Wed, 24 Apr 2024 15:44:26 +0000
+Message-ID: <306548.rc1578120863@nixpkgs.nixlore.dev>
+In-Reply-To: <306548.patch.df998dfb81a5@nixpkgs.nixlore.dev>
+References: <306548@nixpkgs.nixlore.dev> <306548.patch.df998dfb81a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457#issuecomment-2075253696
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306548#discussion_r1578120863
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding https://github.com/NixOS/nixpkgs/pull/306457#discussion_r1578085673:
+> diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
+> @@ -58,20 +54,19 @@ stdenv.mkDerivation rec {
+> [...]
+> -    libsoup
+> +    libsoup_3
+>      wayland
+>      wayland-protocols
+> +    vala
+> +    libmicrodns
+> +    desktop-file-utils # for update-desktop-database
+> +    shared-mime-info # for update-mime-database
 
-See result of `nix-build -A nixosTests.forgejo.sqlite3` (or CI)
-@ofborg build nixosTests.forgejo.sqlite3
+These two should go to `nativeBuildInputs` as they are executed at build time.

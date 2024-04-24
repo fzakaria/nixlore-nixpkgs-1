@@ -1,47 +1,78 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xevd: 0.4.1 -> 0.5.0
-Date: Wed, 24 Apr 2024 16:44:14 +0000
-Message-ID: <306584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xevd: 0.4.1 -> 0.5.0
+Date: Wed, 24 Apr 2024 16:44:15 +0000
+Message-ID: <306584.patch.0790af3209ea@nixpkgs.nixlore.dev>
+In-Reply-To: <306584@nixpkgs.nixlore.dev>
+References: <306584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306584/commits/0790af3209eaf844f9c3b7cf6c66ebc1096c4c23
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xe/xevd/package.nix | 22 +++-------------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306584
-base-commit: b02badf4fdc8a5a951284106892c9e97a5630bbd
+diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+index 8cf6d20fbfe8..d448a7f3e43d 100644
+--- a/pkgs/by-name/xe/xevd/package.nix
++++ b/pkgs/by-name/xe/xevd/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   stdenv,
+   gitUpdater,
+   cmake,
+@@ -9,28 +8,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xevd";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mpeg5";
+     repo = "xevd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+qC/BnP8o/kfl5ax+g1PohvXIJBL2gin/QZ9Gkvi0WU=";
++    hash = "sha256-Dc2V77t+DrZo9252FAL0eczrmikrseU02ob2RLBdVvU=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "fix dangling pointer error";
+-      url = "https://github.com/mpeg5/xevd/commit/13b86a74e26df979dd1cc3a1cb19bf1ac828e197.patch";
+-      sha256 = "sha256-CeSfhN78ldooyZ9H4F2ex9wTBFXuNZdBcnLdk7GqDXI=";
+-    })
+-    (fetchpatch2 {
+-      name = "fix invalid comparison of c_buf in write_y4m_header ";
+-      url = "https://github.com/mpeg5/xevd/commit/e4ae0c567a6ec5e10c9f5ed44c61e4e3b6816c16.patch";
+-      sha256 = "sha256-9bG6hyIV/AZ0mRbd3Fc/c137Xm1i6NJ1IfuGadG0vUU=";
+-    })
+-  ];
+-
+   postPatch = ''
+     echo v$version > version.txt
+   '';
+@@ -41,8 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ln $dev/include/xevd/* $dev/include/
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [ "-lm" ];
+-
+   outputs = [
+     "out"
+     "lib"
+@@ -58,6 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "xevd_app";
+     maintainers = with lib.maintainers; [ jopejoe1 ];
+     platforms = lib.platforms.all;
+-    broken = !stdenv.hostPlatform.isx86;
++    broken = !stdenv.hostPlatform.isx86 || stdenv.hostPlatform.isDarwin;
+   };
+ })

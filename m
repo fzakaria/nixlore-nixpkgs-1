@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 7.1.7 -> 7.1.8
-Date: Wed, 24 Apr 2024 14:23:49 +0000
-Message-ID: <306547.patch.50c6769ab5b6@nixpkgs.nixlore.dev>
-In-Reply-To: <306547@nixpkgs.nixlore.dev>
-References: <306547@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/release-notes: mention breaking changes for kanata 1.6.0
+Date: Wed, 24 Apr 2024 14:23:50 +0000
+Message-ID: <306546.patch.a13a0801b70c@nixpkgs.nixlore.dev>
+In-Reply-To: <306546@nixpkgs.nixlore.dev>
+References: <306546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306547/commits/50c6769ab5b676d9c9b21cb08a2818aaa64f2ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546/commits/a13a0801b70cdff4d7272502725f1a9491473121
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index 3f4eb952c37f..95c0ff65e57d 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index cbbfb346dfb8..16e9604722f8 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -341,7 +341,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "7.1.7";
-+  version = "7.1.8";
+ - `optparse-bash` is now dropped due to upstream inactivity. Alternatives available in Nixpkgs include [`argc`](https://github.com/sigoden/argc), [`argbash`](https://github.com/matejak/argbash), [`bashly`](https://github.com/DannyBen/bashly) and [`gum`](https://github.com/charmbracelet/gum), to name a few.
  
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-Yl3eWwk5Nc52I3bUjdT6QdwC65cKY0EVKNaDfJenwx0=";
-+    hash = "sha256-TjpbFX7k4coZH8IY4bygLwj8Z4JLQQ9yUqOmmr7NU9s=";
-   };
+-- `kanata` package has been updated to v1.5.0, which includes [breaking changes](https://github.com/jtroo/kanata/releases/tag/v1.5.0).
++- `kanata` package has been updated to v1.6.0, which includes breaking changes.  Check out the changelog of [v1.5.0](https://github.com/jtroo/kanata/releases/tag/v1.5.0) and [v1.6.0](https://github.com/jtroo/kanata/releases/tag/v1.6.0) for details.
  
--  cargoHash = "sha256-u0DqjHJv1GyoCIovCUR+gjkb9h48CbJd6saxeQFaL2A=";
-+  cargoHash = "sha256-7mzmaXeYZGtUjefC7Zo8wOArBuus7mfu6AaKE4tS5HE=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+ - `craftos-pc` package has been updated to v2.8, which includes [breaking changes](https://github.com/MCJack123/craftos2/releases/tag/v2.8).
+   - Files are now handled in binary mode; this could break programs with embedded UTF-8 characters.

@@ -1,65 +1,53 @@
 From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vesktop: patch pre-built node modules
-Date: Wed, 24 Apr 2024 00:20:03 +0000
-Message-ID: <306421.patch.84d675aaa9f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] terra-station: patch pre-built node modules
+Date: Wed, 24 Apr 2024 00:20:04 +0000
+Message-ID: <306421.patch.bf0a52da0541@nixpkgs.nixlore.dev>
 In-Reply-To: <306421@nixpkgs.nixlore.dev>
 References: <306421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421/commits/84d675aaa9f9c0cad204455756e02e65ef361d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421/commits/bf0a52da05410b78d159b7237896d0b4b2b9eba7
 X-GitHub-Login: mmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vesktop/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ .../applications/blockchains/terra-station/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 980258ed863a..dd72b9856908 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -13,6 +13,9 @@
- , moreutils
- , cacert
- , nodePackages
-+, pipewire
-+, libpulseaudio
-+, autoPatchelfHook
- , withTTS ? true
-   # Enables the use of vencord from nixpkgs instead of
-   # letting vesktop manage it's own version
-@@ -81,6 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
-     nodePackages.pnpm
-     nodePackages.nodejs
-     makeWrapper
-+    autoPatchelfHook
-+  ];
+diff --git a/pkgs/applications/blockchains/terra-station/default.nix b/pkgs/applications/blockchains/terra-station/default.nix
+index 5c4a7cc8b354..54ecd28550c2 100644
+--- a/pkgs/applications/blockchains/terra-station/default.nix
++++ b/pkgs/applications/blockchains/terra-station/default.nix
+@@ -5,6 +5,7 @@
+ , bash
+ , makeWrapper
+ , electron
++, asar
+ }:
+ 
+ let
+@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
+     inherit sha256;
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper asar ];
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -48,6 +49,13 @@ stdenv.mkDerivation rec {
+     cp -a usr/share/* $out/share
+     cp -a "opt/Terra Station/"{locales,resources} $out/share/${pname}
+ 
++    # patch pre-built node modules
++    asar e $out/share/${pname}/resources/app.asar asar-unpacked
++    find asar-unpacked -name '*.node' -exec patchelf \
++      --add-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}" \
++      {} \;
++    asar p asar-unpacked $out/share/${pname}/resources/app.asar
 +
-+  buildInputs = [
-+    pipewire
-+    libpulseaudio
-+    stdenv.cc.cc.lib
-   ];
+     substituteInPlace $out/share/applications/station-electron.desktop \
+       --replace "/opt/Terra Station/station-electron" ${pname}
  
-   patches = [
-@@ -106,6 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # using `pnpm exec` here apparently makes it ignore ELECTRON_SKIP_BINARY_DOWNLOAD
-     ./node_modules/.bin/electron-builder \
-       --dir \
-+      -c.asarUnpack="**/*.node" \
-       -c.electronDist=${electron}/libexec/electron \
-       -c.electronVersion=${electron.version}
-   '';
-@@ -115,8 +126,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-       runHook preInstall
- 
--      mkdir -p $out/opt/Vesktop/resources
--      cp dist/linux-*unpacked/resources/app.asar $out/opt/Vesktop/resources
-+      mkdir -p $out/opt/Vesktop
-+      cp -r dist/linux-*unpacked/resources $out/opt/Vesktop/
- 
-       pushd build
-       ${libicns}/bin/icns2png -x icon.icns

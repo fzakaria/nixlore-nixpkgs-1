@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poweralertd: 0.2.0 -> 0.3.0
-Date: Wed, 24 Apr 2024 09:53:41 +0000
-Message-ID: <305718.merged.1713952421@nixpkgs.nixlore.dev>
-In-Reply-To: <305718@nixpkgs.nixlore.dev>
-References: <305718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drbd driver: 9.2.7 -> 9.2.8
+Date: Wed, 24 Apr 2024 12:24:19 +0000
+Message-ID: <305563.r2019710661@nixpkgs.nixlore.dev>
+In-Reply-To: <305563@nixpkgs.nixlore.dev>
+References: <305563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305718
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305563#pullrequestreview-2019710661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a456ca79d7fc904db2b0ba599fb44257fff880.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

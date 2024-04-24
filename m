@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] private-gpt: init at 0.5.0
-Date: Wed, 24 Apr 2024 13:07:52 +0000
-Message-ID: <305586.rc1577854801@nixpkgs.nixlore.dev>
-In-Reply-To: <305586.rc1577854214@nixpkgs.nixlore.dev>
-References: <305586@nixpkgs.nixlore.dev> <305586.rc1577854214@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 13:17:16 +0000
+Message-ID: <305586.rc1577869766@nixpkgs.nixlore.dev>
+In-Reply-To: <305586.rc1577819802@nixpkgs.nixlore.dev>
+References: <305586@nixpkgs.nixlore.dev> <305586.rc1577819802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586#discussion_r1577854801
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305586#discussion_r1577869766
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +  # This is need for running the tests and the service in offline mode,
-> +  # See related issue at https://github.com/zylon-ai/private-gpt/issues/1870
-> +  passthru.cl100k_base.tiktoken = fetchurl {
-> +    url = "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken";
-> +    hash = "sha256-Ijkht27pm96ZW3/3OFE+7xAPtR0YyTWXoRO8/+hlsqc=";
-> +  };
-> +
-> +  passthru.optional-dependencies = with python3.pkgs; {
+> +    llama-index-core
+> +    llama-index-readers-file
+> +    python-multipart
+> +    pyyaml
+> +    transformers
+> +    uvicorn
+> +    watchdog
+> +  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 
-Ideally, you wouldn't pull this through `python.pkgs` to allow for overrides.
+What do you suggest instead? I've been checking out other derivations and they are using a similar pattern.

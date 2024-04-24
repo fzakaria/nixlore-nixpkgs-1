@@ -1,28 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: eliminate extra postgres package for local databases
-Date: Wed, 24 Apr 2024 21:30:03 +0000
-Message-ID: <278152.rc1578541897@nixpkgs.nixlore.dev>
-In-Reply-To: <278152.rc1576808066@nixpkgs.nixlore.dev>
-References: <278152@nixpkgs.nixlore.dev> <278152.rc1576808066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgp: 1.15.1 -> 2.0
+Date: Wed, 24 Apr 2024 21:32:51 +0000
+Message-ID: <278232.c2075885732@nixpkgs.nixlore.dev>
+In-Reply-To: <278232@nixpkgs.nixlore.dev>
+References: <278232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278152#discussion_r1578541897
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278232#issuecomment-2075885732
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -228,13 +228,15 @@ in
-> [...]
->        {
->          after = [ "network-online.target" ];
->          wantedBy = [ "multi-user.target" ];
-> +
-> +        path = [ config.services.postgresql.package ];
->          script = let
-> -          psql = "${lib.optionalString (!localDB) "PGPASSFILE=${cfg.database.passwordFile}"} ${pkgs.postgresql}/bin/psql ${lib.optionalString (!localDB) "-h ${cfg.database.host} -U ${cfg.database.username} "} ${cfg.database.dbname}";
-> +          postgresBinary = if cfg.database.host == "localhost" then "psql" else "${pkgs.postgresql}/bin/psql";
+FWIW (after manually `chmod`'ing the `/sys/class/drm/card1/` file mentioned inthhe script) I managed to get a capture from vkcube running with RADV:
 
-Ehh, no worries at all!
-Looking good now, thanks!
+```
+MESA_VK_TRACE=rmv,rgp,rra MESA_VK_TRACE_FRAME=100 vkcube
+```
+
+The rmv trace still failed, presumably because of the `/sys/kernel/tracing` issues, but rgp worked and rra worked on another application I tried (that actually uses ray tracing).

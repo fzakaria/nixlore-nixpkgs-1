@@ -1,86 +1,77 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: fix symlink to guest additions iso
-Date: Wed, 24 Apr 2024 17:28:14 +0000
-Message-ID: <306592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: fix symlink to guest additions iso
+Date: Wed, 24 Apr 2024 17:28:15 +0000
+Message-ID: <306592.patch.331d80d9e534@nixpkgs.nixlore.dev>
+In-Reply-To: <306592@nixpkgs.nixlore.dev>
+References: <306592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306592/commits/331d80d9e534d94478f709b8758b2c1248d70469
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Before the commit at hand, the build recipe of
+the guest additions iso put the iso file in a directory, with
+a name that includes the nix store hash of the fetchurl result.
+The virtualbox build recipe doesn't know about
+that hash and creates a link without target.
+Symptom of this bug is that VirtualBox won't find the iso and
+will download it when the user wants to insert the guest iso.
 
-The menu entry "Insert Guest Additions CD image..." of a running VirtualBox VM window currently fails to locate the file on disk and wants to the download the file.  This is caused by a broken symlink in the virtualbox package.
-
-The pull request fixes the symlink and adds a tiny test so the build fails if the iso image is missing.
-
-Notifying VirtualBox maintainers: @svanderburg @friedrichaltheide @blitz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  28 packages built:
-
-- linuxKernel.packages.linux_4_19.virtualbox
-- linuxKernel.packages.linux_4_19_hardened.virtualbox
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxKernel.packages.linux_5_10_hardened.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxKernel.packages.linux_5_15_hardened.virtualbox
-- linuxKernel.packages.linux_5_4.virtualbox
-- linuxKernel.packages.linux_5_4_hardened.virtualbox
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxKernel.packages.linux_6_1_hardened.virtualbox
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_6_hardened.virtualbox)
-- linuxKernel.packages.linux_6_8.virtualbox
-- linuxKernel.packages.linux_latest_libre.virtualbox
-- linuxKernel.packages.linux_libre.virtualbox
-- linuxKernel.packages.linux_lqx.virtualbox
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
-- linuxKernel.packages.linux_zen.virtualbox
-- virtualbox
-- virtualbox.modsrc
-- virtualboxHardened
-- virtualboxHardened.modsrc
-- virtualboxHeadless
-- virtualboxHeadless.modsrc
-- virtualboxKvm
-- virtualboxWithExtpack
-- virtualboxWithExtpack.modsrc
-
+The commit implements two changes:
+* The iso build recipe is simplified so its result is
+  the direct result of `fetchurl`, i.e., it is the iso
+  file without being wrapped in a dedicated directory.
+* The symlink now simply points to the result of
+  the fetchurl call, hence to the iso file, as it should.
 ---
+ .../virtualization/virtualbox/default.nix     |  2 +-
+ .../guest-additions-iso/default.nix           | 19 ++++---------------
+ 2 files changed, 5 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306592
-base-commit: 6c8398505cfbbc3c08ef37ff3d399c0d44b89588
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 314d8136b852..851e66f0aa72 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -251,7 +251,7 @@ in stdenv.mkDerivation {
+ 
+     mkdir -p "$out/share/virtualbox"
+     cp -rv src/VBox/Main/UnattendedTemplates "$out/share/virtualbox"
+-    ln -s "${virtualboxGuestAdditionsIso}/VBoxGuestAdditions_${version}.iso" "$out/share/virtualbox/VBoxGuestAdditions.iso"
++    ln -s "${virtualboxGuestAdditionsIso}" "$out/share/virtualbox/VBoxGuestAdditions.iso"
+   '';
+ 
+   preFixup = optionalString (!headless) ''
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
+index d2f9bc62ba18..cd2f58afc92a 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
+@@ -1,22 +1,11 @@
+-{ stdenv, fetchurl, lib, virtualbox}:
++{ fetchurl, lib, virtualbox}:
+ 
+ let
+   inherit (virtualbox) version;
+ in
+-stdenv.mkDerivation rec {
+-  pname = "VirtualBox-GuestAdditions-iso";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
+-    sha256 = "0efbcb9bf4722cb19292ae00eba29587432e918d3b1f70905deb70f7cf78e8ce";
+-  };
+-
+-  buildCommand = ''
+-    mkdir -p $out
+-    cp $src $out/
+-  '';
+-
++fetchurl {
++  url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
++  sha256 = "0efbcb9bf4722cb19292ae00eba29587432e918d3b1f70905deb70f7cf78e8ce";
+   meta = {
+     description = "Guest additions ISO for VirtualBox";
+     longDescription = ''

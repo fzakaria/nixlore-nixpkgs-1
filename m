@@ -1,23 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: support wayland
-Date: Wed, 24 Apr 2024 14:18:12 +0000
-Message-ID: <306362.rc1577975905@nixpkgs.nixlore.dev>
-In-Reply-To: <306362.patch.6f1a36192557@nixpkgs.nixlore.dev>
-References: <306362@nixpkgs.nixlore.dev> <306362.patch.6f1a36192557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree.meta.homepage: update
+Date: Wed, 24 Apr 2024 14:18:19 +0000
+Message-ID: <306467.r2020018704@nixpkgs.nixlore.dev>
+In-Reply-To: <306467@nixpkgs.nixlore.dev>
+References: <306467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306362#discussion_r1577975905
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306467#pullrequestreview-2020018704
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-> @@ -33,6 +35,8 @@ mkDerivationWith python3.pkgs.buildPythonApplication {
->  
->    buildInputs = [
->      gtk3
-> +    qtwayland
-> +    wayland
+Approved.
 
-Please use `lib.optionals stdenv.isLinux`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

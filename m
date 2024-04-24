@@ -1,15 +1,25 @@
-From: "jcekstrom-xumo" <jcekstrom-xumo@users.noreply.github.com>
+From: "sdellysse" <sdellysse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated tsduck version from 3.31-2761 -> 3.37-3670
-Date: Wed, 24 Apr 2024 20:42:22 +0000
-Message-ID: <306635.closed.1713991342@nixpkgs.nixlore.dev>
-In-Reply-To: <306635@nixpkgs.nixlore.dev>
-References: <306635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Filebrowser service
+Date: Wed, 24 Apr 2024 20:48:27 +0000
+Message-ID: <306615.rc1578504392@nixpkgs.nixlore.dev>
+In-Reply-To: <306615.rc1578424968@nixpkgs.nixlore.dev>
+References: <306615@nixpkgs.nixlore.dev> <306615.rc1578424968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306635
-X-GitHub-Login: jcekstrom-xumo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306615#discussion_r1578504392
+X-GitHub-Login: sdellysse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -19038,6 +19038,12 @@
+>      githubId = 8904314;
+>      name = "Konstantin Nick";
+>    };
+> +  sqlazer = {
+> +    email = "me@sqlazer.com";
+> +    github = "sdellysse";
+> +    githubId = "293035";
+
+thanks!

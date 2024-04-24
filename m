@@ -1,29 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmltoman: init at 0.6
-Date: Wed, 24 Apr 2024 10:42:02 +0000
-Message-ID: <305096.rc1577678426@nixpkgs.nixlore.dev>
-In-Reply-To: <305096.patch.40df049f425e@nixpkgs.nixlore.dev>
-References: <305096@nixpkgs.nixlore.dev> <305096.patch.40df049f425e@nixpkgs.nixlore.dev>
+Date: Wed, 24 Apr 2024 10:43:05 +0000
+Message-ID: <305096.rc1577679574@nixpkgs.nixlore.dev>
+In-Reply-To: <305096.rc1572117337@nixpkgs.nixlore.dev>
+References: <305096@nixpkgs.nixlore.dev> <305096.rc1572117337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305096#discussion_r1577678426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305096#discussion_r1577679574
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
-> @@ -0,0 +1,53 @@
+> @@ -0,0 +1,52 @@
 > [...]
-> +    installManPage $out/*.1
-> +    rm -rf $out/*.1
-> +  '';
+> +    perl
+> +  ];
 > +
-> +  dontInstall = true;
+> +  buildInputs = [
+> +    perl538Packages.XMLTokeParser
+> +  ];
 > +
-> +  meta = with lib; {
-> +    description = "Two very simple scripts for converting xml to groff or html.";
+> +  buildPhase = ''
 
-```suggestion
-    description = "Two very simple scripts for converting xml to groff or html";
-```
+Didn't resolve this. Also overriding phases need adding `runHook`: `runHook preBuild` and `runHook postBuild`

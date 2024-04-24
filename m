@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
-Date: Wed, 24 Apr 2024 20:57:23 +0000
-Message-ID: <304761.c2075826897@nixpkgs.nixlore.dev>
-In-Reply-To: <304761@nixpkgs.nixlore.dev>
-References: <304761@nixpkgs.nixlore.dev>
+Subject: Re: Foldingathome ROCM GPU Support
+Date: Wed, 24 Apr 2024 21:58:28 +0000
+Message-ID: <304868.c2075915713@nixpkgs.nixlore.dev>
+In-Reply-To: <304868@nixpkgs.nixlore.dev>
+References: <304868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#issuecomment-2075826897
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304868#issuecomment-2075915713
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test failure on x86_64-linux should probably be investigated.  Is it just racy perhaps?
+Not sure how to do that sorry. What package would provide libstdc++? I asked on Matrix and was told it should already be part of stdenv.

@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: remove
-Date: Wed, 24 Apr 2024 10:17:17 +0000
-Message-ID: <305268.c2074608745@nixpkgs.nixlore.dev>
-In-Reply-To: <305268@nixpkgs.nixlore.dev>
-References: <305268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamin, fileschanged: remove
+Date: Wed, 24 Apr 2024 10:39:06 +0000
+Message-ID: <305197.c2074647648@nixpkgs.nixlore.dev>
+In-Reply-To: <305197@nixpkgs.nixlore.dev>
+References: <305197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305268#issuecomment-2074608745
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305197#issuecomment-2074647648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like there was only this package in the file. I've removed the file itself and its respective reference. Thanks for catching it.
+Looks like this breaks evaluation of `gnome_vfs`.
 
-Maybe we should choose another example for this? CC @roberth
+That should be removed too but Java depends on it and it will need to be removed there (see also https://github.com/NixOS/nixpkgs/pull/73407).

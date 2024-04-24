@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/vaultwarden: drop outdated ownership requirements for environmentFile
-Date: Wed, 24 Apr 2024 13:15:39 +0000
-Message-ID: <304825.c2074924686@nixpkgs.nixlore.dev>
-In-Reply-To: <304825@nixpkgs.nixlore.dev>
-References: <304825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.10.4 -> 1.11.0
+Date: Wed, 24 Apr 2024 13:17:33 +0000
+Message-ID: <305054.merged.1713964653@nixpkgs.nixlore.dev>
+In-Reply-To: <305054@nixpkgs.nixlore.dev>
+References: <305054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304825#issuecomment-2074924686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305054
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those where from back when the service sourced the envs itself and not systemd.
-
-PS: you don't need to write such lengthy explanations. I already got just from the title what you meant :)
+Merged into master as db9627d93457466eef038192e36cb3748e799b36.

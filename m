@@ -1,18 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apptainer, singularity: format Nix expression according to Nix RFC 166
-Date: Thu, 25 Apr 2024 12:55:01 +0000
-Message-ID: <306656.r2022416557@nixpkgs.nixlore.dev>
-In-Reply-To: <306656@nixpkgs.nixlore.dev>
-References: <306656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.22.2 -> 1.23.0
+Date: Thu, 25 Apr 2024 12:57:55 +0000
+Message-ID: <306675.r2022423501@nixpkgs.nixlore.dev>
+In-Reply-To: <306675@nixpkgs.nixlore.dev>
+References: <306675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306656#pullrequestreview-2022416557
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306675#pullrequestreview-2022423501
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I understand correctly:
+Approved.
 
-- The new revision doesn't include any manual edits, it's a fully automated reformatting.
-- The custom nixfmt patches will eventually make their way into nixpkgs' `nixfmt-rfc-style` package?
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

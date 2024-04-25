@@ -1,37 +1,39 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_evolution-ews:_3.50.3_=E2=86=92_3.52.0?=
-Date: Thu, 25 Apr 2024 02:52:41 +0000
-Message-ID: <306687.patch.cf9c7d0ceb87@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_gnome.adwaita-icon-theme:_45.0_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:52:42 +0000
+Message-ID: <306687.patch.830d591fc690@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/cf9c7d0ceb872a6bf243ce4461a5835b36881294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/830d591fc6905b18e63048bac5b4051dc80ca530
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.50.3...3.52.0
+https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/compare/45.0...46.0
+
+Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
+ pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index a6a6efa77266..f80a4b7b76f3 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+index 5d287f4e6fd9..324d439d7589 100644
+--- a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
+@@ -13,11 +13,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.50.3";
-+  version = "3.52.0";
+   pname = "adwaita-icon-theme";
+-  version = "45.0";
++  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "4vpZQTdq1X4H0mc/hnbDH38rBo1J9o6g+4uv6rtSm+0=";
-+    hash = "sha256-1MG+CztqdsZM//FkDogr3nZOzAAYhzZx88m9R5kJpa4=";
+     url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "JEK/sG9ObMlb9uJoL9/5j6Xt3GiHUbnWIVxiPLTkL/E=";
++    hash = "sha256-S8tTm9ddZNo4XW+gjLqp3erOtqyOgrhbpsQRF79bpk4=";
    };
  
-   patches = [
+   nativeBuildInputs = [

@@ -1,23 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httm: 0.23.3 -> 0.38.1
-Date: Thu, 25 Apr 2024 17:46:44 +0000
-Message-ID: <306783.c2077830466@nixpkgs.nixlore.dev>
-In-Reply-To: <306783@nixpkgs.nixlore.dev>
-References: <306783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glfw-wayland-minecraft: drop
+Date: Thu, 25 Apr 2024 17:47:58 +0000
+Message-ID: <306827.c2077832596@nixpkgs.nixlore.dev>
+In-Reply-To: <306827@nixpkgs.nixlore.dev>
+References: <306827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306783#issuecomment-2077830466
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306827#issuecomment-2077832596
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @Flakebi!
+Result of `nixpkgs-review pr 306827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs:
+  2 packages built:
 
-Result of `nixpkgs-review pr 306783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- httm
+- prismlauncher
+- prismlauncher-qt5

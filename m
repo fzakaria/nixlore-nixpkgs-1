@@ -1,72 +1,65 @@
-From: "illode" <illode@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Openobserve
-Date: Thu, 25 Apr 2024 01:49:53 +0000
-Message-ID: <306680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: 9.0.0 -> 9.1.1
+Date: Thu, 25 Apr 2024 01:50:07 +0000
+Message-ID: <306681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306680
-X-GitHub-Login: illode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306681
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#openobserve` on current nixpkgs unstable
+Straightforward version bump. Tested on some images -- seems to work.
 
-### Build log
-```
-❯ nix shell nixpkgs#openobserve
-error: builder for '/nix/store/8spcpy4jv87djwi9cig037l52072bkd2-openobserve-0.9.1.drv' failed with exit code 101;
-       last 25 log lines:
-       >    Compiling datafusion-common v35.0.0
-       >    Compiling config v0.1.0 (/build/source/src/config)
-       >    Compiling ingester v0.1.0 (/build/source/src/ingester)
-       >    Compiling datafusion-expr v35.0.0
-       >    Compiling datafusion-physical-expr v35.0.0
-       >    Compiling datafusion-execution v35.0.0
-       >    Compiling datafusion-sql v35.0.0
-       >    Compiling datafusion-physical-plan v35.0.0
-       >    Compiling datafusion-optimizer v35.0.0
-       >    Compiling datafusion v35.0.0
-       >    Compiling infra v0.1.0 (/build/source/src/infra)
-       > error[E0599]: no method named `value` found for struct `std::collections::btree_map::Cursor` in the current scope
-       >   --> src/common/infra/cluster.rs:85:34
-       >    |
-       > 85 |         if let Some(uuid) = iter.value() {
-       >    |                                  ^^^^^ method not found in `Cursor<'_, u64, String>`
-       >
-       > error[E0599]: no method named `move_next` found for struct `std::collections::btree_map::Cursor` in the current scope
-       >   --> src/common/infra/cluster.rs:88:14
-       >    |
-       > 88 |         iter.move_next();
-       >    |              ^^^^^^^^^ method not found in `Cursor<'_, u64, String>`
-       >
-       > For more information about this error, try `rustc --explain E0599`.
-       > error: could not compile `openobserve` (lib) due to 2 previous errors
-       For full logs, run 'nix log /nix/store/8spcpy4jv87djwi9cig037l52072bkd2-openobserve-0.9.1.drv'.
-```
-### Notify maintainers
-@happysalada
+Changelog: <https://github.com/shssoichiro/oxipng/releases>
 
-### Metadata
+Changes since 9.0.0:
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.7-zen1-1-zen, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/home/illode/.nix-defexpr/channels/nixpkgs`
-```
++ [Build] Change man page generation path to resolve issue with cargo publish.
++ [Improvement] Add --keep display equivalent to --strip safe.
++ [Improvement] Add modified zeng palette sorting method, improving optimization of indexed images.
++ [Improvement] If only one filter is specified, guarantee to only use this one.
++ [Improvement] Evaluate low-depth indexed even if low-depth grayscale was already achieved.
++ [Bugfix] Fix battiato palette sorting method not being used if the input was not already indexed.
++ [Bugfix] Fix rare crash caused by a truncated palette.
++ [Build] Reduce size of binaries.
++ [Build] Add man page generation.
++ [Build] Publish deb archives for Linux.
++ [Misc] Bump minimum Rust version to 1.74.0.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/306680
+GitHub: https://github.com/NixOS/nixpkgs/pull/306681
+base-commit: ae912928fc3410976c2a85883b95fe5908377ed6

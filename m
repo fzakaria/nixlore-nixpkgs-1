@@ -1,15 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Thu, 25 Apr 2024 17:33:08 +0000
-Message-ID: <304812.c2077807696@nixpkgs.nixlore.dev>
-In-Reply-To: <304812@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev>
+Subject: Re: Package request: RimSort
+Date: Thu, 25 Apr 2024 17:44:21 +0000
+Message-ID: <304832.c2077825322@nixpkgs.nixlore.dev>
+In-Reply-To: <304832@nixpkgs.nixlore.dev>
+References: <304832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2077807696
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304832#issuecomment-2077825322
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issue: https://github.com/NixOS/nixpkgs/issues/303156
+> "RimWorldLinux" being the name of the executable, which is present in that dir and can be used to launch the game.
+
+you're saying the file is there but rimsort says its not?
+
+i.e  running `ls /home/dan/.local/share/Steam/steamapps/common/RimWorld` says `RimWorldLinux` ?

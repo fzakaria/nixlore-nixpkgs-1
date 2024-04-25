@@ -1,15 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra on darwin
-Date: Thu, 25 Apr 2024 17:04:00 +0000
-Message-ID: <305013.c2077759034@nixpkgs.nixlore.dev>
-In-Reply-To: <305013@nixpkgs.nixlore.dev>
-References: <305013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
+Date: Thu, 25 Apr 2024 17:33:08 +0000
+Message-ID: <304812.c2077807696@nixpkgs.nixlore.dev>
+In-Reply-To: <304812@nixpkgs.nixlore.dev>
+References: <304812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305013#issuecomment-2077759034
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2077807696
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like some kind of warning, bcz a recommended package is missing. If you create a shell with codetools included, it should go away, no?
+Related issue: https://github.com/NixOS/nixpkgs/issues/303156

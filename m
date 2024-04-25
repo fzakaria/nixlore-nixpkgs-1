@@ -1,60 +1,32 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stats: add passthru.updateScript
-Date: Thu, 25 Apr 2024 09:24:43 +0000
-Message-ID: <306740.patch.f95cc97bd0f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stats: add maintainer donteatoreo
+Date: Thu, 25 Apr 2024 09:24:44 +0000
+Message-ID: <306740.patch.3a16cf1ad457@nixpkgs.nixlore.dev>
 In-Reply-To: <306740@nixpkgs.nixlore.dev>
 References: <306740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306740/commits/f95cc97bd0f4a7cb24680f1b1c056f61b4138f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306740/commits/3a16cf1ad457c9eae7806aaa628132f8617fec7c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 748d185aa1a7f5ff8e418b8b730069be8b558ec5)
+(cherry picked from commit a359b46f7f721b9627c862b697e767ae7631df16)
 ---
- pkgs/by-name/st/stats/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/by-name/st/stats/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index ed71e50f2bae..1a094e29bb54 100644
+index 1a094e29bb54..b907d5b2db81 100644
 --- a/pkgs/by-name/st/stats/package.nix
 +++ b/pkgs/by-name/st/stats/package.nix
-@@ -2,6 +2,10 @@
- , stdenvNoCC
- , fetchurl
- , undmg
-+, writeShellApplication
-+, curl
-+, jq
-+, common-updater-scripts
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -12,6 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
-     hash = "sha256-CdTY5Qv/xF9ItNgHQFqec5nKObnImx/+MuFShTfdrAo=";
-   };
-+
-   sourceRoot = ".";
- 
-   nativeBuildInputs = [ undmg ];
-@@ -25,6 +30,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "stats-update-script";
-+    runtimeInputs = [ curl jq common-updater-scripts ];
-+    text = ''
-+      set -euo pipefail
-+      url="$(curl --silent "https://api.github.com/repos/exelban/stats/tags?per_page=1")"
-+      version="$(echo "$url" | jq -r '.[0].name' | cut -c 2-)"
-+      update-source-version stats "$version" --file=./pkgs/by-name/st/stats/package.nix
-+    '';
-+  });
-+
-   meta = with lib; {
-     description = "macOS system monitor in your menu bar";
+@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
      homepage = "https://github.com/exelban/stats";
+     license = licenses.mit;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [ emilytrau Enzime ];
++    maintainers = with maintainers; [ emilytrau Enzime donteatoreo ];
+     platforms = platforms.darwin;
+   };
+ })

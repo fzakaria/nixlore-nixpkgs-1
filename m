@@ -1,41 +1,45 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_028/100]_d-spy:_1.8.0_=E2=86=92_1.10.0?=
-Date: Thu, 25 Apr 2024 02:52:37 +0000
-Message-ID: <306687.patch.4bc50c47f552@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_029/100]_epiphany:_45.3_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:52:38 +0000
+Message-ID: <306687.patch.a461a0f72206@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4bc50c47f55223c53bb773d4999036f3661087ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/a461a0f72206c262112dfd0bd202e4395fc2bc69
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/d-spy/-/compare/1.8.0...1.10.0
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/45.3...46.0
+
+Remove Safe Browsing support
+https://github.com/GNOME/epiphany/commit/4cfb37b4a6690503cf4f2264ed602a582b73668a
+
+Add PKCS11 (smartcard) support
+https://github.com/GNOME/epiphany/commit/d1f428e9bdedea625903e4a83ca039d976a96d99
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/tools/misc/d-spy/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/d-spy/default.nix b/pkgs/development/tools/misc/d-spy/default.nix
-index e48a51f4870f..c2812c2e1209 100644
---- a/pkgs/development/tools/misc/d-spy/default.nix
-+++ b/pkgs/development/tools/misc/d-spy/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
+index efac41be7ce5..22dedcafe5a8 100644
+--- a/pkgs/desktops/gnome/core/epiphany/default.nix
++++ b/pkgs/desktops/gnome/core/epiphany/default.nix
+@@ -36,11 +36,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "d-spy";
--  version = "1.8.0";
-+  version = "1.10.0";
- 
-   outputs = [ "out" "lib" "dev" ];
+   pname = "epiphany";
+-  version = "45.3";
++  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/d-spy/${lib.versions.majorMinor version}/d-spy-${version}.tar.xz";
--    sha256 = "+J15XQaG2C2h3OsjYUj3zlTVynjwuY4PEzayY6WvzqE=";
-+    hash = "sha256-VVgSucZUBVHaWZ7oFHiArTkVuTyH4XV7bRz9kKDgXlM=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "bDAum91mKQyw4m9ihDzUxDWklVq9u08VHwfcgEldZzA=";
++    hash = "sha256-9DSPLPUcB8DBBtEwFy1NI/LNQGh3Hh3gB7dYyireVmA=";
    };
  
    nativeBuildInputs = [

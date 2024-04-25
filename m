@@ -1,43 +1,51 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_gtk-doc:_1.33.2_=E2=86=92_1.34.0?=
-Date: Thu, 25 Apr 2024 02:53:39 +0000
-Message-ID: <306687.patch.568f79a91d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] libsecret: Use env.prepend() for test environment setup
+Date: Thu, 25 Apr 2024 02:53:40 +0000
+Message-ID: <306687.patch.70aad6355668@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/568f79a91d1313bb8a14d0ae970a1e52ba0ff2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/70aad6355668cf5750c01cc51ec176c1ba106768
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk-doc/-/compare/1.33.2...1.34.0
+Starting from GLib / gobject-introspection 2.80, GLib introspection data
+is provided by GLib itself instead of gobject-introspection. This causes
+tests failures because env.set() resets the environment and GLib is missing
+from GI_TYPELIB_PATH:
 
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+gi.RepositoryError: Typelib file for namespace 'Gio', version '2.0' not found
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libsecret/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 18d53e51da43..b21bdfc500da 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -14,7 +14,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gtk-doc";
--  version = "1.33.2";
-+  version = "1.34.0";
- 
-   outputDevdoc = "out";
- 
-@@ -25,7 +25,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "A6OXpazrJ05SUIO1ZPVN0xHTXOSov8UnPvUolZAv/Iw=";
-+    hash = "sha256-Jt6d5wbhAoSQ2sWyYWW68Y81duc3+QOJK/5JR/lCmnQ=";
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 514b8c05177b..b242b54d0d5f 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch2
+ , glib
+ , meson
+ , ninja
+@@ -33,6 +34,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Fj0I14O+bUq5qXnOtaT+y8HZZg08NBaMWBMBzVORKyA=";
    };
  
-   patches = [
++  patches = [
++    # https://gitlab.gnome.org/GNOME/libsecret/-/merge_requests/141
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/libsecret/-/commit/208989323211c756dff690115e5cbde5ef7491ce.patch";
++      hash = "sha256-DtRbqyyoMttEYf6B16m9O72Yjurv6rpbnqH7AlrAU4k=";
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];

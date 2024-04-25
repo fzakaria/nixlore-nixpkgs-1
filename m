@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add libjxl support
-Date: Thu, 25 Apr 2024 06:44:04 +0000
-Message-ID: <306691.c2076481774@nixpkgs.nixlore.dev>
-In-Reply-To: <306691@nixpkgs.nixlore.dev>
-References: <306691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mimikatz: init at 2.2.0-20220919
+Date: Thu, 25 Apr 2024 06:44:10 +0000
+Message-ID: <306717.r2021663203@nixpkgs.nixlore.dev>
+In-Reply-To: <306717@nixpkgs.nixlore.dev>
+References: <306717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306691#issuecomment-2076481774
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306717#pullrequestreview-2021663203
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JXL support was already added in #303730 which is currently in staging and is going to be merged into master in the current staging-next cycle #306080
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

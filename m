@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Stalwart
-Date: Thu, 25 Apr 2024 17:31:52 +0000
-Message-ID: <303014.closed.1714066312@nixpkgs.nixlore.dev>
-In-Reply-To: <303014@nixpkgs.nixlore.dev>
-References: <303014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks: unstable-2024-04-02 -> unstable-2024-04-08
+Date: Thu, 25 Apr 2024 21:50:29 +0000
+Message-ID: <302819.c2078233191@nixpkgs.nixlore.dev>
+In-Reply-To: <302819@nixpkgs.nixlore.dev>
+References: <302819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303014
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302819#issuecomment-2078233191
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/306865

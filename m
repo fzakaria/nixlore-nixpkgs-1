@@ -1,42 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_at-spi2-core:_2.50.2_=E2=86=92_2.52.0?=
-Date: Thu, 25 Apr 2024 02:53:27 +0000
-Message-ID: <306687.patch.57835749cdc4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_glib-networking:_2.78.1_=E2=86=92_2.80.0?=
+Date: Thu, 25 Apr 2024 02:53:28 +0000
+Message-ID: <306687.patch.84d556cb74d9@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/57835749cdc45363064eec8e2c3398f7ed268cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/84d556cb74d9d4f839f4083529999be86c2b44fe
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_50_2...AT_SPI2_CORE_2_52_0
+https://gitlab.gnome.org/GNOME/glib-networking/-/compare/2.78.1...2.80.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ pkgs/development/libraries/glib-networking/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 270f624965f6..c70044308d02 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 39e17a894cb7..d74acc063e5c 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -19,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.50.2";
-+  version = "2.52.0";
+   pname = "glib-networking";
+-  version = "2.78.1";
++  version = "2.80.0";
  
-   outputs = [ "out" "dev" ];
-   separateDebugInfo = true;
+   outputs = [ "out" "installedTests" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-W4GxRhpi3Y++0aJ2+p71txEvmuX/huHjKtlkS2VP94w=";
-+    hash = "sha256-CsP8gyDI0B+hR8Jyun+gOAY4nGsD08QG0II+MONf9as=";
+-    sha256 = "5I8t27BJgyy7CSMFKcXkXayp8N8O2jJfgy9zeYWb8J8=";
++    hash = "sha256-2PTxqrITF5rjNRYXtZ2rXea8yeeFAh7uF4mY69S7Os8=";
    };
  
-   nativeBuildInputs = [
+   patches = [

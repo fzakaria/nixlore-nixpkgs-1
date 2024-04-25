@@ -1,13 +1,13 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] laudanum: init at 1.0-unstable-2017-12-15
-Date: Thu, 25 Apr 2024 06:07:21 +0000
-Message-ID: <289374.rc1578917933@nixpkgs.nixlore.dev>
-In-Reply-To: <289374.patch.f3d8eed045b1@nixpkgs.nixlore.dev>
-References: <289374@nixpkgs.nixlore.dev> <289374.patch.f3d8eed045b1@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 07:44:00 +0000
+Message-ID: <289374.rc1579028724@nixpkgs.nixlore.dev>
+In-Reply-To: <289374.rc1578917933@nixpkgs.nixlore.dev>
+References: <289374@nixpkgs.nixlore.dev> <289374.rc1578917933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289374#discussion_r1578917933
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289374#discussion_r1579028724
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/laudanum
 > +    rm CREDITS GPL README
 
-Not necessary to remove these files
+Fixed.

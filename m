@@ -1,55 +1,68 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_gnome-connections:_45.0_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:21 +0000
-Message-ID: <306687.patch.293b606284c8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_gnome.gnome-maps:_45.5_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:53:22 +0000
+Message-ID: <306687.patch.4a4a56f37fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/293b606284c8dcc014baec198f1fa9a9eb0a2a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4a4a56f37fb70b4eef23f3c98d78b68d51980212
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/connections/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v45.5...v46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/apps/gnome-connections/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../gnome/apps/gnome-maps/default.nix         | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-connections/default.nix b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-index 933c80a9ffe9..87499a122bc8 100644
---- a/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-@@ -7,7 +7,6 @@
- , vala
- , gettext
- , itstool
--, appstream-glib
- , desktop-file-utils
- , wrapGAppsHook
- , glib
-@@ -22,11 +21,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+index 730a98e192df..0a962f22047b 100644
+--- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+@@ -24,18 +24,19 @@
+ , gjs
+ , libadwaita
+ , geocode-glib_2
++, tzdata
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gnome-connections";
--  version = "45.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-maps";
+-  version = "45.5";
 +  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ufq1JbkKPifRE8FvuGjCucR7+BSTENFNuGLqGRLAb7g=";
-+    hash = "sha256-+xzqaOeTC73B2yi3zQqaN80xDUtOeHL+gU9QoWqNJdM=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HCD14Q3OaEre+ylhUmJmoiTmxGwW+gO5VK/6Czobt0A=";
++    hash = "sha256-5wl5tWB1uaMFHzdepwgOpIHnvVIp5tgij43pYcriqa4=";
    };
  
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+ 
    nativeBuildInputs = [
-@@ -36,7 +35,6 @@ stdenv.mkDerivation rec {
-     vala
      gettext
-     itstool
--    appstream-glib
-     desktop-file-utils
-     glib # glib-compile-resources
-     wrapGAppsHook
+@@ -80,6 +81,19 @@ stdenv.mkDerivation (finalAttrs: {
+   preCheck = ''
+     # “time.js” included by “timeTest” and “translationsTest” depends on “org.gnome.desktop.interface” schema.
+     export XDG_DATA_DIRS="${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:$XDG_DATA_DIRS"
++    export HOME=$(mktemp -d)
++    export TZDIR=${tzdata}/share/zoneinfo
++
++    # Our gobject-introspection patches make the shared library paths absolute
++    # in the GIR files. When running tests, the library is not yet installed,
++    # though, so we need to replace the absolute path with a local one during build.
++    # We are using a symlink that we will delete before installation.
++    mkdir -p $out/lib/gnome-maps
++    ln -s $PWD/lib/libgnome-maps.so.0 $out/lib/gnome-maps/libgnome-maps.so.0
++  '';
++
++  postCheck = ''
++    rm $out/lib/gnome-maps/libgnome-maps.so.0
+   '';
+ 
+   passthru = {

@@ -1,46 +1,68 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photoprism: 231128-f48ff16ef -> 240420-ef5f14bc4
-Date: Thu, 25 Apr 2024 16:59:22 +0000
-Message-ID: <306824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photoprism: 231128-f48ff16ef -> 240420-ef5f14bc4
+Date: Thu, 25 Apr 2024 16:59:23 +0000
+Message-ID: <306824.patch.067d46bc663d@nixpkgs.nixlore.dev>
+In-Reply-To: <306824@nixpkgs.nixlore.dev>
+References: <306824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306824/commits/067d46bc663dc27a7d7bbdae0b3f65d63bb2260f
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/photoprism/photoprism/releases/tag/240420-ef5f14bc4
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 ---
+ pkgs/servers/photoprism/backend.nix  | 2 +-
+ pkgs/servers/photoprism/default.nix  | 4 ++--
+ pkgs/servers/photoprism/frontend.nix | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306824
-base-commit: 3a23d44ac8a2da7b3cfe6f99841ff27da787db11
+diff --git a/pkgs/servers/photoprism/backend.nix b/pkgs/servers/photoprism/backend.nix
+index 7403f4dc897f..c1fc2f5b00c4 100644
+--- a/pkgs/servers/photoprism/backend.nix
++++ b/pkgs/servers/photoprism/backend.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     substituteInPlace internal/commands/passwd.go --replace '/bin/stty' "${coreutils}/bin/stty"
+   '';
+ 
+-  vendorHash = "sha256-mt2L5vf57/MntjtfJVua799nF4CkRYI8payLoPc0oQA=";
++  vendorHash = "sha256-ogJ/FwWJt1L0NGKX29tqWmHo4WslzC7ck5r7vn5PEuY=";
+ 
+   subPackages = [ "cmd/photoprism" ];
+ 
+diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
+index f2f7914394b8..c9b05257de86 100644
+--- a/pkgs/servers/photoprism/default.nix
++++ b/pkgs/servers/photoprism/default.nix
+@@ -1,14 +1,14 @@
+ { pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, imagemagick, makeWrapper, testers }:
+ 
+ let
+-  version = "231128-f48ff16ef";
++  version = "240420-ef5f14bc4";
+   pname = "photoprism";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    hash = "sha256-gVxKa5JKGz5VSVCuJHat0DWCYaUH+9an6JsYUPe9muQ=";
++    hash = "sha256-oJRd4eTwoTYKAJAsG9y0mnG+zF+eeLlSXNgaKLcb43w=";
+   };
+ 
+   libtensorflow = pkgs.callPackage ./libtensorflow.nix { };
+diff --git a/pkgs/servers/photoprism/frontend.nix b/pkgs/servers/photoprism/frontend.nix
+index 782efb1d0d3d..67f2cdd147a8 100644
+--- a/pkgs/servers/photoprism/frontend.nix
++++ b/pkgs/servers/photoprism/frontend.nix
+@@ -8,7 +8,7 @@ buildNpmPackage {
+     cd frontend
+   '';
+ 
+-  npmDepsHash = "sha256-4bAWSSy7kvG1ChzEb2iuxgWxnkjtJlr7Lm7USbgsmAw=";
++  npmDepsHash = "sha256-mgDg6awsEHkZyMzvFLwlfXGjdvjtwkNJiiNcnRBSJVo=";
+ 
+   installPhase = ''
+     runHook preInstall

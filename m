@@ -1,37 +1,69 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "zaporter-work" <zaporter-work@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.64.113 -> 1.65.122
-Date: Thu, 25 Apr 2024 19:51:39 +0000
-Message-ID: <306847.patch.b14da76975e9@nixpkgs.nixlore.dev>
-In-Reply-To: <306847@nixpkgs.nixlore.dev>
-References: <306847@nixpkgs.nixlore.dev>
+Subject: Build failure: localstack 3.2.0
+Date: Thu, 25 Apr 2024 20:01:33 +0000
+Message-ID: <306848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306847/commits/b14da76975e99eda82a806b97a035dc66f416875
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306848
+X-GitHub-Login: zaporter-work
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-65-122/545456
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 25fe2f3f7a93..3e77fb1bf640 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.64.113";
-+  version = "1.65.122";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    hash = "sha256-T0uVq1yxDXNi6x9ot5bs3NRaOQ+RwBThvULS6EZ+Bdg=";
-+    hash = "sha256-zhRH/EG+8Qx9B2Gm5n9DYVwheyfiqIBwyYygART5b6A=";
-   };
- 
-   dontConfigure = true;
+Steps to reproduce the behavior:
+1. build localstack (from unstable) (version 3.2.0)
+
+https://github.com/NixOS/nixpkgs/blob/572af610f6151fd41c212f897c71f7056e3fb518/pkgs/development/python-modules/localstack/default.nix#L73
+
+shell.nix:
+```
+{pkgs ? import <nixpkgs> {}}: let
+  unstableTarball =
+    fetchTarball
+    https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz;
+  pkgs = import <nixpkgs> {};
+  unstable = import unstableTarball {};
+in
+  pkgs.mkShell {
+    nativeBuildInputs = with pkgs; [
+      unstable.localstack
+    ];
+  }
+
+```
+### Build log
+
+https://gist.github.com/zaporter-work/1b05228b0a3a0647fd04a24f4ae62ca6
+
+### Additional context
+
+localstack 2.3.0 works and so does [this pinned 3.0.0 version](https://lazamar.co.uk/nix-versions/?package=localstack&version=3.0.0&fullName=localstack-3.0.0&keyName=localstack&revision=c407032be28ca2236f45c49cfb2b8b3885294f7f&channel=nixpkgs-unstable#instructions)
+
+### Notify maintainers
+
+@jonringer
+@mweinelt  (tagged because you bumped the version)
+
+### Metadata
+
+(the channel is slightly messed up. I am using 23.11 but with flakes)
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.20240110.3dc440f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/etc/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306848

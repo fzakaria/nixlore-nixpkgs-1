@@ -1,51 +1,42 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_gnome.gnome-keyring:_42.1_=E2=86=92_46.1?=
-Date: Thu, 25 Apr 2024 02:53:26 +0000
-Message-ID: <306687.patch.8a7a27a2a81e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_at-spi2-core:_2.50.2_=E2=86=92_2.52.0?=
+Date: Thu, 25 Apr 2024 02:53:27 +0000
+Message-ID: <306687.patch.57835749cdc4@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8a7a27a2a81ea1ecb664756cbf98cd1ba44f2e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/57835749cdc45363064eec8e2c3398f7ed268cdb
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-keyring/-/compare/42.1...46.1
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_50_2...AT_SPI2_CORE_2_52_0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/gnome-keyring/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-index 6a160f6cf77d..95f90c40a3f0 100644
---- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index 270f624965f6..c70044308d02 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -23,14 +23,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-keyring";
--  version = "42.1";
-+  version = "46.1";
+   pname = "at-spi2-core";
+-  version = "2.50.2";
++  version = "2.52.0";
  
    outputs = [ "out" "dev" ];
+   separateDebugInfo = true;
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-keyring/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
-+    hash = "sha256-sdOukTL/L4s/JaGQeQiSlo49Cs+VKkh+QPZEqFUM4/Y=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-W4GxRhpi3Y++0aJ2+p71txEvmuX/huHjKtlkS2VP94w=";
++    hash = "sha256-CsP8gyDI0B+hR8Jyun+gOAY4nGsD08QG0II+MONf9as=";
    };
  
    nativeBuildInputs = [
-@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--with-pkcs11-config=${placeholder "out"}/etc/pkcs11/" # installation directories
-     "--with-pkcs11-modules=${placeholder "out"}/lib/pkcs11/"
-+    # gnome-keyring doesn't build with ssh-agent by default anymore, we need to
-+    # switch to using gcr https://github.com/NixOS/nixpkgs/issues/140824
-+    "--enable-ssh-agent"
-   ];
- 
-   # Tends to fail non-deterministically.

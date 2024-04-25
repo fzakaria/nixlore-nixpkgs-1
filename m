@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-extras: 7.1.0 -> 7.2.0
-Date: Thu, 25 Apr 2024 11:34:11 +0000
-Message-ID: <306428.merged.1714044851@nixpkgs.nixlore.dev>
-In-Reply-To: <306428@nixpkgs.nixlore.dev>
-References: <306428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.continue.continue 0.8.22 -> 0.8.25
+Date: Thu, 25 Apr 2024 11:44:12 +0000
+Message-ID: <306329.r2022267730@nixpkgs.nixlore.dev>
+In-Reply-To: <306329@nixpkgs.nixlore.dev>
+References: <306329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306329#pullrequestreview-2022267730
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c473a20484bc9683fbe1545e77fffba9ad08329.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.9.1 -> 0.10.1
-Date: Thu, 25 Apr 2024 17:20:47 +0000
-Message-ID: <306393.c2077788214@nixpkgs.nixlore.dev>
-In-Reply-To: <306393@nixpkgs.nixlore.dev>
-References: <306393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.discloud.discloud: init 2.21.2
+Date: Thu, 25 Apr 2024 17:24:41 +0000
+Message-ID: <306549.r2023151030@nixpkgs.nixlore.dev>
+In-Reply-To: <306549@nixpkgs.nixlore.dev>
+References: <306549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306393#issuecomment-2077788214
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306549#pullrequestreview-2023151030
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada I've pushed what I think is the correct test disable flag.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

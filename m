@@ -1,13 +1,13 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] eww: 0.5.0 -> 0.6.0; other cleanup
-Date: Thu, 25 Apr 2024 05:09:58 +0000
-Message-ID: <305784.rc1578852349@nixpkgs.nixlore.dev>
-In-Reply-To: <305784.patch.6753dc2c35f2@nixpkgs.nixlore.dev>
-References: <305784@nixpkgs.nixlore.dev> <305784.patch.6753dc2c35f2@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 05:12:59 +0000
+Message-ID: <305784.rc1578853969@nixpkgs.nixlore.dev>
+In-Reply-To: <305784.rc1578852349@nixpkgs.nixlore.dev>
+References: <305784@nixpkgs.nixlore.dev> <305784.rc1578852349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305784#discussion_r1578852349
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305784#discussion_r1578853969
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-HBBz1NDtj2TnDK5ghDLRrAOwHXDZlzclvVscYnmKGck=";
 > +    rev = "refs/tags/v${version}";
 
-pls remove `refs/tags/` because it already has the tags from the eww repository.
+There's really no reason to remove it; this ensures that we're explicitly fetching a tag and not an identically-named branch, or something else that can confuse an update script or update bot.

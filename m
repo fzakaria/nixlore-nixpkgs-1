@@ -1,21 +1,19 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME does not have a cursor style by default
-Date: Thu, 25 Apr 2024 20:35:35 +0000
-Message-ID: <306678.c2078129700@nixpkgs.nixlore.dev>
-In-Reply-To: <306678@nixpkgs.nixlore.dev>
-References: <306678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] gitlab: 16.10.3 -> 16.10.4
+Date: Thu, 25 Apr 2024 20:39:49 +0000
+Message-ID: <306711.r2023539770@nixpkgs.nixlore.dev>
+In-Reply-To: <306711@nixpkgs.nixlore.dev>
+References: <306711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306678#issuecomment-2078129700
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306711#pullrequestreview-2023539770
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe some app unsets it? I recall KDE Plasma messing up some GNOME theme settings in the past.
+Approved.
 
-That might be it. I only vaguely remember the details, and it might be that both instances happened when switching from Plasma to GNOME (which has happened twice).
+`nixpkgs-review` happy, nixos x86_64. `nixosTests.gitlab` pass.
 
-> Are you able to reproduce it in a clean VM/fresh install from the get go?
-
-I'll see if I have time.
+Reviewed-by: risicle <risicle@users.noreply.github.com>

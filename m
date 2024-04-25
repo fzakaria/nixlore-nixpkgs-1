@@ -1,40 +1,68 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.python-dbusmock: Add missing gobject-introspection
-Date: Thu, 25 Apr 2024 02:53:42 +0000
-Message-ID: <306687.patch.10a97295a202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_094/100]_gst=5Fall=5F1.gstreamer:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
+Date: Thu, 25 Apr 2024 02:53:43 +0000
+Message-ID: <306687.patch.4c214a73c3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/10a97295a20294191bb3ae0c1b3bf4ad0fc7103a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4c214a73c3a45c6935fe3a36e9011cbd483ddf8e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to find GLib typelib:
-ImportError: cannot import name GLib, introspection typelib not found
+https://gstreamer.freedesktop.org/releases/1.24/
+https://gitlab.freedesktop.org/gstreamer/gstreamer/-/compare/1.22.9...1.24.1
 ---
- pkgs/development/python-modules/python-dbusmock/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/gstreamer/core/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
-index 2a676f72832e..cec0275dfdbe 100644
---- a/pkgs/development/python-modules/python-dbusmock/default.nix
-+++ b/pkgs/development/python-modules/python-dbusmock/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , nose
- , dbus
-+, gobject-introspection
- , dbus-python
- , pygobject3
- , bluez
-@@ -40,6 +41,7 @@ in buildPythonPackage rec {
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index be56527ec47b..3e05467ecdf9 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -17,6 +17,7 @@
+ , Cocoa
+ , CoreServices
+ , gobject-introspection
++, rustc
+ , testers
+ # Checks meson.is_cross_build(), so even canExecute isn't enough.
+ , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
+@@ -24,7 +25,7 @@
  
-   nativeCheckInputs = [
-     dbus
-+    gobject-introspection
-     pygobject3
-     bluez
-     pbap-client
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gstreamer";
+-  version = "1.22.9";
++  version = "1.24.1";
+ 
+   outputs = [
+     "bin"
+@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-HnEk00fozcgPCOwdNwwgG+UTACrxECuyDoPFJ5y0jr0=";
++    hash = "sha256-iPw2KajKz3lV2GcbKuhn1KUqB7aUjaoltn/u0i+AVe8=";
+   };
+ 
+   depsBuildBuild = [
+@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     bash-completion
+     gobject-introspection
++    rustc
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap # for setcap binary
+   ] ++ lib.optionals enableDocumentation [
+@@ -94,7 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+       gst/parse/gen_grammar.py.in \
+       gst/parse/gen_lex.py.in \
+       libs/gst/helpers/ptp_helper_post_install.sh \
+-      scripts/extract-release-date-from-doap-file.py
++      scripts/extract-release-date-from-doap-file.py \
++      docs/gst-plugins-doc-cache-generator.py
+   '';
+ 
+   postInstall = ''

@@ -1,26 +1,19 @@
-From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: battery-stats
-Date: Thu, 25 Apr 2024 13:08:41 +0000
-Message-ID: <306776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apptainer, singularity: format Nix expression according to Nix RFC 166
+Date: Thu, 25 Apr 2024 13:08:54 +0000
+Message-ID: <306656.r2022449754@nixpkgs.nixlore.dev>
+In-Reply-To: <306656@nixpkgs.nixlore.dev>
+References: <306656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306776
-X-GitHub-Login: guillaumematheron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306656#pullrequestreview-2022449754
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**simple utility for collecting statistics about the laptop battery charge**
+Approved.
 
-It will query ACPI at regular intervals and write the results to a log file.
+Cool ! LGTM
 
-It also contains a simple plotting utility to show the battery charge over time.
-
-**Metadata**
-
-* homepage URL: https://github.com/petterreinholdtsen/battery-stats
-* license: gpl2
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306776
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

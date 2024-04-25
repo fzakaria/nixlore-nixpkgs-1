@@ -1,74 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_gnome.nautilus:_45.2.1_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:15 +0000
-Message-ID: <306687.patch.429c603fa95f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_sysprof:_45.1_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:53:16 +0000
+Message-ID: <306687.patch.73f6361c94d5@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/429c603fa95fc589bb4e85480e4dc414cca8a1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/73f6361c94d5858b59ee259becacd874e339d5ba
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/nautilus/-/compare/45.2.1...46.0
-
-libxml2 no longer needed (and we don't run xmllint also)
-https://github.com/GNOME/nautilus/commit/9dbef313847eac494581bb86cb24d25e0d8c09ac
-
-Co-Authored-By: Bobby Rong <rjl931189261@126.com>
+https://gitlab.gnome.org/GNOME/sysprof/-/compare/45.1...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/nautilus/default.nix         | 6 ++----
- pkgs/desktops/gnome/core/nautilus/extension_dir.patch | 2 --
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/tools/profiling/sysprof/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
-index 9279d967ccbf..7cc6a526ad7b 100644
---- a/pkgs/desktops/gnome/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome/core/nautilus/default.nix
-@@ -7,7 +7,6 @@
- , gi-docgen
- , docbook-xsl-nons
- , gettext
--, libxml2
- , desktop-file-utils
- , wrapGAppsHook4
- , gtk4
-@@ -39,13 +38,13 @@
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index 96747b52a076..cbd999b2480c 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -24,13 +24,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nautilus";
--  version = "45.2.1";
+ stdenv.mkDerivation rec {
+   pname = "sysprof";
+-  version = "45.1";
 +  version = "46.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "lib" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/nautilus/${lib.versions.major finalAttrs.version}/nautilus-${finalAttrs.version}.tar.xz";
--    sha256 = "ul1T3zmhVVYt+XHvXjHoJwdJBdDEjqseskIaEChLmQ0=";
-+    hash = "sha256-5tde2feqaKAKKlWaC/cBDGB34VjS2QD6NlqJc/bvEc4=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "Mju51YVhPWDEOUYDMUUAEfK5Cz1ScmJb2FjaTBnfLPk=";
++    hash = "sha256-c6p+deurPk4JRqBacj335u5CSeO56ITbo1UAq6Kh0XY=";
    };
  
-   patches = [
-@@ -63,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-     desktop-file-utils
-     gettext
-     gobject-introspection
--    libxml2
-     meson
-     ninja
-     pkg-config
-diff --git a/pkgs/desktops/gnome/core/nautilus/extension_dir.patch b/pkgs/desktops/gnome/core/nautilus/extension_dir.patch
-index a1bdd64f989b..d7cd161a8dfc 100644
---- a/pkgs/desktops/gnome/core/nautilus/extension_dir.patch
-+++ b/pkgs/desktops/gnome/core/nautilus/extension_dir.patch
-@@ -21,6 +21,4 @@ index cd889ff18..e2cd6468e 100644
- +        }
- +
- +        load_module_dir (extensiondir);
-- 
--         eel_debug_call_at_shutdown (free_module_objects);
-      }
+   nativeBuildInputs = [

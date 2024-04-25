@@ -1,19 +1,22 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 14.1.0 -> 14.2.0
-Date: Thu, 25 Apr 2024 18:42:09 +0000
-Message-ID: <306780.r2023321835@nixpkgs.nixlore.dev>
-In-Reply-To: <306780@nixpkgs.nixlore.dev>
-References: <306780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mesa 24.1
+Date: Thu, 25 Apr 2024 18:44:48 +0000
+Message-ID: <306791.rc1579977823@nixpkgs.nixlore.dev>
+In-Reply-To: <306791.rc1579739914@nixpkgs.nixlore.dev>
+References: <306791@nixpkgs.nixlore.dev> <306791.rc1579739914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306780#pullrequestreview-2023321835
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#discussion_r1579977823
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -23,12 +23,14 @@
+>  , libvdpau
+>  , llvmPackages
+>  , lm_sensors
+> +, mesa
 
-Checked and correct
-
-Reviewed-by: gabyx <gabyx@users.noreply.github.com>
+ah, that makes sense. thanks!

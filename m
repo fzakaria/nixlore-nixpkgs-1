@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystfel: 0.10.2 -> 0.11.0
-Date: Thu, 25 Apr 2024 20:50:58 +0000
-Message-ID: <305305.rc1580111958@nixpkgs.nixlore.dev>
-In-Reply-To: <305305.patch.693a4f85a33c@nixpkgs.nixlore.dev>
-References: <305305@nixpkgs.nixlore.dev> <305305.patch.693a4f85a33c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Fix media proxy URLs after upgrade
+Date: Thu, 25 Apr 2024 22:39:11 +0000
+Message-ID: <305155.merged.1714084751@nixpkgs.nixlore.dev>
+In-Reply-To: <305155@nixpkgs.nixlore.dev>
+References: <305155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305305#discussion_r1580111958
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305155
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/crystfel/default.nix b/pkgs/applications/science/physics/crystfel/default.nix
-> @@ -216,9 +234,13 @@ stdenv.mkDerivation rec {
-> [...]
-> +  mesonBuildType = "debugoptimized";
-> +  dontStrip = true;
-> +
->    postInstall = lib.optionalString withBitshuffle ''
->      for file in $out/bin/*; do
-> -      wrapProgram $file --set HDF5_PLUGIN_PATH ${hdf5-external-filter-plugins}/lib/plugins
-> +      wrapProgram $file --set HDF5_PLUGIN_PATH ${hdf5-external-filter-plugins}/lib/plugins \
-> +                        --prefix PATH ":" ${lib.makeBinPath [ millepede-ii ]}
-
-```suggestion
-      wrapProgram $file \
-        --set HDF5_PLUGIN_PATH ${hdf5-external-filter-plugins}/lib/plugins \
-        --prefix PATH ":" ${lib.makeBinPath [ millepede-ii ]}
-```
+Merged into master as f8deac79efed7c6c2e6b830a3f98d491f79d7064.

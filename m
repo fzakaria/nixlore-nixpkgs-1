@@ -1,49 +1,97 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glfw-wayland-minecraft: drop
-Date: Thu, 25 Apr 2024 17:43:13 +0000
-Message-ID: <306827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prismlauncher: deprecate withWaylandGLFW option
+Date: Thu, 25 Apr 2024 17:43:14 +0000
+Message-ID: <306827.patch.d0240755dde6@nixpkgs.nixlore.dev>
+In-Reply-To: <306827@nixpkgs.nixlore.dev>
+References: <306827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306827/commits/d0240755dde6151cc2a35c965d16a314b277ff86
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The patches applied in this package are no longer useful, as GLFW 3.4 shipped in glfw3 works fine in Minecraft.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/games/prismlauncher/wrapper.nix | 32 +++-------------------------
+ 1 file changed, 3 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306827
-base-commit: 9603f963f5014cff024b519445f3381113642be2
+diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+index d91b2731135e..4f81c8c4bb01 100644
+--- a/pkgs/games/prismlauncher/wrapper.nix
++++ b/pkgs/games/prismlauncher/wrapper.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , symlinkJoin
+-, makeWrapper
+ , wrapQtAppsHook
+ , addOpenGLRunpath
+ 
+@@ -14,7 +13,6 @@
+ , libpulseaudio
+ , libGL
+ , glfw
+-, glfw-wayland-minecraft
+ , openal
+ , jdk8
+ , jdk17
+@@ -32,13 +30,6 @@
+ , textToSpeechSupport ? stdenv.isLinux
+ , controllerSupport ? stdenv.isLinux
+ 
+-  # Adds `glfw-wayland-minecraft` to `LD_LIBRARY_PATH`
+-  # when launched on wayland, allowing for the game to be run natively.
+-  # Make sure to enable "Use system installation of GLFW" in instance settings
+-  # for this to take effect
+-  #
+-  # Warning: This build of glfw may be unstable, and the launcher
+-  # itself can take slightly longer to start
+ , withWaylandGLFW ? false
+ 
+ , jdks ? [ jdk21 jdk17 jdk8 ]
+@@ -46,8 +37,8 @@
+ , additionalPrograms ? [ ]
+ }:
+ 
+-assert lib.assertMsg (withWaylandGLFW -> stdenv.isLinux) "withWaylandGLFW is only available on Linux";
+-
++# glfw 3.4 works without any further patches. TODO: remove this option for 24.10
++assert lib.assertMsg (!withWaylandGLFW) "withWaylandGLFW is no longer needed. This option is going to be removed";
+ let
+   prismlauncher' = prismlauncher-unwrapped.override {
+     inherit msaClientID gamemodeSupport;
+@@ -61,10 +52,7 @@ symlinkJoin {
+ 
+   nativeBuildInputs = [
+     wrapQtAppsHook
+-  ]
+-  # purposefully using a shell wrapper here for variable expansion
+-  # see https://github.com/NixOS/nixpkgs/issues/172583
+-  ++ lib.optional withWaylandGLFW makeWrapper;
++  ];
+ 
+   buildInputs = [
+     qtbase
+@@ -72,20 +60,6 @@ symlinkJoin {
+   ]
+   ++ lib.optional (lib.versionAtLeast qtbase.version "6" && stdenv.isLinux) qtwayland;
+ 
+-  waylandPreExec = ''
+-    if [ -n "$WAYLAND_DISPLAY" ]; then
+-      export LD_LIBRARY_PATH=${lib.getLib glfw-wayland-minecraft}/lib:"$LD_LIBRARY_PATH"
+-    fi
+-  '';
+-
+-  postBuild = ''
+-    ${lib.optionalString withWaylandGLFW ''
+-      qtWrapperArgs+=(--run "$waylandPreExec")
+-    ''}
+-
+-    wrapQtAppsHook
+-  '';
+-
+   qtWrapperArgs =
+     let
+       runtimeLibs = [

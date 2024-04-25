@@ -1,57 +1,54 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] laudanum: init at 1.0-unstable-2017-12-15
-Date: Thu, 25 Apr 2024 09:50:05 +0000
-Message-ID: <306748.patch.53a0fb789c07@nixpkgs.nixlore.dev>
-In-Reply-To: <306748@nixpkgs.nixlore.dev>
-References: <306748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
+Date: Thu, 25 Apr 2024 09:51:00 +0000
+Message-ID: <306749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306748/commits/53a0fb789c07f0e11e2dcb5b4c0bd9d9bfeaa4ce
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3d8eed045b13ea5e317ea8ab0c42e3e86a8914c)
----
- pkgs/by-name/la/laudanum/package.nix | 31 ++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/la/laudanum/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/la/laudanum/package.nix b/pkgs/by-name/la/laudanum/package.nix
-new file mode 100644
-index 000000000000..a744fe7720b8
---- /dev/null
-+++ b/pkgs/by-name/la/laudanum/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "laudanum";
-+  version = "1.0-unstable-2017-12-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "junk13";
-+    repo = "laudanum";
-+    rev = "50e1c09d5f23b446c20ecec652c64f9622348364";
-+    hash = "sha256-Od/ciCQ5QM4b/u9nizHosj/zte2pdifO8IDZkrcmIeI=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/laudanum
-+    cp -a * $out/share/laudanum/
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A collection of injectable files, designed to be used in a pentest when SQL injection flaws are found and are in multiple languages for different environments";
-+    homepage = "https://github.com/junk13/laudanum";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.all;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+Update the torch ecosystem:
+- `torch[-bin]`: 2.2.2 -> 2.3.0 https://github.com/pytorch/pytorch/releases/tag/v2.3.0
+- `torchaudio[-bin]`: 2.2.2 -> 2.3.0 https://github.com/pytorch/audio/releases/tag/v2.3.0
+- `torchvision[-bin]`: 0.17.0 -> 0.18.0 https://github.com/pytorch/vision/releases/tag/v0.18.0
+
+cc @teh @thoughtpolice @tscholak
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306749
+base-commit: ec8e05e7d374aa6186cdefd249ca434bc10b2362

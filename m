@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.21.1 -> 0.22.2
-Date: Thu, 25 Apr 2024 13:35:27 +0000
-Message-ID: <306460.merged.1714052127@nixpkgs.nixlore.dev>
-In-Reply-To: <306460@nixpkgs.nixlore.dev>
-References: <306460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentence-transformers: 2.6.1 -> 2.7.0
+Date: Thu, 25 Apr 2024 13:36:48 +0000
+Message-ID: <306456.r2022528332@nixpkgs.nixlore.dev>
+In-Reply-To: <306456@nixpkgs.nixlore.dev>
+References: <306456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306456#pullrequestreview-2022528332
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b4b74667b57b0e6ee7d48cc03f41a88dc85b1f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,38 +1,36 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_gst=5Fall=5F1.gst-plugins-ugly:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
-Date: Thu, 25 Apr 2024 02:53:47 +0000
-Message-ID: <306687.patch.9a941563a661@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_gst=5Fall=5F1.gst-vaapi:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
+Date: Thu, 25 Apr 2024 02:53:48 +0000
+Message-ID: <306687.patch.bbfd528a7800@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/9a941563a6615fef050ba00a6f8738bf83884f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/bbfd528a7800b2a0fadd441bdac9d1128c4ebbcb
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/ugly/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/vaapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index d64fcae68965..55593097a0f9 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -26,13 +26,13 @@
+diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
+index 1a6358839707..8a6c24eaf160 100644
+--- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
++++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
+@@ -24,11 +24,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gst-plugins-ugly";
+   pname = "gstreamer-vaapi";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-C/aF1mAVoB3T/BZxtkocissyHdnUq54Fopqxl4KqYjY=";
-+    hash = "sha256-ZGLTbOZLdCA6izAsEJ52Kx3UBKYjXf7DxCVRBre4aXY=";
+-    hash = "sha256-i6INqMTL9bKVPbqQRnLEJ10AU+FSj5f9+OWZQseIPKg=";
++    hash = "sha256-yRSg9uu06W5rMyfwXYs/2bVFt2T7OV1GuP8zxW4ApHI=";
    };
  
-   nativeBuildInputs = [
+   outputs = [

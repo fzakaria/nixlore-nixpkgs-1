@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] losslesscut-bin.x86_64-appimage: fix overriding
-Date: Wed, 24 Apr 2024 23:25:50 +0000
-Message-ID: <291190.c2076023399@nixpkgs.nixlore.dev>
-In-Reply-To: <291190@nixpkgs.nixlore.dev>
-References: <291190@nixpkgs.nixlore.dev>
+Subject: Re: Cisco Packet Tracer 8 install broken
+Date: Thu, 25 Apr 2024 04:59:55 +0000
+Message-ID: <291445.c2076359036@nixpkgs.nixlore.dev>
+In-Reply-To: <291445@nixpkgs.nixlore.dev>
+References: <291445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291190#issuecomment-2076023399
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291445#issuecomment-2076359036
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this still needed since #271071 was merged?
-
-I'll change this PR to remove the overriding, then.
+I get this issue too

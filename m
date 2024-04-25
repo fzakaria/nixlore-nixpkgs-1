@@ -1,78 +1,60 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_075/100]_gnome.simple-scan:_44.0_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:24 +0000
-Message-ID: <306687.patch.be13ed51e424@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_076/100]_gtk-frdp:_unstable-2023-09-16_=E2=86=92_unstabl?= =?utf-8?q?e-2024-03-01?=
+Date: Thu, 25 Apr 2024 02:53:25 +0000
+Message-ID: <306687.patch.ba447d674315@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/be13ed51e424956b6ff7de4e2848e44bb647bb7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/ba447d674315ad0f157686403c7bd0ffb1d9f308
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/simple-scan/-/compare/44.0...46.0
+https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/62fc62c5ccb7634f0bc87c57a4673877c24c94ed...11e9fcbee8ca5ec70456dd5b616b2560d7f73adc
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/simple-scan/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gtk-frdp/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/simple-scan/default.nix b/pkgs/desktops/gnome/core/simple-scan/default.nix
-index 3aea02678a83..e7f2954ca39f 100644
---- a/pkgs/desktops/gnome/core/simple-scan/default.nix
-+++ b/pkgs/desktops/gnome/core/simple-scan/default.nix
-@@ -6,15 +6,15 @@
- , gettext
- , itstool
- , python3
--, wrapGAppsHook
-+, wrapGAppsHook4
- , cairo
- , gdk-pixbuf
- , colord
+diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
+index 72cefea7e59a..3819c2043a1d 100644
+--- a/pkgs/development/libraries/gtk-frdp/default.nix
++++ b/pkgs/development/libraries/gtk-frdp/default.nix
+@@ -8,21 +8,21 @@
+ , gobject-introspection
  , glib
--, gtk3
-+, libadwaita
-+, gtk4
- , gusb
- , packagekit
--, libhandy
- , libwebp
- , libxml2
- , sane-backends
-@@ -25,11 +25,11 @@
+ , gtk3
+-, freerdp
++, freerdp3
+ , fuse3
+ , unstableGitUpdater
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "simple-scan";
--  version = "44.0";
-+  version = "46.0";
+   pname = "gtk-frdp";
+-  version = "unstable-2023-09-16";
++  version = "unstable-2024-03-01";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Obhw/Ub0R/dH6uzC3yYEnvdzGFCZ8OE8Z1ZWJk3ZjpU=";
-+    hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+-    rev = "62fc62c5ccb7634f0bc87c57a4673877c24c94ed";
+-    sha256 = "H+ebFWjpmp4Ua22Bd6K3LsxNHqEbtpawnzA5ry8+XFc=";
++    rev = "11e9fcbee8ca5ec70456dd5b616b2560d7f73adc";
++    sha256 = "2e/bAZFRTbBU4ZfgMFHiN9JwVm4qXSRtirPvbC3oT5s=";
    };
  
    nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     itstool
-     pkg-config
-     python3
--    wrapGAppsHook
-+    wrapGAppsHook4
-     libxml2
-     gobject-introspection # For setup hook
-     vala
-@@ -51,8 +51,8 @@ stdenv.mkDerivation rec {
-     colord
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
      glib
-     gusb
--    gtk3
--    libhandy
-+    libadwaita
-+    gtk4
-     libwebp
-     packagekit
-     sane-backends
+     gtk3
+-    freerdp
++    freerdp3
+     fuse3
+   ];
+ 

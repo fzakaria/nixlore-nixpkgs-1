@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enchant: 2.6.9 -> 2.7.3
-Date: Thu, 25 Apr 2024 22:23:55 +0000
-Message-ID: <306856.rc1580201237@nixpkgs.nixlore.dev>
-In-Reply-To: <306856.patch.e2c580d111fb@nixpkgs.nixlore.dev>
-References: <306856@nixpkgs.nixlore.dev> <306856.patch.e2c580d111fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ringracers: init at 2.3
+Date: Thu, 25 Apr 2024 22:25:47 +0000
+Message-ID: <306820.rc1580202433@nixpkgs.nixlore.dev>
+In-Reply-To: <306820.rc1579835887@nixpkgs.nixlore.dev>
+References: <306820@nixpkgs.nixlore.dev> <306820.rc1579835887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306856#discussion_r1580201237
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306820#discussion_r1580202433
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-> @@ -13,13 +13,13 @@
+> diff --git a/pkgs/by-name/ri/ringracers/package.nix b/pkgs/by-name/ri/ringracers/package.nix
+> @@ -0,0 +1,110 @@
 > [...]
->  stdenv.mkDerivation rec {
->    pname = "enchant";
-> -  version = "2.6.9";
-> +  version = "2.7.1";
->  
->    outputs = [ "out" "dev" ];
->  
->    src = fetchurl {
+> +      name = "Ring Racers";
+> +      exec = finalAttrs.pname;
+> +      icon = finalAttrs.pname;
+> +      comment = "Kart racing mod based on SRB2";
+> +      desktopName = name;
+> +      genericName = name;
+> +      startupWMClass = ".ringracers-wrapped";
+> +      categories = [ "Game" ];
 
-Since the project switched to Vala and the tarballs now contain ton of generated C, I wonder, from supply chain security perspective, if we should continue using the tarballs.
+Fixed all

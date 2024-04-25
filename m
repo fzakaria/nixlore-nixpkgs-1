@@ -1,15 +1,27 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ida-free fails to launch
-Date: Thu, 25 Apr 2024 10:39:24 +0000
-Message-ID: <306602.c2076882505@nixpkgs.nixlore.dev>
-In-Reply-To: <306602@nixpkgs.nixlore.dev>
-References: <306602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snes9x: 1.62.3 -> 1.62.3-unstable-2024-04-22
+Date: Thu, 25 Apr 2024 10:43:25 +0000
+Message-ID: <306652.rc1579262383@nixpkgs.nixlore.dev>
+In-Reply-To: <306652.patch.aebbcc12e40c@nixpkgs.nixlore.dev>
+References: <306652@nixpkgs.nixlore.dev> <306652.patch.aebbcc12e40c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2076882505
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306652#discussion_r1579262383
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't reproduce it either (on Plasma6 Wayland). What DE/WM are you running? Are you actually on Wayland?
+> diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+> @@ -116,13 +116,15 @@ stdenv.mkDerivation rec {
+> [...]
+>        '';
+> -
+> -      license = licenses.unfreeRedistributable // {
+> -        url = "https://github.com/snes9xgit/snes9x/blob/${version}/LICENSE";
+> +      license = lib.licenses.unfreeRedistributable // {
+> +        url = "https://github.com/snes9xgit/snes9x/blob/${finalAttrs.src.rev}/LICENSE";
+>        };
+> -      maintainers = with maintainers; [ qknight thiagokokada ];
+
+Did you remove `qknight` as maintainer by mistake or there is a reason?

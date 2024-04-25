@@ -1,120 +1,77 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_025/100]_gnome-online-accounts:_3.48.1_=E2=86=92_3.50.0?=
-Date: Thu, 25 Apr 2024 02:52:34 +0000
-Message-ID: <306687.patch.8b4f08e82c30@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_026/100]_gnome.mutter:_45.5_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:52:35 +0000
+Message-ID: <306687.patch.fde899eefdbe@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8b4f08e82c308c303aed58b4380a92387d42e0f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/fde899eefdbe30a2d371560374a179d40454e914
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.48.1...3.50.0
+https://gitlab.gnome.org/GNOME/mutter/-/compare/45.5...46.0
 
-Port to GTK4. Still provides goa-1.0.
-
-* It is unclear to me why gvfs is needed here, I searched for
-  `org.gnome.system`, `dns_sd`, `smb`, `gvfs` in the source but found
-  nothing useful (I am aware of the `gnomeSupport` option in gvfs
-  default to `false` to prevent circular dependency.).
-* Same for icu.
+API bump happens every release.
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- .../gnome-online-accounts/default.nix         | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ pkgs/desktops/gnome/core/mutter/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index aee2056a8563..385b40b81405 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -7,38 +7,37 @@
- , meson
- , ninja
- , libxslt
--, gtk3
-+, gtk4
- , enableBackend ? stdenv.isLinux
--, webkitgtk_4_1
- , json-glib
-+, libadwaita
- , librest_1_0
- , libxml2
- , libsecret
- , gtk-doc
- , gobject-introspection
- , gettext
--, icu
- , glib-networking
- , libsoup_3
- , docbook-xsl-nons
- , docbook_xml_dtd_412
- , gnome
--, gcr
-+, gcr_4
- , libkrb5
- , gvfs
- , dbus
--, wrapGAppsHook
-+, wrapGAppsHook4
- }:
+diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+index 570d954766a0..1f7d724f4517 100644
+--- a/pkgs/desktops/gnome/core/mutter/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/default.nix
+@@ -36,6 +36,7 @@
+ , libinput
+ , libdrm
+ , libei
++, libdisplay-info
+ , gsettings-desktop-schemas
+ , glib
+ , atk
+@@ -67,13 +68,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts";
--  version = "3.48.1";
-+  version = "3.50.0";
+   pname = "mutter";
+-  version = "45.5";
++  version = "46.0";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
+   outputs = [ "out" "dev" "man" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-PqDHEIS/WVzOXKo3zv8uhT0OyWRLsB/UZDMArblRf4o=";
-+    hash = "sha256-sPZPDc+7iIWjp1nhyd5/sgSts85r0ywwvPUtVTPAbU4=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-UcMyS4qXX5luWsaTqzhWPElubxQubNM1e0lQ0lAzSHQ=";
++    hash = "sha256-uz99d6696p0xfT9e8Dho5OeWnaQjrEleM6FtYdssk3M=";
    };
  
    mesonFlags = [
-@@ -46,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dgoabackend=${lib.boolToString enableBackend}"
-     "-Dgtk_doc=${lib.boolToString enableBackend}"
-     "-Dman=${lib.boolToString enableBackend}"
--    "-Dmedia_server=true"
-+    "-Dwebdav=true"
-   ];
+@@ -125,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libcanberra
+     libdrm
+     libei
++    libdisplay-info
+     libgudev
+     libinput
+     libstartup_notification
+@@ -172,7 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+     # TODO: Move this into a directory devhelp can find.
+-    moveToOutput "share/mutter-13/doc" "$devdoc"
++    moveToOutput "share/mutter-14/doc" "$devdoc"
+   '';
  
-   nativeBuildInputs = [
-@@ -61,28 +60,24 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     vala
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
--    gcr
-+    gcr_4
-     glib
-     glib-networking
--    gtk3
-+    gtk4
-+    libadwaita
-     gvfs # OwnCloud, Google Drive
--    icu
-     json-glib
-     libkrb5
-     librest_1_0
-     libxml2
-     libsecret
-     libsoup_3
--  ] ++ lib.optionals enableBackend [
--    webkitgtk_4_1
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
--
+   # Install udev files into our own tree.
+@@ -181,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
    separateDebugInfo = true;
  
    passthru = {
+-    libdir = "${finalAttrs.finalPackage}/lib/mutter-13";
++    libdir = "${finalAttrs.finalPackage}/lib/mutter-14";
+ 
+     tests = {
+       libdirExists = runCommand "mutter-libdir-exists" {} ''

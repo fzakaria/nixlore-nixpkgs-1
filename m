@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python312Packages.avro: disable
-Date: Thu, 25 Apr 2024 02:52:10 +0000
-Message-ID: <306687.patch.07ccd64d82c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python312Packages.kazoo: replace nose with pynose
+Date: Thu, 25 Apr 2024 02:52:11 +0000
+Message-ID: <306687.patch.d3f90aa28bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/07ccd64d82c63b35c08d092026fc5b43e97a0d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/d3f90aa28bb594cd7ba206318972f4e3d5253af9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/avro/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/kazoo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/avro/default.nix b/pkgs/development/python-modules/avro/default.nix
-index b023936e4314..3a274136a3c6 100644
---- a/pkgs/development/python-modules/avro/default.nix
-+++ b/pkgs/development/python-modules/avro/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , pythonOlder
-+, pythonAtLeast
- , fetchPypi
- , typing-extensions
- , pytestCheckHook
-@@ -11,7 +12,8 @@ buildPythonPackage rec {
-   version = "1.11.3";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/kazoo/default.nix b/pkgs/development/python-modules/kazoo/default.nix
+index eedbd7da41f1..73f041f49f23 100644
+--- a/pkgs/development/python-modules/kazoo/default.nix
++++ b/pkgs/development/python-modules/kazoo/default.nix
+@@ -4,7 +4,7 @@
+ , six
+ , eventlet
+ , gevent
+-, nose
++, pynose
+ , mock
+ , coverage
+ , pkgs
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   };
  
--  disabled = pythonOlder "3.6";
-+  # distutils usage: https://github.com/search?q=repo%3Aapache%2Favro%20distutils&type=code
-+  disabled = pythonOlder "3.6" || pythonAtLeast "3.12";
+   propagatedBuildInputs = [ six ];
+-  buildInputs = [ eventlet gevent nose mock coverage pkgs.openjdk8 ];
++  buildInputs = [ eventlet gevent pynose mock coverage pkgs.openjdk8 ];
  
-   src = fetchPypi {
-     inherit pname version;
+   # not really needed
+   preBuild = ''

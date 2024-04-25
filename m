@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add libjxl support
-Date: Thu, 25 Apr 2024 11:53:44 +0000
-Message-ID: <306691.c2077004671@nixpkgs.nixlore.dev>
-In-Reply-To: <306691@nixpkgs.nixlore.dev>
-References: <306691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: fix package name
+Date: Thu, 25 Apr 2024 11:54:09 +0000
+Message-ID: <306763.c2077005305@nixpkgs.nixlore.dev>
+In-Reply-To: <306763@nixpkgs.nixlore.dev>
+References: <306763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306691#issuecomment-2077004671
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306763#issuecomment-2077005305
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note the documentation on Staging: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+CC @merspieler

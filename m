@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.131.6 -> 0.132.2
-Date: Thu, 25 Apr 2024 01:14:19 +0000
-Message-ID: <306108.merged.1714007659@nixpkgs.nixlore.dev>
-In-Reply-To: <306108@nixpkgs.nixlore.dev>
-References: <306108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfkit: init at 0.5.0
+Date: Thu, 25 Apr 2024 01:29:46 +0000
+Message-ID: <306438.closed.1714008586@nixpkgs.nixlore.dev>
+In-Reply-To: <306438@nixpkgs.nixlore.dev>
+References: <306438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306108
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306438
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ccb95c56d73be7bfd12d819ff57568cdebd8a6.
+Closed without merging.

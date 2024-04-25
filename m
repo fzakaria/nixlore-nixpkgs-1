@@ -1,27 +1,17 @@
 From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] missidentify: init at 1.0
-Date: Thu, 25 Apr 2024 08:04:59 +0000
-Message-ID: <289535.rc1579055728@nixpkgs.nixlore.dev>
-In-Reply-To: <289535.rc1578907427@nixpkgs.nixlore.dev>
-References: <289535@nixpkgs.nixlore.dev> <289535.rc1578907427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mac-robber: init at 1.02
+Date: Thu, 25 Apr 2024 08:11:10 +0000
+Message-ID: <289532.c2076618506@nixpkgs.nixlore.dev>
+In-Reply-To: <289532@nixpkgs.nixlore.dev>
+References: <289532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#discussion_r1579055728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289532#issuecomment-2076618506
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/missidentify/package.nix b/pkgs/by-name/mi/missidentify/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +      url = "https://salsa.debian.org/pkg-security-team/missidentify/-/raw/14b7169c3157dbad65fc80fdd82ec6634df20ffd/debian/patches/fix-FTBFS-Hurd.patch";
-> +      hash = "sha256-yn3UMFTCGaOOJM4alxQVsFSgcs6P7ivD8/OAmCtj7Z8=";
-> +    })
-> +    # fix a hyphen used as minus sign and a typo in manpage.
-> +    (fetchpatch {
-> +      url = "https://salsa.debian.org/pkg-security-team/missidentify/-/raw/14b7169c3157dbad65fc80fdd82ec6634df20ffd/debian/patches/fix-manpage.patch";
-> +      hash = "sha256-TwizpORqGqM8aPlotOFJ5cPAE6A9HywEVTBGRcKjxo4=";
-> +    })
+> The makefile has a seperate `linux` target that sets `-D_FILE_OFFSET_BITS=64`. Not sure if it affects functionality.
 
-Fixed.
+I tested it to a folder and it seems to work with no errors.

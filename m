@@ -1,49 +1,49 @@
-From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnupg: using the `gpg-agent` outside the sandbox
-Date: Thu, 25 Apr 2024 08:09:45 +0000
-Message-ID: <306731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openexr_3.tests.musl: init
+Date: Thu, 25 Apr 2024 08:10:16 +0000
+Message-ID: <306732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306731
-X-GitHub-Login: GiulioCocconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306732
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I installed Nix on an Ubuntu Server machine. When I run `gpg` inside a nix-shell it complains that the `gpg-agent`'s version is lower than expected, so it doesn't use the sandboxed one.
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Check that your system `gpg-agent` is running and its version is lower than the one provided by Nix.
-2.  Create a `shell.nix` file with `gnupg` as the only package.
-3.  Enter the sandbox and verify that `gnupg` and `gpg-agent` have the same version.
-4.  Run any command with `gpg`, it complains that `gpg-agent` is outdated.
+## Description of changes
 
-### Expected behavior
-`gnupg` using the `gpg-agent` provided by nix.
+This would have caught the regression fixed by ccf9793a0045 ("pkgsMusl.openexr_3: fix build").
 
-### Notify maintainers
-@fpletz @vrthra 
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.0-28-generic, Ubuntu, 23.10 (Mantic Minotaur), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.2`
- - nixpkgs: `/nix/store/0vyi8f8l8cya10dmgfrj0df2iqxlhiyi-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/306731
+GitHub: https://github.com/NixOS/nixpkgs/pull/306732
+base-commit: 17d58b30575bb965966d67e8ca1070f9a71cfb41

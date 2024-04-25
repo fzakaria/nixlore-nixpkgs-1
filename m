@@ -1,13 +1,13 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httm: 0.23.3 -> 0.31.6
-Date: Wed, 24 Apr 2024 21:22:30 +0000
-Message-ID: <267886.rc1578535366@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 01:18:54 +0000
+Message-ID: <267886.rc1578688860@nixpkgs.nixlore.dev>
 In-Reply-To: <267886.rc1573728934@nixpkgs.nixlore.dev>
 References: <267886@nixpkgs.nixlore.dev> <267886.rc1573728934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267886#discussion_r1578535366
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267886#discussion_r1578688860
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  cargoHash = "";
 
-Removing this line and updating the `Cargo.lock` in nixpkgs worked for me
+Could you open a new PR then?

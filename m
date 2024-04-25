@@ -1,74 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apptainer, singularity: format Nix expression according to Nix RFC 166
-Date: Thu, 25 Apr 2024 13:02:39 +0000
-Message-ID: <306656.c2077130080@nixpkgs.nixlore.dev>
-In-Reply-To: <306656@nixpkgs.nixlore.dev>
-References: <306656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Thu, 25 Apr 2024 13:04:25 +0000
+Message-ID: <306767.c2077133457@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306656#issuecomment-2077130080
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2077133457
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The new revision doesn't include any manual edits, it's a fully automated reformatting.
+In 35c30e19cd7a46597f336a08b1d9509a0fb4ba53 you add yourself as a maintainer, but this should be in a separate commit with the message: `maintainers: add <handle>`.
 
-Yes.
-
-> The custom nixfmt patches will eventually make their way into nixpkgs' nixfmt-rfc-style package?
-
-I manipulate the formatting result by adding comments to the Nix code. The formatter is fetched unmodified from the master branch of NixOS/nixfmt.
-
-For example,
-
-```nix
-{
-  foo = [
-    "aaaa"
-    "bbbb"
-  ]
-  ++ lib.optional true "cccc"
-  ++ lib.optional true "dddd";
-}
-```
-
-formats to
-
-```nix
-{
-  foo = [
-    "aaaa"
-    "bbbb"
-  ] ++ lib.optional true "cccc"  ++ lib.optional true "dddd";
-}
-```
-
-while
-
-```nix
-{
-  foo = [
-    "aaaa"
-    "bbbb"
-  ]
-  # Optional dependencies
-  ++ lib.optional true "cccc"
-  ++ lib.optional true "dddd";
-}
-```
-
-formats to
-
-```nix
-{
-  foo =
-    [
-      "aaaa"
-      "bbbb"
-    ]
-    # Optional dependencies
-    ++ lib.optional true "cccc" 
-    ++ lib.optional true "dddd";
-}
-```
+Also change the pull-request title to `pd: init at <version>`.

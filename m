@@ -1,53 +1,114 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "Matei Dibu" <contact@mateidibu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] DRAFT: mesa: 24.0.5 -> 24.1.0-rc1
-Date: Thu, 25 Apr 2024 09:17:28 +0000
-Message-ID: <306738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: 24.0.5 -> 24.1.0-rc1
+Date: Thu, 25 Apr 2024 09:17:29 +0000
+Message-ID: <306738.patch.37af7a64800e@nixpkgs.nixlore.dev>
+In-Reply-To: <306738@nixpkgs.nixlore.dev>
+References: <306738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306738/commits/37af7a64800e266cda0c4e782b590f41cb08e1d5
 X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a draft made in preparation for `24.1.0`.
-
-Update mesa from `24.0.5` to `24.1.0-rc1`
-
-Changelog: not available yet
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/directx-headers/default.nix     |  4 ++--
+ pkgs/development/libraries/mesa/default.nix   | 23 +++++++++++++------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306738
-base-commit: 4eb8fffb0ed1edc7572bcd5cf05eec1b101a64ce
+diff --git a/pkgs/development/libraries/directx-headers/default.nix b/pkgs/development/libraries/directx-headers/default.nix
+index b15a6baa7cab..b2a715948785 100644
+--- a/pkgs/development/libraries/directx-headers/default.nix
++++ b/pkgs/development/libraries/directx-headers/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, meson, ninja }:
+ stdenv.mkDerivation rec {
+   pname = "directx-headers";
+-  version = "1.611.0";
++  version = "1.613.1";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "DirectX-Headers";
+     rev = "v${version}";
+-    hash = "sha256-HG2Zj8hvsgv8oeSDp1eK+1A5bvFL6oQIh5mMFWOFsvk=";
++    hash = "sha256-f7E1vsrPbaCj8FllzdxEHgFuzVqHoh3RSSIm5Vr1GhM=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja ];
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index a544e1b25466..a61c603d2feb 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -39,7 +39,7 @@
+     [
+       "amd" # AMD (aka RADV)
+       "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
+-      "nouveau-experimental" # Nouveau (aka NVK)
++      "nouveau" # Nouveau (aka NVK)
+       "swrast" # software renderer (aka Lavapipe)
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
+@@ -65,11 +65,12 @@
+ , withLibunwind ? lib.meta.availableOn stdenv.hostPlatform libunwind
+ , enableGalliumNine ? stdenv.isLinux
+ , enableOSMesa ? stdenv.isLinux
+-, enableOpenCL ? stdenv.isLinux && stdenv.isx86_64
++, enableOpenCL ? stdenv.isLinux && (stdenv.isx86_64 || stdenv.isi686)
+ , enablePatentEncumberedCodecs ? true
+ , jdupes
+ , rustPlatform
+ , rust-bindgen
++, rust-cbindgen
+ , rustc
+ , spirv-llvm-translator
+ , zstd
+@@ -81,8 +82,8 @@
+ # nix build .#mesa .#pkgsi686Linux.mesa .#pkgsCross.aarch64-multiplatform.mesa .#pkgsMusl.mesa
+ 
+ let
+-  version = "24.0.5";
+-  hash = "sha256-OMwkXKj6o8adptJof4kGN3AB9jNlNIpizG9/r7HowBg=";
++  version = "24.1.0-rc1";
++  hash = "sha256-xxaOtprTu4usfOxOCaoZCAM8IxwhPLAy9xMWtcRpLNg=";
+ 
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+@@ -110,6 +111,11 @@ let
+       version = "2.0.39";
+       hash = "sha256-Mjen2L/omhVbhU/+Ao65mogs3BP3fY+Bodab3uU63EI=";
+     }
++    {
++    pname = "paste";
++      version = "1.0.14";
++      hash = "sha256-+J1h7New5MEclUBvwDQtTYJCHKKqAEOeQkuKy+g0vEc=";
++    }
+     {
+       pname = "unicode-ident";
+       version = "1.0.12";
+@@ -205,10 +211,13 @@ self = stdenv.mkDerivation {
+     # meson auto_features enables these features, but we do not want them
+     "-Dandroid-libbacktrace=disabled"
+ 
++    # from meson.build: Intel Ray Tracing is only supported on x86_64
++    (lib.mesonEnable "intel-rt" (stdenv.hostPlatform == "x86_64-linux"))
++
+   ] ++ lib.optionals stdenv.isLinux [
+-    "-Dglvnd=true"
++    "-Dglvnd=enabled"
+ 
+-    # Enable RT for Intel hardware
++    # Enable OpenCL Compiler for Intel hardware
+     # https://gitlab.freedesktop.org/mesa/mesa/-/issues/9080
+     (lib.mesonEnable "intel-clc" (stdenv.buildPlatform == stdenv.hostPlatform))
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -269,7 +278,7 @@ self = stdenv.mkDerivation {
+     intltool bison flex file
+     python3Packages.python python3Packages.mako python3Packages.ply
+     jdupes glslang
+-    rustc rust-bindgen rustPlatform.bindgenHook
++    rustc rust-bindgen rust-cbindgen rustPlatform.bindgenHook
+   ] ++ lib.optional haveWayland wayland-scanner;
+ 
+   propagatedBuildInputs = with xorg; [

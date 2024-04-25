@@ -1,69 +1,99 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_055/100]_vte:_0.74.2_=E2=86=92_0.76.0?=
-Date: Thu, 25 Apr 2024 02:53:04 +0000
-Message-ID: <306687.patch.be41b0883031@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libmsgraph: init at 0.2.1
+Date: Thu, 25 Apr 2024 02:53:05 +0000
+Message-ID: <306687.patch.90cd4bd2fb0f@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/be41b0883031a257527217f36156504234dc53ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/90cd4bd2fb0fe612c578d5b41687854f8cec7f91
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vte/-/compare/0.74.2...0.76.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+Co-Authored-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/vte/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libmsgraph/package.nix | 73 ++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/li/libmsgraph/package.nix
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index be55952fe2e1..3473b96f494c 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -22,7 +22,7 @@
- , pcre2
- , cairo
- , fribidi
--, zlib
-+, lz4
- , icu
- , systemd
- , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
-@@ -31,14 +31,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.74.2";
-+  version = "0.76.0";
- 
-   outputs = [ "out" "dev" ]
-     ++ lib.optional (gtkVersion != null) "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/vte/${lib.versions.majorMinor finalAttrs.version}/vte-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-pTX7Kpj+qKJEnNGgLMz1GQEx3d/1LnFa/azj/rU26uc=";
-+    hash = "sha256-u84wuPUENwsS1kOcB6gpk+l9fpr+LdNngXzVj/Ap/9o=";
-   };
- 
-   patches = [
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "0001-Add-W_EXITCODE-macro-for-non-glibc-systems.patch";
-       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
--      sha256 = "FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
-+      hash = "sha256-FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
-     })
-   ];
- 
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gnutls
-     pango # duplicated with propagatedBuildInputs to support gtkVersion == null
-     pcre2
--    zlib
-+    lz4
-     icu
-   ] ++ lib.optionals systemdSupport [
-     systemd
+diff --git a/pkgs/by-name/li/libmsgraph/package.nix b/pkgs/by-name/li/libmsgraph/package.nix
+new file mode 100644
+index 000000000000..a3cb929f8041
+--- /dev/null
++++ b/pkgs/by-name/li/libmsgraph/package.nix
+@@ -0,0 +1,73 @@
++{ stdenv
++, lib
++, fetchurl
++, gi-docgen
++, gobject-introspection
++, meson
++, ninja
++, pkg-config
++, uhttpmock_1_0
++, glib
++, gnome-online-accounts
++, json-glib
++, librest_1_0
++, libsoup_3
++, gnome
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libmsgraph";
++  version = "0.2.1";
++
++  outputs = [ "out" "dev" "devdoc" ];
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/msgraph/${lib.versions.majorMinor finalAttrs.version}/msgraph-${finalAttrs.version}.tar.xz";
++    hash = "sha256-4OWeqorj4KSOwKbC/tBHCFanCSSOkhK2odA33leS7Ls=";
++  };
++
++  nativeBuildInputs = [
++    gi-docgen
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    uhttpmock_1_0
++  ];
++
++  propagatedBuildInputs = [
++    glib
++    gnome-online-accounts
++    json-glib
++    librest_1_0
++    libsoup_3
++  ];
++
++  mesonFlags = [
++    # https://gitlab.gnome.org/GNOME/msgraph/-/merge_requests/9
++    "-Dc_args=-Wno-error=format-security"
++  ];
++
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc/msgraph-0" "$devdoc"
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript {
++      attrPath = "libmsgraph";
++      packageName = "msgraph";
++    };
++  };
++
++  meta = with lib; {
++    description = "Library to access MS Graph API for Office 365";
++    homepage = "https://gitlab.gnome.org/GNOME/msgraph";
++    license = licenses.lgpl3Plus;
++    maintainers = teams.gnome.members;
++    platforms = platforms.linux;
++  };
++})

@@ -1,65 +1,88 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_gst=5Fall=5F1.gst-plugins-base:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
-Date: Thu, 25 Apr 2024 02:53:44 +0000
-Message-ID: <306687.patch.1639ef9883ea@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_096/100]_gst=5Fall=5F1.gst-plugins-good:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
+Date: Thu, 25 Apr 2024 02:53:45 +0000
+Message-ID: <306687.patch.04001a455d78@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/1639ef9883ea8165b7813a5d49305c46e3a67f6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/04001a455d78c8f3c1c15849be9a7cd612ca5187
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gstreamer/bad/default.nix  |  2 ++
+ pkgs/development/libraries/gstreamer/good/default.nix | 10 ++++++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 066ffbc1308e..84a815293345 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -24,6 +24,7 @@
- , libXext
- , libXi
- , libXv
-+, libdrm
- , enableWayland ? stdenv.isLinux
- , wayland
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index bec1cb762ce4..eeb60bf6b7df 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -68,6 +68,7 @@
+ , zbar
  , wayland-protocols
-@@ -45,7 +46,7 @@
+ , wildmidi
++, svt-av1
+ , fluidsynth
+ , libva
+ , libvdpau
+@@ -192,6 +193,7 @@ stdenv.mkDerivation rec {
+     zxing-cpp
+     usrsctp
+     wildmidi
++    svt-av1
+   ] ++ lib.optionals opencvSupport [
+     opencv4
+   ] ++ lib.optionals enableZbar [
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index fbb79028bdaf..7dcb3fbc3b20 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -16,7 +16,9 @@
+ , libavc1394
+ , libiec61883
+ , libvpx
++, libdrm
+ , speex
++, opencore-amr
+ , flac
+ , taglib
+ , libshout
+@@ -55,13 +57,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch32);
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-base";
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-good";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
    outputs = [ "out" "dev" ];
  
-@@ -53,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version;
-   in fetchurl {
+   src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-+sPg3S2Ok3A4izS/jCG4nV9jvDz8Es1/3I/GwcugMzQ=";
-+    hash = "sha256-iEBF0dfF1ruGBeRcfuDp8TQYiOgcK3xC3/UruY7ejsM=";
+-    hash = "sha256-JpWfz+v/9jfU6gjvQDFrrzG2G7dymCCwaE6ADDoUeLY=";
++    hash = "sha256-wCulWDhj4L2eJl5eSiegOjxHPrnsHBCwcjj3F22TaKI=";
    };
  
-   strictDeps = true;
-@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     tremor
-     pango
-   ] ++ lib.optionals (!stdenv.isDarwin) [
+   patches = [
+@@ -104,7 +106,9 @@ stdenv.mkDerivation rec {
+     bzip2
+     libdv
+     libvpx
 +    libdrm
-     libGL
-     libvisual
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -106,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   propagatedBuildInputs = [
-     gstreamer
-+  ] ++ lib.optionals (!stdenv.isDarwin) [
-+    libdrm
-   ];
- 
-   mesonFlags = [
+     speex
++    opencore-amr
+     flac
+     taglib
+     cairo
+@@ -127,6 +131,8 @@ stdenv.mkDerivation rec {
+     xorg.libXext
+     xorg.libXfixes
+     xorg.libXdamage
++    xorg.libXtst
++    xorg.libXi
+   ] ++ lib.optionals gtkSupport [
+     # for gtksink
+     gtk3

@@ -1,20 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glfw-wayland-minecraft: drop
-Date: Thu, 25 Apr 2024 17:47:58 +0000
-Message-ID: <306827.c2077832596@nixpkgs.nixlore.dev>
-In-Reply-To: <306827@nixpkgs.nixlore.dev>
-References: <306827@nixpkgs.nixlore.dev>
+Subject: Re: GNOME does not have a cursor style by default
+Date: Thu, 25 Apr 2024 17:48:08 +0000
+Message-ID: <306678.c2077832856@nixpkgs.nixlore.dev>
+In-Reply-To: <306678@nixpkgs.nixlore.dev>
+References: <306678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306827#issuecomment-2077832596
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306678#issuecomment-2077832856
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Adwaita is the default value in the schema:
 
-  2 packages built:
+https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/blob/b5ef1fcf0be8d60b3c24e8faf231df3bc810b7e4/schemas/org.gnome.desktop.interface.gschema.xml.in#L181
 
-- prismlauncher
-- prismlauncher-qt5
+Maybe some app unsets it? I recall KDE Plasma messing up some GNOME theme settings in the past.
+
+Are you able to reproduce it in a clean VM/fresh install from the get go?

@@ -1,17 +1,17 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.19.5 -> 1.19.7
-Date: Thu, 25 Apr 2024 16:18:27 +0000
-Message-ID: <306799.r2023012652@nixpkgs.nixlore.dev>
-In-Reply-To: <306799@nixpkgs.nixlore.dev>
-References: <306799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidgzip: 0.13.1 -> 0.13.2
+Date: Thu, 25 Apr 2024 16:18:36 +0000
+Message-ID: <306809.r2023012939@nixpkgs.nixlore.dev>
+In-Reply-To: <306809@nixpkgs.nixlore.dev>
+References: <306809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306799#pullrequestreview-2023012652
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306809#pullrequestreview-2023012939
+X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GiggleSquid <GiggleSquid@users.noreply.github.com>
+Reviewed-by: mxmlnkn <mxmlnkn@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httm: 0.23.3 -> 0.31.6
-Date: Thu, 25 Apr 2024 01:18:54 +0000
-Message-ID: <267886.rc1578688860@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 13:45:38 +0000
+Message-ID: <267886.rc1579501980@nixpkgs.nixlore.dev>
 In-Reply-To: <267886.rc1573728934@nixpkgs.nixlore.dev>
 References: <267886@nixpkgs.nixlore.dev> <267886.rc1573728934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267886#discussion_r1578688860
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267886#discussion_r1579501980
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  cargoHash = "";
 
-Could you open a new PR then?
+Here you go: #306783

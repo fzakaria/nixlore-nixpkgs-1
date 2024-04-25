@@ -1,69 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.meross-iot: format with nixfmt
-Date: Thu, 25 Apr 2024 05:35:22 +0000
-Message-ID: <306706.patch.93c62e38b952@nixpkgs.nixlore.dev>
-In-Reply-To: <306706@nixpkgs.nixlore.dev>
-References: <306706@nixpkgs.nixlore.dev>
+Subject: Package request: ringracers
+Date: Thu, 25 Apr 2024 05:36:51 +0000
+Message-ID: <306707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306706/commits/93c62e38b952005f792767178171f8a259f8818b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306707
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meross-iot/default.nix     | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
-index 842183210281..1a6b69134562 100644
---- a/pkgs/development/python-modules/meross-iot/default.nix
-+++ b/pkgs/development/python-modules/meross-iot/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, aiohttp
--, buildPythonPackage
--, fetchFromGitHub
--, paho-mqtt
--, pytestCheckHook
--, pythonOlder
--, requests
--, retrying
--, setuptools
-+{
-+  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  paho-mqtt,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
-+  retrying,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -24,9 +25,7 @@ buildPythonPackage rec {
-     hash = "sha256-Zf392XMhSrCn5KM761YXzinD46Et4itva7USsFNRgPI=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiohttp
-@@ -38,9 +37,7 @@ buildPythonPackage rec {
-   # Test require network access
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "meross_iot"
--  ];
-+  pythonImportsCheck = [ "meross_iot" ];
- 
-   meta = with lib; {
-     description = "Python library to interact with Meross devices";
+Dr. Robotnik's Ring Racers is a kart racing video game originally based on the 3D Sonic the Hedgehog fangame [Sonic Robo Blast 2](https://srb2.org/), itself based on a modified version of [Doom Legacy](http://doomlegacy.sourceforge.net/).
+
+**Metadata**
+
+* homepage URL: https://kartkrew.org
+* source URL: https://github.com/KartKrewDev/RingRacers or https://git.do.srb2.org/KartKrew/RingRacers
+* license: gpl2+
+* platforms: linux
+
+---
+cc @donovanglover (this is kart v2)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306707

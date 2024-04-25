@@ -1,32 +1,17 @@
-From: "x-di" <x-di@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dbgate
-Date: Thu, 25 Apr 2024 10:26:27 +0000
-Message-ID: <306756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] rifiuti: init at 20040505_1
+Date: Thu, 25 Apr 2024 10:26:39 +0000
+Message-ID: <306743.r2022124564@nixpkgs.nixlore.dev>
+In-Reply-To: <306743@nixpkgs.nixlore.dev>
+References: <306743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306756
-X-GitHub-Login: x-di
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306743#pullrequestreview-2022124564
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Database manager for MySQL, PostgreSQL, SQL Server, MongoDB, SQLite and others. Runs under Windows, Linux, Mac or as web application
-
-**Metadata**
-
-* homepage URL: https://dbgate.org/
-* source URL: https://github.com/dbgate/dbgate
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306756
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

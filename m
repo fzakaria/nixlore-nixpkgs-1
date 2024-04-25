@@ -1,15 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Hayajiro" <Hayajiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk.frameworks.CoreFoundation: drop hook
-Date: Thu, 25 Apr 2024 12:32:50 +0000
-Message-ID: <284629.c2077074019@nixpkgs.nixlore.dev>
-In-Reply-To: <284629@nixpkgs.nixlore.dev>
-References: <284629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
+Date: Thu, 25 Apr 2024 13:24:45 +0000
+Message-ID: <284857.r2022488154@nixpkgs.nixlore.dev>
+In-Reply-To: <284857@nixpkgs.nixlore.dev>
+References: <284857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284629#issuecomment-2077074019
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#pullrequestreview-2022488154
+X-GitHub-Login: Hayajiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is most likely going to get folded into the SDK refactor along with dropping other hooks where possible.
+Approved.
+
+Not too familiar with packaging Jetbrains IDEs, but generally LGTM and works just fine in my setup (registering the installed version automatically).
+
+Also bumping this so this doesn't get lost. This is so useful to get Remote IDEs to work.
+
+Reviewed-by: Hayajiro <Hayajiro@users.noreply.github.com>

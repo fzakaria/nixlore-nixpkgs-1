@@ -1,17 +1,22 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mimikatz: init at 2.2.0-20220919
-Date: Thu, 25 Apr 2024 06:44:10 +0000
-Message-ID: <306717.r2021663203@nixpkgs.nixlore.dev>
-In-Reply-To: <306717@nixpkgs.nixlore.dev>
-References: <306717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.meross-iot: 0.4.6.2 -> 0.4.7.0
+Date: Thu, 25 Apr 2024 06:45:12 +0000
+Message-ID: <306706.c2076483544@nixpkgs.nixlore.dev>
+In-Reply-To: <306706@nixpkgs.nixlore.dev>
+References: <306706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306717#pullrequestreview-2021663203
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306706#issuecomment-2076483544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 306706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.meross-iot
+- python311Packages.meross-iot.dist
+- python312Packages.meross-iot
+- python312Packages.meross-iot.dist

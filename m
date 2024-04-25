@@ -1,15 +1,20 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.onnx
-Date: Thu, 25 Apr 2024 00:31:40 +0000
-Message-ID: <280987.closed.1714005100@nixpkgs.nixlore.dev>
-In-Reply-To: <280987@nixpkgs.nixlore.dev>
-References: <280987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] altdns: init at unstable-2021-09-09
+Date: Thu, 25 Apr 2024 10:41:15 +0000
+Message-ID: <280967.c2076885428@nixpkgs.nixlore.dev>
+In-Reply-To: <280967@nixpkgs.nixlore.dev>
+References: <280967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280987
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280967#issuecomment-2076885428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Result of `nixpkgs-review pr 280967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- altdns
+- altdns.dist

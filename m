@@ -1,27 +1,19 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] missidentify: init at 1.0
-Date: Thu, 25 Apr 2024 10:23:56 +0000
-Message-ID: <289535.rc1579239467@nixpkgs.nixlore.dev>
-In-Reply-To: <289535.rc1578903018@nixpkgs.nixlore.dev>
-References: <289535@nixpkgs.nixlore.dev> <289535.rc1578903018@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 15:34:48 +0000
+Message-ID: <289535.c2077590675@nixpkgs.nixlore.dev>
+In-Reply-To: <289535@nixpkgs.nixlore.dev>
+References: <289535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#discussion_r1579239467
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#issuecomment-2077590675
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/missidentify/package.nix b/pkgs/by-name/mi/missidentify/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/project/missidentify/missidentify/missidentify-${finalAttrs.version}/missidentify-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-nnIRN8hpKM0IZCe0HUrrJGrxvBYKeBmdU168rlo8op0=";
-> +  };
-> +
-> +  patches = [
-> +    # define PATH_MAX variable to fix a FTBFS in Hurd.
-> +    (fetchpatch {
+Result of `nixpkgs-review pr 289535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@emilytrau fixed. Thanks for the explanation.
+  1 package built:
+
+- missidentify

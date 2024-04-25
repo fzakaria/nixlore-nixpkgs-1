@@ -1,48 +1,47 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nimdow: 0.7.37 -> 0.7.38
-Date: Thu, 25 Apr 2024 21:20:21 +0000
-Message-ID: <306857.patch.f9d61b048137@nixpkgs.nixlore.dev>
-In-Reply-To: <306857@nixpkgs.nixlore.dev>
-References: <306857@nixpkgs.nixlore.dev>
+Subject: initrd DHCP capability is fragile and won't get an address if the DHCP service is intermittent
+Date: Thu, 25 Apr 2024 21:22:48 +0000
+Message-ID: <306858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306857/commits/f9d61b048137106ce28723dddf556897e62ce63e
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306858
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nimdow/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+### Describe the bug
+If boot.initrd.network.enable is true, initrd will start the network and try and acquire DHCP addresses for any network interfaces that are set for DHCP.
 
-diff --git a/pkgs/by-name/ni/nimdow/package.nix b/pkgs/by-name/ni/nimdow/package.nix
-index 7a5542c2c05f..974bb430ce30 100644
---- a/pkgs/by-name/ni/nimdow/package.nix
-+++ b/pkgs/by-name/ni/nimdow/package.nix
-@@ -3,19 +3,21 @@
- buildNimPackage (finalAttrs: {
-   pname = "nimdow";
- 
--  version = "0.7.37";
--
--  requiredNimVersion = 1;
-+  version = "0.7.38";
- 
-   src = fetchFromGitHub {
-     owner = "avahe-kellenberger";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-930wDS0UW65QzpUHHOuM25oi/OhFmG0Q7N05ftu7XlI=";
-+    hash = "sha256-GPu3Z63rFBgCCV7bdBg9cJh5thv2xrv/nSMa5Q/zp48=";
-   };
- 
-   lockFile = ./lock.json;
- 
-+  nimFlags = [
-+    "--deepcopy:on"
-+  ];
-+
-   postInstall = ''
-     install -D config.default.toml $out/share/nimdow/config.default.toml
-     install -D nimdow.desktop $out/share/applications/nimdow.desktop
+This works fine if the DHCP server is up and running, but consider a situation where power has been lost to the entire network. When the power is restored, a system may try and acquire a DHCP address before the DHCP server has started.
+
+initrd only tries once to acquire a DHCP address. If it is not able to get one, then it will be impossible to access the initrd boot environment over the network, for example via ssh to perform pre-boot tasks.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Disable DHCP server (or unplug Ethernet cable)
+2. Boot system. The system will try (and fail) to get a DHCP address and then keep going.
+3. Restore the DHCP server.
+4. System does not try to get a DHCP address any more even though the DHCP server is available.
+
+### Expected behavior
+The DHCP client should run in the background so that it can acquire a DHCP address at any time.
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.20240424.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(phunt): `"home-manager-22.11.tar.gz, nixos-unstable"`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306858

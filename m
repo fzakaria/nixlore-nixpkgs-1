@@ -1,20 +1,17 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mixxc: init at 0.2.2
-Date: Thu, 25 Apr 2024 16:22:14 +0000
-Message-ID: <305497.c2077684636@nixpkgs.nixlore.dev>
-In-Reply-To: <305497@nixpkgs.nixlore.dev>
-References: <305497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Fix media proxy URLs after upgrade
+Date: Thu, 25 Apr 2024 18:00:21 +0000
+Message-ID: <305155.r2023225651@nixpkgs.nixlore.dev>
+In-Reply-To: <305155@nixpkgs.nixlore.dev>
+References: <305155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305497#issuecomment-2077684636
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305155#pullrequestreview-2023225651
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- mixxc
-- mixxc.man
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

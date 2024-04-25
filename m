@@ -1,54 +1,29 @@
-From: "Roman Zakirzyanov" <roman3pm@yandex.ru>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llm-ls: 0.4.0 -> 0.5.2
-Date: Thu, 25 Apr 2024 14:51:17 +0000
-Message-ID: <306793.patch.aedebb76de1a@nixpkgs.nixlore.dev>
-In-Reply-To: <306793@nixpkgs.nixlore.dev>
-References: <306793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnf4: 4.19.2 -> 4.20.0
+Date: Thu, 25 Apr 2024 14:57:45 +0000
+Message-ID: <306788.c2077458918@nixpkgs.nixlore.dev>
+In-Reply-To: <306788@nixpkgs.nixlore.dev>
+References: <306788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306793/commits/aedebb76de1a19986cf255fb622b4ed14396e274
-X-GitHub-Login: roman3pm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306788#issuecomment-2077458918
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llm-ls/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 306788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ll/llm-ls/package.nix b/pkgs/by-name/ll/llm-ls/package.nix
-index a29db52765a5..d9fb4d6f60f6 100644
---- a/pkgs/by-name/ll/llm-ls/package.nix
-+++ b/pkgs/by-name/ll/llm-ls/package.nix
-@@ -1,11 +1,13 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, pkg-config
-+, openssl
- }:
- 
- let
-   pname = "llm-ls";
--  version = "0.4.0";
-+  version = "0.5.2";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -14,10 +16,14 @@ rustPlatform.buildRustPackage {
-     owner = "huggingface";
-     repo = "llm-ls";
-     rev = version;
--    sha256 = "sha256-aMoT/rH6o4dHCSiSI/btdKysFfIbHvV7R5dRHIOF/Qs=";
-+    sha256 = "sha256-DyPdx+nNBhOZ86GQljMYULatWny2EteNNzzO6qv1Wlk=";
-   };
- 
--  cargoHash = "sha256-Z6BO4kDtlIrVdDk1fiwyelpu1rj7e4cibgFZRsl1pfA=";
-+  cargoHash = "sha256-7McUyQjnCuV0JG65hUoR8TtB4vrjiEO1l7NXYochgG8=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
- 
-   meta = with lib; {
-     description = "LSP server leveraging LLMs for code completion (and more?)";
+  11 packages built:
+
+- dnf-plugins-core (python311Packages.dnf-plugins-core)
+- dnf-plugins-core.man (python311Packages.dnf-plugins-core.man)
+- dnf4
+- dnf4.man
+- dnf4.py
+- python311Packages.dnf4
+- python311Packages.dnf4.man
+- python311Packages.dnf4.py
+- python312Packages.dnf4
+- python312Packages.dnf4.man
+- python312Packages.dnf4.py

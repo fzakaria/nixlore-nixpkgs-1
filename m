@@ -1,27 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snes9x: 1.62.3 -> 1.62.3-unstable-2024-04-22
-Date: Thu, 25 Apr 2024 10:43:25 +0000
-Message-ID: <306652.rc1579262383@nixpkgs.nixlore.dev>
-In-Reply-To: <306652.patch.aebbcc12e40c@nixpkgs.nixlore.dev>
-References: <306652@nixpkgs.nixlore.dev> <306652.patch.aebbcc12e40c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] DRAFT: mesa: 24.0.5 -> 24.1.0-rc1
+Date: Thu, 25 Apr 2024 10:43:31 +0000
+Message-ID: <306738.rc1579262500@nixpkgs.nixlore.dev>
+In-Reply-To: <306738.patch.37af7a64800e@nixpkgs.nixlore.dev>
+References: <306738@nixpkgs.nixlore.dev> <306738.patch.37af7a64800e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306652#discussion_r1579262383
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306738#discussion_r1579262500
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
-> @@ -116,13 +116,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -205,10 +211,13 @@ self = stdenv.mkDerivation {
 > [...]
->        '';
-> -
-> -      license = licenses.unfreeRedistributable // {
-> -        url = "https://github.com/snes9xgit/snes9x/blob/${version}/LICENSE";
-> +      license = lib.licenses.unfreeRedistributable // {
-> +        url = "https://github.com/snes9xgit/snes9x/blob/${finalAttrs.src.rev}/LICENSE";
->        };
-> -      maintainers = with maintainers; [ qknight thiagokokada ];
+>      "-Dandroid-libbacktrace=disabled"
+>  
+> +    # from meson.build: Intel Ray Tracing is only supported on x86_64
+> +    (lib.mesonEnable "intel-rt" (stdenv.hostPlatform == "x86_64-linux"))
+> +
+>    ] ++ lib.optionals stdenv.isLinux [
+> -    "-Dglvnd=true"
+> +    "-Dglvnd=enabled"
 
-Did you remove `qknight` as maintainer by mistake or there is a reason?
+This will probably cause a merge conflict, since the code in Staging uses `lib.mesonBool`:
+
+https://github.com/NixOS/nixpkgs/blob/1c4c369b07d2eaa9db33591d7916858a7dc95402/pkgs/development/libraries/mesa/default.nix#L244

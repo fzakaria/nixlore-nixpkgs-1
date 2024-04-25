@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.exchangelib: 5.2.1 -> 5.3.0
-Date: Thu, 25 Apr 2024 19:33:11 +0000
-Message-ID: <306844.patch.c2a45ac5010a@nixpkgs.nixlore.dev>
-In-Reply-To: <306844@nixpkgs.nixlore.dev>
-References: <306844@nixpkgs.nixlore.dev>
+Subject: Re: Package request: awtrix (3?)
+Date: Thu, 25 Apr 2024 19:40:35 +0000
+Message-ID: <306628.c2078046693@nixpkgs.nixlore.dev>
+In-Reply-To: <306628@nixpkgs.nixlore.dev>
+References: <306628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306844/commits/c2a45ac5010a2aca400057c38032fd13166aa120
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306628#issuecomment-2078046693
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/exchangelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From what I read at https://awtrixdocs.blueforcer.de/#/en-en/README there is a java server with applications that send the signals.
 
-diff --git a/pkgs/development/python-modules/exchangelib/default.nix b/pkgs/development/python-modules/exchangelib/default.nix
-index b61753c6fe49..c41a7da3a807 100644
---- a/pkgs/development/python-modules/exchangelib/default.nix
-+++ b/pkgs/development/python-modules/exchangelib/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "exchangelib";
--  version = "5.2.1";
-+  version = "5.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "ecederstrand";
-     repo = "exchangelib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4XcJNbnBCaSrGwfgDAlo4wCOjlwq2rLjSxRXniuzdzk=";
-+    hash = "sha256-rcXQJYjyWLPrlMci/j8IY7EbDEyyc+5uSOOXo0YwjKo=";
-   };
- 
-   build-system = [ setuptools ];
+> The technology behind it is based on few components, so it can be easily replicated by users with less technical skills. The project. The matrix (32 × 8 WS2812B LEDs) is driven by the ESP8266 WLAN microcontroller, which communicates with a Java-based host. Almost any existing system based on Windows, MacOS or Linux can serve as a host.
+
+there is a disclaimer that awtrix 2 is given up so not sure about the status of the project. Awtrix3 might be just the firmware as you mentioned but where has the server gone then ? Will try to jump on their discord

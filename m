@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: 0.5.1 -> 0.5.3, build from source
-Date: Wed, 24 Apr 2024 08:19:37 +0000
-Message-ID: <288210.closed.1713946777@nixpkgs.nixlore.dev>
-In-Reply-To: <288210@nixpkgs.nixlore.dev>
-References: <288210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbd: init at 1.50-unstable-2016-01-04
+Date: Thu, 25 Apr 2024 09:55:57 +0000
+Message-ID: <288104.rc1579205872@nixpkgs.nixlore.dev>
+In-Reply-To: <288104.patch.001ed29519b1@nixpkgs.nixlore.dev>
+References: <288104@nixpkgs.nixlore.dev> <288104.patch.001ed29519b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288210
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288104#discussion_r1579205872
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/db/dbd/package.nix b/pkgs/by-name/db/dbd/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +    "CC=${stdenv.cc.targetPrefix}cc"
+> +  ];
+> +
+> +  buildFlags = lib.optionals stdenv.isDarwin [ "darwin" ] ++ lib.optionals (stdenv.hostPlatform.isUnix && !stdenv.isDarwin) [ "unix" ];
+
+Can this be added to `makeFlags`?

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.20.5 -> 0.21.0
-Date: Thu, 25 Apr 2024 10:10:38 +0000
-Message-ID: <306518.c2076834452@nixpkgs.nixlore.dev>
-In-Reply-To: <306518@nixpkgs.nixlore.dev>
-References: <306518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: 0.9.1 -> 0.10.1
+Date: Thu, 25 Apr 2024 10:20:22 +0000
+Message-ID: <306393.c2076851102@nixpkgs.nixlore.dev>
+In-Reply-To: <306393@nixpkgs.nixlore.dev>
+References: <306393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306518#issuecomment-2076834452
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306393#issuecomment-2076851102
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@happysalada failed in ofborg second time, i guess we can just disable that test

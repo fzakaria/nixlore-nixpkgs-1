@@ -1,69 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.nebula3-python: 3.5.0 -> 3.5.1
-Date: Thu, 25 Apr 2024 15:47:21 +0000
-Message-ID: <306806.patch.163ab611e9de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.nebula3-python: format with nixfmt
+Date: Thu, 25 Apr 2024 15:47:22 +0000
+Message-ID: <306806.patch.349a536c536a@nixpkgs.nixlore.dev>
 In-Reply-To: <306806@nixpkgs.nixlore.dev>
 References: <306806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306806/commits/163ab611e9de8510d41822a691e6ac9915c3a82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306806/commits/349a536c536a6bbe77f2bcbef775d81dd0a86296
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vesoft-inc/nebula-python/compare/refs/tags/v3.5.0...v3.5.1
-
-Changelog: https://github.com/vesoft-inc/nebula-python/blob/3.5.1/CHANGELOG.md
 ---
- .../python-modules/nebula3-python/default.nix        | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/nebula3-python/default.nix | 35 ++++++++-----------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nebula3-python/default.nix b/pkgs/development/python-modules/nebula3-python/default.nix
-index c352f732ef20..fd7372be54fd 100644
+index fd7372be54fd..6d4f6f43a8ee 100644
 --- a/pkgs/development/python-modules/nebula3-python/default.nix
 +++ b/pkgs/development/python-modules/nebula3-python/default.nix
-@@ -1,18 +1,19 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
+@@ -1,14 +1,15 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, future
+-, httplib2
+-, httpx
 -, pdm-backend
- , future
- , httplib2
-+, httpx
-+, pdm-backend
-+, pytestCheckHook
- , pythonOlder
- , pytz
 -, pytestCheckHook
- , six
+-, pythonOlder
+-, pytz
+-, six
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  future,
++  httplib2,
++  httpx,
++  pdm-backend,
++  pytestCheckHook,
++  pythonOlder,
++  pytz,
++  six,
  }:
  
  buildPythonPackage rec {
-   pname = "nebula3-python";
--  version = "3.5.0";
-+  version = "3.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "vesoft-inc";
-     repo = "nebula-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-T9lZVYov6tQ8QRM2QtOGyolHk3O5FSb3xq70nS2Rr6c=";
-+    hash = "sha256-9JpdCR8ewOJcvJ3fAg/AcMKtSz7NBIqWAuG9cofv0Ak=";
+@@ -25,9 +26,7 @@ buildPythonPackage rec {
+     hash = "sha256-9JpdCR8ewOJcvJ3fAg/AcMKtSz7NBIqWAuG9cofv0Ak=";
    };
  
-   build-system = [
-@@ -31,9 +32,10 @@ buildPythonPackage rec {
+-  build-system = [
+-    pdm-backend
+-  ];
++  build-system = [ pdm-backend ];
+ 
    dependencies = [
      future
-     httplib2
-+    httpx
-     pytz
+@@ -37,13 +36,9 @@ buildPythonPackage rec {
      six
--  ];
-+  ] ++ httpx.optional-dependencies.http2;
+   ] ++ httpx.optional-dependencies.http2;
  
-   nativeCheckInputs = [
-     pytestCheckHook
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "nebula3"
+-  ];
++  pythonImportsCheck = [ "nebula3" ];
+ 
+   disabledTestPaths = [
+     # Tests require a running thrift instance

@@ -1,33 +1,80 @@
-From: "Sean Link" <sean.link@lightdeckdx.com>
+From: "ajrouvoet" <ajrouvoet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] giflib: fix mingw support
-Date: Thu, 25 Apr 2024 15:56:31 +0000
-Message-ID: <306811.patch.098911a5913f@nixpkgs.nixlore.dev>
-In-Reply-To: <306811@nixpkgs.nixlore.dev>
-References: <306811@nixpkgs.nixlore.dev>
+Subject: Package request: mkdocs-bibtex
+Date: Thu, 25 Apr 2024 15:59:06 +0000
+Message-ID: <306812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306811/commits/098911a5913f44a7f66ce4c5a1ff636e0e3aa599
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306812
+X-GitHub-Login: ajrouvoet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/giflib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/giflib/default.nix b/pkgs/development/libraries/giflib/default.nix
-index a73d12061250..0806bb19ee9a 100644
---- a/pkgs/development/libraries/giflib/default.nix
-+++ b/pkgs/development/libraries/giflib/default.nix
-@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
-     # Build dll libraries.
-     (fetchurl {
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/001-mingw-build.patch?h=mingw-w64-giflib&id=4cf1e519bcf51338dc607d23388fca47d71790c0";
--      sha256 = "KyJi3eqH/Ae+guEK6znraZI5+IPImaoYoW5NTkCvjsg=";
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/001-mingw-build.patch?h=mingw-w64-giflib";
-+      hash = "sha256-bBx7lw7FWtxZJ+E9AAbKIpCGcJnS5lrGpjYcv/zBtKk=";
-     })
- 
-     # Install executables.
+A plugin for citation management using bibtex.
+
+I've made an attempt to package this, like so:
+
+```
+{ lib
+, buildPythonPackage
+, fetchPypi
+, mkdocs
+, pybtex
+, pypandoc
+, requests
+, validators
+, setuptools
+, setuptools-scm
+}:
+
+buildPythonPackage rec {
+  pname = "mkdocs-bibtex";
+  version = "2.15.0";
+  pyproject = true;
+
+  src = fetchPypi {
+    inherit pname version;
+    sha256 = "sha256-mqy5jpRMSOPyG3bj1ndIkK57zsNH9IoyPbx6fGOn+m0=";
+  };
+
+  nativeBuildInputs = [ setuptools setuptools-scm ];
+  build-system = [ setuptools-scm ];
+  dependencies = [
+    mkdocs
+    pybtex
+    pypandoc
+    requests
+    validators
+    setuptools
+  ];
+
+  doCheck = false;
+}
+```
+
+The build completes for this derivation, and the output looks mostly fine to me, except that the propagated build inputs files in `nix-support` is almost empty, which I don't understand given the above `dependencies` list. When I use the derivation in a python environment, it does not seem to get linked into site-packages, which I also do not understand. Probably these are user errors based on misunderstanding the python infra. Please advise :)
+
+EDIT:
+I have found a solution for both issues.
+
+- Apparently I should use `propagatedBuildInputs` instead of `dependencies` for nix stable. I mistakenly looked at the manual for unstable nixpkgs.
+- I build the package with stable.python311 whereas I tried to use it in an env using unstable.python311. This results in the package being filtered out silently.
+
+**Metadata**
+
+* homepage URL: https://github.com/shyamd/mkdocs-bibtex
+* source URL: https://github.com/shyamd/mkdocs-bibtex
+* license: https://github.com/shyamd/mkdocs-bibtex/blob/main/LICENSE
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306812

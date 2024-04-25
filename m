@@ -1,12 +1,12 @@
 From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.caviarpd: fixed build
-Date: Thu, 25 Apr 2024 21:04:38 +0000
-Message-ID: <306232.r2023578819@nixpkgs.nixlore.dev>
-In-Reply-To: <306232@nixpkgs.nixlore.dev>
-References: <306232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Patterns: fixed build
+Date: Thu, 25 Apr 2024 21:07:56 +0000
+Message-ID: <306224.r2023583596@nixpkgs.nixlore.dev>
+In-Reply-To: <306224@nixpkgs.nixlore.dev>
+References: <306224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306232#pullrequestreview-2023578819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306224#pullrequestreview-2023583596
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and works on x86_64-linux:
-![image](https://github.com/NixOS/nixpkgs/assets/8224569/230ab802-bda1-4983-8575-0e8baf5677d8)
+Compiles on x86_64-linux
 
 Reviewed-by: Kupac <Kupac@users.noreply.github.com>

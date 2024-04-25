@@ -1,23 +1,31 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] junest: init at 7.4.8
-Date: Thu, 25 Apr 2024 22:58:55 +0000
-Message-ID: <306644.c2078303898@nixpkgs.nixlore.dev>
-In-Reply-To: <306644@nixpkgs.nixlore.dev>
-References: <306644@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 22:59:36 +0000
+Message-ID: <306644.rc1580231913@nixpkgs.nixlore.dev>
+In-Reply-To: <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
+References: <306644@nixpkgs.nixlore.dev> <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#issuecomment-2078303898
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1580231913
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not a big deal, but during setup I get
-> 
-> ```
-> /nix/store/57g7mn1x46ywczv140gsn1s64zry6pr6-junest-7.4.8/lib/core/common.sh: line 128: wget: command not found
-> ```
-> 
-> it still works because it falls back to curl ( i wonder why curl is installed on my system )
+> diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-9yrQ721fHUxXEZ0mh27SB8yoUH67ltOktUq3kr4qrBc=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  buildInputs = [
+> +    wget
 
-I've added wget as a buildInput so it doesn't fall back
+wget is not a buildInput, it's a runtime dependency 
+
+if you want to provide wget as runtime dependency you can use https://nixos.org/manual/nixpkgs/unstable/#fun-wrapProgram
+
+but it's not strictly required, I'll leave it up to you

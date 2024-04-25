@@ -1,13 +1,13 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rifiuti: init at 20040505_1
-Date: Thu, 25 Apr 2024 05:47:57 +0000
-Message-ID: <289762.rc1578902836@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 08:21:12 +0000
+Message-ID: <289762.rc1579076587@nixpkgs.nixlore.dev>
 In-Reply-To: <289762.rc1578899682@nixpkgs.nixlore.dev>
 References: <289762@nixpkgs.nixlore.dev> <289762.rc1578899682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289762#discussion_r1578902836
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289762#discussion_r1579076587
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-4cQSNtnHRD88TEP2iESgFlY16Y8WZZityIQh+M1kchQ=";
 > +    })
 
-`fetchpatch` is only needed over `fetchurl` when the patch is dynamically generated from a source control system. This seems to be a static file so `fetchurl` should be fine.
+Fixed

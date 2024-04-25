@@ -1,27 +1,19 @@
 From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] missidentify: init at 1.0
-Date: Thu, 25 Apr 2024 09:43:04 +0000
-Message-ID: <289535.rc1579188882@nixpkgs.nixlore.dev>
-In-Reply-To: <289535.rc1578903018@nixpkgs.nixlore.dev>
-References: <289535@nixpkgs.nixlore.dev> <289535.rc1578903018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] laudanum: init at 1.0-unstable-2017-12-15
+Date: Thu, 25 Apr 2024 09:49:23 +0000
+Message-ID: <289374.c2076795542@nixpkgs.nixlore.dev>
+In-Reply-To: <289374@nixpkgs.nixlore.dev>
+References: <289374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#discussion_r1579188882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289374#issuecomment-2076795542
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/missidentify/package.nix b/pkgs/by-name/mi/missidentify/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/project/missidentify/missidentify/missidentify-${finalAttrs.version}/missidentify-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-nnIRN8hpKM0IZCe0HUrrJGrxvBYKeBmdU168rlo8op0=";
-> +  };
-> +
-> +  patches = [
-> +    # define PATH_MAX variable to fix a FTBFS in Hurd.
-> +    (fetchpatch {
+Result of `nixpkgs-review pr 289374` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Please add the `name` attribute to the `fetchurl` patches as well
+  1 package built:
+
+- laudanum

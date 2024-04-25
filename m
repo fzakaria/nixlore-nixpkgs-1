@@ -1,76 +1,22 @@
-From: "leahneukirchen" <leahneukirchen@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spiped module: error in default configuration
-Date: Thu, 25 Apr 2024 14:42:54 +0000
-Message-ID: <306789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
+Date: Thu, 25 Apr 2024 14:43:18 +0000
+Message-ID: <306749.rc1579602839@nixpkgs.nixlore.dev>
+In-Reply-To: <306749.rc1579558218@nixpkgs.nixlore.dev>
+References: <306749@nixpkgs.nixlore.dev> <306749.rc1579558218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306789
-X-GitHub-Login: leahneukirchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749#discussion_r1579602839
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+> @@ -109,7 +109,7 @@ in buildPythonPackage {
+>      # torch-bin used to vendor CUDA. It still links against CUDA and MKL.
+>      license = with licenses; [ bsd3 issl unfreeRedistributable ];
+>      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> -    platforms = [ "aarch64-darwin" "aarch64-linux" "x86_64-darwin" "x86_64-linux" ];
 
-The module `services/networking/spiped.nix` does not work in the default configuration, because the `preStart` script is broken.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use spiped, e.g.
-
-```
-  services.spiped = {
-    enable = true;
-    config = {
-      myservice = {
-        keyfile = "/run/secrets/myservice.key";
-        encrypt = true;
-        source = "[127.0.0.1]:4445";
-        target = "[169.254.42.42]:5445";
-      };
-    };
-  };
-
-```
-
-2. The service fails to start, the `preStart` script fails because the directory `/var/lib/spiped` is empty, and thus the command `chown spiped:spiped *` fails because `*` doesn't expand in an empty directory.
-
-### Expected behavior
-
-The service should start successfully as the configuration is complete.
-
-### Additional context
-
-It is not clear to me what the `/var/lib/spiped` directory is good for: spiped doesn't create any files by default (except the pidfile, which NixOS doesn't use).
-
-Furthermore, the directory could be created with correct permissions in the tmpfile rule already?
-
-A simple fix would be to use `.` instead of `*` here, if one wants to keep around the same semantics.
-
-### Notify maintainers
-
-@thoughtpolice 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.77, NixOS, 23.11 (Tapir), 23.11.20240211.809cca7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-22.05.3300.82379884b2e"`
- - nixpkgs: `/nix/store/684dgr65n8li4pnfirls96jigyhvb9rq-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306789
+It seems it can still theoretically be built for Intel Macs? Quite a bit of resistance to upstream's decision, we could still package it https://github.com/pytorch/pytorch/issues/114602#issuecomment-1957213622

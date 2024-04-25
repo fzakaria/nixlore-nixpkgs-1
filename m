@@ -1,68 +1,65 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_094/100]_gst=5Fall=5F1.gstreamer:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
-Date: Thu, 25 Apr 2024 02:53:43 +0000
-Message-ID: <306687.patch.4c214a73c3a4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_gst=5Fall=5F1.gst-plugins-base:_1.22.9_?= =?utf-8?q?=E2=86=92_1.24.1?=
+Date: Thu, 25 Apr 2024 02:53:44 +0000
+Message-ID: <306687.patch.1639ef9883ea@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4c214a73c3a45c6935fe3a36e9011cbd483ddf8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/1639ef9883ea8165b7813a5d49305c46e3a67f6c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gstreamer.freedesktop.org/releases/1.24/
-https://gitlab.freedesktop.org/gstreamer/gstreamer/-/compare/1.22.9...1.24.1
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gstreamer/base/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index be56527ec47b..3e05467ecdf9 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -17,6 +17,7 @@
- , Cocoa
- , CoreServices
- , gobject-introspection
-+, rustc
- , testers
- # Checks meson.is_cross_build(), so even canExecute isn't enough.
- , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
-@@ -24,7 +25,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 066ffbc1308e..84a815293345 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -24,6 +24,7 @@
+ , libXext
+ , libXi
+ , libXv
++, libdrm
+ , enableWayland ? stdenv.isLinux
+ , wayland
+ , wayland-protocols
+@@ -45,7 +46,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gstreamer";
+   pname = "gst-plugins-base";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
-   outputs = [
-     "bin"
-@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [ "out" "dev" ];
+ 
+@@ -53,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
      inherit (finalAttrs) pname version;
    in fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-HnEk00fozcgPCOwdNwwgG+UTACrxECuyDoPFJ5y0jr0=";
-+    hash = "sha256-iPw2KajKz3lV2GcbKuhn1KUqB7aUjaoltn/u0i+AVe8=";
+-    hash = "sha256-+sPg3S2Ok3A4izS/jCG4nV9jvDz8Es1/3I/GwcugMzQ=";
++    hash = "sha256-iEBF0dfF1ruGBeRcfuDp8TQYiOgcK3xC3/UruY7ejsM=";
    };
  
-   depsBuildBuild = [
-@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     bash-completion
-     gobject-introspection
-+    rustc
-   ] ++ lib.optionals stdenv.isLinux [
-     libcap # for setcap binary
-   ] ++ lib.optionals enableDocumentation [
-@@ -94,7 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
-       gst/parse/gen_grammar.py.in \
-       gst/parse/gen_lex.py.in \
-       libs/gst/helpers/ptp_helper_post_install.sh \
--      scripts/extract-release-date-from-doap-file.py
-+      scripts/extract-release-date-from-doap-file.py \
-+      docs/gst-plugins-doc-cache-generator.py
-   '';
+   strictDeps = true;
+@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tremor
+     pango
+   ] ++ lib.optionals (!stdenv.isDarwin) [
++    libdrm
+     libGL
+     libvisual
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -106,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   postInstall = ''
+   propagatedBuildInputs = [
+     gstreamer
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    libdrm
+   ];
+ 
+   mesonFlags = [

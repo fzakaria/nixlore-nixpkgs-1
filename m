@@ -1,17 +1,17 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
-Date: Thu, 25 Apr 2024 14:20:50 +0000
-Message-ID: <306749.r2022652490@nixpkgs.nixlore.dev>
-In-Reply-To: <306749@nixpkgs.nixlore.dev>
-References: <306749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sshfs: 2023.10.0 -> 2024.4.1
+Date: Thu, 25 Apr 2024 14:20:55 +0000
+Message-ID: <306735.r2022664763@nixpkgs.nixlore.dev>
+In-Reply-To: <306735@nixpkgs.nixlore.dev>
+References: <306735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749#pullrequestreview-2022652490
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306735#pullrequestreview-2022664763
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I think it would be more prudent to mark "x86_64-darwin" as broken, keeping all the hashes etc. in the derivations until it's fixed.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

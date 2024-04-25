@@ -1,15 +1,17 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
-Date: Thu, 25 Apr 2024 13:33:56 +0000
-Message-ID: <306749.c2077199426@nixpkgs.nixlore.dev>
-In-Reply-To: <306749@nixpkgs.nixlore.dev>
-References: <306749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Thu, 25 Apr 2024 13:35:06 +0000
+Message-ID: <306767.c2077203405@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749#issuecomment-2077199426
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2077203405
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget the commit messages also need the correct version changes @GaetanLepage. I think just need to replace `2.2.0` with `2.2.2`
+@yunfachi It's done!
+
+Sorry, I missed that the commit needed to be split.. that makes sense actually :)

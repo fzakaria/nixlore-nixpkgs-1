@@ -1,89 +1,43 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_085/100]_gnome.gnome-tweaks:_45.1_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:34 +0000
-Message-ID: <306687.patch.d0bbb71b7b5f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_python3Packages.pygobject3:_3.46.0_=E2=86=92_3.?= =?utf-8?q?48.1?=
+Date: Thu, 25 Apr 2024 02:53:35 +0000
+Message-ID: <306687.patch.29c2170a6983@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/d0bbb71b7b5f0ed369fe8094f1acbfbb7a5daf2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/29c2170a698384bd54a2490d2faa7c6f8c525585
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-tweaks/-/compare/45.1...46.0
+https://gitlab.gnome.org/GNOME/pygobject/-/compare/3.46.0...3.48.1
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- .../gnome/misc/gnome-tweaks/default.nix       | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pygobject/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix b/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
-index 8489198b2315..25aca92b400b 100644
---- a/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix
-@@ -2,6 +2,7 @@
- , meson
- , ninja
- , fetchurl
-+, desktop-file-utils
- , gdk-pixbuf
- , gettext
- , glib
-@@ -9,26 +10,29 @@
- , gnome-desktop
- , gobject-introspection
- , gsettings-desktop-schemas
--, gtk3
-+, gtk4
- , itstool
--, libhandy
-+, libadwaita
-+, libgudev
- , libnotify
- , libxml2
- , pkg-config
- , python3Packages
--, wrapGAppsHook }:
-+, wrapGAppsHook4
-+}:
+diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
+index cc2d41147bca..97dd108470f3 100644
+--- a/pkgs/development/python-modules/pygobject/3.nix
++++ b/pkgs/development/python-modules/pygobject/3.nix
+@@ -17,7 +17,7 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-tweaks";
--  version = "45.1";
-+  version = "46.0";
-   format = "other";
+ buildPythonPackage rec {
+   pname = "pygobject";
+-  version = "3.46.0";
++  version = "3.48.1";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "lf+n842bHf1eTOvvt1JBn+ohzUBwITla3J8RKFRBbU8=";
-+    hash = "sha256-Fnh4Y0H2ZKxFgHhCIqFkCfqb9cx6XxtG3O/SqhPdujE=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "QmAIstrVSMmvHHsDtZ3wRA/eXDPzj7VAaxA6Q9ZTyvw=";
++    hash = "sha256-OgosDA8lkxtYQGScVINLnlimMUjTf6n2MIiHtwJ+FcI=";
    };
  
-   nativeBuildInputs = [
-+    desktop-file-utils
-     gettext
-     gobject-introspection
-     itstool
-@@ -36,7 +40,7 @@ python3Packages.buildPythonApplication rec {
-     meson
-     ninja
-     pkg-config
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
-@@ -49,8 +53,9 @@ python3Packages.buildPythonApplication rec {
-     gnome.gnome-shell-extensions
-     gnome.mutter
-     gsettings-desktop-schemas
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-+    libgudev
-     libnotify
-   ];
- 
+   depsBuildBuild = [

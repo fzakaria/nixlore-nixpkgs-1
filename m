@@ -1,16 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-linux: 1.6.4 -> 1.6.5
-Date: Thu, 25 Apr 2024 16:29:45 +0000
-Message-ID: <306800.c2077697549@nixpkgs.nixlore.dev>
-In-Reply-To: <306800@nixpkgs.nixlore.dev>
-References: <306800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.django-tastypie: 0.14.6 -> 0.14.7
+Date: Thu, 25 Apr 2024 16:30:09 +0000
+Message-ID: <306810.c2077698274@nixpkgs.nixlore.dev>
+In-Reply-To: <306810@nixpkgs.nixlore.dev>
+References: <306810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306800#issuecomment-2077697549
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306810#issuecomment-2077698274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This application is logging a lot of:
-> Failed to get GBM device
+Result of `nixpkgs-review pr 306810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- prospector
+- prospector.dist
+
+  6 packages built:
+
+- python311Packages.django-tastypie
+- python311Packages.django-tastypie.dist
+- python311Packages.pylint-django
+- python311Packages.pylint-django.dist
+- python312Packages.django-tastypie
+- python312Packages.django-tastypie.dist

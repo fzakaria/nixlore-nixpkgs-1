@@ -1,47 +1,85 @@
-From: "peteremiljensen" <peteremiljensen@users.noreply.github.com>
+From: "Peter Emil Jensen" <ubs908@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prettierd: 0.25.1 -> 0.25.3
-Date: Thu, 25 Apr 2024 17:35:40 +0000
-Message-ID: <306825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettierd: 0.25.1 -> 0.25.3
+Date: Thu, 25 Apr 2024 17:35:41 +0000
+Message-ID: <306825.patch.a9f415a402a9@nixpkgs.nixlore.dev>
+In-Reply-To: <306825@nixpkgs.nixlore.dev>
+References: <306825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306825/commits/a9f415a402a92bf28539dd82319d3b58a3140232
 X-GitHub-Login: peteremiljensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/prettierd/default.nix  |  6 +++---
+ pkgs/development/tools/prettierd/package.json | 14 +++++++-------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306825
-base-commit: 9603f963f5014cff024b519445f3381113642be2
+diff --git a/pkgs/development/tools/prettierd/default.nix b/pkgs/development/tools/prettierd/default.nix
+index 7e55e5be101a..bf7ab9e69203 100644
+--- a/pkgs/development/tools/prettierd/default.nix
++++ b/pkgs/development/tools/prettierd/default.nix
+@@ -8,18 +8,18 @@
+ }:
+ mkYarnPackage rec {
+   pname = "prettierd";
+-  version = "0.25.1";
++  version = "0.25.3";
+ 
+   src = fetchFromGitHub {
+     owner = "fsouza";
+     repo = "prettierd";
+     rev = "v${version}";
+-    hash = "sha256-aoRfZ9SJazz0ir1fyHypn3aYqK9DJOLLVPMuFcOm/20=";
++    hash = "sha256-3lvFZ5/p+1kPnHIR2PlQtCY3SVo1rs8IuBigLaabxAE=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-HsWsRIONRNY9akZ2LXlWcPhH6N5qCKnesaDX1gQp+NU=";
++    hash = "sha256-Ti2b102pzUKB6Xy3LwZ7DlrnW0cRscgNLTUIAKz+6Us=";
+   };
+ 
+   packageJSON = ./package.json;
+diff --git a/pkgs/development/tools/prettierd/package.json b/pkgs/development/tools/prettierd/package.json
+index 5ba4d0980034..085e4ab73f7c 100644
+--- a/pkgs/development/tools/prettierd/package.json
++++ b/pkgs/development/tools/prettierd/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@fsouza/prettierd",
+-  "version": "0.25.1",
++  "version": "0.25.3",
+   "description": "prettier, as a daemon",
+   "bin": {
+     "prettierd": "./bin/prettierd"
+@@ -24,13 +24,13 @@
+   },
+   "homepage": "https://github.com/fsouza/prettierd",
+   "devDependencies": {
+-    "@types/node": "^20.6.3",
++    "@types/node": "^20.12.7",
+     "@types/prettier": "^3.0.0",
+-    "typescript": "^5.2.2"
++    "typescript": "^5.4.5"
+   },
+   "dependencies": {
+-    "core_d": "^6.0.0",
+-    "prettier": "^3.0.3"
++    "core_d": "^6.1.0",
++    "prettier": "^3.2.5"
+   },
+   "files": [
+     "bin",
+@@ -39,7 +39,7 @@
+     "README.md"
+   ],
+   "optionalDependencies": {
+-    "@babel/parser": "^7.22.16",
+-    "@typescript-eslint/typescript-estree": "^6.7.2"
++    "@babel/parser": "^7.24.4",
++    "@typescript-eslint/typescript-estree": "^7.6.0"
+   }
+ }

@@ -1,56 +1,31 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_051/100]_libdex:_0.4.3_=E2=86=92_0.6.0?=
-Date: Thu, 25 Apr 2024 02:53:00 +0000
-Message-ID: <306687.patch.cc69fde59dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libhandy: replace sha256 with hash
+Date: Thu, 25 Apr 2024 02:53:01 +0000
+Message-ID: <306687.patch.e19d84b2b8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/cc69fde59dfdfec28b6a215185dbde51cd046e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/e19d84b2b8ada3de592e3c795be3c2ea88eacca8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libdex/-/compare/0.4.3...0.6.0
-
-fetch tarball instead of git repo
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/libdex/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libhandy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libdex/default.nix b/pkgs/development/libraries/libdex/default.nix
-index 283708693421..a81cc2669529 100644
---- a/pkgs/development/libraries/libdex/default.nix
-+++ b/pkgs/development/libraries/libdex/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , lib
--, fetchFromGitLab
-+, fetchurl
- , gi-docgen
- , gobject-introspection
- , meson
-@@ -14,16 +14,13 @@
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 19dcb4248f9b..a43ee0986be8 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libdex";
--  version = "0.4.3";
-+  version = "0.6.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "GNOME";
--    repo = "libdex";
--    rev = version;
--    sha256 = "0GNlgJgAOE3JGwu/6Zsh4sjFapA7nUcGD3lgZZJ0BfQ=";
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    hash = "sha256-HojSsAYo5Ya3I7f7pRXM6XUvrxISLN5aPA1biDmYUio=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-BbSXIpBz/1V/ELMm4HTFBm+HQ6MC1IIKuXvLXNLasIc=";
++    hash = "sha256-BbSXIpBz/1V/ELMm4HTFBm+HQ6MC1IIKuXvLXNLasIc=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [

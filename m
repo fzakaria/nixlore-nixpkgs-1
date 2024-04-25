@@ -1,28 +1,24 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-fluent: init at 0.4.0-unstable-2024-03-30
-Date: Thu, 25 Apr 2024 13:32:10 +0000
-Message-ID: <306534.rc1579477868@nixpkgs.nixlore.dev>
-In-Reply-To: <306534.rc1578641274@nixpkgs.nixlore.dev>
-References: <306534@nixpkgs.nixlore.dev> <306534.rc1578641274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: 8.2 -> 8.3
+Date: Thu, 25 Apr 2024 13:32:19 +0000
+Message-ID: <306348.c2077193726@nixpkgs.nixlore.dev>
+In-Reply-To: <306348@nixpkgs.nixlore.dev>
+References: <306348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306534#discussion_r1579477868
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306348#issuecomment-2077193726
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-fluent/package.nix b/pkgs/by-name/fc/fcitx5-fluent/package.nix
-> @@ -0,0 +1,33 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +}:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "fcitx5-fluent";
-> +  version = "2024-03-30";
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-I think the new scheme is `0.4.0-unstable-2024-03-30`
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-306348-to-release-23.11 origin/release-23.11
+cd .worktree/backport-306348-to-release-23.11
+git switch --create backport-306348-to-release-23.11
+git cherry-pick -x 818e4206559a451b682cb056637f7366054d36d1
+```

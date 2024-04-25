@@ -1,51 +1,60 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.ostree: fix build
-Date: Thu, 25 Apr 2024 07:29:34 +0000
-Message-ID: <306727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.ostree: fix build
+Date: Thu, 25 Apr 2024 07:29:35 +0000
+Message-ID: <306727.patch.966f79bea66d@nixpkgs.nixlore.dev>
+In-Reply-To: <306727@nixpkgs.nixlore.dev>
+References: <306727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306727/commits/966f79bea66d16694316885ba5407a22e1c7bead
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Nixpkgs currently uses musl 1.2.3, which does not provide a statx(2)
+wrapper, which ostree now depends upon.  Work on upgrading musl is
+ongoing, but for now, to keep ostree building, let's follow upstream's
+recommendation and revert the statx changes.  Once the musl upgrade is
+complete, this change can be reverted.
 
-Nixpkgs currently uses musl 1.2.3, which does not provide a statx(2) wrapper, which ostree now depends upon.  Work on upgrading musl is [ongoing](https://github.com/NixOS/nixpkgs/pull/229439), but for now, to keep ostree building, let's follow upstream's recommendation and revert the statx changes.  Once the musl upgrade is complete, this change can be reverted.
+I've applied the patches conditionally, only for musl, to avoid
+impacting functionality for other platforms.
 
-I've applied the patches conditionally, only for musl, to avoid impacting functionality for other platforms.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 1a56b3515b84 ("ostree: version bump and removing old patches")
 ---
+ pkgs/tools/misc/ostree/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306727
-base-commit: e17e9f572554e39dfe00cf9240e5625308727236
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index aff0968b7f10..caccfbec9b69 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , substituteAll
+ , pkg-config
+ , gtk-doc
+@@ -51,6 +52,19 @@ in stdenv.mkDerivation rec {
+     sha256 = "sha256-Y8kZCCEzOsc3Pg2SPkwnZrJevc/fTvtEy1koxlidn8s=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isMusl [
++    # > I guess my inclination here is to recommend that musl users
++    # > carry a downstream patch to revert the commits in #3175 until
++    # > such time as they can update to the new musl.
++    # https://github.com/ostreedev/ostree/issues/3200#issuecomment-1974819192
++    (fetchpatch {
++      name = "revert-statx.diff";
++      url = "https://github.com/ostreedev/ostree/commit/f46cc0cd85b564e40e03c7438a41c8e57f6b836c.diff";
++      excludes = [ "ci/*" ];
++      revert = true;
++      hash = "sha256-LsXbRYh4hfjNdt1S384IPlSvtC5f2rgSTZEkIIBkT0g=";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     autoconf

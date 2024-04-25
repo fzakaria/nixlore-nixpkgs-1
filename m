@@ -1,83 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.azure-mgmt-compute: format with nixfmt
-Date: Thu, 25 Apr 2024 06:54:12 +0000
-Message-ID: <306720.patch.c9a3a3870e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <306720@nixpkgs.nixlore.dev>
-References: <306720@nixpkgs.nixlore.dev>
+Subject: Proposal: move tooling that's used within nixos and nixpkgs in-tree
+Date: Thu, 25 Apr 2024 06:58:50 +0000
+Message-ID: <306721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306720/commits/c9a3a3870e4fd6303ea0fde1ecedb5b885287962
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306721
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-compute/default.nix            | 34 +++++++++----------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 6bd46e62b90e..27ec12780e71 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, azure-mgmt-common
--, azure-mgmt-core
--, buildPythonPackage
--, fetchPypi
--, isodate
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  azure-mgmt-common,
-+  azure-mgmt-core,
-+  buildPythonPackage,
-+  fetchPypi,
-+  isodate,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -20,9 +21,7 @@ buildPythonPackage rec {
-     hash = "sha256-WlscT8GhnssCKhLe0b6LGxVfaXnQP7nvwEZC9gZkS78=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     azure-mgmt-common
-@@ -30,22 +29,21 @@ buildPythonPackage rec {
-     isodate
-   ];
- 
--  pythonNamespaces = [
--    "azure.mgmt"
--  ];
-+  pythonNamespaces = [ "azure.mgmt" ];
- 
-   # Module has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "azure.mgmt.compute"
--  ];
-+  pythonImportsCheck = [ "azure.mgmt.compute" ];
- 
-   meta = with lib; {
-     description = "This is the Microsoft Azure Compute Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/compute/azure-mgmt-compute";
-     changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_${version}/sdk/compute/azure-mgmt-compute/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = with maintainers; [ olcai maxwilson ];
-+    maintainers = with maintainers; [
-+      olcai
-+      maxwilson
-+    ];
-   };
- }
+Currently we have some important tooling developed out-of-tree:
+* [nix-update](https://github.com/Mic92/nix-update), used as an update script and even recommended in the nixpkgs manual itself
+* [nixpkgs-update](https://github.com/ryantm/nixpkgs-update), used by the update bot
+* ~~[calamares-nixos-extensions](https://github.com/NixOS/calamares-nixos-extensions), used in the graphical ISOs~~ finally moved into nixpkgs!
+* [nix-init](https://github.com/nix-community/nix-init), used as a way to generate new package expressions, with explicitly designed support for nixpkgs
+etc.
+(There may be more projects that I've not recalled offhand.)
+
+However, if we want to fix issues, this depends on an external project, which in almost all cases has a bus factor of 1. Therefore we are hindered by the pace of external development rather than being able to solve our own problems in-tree. Checking the list of open, unresponded-to issues and PRs in the above repos should give a good idea of the concern.
+
+It also prevents community consensus from being able to improve said tooling, instead depending on a single maintainer to respond and agree.
+
+If there's no defensible objection, I propose moving such tooling in-tree.
+
+CC @Mic92 @ryantm @vlinkz @figsoda for the projects mentioned above
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/306721

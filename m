@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsequent-sparkling: init at 0-unstable-2024-03-07
-Date: Thu, 25 Apr 2024 13:23:54 +0000
-Message-ID: <295758.closed.1714051434@nixpkgs.nixlore.dev>
-In-Reply-To: <295758@nixpkgs.nixlore.dev>
-References: <295758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portablemc: init at 4.3.0
+Date: Thu, 25 Apr 2024 13:58:01 +0000
+Message-ID: <295652.c2077263461@nixpkgs.nixlore.dev>
+In-Reply-To: <295652@nixpkgs.nixlore.dev>
+References: <295652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295758
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295652#issuecomment-2077263461
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+can you upgrade package 4.2.1 to 4.3.0?
+[release note](https://github.com/mindstorm38/portablemc/releases/tag/v4.3.0)

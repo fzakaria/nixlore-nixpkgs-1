@@ -1,49 +1,43 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openexr_3.tests.musl: init
-Date: Thu, 25 Apr 2024 08:10:16 +0000
-Message-ID: <306732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openexr_3.tests.musl: init
+Date: Thu, 25 Apr 2024 08:10:17 +0000
+Message-ID: <306732.patch.3b823d4364ce@nixpkgs.nixlore.dev>
+In-Reply-To: <306732@nixpkgs.nixlore.dev>
+References: <306732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306732/commits/3b823d4364cecbdf127be4c0ccbe48a5627de67b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This would have caught the regression fixed by ccf9793a0045 ("pkgsMusl.openexr_3: fix build").
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This would have caught the regression fixed by
+ccf9793a0045 ("pkgsMusl.openexr_3: fix build").
 ---
+ pkgs/development/libraries/openexr/3.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306732
-base-commit: 17d58b30575bb965966d67e8ca1070f9a71cfb41
+diff --git a/pkgs/development/libraries/openexr/3.nix b/pkgs/development/libraries/openexr/3.nix
+index e5fe5bd40a1b..074fdf4222d3 100644
+--- a/pkgs/development/libraries/openexr/3.nix
++++ b/pkgs/development/libraries/openexr/3.nix
+@@ -5,6 +5,7 @@
+ , imath
+ , libdeflate
+ , pkg-config
++, pkgsCross
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -45,6 +46,10 @@ stdenv.mkDerivation rec {
+   # https://github.com/AcademySoftwareFoundation/openexr/issues/1400
+   doCheck = !stdenv.isAarch32;
+ 
++  passthru.tests = {
++    musl = pkgsCross.musl64.openexr_3;
++  };
++
+   meta = with lib; {
+     description = "A high dynamic-range (HDR) image file format";
+     homepage = "https://www.openexr.com";

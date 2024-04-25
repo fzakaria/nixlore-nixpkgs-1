@@ -1,15 +1,19 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 4d-minesweeper: fix package name
-Date: Thu, 25 Apr 2024 13:14:42 +0000
-Message-ID: <306763.c2077154652@nixpkgs.nixlore.dev>
-In-Reply-To: <306763@nixpkgs.nixlore.dev>
-References: <306763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vt-py: 0.18.1 -> 0.18.2
+Date: Thu, 25 Apr 2024 13:15:57 +0000
+Message-ID: <306725.r2022466424@nixpkgs.nixlore.dev>
+In-Reply-To: <306725@nixpkgs.nixlore.dev>
+References: <306725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306763#issuecomment-2077154652
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306725#pullrequestreview-2022466424
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do what ever you want, it's no longer my package, it's that of the community.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

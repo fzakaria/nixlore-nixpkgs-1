@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] texlivePackages: init
-Date: Wed, 24 Apr 2024 10:00:05 +0000
-Message-ID: <289854.c2074574039@nixpkgs.nixlore.dev>
-In-Reply-To: <289854@nixpkgs.nixlore.dev>
-References: <289854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
+Date: Thu, 25 Apr 2024 00:22:44 +0000
+Message-ID: <289999.c2076085422@nixpkgs.nixlore.dev>
+In-Reply-To: <289999@nixpkgs.nixlore.dev>
+References: <289999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854#issuecomment-2074574039
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#issuecomment-2076085422
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+@thanegill Can you resubmit this PR with that fix?

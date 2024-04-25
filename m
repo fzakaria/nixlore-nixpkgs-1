@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracker: 3.7.1 -> 3.7.2
-Date: Thu, 25 Apr 2024 22:18:50 +0000
-Message-ID: <306855.r2023685492@nixpkgs.nixlore.dev>
-In-Reply-To: <306855@nixpkgs.nixlore.dev>
-References: <306855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix mingw support
+Date: Thu, 25 Apr 2024 22:19:18 +0000
+Message-ID: <306866.c2078265954@nixpkgs.nixlore.dev>
+In-Reply-To: <306866@nixpkgs.nixlore.dev>
+References: <306866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306855#pullrequestreview-2023685492
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306866#issuecomment-2078265954
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look okay.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Dependant on https://github.com/NixOS/nixpkgs/pull/306811

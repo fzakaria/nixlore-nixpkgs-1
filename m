@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] level-zero: 1.16.11 -> 1.16.14
-Date: Thu, 25 Apr 2024 18:35:18 +0000
-Message-ID: <306833.patch.0e6deb91b3a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] intel-graphics-compiler: 1.0.14828.8 -> 1.0.15136.4
+Date: Thu, 25 Apr 2024 18:35:19 +0000
+Message-ID: <306833.patch.22f7afabf2ba@nixpkgs.nixlore.dev>
 In-Reply-To: <306833@nixpkgs.nixlore.dev>
 References: <306833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306833/commits/0e6deb91b3a92ad1ab255e71d2159904780d6e93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306833/commits/22f7afabf2baec23ffbd6a8b061380be348b05fd
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd1b905af696491081b4b9f28ff807964872b96f)
+(cherry picked from commit fba69bd1cfa6ebefb30eae956fcc2770fa1b69f9)
 ---
- pkgs/development/libraries/level-zero/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/intel-graphics-compiler/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/level-zero/default.nix b/pkgs/development/libraries/level-zero/default.nix
-index 74dc4a09f389..ba4a86f90197 100644
---- a/pkgs/development/libraries/level-zero/default.nix
-+++ b/pkgs/development/libraries/level-zero/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+index b2a5561dcf4d..db03d2d85ca2 100644
+--- a/pkgs/development/compilers/intel-graphics-compiler/default.nix
++++ b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+@@ -30,16 +30,16 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "level-zero";
--  version = "1.16.11";
-+  version = "1.16.14";
+   pname = "intel-graphics-compiler";
+-  version = "1.0.14828.8";
++  version = "1.0.15136.4";
  
    src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ER7ceIC7d00uH8NTBgwtKgQ/YMPr9ardAE8+D+RVHmY=";
-+    hash = "sha256-kMXxPfKL7HsQAkdyDGiuSITJ2WtOes8pJ92sWg7JkgM=";
+     owner = "intel";
+     repo = "intel-graphics-compiler";
+     rev = "igc-${version}";
+-    hash = "sha256-BGmZVBEw7XlgbQcWgRK+qbJS9U4Sm9G8g9m0GRUhmCI=";
++    hash = "sha256-Qh3FNck1z+rr7eSqxVnNs7YKvgXpKGY5dd3yx1Ft9Mg=";
    };
  
-   patches = [
+-  nativeBuildInputs = [ bison cmake flex python3 ];
++  nativeBuildInputs = [ bison cmake flex (python3.withPackages (ps : with ps; [ mako ])) ];
+ 
+   buildInputs = [ lld llvm spirv-headers spirv-llvm-translator' spirv-tools ];
+ 

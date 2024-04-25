@@ -1,15 +1,15 @@
-From: "Skarlett" <Skarlett@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/forgejo: refactor and test Forgejo Actions workflow, nixos/gitea-actions-runner: set the `$HOME` environment variable
-Date: Thu, 25 Apr 2024 15:58:46 +0000
-Message-ID: <303149.r2022966826@nixpkgs.nixlore.dev>
-In-Reply-To: <303149@nixpkgs.nixlore.dev>
-References: <303149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libshout: add ssl/tls support
+Date: Thu, 25 Apr 2024 16:40:55 +0000
+Message-ID: <303113.c2077721249@nixpkgs.nixlore.dev>
+In-Reply-To: <303113@nixpkgs.nixlore.dev>
+References: <303113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303149#pullrequestreview-2022966826
-X-GitHub-Login: Skarlett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303113#issuecomment-2077721249
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and working.
+Can you please rebase on `staging` and target that?

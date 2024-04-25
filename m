@@ -1,90 +1,47 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rifiuti: init at 20040505_1
-Date: Thu, 25 Apr 2024 09:39:04 +0000
-Message-ID: <306743.patch.4e4eed59ed4e@nixpkgs.nixlore.dev>
-In-Reply-To: <306743@nixpkgs.nixlore.dev>
-References: <306743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongosh: 2.2.4 -> 2.2.5
+Date: Thu, 25 Apr 2024 09:39:11 +0000
+Message-ID: <306744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306743/commits/4e4eed59ed4ee8be3406ccb0439d93b0e8d522a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306744
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4d35e2746f8a306151fd9f99b9e75bafc878437)
----
- pkgs/by-name/ri/rifiuti/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/ri/rifiuti/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ri/rifiuti/package.nix b/pkgs/by-name/ri/rifiuti/package.nix
-new file mode 100644
-index 000000000000..d1134e228821
---- /dev/null
-+++ b/pkgs/by-name/ri/rifiuti/package.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rifiuti";
-+  version = "20040505_1";
-+
-+  src = fetchzip {
-+    url = "mirror://sourceforge/project/odessa/Rifiuti/${finalAttrs.version}/rifiuti_${finalAttrs.version}.zip";
-+    hash = "sha256-bVPz0nXexGtQtXxGb3Mc79tzyZikc7KxNNWuvgu6pQ0=";
-+  };
-+
-+  patches = [
-+    (fetchurl {
-+      name = "add-GCC-hardening.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/add-GCC-hardening";
-+      hash = "sha256-Z4UajJ8WydoCKjkG4q7WsBSXWwkM8B6UXBoWN1Qas60=";
-+    })
-+    (fetchurl {
-+      name = "fix-bts-crash-on-malformed-file.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/5b51604942b518b7752843cf7d693f202dc9c6f1/debian/patches/fix-bts-crash-on-malformed-file.patch";
-+      hash = "sha256-1kZKC6qIGpCl1zOvKiWh6FcyYX3WozHBSPBHUsL2eMI=";
-+    })
-+    (fetchurl {
-+      name = "fix-warnings";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/fix-warnings";
-+      hash = "sha256-9/OckpNqZQdkmNsUeHUEi6wT12mBd7aMA5dKgQAxXq8=";
-+    })
-+    (fetchurl {
-+      name = "use-CC-and-abort-on-error.patch";
-+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/5bd48acbcb63cee324556c4ec29750ce1e41755c/debian/patches/use-CC-and-abort-on-error.patch";
-+      hash = "sha256-RE4Vswtc887neJ3yAe0YWcs5YtZbwd1UtcTF4zBsmlo=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace src/Makefile \
-+      --replace-fail gcc cc
-+  '';
-+
-+  makeFlags = [
-+    "-C src"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D bin/rifiuti $out/bin/rifiuti
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Analyze Windows Recycle Bin INFO2 file";
-+    mainProgram = "rifiuti";
-+    homepage = "https://sourceforge.net/projects/odessa/files/Rifiuti";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.bsd3;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306744
+base-commit: 1d06fda5c1fab7582c63a1c9030c1c9bc1c17d76

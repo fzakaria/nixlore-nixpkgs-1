@@ -1,17 +1,16 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel: Fix infinite recursion between version and patches
-Date: Thu, 25 Apr 2024 16:28:11 +0000
-Message-ID: <306790.r2023034464@nixpkgs.nixlore.dev>
-In-Reply-To: <306790@nixpkgs.nixlore.dev>
-References: <306790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-linux: 1.6.4 -> 1.6.5
+Date: Thu, 25 Apr 2024 16:29:45 +0000
+Message-ID: <306800.c2077697549@nixpkgs.nixlore.dev>
+In-Reply-To: <306800@nixpkgs.nixlore.dev>
+References: <306800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306790#pullrequestreview-2023034464
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306800#issuecomment-2077697549
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+This application is logging a lot of:
+> Failed to get GBM device

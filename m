@@ -1,74 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.govee-ble: format with nixfmt
-Date: Thu, 25 Apr 2024 15:29:55 +0000
-Message-ID: <306803.patch.426f0b377f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <306803@nixpkgs.nixlore.dev>
-References: <306803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pyrfxtrx: 0.31.0 -> 0.31.1
+Date: Thu, 25 Apr 2024 15:36:07 +0000
+Message-ID: <306804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306803/commits/426f0b377f8caa777eb43ef526821139f3a6ef1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306804
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/govee-ble/default.nix      | 33 ++++++++-----------
- 1 file changed, 14 insertions(+), 19 deletions(-)
+Diff: https://github.com/Danielhiversen/pyRFXtrx/compare/refs/tags/0.31.0...0.31.1
 
-diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
-index c9b21341e1dd..07e60b09b516 100644
---- a/pkgs/development/python-modules/govee-ble/default.nix
-+++ b/pkgs/development/python-modules/govee-ble/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, bluetooth-data-tools
--, bluetooth-sensor-state-data
--, buildPythonPackage
--, fetchFromGitHub
--, home-assistant-bluetooth
--, poetry-core
--, pytestCheckHook
--, pythonOlder
--, sensor-state-data
-+{
-+  lib,
-+  bluetooth-data-tools,
-+  bluetooth-sensor-state-data,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  home-assistant-bluetooth,
-+  poetry-core,
-+  pytestCheckHook,
-+  pythonOlder,
-+  sensor-state-data,
- }:
- 
- buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-       --replace-fail " --cov=govee_ble --cov-report=term-missing:skip-covered" ""
-   '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     bluetooth-data-tools
-@@ -40,13 +39,9 @@ buildPythonPackage rec {
-     sensor-state-data
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "govee_ble"
--  ];
-+  pythonImportsCheck = [ "govee_ble" ];
- 
-   meta = with lib; {
-     description = "Library for Govee BLE devices";
+Changelog: https://github.com/Danielhiversen/pyRFXtrx/releases/tag/0.31.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306804
+base-commit: bf182c39d9439811484aad0d241ea89619b44bc7

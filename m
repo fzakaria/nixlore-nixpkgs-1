@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-order: 1.2.0 -> 1.2.1
-Date: Thu, 25 Apr 2024 18:53:51 +0000
-Message-ID: <306051.c2077963889@nixpkgs.nixlore.dev>
-In-Reply-To: <306051@nixpkgs.nixlore.dev>
-References: <306051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mathemagix: init at 11126
+Date: Thu, 25 Apr 2024 19:23:46 +0000
+Message-ID: <305952.merged.1714073026@nixpkgs.nixlore.dev>
+In-Reply-To: <305952@nixpkgs.nixlore.dev>
+References: <305952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306051#issuecomment-2077963889
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305952
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message should be e.g. `python311Packages.pytest-order: 1.2.0 -> 1.2.1`
+Merged into master as db0621bad589ee7f14631e25cb993ce7e681a6f3.

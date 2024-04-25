@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llama-index-core: 0.10.30 -> 0.10.31
-Date: Thu, 25 Apr 2024 06:42:08 +0000
-Message-ID: <306588.merged.1714027328@nixpkgs.nixlore.dev>
-In-Reply-To: <306588@nixpkgs.nixlore.dev>
-References: <306588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add libjxl support
+Date: Thu, 25 Apr 2024 06:44:04 +0000
+Message-ID: <306691.c2076481774@nixpkgs.nixlore.dev>
+In-Reply-To: <306691@nixpkgs.nixlore.dev>
+References: <306691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306691#issuecomment-2076481774
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e17e9f572554e39dfe00cf9240e5625308727236.
+JXL support was already added in #303730 which is currently in staging and is going to be merged into master in the current staging-next cycle #306080

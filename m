@@ -1,15 +1,19 @@
-From: "guzz46" <guzz46@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong path in usbimager
-Date: Thu, 25 Apr 2024 18:41:45 +0000
-Message-ID: <306704.c2077940974@nixpkgs.nixlore.dev>
-In-Reply-To: <306704@nixpkgs.nixlore.dev>
-References: <306704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 14.1.0 -> 14.2.0
+Date: Thu, 25 Apr 2024 18:42:09 +0000
+Message-ID: <306780.r2023321835@nixpkgs.nixlore.dev>
+In-Reply-To: <306780@nixpkgs.nixlore.dev>
+References: <306780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306704#issuecomment-2077940974
-X-GitHub-Login: guzz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306780#pullrequestreview-2023321835
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works in a shell, it also works when installed system wide when you launch it from a terminal, its when you try and launch it from a menu like xfce's whiskermenu it doesn't launch, because the desktop file has Exec=/usr/bin/usbimager
+Approved.
+
+Checked and correct
+
+Reviewed-by: gabyx <gabyx@users.noreply.github.com>

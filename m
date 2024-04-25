@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwru: 1.0.5 -> 1.0.6
-Date: Thu, 25 Apr 2024 02:06:41 +0000
-Message-ID: <306686.patch.b4a4f4daa274@nixpkgs.nixlore.dev>
-In-Reply-To: <306686@nixpkgs.nixlore.dev>
-References: <306686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.29.1 -> 3.29.2
+Date: Thu, 25 Apr 2024 02:13:07 +0000
+Message-ID: <306684.c2076197078@nixpkgs.nixlore.dev>
+In-Reply-To: <306684@nixpkgs.nixlore.dev>
+References: <306684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306686/commits/b4a4f4daa2745e99c0fb3cefd301405361f6eccf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306684#issuecomment-2076197078
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pw/pwru/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pw/pwru/package.nix b/pkgs/by-name/pw/pwru/package.nix
-index d8dca376fc3b..5f393ff9cee7 100644
---- a/pkgs/by-name/pw/pwru/package.nix
-+++ b/pkgs/by-name/pw/pwru/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "pwru";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "pwru";
-     rev = "v${version}";
--    hash = "sha256-2CpjTVBuiGU5cYkdSIxIpk1EoZAUhlXxVU+KJXHosiA=";
-+    hash = "sha256-8pXyzmzMCxOzwstzvzeZB2HBMeMzGMLZesTURZD3Rt8=";
-   };
- 
-   vendorHash = null;
+Please re-target this PR at the staging branch,  it will causes a mass rebuild

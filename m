@@ -1,15 +1,30 @@
-From: "FERNANDOHYDE" <FERNANDOHYDE@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: RimSort
-Date: Thu, 25 Apr 2024 18:08:05 +0000
-Message-ID: <304832.c2077867209@nixpkgs.nixlore.dev>
-In-Reply-To: <304832@nixpkgs.nixlore.dev>
-References: <304832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankipandas: init at 0.3.15
+Date: Thu, 25 Apr 2024 18:08:16 +0000
+Message-ID: <304957.rc1579922688@nixpkgs.nixlore.dev>
+In-Reply-To: <304957.patch.bcbb86ec7a77@nixpkgs.nixlore.dev>
+References: <304957@nixpkgs.nixlore.dev> <304957.patch.bcbb86ec7a77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304832#issuecomment-2077867209
-X-GitHub-Login: FERNANDOHYDE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304957#discussion_r1579922688
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is correct. I can even double click it to launch the game with steam.
+> diff --git a/pkgs/development/python-modules/ankipandas/default.nix b/pkgs/development/python-modules/ankipandas/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  format = "setuptools";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-31kkXytwUHeua6TBZMyfuvmQa9KNKcK/ielwDqNj37w=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+
+consider using the new naming scheme for python deps.
+```suggestion
+  dependencies = [
+```

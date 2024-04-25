@@ -1,41 +1,78 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_gnome.gnome-music:_45.1_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:23 +0000
-Message-ID: <306687.patch.30a742ea9ee3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_gnome.simple-scan:_44.0_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:53:24 +0000
+Message-ID: <306687.patch.be13ed51e424@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/30a742ea9ee3b674d3bbe6f9c54dc719c937938d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/be13ed51e424956b6ff7de4e2848e44bb647bb7b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-music/-/compare/45.1...46.0
+https://gitlab.gnome.org/GNOME/simple-scan/-/compare/44.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/apps/gnome-music/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/core/simple-scan/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-index 5275e6e9de6a..a898f674353c 100644
---- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/desktops/gnome/core/simple-scan/default.nix b/pkgs/desktops/gnome/core/simple-scan/default.nix
+index 3aea02678a83..e7f2954ca39f 100644
+--- a/pkgs/desktops/gnome/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome/core/simple-scan/default.nix
+@@ -6,15 +6,15 @@
+ , gettext
+ , itstool
+ , python3
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , cairo
+ , gdk-pixbuf
+ , colord
+ , glib
+-, gtk3
++, libadwaita
++, gtk4
+ , gusb
+ , packagekit
+-, libhandy
+ , libwebp
+ , libxml2
+ , sane-backends
+@@ -25,11 +25,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "45.1";
+ stdenv.mkDerivation rec {
+   pname = "simple-scan";
+-  version = "44.0";
 +  version = "46.0";
- 
-   format = "other";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "lZWc24AkRASNUKGpHELbiyUWWgpoUzvAOJXrNyxN3gs=";
-+    hash = "sha256-pFDVzgFokvavL4q3H8fDlDguIse2ILqSpuFc9mvF7F8=";
+-    sha256 = "sha256-Obhw/Ub0R/dH6uzC3yYEnvdzGFCZ8OE8Z1ZWJk3ZjpU=";
++    hash = "sha256-wW5lkBQv5WO+UUMSKzu7U/awCn2p2VL2HEf6Jve08Kk=";
    };
  
    nativeBuildInputs = [
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     itstool
+     pkg-config
+     python3
+-    wrapGAppsHook
++    wrapGAppsHook4
+     libxml2
+     gobject-introspection # For setup hook
+     vala
+@@ -51,8 +51,8 @@ stdenv.mkDerivation rec {
+     colord
+     glib
+     gusb
+-    gtk3
+-    libhandy
++    libadwaita
++    gtk4
+     libwebp
+     packagekit
+     sane-backends

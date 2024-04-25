@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xorg.xorgserver: 21.1.12 -> 21.1.13
-Date: Thu, 25 Apr 2024 05:51:57 +0000
-Message-ID: <305772.merged.1714024317@nixpkgs.nixlore.dev>
-In-Reply-To: <305772@nixpkgs.nixlore.dev>
-References: <305772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: bump minimum SDK version for darwin x86.
+Date: Thu, 25 Apr 2024 06:08:10 +0000
+Message-ID: <305652.c2076438539@nixpkgs.nixlore.dev>
+In-Reply-To: <305652@nixpkgs.nixlore.dev>
+References: <305652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305772
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305652#issuecomment-2076438539
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6abeba70778c0e40f64910956d957025deac2f34.
+Result of `nixpkgs-review pr 305652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- darktable
+- photoprism

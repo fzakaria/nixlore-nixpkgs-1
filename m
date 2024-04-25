@@ -1,21 +1,35 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove marsam
-Date: Thu, 25 Apr 2024 06:29:26 +0000
-Message-ID: <306702.r2021630504@nixpkgs.nixlore.dev>
-In-Reply-To: <306702@nixpkgs.nixlore.dev>
-References: <306702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows: add concurrency group to check-by-name workflow (again)
+Date: Thu, 25 Apr 2024 06:32:19 +0000
+Message-ID: <306719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306702#pullrequestreview-2021630504
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306719
+X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-I really hate to see you leave the community, even though we have not interacted that much you've been one of the recognizable names in my ~4 years here.
+This is the second attempt to add a concurrency group to the check-by-name in hopes that it will reduce unnecessary load on the CI system (wasted electricity) despite free cost.
 
-With that said I reluctantly approve.
+first attempt: https://github.com/NixOS/nixpkgs/pull/306072
+revert: https://github.com/NixOS/nixpkgs/pull/306430
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+## Things done
+
+Testing here https://github.com/willbush/nixpkgs/actions/workflows/check-by-name.yml
+
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306719
+base-commit: e17e9f572554e39dfe00cf9240e5625308727236

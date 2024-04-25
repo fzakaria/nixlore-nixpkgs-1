@@ -1,60 +1,51 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_076/100]_gtk-frdp:_unstable-2023-09-16_=E2=86=92_unstabl?= =?utf-8?q?e-2024-03-01?=
-Date: Thu, 25 Apr 2024 02:53:25 +0000
-Message-ID: <306687.patch.ba447d674315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_gnome.gnome-keyring:_42.1_=E2=86=92_46.1?=
+Date: Thu, 25 Apr 2024 02:53:26 +0000
+Message-ID: <306687.patch.8a7a27a2a81e@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/ba447d674315ad0f157686403c7bd0ffb1d9f308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8a7a27a2a81ea1ecb664756cbf98cd1ba44f2e32
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk-frdp/-/compare/62fc62c5ccb7634f0bc87c57a4673877c24c94ed...11e9fcbee8ca5ec70456dd5b616b2560d7f73adc
+https://gitlab.gnome.org/GNOME/gnome-keyring/-/compare/42.1...46.1
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/libraries/gtk-frdp/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome/core/gnome-keyring/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk-frdp/default.nix b/pkgs/development/libraries/gtk-frdp/default.nix
-index 72cefea7e59a..3819c2043a1d 100644
---- a/pkgs/development/libraries/gtk-frdp/default.nix
-+++ b/pkgs/development/libraries/gtk-frdp/default.nix
-@@ -8,21 +8,21 @@
- , gobject-introspection
- , glib
- , gtk3
--, freerdp
-+, freerdp3
- , fuse3
- , unstableGitUpdater
- }:
+diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
+index 6a160f6cf77d..95f90c40a3f0 100644
+--- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
+@@ -24,13 +24,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gtk-frdp";
--  version = "unstable-2023-09-16";
-+  version = "unstable-2024-03-01";
+   pname = "gnome-keyring";
+-  version = "42.1";
++  version = "46.1";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = pname;
--    rev = "62fc62c5ccb7634f0bc87c57a4673877c24c94ed";
--    sha256 = "H+ebFWjpmp4Ua22Bd6K3LsxNHqEbtpawnzA5ry8+XFc=";
-+    rev = "11e9fcbee8ca5ec70456dd5b616b2560d7f73adc";
-+    sha256 = "2e/bAZFRTbBU4ZfgMFHiN9JwVm4qXSRtirPvbC3oT5s=";
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-keyring/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
++    hash = "sha256-sdOukTL/L4s/JaGQeQiSlo49Cs+VKkh+QPZEqFUM4/Y=";
    };
  
    nativeBuildInputs = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     glib
-     gtk3
--    freerdp
-+    freerdp3
-     fuse3
+@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-pkcs11-config=${placeholder "out"}/etc/pkcs11/" # installation directories
+     "--with-pkcs11-modules=${placeholder "out"}/lib/pkcs11/"
++    # gnome-keyring doesn't build with ssh-agent by default anymore, we need to
++    # switch to using gcr https://github.com/NixOS/nixpkgs/issues/140824
++    "--enable-ssh-agent"
    ];
  
+   # Tends to fail non-deterministically.

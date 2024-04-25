@@ -1,49 +1,212 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 4d-minesweeper: fix package name
-Date: Thu, 25 Apr 2024 11:53:31 +0000
-Message-ID: <306763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 4d-minesweeper: fix package name
+Date: Thu, 25 Apr 2024 11:53:32 +0000
+Message-ID: <306763.patch.24776b235eec@nixpkgs.nixlore.dev>
+In-Reply-To: <306763@nixpkgs.nixlore.dev>
+References: <306763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306763/commits/24776b235eecd7fcbcd0c698359b53995c88c9d6
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-PR #303710 never worked, because `pkgs.4d-minesweeper` wouldn't actually evaluate.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/4d/4d-minesweeper/package.nix  | 89 ---------------------
+ pkgs/by-name/_4/_4d-minesweeper/package.nix | 89 +++++++++++++++++++++
+ 2 files changed, 89 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/by-name/4d/4d-minesweeper/package.nix
+ create mode 100644 pkgs/by-name/_4/_4d-minesweeper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306763
-base-commit: 27f59a8038f4df59f08c650b7ac420ef454ec39b
+diff --git a/pkgs/by-name/4d/4d-minesweeper/package.nix b/pkgs/by-name/4d/4d-minesweeper/package.nix
+deleted file mode 100644
+index 006480efc058..000000000000
+--- a/pkgs/by-name/4d/4d-minesweeper/package.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, stdenv
+-, unzip
+-, alsa-lib
+-, gcc-unwrapped
+-, git
+-, godot3-export-templates
+-, godot3-headless
+-, libGLU
+-, libX11
+-, libXcursor
+-, libXext
+-, libXfixes
+-, libXi
+-, libXinerama
+-, libXrandr
+-, libXrender
+-, libglvnd
+-, libpulseaudio
+-, zlib
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "4d-minesweeper";
+-  version = "2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "gapophustu";
+-    repo = "4D-Minesweeper";
+-    rev = "db176d8aa5981a597bbae6a1a74aeebf0f376df4";
+-    sha256 = "sha256-A5QKqCo9TTdzmK13WRSAfkrkeUqHc4yQCzy4ZZ9uX2M=";
+-  };
+-
+-  nativeBuildInputs = [
+-    godot3-headless
+-    unzip
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    gcc-unwrapped.lib
+-    git
+-    libGLU
+-    libX11
+-    libXcursor
+-    libXext
+-    libXfixes
+-    libXi
+-    libXinerama
+-    libXrandr
+-    libXrender
+-    libglvnd
+-    libpulseaudio
+-    zlib
+-  ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # Cannot create file '/homeless-shelter/.config/godot/projects/...'
+-    export HOME=$TMPDIR
+-
+-    # Link the export-templates to the expected location. The --export commands
+-    # expects the template-file at .../templates/3.2.3.stable/linux_x11_64_release
+-    # with 3.2.3 being the version of godot.
+-    mkdir -p $HOME/.local/share/godot
+-    ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
+-
+-    mkdir -p $out/bin/
+-    cd source/
+-    godot3-headless --export "Linux/X11" $out/bin/4d-minesweeper
+-
+-    runHook postBuild
+-  '';
+-
+-  dontInstall = true;
+-  dontFixup = true;
+-  dontStrip = true;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/gapophustu/4D-Minesweeper";
+-    description = "A 4D Minesweeper game written in Godot";
+-    license = licenses.mpl20;
+-    platforms   = platforms.linux;
+-    maintainers = with maintainers; [ nayala ];
+-    mainProgram = "4d-minesweeper";
+-  };
+-}
+diff --git a/pkgs/by-name/_4/_4d-minesweeper/package.nix b/pkgs/by-name/_4/_4d-minesweeper/package.nix
+new file mode 100644
+index 000000000000..006480efc058
+--- /dev/null
++++ b/pkgs/by-name/_4/_4d-minesweeper/package.nix
+@@ -0,0 +1,89 @@
++{ lib
++, fetchFromGitHub
++, stdenv
++, unzip
++, alsa-lib
++, gcc-unwrapped
++, git
++, godot3-export-templates
++, godot3-headless
++, libGLU
++, libX11
++, libXcursor
++, libXext
++, libXfixes
++, libXi
++, libXinerama
++, libXrandr
++, libXrender
++, libglvnd
++, libpulseaudio
++, zlib
++}:
++
++stdenv.mkDerivation {
++  pname = "4d-minesweeper";
++  version = "2.0";
++
++  src = fetchFromGitHub {
++    owner = "gapophustu";
++    repo = "4D-Minesweeper";
++    rev = "db176d8aa5981a597bbae6a1a74aeebf0f376df4";
++    sha256 = "sha256-A5QKqCo9TTdzmK13WRSAfkrkeUqHc4yQCzy4ZZ9uX2M=";
++  };
++
++  nativeBuildInputs = [
++    godot3-headless
++    unzip
++  ];
++
++  buildInputs = [
++    alsa-lib
++    gcc-unwrapped.lib
++    git
++    libGLU
++    libX11
++    libXcursor
++    libXext
++    libXfixes
++    libXi
++    libXinerama
++    libXrandr
++    libXrender
++    libglvnd
++    libpulseaudio
++    zlib
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Cannot create file '/homeless-shelter/.config/godot/projects/...'
++    export HOME=$TMPDIR
++
++    # Link the export-templates to the expected location. The --export commands
++    # expects the template-file at .../templates/3.2.3.stable/linux_x11_64_release
++    # with 3.2.3 being the version of godot.
++    mkdir -p $HOME/.local/share/godot
++    ln -s ${godot3-export-templates}/share/godot/templates $HOME/.local/share/godot
++
++    mkdir -p $out/bin/
++    cd source/
++    godot3-headless --export "Linux/X11" $out/bin/4d-minesweeper
++
++    runHook postBuild
++  '';
++
++  dontInstall = true;
++  dontFixup = true;
++  dontStrip = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/gapophustu/4D-Minesweeper";
++    description = "A 4D Minesweeper game written in Godot";
++    license = licenses.mpl20;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ nayala ];
++    mainProgram = "4d-minesweeper";
++  };
++}

@@ -1,15 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.terra on darwin
-Date: Thu, 25 Apr 2024 09:15:20 +0000
-Message-ID: <305013.c2076733496@nixpkgs.nixlore.dev>
-In-Reply-To: <305013@nixpkgs.nixlore.dev>
-References: <305013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x3270: 4.0ga9 -> 4.3ga8
+Date: Thu, 25 Apr 2024 10:46:40 +0000
+Message-ID: <304988.r2022161313@nixpkgs.nixlore.dev>
+In-Reply-To: <304988@nixpkgs.nixlore.dev>
+References: <304988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305013#issuecomment-2076733496
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304988#pullrequestreview-2022161313
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t understand, did it build successfully without the fix?
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,81 +1,62 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_059/100]_gnome.gnome-system-monitor:_45.0.2_=E2=86=92_46?= =?utf-8?q?.0?=
-Date: Thu, 25 Apr 2024 02:53:08 +0000
-Message-ID: <306687.patch.c0ffd4c221b6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_gnome-builder:_45.0_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:53:09 +0000
+Message-ID: <306687.patch.4502fe491116@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/c0ffd4c221b69654ef91f94be61af4ab4d35046b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4502fe49111634af9c895cc68163b6eec14c2f3f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-system-monitor/-/compare/45.0.2...46.0
+https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/45.0...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- .../core/gnome-system-monitor/default.nix     | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/applications/editors/gnome-builder/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-index eef86a460371..f8363264493d 100644
---- a/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-system-monitor/default.nix
-@@ -3,13 +3,13 @@
- , gettext
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index b1360f2a147e..53fd2a5b3471 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -5,7 +5,6 @@
+ , desktop-file-utils
+ , editorconfig-core-c
  , fetchurl
- , pkg-config
--, gtkmm3
-+, gtkmm4
- , libxml2
- , bash
--, gtk3
--, libhandy
-+, gtk4
-+, libadwaita
- , glib
--, wrapGAppsHook
-+, wrapGAppsHook4
- , meson
- , ninja
- , gsettings-desktop-schemas
-@@ -23,11 +23,11 @@
+-, fetchpatch
+ , flatpak
+ , gnome
+ , libgit2-glib
+@@ -43,13 +42,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-system-monitor";
--  version = "45.0.2";
+   pname = "gnome-builder";
+-  version = "45.0";
 +  version = "46.0";
  
+   outputs = [ "out" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-system-monitor/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "xeJy2Qv5mGo/hhPXbg0n+kLfrO5cAZLnOSG7lLGGii4=";
-+    hash = "sha256-U3YkgVjGhsMIJVRy6MKp5MFyVWQsFJ/HGYxtA05UdZk=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "JC2gJZMpPUVuokEIpFk0cwoeMW2NxbGNnfDoZNt7pZY=";
++    hash = "sha256-Go45NyZVUqKQD7g6pAeavLH9oK7BW255Aztgj0GsNpc=";
    };
  
    patches = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     gettext
-     itstool
--    wrapGAppsHook
-+    wrapGAppsHook4
-     meson
-     ninja
-     glib
-@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
+@@ -64,12 +63,6 @@ stdenv.mkDerivation rec {
+     #
+     #     Typelib file for namespace 'Pango', version '1.0' not found (g-irepository-error-quark, 0)
+     ./fix-finding-test-typelibs.patch
+-
+-    (fetchpatch {
+-      name = "redefinition-of-glib_autoptr_clear_GtkStackPage.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gnome-builder/-/commit/7aaaecefc2ea8a37eaeae8b4d726d119d4eb8fa3.patch";
+-      hash = "sha256-sYLqhwCd9GOkUMUZAO2trAGKC3013jgivHrNC4atdn0=";
+-    })
+   ];
  
-   buildInputs = [
-     bash
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     glib
-     libxml2
--    gtkmm3
-+    gtkmm4
-     libgtop
-     gdk-pixbuf
-     gnome.adwaita-icon-theme
+   nativeBuildInputs = [

@@ -1,63 +1,112 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_080/100]_loupe:_45.3_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:29 +0000
-Message-ID: <306687.patch.a520545bb51d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_081/100]_glycin-loaders:_0.1.2_=E2=86=92_1.0.1?=
+Date: Thu, 25 Apr 2024 02:53:30 +0000
+Message-ID: <306687.patch.8d57ba244cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/a520545bb51ddffb6ed7ede02ec588eb6248337c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8d57ba244cfb1488db609ed91cb6226c490bc89f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/compare/45.3...46.0
+https://gitlab.gnome.org/sophie-h/glycin/-/compare/0.1.2...1.0.1
+
+Co-Authored-By: Bobby Rong <rjl931189261@126.com>
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/by-name/lo/loupe/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../gl/glycin-loaders/fix-glycin-paths.patch  | 35 ++++++++++++-------
+ pkgs/by-name/gl/glycin-loaders/package.nix    | 10 ++++--
+ 2 files changed, 31 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-index 06820aa28a19..c67702e71f04 100644
---- a/pkgs/by-name/lo/loupe/package.nix
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -15,17 +15,18 @@
- , lcms2
- , libadwaita
- , libgweather
+diff --git a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+index 87a6e4cab176..f05edf96a72a 100644
+--- a/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
++++ b/pkgs/by-name/gl/glycin-loaders/fix-glycin-paths.patch
+@@ -1,13 +1,24 @@
+-diff --git a/vendor/glycin/src/dbus.rs b/vendor/glycin/src/dbus.rs
+-index aa5a876..4f37420 100644
+---- a/vendor/glycin/src/dbus.rs
+-+++ b/vendor/glycin/src/dbus.rs
+-@@ -43,7 +43,7 @@ impl<'a> DecoderProcess<'a> {
++diff --git a/vendor/glycin/src/sandbox.rs b/vendor/glycin/src/sandbox.rs
++index 7d00b36..aa70dc7 100644
++--- a/vendor/glycin/src/sandbox.rs
+++++ b/vendor/glycin/src/sandbox.rs
++@@ -165,7 +165,7 @@ impl Sandbox {
+  
+-         let (bin, args, final_arg) = match sandbox_mechanism {
+-             SandboxMechanism::Bwrap => (
+--                "bwrap".into(),
+-+                "@bwrap@".into(),
+-                 vec![
+-                     "--unshare-all",
+-                     "--die-with-parent",
++                 args.push(self.command);
++ 
++-                ("bwrap".into(), args, Some(seccomp_memfd))
+++                ("@bwrap@".into(), args, Some(seccomp_memfd))
++             }
++             SandboxMechanism::FlatpakSpawn => {
++                 let memory_limit = Self::memory_limit();
++@@ -233,8 +233,8 @@ impl Sandbox {
++                 "/",
++                 // Make /usr available as read only
++                 "--ro-bind",
++-                "/usr",
++-                "/usr",
+++                "/nix/store",
+++                "/nix/store",
++                 // Make tmpfs dev available
++                 "--dev",
++                 "/dev",
+diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+index 6509f4c66e2f..7804acd778f7 100644
+--- a/pkgs/by-name/gl/glycin-loaders/package.nix
++++ b/pkgs/by-name/gl/glycin-loaders/package.nix
+@@ -9,20 +9,23 @@
+ , ninja
+ , pkg-config
+ , rustc
++, rustPlatform
+ , gtk4
+ , cairo
+ , libheif
+ , libxml2
 +, libseccomp
- , glycin-loaders
++, libjxl
  , gnome
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "loupe";
--  version = "45.3";
-+  version = "46.0";
+   pname = "glycin-loaders";
+-  version = "0.1.2";
++  version = "1.0.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9l8tEgjQhatf+pmN1DyS/pUictTVm1HP7MEevf/KLYY=";
-+    hash = "sha256-BRqkXPCrNiCT+/kYYxQL5zfbV7yx93vB4Aq5clWiUr0=";
+     url = "mirror://gnome/sources/glycin-loaders/${lib.versions.majorMinor finalAttrs.version}/glycin-loaders-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-x2wBklq9BwF0WJzLkWpEpXOrZbHp1JPxVOQnVkMebdc=";
++    hash = "sha256-0PAiRi/1VYVuheqUBHRHC7NrN8n/y8umOgP+XpVDcM8=";
    };
  
    patches = [
-@@ -51,13 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
-     lcms2
-     libadwaita
-     libgweather
-+    libseccomp
+@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     rustc
++    rustPlatform.bindgenHook # for libheif-sys
    ];
  
-   postPatch = ''
-     # Replace hash of file we patch in vendored glycin.
-     jq \
--      --arg hash "$(sha256sum vendor/glycin/src/dbus.rs | cut -d' ' -f 1)" \
--      '.files."src/dbus.rs" = $hash' \
-+      --arg hash "$(sha256sum vendor/glycin/src/sandbox.rs | cut -d' ' -f 1)" \
-+      '.files."src/sandbox.rs" = $hash' \
-       vendor/glycin/.cargo-checksum.json \
-       | sponge vendor/glycin/.cargo-checksum.json
-   '';
+   buildInputs = [
+@@ -47,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cairo
+     libheif
+     libxml2 # for librsvg crate
++    libseccomp
++    libjxl
+   ];
+ 
+   passthru = {

@@ -1,49 +1,34 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pylibdmtx
-Date: Mon, 22 Apr 2024 21:45:22 +0000
-Message-ID: <289742.c2071005549@nixpkgs.nixlore.dev>
-In-Reply-To: <289742@nixpkgs.nixlore.dev>
-References: <289742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rifiuti: init at 20040505_1
+Date: Thu, 25 Apr 2024 05:43:28 +0000
+Message-ID: <289762.rc1578899682@nixpkgs.nixlore.dev>
+In-Reply-To: <289762.patch.b4d35e2746f8@nixpkgs.nixlore.dev>
+References: <289762@nixpkgs.nixlore.dev> <289762.patch.b4d35e2746f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289742#issuecomment-2071005549
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289762#discussion_r1578899682
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to their [page](https://pypi.org/project/pylibdmtx/), 3.11 is not on the list of supported python version. Since python3 is an alias for python311 on channel 23.11 at the moment, this might be an issue?
+> diff --git a/pkgs/by-name/ri/rifiuti/package.nix b/pkgs/by-name/ri/rifiuti/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    hash = "sha256-bVPz0nXexGtQtXxGb3Mc79tzyZikc7KxNNWuvgu6pQ0=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/add-GCC-hardening";
+> +      hash = "sha256-4cQSNtnHRD88TEP2iESgFlY16Y8WZZityIQh+M1kchQ=";
+> +    })
 
-Furthermore, I have tested to build the package with different versions of `pythonPackages`.
-
-```nix
-{
-  inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1.614481.tar.gz";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs =
-    inputs:
-    inputs.flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = import inputs.nixpkgs { inherit system; };
-      in
-      {
-        formatter = pkgs.nixfmt;
-        packages = {
-          pylibdmtx39 = pkgs.lib.callPackageWith (pkgs // pkgs.python39Packages) ./pylibdmtx.nix { };
-          pylibdmtx310 = pkgs.lib.callPackageWith (pkgs // pkgs.python310Packages) ./pylibdmtx.nix { };
-          pylibdmtx311 = pkgs.lib.callPackageWith (pkgs // pkgs.python311Packages) ./pylibdmtx.nix { };
-        };
-      }
-    );
-}
+Consider adding the name attribute like so:
+```suggestion
+    (fetchpatch {
+      name = "add-GCC-hardening.patch";
+      url = "https://salsa.debian.org/pkg-security-team/rifiuti/-/raw/f237358a91b12776beb9942c79ccb3aea180968a/debian/patches/add-GCC-hardening";
+      hash = "sha256-4cQSNtnHRD88TEP2iESgFlY16Y8WZZityIQh+M1kchQ=";
+    })
 ```
-
-where `pylidmtx.nix` is the nix expression currently available on nixpkgs.
-
-These three all failed with the same error in the gist in the first post.
-
-I don't have much idea why it's not building, I hope these information help :)

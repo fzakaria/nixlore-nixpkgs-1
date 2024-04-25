@@ -1,51 +1,37 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] brave: 1.64.113 -> 1.65.122
-Date: Thu, 25 Apr 2024 19:51:38 +0000
-Message-ID: <306847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.64.113 -> 1.65.122
+Date: Thu, 25 Apr 2024 19:51:39 +0000
+Message-ID: <306847.patch.b14da76975e9@nixpkgs.nixlore.dev>
+In-Reply-To: <306847@nixpkgs.nixlore.dev>
+References: <306847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306847/commits/b14da76975e99eda82a806b97a035dc66f416875
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Syncing 23.11 package version with unstable.
-The package was recently rewritten on unstable, so manually backporting.
-
-Latest version bump on unstable: https://github.com/NixOS/nixpkgs/pull/306729
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://community.brave.com/t/release-channel-1-65-122/545456
 ---
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306847
-base-commit: f0de17d6ccf06eebc76acfdd71c299fb8f5b8d52
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 25fe2f3f7a93..3e77fb1bf640 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -92,11 +92,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.64.113";
++  version = "1.65.122";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    hash = "sha256-T0uVq1yxDXNi6x9ot5bs3NRaOQ+RwBThvULS6EZ+Bdg=";
++    hash = "sha256-zhRH/EG+8Qx9B2Gm5n9DYVwheyfiqIBwyYygART5b6A=";
+   };
+ 
+   dontConfigure = true;

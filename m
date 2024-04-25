@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] DRAFT: mesa: 24.0.5 -> 24.1.0-rc1
-Date: Thu, 25 Apr 2024 12:42:42 +0000
-Message-ID: <306738.c2077091674@nixpkgs.nixlore.dev>
-In-Reply-To: <306738@nixpkgs.nixlore.dev>
-References: <306738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 4d-minesweeper: fix package name
+Date: Thu, 25 Apr 2024 12:43:42 +0000
+Message-ID: <306763.c2077093419@nixpkgs.nixlore.dev>
+In-Reply-To: <306763@nixpkgs.nixlore.dev>
+References: <306763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306738#issuecomment-2077091674
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306763#issuecomment-2077093419
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I'll just open a new PR against staging.
+Interestingly, it works when you do `nix run nixpkgs#4d-minesweeper` or build the attr but it doesn't work when used in Nix code (i.e. `nix-shell -p 4d-minesweeper`).
+
+I'm not a big fan of the `_` naming; isn't there a better way? I.e. `minesweeper-4d`?

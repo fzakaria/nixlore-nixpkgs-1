@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oterm: 0.2.6 -> 0.2.7
-Date: Thu, 25 Apr 2024 20:26:03 +0000
-Message-ID: <306851.patch.0e55cc56cd30@nixpkgs.nixlore.dev>
-In-Reply-To: <306851@nixpkgs.nixlore.dev>
-References: <306851@nixpkgs.nixlore.dev>
+Subject: Re: GNOME does not have a cursor style by default
+Date: Thu, 25 Apr 2024 20:35:35 +0000
+Message-ID: <306678.c2078129700@nixpkgs.nixlore.dev>
+In-Reply-To: <306678@nixpkgs.nixlore.dev>
+References: <306678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306851/commits/0e55cc56cd3055262ea4d7274006e1f8c28a32b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306678#issuecomment-2078129700
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Maybe some app unsets it? I recall KDE Plasma messing up some GNOME theme settings in the past.
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 00c9d594179c..75220b2f69dc 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.2.6";
-+  version = "0.2.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-I/0U4lYqYZ6QCmWbDYhSOTCQ8o09W2cdd8kW7iN9iHU=";
-+    hash = "sha256-vKVGSIneKQkFO1uoNaW/Yr6QTDhgokmIpkYFYIbm+U4=";
-   };
- 
-   pythonRelaxDeps = [
+That might be it. I only vaguely remember the details, and it might be that both instances happened when switching from Plasma to GNOME (which has happened twice).
+
+> Are you able to reproduce it in a clean VM/fresh install from the get go?
+
+I'll see if I have time.

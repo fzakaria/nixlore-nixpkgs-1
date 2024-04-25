@@ -1,15 +1,17 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.hangul: 1.5.4 -> 1.5.5
-Date: Thu, 25 Apr 2024 13:54:46 +0000
-Message-ID: <306461.c2077254553@nixpkgs.nixlore.dev>
-In-Reply-To: <306461@nixpkgs.nixlore.dev>
-References: <306461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.boto3-stubs: 1.34.89 -> 1.34.90, python312Packages.botocore-stubs: 1.34.89 -> 1.34.90
+Date: Thu, 25 Apr 2024 13:55:54 +0000
+Message-ID: <306555.r2022586209@nixpkgs.nixlore.dev>
+In-Reply-To: <306555@nixpkgs.nixlore.dev>
+References: <306555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306461#issuecomment-2077254553
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306555#pullrequestreview-2022586209
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

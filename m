@@ -1,20 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "diogomdp" <diogomdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: `## devspec` for machine readable development/maintenance metadata
-Date: Thu, 25 Apr 2024 15:00:31 +0000
-Message-ID: <306506.c2077468813@nixpkgs.nixlore.dev>
-In-Reply-To: <306506@nixpkgs.nixlore.dev>
-References: <306506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.discloud.discloud: init 2.21.2
+Date: Thu, 25 Apr 2024 15:13:39 +0000
+Message-ID: <306549.c2077533471@nixpkgs.nixlore.dev>
+In-Reply-To: <306549@nixpkgs.nixlore.dev>
+References: <306549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306506#issuecomment-2077468813
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306549#issuecomment-2077533471
+X-GitHub-Login: diogomdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's an interesting idea, but it is a bit less capable.
-- not applicable to files that are already executable
-- limits the usefulness of the executable bit when looking for scripts that actually do something
-- not as easy to have multiple test commands; not impossible but harder to shoehorn that into a single shebang
+Thank you for the review and feedback @superherointj !
 
-More subjectively, I also expect that bundling it with the other attributes makes it a nice, coherent experience that's similar to the package `tests` and `meta` attributes.
+I've rebased and squashed my previous commits into a single commit as requested.
+I apologize for any confusion...
+
+Please let me know if I need to change anything else.
+
+Thank you for your time.

@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.torchaudio: 2.2.2 -> 2.3.0
-Date: Thu, 25 Apr 2024 13:00:34 +0000
-Message-ID: <306774.patch.4622eca64fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <306774@nixpkgs.nixlore.dev>
-References: <306774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apptainer, singularity: format Nix expression according to Nix RFC 166
+Date: Thu, 25 Apr 2024 13:02:39 +0000
+Message-ID: <306656.c2077130080@nixpkgs.nixlore.dev>
+In-Reply-To: <306656@nixpkgs.nixlore.dev>
+References: <306656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306774/commits/4622eca64fc9ee28b0b2e3bb699c2acb15f99d15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306656#issuecomment-2077130080
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchaudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The new revision doesn't include any manual edits, it's a fully automated reformatting.
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index 3ca33cc36b65..6f524554628b 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "torchaudio";
--  version = "2.2.2";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytorch";
-     repo = "audio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rW4xLUFTpGpUeMnTBdrI/2OjgZX1ihK0EfcVK6snmpk=";
-+    hash = "sha256-8EPoZ/dfxrQjdtE0rZ+2pOaXxlyhRuweYnVuA9i0Fgc=";
-   };
- 
-   patches = [
+Yes.
+
+> The custom nixfmt patches will eventually make their way into nixpkgs' nixfmt-rfc-style package?
+
+I manipulate the formatting result by adding comments to the Nix code. The formatter is fetched unmodified from the master branch of NixOS/nixfmt.
+
+For example,
+
+```nix
+{
+  foo = [
+    "aaaa"
+    "bbbb"
+  ]
+  ++ lib.optional true "cccc"
+  ++ lib.optional true "dddd";
+}
+```
+
+formats to
+
+```nix
+{
+  foo = [
+    "aaaa"
+    "bbbb"
+  ] ++ lib.optional true "cccc"  ++ lib.optional true "dddd";
+}
+```
+
+while
+
+```nix
+{
+  foo = [
+    "aaaa"
+    "bbbb"
+  ]
+  # Optional dependencies
+  ++ lib.optional true "cccc"
+  ++ lib.optional true "dddd";
+}
+```
+
+formats to
+
+```nix
+{
+  foo =
+    [
+      "aaaa"
+      "bbbb"
+    ]
+    # Optional dependencies
+    ++ lib.optional true "cccc" 
+    ++ lib.optional true "dddd";
+}
+```

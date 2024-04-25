@@ -1,27 +1,17 @@
-From: "mmarx" <mmarx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Patch RPATH for pre-built node modules in vesktop, terra-station, standardnotes, and logseq
-Date: Thu, 25 Apr 2024 00:53:21 +0000
-Message-ID: <306421.rc1578675412@nixpkgs.nixlore.dev>
-In-Reply-To: <306421.rc1578670186@nixpkgs.nixlore.dev>
-References: <306421@nixpkgs.nixlore.dev> <306421.rc1578670186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-notify: 0-unstable-2024-03-19 -> 0-unstable-2024-04-24
+Date: Thu, 25 Apr 2024 00:56:44 +0000
+Message-ID: <306474.r2021197774@nixpkgs.nixlore.dev>
+In-Reply-To: <306474@nixpkgs.nixlore.dev>
+References: <306474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421#discussion_r1578675412
-X-GitHub-Login: mmarx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306474#pullrequestreview-2021197774
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -133,6 +136,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      ];
-> +    in
-> +    ''
-> +      find $out/ -name '*.node' -exec patchelf \
-> +        --add-rpath "${libPath}" \
-> +        {} \;
-> +    '';
-> +
+Approved.
 
-Yeah, this works for `vesktop` and `logseq`, but not for `terra-station` and `standardnotes`, where we need to un- and repack the upstream `asar`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

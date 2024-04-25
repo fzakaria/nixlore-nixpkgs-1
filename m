@@ -1,17 +1,19 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_galaxy-buds-client_4.5.4_=E2=86=92_5.1.0?=
-Date: Thu, 25 Apr 2024 14:33:00 +0000
-Message-ID: <306670.c2077354244@nixpkgs.nixlore.dev>
-In-Reply-To: <306670@nixpkgs.nixlore.dev>
-References: <306670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] adns: Remove defunct ftp server from source list
+Date: Thu, 25 Apr 2024 14:41:25 +0000
+Message-ID: <306737.r2022716951@nixpkgs.nixlore.dev>
+In-Reply-To: <306737@nixpkgs.nixlore.dev>
+References: <306737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306670#issuecomment-2077354244
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306737#pullrequestreview-2022716951
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll get to it at some point this week or the week after. (very busy schedule)
+Changes requested.
 
-But don't get your hopes up for the Darwin support, because I've never owned a Darwin based computer before. And because of this, I lack the necessary knowledge required to help implement the Darwin support.
+Personal opinion, going with my gut feeling here: I think that switching to the git repository is an overreaction. The take away from the "xz debacle" should not be to no longer trust upstream tarballs in my opinion, but to instead on a larger scale care about mental health and fair compensation in the open source community.
+
+With regards to this PR specifically, I don't think a mass rebuild is warranted because of a broken/defunct FTP server, and just removing that line is significantly less intrusive. If we do indeed decide to switch to the git repo instead of a release tarball, this PR should probably be targeted at the staging branch instead of master (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging).

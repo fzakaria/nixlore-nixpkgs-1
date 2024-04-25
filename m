@@ -1,15 +1,15 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud29: init at 29.0.0, nextcloud27: 27.1.8 -> 27.1.9, nextcloud28: 28.0.4 -> 28.0.5
-Date: Thu, 25 Apr 2024 08:41:39 +0000
-Message-ID: <306595.c2076671976@nixpkgs.nixlore.dev>
-In-Reply-To: <306595@nixpkgs.nixlore.dev>
-References: <306595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.77.1 -> 1.77.2
+Date: Thu, 25 Apr 2024 08:54:11 +0000
+Message-ID: <306726.merged.1714035251@nixpkgs.nixlore.dev>
+In-Reply-To: <306726@nixpkgs.nixlore.dev>
+References: <306726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595#issuecomment-2076671976
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306726
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on my infra, it seems to work fine
+Merged into staging as 9f7e6bb0719be83a19fa7265ddd20d5601e012d1.

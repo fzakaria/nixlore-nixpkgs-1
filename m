@@ -1,77 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_026/100]_gnome.mutter:_45.5_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:52:35 +0000
-Message-ID: <306687.patch.fde899eefdbe@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_027/100]_gnome.gnome-settings-daemon:_45.1_=E2=86=92_46.?= =?utf-8?q?0?=
+Date: Thu, 25 Apr 2024 02:52:36 +0000
+Message-ID: <306687.patch.629073c919b7@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/fde899eefdbe30a2d371560374a179d40454e914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/629073c919b7b8b5b4f561dd0c1327102a7d8543
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/45.5...46.0
-
-API bump happens every release.
+https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/compare/45.1...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 570d954766a0..1f7d724f4517 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -36,6 +36,7 @@
- , libinput
- , libdrm
- , libei
-+, libdisplay-info
- , gsettings-desktop-schemas
- , glib
- , atk
-@@ -67,13 +68,13 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+index 1719127a6cbc..590ff9204838 100644
+--- a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+@@ -40,11 +40,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "45.5";
+ stdenv.mkDerivation rec {
+   pname = "gnome-settings-daemon";
+-  version = "45.1";
 +  version = "46.0";
  
-   outputs = [ "out" "dev" "man" "devdoc" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-UcMyS4qXX5luWsaTqzhWPElubxQubNM1e0lQ0lAzSHQ=";
-+    hash = "sha256-uz99d6696p0xfT9e8Dho5OeWnaQjrEleM6FtYdssk3M=";
+     url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "xiv+yYF+7luD6+kBqShhiaZ+tf8DPF3UFQZXT4Ir8JA=";
++    hash = "sha256-C5oPZPoYqOfgm0yVo/dU+gM8LNvS3DVwHwYYVywcs9c=";
    };
  
-   mesonFlags = [
-@@ -125,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libcanberra
-     libdrm
-     libei
-+    libdisplay-info
-     libgudev
-     libinput
-     libstartup_notification
-@@ -172,7 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-     # TODO: Move this into a directory devhelp can find.
--    moveToOutput "share/mutter-13/doc" "$devdoc"
-+    moveToOutput "share/mutter-14/doc" "$devdoc"
-   '';
- 
-   # Install udev files into our own tree.
-@@ -181,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
-   separateDebugInfo = true;
- 
-   passthru = {
--    libdir = "${finalAttrs.finalPackage}/lib/mutter-13";
-+    libdir = "${finalAttrs.finalPackage}/lib/mutter-14";
- 
-     tests = {
-       libdirExists = runCommand "mutter-libdir-exists" {} ''
+   patches = [

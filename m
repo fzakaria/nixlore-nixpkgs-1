@@ -1,47 +1,110 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] drawpile: 2.1.20 -> 2.2.1, cleanup
-Date: Thu, 25 Apr 2024 08:29:07 +0000
-Message-ID: <306734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] drawpile: 2.1.20 -> 2.2.1
+Date: Thu, 25 Apr 2024 08:29:08 +0000
+Message-ID: <306734.patch.672766aca5c6@nixpkgs.nixlore.dev>
+In-Reply-To: <306734@nixpkgs.nixlore.dev>
+References: <306734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306734/commits/672766aca5c65153238d830a5ed9aa6525175079
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/drawpile/drawpile/compare/2.1.20...2.2.1
 ---
+ .../graphics/drawpile/default.nix             | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306734
-base-commit: 0ac90f11ddc923196ab7961596c7f22b03ffa331
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+index 0522879d9d3e..6103912510ba 100644
+--- a/pkgs/applications/graphics/drawpile/default.nix
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -2,10 +2,14 @@
+ , lib
+ , mkDerivation
+ , fetchFromGitHub
++, cargo
+ , extra-cmake-modules
++, rustc
++, rustPlatform
+ 
+ # common deps
+ , karchive
++, qtwebsockets
+ 
+ # client deps
+ , qtbase
+@@ -20,7 +24,6 @@
+ , kdnssd
+ , libvpx
+ , miniupnpc
+-, qtx11extras # kis
+ 
+ # optional server deps
+ , libmicrohttpd
+@@ -33,7 +36,6 @@
+ , buildServer ? true
+ , buildServerGui ? true # if false builds a headless server
+ , buildExtraTools ? false
+-, enableKisTablet ? false # enable improved graphics tablet support
+ }:
+ 
+ with lib;
+@@ -59,32 +61,38 @@ let
+     libsodium # ext-auth support
+   ] ++ optional withSystemd systemd;
+ 
+-  kisDeps = [
+-    qtx11extras
+-  ];
+-
+   boolToFlag = bool:
+     if bool then "ON" else "OFF";
+ 
+ in mkDerivation rec {
+   pname = "drawpile";
+-  version = "2.1.20";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "drawpile";
+     repo = "drawpile";
+     rev = version;
+-    sha256 = "sha256-HjGsaa2BYRNxaQP9e8Z7BkVlIKByC/ta92boGbYHRWQ=";
++    sha256 = "sha256-NS1aQlWpn3f+SW0oUjlYwHtOS9ZgbjFTrE9grjK5REM=";
+   };
+ 
+-  nativeBuildInputs = [ extra-cmake-modules ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-V36yiwraXK7qlJd1r8EtEA4ULxlgvMEmpn/ka3m9GjA=";
++  };
++
++  nativeBuildInputs = [
++    cargo
++    extra-cmake-modules
++    rustc
++    rustPlatform.cargoSetupHook
++  ];
+ 
+   buildInputs = [
+     karchive
++    qtwebsockets
+   ]
+   ++ optionals buildClient      clientDeps
+-  ++ optionals buildServer      serverDeps
+-  ++ optionals enableKisTablet  kisDeps;
++  ++ optionals buildServer      serverDeps;
+ 
+   cmakeFlags = [
+     "-Wno-dev"
+@@ -93,7 +101,6 @@ in mkDerivation rec {
+     "-DSERVER=${boolToFlag buildServer}"
+     "-DSERVERGUI=${boolToFlag buildServerGui}"
+     "-DTOOLS=${boolToFlag buildExtraTools}"
+-    "-DKIS_TABLET=${boolToFlag enableKisTablet}"
+   ];
+ 
+   meta = {

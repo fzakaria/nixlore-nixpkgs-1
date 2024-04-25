@@ -1,39 +1,41 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_087/100]_gsettings-desktop-schemas:_45.0_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:53:36 +0000
-Message-ID: <306687.patch.eec01c5eb75e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_088/100]_template-glib:_3.36.1_=E2=86=92_3.36.2?=
+Date: Thu, 25 Apr 2024 02:53:37 +0000
+Message-ID: <306687.patch.4076034b1e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/eec01c5eb75e2c9485fb57ce70d2c3a6d409c32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/4076034b1e0b25d323f71e48a98b3ea79143bd67
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/template-glib/-/compare/3.36.1...3.36.2
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
+ pkgs/development/libraries/template-glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index f898f3d3bcd8..c33011f4b01d 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
+index fae25d959d3d..71960010d56d 100644
+--- a/pkgs/development/libraries/template-glib/default.nix
++++ b/pkgs/development/libraries/template-glib/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "45.0";
-+  version = "46.0";
+   pname = "template-glib";
+-  version = "3.36.1";
++  version = "3.36.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "NlyNBNr3mzjIs9yWJjSaAk+eS+/dMf7edLQvep++CuI=";
-+    hash = "sha256-STpGoRYbY4jVeqcvYyp5zpbELV/70dCwD0luxYdvhXU=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "OxZ6Fzha10WvviD634EGxm0wxb10bVqh2b236AP2pQM=";
++    hash = "sha256-ACDzpAGIjOdjs6F1CML1jpGXKkg6DFR6/bfMviVhmUg=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs = [

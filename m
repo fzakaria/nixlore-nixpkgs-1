@@ -1,67 +1,42 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_vala=5F0=5F56:_0.56.14_=E2=86=92_0.56.16?=
-Date: Thu, 25 Apr 2024 02:53:32 +0000
-Message-ID: <306687.patch.7748b3ff2ac2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_gnome.gnome-terminal:_3.50.1_=E2=86=92_3.52.0?=
+Date: Thu, 25 Apr 2024 02:53:33 +0000
+Message-ID: <306687.patch.3b5e82e1a859@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/7748b3ff2ac23fc46647eb564ab7aab91cffd3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/3b5e82e1a859327024029e6e188fb635f3ee2f4a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vala/-/compare/0.56.14...0.56.16
+https://gitlab.gnome.org/GNOME/gnome-terminal/-/compare/3.50.1...3.52.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/development/compilers/vala/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome/core/gnome-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index d29fb743c7dc..dbdbeb268fd3 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, lib, fetchurl, fetchpatch, pkg-config, flex, bison, libxslt, autoconf, autoreconfHook
--, gnome, graphviz, glib, libiconv, libintl, libtool, expat, substituteAll, vala
-+, gnome, graphviz, glib, libiconv, libintl, libtool, expat, substituteAll, vala, gobject-introspection
- }:
+diff --git a/pkgs/desktops/gnome/core/gnome-terminal/default.nix b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
+index 92d1a7a37ecf..f9843e34911a 100644
+--- a/pkgs/desktops/gnome/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
+@@ -30,14 +30,14 @@
  
- let
-   generic = lib.makeOverridable ({
--    version, sha256,
-+    version, hash,
-     extraNativeBuildInputs ? [],
-     extraBuildInputs ? [],
-     withGraphviz ? false
-@@ -30,7 +30,7 @@ let
+ stdenv.mkDerivation rec {
+   pname = "gnome-terminal";
+-  version = "3.50.1";
++  version = "3.52.0";
  
-     src = fetchurl {
-       url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--      inherit sha256;
-+      inherit hash;
-     };
- 
-     postPatch = ''
-@@ -49,7 +49,7 @@ let
-     outputs = [ "out" "devdoc" ];
- 
-     nativeBuildInputs = [
--      pkg-config flex bison libxslt
-+      pkg-config flex bison libxslt gobject-introspection
-     ] ++ lib.optional (stdenv.isDarwin) expat
-       ++ lib.optional disableGraphviz autoreconfHook # if we changed our ./configure script, need to reconfigure
-       ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ vala ]
-@@ -86,8 +86,8 @@ let
- 
- in rec {
-   vala_0_56 = generic {
--    version = "0.56.14";
--    sha256 = "k4LCaMqb3AKq7cgVKpgYvzk1JzBB9inFbeQQ42Cj9Vc=";
-+    version = "0.56.16";
-+    hash = "sha256-BUh7VgD10vCeZqdTzM2POcG/+fFIrqG3d01QW5yLyps=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gnome-terminal";
+     rev = version;
+-    sha256 = "sha256-lJAzmz8tvEbr371VtYjlV4+z3cSy4QrmP0vmD5WiJD4=";
++    hash = "sha256-6+6/fgGlSM/57+n0SopuF0ZY9htma5usIgxy2BBAC+M=";
    };
  
-   vala = vala_0_56;
+   nativeBuildInputs = [

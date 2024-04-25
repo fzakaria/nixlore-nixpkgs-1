@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_033/100]_gnome.adwaita-icon-theme:_45.0_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:52:42 +0000
-Message-ID: <306687.patch.830d591fc690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_034/100]_gnome.ghex:_45.1_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:52:43 +0000
+Message-ID: <306687.patch.5f4115bc1595@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/830d591fc6905b18e63048bac5b4051dc80ca530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/5f4115bc15953fc1b96e8634c404db27a8284033
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/adwaita-icon-theme/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/ghex/-/compare/45.1...46.0
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/ghex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
-index 5d287f4e6fd9..324d439d7589 100644
---- a/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
-+++ b/pkgs/desktops/gnome/core/adwaita-icon-theme/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/desktops/gnome/apps/ghex/default.nix b/pkgs/desktops/gnome/apps/ghex/default.nix
+index b2abd36af212..2047d72d4271 100644
+--- a/pkgs/desktops/gnome/apps/ghex/default.nix
++++ b/pkgs/desktops/gnome/apps/ghex/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "adwaita-icon-theme";
--  version = "45.0";
+   pname = "ghex";
+-  version = "45.1";
 +  version = "46.0";
  
+   outputs = [ "out" "dev" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/adwaita-icon-theme/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "JEK/sG9ObMlb9uJoL9/5j6Xt3GiHUbnWIVxiPLTkL/E=";
-+    hash = "sha256-S8tTm9ddZNo4XW+gjLqp3erOtqyOgrhbpsQRF79bpk4=";
+     url = "mirror://gnome/sources/ghex/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "+ysII80WJJ7b6u6DAvm9UAXgFQNos18eR8JmgMrKwvo=";
++    hash = "sha256-ocRvMCDLNYuDIwJds6U5yX2ZSkxG9wH0jtxjV/f7y9E=";
    };
  
    nativeBuildInputs = [

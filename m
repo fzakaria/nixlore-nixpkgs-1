@@ -1,36 +1,36 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_099/100]_gst=5Fall=5F1.gst-vaapi:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
-Date: Thu, 25 Apr 2024 02:53:48 +0000
-Message-ID: <306687.patch.bbfd528a7800@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_gst=5Fall=5F1.gst-rtsp-server:_1.22.9_=E2=86=92?= =?utf-8?q?_1.24.1?=
+Date: Thu, 25 Apr 2024 02:53:49 +0000
+Message-ID: <306687.patch.935d6ac18c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/bbfd528a7800b2a0fadd441bdac9d1128c4ebbcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/935d6ac18c6df87ba25869aa1c59a543ac661060
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/vaapi/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-index 1a6358839707..8a6c24eaf160 100644
---- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
-+++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+index b49da94955e3..9907bb6255c5 100644
+--- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
++++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+@@ -15,11 +15,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gstreamer-vaapi";
+   pname = "gst-rtsp-server";
 -  version = "1.22.9";
 +  version = "1.24.1";
  
    src = fetchurl {
      url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-i6INqMTL9bKVPbqQRnLEJ10AU+FSj5f9+OWZQseIPKg=";
-+    hash = "sha256-yRSg9uu06W5rMyfwXYs/2bVFt2T7OV1GuP8zxW4ApHI=";
+-    hash = "sha256-gIrxSPiUBP90hQ+MpScr7Uv+Z/liAjHcRRT9B+sm0KQ=";
++    hash = "sha256-q0NqLsnDxY+/08Wxc2QZiRu1MV0TbXxyxYR58oBwCOY=";
    };
  
    outputs = [

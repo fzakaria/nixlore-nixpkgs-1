@@ -1,39 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_048/100]_gnome-tecla:_45.0_=E2=86=92_46.0?=
-Date: Thu, 25 Apr 2024 02:52:57 +0000
-Message-ID: <306687.patch.70cf86e5fd03@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_049/100]_gnome-text-editor:_45.3_=E2=86=92_46.0?=
+Date: Thu, 25 Apr 2024 02:52:58 +0000
+Message-ID: <306687.patch.cbf8888a34f0@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/70cf86e5fd0375090e230582f6cae54563978f07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/cbf8888a34f0c4094120e479f7c63ab61c90c930
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tecla/-/compare/45.0...46.0
+https://gitlab.gnome.org/GNOME/gnome-text-editor/-/compare/45.3...46.0
+
+We don't need appstream-util or appstreamcli if we don't run tests.
 
 Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
 ---
- pkgs/applications/misc/gnome-tecla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/apps/gnome-text-editor/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnome-tecla/default.nix b/pkgs/applications/misc/gnome-tecla/default.nix
-index 43f77763f129..c1a3183086be 100644
---- a/pkgs/applications/misc/gnome-tecla/default.nix
-+++ b/pkgs/applications/misc/gnome-tecla/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix b/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
+index 3dd7b2f4decb..da6b3e0641b1 100644
+--- a/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-text-editor/default.nix
+@@ -18,21 +18,19 @@
+ , libadwaita
+ , editorconfig-core-c
+ , libxml2
+-, appstream-glib
+ , desktop-file-utils
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tecla";
--  version = "45.0";
+ stdenv.mkDerivation rec {
+   pname = "gnome-text-editor";
+-  version = "45.3";
 +  version = "46.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/tecla/${lib.versions.major finalAttrs.version}/tecla-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XAK7QBmxz/tWY9phB1A+/4U4Nqh4PdRwXdBKSfetwls=";
-+    hash = "sha256-Sggeq4Z6WosJdYmRytdkWSDzI6q8qVRAgpD7b0RZGw8=";
+     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-8//LEakt/QS6PDs9DmZ4R9REmiHgEq428H3aBax9OlI=";
++    hash = "sha256-wBjQs3ksBEwVWNHQ3ZKwn7CpbJ4tJeGuH0z5H36rRhQ=";
    };
  
    nativeBuildInputs = [
+-    appstream-glib
+     desktop-file-utils
+     itstool
+     libxml2 # for xmllint

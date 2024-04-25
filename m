@@ -1,15 +1,29 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vitetris: fix build on macOS by adding -Wno-implicit-int flag
-Date: Thu, 25 Apr 2024 08:32:44 +0000
-Message-ID: <306591.c2076656021@nixpkgs.nixlore.dev>
-In-Reply-To: <306591@nixpkgs.nixlore.dev>
-References: <306591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: unstable-2024-01-17 -> 0-unstable-2024-04-22
+Date: Thu, 25 Apr 2024 08:36:36 +0000
+Message-ID: <306562.c2076663121@nixpkgs.nixlore.dev>
+In-Reply-To: <306562@nixpkgs.nixlore.dev>
+References: <306562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306591#issuecomment-2076656021
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306562#issuecomment-2076663121
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- I don't have write access to merge though, so you'll have to find someone who does.
+> * `cargoHash` needs to be updated
+> * fixes darwin eval
+> 
+> ```
+> buildInputs = [
+>   openssl
+> ] ++ lib.optionals stdenv.isLinux [
+>   gnome.gnome-keyring
+> ] ++ lib.optionals stdenv.isDarwin [
+>   darwin.apple_sdk.frameworks.Security
+>   darwin.apple_sdk.frameworks.SystemConfiguration
+> ];
+> ```
+
+@emilytrau I applied the fixes. Thanks

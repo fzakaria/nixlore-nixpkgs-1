@@ -1,17 +1,22 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.64 -> 1.11.65
-Date: Thu, 25 Apr 2024 11:12:22 +0000
-Message-ID: <306754.r2022208564@nixpkgs.nixlore.dev>
-In-Reply-To: <306754@nixpkgs.nixlore.dev>
-References: <306754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
+Date: Thu, 25 Apr 2024 11:12:23 +0000
+Message-ID: <306730.rc1579295295@nixpkgs.nixlore.dev>
+In-Reply-To: <306730.rc1579150278@nixpkgs.nixlore.dev>
+References: <306730@nixpkgs.nixlore.dev> <306730.rc1579150278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306754#pullrequestreview-2022208564
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306730#discussion_r1579295295
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -269,6 +269,19 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the free-form type and option named `services.paperless.settings`.
+>  
+> +- `apptainer` and `singularity` now prioritize `PATH` from the system over those constructed from dependent packages, when it comes to the substitution of `defaultPath` values. It is now constructed by the following sources, ordered by their precedence:
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Oops!

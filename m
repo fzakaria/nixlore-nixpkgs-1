@@ -1,56 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `alacritty-theme`: `passthru.updateScript` is incorrect
-Date: Thu, 25 Apr 2024 06:28:00 +0000
-Message-ID: <306718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove marsam
+Date: Thu, 25 Apr 2024 06:29:26 +0000
+Message-ID: <306702.r2021630504@nixpkgs.nixlore.dev>
+In-Reply-To: <306702@nixpkgs.nixlore.dev>
+References: <306702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306718
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306702#pullrequestreview-2021630504
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-Running the command
-```
-nix-shell maintainers/scripts/update.nix --argstr package alacritty-theme
-```
-produces an invalid version
-```nix
-  version = "yaml-unstable-2024-04-24";
-```
-### Steps To Reproduce
+I really hate to see you leave the community, even though we have not interacted that much you've been one of the recognizable names in my ~4 years here.
 
-see above
+With that said I reluctantly approve.
 
-### Expected behavior
-
-Version should be `0-unstable-...` per guidelines, as there's no valid prior release/tag in the https://github.com/alacritty/alacritty-theme repo.
-
-### Screenshots
-n/a
-
-### Additional context
-
-Probably need some additional args passed to nix-update, but the script isn't well documented nor do I know how it works offhand.
-
-Either way, this is currently causing the update bot to produce an incorrect version in #297474.
-
-### Notify maintainers
-
-@nbraud
-
-### Metadata
-
-n/a
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/306718
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

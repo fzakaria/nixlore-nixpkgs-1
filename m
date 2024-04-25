@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gplates: 2.4 -> 2.5
-Date: Thu, 25 Apr 2024 08:48:12 +0000
-Message-ID: <304273.merged.1714034892@nixpkgs.nixlore.dev>
-In-Reply-To: <304273@nixpkgs.nixlore.dev>
-References: <304273@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 packages do not handle webp or avif image formats
+Date: Thu, 25 Apr 2024 13:46:04 +0000
+Message-ID: <304523.c2077234643@nixpkgs.nixlore.dev>
+In-Reply-To: <304523@nixpkgs.nixlore.dev>
+References: <304523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304273
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304523#issuecomment-2077234643
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2da6875b98c6d8b0780c2a9f92d9971f43db5143.
+This also appears in gwenview not showing heif files despite it supposedly being compiled with qtimageformats - does qtimageformats have to be compiled differently?

@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevela: 1.9.10 -> 1.9.11
-Date: Thu, 25 Apr 2024 19:21:37 +0000
-Message-ID: <306843.patch.4cbae32b098a@nixpkgs.nixlore.dev>
-In-Reply-To: <306843@nixpkgs.nixlore.dev>
-References: <306843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm: add top-level attribute
+Date: Thu, 25 Apr 2024 19:26:29 +0000
+Message-ID: <306796.c2078025647@nixpkgs.nixlore.dev>
+In-Reply-To: <306796@nixpkgs.nixlore.dev>
+References: <306796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306843/commits/4cbae32b098a1a41cbea0a8d8dc0f11788280acd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306796#issuecomment-2078025647
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubevela/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Eval is broken because of:
 
-diff --git a/pkgs/applications/networking/cluster/kubevela/default.nix b/pkgs/applications/networking/cluster/kubevela/default.nix
-index 18a8f0b1fd1d..4e6f0a53f288 100644
---- a/pkgs/applications/networking/cluster/kubevela/default.nix
-+++ b/pkgs/applications/networking/cluster/kubevela/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "kubevela";
--  version = "1.9.10";
-+  version = "1.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "kubevela";
-     repo = "kubevela";
-     rev = "v${version}";
--    hash = "sha256-DWmkPzMg6AbyOKoO2vev48f/cKO9XQpyR85Jg0T20aI=";
-+    hash = "sha256-u9UGV1UwZoj4eSqqMLf8BvsfTFIYagoslN5pflDKm8c=";
-   };
- 
--  vendorHash = "sha256-vRSlSEnqD/a6KBvCWnNTzIBKE9BYzMtFWUhAF+m3R54=";
-+  vendorHash = "sha256-NnUZnlvVb2VmNx4HM8lkbTNcQA3/pctkg1UVpOY8Acs=";
- 
-   ldflags = [
-     "-s" "-w"
+```
+       error: attribute 'npm' missing
+
+       at /ofborg/checkout/3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/pkgs/by-name/au/authentik/package.nix:69:46:
+
+           68|       -c ./scripts/api-ts-config.yaml \
+           69|         --additional-properties=npmVersion=${nodejs.pkgs.npm.version} \
+             |                                              ^
+           70|         --git-repo-id authentik --git-user-id goauthentik
+       Did you mean one of np, nrm or pnpm?
+```
+
+How would you advise to fix this?

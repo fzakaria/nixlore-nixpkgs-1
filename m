@@ -1,41 +1,38 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_gtkmm4:_4.12.0_=E2=86=92_4.14.0?=
-Date: Thu, 25 Apr 2024 02:52:25 +0000
-Message-ID: <306687.patch.8b757acff57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] libical: Fix typo in test env setup
+Date: Thu, 25 Apr 2024 02:52:26 +0000
+Message-ID: <306687.patch.8de37dce4c37@nixpkgs.nixlore.dev>
 In-Reply-To: <306687@nixpkgs.nixlore.dev>
 References: <306687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8b757acff57a6507a2ed8ba734935788a34bd49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306687/commits/8de37dce4c37d20f52379975d77bf638d6b42d95
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtkmm/-/compare/4.12.0...4.14.0
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+Use ":" instead of ";". This fixes the test for me w/ gi 1.79.1.
 ---
- pkgs/development/libraries/gtkmm/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libical/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtkmm/4.x.nix b/pkgs/development/libraries/gtkmm/4.x.nix
-index 21bfdd858c29..36ff98d9f165 100644
---- a/pkgs/development/libraries/gtkmm/4.x.nix
-+++ b/pkgs/development/libraries/gtkmm/4.x.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
+index 9cfe47fcb4d5..45ca2faf30b9 100644
+--- a/pkgs/development/libraries/libical/default.nix
++++ b/pkgs/development/libraries/libical/default.nix
+@@ -81,6 +81,14 @@ stdenv.mkDerivation rec {
+     ./respect-env-tzdir.patch
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "gtkmm";
--  version = "4.12.0";
-+  version = "4.14.0";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "+8PnYYEjNFwBSO9xq7ZUjUIfUrsiT72jSHW2d9wDLJI=";
-+    hash = "sha256-k1CgREt0TKPcaVhuvRtnB1IJIrbZ9PIyEDzmA6Jx7No=";
-   };
- 
-   nativeBuildInputs = [
++  postPatch = ''
++    # Fix typo in test env setup
++    # https://github.com/libical/libical/commit/03c02ced21494413920744a400c638b0cb5d493f
++    substituteInPlace src/test/libical-glib/CMakeLists.txt \
++      --replace-fail "''${CMAKE_BINARY_DIR}/src/libical-glib;\$ENV{GI_TYPELIB_PATH}" "''${CMAKE_BINARY_DIR}/src/libical-glib:\$ENV{GI_TYPELIB_PATH}" \
++      --replace-fail "''${LIBRARY_OUTPUT_PATH};\$ENV{LD_LIBRARY_PATH}" "''${LIBRARY_OUTPUT_PATH}:\$ENV{LD_LIBRARY_PATH}"
++  '';
++
+   # Using install check so we do not have to manually set
+   # LD_LIBRARY_PATH and GI_TYPELIB_PATH variables
+   # Musl does not support TZDIR.

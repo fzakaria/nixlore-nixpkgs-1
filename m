@@ -1,17 +1,30 @@
-From: "edmundmiller" <edmundmiller@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Wed, 24 Apr 2024 18:18:44 +0000
-Message-ID: <286496.c2075558631@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-dbee: init at 2024-01-13
+Date: Thu, 25 Apr 2024 13:41:03 +0000
+Message-ID: <286517.rc1579494747@nixpkgs.nixlore.dev>
+In-Reply-To: <286517.patch.675168690a5b@nixpkgs.nixlore.dev>
+References: <286517@nixpkgs.nixlore.dev> <286517.patch.675168690a5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2075558631
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286517#discussion_r1579494747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing that! Interesting solution as well. 
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1027,8 +1028,29 @@
+> [...]
+> +          buildInputs = [ duckdb ];
+> +        };
+> +      in {
+> +    dependencies = [ self.nui-nvim ];
+> +
+> +    # nvim-dbee looks for the go binary in paths returned bu M.dir() and M.bin() defined in lua/dbee/install/init.lua
+> +    postPatch = ''
+> +      substituteInPlace lua/dbee/install/init.lua --replace 'return vim.fn.stdpath("data") .. "/dbee/bin"' 'return "${dbee-go}/bin"'
 
-I think that's a fine patch, maybe we can fix it on the nf-core side in future releases, and just check for permissions
+```suggestion
+      substituteInPlace lua/dbee/install/init.lua \
+        --replace-fail 'return vim.fn.stdpath("data") .. "/dbee/bin"' 'return "${dbee-go}/bin"'
+```

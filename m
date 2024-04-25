@@ -1,15 +1,19 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
-Date: Thu, 25 Apr 2024 17:09:30 +0000
-Message-ID: <306767.c2077768415@nixpkgs.nixlore.dev>
-In-Reply-To: <306767@nixpkgs.nixlore.dev>
-References: <306767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indi-full: Indi 3rdparty refactor
+Date: Thu, 25 Apr 2024 17:17:32 +0000
+Message-ID: <306650.r2023138983@nixpkgs.nixlore.dev>
+In-Reply-To: <306650@nixpkgs.nixlore.dev>
+References: <306650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2077768415
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306650#pullrequestreview-2023138983
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream just accepted a PR I sent them, so I updated this PR too to remove the patch I had to carry.
+Approved.
+
+Uh wow, this looks so much better and cleaner! :heart_eyes: :sheep: Thank you!  Do you have any idea if r-ryantm updates work on them correctly now?
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minijinja: 1.0.20 -> 1.0.21
-Date: Thu, 25 Apr 2024 13:52:19 +0000
-Message-ID: <306577.merged.1714053139@nixpkgs.nixlore.dev>
-In-Reply-To: <306577@nixpkgs.nixlore.dev>
-References: <306577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switcheroo: 2.1.0 -> 2.2.0
+Date: Thu, 25 Apr 2024 13:53:19 +0000
+Message-ID: <306574.merged.1714053199@nixpkgs.nixlore.dev>
+In-Reply-To: <306574@nixpkgs.nixlore.dev>
+References: <306574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306574
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78123927e823060090c899a01245df519086353f.
+Merged into staging-next as a1faa8526cd2362bc1cdae4b7cdc0e40d4a3c83c.

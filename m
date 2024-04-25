@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.types-redis: 4.6.0.20240417 -> 4.6.0.20240425
-Date: Thu, 25 Apr 2024 14:11:37 +0000
-Message-ID: <306710.r2022638665@nixpkgs.nixlore.dev>
+Date: Thu, 25 Apr 2024 14:11:41 +0000
+Message-ID: <306710.merged.1714054301@nixpkgs.nixlore.dev>
 In-Reply-To: <306710@nixpkgs.nixlore.dev>
 References: <306710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306710#pullrequestreview-2022638665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306710
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6097cdedf01333d9b2206a53bda82890b1d1e2c5.

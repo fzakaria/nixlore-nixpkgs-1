@@ -1,173 +1,47 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] apptainer, singularity: add argument systemBinPaths
-Date: Thu, 25 Apr 2024 07:49:33 +0000
-Message-ID: <306730.patch.f6d9b4b6fc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] apptainer, singularity: add release note entry about systemBinPaths
+Date: Thu, 25 Apr 2024 07:49:34 +0000
+Message-ID: <306730.patch.dbcf7cf697c6@nixpkgs.nixlore.dev>
 In-Reply-To: <306730@nixpkgs.nixlore.dev>
 References: <306730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306730/commits/f6d9b4b6fc7f376e5f5ecacace951f57c155045c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306730/commits/dbcf7cf697c601fc92da45453290b81587b87ef5
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use systemBinPaths as the new way to specify system bin paths,
-especifally for SUID'ed binaries.
-
-Deprecate arguments setuidmapPath and setgidmapPath in favour of
-systemBinPaths.
-
-Add NixOS configuration option programs.singularity.systemBinPath, with
-"/run/wrappers/bin" included by default.
+Add a Nixpkgs 24.05 release note entry explaining the introduction of
+`systemBinPaths` argument, the prioritization of the original (FHS)
+`defaultPath` values, and the deprecation of arguments `newuidmapPath`,
+`newgidmapPath` and NixOS configuration option
+`programs.singularity.enableFakeroot`.
 ---
- nixos/modules/programs/singularity.nix        | 25 ++++++++++++---
- .../virtualization/singularity/generic.nix    | 31 ++++++++++++++-----
- 2 files changed, 44 insertions(+), 12 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-index bc989ad2dbaf..d1115b361593 100644
---- a/nixos/modules/programs/singularity.nix
-+++ b/nixos/modules/programs/singularity.nix
-@@ -56,9 +56,12 @@ in
-     enableFakeroot = lib.mkOption {
-       type = lib.types.bool;
-       default = true;
--      example = false;
-       description = ''
-         Whether to enable the `--fakeroot` support of Singularity/Apptainer.
-+
-+        This option is deprecated and has no effect.
-+        `--fakeroot` support is enabled automatically,
-+        as `systemBinPaths = [ "/run/wrappers/bin" ]` is always specified.
-       '';
-     };
-     enableSuid = lib.mkOption {
-@@ -74,22 +77,34 @@ in
-         Whether to enable the SUID support of Singularity/Apptainer.
-       '';
-     };
-+    systemBinPaths = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-+      default = [ ];
-+      description = ''
-+        (Extra) system-wide /**/bin paths
-+        for Apptainer/Singularity to find command-line utilities in.
-+
-+        `"/run/wrappers/bin"` is included by default to make
-+        utilities with SUID bit set available to Apptainer/Singularity.
-+        Use `lib.mkForce` to shadow the default values.
-+      '';
-+    };
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 2729ded6090a..729257e51675 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -223,6 +223,19 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
-   config = lib.mkIf cfg.enable {
-     programs.singularity.packageOverriden = (
-       cfg.package.override (
--        lib.optionalAttrs cfg.enableExternalLocalStateDir { externalLocalStateDir = "/var/lib"; }
--        // lib.optionalAttrs cfg.enableFakeroot {
--          newuidmapPath = "/run/wrappers/bin/newuidmap";
--          newgidmapPath = "/run/wrappers/bin/newgidmap";
-+        {
-+          systemBinPaths = cfg.systemBinPaths;
-         }
-+        // lib.optionalAttrs cfg.enableExternalLocalStateDir { externalLocalStateDir = "/var/lib"; }
-         // lib.optionalAttrs cfg.enableSuid {
-           enableSuid = true;
-           starterSuidPath = "/run/wrappers/bin/${cfg.package.projectName}-suid";
-         }
-       )
-     );
-+    programs.singularity.systemBinPaths = [ "/run/wrappers/bin" ];
-     environment.systemPackages = [ cfg.packageOverriden ];
-     security.wrappers."${cfg.packageOverriden.projectName}-suid" = lib.mkIf cfg.enableSuid {
-       setuid = true;
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 595730b1fe8a..684ca5937788 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -70,11 +70,19 @@ in
-   # Whether to compile with SUID support
-   enableSuid ? false,
-   starterSuidPath ? null,
--  # newuidmapPath and newgidmapPath are to support --fakeroot
--  # where those SUID-ed executables are unavailable from the FHS system PATH.
-+  # Extra system-wide /**/bin paths to prefix,
-+  # useful to specify directories containing binaries with SUID bit set.
-+  # The paths take higher precedence over the FHS system PATH specified
-+  # inside the upstream source code.
-+  # Include "/run/wrappers/bin" by default for the convenience of NixOS users.
-+  systemBinPaths ? [ "/run/wrappers/bin" ],
-   # Path to SUID-ed newuidmap executable
-+  # Deprecated in favour of systemBinPaths
-+  # TODO(@ShamrockLee): Remove after Nixpkgs 24.05 branch-off
-   newuidmapPath ? null,
-   # Path to SUID-ed newgidmap executable
-+  # Deprecated in favour of systemBinPaths
-+  # TODO(@ShamrockLee): Remove after Nixpkgs 24.05 branch-off
-   newgidmapPath ? null,
-   # External LOCALSTATEDIR
-   externalLocalStateDir ? null,
-@@ -99,18 +107,26 @@ in
-   vendorHash ? _defaultGoVendorArgs.vendorHash,
-   deleteVendor ? _defaultGoVendorArgs.deleteVendor,
-   proxyVendor ? _defaultGoVendorArgs.proxyVendor,
--}:
-+}@args:
+ - `appimageTools.wrapAppImage` now creates the binary at `$out/bin/${pname}` rather than `$out/bin/${pname}-${version}`, which will break downstream workarounds.
  
- let
-+  # Backward compatibility for privileged-un-utils.
-+  # TODO(@ShamrockLee): Remove after Nixpkgs 24.05 branch-off.
-   privileged-un-utils =
-     if ((newuidmapPath == null) && (newgidmapPath == null)) then
-       null
-     else
--      (runCommandLocal "privileged-un-utils" { } ''
-+      runCommandLocal "privileged-un-utils" { } ''
-         mkdir -p "$out/bin"
-         ln -s ${lib.escapeShellArg newuidmapPath} "$out/bin/newuidmap"
-         ln -s ${lib.escapeShellArg newgidmapPath} "$out/bin/newgidmap"
--      '');
-+      '';
++- `apptainer` and `singularity` now prioritize system-wide `PATH` over those constructed from dependent packages when searching for third-party utilities. The `PATH` to search for third-party utilities, known as `defaultPath` inside Apptainer/Singularity source code, is now constructed from the following sources, ordered by their precedence:
++  - `systemBinPaths`, a new argument introduced to specify system-wide `"/**/bin"` directories.
++  - The FHS `defaultPath` value set by Apptainer/Singularity developers, making Apptainer/Singularity work out of the box in FHS systems.
++  - `defaultPathInputs`, a list of packages to form the fall-back `PATH`.
 +
-+  # Backward compatibility for privileged-un-utils.
-+  # TODO(@ShamrockLee): Remove after Nixpkgs 24.05 branch-off.
-+  systemBinPaths =
-+    lib.optional (privileged-un-utils != null) (lib.makeBinPath [ privileged-un-utils ])
-+    ++ args.systemBinPaths or [ "/run/wrappers/bin" ];
++  This change is required to enable Sylabs SingularityCE (`singularity`) to run images, as it requires a `fusermount3` commant with the SUID bit set.
++
++  `newuidmapPath` and `newgidmapPath` arguments are deprecated in favour of `systemBinPaths`. Their support will be removed in future releases.
++
++  `programs.singularity.systemBinPaths` option is introduced to specify the `systemBinPaths` argument of the overridden package. It includes `"/run/wrappers/bin"` even if specified empty.
++
++  `programs.singularity.enableFakeroot` option is deprecated and has no effect. `--fakeroot` support is now always enabled as long as `programs.singularity.systemBinPaths` is not forcefully overridden.
++
+ - `azure-cli` now has extension support. For example, to install the `aks-preview` extension, use
  
-   concatMapStringAttrsSep =
-     sep: f: attrs:
-@@ -207,7 +223,6 @@ in
-     fuse2fs # Mount ext3 filesystems
-     go
-     mount # mount
--    privileged-un-utils
-     squashfsTools # mksquashfs unsquashfs # Make / unpack squashfs image
-     squashfuse # squashfuse_ll squashfuse # Mount (without unpacking) a squashfs image without privileges
-   ] ++ lib.optional enableNvidiaContainerCli nvidia-docker;
-@@ -229,7 +244,7 @@ in
-             lib.concatStringsSep " " [
-               "--replace-fail"
-               (addShellDoubleQuotes (lib.escapeShellArg originalDefaultPath))
--              (addShellDoubleQuotes ''${lib.escapeShellArg originalDefaultPath}''${inputsDefaultPath:+:}$inputsDefaultPath'')
-+              (addShellDoubleQuotes ''$systemDefaultPath''${systemDefaultPath:+:}${lib.escapeShellArg originalDefaultPath}''${inputsDefaultPath:+:}$inputsDefaultPath'')
-             ]
-           ) originalDefaultPaths
-         }
-@@ -271,6 +286,7 @@ in
-     # Respect PATH from the environment/the user.
-     # Fallback to bin paths provided by Nixpkgs packages.
-     wrapProgram "$out/bin/${projectName}" \
-+      --suffix PATH : "$systemDefaultPath" \
-       --suffix PATH : "$inputsDefaultPath"
-     # Make changes in the config file
-     ${lib.optionalString forceNvcCli ''
-@@ -329,6 +345,7 @@ in
- }).overrideAttrs
-   (
-     finalAttrs: prevAttrs: {
-+      systemDefaultPath = lib.concatStringsSep ":" systemBinPaths;
-       inputsDefaultPath = lib.makeBinPath finalAttrs.defaultPathInputs;
-       passthru = prevAttrs.passthru or { } // {
-         inherit sourceFilesWithDefaultPaths;
+   ```nix

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorem: 1.3 -> 1.4
-Date: Thu, 25 Apr 2024 13:18:54 +0000
-Message-ID: <306322.merged.1714051134@nixpkgs.nixlore.dev>
-In-Reply-To: <306322@nixpkgs.nixlore.dev>
-References: <306322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.urwid: 2.6.10 -> 2.6.11
+Date: Thu, 25 Apr 2024 13:19:32 +0000
+Message-ID: <306318.r2022475144@nixpkgs.nixlore.dev>
+In-Reply-To: <306318@nixpkgs.nixlore.dev>
+References: <306318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306318#pullrequestreview-2022475144
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 6d900529325f479aae266aaba96d4091e2a77fcf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app: init at 0.7.1
-Date: Thu, 25 Apr 2024 00:00:20 +0000
-Message-ID: <289149.rc1578650526@nixpkgs.nixlore.dev>
-In-Reply-To: <289149.rc1536656950@nixpkgs.nixlore.dev>
-References: <289149@nixpkgs.nixlore.dev> <289149.rc1536656950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] missidentify: init at 1.0
+Date: Thu, 25 Apr 2024 05:48:13 +0000
+Message-ID: <289535.rc1578903018@nixpkgs.nixlore.dev>
+In-Reply-To: <289535.patch.265c3d737ebb@nixpkgs.nixlore.dev>
+References: <289535@nixpkgs.nixlore.dev> <289535.patch.265c3d737ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289149#discussion_r1578650526
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#discussion_r1578903018
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/by-name/mi/missidentify/package.nix b/pkgs/by-name/mi/missidentify/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +      ];
+> +  src = fetchurl {
+> +    url = "mirror://sourceforge/project/missidentify/missidentify/missidentify-${finalAttrs.version}/missidentify-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-nnIRN8hpKM0IZCe0HUrrJGrxvBYKeBmdU168rlo8op0=";
+> +  };
 > +
-> +      binPath = lib.makeBinPath [ xorg.xrandr ];
-> +
-> +      args =
-> +        [ "--prefix PATH : ${lib.makeSearchPath "bin/java" jdks}" ]
-> +        ++ lib.optionals stdenv.isLinux [
-> +          "--set LD_LIBRARY_PATH ${addOpenGLRunpath.driverLink}/lib:${libPath}"
+> +  patches = [
+> +    # define PATH_MAX variable to fix a FTBFS in Hurd.
+> +    (fetchpatch {
 
-i was able to get both to apply, but it seems patching the rpath of the app itself doesn't help minecraft in detecting the libraries. setting `LD_LIBRARY_PATH` here is the only way i could get this to work
+`fetchpatch` is only needed over `fetchurl` when the patch is dynamically generated from a source control system. This seems to be a static file so `fetchurl` should be fine.

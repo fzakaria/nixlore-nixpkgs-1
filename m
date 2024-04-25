@@ -1,10 +1,12 @@
-From: "imran-iq" <imran-iq@users.noreply.github.com>
+From: "Imran Iqbal" <imran@imraniqbal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taskwarrior3: fix builds on darwin
-Date: Thu, 25 Apr 2024 01:00:38 +0000
-Message-ID: <306662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taskwarrior3: fix builds on darwin
+Date: Thu, 25 Apr 2024 01:00:39 +0000
+Message-ID: <306662.patch.22b81dd05754@nixpkgs.nixlore.dev>
+In-Reply-To: <306662@nixpkgs.nixlore.dev>
+References: <306662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306662/commits/22b81dd057542e47bc75a507b366085ab752d2fa
 X-GitHub-Login: imran-iq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +16,37 @@ Currently when trying to build on darwin the following error is raised:
 
 > ld: framework not found Security
 
-When the Security framework is added as an input to the build, it next fails on:
+When the Security framework is added as an input to the build, it next
+fails on:
 
 > ld: framework not found SystemConfiguration
 
-Once both of these are added as inputs the build passes and the resulting binary can be used to access/manipulate the task db.
-
-## Description of changes
-
-Fixing package build on macOS
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Once both of these are added as inputs the build passes and the
+resulting binary can be used to access/manipulate the task db.
 ---
+ pkgs/by-name/ta/taskwarrior3/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306662
-base-commit: 71e84b289a1c041fbcb931ed8a61fb51c9484f42
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 5b9372189c72..6f48f5593231 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -12,6 +12,7 @@
+   python3,
+   xdg-utils,
+   installShellFiles,
++  darwin,
+ }:
+ stdenv.mkDerivation rec {
+     pname = "taskwarrior";
+@@ -38,6 +39,10 @@ stdenv.mkDerivation rec {
+     cargo
+     rustc
+     rustPlatform.cargoSetupHook
++  ] ++ lib.optionals stdenv.isDarwin [
++    # darwin dependencies
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
+   doCheck = true;

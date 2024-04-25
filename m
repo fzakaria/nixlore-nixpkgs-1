@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Thu, 25 Apr 2024 06:59:43 +0000
-Message-ID: <304480.c2076503087@nixpkgs.nixlore.dev>
-In-Reply-To: <304480@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ethtool: 6.1 -> 6.7
+Date: Thu, 25 Apr 2024 07:22:29 +0000
+Message-ID: <304192.c2076537545@nixpkgs.nixlore.dev>
+In-Reply-To: <304192@nixpkgs.nixlore.dev>
+References: <304192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#issuecomment-2076503087
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304192#issuecomment-2076537545
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@speatzle, @Aleksanaa, if technical possible, might you want to approve the pull request to increase the chance of being merged?
+@bjornfor, something went wrong here, this doesn;t look good. I followed the instructions in [Rebasing between branches](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging). I think I better close this PR before it gets worse. I hope it didn't ping all the people listed here. Sorry if it did!

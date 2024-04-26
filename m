@@ -1,96 +1,34 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] Shifted let variables location
-Date: Fri, 26 Apr 2024 21:49:05 +0000
-Message-ID: <307074.patch.6ce18b4f9d48@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] Added self to maintainers list
+Date: Fri, 26 Apr 2024 21:49:06 +0000
+Message-ID: <307074.patch.08fd6507895a@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/6ce18b4f9d48142e98294c557b3f6db651a2cdf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/08fd6507895ac6e04ea017d9483ae7c72db2f6b4
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/temp-throttle.nix | 62 ++++++++++++------------
- 1 file changed, 30 insertions(+), 32 deletions(-)
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
-index d143255d2d17..9fbea10a864d 100644
---- a/nixos/modules/hardware/temp-throttle.nix
-+++ b/nixos/modules/hardware/temp-throttle.nix
-@@ -15,43 +15,41 @@ let
- in {
-   meta.maintainers = [ lib.maintainers.Sepero ];
- 
--  options = let
-+  options.services.temp-throttle = let
-     mkOption = lib.mkOption;
-     nullOr = lib.types.nullOr;
-     str = lib.types.str;
-     int = lib.types.int;
-   in {
--    services.temp-throttle = {
--      enable = lib.mkEnableOption "Whether to enable temp-throttle service";
--      package = lib.mkPackageOption pkgs "temp-throttle" { };
--      max_temp = mkOption {
--        type = int;
--        default = 80;
--        description = "Maximum desired temperature in Celcius";
--      };
--      interval = mkOption {
--        type = int;
--        default = 3;
--        description = "Seconds between checking temperature. Default 3";
--      };
--      temp_file = mkOption {
--        type = nullOr str;
--        default = null;
--        description =
--          "Force read CPU temperature from given file. Default auto detection";
--        example = "/sys/class/hwmon/hwmon1/device/temp1_input";
--      };
--      core = mkOption {
--        type = nullOr int;
--        default = null;
--        description =
--          "Force read frequency from given CPU Core. May be needed for big.little endian. Default 0";
--      };
--      log_file = mkOption {
--        type = nullOr str;
--        default = null;
--        description = "Log output to given file. Default stdout";
--      };
-+    enable = lib.mkEnableOption "Whether to enable temp-throttle service";
-+    package = lib.mkPackageOption pkgs "temp-throttle" { };
-+    max_temp = mkOption {
-+      type = int;
-+      default = 80;
-+      description = "Maximum desired temperature in Celcius";
-+    };
-+    interval = mkOption {
-+      type = int;
-+      default = 3;
-+      description = "Seconds between checking temperature. Default 3";
-+    };
-+    temp_file = mkOption {
-+      type = nullOr str;
-+      default = null;
-+      description =
-+        "Force read CPU temperature from given file. Default auto detection";
-+      example = "/sys/class/hwmon/hwmon1/device/temp1_input";
-+    };
-+    core = mkOption {
-+      type = nullOr int;
-+      default = null;
-+      description =
-+        "Force read frequency from given CPU Core. May be needed for big.little endian. Default 0";
-+    };
-+    log_file = mkOption {
-+      type = nullOr str;
-+      default = null;
-+      description = "Log output to given file. Default stdout";
-     };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f91384cccb24..bc53d87818ec 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18173,6 +18173,11 @@
+     githubId = 893474;
+     name = "Stefan Wiehler";
    };
-   config = lib.mkIf cfg.enable {
++  Sepero = {
++    email = "sepero111@gmx.com";
++    github = "Sepero";
++    githubId = 1575546;
++  };
+   sephi = {
+     name = "Sylvain Fankhauser";
+     email = "sephi@fhtagn.top";

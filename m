@@ -1,31 +1,52 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] Update pkgs/by-name/te/package.nix
-Date: Fri, 26 Apr 2024 21:48:51 +0000
-Message-ID: <307074.patch.7bcdaf943cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] fixes for package
+Date: Fri, 26 Apr 2024 21:48:52 +0000
+Message-ID: <307074.patch.880ad2fa4858@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/7bcdaf943cd7139964d5a0ea00ec26bd68f30487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/880ad2fa48581eb757e7d5ed83727988f09155c4
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix function arguments.
-
-Co-authored-by: xzfc <5121426+xzfc@users.noreply.github.com>
 ---
- pkgs/by-name/te/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/te/package.nix | 27 ---------------------------
+ 1 file changed, 27 deletions(-)
+ delete mode 100644 pkgs/by-name/te/package.nix
 
 diff --git a/pkgs/by-name/te/package.nix b/pkgs/by-name/te/package.nix
-index 9269409e9621..858bdb926e63 100644
+deleted file mode 100644
+index 858bdb926e63..000000000000
 --- a/pkgs/by-name/te/package.nix
-+++ b/pkgs/by-name/te/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv,  pkgs ? import <nixpkgs> {} }:
-+{ lib, stdenv, fetchFromGithub }:
- 
- pkgs.stdenv.mkDerivation {
-   pname = "temp-throttle";
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ lib, stdenv, fetchFromGithub }:
+-
+-pkgs.stdenv.mkDerivation {
+-  pname = "temp-throttle";
+-  version = "3.01";
+-  src = pkgs.fetchFromGitHub {
+-    owner = "Sepero";
+-    repo = "temp-throttle";
+-    rev = "fd4a429a3cba0eb980f91c81e9ef5bd70f4d94c2";
+-    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
+-  };
+-  meta = with lib; {
+-    homepage = "https://github.com/Sepero/temp-throttle";
+-    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
+-    mainProgram = "temp-throttle";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ Sepero ];
+-  };
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/etc
+-    cp usr/sbin/temp-throttle $out/bin/
+-    cp etc/temp-throttle.conf $out/etc/temp-throttle.conf.example
+-  '';
+-}
+-

@@ -1,17 +1,22 @@
-From: "rinx" <rinx@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.21.0 -> 0.21.2
-Date: Fri, 26 Apr 2024 04:36:33 +0000
-Message-ID: <306897.r2024119004@nixpkgs.nixlore.dev>
-In-Reply-To: <306897@nixpkgs.nixlore.dev>
-References: <306897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.9.3 -> 1.10.0
+Date: Fri, 26 Apr 2024 05:02:17 +0000
+Message-ID: <306861.c2078635055@nixpkgs.nixlore.dev>
+In-Reply-To: <306861@nixpkgs.nixlore.dev>
+References: <306861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306897#pullrequestreview-2024119004
-X-GitHub-Login: rinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306861#issuecomment-2078635055
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Reviewed-by: rinx <rinx@users.noreply.github.com>
+Result of `nixpkgs-review pr 306861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- octoprint
+- octoprint.dist

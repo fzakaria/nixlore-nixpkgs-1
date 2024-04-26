@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.4.4 -> 0.4.5
-Date: Fri, 26 Apr 2024 14:15:52 +0000
-Message-ID: <306962.c2079484412@nixpkgs.nixlore.dev>
-In-Reply-To: <306962@nixpkgs.nixlore.dev>
-References: <306962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno: 1.11.4 -> 1.12.0
+Date: Fri, 26 Apr 2024 14:18:48 +0000
+Message-ID: <306977.r2025169543@nixpkgs.nixlore.dev>
+In-Reply-To: <306977@nixpkgs.nixlore.dev>
+References: <306977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306962#issuecomment-2079484412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306977#pullrequestreview-2025169543
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is not an issue with the upstream, newer versions of gtk4 and libadwaita are currently in #306080. Once that PR is merged to master, please rebase this and let's take a look then.
+Approved.
 
-Understood. Thank you for the quick answer !
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

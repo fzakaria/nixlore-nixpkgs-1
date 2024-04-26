@@ -1,22 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix mingw support
-Date: Fri, 26 Apr 2024 07:39:17 +0000
-Message-ID: <306866.rc1580611030@nixpkgs.nixlore.dev>
-In-Reply-To: <306866.rc1580584578@nixpkgs.nixlore.dev>
-References: <306866@nixpkgs.nixlore.dev> <306866.rc1580584578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lapce: 0.3.1 -> 0.4.0
+Date: Fri, 26 Apr 2024 07:40:15 +0000
+Message-ID: <306918.c2078812565@nixpkgs.nixlore.dev>
+In-Reply-To: <306918@nixpkgs.nixlore.dev>
+References: <306918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306866#discussion_r1580611030
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306918#issuecomment-2078812565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-> @@ -40,6 +40,8 @@ qtModule {
->    patches = lib.optionals stdenv.hostPlatform.isMinGW [
->      ../patches/qtmultimedia-windows-no-uppercase-libs.patch
->      ../patches/qtmultimedia-windows-resolve-function-name.patch
-> +  ] ++ [
+Result of `nixpkgs-review pr 306918` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks like to me that this patch is required for mingw, but is a general fix, so it can be applied always. Doing the latter prevents bitrot.
+  1 package built:
+
+- lapce

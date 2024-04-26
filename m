@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: Don't search for config when using list-generations
-Date: Fri, 26 Apr 2024 08:41:39 +0000
-Message-ID: <302267.closed.1714120899@nixpkgs.nixlore.dev>
-In-Reply-To: <302267@nixpkgs.nixlore.dev>
-References: <302267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
+Date: Fri, 26 Apr 2024 11:00:11 +0000
+Message-ID: <302427.c2079164235@nixpkgs.nixlore.dev>
+In-Reply-To: <302427@nixpkgs.nixlore.dev>
+References: <302427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302267
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2079164235
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, keep in mind `Unix` is not `Linux` + `Darwin` and `all` is not `x86_64` + `aarch64`

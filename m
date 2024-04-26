@@ -1,58 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.1 -> 0.4.2
-Date: Fri, 26 Apr 2024 06:40:34 +0000
-Message-ID: <306898.c2078727847@nixpkgs.nixlore.dev>
-In-Reply-To: <306898@nixpkgs.nixlore.dev>
-References: <306898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kb: 0.1.7 -> unstable-20231017
+Date: Fri, 26 Apr 2024 06:42:34 +0000
+Message-ID: <306917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306898#issuecomment-2078727847
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306917
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306898` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  24 packages failed to build:
+Update needed due to "python-colored is updated and changed the parameter name from 'underlined' to 'underline'".
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- sasview
-- sasview.dist
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vunnel
-- vunnel.dist
+## Things done
 
-  13 packages built:
+Build, execute and use.
 
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306917
+base-commit: e9fd7afed7e2ceb08428486847c322bdfbbdf290

@@ -1,17 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rocmPackages: extend ISA compatibility
-Date: Fri, 26 Apr 2024 06:09:47 +0000
-Message-ID: <298388.r2024194811@nixpkgs.nixlore.dev>
-In-Reply-To: <298388@nixpkgs.nixlore.dev>
-References: <298388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
+Date: Fri, 26 Apr 2024 06:35:34 +0000
+Message-ID: <298173.c2078722353@nixpkgs.nixlore.dev>
+In-Reply-To: <298173@nixpkgs.nixlore.dev>
+References: <298173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388#pullrequestreview-2024194811
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173#issuecomment-2078722353
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The new push just now utilized the `copyShardDeps` flag introduced in #289266 (merged days ago).
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+#305484 may change the situation a bit, too, because this package is using gi-crystal. In https://github.com/NixOS/nixpkgs/pull/305484#issuecomment-2067747412, I was hoping we can have a better way of packaging Crystal packages that use gi-crystal.
+
+CC @sund3RRR.

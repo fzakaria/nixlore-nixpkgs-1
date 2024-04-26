@@ -1,65 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.vacuum-map-parser-roborock: 0.1.1 -> 0.1.2
-Date: Fri, 26 Apr 2024 17:05:14 +0000
-Message-ID: <307012.patch.4f04a9fa8203@nixpkgs.nixlore.dev>
-In-Reply-To: <307012@nixpkgs.nixlore.dev>
-References: <307012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pueue: add sarcasticadmin as maintainer
+Date: Fri, 26 Apr 2024 17:06:55 +0000
+Message-ID: <307013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307012/commits/4f04a9fa82038c691bf6e0bbabff1b584714d980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307013
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/compare/refs/tags/v0.1.1...v0.1.2
+## Description of changes
 
-Changelog: https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/releases/tag/v0.1.2
+Adding myself as a maintainer to pueue
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../vacuum-map-parser-roborock/default.nix             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix b/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-index 1bccdf0af09b..68683c1d7690 100644
---- a/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-+++ b/pkgs/development/python-modules/vacuum-map-parser-roborock/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "vacuum-map-parser-roborock";
--  version = "0.1.1";
-+  version = "0.1.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "PiotrMachowski";
-     repo = "Python-package-${pname}";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cZNmoqzU73iF965abFeM6qgEVmg6j2kIQHDhj1MYQpE=";
-+    hash = "sha256-y7Q8C7ZvOn/KSUMJ7A/oH+HZMVBpuPitsXqsqHvvYHE=";
-   };
- 
-   postPatch = ''
-@@ -27,9 +27,9 @@ buildPythonPackage rec {
-       --replace "0.0.0" "${version}"
-   '';
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pillow
-     vacuum-map-parser-base
-   ];
-@@ -40,8 +40,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "vacuum_map_parser_roborock" ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock";
-     description = "Functionalities for Roborock vacuum map parsing";
-+    homepage = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock";
-     changelog = "https://github.com/PiotrMachowski/Python-package-vacuum-map-parser-roborock/releases/tag/v${version}";
-     maintainers = with maintainers; [ jamiemagee ];
-     license = licenses.asl20;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307013
+base-commit: dfd38d2388a56444de87427e9e422f8054e0532b

@@ -1,17 +1,15 @@
 From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.syslog-message: 1.1.0 -> 1.2.0
-Date: Fri, 26 Apr 2024 06:12:10 +0000
-Message-ID: <305903.r2024197499@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 06:12:18 +0000
+Message-ID: <305903.merged.1714111938@nixpkgs.nixlore.dev>
 In-Reply-To: <305903@nixpkgs.nixlore.dev>
 References: <305903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305903#pullrequestreview-2024197499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305903
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Merged into master as edae36c8833c3b7a1e1e97f5906bce6bd58cbda2.

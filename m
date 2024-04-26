@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytermusic: init at 0.1.0
-Date: Fri, 26 Apr 2024 08:58:47 +0000
-Message-ID: <306630.rc1580714067@nixpkgs.nixlore.dev>
-In-Reply-To: <306630.patch.64cfcd5f228d@nixpkgs.nixlore.dev>
-References: <306630@nixpkgs.nixlore.dev> <306630.patch.64cfcd5f228d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk22: add updateScript
+Date: Fri, 26 Apr 2024 09:00:42 +0000
+Message-ID: <306616.c2078954812@nixpkgs.nixlore.dev>
+In-Reply-To: <306616@nixpkgs.nixlore.dev>
+References: <306616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306630#discussion_r1580714067
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306616#issuecomment-2078954812
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytermusic/package.nix b/pkgs/by-name/yt/ytermusic/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  openssl,
-> +  alsa-lib,
-> +  dbus,
-> +  fetchFromGitHub,
-> +}: let
-> +  inherit (lib) optionalString;
-> +in
-> +  stdenv.mkDerivation (finalAttrs: {
-
-Please use `rustPlatform.buildRustPackage`.
+@Princemachiavelli Thanks for your review. 
+Added the `pos` back.
+But I'd prefer to keep the `-ga` suffix to clarify which version we're using. Looking at https://github.com/openjdk/jdk22u/tags, there are many jdk-22+XX builds. In my opinion, the -ga suffix makes it clearer which specific version we're referring to.

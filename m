@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pick: 2.3.0 -> 2.3.2
-Date: Fri, 26 Apr 2024 17:29:59 +0000
-Message-ID: <307010.r2025530875@nixpkgs.nixlore.dev>
-In-Reply-To: <307010@nixpkgs.nixlore.dev>
-References: <307010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytermusic: init at 0.1.0
+Date: Fri, 26 Apr 2024 17:31:59 +0000
+Message-ID: <306630.c2079802130@nixpkgs.nixlore.dev>
+In-Reply-To: <306630@nixpkgs.nixlore.dev>
+References: <306630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307010#pullrequestreview-2025530875
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306630#issuecomment-2079802130
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thanks for the review. Let me know if there's anything else I need to fix :smiley:

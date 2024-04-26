@@ -1,45 +1,23 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] wrapGAppsHook: Move to aliases
-Date: Fri, 26 Apr 2024 21:56:56 +0000
-Message-ID: <307077.patch.1d2b04873387@nixpkgs.nixlore.dev>
-In-Reply-To: <307077@nixpkgs.nixlore.dev>
-References: <307077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wrapGAppsHook3: rename from wrapGAppsHook
+Date: Fri, 26 Apr 2024 22:06:33 +0000
+Message-ID: <307077.rc1581576936@nixpkgs.nixlore.dev>
+In-Reply-To: <307077.patch.4e02eae70e29@nixpkgs.nixlore.dev>
+References: <307077@nixpkgs.nixlore.dev> <307077.patch.4e02eae70e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307077/commits/1d2b048733879e8dd64901aa1d75ccab5d3cc936
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307077#discussion_r1581576936
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that there are no references in Nixpkgs.
----
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -62,7 +62,7 @@ Allow linking arbitrary place in the text (e.g. individual list items, sentences
+>  They are defined using a hybrid of the link syntax with the attributes syntax known from headings, called [bracketed spans](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/bracketed_spans.md):
+>  
+>  ```markdown
+> -- []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGAppsHook` will prepend it to `XDG_DATA_DIRS`.
+> +- []{#ssec-gnome-hooks-glib} `glib` setup hook will populate `GSETTINGS_SCHEMAS_PATH` and then `wrapGApps*` hook will prepend it to `XDG_DATA_DIRS`.
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b6d176e5713f..21d2d5a401ed 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1324,6 +1324,7 @@ mapAliases ({
-   wordpress6_2 = throw "'wordpress6_2' has been removed in favor of the latest version"; # Added 2023-10-10
-   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
-   wmii_hg = wmii;
-+  wrapGAppsHook = wrapGAppsHook3; # Added 2024-03-26
-   wxGTK30 = throw "wxGTK30 has been removed from nixpkgs as it has reached end of life"; # Added 2023-03-22
-   wxGTK30-gtk2 = wxGTK30; # Added 2022-12-03
-   wxGTK30-gtk3 = wxGTK30; # Added 2022-12-03
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6216ba42b351..837cf26ea505 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1438,8 +1438,6 @@ with pkgs;
-     isGraphical = true;
-   };
- 
--  wrapGAppsHook = wrapGAppsHook3;
--
-   wrapGAppsHook4 = wrapGAppsNoGuiHook.override {
-     isGraphical = true;
-     gtk3 = __splicedPackages.gtk4;
+I think it might be clearer to keep all of these mentions as `wrapGAppsHook`, clarify that it is versioned, and aim to replace the alias in the medium term with a throw requiring us to explicitly use the versioned name in all situations. At least for me a major reason I keep forgetting about this is that unversioned name of hooks like this are really easy to ignore.

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] azure-cli-extensions.automation: 0.2.2 -> 1.0.0b1
-Date: Fri, 26 Apr 2024 14:50:17 +0000
-Message-ID: <306999.patch.50baaf5074f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] azure-cli-extensions.confluent: 0.4.0 -> 0.6.0
+Date: Fri, 26 Apr 2024 14:50:18 +0000
+Message-ID: <306999.patch.8c3c99775140@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/50baaf5074f1fefb5646f32cee596f34a38be044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/8c3c99775140f7c8789d3bd2665e7191a3f60318
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index ea46c2f46ce8..c3ecce197507 100644
+index c3ecce197507..9ad4b58b2bb5 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -134,9 +134,9 @@
+@@ -218,9 +218,9 @@
    };
-   automation = mkAzExtension rec {
-     pname = "automation";
--    version = "0.2.2";
-+    version = "1.0.0b1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/automation-${version}-py3-none-any.whl";
--    sha256 = "1337a8bf90739df646231533801cce9050bad641c627382468c86af5f2f99d89";
-+    sha256 = "d31fe0433fa30a6e009f7b9bee6c417a686ed87502dd987b9ac8ad113383915b";
-     description = "Microsoft Azure Command-Line Tools AutomationClient Extension";
+   confluent = mkAzExtension rec {
+     pname = "confluent";
+-    version = "0.4.0";
++    version = "0.6.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/confluent-${version}-py3-none-any.whl";
+-    sha256 = "7b812940a77094bc916c745a61b7732966de4e7943a7541c0a402c0d912bc6af";
++    sha256 = "7987d22e0e9cada28087a900bfa534865531941f2bbfe967eb46c90b2e0a12be";
+     description = "Microsoft Azure Command-Line Tools ConfluentManagementClient Extension";
    };
-   azure-firewall = mkAzExtension rec {
+   connectedmachine = mkAzExtension rec {

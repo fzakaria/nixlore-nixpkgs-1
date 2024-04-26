@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/36] azure-cli-extensions.maintenance: 1.5.0 -> 1.6.0
-Date: Fri, 26 Apr 2024 14:50:27 +0000
-Message-ID: <306999.patch.fbed1350f6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/36] azure-cli-extensions.managednetworkfabric: 4.2.0 -> 6.0.0
+Date: Fri, 26 Apr 2024 14:50:28 +0000
+Message-ID: <306999.patch.bdf796089709@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/fbed1350f6b728d8cac8f61e1c086f1bce1a9289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/bdf796089709cedfc9333adc843d677685029614
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 7b772c80b754..2db68af6e384 100644
+index 2db68af6e384..0dd7e26b2c0e 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -624,9 +624,9 @@
+@@ -638,9 +638,9 @@
    };
-   maintenance = mkAzExtension rec {
-     pname = "maintenance";
--    version = "1.5.0";
-+    version = "1.6.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/maintenance-${version}-py3-none-any.whl";
--    sha256 = "4f1336fed4fa2cbea640627676a6cab4399c1b29ae23cb21fe73c9bea0d80a7f";
-+    sha256 = "3ab6a2dac48ba71b28bc8ee05d254daa72b62f84dda953749fa621a80ca39ae5";
-     description = "Microsoft Azure Command-Line Tools MaintenanceManagementClient Extension";
+   managednetworkfabric = mkAzExtension rec {
+     pname = "managednetworkfabric";
+-    version = "4.2.0";
++    version = "6.0.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/managednetworkfabric-${version}-py3-none-any.whl";
+-    sha256 = "f80f528a099862fa8e792f770943a832dbb958b503cc5cc8cb6f58766056d857";
++    sha256 = "340483c69484865bb4e2cadc97aa5f6b258ee894920f4df0dd74ac412a8b2d59";
+     description = "Support for managednetworkfabric commands based on 2023-06-15 API version";
    };
-   managedccfs = mkAzExtension rec {
+   managementpartner = mkAzExtension rec {

@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pick: 2.3.0 -> 2.3.2
-Date: Fri, 26 Apr 2024 16:54:13 +0000
-Message-ID: <307010.patch.cd7d4107d0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <307010@nixpkgs.nixlore.dev>
-References: <307010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apptainer, singularity: refactor defaultPath substitution
+Date: Fri, 26 Apr 2024 16:56:38 +0000
+Message-ID: <306716.c2079753657@nixpkgs.nixlore.dev>
+In-Reply-To: <306716@nixpkgs.nixlore.dev>
+References: <306716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307010/commits/cd7d4107d0fbe0d9e3e73b53facd3b633b4e1bba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306716#issuecomment-2079753657
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thank you.
+> 
+> > although I lack knowledge to properly understand those changes.
+> 
+> It goes quite deep into the implementation detail of Apptainer/Singularity.
+> 
+> IIUC, Apptainer/Singularity relies heavily on third-party commands instead library functions. One can think of it as a shell application (although written in Go) that builds and runs SquashFS images.
+> 
+> Inside the upstream sources, there exist hard-coded `PATH` variables known as `defaultPath` or `DefaultPath`. The values are FHS system-level bin paths. The purpose is to get command executables from places only sysadmins can touch, ensuring that Apptainer/Singularity won't accidentally run malicious third-parly executables placed by unprivileged users (as root or with the SUID-bit-set runner).
+> 
+> For obvious reasons, we need to patch those `defaultPath`s, or Apptainer/Singularity won't work as expected.
+> 
+> Apptainer:
+> 
+>     * defaultPath: https://github.com/search?q=repo%3Aapptainer%2Fapptainer%20defaultPath&type=code
+> 
+>     * findBin: https://github.com/apptainer/apptainer/blob/a5eb75435672593edb3a4691fd310b99796453c4/internal/pkg/util/bin/bin.go#L20
+> 
+> 
+> SingularityCE:
+> 
+>     * https://github.com/search?q=repo%3Asylabs%2Fsingularity%20defaultPath&type=code
+> 
+>     * https://github.com/sylabs/singularity/blob/e0050f087c6e0cfc984ba67b8aa6fafbfa3e53a6/internal/pkg/util/bin/bin.go#L14
 
-diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
-index a91140d804b8..171c639afefc 100644
---- a/pkgs/development/python-modules/pick/default.nix
-+++ b/pkgs/development/python-modules/pick/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pick";
--  version = "2.3.0";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "wong2";
-     repo = "pick";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1CDwnPvu64zHu+MML0KssPxI5CH7ng8lYZXQzmeSOCw=";
-+    hash = "sha256-6bkV9XEum5kbANqv/Xth+taCUl4nmuWskucq4jmV+Lc=";
-   };
- 
-   build-system = [ poetry-core ];
+Thanks for this detailed explanation !

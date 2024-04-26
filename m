@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "x-zvf" <x-zvf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqb: fix darwin build
-Date: Fri, 26 Apr 2024 08:22:11 +0000
-Message-ID: <306880.c2078887097@nixpkgs.nixlore.dev>
-In-Reply-To: <306880@nixpkgs.nixlore.dev>
-References: <306880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] adns: Remove defunct ftp server from source list
+Date: Fri, 26 Apr 2024 08:26:51 +0000
+Message-ID: <306737.closed.1714120011@nixpkgs.nixlore.dev>
+In-Reply-To: <306737@nixpkgs.nixlore.dev>
+References: <306737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306880#issuecomment-2078887097
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306737
+X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, would you like to add yourself to maintainers?
+Closed without merging.

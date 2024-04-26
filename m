@@ -1,35 +1,47 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/36] azure-cli-extensions.workloads: 0.1.0a1 -> 1.1.0b1
-Date: Fri, 26 Apr 2024 14:50:38 +0000
-Message-ID: <306999.patch.dca69ae22527@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/36] azure-cli-extensions: add commit helper script
+Date: Fri, 26 Apr 2024 14:50:39 +0000
+Message-ID: <306999.patch.9f4f4494ff9e@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/dca69ae225270fed574697118c5b5fd89e1f5db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/9f4f4494ff9efb7f997edbc482e694d6e69a97b0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just a tiny thing I wrote to to help when updating extensions. WIP.
+
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/admin/azure-cli/extensions-generated.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../admin/azure-cli/commit-update-hunks.sh    | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100755 pkgs/tools/admin/azure-cli/commit-update-hunks.sh
 
-diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 2bb6a8aa21a4..a6b09821283f 100644
---- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
-+++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -1023,9 +1023,9 @@
-   };
-   workloads = mkAzExtension rec {
-     pname = "workloads";
--    version = "0.1.0a1";
-+    version = "1.1.0b1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/workloads-${version}-py3-none-any.whl";
--    sha256 = "0e5ba95c3799d043fc2ba869ce0c5b2eea200357a8b0cbd2b2733bb91d4cc7a8";
-+    sha256 = "262c41b08b831d689802634bb1a0fea0add38c3611f27b2036576d45232a1ff5";
-     description = "Microsoft Azure Command-Line Tools Workloads Extension";
-   };
- }
+diff --git a/pkgs/tools/admin/azure-cli/commit-update-hunks.sh b/pkgs/tools/admin/azure-cli/commit-update-hunks.sh
+new file mode 100755
+index 000000000000..7a9d913e260e
+--- /dev/null
++++ b/pkgs/tools/admin/azure-cli/commit-update-hunks.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env bash
++
++# Just a tiny imperfect helper script to commit generated updates.
++#
++# First, ensure that that `git add -p extensions-generated.nix` only
++# returns a series of clean update hunks, where each hunk updates a
++# single package version. All additions/removals must be committed
++# by hand.
++# The script will then commit the remaining hunks with fitting commit messages.
++
++while true; do
++  echo -e "y\nq" | git add -p extensions-generated.nix || break
++  pname=$(git diff --no-ext-diff --cached | grep "pname =" | cut -d'"' -f2 | head -n1) || break
++  versions=$(git diff --no-ext-diff --cached | grep "version =" | cut -d'"' -f2) || break
++  oldver=$(echo "$versions" | head -n1) || break
++  newver=$(echo "$versions" | tail -n1) || break
++  commitmsg="azure-cli-extensions.${pname}: ${oldver} -> ${newver}"
++  git commit -m "$commitmsg"
++done

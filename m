@@ -1,49 +1,69 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "Yingchi Long" <i@lyc.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] treewide: remove some unnecessary parens
-Date: Fri, 26 Apr 2024 12:02:26 +0000
-Message-ID: <306957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] treewide: remove some unnecessary parens
+Date: Fri, 26 Apr 2024 12:02:27 +0000
+Message-ID: <306957.patch.23d0038aa5dc@nixpkgs.nixlore.dev>
+In-Reply-To: <306957@nixpkgs.nixlore.dev>
+References: <306957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306957/commits/23d0038aa5dcc439f8f6c2c89a59e1a37d5bebfa
 X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Note: this change is automatically performed by AST editing.
 
-## Things done
+Here are ignored diffs:
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+```diff
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index e142ff307fbd..2c122d74c458 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -55,7 +55,7 @@ lib.runTests (
+   testfreebsd = mseteq freebsd [ "i686-freebsd13" "x86_64-freebsd13" ];
+   testgenode = mseteq genode [ "aarch64-genode" "i686-genode" "x86_64-genode" ];
+   testredox = mseteq redox [ "x86_64-redox" ];
+-  testgnu = mseteq gnu (linux /* ++ kfreebsd ++ ... */);
++  testgnu = mseteq gnu linux /* ++ kfreebsd ++ ... */;
+   testillumos = mseteq illumos [ "x86_64-solaris" ];
+   testlinux = mseteq linux [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux" "microblaze-linux" "microblazeel-linux" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" ];
+   testnetbsd = mseteq netbsd [ "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" ];
+```
 
+```diff
+diff --git a/lib/tests/modules/functionTo/submodule-options.nix b/lib/tests/modules/functionTo/submodule-options.nix
+index b884892efd6a..5a13ed2de141 100644
+--- a/lib/tests/modules/functionTo/submodule-options.nix
++++ b/lib/tests/modules/functionTo/submodule-options.nix
+@@ -46,9 +46,9 @@ in
+                 then [ ]
+                 else [ (lib.showOption v.loc) ]
+               )
+-              (
++
+                 (options.fun.type.getSubOptions [ "fun" ])
+-              )
++
+             )
+           );
+       };
+```
 ---
+ lib/customisation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306957
-base-commit: b00f19626a7ef8bfb065c087370a32aba634d9b2
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 0e0d79120296..007b61198b04 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -341,7 +341,7 @@ rec {
+       outputs = drv.outputs or [ "out" ];
+ 
+       commonAttrs = drv // (listToAttrs outputsList) //
+-        ({ all = map (x: x.value) outputsList; }) // passthru;
++        { all = map (x: x.value) outputsList; } // passthru;
+ 
+       outputToAttrListElement = outputName:
+         { name = outputName;

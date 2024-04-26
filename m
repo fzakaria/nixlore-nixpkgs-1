@@ -1,55 +1,91 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rtaudio_6: init at 6.0.1
-Date: Fri, 26 Apr 2024 10:33:12 +0000
-Message-ID: <306946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rtaudio_6: init at 6.0.1
+Date: Fri, 26 Apr 2024 10:33:13 +0000
+Message-ID: <306946.patch.26dab21459ae@nixpkgs.nixlore.dev>
+In-Reply-To: <306946@nixpkgs.nixlore.dev>
+References: <306946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306946/commits/26dab21459aebe8350733f609df21146935494d6
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #274031
-
-Due to RtAudio 6 being an API-breaking update, some reverse dependencies' upstreams being quite slow to adapt to it, and others' updates being blocked by the `rtaudio` version getting held back, introduce a separate `rtaudio_6` for reverse dependencies to opt into. As an example, also switch `bambootracker{,-qt6}` from its vendored RtAudio 6 to the new `rtaudio_6` to check that it works.
-
-I'm not sure if making v6 the default should be included in 24.05, so I haven't made any treewide adjustments here.
-
-Pinging some involved ppl from #245075: @PowerUser64 @lilyinstarlight @luzpaz @eclairevoyant
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rt/rtaudio_6/package.nix | 49 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  5 +++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/rt/rtaudio_6/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306946
-base-commit: c896b82b730d460cb95e4612fe119b1523360f9d
+diff --git a/pkgs/by-name/rt/rtaudio_6/package.nix b/pkgs/by-name/rt/rtaudio_6/package.nix
+new file mode 100644
+index 000000000000..9f8b03f3c002
+--- /dev/null
++++ b/pkgs/by-name/rt/rtaudio_6/package.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, lib
++, config
++, fetchFromGitHub
++, cmake
++, pkg-config
++, alsaSupport ? stdenv.hostPlatform.isLinux
++, alsa-lib
++, pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux
++, libpulseaudio
++, jackSupport ? true
++, jack
++, coreaudioSupport ? stdenv.hostPlatform.isDarwin
++, CoreAudio
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rtaudio";
++  version = "6.0.1";
++
++  src = fetchFromGitHub {
++    owner = "thestk";
++    repo = "rtaudio";
++    rev = version;
++    sha256 = "11llxdg62gs6l2zc473s9zfb8jczflyq1dd0k0wfcmvyg5p33jq1";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = lib.optional alsaSupport alsa-lib
++    ++ lib.optional pulseaudioSupport libpulseaudio
++    ++ lib.optional jackSupport jack
++    ++ lib.optional coreaudioSupport CoreAudio;
++
++  cmakeFlags = [
++    "-DRTAUDIO_API_ALSA=${if alsaSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_PULSE=${if pulseaudioSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_JACK=${if jackSupport then "ON" else "OFF"}"
++    "-DRTAUDIO_API_CORE=${if coreaudioSupport then "ON" else "OFF"}"
++  ];
++
++  meta = with lib; {
++    description = "A set of C++ classes that provide a cross platform API for realtime audio input/output";
++    homepage = "https://www.music.mcgill.ca/~gary/rtaudio/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ magnetophon ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2c5051bdf790..51016d6e6836 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12289,6 +12289,11 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreAudio;
+   };
+ 
++  rtaudio_6 = callPackage ../by-name/rt/rtaudio_6/package.nix {
++    jack = libjack2;
++    inherit (darwin.apple_sdk.frameworks) CoreAudio;
++  };
++
+   rtmidi = callPackage ../development/libraries/audio/rtmidi {
+     jack = libjack2;
+     inherit (darwin.apple_sdk.frameworks) CoreMIDI CoreAudio CoreServices;

@@ -1,23 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anydesk: 6.3.1 -> 6.3.2
-Date: Fri, 26 Apr 2024 15:47:18 +0000
-Message-ID: <306850.r2025362675@nixpkgs.nixlore.dev>
-In-Reply-To: <306850@nixpkgs.nixlore.dev>
-References: <306850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracker: 3.7.1 -> 3.7.2
+Date: Fri, 26 Apr 2024 15:50:43 +0000
+Message-ID: <306855.c2079655830@nixpkgs.nixlore.dev>
+In-Reply-To: <306855@nixpkgs.nixlore.dev>
+References: <306855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306850#pullrequestreview-2025362675
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306855#issuecomment-2079655830
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 306850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- anydesk
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+(note to self, tag this for 24.05 backports once that label is up)

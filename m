@@ -1,44 +1,38 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pinocchio: patch for example-robot-data models
-Date: Fri, 26 Apr 2024 09:58:55 +0000
-Message-ID: <306943.patch.396d7e2e1921@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pinocchio: remove "with lib;"
+Date: Fri, 26 Apr 2024 09:58:56 +0000
+Message-ID: <306943.patch.fa334d6946ed@nixpkgs.nixlore.dev>
 In-Reply-To: <306943@nixpkgs.nixlore.dev>
 References: <306943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306943/commits/396d7e2e1921c3bb1a28dbf708d27395241c3396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306943/commits/fa334d6946edaa5487d4d2bc34f2901461ca9ea5
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pinocchio/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/libraries/pinocchio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-index 6f59dc9c69a3..bbdc73edc157 100644
+index bbdc73edc157..86f0c891b2a9 100644
 --- a/pkgs/development/libraries/pinocchio/default.nix
 +++ b/pkgs/development/libraries/pinocchio/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , boost
- , eigen
-+, example-robot-data
- , collisionSupport ? !stdenv.isDarwin
- , jrl-cmakemodules
- , hpp-fcl
-@@ -23,6 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Ks5dvKi5iutjM+iovDOYGx3vsr45JWRqGOXV8+Ko4gg=";
+@@ -67,11 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "pinocchio"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A fast and flexible implementation of Rigid Body Dynamics algorithms and their analytical derivatives";
+     homepage = "https://github.com/stack-of-tasks/pinocchio";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ nim65s wegank ];
+-    platforms = platforms.unix;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ nim65s wegank ];
++    platforms = lib.platforms.unix;
    };
- 
-+  # example-robot-data models are used in checks.
-+  # Upstream provide them as git submodule, but we can use our own version instead.
-+  postPatch = ''
-+    rmdir models/example-robot-data
-+    ln -s ${example-robot-data.src} models/example-robot-data
-+  '';
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+ })

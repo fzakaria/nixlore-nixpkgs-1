@@ -1,52 +1,89 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] added temp-throttle package
-Date: Fri, 26 Apr 2024 21:48:49 +0000
-Message-ID: <307074.patch.ca297c16b612@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] added temp-throttle service module
+Date: Fri, 26 Apr 2024 21:48:50 +0000
+Message-ID: <307074.patch.e50bbbb8e1ae@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/ca297c16b612a4124178eeaaab3ab4fb8bd718fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/e50bbbb8e1ae40a450a1bf3925f800cd54e0fb86
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/te/package.nix
+ nixos/modules/hardware/temp-throttle.nix | 64 ++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 nixos/modules/hardware/temp-throttle.nix
 
-diff --git a/pkgs/by-name/te/package.nix b/pkgs/by-name/te/package.nix
+diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
 new file mode 100644
-index 000000000000..9269409e9621
+index 000000000000..674ae755cf0b
 --- /dev/null
-+++ b/pkgs/by-name/te/package.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv,  pkgs ? import <nixpkgs> {} }:
++++ b/nixos/modules/hardware/temp-throttle.nix
+@@ -0,0 +1,64 @@
++{ config, lib, pkgs, ... }:
 +
-+pkgs.stdenv.mkDerivation {
-+  pname = "temp-throttle";
-+  version = "3.01";
-+  src = pkgs.fetchFromGitHub {
-+    owner = "Sepero";
-+    repo = "temp-throttle";
-+    rev = "fd4a429a3cba0eb980f91c81e9ef5bd70f4d94c2";
-+    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
++let
++  cfg = config.services.temp-throttle;
++  configFile = with builtins;
++    "MAX_TEMP=" + toString cfg.max_temp + "\n" +
++    (if cfg.interval  != null then "INTERVAL="  + toString cfg.interval + "\n" else "") +
++    (if cfg.temp_file != null then "TEMP_FILE=" + cfg.interval          + "\n" else "") +
++    (if cfg.core      != null then "CORE="      + toString cfg.core     + "\n" else "") +
++    (if cfg.log_file  != null then "LOG_FILE="  + cfg.interval          + "\n" else "")
++  ;
++in
++{
++  options = with lib; with lib.types; {
++    services.temp-throttle = {
++      enable = mkEnableOption "Whether to enable temp-throttle service";
++      package = mkOption {
++        type = package;
++        default = pkgs.temp-throttle;
++        defaultText = literalExpression "pkgs.temp-throttle";
++      };
++      max_temp = mkOption {
++        type = int;
++        default = 80;
++        description = "Maximum desired temperature in Celcius";
++      };
++      interval = mkOption {
++        type = nullOr int;
++        default = 3;
++        description = "Seconds between checking temperature. Default 3";
++      };
++      temp_file = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Force read CPU temperature from given file. Default auto detection";
++        example = "/sys/class/hwmon/hwmon1/device/temp1_input";
++      };
++      core = mkOption {
++        type = nullOr int;
++        default = null;
++        description = "Force read frequency from given CPU Core. May be needed for big.little endian. Default 0";
++      };
++      log_file = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Log output to given file. Default stdout";
++      };
++    };
 +  };
-+  meta = with lib; {
-+    homepage = "https://github.com/Sepero/temp-throttle";
-+    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
-+    mainProgram = "temp-throttle";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ Sepero ];
++  config = lib.mkIf cfg.enable {
++    systemd.services.temp-throttle = {
++      description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
++      wantedBy = [ "basic.target" ];
++      path = [
++        pkgs.bash
++      ];
++      serviceConfig = with builtins; {
++        ExecStart = "${cfg.package}/bin/temp-throttle -c " + 
++          toFile "temp-throttle.conf" configFile;
++        Type = "simple";
++      };
++    };
 +  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin $out/etc
-+    cp usr/sbin/temp-throttle $out/bin/
-+    cp etc/temp-throttle.conf $out/etc/temp-throttle.conf.example
-+  '';
 +}
-+

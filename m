@@ -1,52 +1,52 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] openvswitch*: fix tests on python 3.13
-Date: Fri, 26 Apr 2024 21:48:48 +0000
-Message-ID: <307074.patch.6ae0c7ddc4d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] added temp-throttle package
+Date: Fri, 26 Apr 2024 21:48:49 +0000
+Message-ID: <307074.patch.ca297c16b612@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/6ae0c7ddc4d75d935745f03579b22c33576f5225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/ca297c16b612a4124178eeaaab3ab4fb8bd718fa
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvswitch/generic.nix              |  3 +++
- .../op/openvswitch/patches/fix-python313.patch       | 12 ++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/by-name/op/openvswitch/patches/fix-python313.patch
+ pkgs/by-name/te/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/te/package.nix
 
-diff --git a/pkgs/by-name/op/openvswitch/generic.nix b/pkgs/by-name/op/openvswitch/generic.nix
-index 9bd7c2e58c7b..dadccc1c3947 100644
---- a/pkgs/by-name/op/openvswitch/generic.nix
-+++ b/pkgs/by-name/op/openvswitch/generic.nix
-@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
-   patches = [
-     # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
-     ./patches/disable-bash-arg-completion-test.patch
-+
-+    # https://github.com/openvswitch/ovs/commit/9185793e75435d890f18d391eaaeab0ade6f1415
-+    ./patches/fix-python313.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/op/openvswitch/patches/fix-python313.patch b/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
+diff --git a/pkgs/by-name/te/package.nix b/pkgs/by-name/te/package.nix
 new file mode 100644
-index 000000000000..0b68c0560d51
+index 000000000000..9269409e9621
 --- /dev/null
-+++ b/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
-@@ -0,0 +1,12 @@
-+diff --git a/tests/vlog.at b/tests/vlog.at
-+index 785014956e7..efe91479a63 100644
-+--- a/tests/vlog.at
-++++ b/tests/vlog.at
-+@@ -8,6 +8,7 @@ AT_CHECK([$PYTHON3 $srcdir/test-vlog.py --log-file log_file \
-+ 
-+ AT_CHECK([sed -e 's/.*-.*-.*T..:..:..Z |//' \
-+ -e 's/File ".*", line [[0-9]][[0-9]]*,/File <name>, line <number>,/' \
-++-e '/\^\+/d' \
-+ stderr_log], [0], [dnl
-+   0  | module_0 | EMER | emergency
-+   1  | module_0 | ERR | error
++++ b/pkgs/by-name/te/package.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv,  pkgs ? import <nixpkgs> {} }:
++
++pkgs.stdenv.mkDerivation {
++  pname = "temp-throttle";
++  version = "3.01";
++  src = pkgs.fetchFromGitHub {
++    owner = "Sepero";
++    repo = "temp-throttle";
++    rev = "fd4a429a3cba0eb980f91c81e9ef5bd70f4d94c2";
++    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
++  };
++  meta = with lib; {
++    homepage = "https://github.com/Sepero/temp-throttle";
++    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
++    mainProgram = "temp-throttle";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ Sepero ];
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin $out/etc
++    cp usr/sbin/temp-throttle $out/bin/
++    cp etc/temp-throttle.conf $out/etc/temp-throttle.conf.example
++  '';
++}
++

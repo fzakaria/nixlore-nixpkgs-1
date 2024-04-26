@@ -1,30 +1,58 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtaudio: disable nixpkgs-update
-Date: Fri, 26 Apr 2024 06:33:03 +0000
-Message-ID: <306916.patch.86608a8ad9a5@nixpkgs.nixlore.dev>
-In-Reply-To: <306916@nixpkgs.nixlore.dev>
-References: <306916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.1 -> 0.4.2
+Date: Fri, 26 Apr 2024 06:40:34 +0000
+Message-ID: <306898.c2078727847@nixpkgs.nixlore.dev>
+In-Reply-To: <306898@nixpkgs.nixlore.dev>
+References: <306898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306916/commits/86608a8ad9a5616fe6203c6f1878f04761f90453
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306898#issuecomment-2078727847
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/audio/rtaudio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 306898` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/audio/rtaudio/default.nix b/pkgs/development/libraries/audio/rtaudio/default.nix
-index 11305b3735be..8084963f39fb 100644
---- a/pkgs/development/libraries/audio/rtaudio/default.nix
-+++ b/pkgs/development/libraries/audio/rtaudio/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-   pname = "rtaudio";
-   version = "5.2.0";
- 
-+  # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "thestk";
-     repo = "rtaudio";
+  24 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- sasview
+- sasview.dist
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist
+
+  13 packages built:
+
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

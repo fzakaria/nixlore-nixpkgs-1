@@ -1,17 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-allauth: 0.61.1 -> 0.63.0
-Date: Fri, 26 Apr 2024 16:23:06 +0000
-Message-ID: <306556.c2079705756@nixpkgs.nixlore.dev>
-In-Reply-To: <306556@nixpkgs.nixlore.dev>
-References: <306556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-rc.1
+Date: Fri, 26 Apr 2024 16:24:03 +0000
+Message-ID: <306959.rc1581262184@nixpkgs.nixlore.dev>
+In-Reply-To: <306959.rc1581151271@nixpkgs.nixlore.dev>
+References: <306959@nixpkgs.nixlore.dev> <306959.rc1581151271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306556#issuecomment-2079705756
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306959#discussion_r1581262184
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggest opening an upstream PR.
+> diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+> @@ -61,48 +58,46 @@
+> [...]
+>      };
+>    });
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "zrythm";
+> -  version = "1.0.0-beta.4.9.1";
+> +  version = "1.0.0-rc.0";
 
-Incidentally, this is why the long-form pull request template guides you towards doing a `nixpkgs-review` for your PRs, so you can check you're not breaking anything.
+It still doesn't have a tar.gz on https://www.zrythm.org/releases/ so I can't switch to there just yet

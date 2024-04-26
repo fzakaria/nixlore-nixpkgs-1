@@ -1,17 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dxvk broken: missing libmcfgthread-1.dll, stack overflow while initializing
-Date: Thu, 25 Apr 2024 02:49:02 +0000
-Message-ID: <283642.c2076256793@nixpkgs.nixlore.dev>
-In-Reply-To: <283642@nixpkgs.nixlore.dev>
-References: <283642@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_BleachBit_4.4.0_=E2=86=92_BleachBit_4.6.0?=
+Date: Fri, 26 Apr 2024 03:37:20 +0000
+Message-ID: <283810.c2078574419@nixpkgs.nixlore.dev>
+In-Reply-To: <283810@nixpkgs.nixlore.dev>
+References: <283810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283642#issuecomment-2076256793
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283810#issuecomment-2078574419
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/302187 is the PR with the DXVK update and fixes.
+@stnert 
 
-I’m pinging everyone who ❤️’d my previous message for testing: @LovingMelody, @yshui, @ghishadow.
+Hi Fábio, as of today (Apr 25 2024), `bleachbit` is still of version `4.4.0` on `unstable` channel. (It prompts you to update it on launch. And `bleachbit --version` also shows `4.4.0`)

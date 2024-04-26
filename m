@@ -1,87 +1,137 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] invidious: 0.20.1-unstable-2024-04-10 -> 2.20240427
-Date: Fri, 26 Apr 2024 22:56:32 +0000
-Message-ID: <307083.patch.867a336e0cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] invidious: switch update script to use tagged releases
+Date: Fri, 26 Apr 2024 22:56:33 +0000
+Message-ID: <307083.patch.73584c2510d3@nixpkgs.nixlore.dev>
 In-Reply-To: <307083@nixpkgs.nixlore.dev>
 References: <307083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083/commits/867a336e0cbb260607394f457be7e331099b7a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083/commits/73584c2510d3044cc9e7997e75a5bdb1864da3b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iv-org/invidious/releases/tag/v2.20240427
 ---
- pkgs/servers/invidious/default.nix | 23 +++++++++++++----------
- pkgs/servers/invidious/videojs.nix |  2 +-
- 2 files changed, 14 insertions(+), 11 deletions(-)
+ pkgs/servers/invidious/default.nix   |  6 ++----
+ pkgs/servers/invidious/update.sh     | 27 +++++++++------------------
+ pkgs/servers/invidious/versions.json |  5 ++---
+ pkgs/servers/invidious/videojs.nix   |  2 +-
+ 4 files changed, 14 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-index 8cf00ab60a60..cf2de4c5a94d 100644
+index cf2de4c5a94d..b02fccec080c 100644
 --- a/pkgs/servers/invidious/default.nix
 +++ b/pkgs/servers/invidious/default.nix
-@@ -16,14 +16,17 @@ let
+@@ -16,8 +16,7 @@ let
  in
  crystal.buildCrystalPackage rec {
    pname = "invidious";
--  inherit (versions.invidious) version;
-+  version = "2.20240427";
-+  # inherit (versions.invidious) version;
+-  version = "2.20240427";
+-  # inherit (versions.invidious) version;
++  inherit (versions.invidious) version;
  
    src = fetchFromGitea {
      domain = "gitea.invidious.io";
-     owner = "iv-org";
+@@ -25,8 +24,7 @@ crystal.buildCrystalPackage rec {
      repo = pname;
      fetchSubmodules = true;
--    inherit (versions.invidious) rev hash;
-+    rev = "v${version}";
-+    hash = "sha256-YZ+uhn1ESuRTZxAMoxKCpxEaUfeCUqOrSr3LkdbrTkU=";
-+    # inherit (versions.invidious) rev hash;
+     rev = "v${version}";
+-    hash = "sha256-YZ+uhn1ESuRTZxAMoxKCpxEaUfeCUqOrSr3LkdbrTkU=";
+-    # inherit (versions.invidious) rev hash;
++    inherit (versions.invidious) hash;
    };
  
    postPatch =
-@@ -43,23 +46,23 @@ crystal.buildCrystalPackage rec {
-       # Use the version metadata from the derivation instead of using git at
-       # build-time
-       substituteInPlace src/invidious.cr \
--          --replace ${lib.escapeShellArg branchTemplate} '"master"' \
--          --replace ${lib.escapeShellArg commitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"' \
--          --replace ${lib.escapeShellArg versionTemplate} '"${lib.concatStringsSep "." (lib.drop 2 (lib.splitString "-" version))}"' \
--          --replace ${lib.escapeShellArg assetCommitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"'
-+          --replace-fail ${lib.escapeShellArg branchTemplate} '"master"' \
-+          --replace-fail ${lib.escapeShellArg commitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"' \
-+          --replace-fail ${lib.escapeShellArg versionTemplate} '"${lib.concatStringsSep "." (lib.drop 2 (lib.splitString "-" version))}"' \
-+          --replace-fail ${lib.escapeShellArg assetCommitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"'
+diff --git a/pkgs/servers/invidious/update.sh b/pkgs/servers/invidious/update.sh
+index 82c8186bebc4..64911449630c 100755
+--- a/pkgs/servers/invidious/update.sh
++++ b/pkgs/servers/invidious/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl crystal crystal2nix jq git moreutils nix nix-prefetch pkg-config pcre
++#!nix-shell -i bash -p curl crystal crystal2nix jq git moreutils nix nix-prefetch pkg-config pcre gnugrep
+ git_url='https://github.com/iv-org/invidious.git'
+ git_branch='master'
+ git_dir='/var/tmp/invidious.git'
+@@ -26,7 +26,6 @@ json_set() {
+     jq --arg x "$2" "$1 = \$x" < 'versions.json' | sponge 'versions.json'
+ }
  
-       # Patch the assets and locales paths to be absolute
-       substituteInPlace src/invidious.cr \
--          --replace 'public_folder "assets"' 'public_folder "${placeholder "out"}/share/invidious/assets"'
-+          --replace-fail 'public_folder "assets"' 'public_folder "${placeholder "out"}/share/invidious/assets"'
-       substituteInPlace src/invidious/helpers/i18n.cr \
--          --replace 'File.read("locales/' 'File.read("${placeholder "out"}/share/invidious/locales/'
-+          --replace-fail 'File.read("locales/' 'File.read("${placeholder "out"}/share/invidious/locales/'
+-old_rev=$(json_get '.invidious.rev')
+ old_version=$(json_get '.invidious.version')
+ today=$(LANG=C date -u +'%Y-%m-%d')
  
-       # Reference sql initialisation/migration scripts by absolute path
-       substituteInPlace src/invidious/database/base.cr \
--            --replace 'config/sql' '${placeholder "out"}/share/invidious/config/sql'
-+            --replace-fail 'config/sql' '${placeholder "out"}/share/invidious/config/sql'
+@@ -37,38 +36,30 @@ if [ ! -d "$git_dir" ]; then
+ fi
+ git -C "$git_dir" fetch origin --tags "$git_branch"
  
-       substituteInPlace src/invidious/user/captcha.cr \
--          --replace 'Process.run(%(rsvg-convert' 'Process.run(%(${lib.getBin librsvg}/bin/rsvg-convert'
-+          --replace-fail 'Process.run(%(rsvg-convert' 'Process.run(%(${lib.getBin librsvg}/bin/rsvg-convert'
-     '';
+-# use latest commit before today, we should not call the version *today*
+-# because there might still be commits coming
+-# use the day of the latest commit we picked as version
+-new_rev=$(git -C "$git_dir" log -n 1 --format='format:%H' --before="${today}T00:00:00Z" "origin/$git_branch")
+-new_tag=$(git -C "$git_dir" describe --tags --abbrev=0 "$new_rev")
+-new_version="$new_tag-unstable-$(TZ=UTC git -C "$git_dir" log -n 1 --date='format-local:%Y-%m-%d' --format='%cd' "$new_rev")"
+-info "latest commit before $today: $new_rev"
++new_tag="$(git -C "$git_dir" ls-remote --tags --sort=committerdate origin | head -n1 | grep -Po '(?<=refs/tags/).*')"
++new_version="${new_tag#v}"
  
-   nativeBuildInputs = [ pkg-config shards ];
+-if [ "$new_rev" = "$old_rev" ]; then
++if [ "$new_version" = "$old_version" ]; then
+     info "$pkg is up-to-date."
+     exit
+ fi
+ 
+ json_set '.invidious.version' "$new_version"
+-json_set '.invidious.rev' "$new_rev"
+ new_hash=$(nix-prefetch -I 'nixpkgs=../../..' "$pkg")
+ json_set '.invidious.hash' "$new_hash"
+-commit_msg="$pkg: $old_version -> $new_version"
+ 
+ # fetch video.js dependencies
+ info "Running scripts/fetch-player-dependencies.cr..."
+-git -C "$git_dir" reset --hard "$new_rev"
++git -C "$git_dir" reset --hard "$new_tag"
+ (cd "$git_dir" && crystal run scripts/fetch-player-dependencies.cr -- --minified)
+ rm -f "$git_dir/assets/videojs/.gitignore"
+ videojs_new_hash=$(nix-hash --type sha256 --sri "$git_dir/assets/videojs")
+ json_set '.videojs.hash' "$videojs_new_hash"
+ 
+-if git -C "$git_dir" diff-tree --quiet "${old_rev}..${new_rev}" -- 'shard.lock'; then
+-    info "shard.lock did not change since $old_rev."
++if git -C "$git_dir" diff-tree --quiet "v${old_version}..${new_tag}" -- 'shard.lock'; then
++    info "shard.lock did not change since v$old_version."
+ else
+     info "Updating shards.nix..."
+-    crystal2nix -- "$git_dir/shard.lock"  # argv's index seems broken
++    (cd "$git_dir" && crystal2nix)
++    mv "$git_dir/shards.nix" .
+ fi
+-
+-git commit --verbose --message "$commit_msg" -- versions.json shards.nix
+diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
+index 16b0b50a8f6e..f6931c5fcd8d 100644
+--- a/pkgs/servers/invidious/versions.json
++++ b/pkgs/servers/invidious/versions.json
+@@ -1,8 +1,7 @@
+ {
+   "invidious": {
+-    "rev": "b673695aa2704b880562399ac78659ad23b7940d",
+-    "hash": "sha256-2vYCQNAf+o1Z2HFMk4sIlKNBFAsiLZe0Iw34oThC2Vs=",
+-    "version": "0.20.1-unstable-2024-04-10"
++    "hash": "sha256-YZ+uhn1ESuRTZxAMoxKCpxEaUfeCUqOrSr3LkdbrTkU=",
++    "version": "2.20240427"
+   },
+   "videojs": {
+     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
 diff --git a/pkgs/servers/invidious/videojs.nix b/pkgs/servers/invidious/videojs.nix
-index 35ad0b1f0655..5b89e5bd3279 100644
+index 5b89e5bd3279..35ad0b1f0655 100644
 --- a/pkgs/servers/invidious/videojs.nix
 +++ b/pkgs/servers/invidious/videojs.nix
 @@ -14,5 +14,5 @@ stdenvNoCC.mkDerivation {
  
    outputHashAlgo = "sha256";
    outputHashMode = "recursive";
--  outputHash = versions.videojs.hash;
-+  outputHash = "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4=";
+-  outputHash = "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4=";
++  outputHash = versions.videojs.hash;
  }

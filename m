@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] k8sgpt: 0.3.29 -> 0.3.30
-Date: Fri, 26 Apr 2024 13:17:44 +0000
-Message-ID: <306976.patch.da236768f764@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] k8sgpt: removed nested with from meta
+Date: Fri, 26 Apr 2024 13:17:45 +0000
+Message-ID: <306976.patch.783bf65602cf@nixpkgs.nixlore.dev>
 In-Reply-To: <306976@nixpkgs.nixlore.dev>
 References: <306976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306976/commits/da236768f76459ff6133474d980782850be01db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306976/commits/783bf65602cf58988053d0a40137c9ff75db00bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k8sgpt/default.nix b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-index 5f358587c4a4..7f6d6a0343ed 100644
+index 7f6d6a0343ed..46fe219868ef 100644
 --- a/pkgs/applications/networking/cluster/k8sgpt/default.nix
 +++ b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-@@ -2,16 +2,16 @@
+@@ -22,12 +22,12 @@ buildGoModule rec {
+     "-X main.date=1970-01-01-00:00:01"
+   ];
  
- buildGoModule rec {
-   pname = "k8sgpt";
--  version = "0.3.29";
-+  version = "0.3.30";
- 
-   src = fetchFromGitHub {
-     owner = "k8sgpt-ai";
-     repo = "k8sgpt";
-     rev = "v${version}";
--    hash = "sha256-SYMgImnNqkP0A8EzR2btpVPb37G4Oxyb+Am//lXxTxU=";
-+    hash = "sha256-iseyvGo9fitt8bAlbU3wF7bBLz66fijb8h35aank+0k=";
+-  meta = with lib; {
++  meta = {
+     description = "Giving Kubernetes Superpowers to everyone";
+     mainProgram = "k8sgpt";
+     homepage = "https://k8sgpt.ai";
+     changelog = "https://github.com/k8sgpt-ai/k8sgpt/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ developer-guy kranurag7 ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ developer-guy kranurag7 ];
    };
- 
--  vendorHash = "sha256-NOXySV9sQl4Q1eDbcGMk0msMSosjyxYyJfhu7hd/4gw=";
-+  vendorHash = "sha256-YpCn7hZkMj3/dIC/ZMslTjXcumCH3LH/A7pjfJ0pUd4=";
- 
-   CGO_ENABLED = 0;
- 
+ }

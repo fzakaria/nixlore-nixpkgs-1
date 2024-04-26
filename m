@@ -1,17 +1,15 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove some unnecessary parens
-Date: Fri, 26 Apr 2024 12:07:36 +0000
-Message-ID: <306957.c2079259921@nixpkgs.nixlore.dev>
-In-Reply-To: <306957@nixpkgs.nixlore.dev>
-References: <306957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix mingw support
+Date: Fri, 26 Apr 2024 12:08:44 +0000
+Message-ID: <306866.merged.1714133324@nixpkgs.nixlore.dev>
+In-Reply-To: <306866@nixpkgs.nixlore.dev>
+References: <306866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306957#issuecomment-2079259921
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306866
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some nits, the rest looks OK
-
-This just automatically do "removing" the parens. Should the formatting stuff covered by nixfmt? (In your comments)
+Merged into master as 6d5a3ac5bbe3aea3d55f08aa0edc900ab3aba9db.

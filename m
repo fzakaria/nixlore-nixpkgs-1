@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups: 2.4.7 -> 2.4.8
-Date: Fri, 26 Apr 2024 12:34:25 +0000
-Message-ID: <306964.patch.36b16a08fe7e@nixpkgs.nixlore.dev>
-In-Reply-To: <306964@nixpkgs.nixlore.dev>
-References: <306964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: allow passing parameters to auth endpoint
+Date: Fri, 26 Apr 2024 12:37:52 +0000
+Message-ID: <306938.rc1580968938@nixpkgs.nixlore.dev>
+In-Reply-To: <306938.rc1580874931@nixpkgs.nixlore.dev>
+References: <306938@nixpkgs.nixlore.dev> <306938.rc1580874931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306964/commits/36b16a08fe7e63698e121dce2adf6ff5d1c0a4e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306938#discussion_r1580968938
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+> @@ -25,10 +25,41 @@ in
+> [...]
+>      virtualHosts = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> +      type = let
+> +        vhostSubmodule = types.submodule {
+> +          options = {
+> +            allowed_groups = mkOption {
+> +              type = types.nullOr (types.listOf types.str);
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index c8df29776db9..8fae49e38ff5 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cups";
--  version = "2.4.7";
-+  version = "2.4.8";
- 
-   src = fetchurl {
-     url = "https://github.com/OpenPrinting/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
--    sha256 = "sha256-3VQijdkDUmQozn43lhr67SMK0xB4gUHadc66oINiz2w=";
-+    sha256 = "sha256-dcMmtLpzl178yaJQeMSwTNtO4zPKqtDQgj29UixkeaA=";
-   };
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+I'm actually not too sure, maybe we can urlencode this? I'll test

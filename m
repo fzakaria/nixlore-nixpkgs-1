@@ -1,31 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonraker: add missing ldap3 dependency
-Date: Fri, 26 Apr 2024 14:27:57 +0000
-Message-ID: <306991.patch.a8129249a956@nixpkgs.nixlore.dev>
-In-Reply-To: <306991@nixpkgs.nixlore.dev>
-References: <306991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kyverno: 1.11.4 -> 1.12.0
+Date: Fri, 26 Apr 2024 14:29:10 +0000
+Message-ID: <306977.c2079508449@nixpkgs.nixlore.dev>
+In-Reply-To: <306977@nixpkgs.nixlore.dev>
+References: <306977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306991/commits/a8129249a956d973f18fe0d9793a2a0c191d0d78
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306977#issuecomment-2079508449
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for, well, LDAP
----
- pkgs/servers/moonraker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 306977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/moonraker/default.nix b/pkgs/servers/moonraker/default.nix
-index 6a524d371313..d4cc61af2802 100644
---- a/pkgs/servers/moonraker/default.nix
-+++ b/pkgs/servers/moonraker/default.nix
-@@ -19,6 +19,7 @@ let
-       dbus-next
-       apprise
-       python-periphery
-+      ldap3
-     ]
-   );
- in stdenvNoCC.mkDerivation rec {
+  1 package built:
+
+- kyverno

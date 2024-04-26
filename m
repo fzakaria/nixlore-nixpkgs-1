@@ -1,30 +1,49 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libaccounts-glib: update homepage
-Date: Fri, 26 Apr 2024 06:07:43 +0000
-Message-ID: <306914.patch.ddc85353e2a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libaccounts-glib: 1.26 -> 1.27
+Date: Fri, 26 Apr 2024 06:07:44 +0000
+Message-ID: <306914.patch.39cd4980613c@nixpkgs.nixlore.dev>
 In-Reply-To: <306914@nixpkgs.nixlore.dev>
 References: <306914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306914/commits/ddc85353e2a7496eda583bfed73cb37d94b8185a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306914/commits/39cd4980613c26fbb27caed7be5a64048d82dc75
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libaccounts-glib/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libaccounts-glib/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/libaccounts-glib/default.nix b/pkgs/development/libraries/libaccounts-glib/default.nix
-index c540f4bc26ec..f6da42f1e14b 100644
+index f6da42f1e14b..cb04e6d0bec0 100644
 --- a/pkgs/development/libraries/libaccounts-glib/default.nix
 +++ b/pkgs/development/libraries/libaccounts-glib/default.nix
-@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
+@@ -3,15 +3,15 @@
  
-   meta = with lib; {
-     description = "Library for managing accounts which can be used from GLib applications";
-+    homepage = "https://gitlab.com/accounts-sso/libaccounts-glib";
-     platforms = platforms.linux;
-     license = licenses.lgpl21;
+ stdenv.mkDerivation rec {
+   pname = "libaccounts-glib";
+-  version = "1.26";
++  version = "1.27";
+ 
+   outputs = [ "out" "dev" "devdoc" "py" ];
+ 
+   src = fetchFromGitLab {
+     owner = "accounts-sso";
+     repo = "libaccounts-glib";
+-    rev = version;
+-    sha256 = "sha256-KVKylt+XjLfidsS2KzT7oFXP6rTR528lYAUP8dffu7k=";
++    rev = "VERSION_${version}";
++    sha256 = "sha256-mLhcwp8rhCGSB1K6rTWT0tuiINzgwULwXINfCbgPKEg=";
    };
+ 
+   nativeBuildInputs = [
+@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
+   LC_ALL = "en_US.UTF-8";
+ 
+   mesonFlags = [
++    "-Dinstall-py-overrides=true"
+     "-Dpy-overrides-dir=${placeholder "py"}/${python3.sitePackages}/gi/overrides"
+   ];
+ 

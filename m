@@ -1,33 +1,52 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] openvswitch*: add adamcstephens as maintainer
-Date: Fri, 26 Apr 2024 21:48:47 +0000
-Message-ID: <307074.patch.2a59bb3bed21@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] openvswitch*: fix tests on python 3.13
+Date: Fri, 26 Apr 2024 21:48:48 +0000
+Message-ID: <307074.patch.6ae0c7ddc4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/2a59bb3bed218d12da6cbc13b6c9fe93a6a9ef86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/6ae0c7ddc4d75d935745f03579b22c33576f5225
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvswitch/generic.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/op/openvswitch/generic.nix              |  3 +++
+ .../op/openvswitch/patches/fix-python313.patch       | 12 ++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/by-name/op/openvswitch/patches/fix-python313.patch
 
 diff --git a/pkgs/by-name/op/openvswitch/generic.nix b/pkgs/by-name/op/openvswitch/generic.nix
-index 397e0f0bcbc2..9bd7c2e58c7b 100644
+index 9bd7c2e58c7b..dadccc1c3947 100644
 --- a/pkgs/by-name/op/openvswitch/generic.nix
 +++ b/pkgs/by-name/op/openvswitch/generic.nix
-@@ -131,8 +131,9 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.openvswitch.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [
--      netixx
-+      adamcstephens
-       kmcopper
-+      netixx
-     ];
-     platforms = platforms.linux;
-   };
+@@ -48,6 +48,9 @@ stdenv.mkDerivation rec {
+   patches = [
+     # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
+     ./patches/disable-bash-arg-completion-test.patch
++
++    # https://github.com/openvswitch/ovs/commit/9185793e75435d890f18d391eaaeab0ade6f1415
++    ./patches/fix-python313.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/op/openvswitch/patches/fix-python313.patch b/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
+new file mode 100644
+index 000000000000..0b68c0560d51
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/patches/fix-python313.patch
+@@ -0,0 +1,12 @@
++diff --git a/tests/vlog.at b/tests/vlog.at
++index 785014956e7..efe91479a63 100644
++--- a/tests/vlog.at
+++++ b/tests/vlog.at
++@@ -8,6 +8,7 @@ AT_CHECK([$PYTHON3 $srcdir/test-vlog.py --log-file log_file \
++ 
++ AT_CHECK([sed -e 's/.*-.*-.*T..:..:..Z |//' \
++ -e 's/File ".*", line [[0-9]][[0-9]]*,/File <name>, line <number>,/' \
+++-e '/\^\+/d' \
++ stderr_log], [0], [dnl
++   0  | module_0 | EMER | emergency
++   1  | module_0 | ERR | error

@@ -1,15 +1,25 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pinocchio: 2.7.0 -> 2.7.1
-Date: Fri, 26 Apr 2024 14:37:08 +0000
-Message-ID: <306994.closed.1714142228@nixpkgs.nixlore.dev>
-In-Reply-To: <306994@nixpkgs.nixlore.dev>
-References: <306994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-vanity-hash: fix build and execution
+Date: Fri, 26 Apr 2024 14:37:58 +0000
+Message-ID: <306993.rc1581131393@nixpkgs.nixlore.dev>
+In-Reply-To: <306993.rc1581128396@nixpkgs.nixlore.dev>
+References: <306993@nixpkgs.nixlore.dev> <306993.rc1581128396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306994
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306993#discussion_r1581131393
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/version-management/git-vanity-hash/default.nix b/pkgs/applications/version-management/git-vanity-hash/default.nix
+> @@ -24,5 +24,10 @@ rustPlatform.buildRustPackage rec {
+>      license = [ licenses.mit ];
+>      maintainers = [ maintainers.kaction ];
+>      mainProgram = "git-vanity-hash";
+> +    # Broken due to ancient dependency rusc-serialize
+> +    # https://hydra.nixos.org/build/256865980/nixlog/2
+> +    # Potential fix submitted upstream
+> +    # https://github.com/prasmussen/git-vanity-hash/pull/2
+
+I'll give it a try!

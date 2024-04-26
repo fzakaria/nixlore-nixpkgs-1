@@ -1,41 +1,20 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.gnome-panel:_3.50.0_=E2=86=92_3.52.0?=
-Date: Fri, 26 Apr 2024 20:05:47 +0000
-Message-ID: <307048.patch.70b9788e8d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <307048@nixpkgs.nixlore.dev>
-References: <307048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] uptime-kuma: 1.23.11 -> 1.23.12
+Date: Fri, 26 Apr 2024 20:10:49 +0000
+Message-ID: <307049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307048/commits/70b9788e8d8d1b3976a6e84d40af5b34fba715a2
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-panel/-/compare/3.50.0...3.52.0
+Bot-based backport to `release-23.11`, triggered by a label in #305211.
 
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/desktops/gnome/misc/gnome-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-index 4d988de173a2..352383d8578e 100644
---- a/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-panel";
--  version = "3.50.0";
-+  version = "3.52.0";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-Al7IidBCYtQclb7oW+ZCG6OmBQ4mm5zpn2ksrUmi6xM=";
-+    hash = "sha256-nim6iHPN5A1AwpNKRk+PQ7ousbUisZFEfKon3XhTxdQ=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/307049
+base-commit: 08a4a4bda84f96107c8b6684fa5e81d0fa1e0fd0

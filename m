@@ -1,53 +1,59 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "cameronfyfe" <cameron.j.fyfe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dumbpipe: init at 0.6.0
-Date: Fri, 26 Apr 2024 00:52:50 +0000
-Message-ID: <306884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dumbpipe: init at 0.6.0
+Date: Fri, 26 Apr 2024 00:52:51 +0000
+Message-ID: <306884.patch.91b64c0ec267@nixpkgs.nixlore.dev>
+In-Reply-To: <306884@nixpkgs.nixlore.dev>
+References: <306884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306884/commits/91b64c0ec2677014b9d5c75f973034e6f08c8931
 X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`dumbpipe` is p2p general purpose unix pipe.
-
-https://www.dumbpipe.dev/
-
-tested streaming data from x86-linux machine to aarch64-darwin machine, both using nix artifacts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/dumbpipe/package.nix | 34 ++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/du/dumbpipe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306884
-base-commit: 4c86138ce486d601d956a165e2f7a0fc029a03c1
+diff --git a/pkgs/by-name/du/dumbpipe/package.nix b/pkgs/by-name/du/dumbpipe/package.nix
+new file mode 100644
+index 000000000000..240a5e5830e0
+--- /dev/null
++++ b/pkgs/by-name/du/dumbpipe/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "dumbpipe";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "n0-computer";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-lPAqDZCyA+j0kiPrQDp+zjOg6l9PN02aUSy/5q2EVbI=";
++  };
++
++  cargoHash = "sha256-vAXBBtJ/tGKTaN+IumRBr8pALbjhzgPGxHUfq6CNvpo=";
++
++  buildInputs = lib.optionals stdenv.isDarwin (
++    with darwin.apple_sdk.frameworks; [
++      SystemConfiguration
++    ]
++  );
++
++  meta = with lib; {
++    description = "Connect A to B - Send Data";
++    homepage = "https://www.dumbpipe.dev/";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ cameronfyfe ];
++    mainProgram = "dumbpipe";
++  };
++}

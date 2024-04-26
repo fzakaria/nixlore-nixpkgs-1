@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnu-efi: 3.0.15 -> 3.0.18
-Date: Fri, 26 Apr 2024 21:18:16 +0000
-Message-ID: <307063.patch.ee2e6c819b01@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_fwupd-efi:_1.5_=E2=86=92_1.6?=
+Date: Fri, 26 Apr 2024 21:18:17 +0000
+Message-ID: <307063.patch.2670bb5e7cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <307063@nixpkgs.nixlore.dev>
 References: <307063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307063/commits/ee2e6c819b01a5b3fb17f74c7017d79a4f6cef37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307063/commits/2670bb5e7cbfa9dc62ab3ad374bb80bb7a1c8d53
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fwupd/fwupd-efi/releases/tag/1.6
 ---
- pkgs/development/libraries/gnu-efi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/firmware/fwupd-efi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index e9746271ea27..3f832ad5d577 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix b/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
+index acbc0d556224..7388a69013d1 100644
+--- a/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupd-efi/default.nix
+@@ -13,11 +13,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnu-efi";
--  version = "3.0.15";
-+  version = "3.0.18";
+   pname = "fwupd-efi";
+-  version = "1.5";
++  version = "1.6";
  
    src = fetchurl {
-     url = "mirror://sourceforge/gnu-efi/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-kxole5xcG6Zf9Rnxg3PEOKJoJfLbeGaxY+ltGxaPIOo=";
-+    hash = "sha256-fyEslu5mVH7u+1MSZ7ZB5Uc9fYUp8L2Mze/TPPdBP1w=";
+-    url = "https://people.freedesktop.org/~hughsient/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-RdKneTGzYkFt7CY22r9O/w0doQvBzMoayYDoMv7buhI=";
++    url = "https://github.com/fwupd/fwupd-efi/releases/download/${version}/fwupd-efi-${version}.tar.xz";
++    hash = "sha256-r9CAWirQgafK/y71vABM46AUe1OAFejsqWY0FxaxJg4=";
    };
  
-   buildInputs = [ pciutils ];
+   nativeBuildInputs = [

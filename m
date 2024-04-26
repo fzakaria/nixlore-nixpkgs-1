@@ -1,17 +1,21 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove some unnecessary parens
-Date: Fri, 26 Apr 2024 12:14:45 +0000
-Message-ID: <306957.c2079270494@nixpkgs.nixlore.dev>
-In-Reply-To: <306957@nixpkgs.nixlore.dev>
-References: <306957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hotspot: 1.4.1 -> 1.5.0
+Date: Fri, 26 Apr 2024 12:15:14 +0000
+Message-ID: <306956.rc1580944043@nixpkgs.nixlore.dev>
+In-Reply-To: <306956.rc1580939508@nixpkgs.nixlore.dev>
+References: <306956@nixpkgs.nixlore.dev> <306956.rc1580939508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306957#issuecomment-2079270494
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306956#discussion_r1580944043
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also do you think this is necessary?  @K900
+> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
+> @@ -64,6 +70,7 @@ mkDerivation rec {
+>  
+>    qtWrapperArgs = [
+>      "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ rustc-demangle ]}"
 
-Or just "we don't mind"
+It does dlopen rustc_demangle. We could probably replace it with a patchelf call.

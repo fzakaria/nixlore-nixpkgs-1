@@ -1,540 +1,463 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/29] lxc: 5.0.3 -> 6.0.0, pin to lts, move/format
-Date: Fri, 26 Apr 2024 21:48:43 +0000
-Message-ID: <307074.patch.b01e1ec63e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/29] openvswitch*: move to by-name
+Date: Fri, 26 Apr 2024 21:48:44 +0000
+Message-ID: <307074.patch.94e667d5f658@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/b01e1ec63e5202b04fff64c6699d1ef2072e6562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/94e667d5f6587b131b33bfc2431025c4911ed05a
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxc/4428.diff                 |  78 +++++++++
- pkgs/by-name/lx/lxc/docbook-hack.patch        |  21 +++
- pkgs/by-name/lx/lxc/package.nix               |  97 +++++++++++
- .../linux/lxc/add-meson-options.patch         | 153 ------------------
- pkgs/os-specific/linux/lxc/default.nix        |  91 -----------
- pkgs/os-specific/linux/lxc/docbook-hack.patch |  21 ---
- pkgs/top-level/all-packages.nix               |   2 -
- 7 files changed, 196 insertions(+), 267 deletions(-)
- create mode 100644 pkgs/by-name/lx/lxc/4428.diff
- create mode 100644 pkgs/by-name/lx/lxc/docbook-hack.patch
- create mode 100644 pkgs/by-name/lx/lxc/package.nix
- delete mode 100644 pkgs/os-specific/linux/lxc/add-meson-options.patch
- delete mode 100644 pkgs/os-specific/linux/lxc/default.nix
- delete mode 100644 pkgs/os-specific/linux/lxc/docbook-hack.patch
+ pkgs/by-name/op/openvswitch/generic.nix       | 135 ++++++++++++++++++
+ pkgs/by-name/op/openvswitch/lts.nix           |   5 +
+ pkgs/by-name/op/openvswitch/package.nix       |   4 +
+ .../disable-bash-arg-completion-test.patch    |  12 ++
+ pkgs/by-name/op/openvswitch/update.nu         |  19 +++
+ .../os-specific/linux/openvswitch/default.nix |   4 -
+ .../os-specific/linux/openvswitch/generic.nix | 135 ------------------
+ pkgs/os-specific/linux/openvswitch/lts.nix    |   5 -
+ .../disable-bash-arg-completion-test.patch    |  12 --
+ pkgs/os-specific/linux/openvswitch/update.nu  |  19 ---
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 11 files changed, 176 insertions(+), 178 deletions(-)
+ create mode 100644 pkgs/by-name/op/openvswitch/generic.nix
+ create mode 100644 pkgs/by-name/op/openvswitch/lts.nix
+ create mode 100644 pkgs/by-name/op/openvswitch/package.nix
+ create mode 100644 pkgs/by-name/op/openvswitch/patches/disable-bash-arg-completion-test.patch
+ create mode 100755 pkgs/by-name/op/openvswitch/update.nu
+ delete mode 100644 pkgs/os-specific/linux/openvswitch/default.nix
+ delete mode 100644 pkgs/os-specific/linux/openvswitch/generic.nix
+ delete mode 100644 pkgs/os-specific/linux/openvswitch/lts.nix
+ delete mode 100644 pkgs/os-specific/linux/openvswitch/patches/disable-bash-arg-completion-test.patch
+ delete mode 100755 pkgs/os-specific/linux/openvswitch/update.nu
 
-diff --git a/pkgs/by-name/lx/lxc/4428.diff b/pkgs/by-name/lx/lxc/4428.diff
+diff --git a/pkgs/by-name/op/openvswitch/generic.nix b/pkgs/by-name/op/openvswitch/generic.nix
 new file mode 100644
-index 000000000000..05f0c660c566
+index 000000000000..ce800a7ba992
 --- /dev/null
-+++ b/pkgs/by-name/lx/lxc/4428.diff
-@@ -0,0 +1,78 @@
-+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-+index 92d6f01c3d..d2b67d8d6f 100644
-+--- a/.github/workflows/build.yml
-++++ b/.github/workflows/build.yml
-+@@ -50,6 +50,7 @@ jobs:
-+           meson setup build \
-+                 -Dtests=true \
-+                 -Dpam-cgroup=true \
-++                -Dtools-multicall=true \
-+                 -Dwerror=true \
-+                 -Db_lto_mode=default
-+           ninja -C build
-+diff --git a/src/lxc/cmd/meson.build b/src/lxc/cmd/meson.build
-+index 3ed3670e4b..edfb986622 100644
-+--- a/src/lxc/cmd/meson.build
-++++ b/src/lxc/cmd/meson.build
-+@@ -46,7 +46,7 @@ cmd_lxc_init_static_sources = files(
-+     '../string_utils.c',
-+     '../string_utils.h') + include_sources
-+ 
-+-cmd_lxc_monitord_sources = files('lxc_monitord.c') + include_sources + netns_ifaddrs_sources
-++cmd_lxc_monitord_sources = files('lxc_monitord.c')
-+ cmd_lxc_user_nic_sources = files('lxc_user_nic.c') + cmd_common_sources + netns_ifaddrs_sources
-+ cmd_lxc_usernsexec_sources = files('lxc_usernsexec.c') + cmd_common_sources + netns_ifaddrs_sources
-+ 
-+@@ -88,8 +88,8 @@ cmd_programs += executable(
-+     'lxc-monitord',
-+     cmd_lxc_monitord_sources,
-+     include_directories: liblxc_includes,
-+-    dependencies: liblxc_dep,
-+-    link_with: [liblxc_static],
-++    dependencies: liblxc_dependencies,
-++    link_whole: [liblxc_static],
-+     install: true,
-+     install_dir: lxclibexec)
-+ 
-+diff --git a/src/lxc/tools/meson.build b/src/lxc/tools/meson.build
-+index 00a863d936..6d317fc80b 100644
-+--- a/src/lxc/tools/meson.build
-++++ b/src/lxc/tools/meson.build
-+@@ -1,6 +1,7 @@
-+ # SPDX-License-Identifier: LGPL-2.1+
-+ 
-+-tools_common_sources = files('arguments.c', 'arguments.h') + include_sources + netns_ifaddrs_sources
-++tools_common_sources = files('arguments.c', 'arguments.h') + include_sources
-++tools_common_sources_for_dynamic_link = tools_common_sources + netns_ifaddrs_sources
-+ 
-+ tools_commands_dynamic_link = ['attach', 'autostart', 'cgroup', 'checkpoint', 'config',
-+     'console', 'copy', 'create', 'destroy', 'device', 'execute', 'freeze',
-+@@ -15,7 +16,7 @@ if want_tools
-+     foreach cmd : tools_commands_dynamic_link
-+         public_programs += executable(
-+             'lxc-' + cmd,
-+-            files('lxc_' + cmd + '.c') + tools_common_sources + liblxc_ext_sources,
-++            files('lxc_' + cmd + '.c') + tools_common_sources_for_dynamic_link + liblxc_ext_sources,
-+             dependencies: liblxc_dependencies,
-+             include_directories: liblxc_includes,
-+             c_args: ['-DNO_LXC_CONF'],
-+@@ -26,16 +27,16 @@ if want_tools
-+     foreach cmd : tools_commands_static_link
-+         public_programs += executable(
-+             'lxc-' + cmd,
-+-            files('lxc_' + cmd + '.c') + tools_common_sources,
-++            files('lxc_' + cmd + '.c') + files('arguments.c', 'arguments.h'),
-+             dependencies: liblxc_dependencies,
-+             include_directories: liblxc_includes,
-+-            link_with: [liblxc_static],
-++            link_whole: [liblxc_static],
-+             install: true)
-+     endforeach
-+ endif
-+ 
-+ if want_tools_multicall
-+-    tools_all_sources = files('lxc_multicall.c') + tools_common_sources
-++    tools_all_sources = files('lxc_multicall.c') + tools_common_sources_for_dynamic_link
-+     foreach cmd : tools_commands
-+         tools_all_sources += files('lxc_' + cmd + '.c')
-+     endforeach
-diff --git a/pkgs/by-name/lx/lxc/docbook-hack.patch b/pkgs/by-name/lx/lxc/docbook-hack.patch
-new file mode 100644
-index 000000000000..f758014efbaa
---- /dev/null
-+++ b/pkgs/by-name/lx/lxc/docbook-hack.patch
-@@ -0,0 +1,21 @@
-+diff --git a/meson.build b/meson.build
-+index d1527679e..360824994 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -320,15 +320,7 @@ docconf.set('LXC_USERNIC_CONF', lxc_user_network_conf)
-+ docconf.set('LXC_USERNIC_DB', lxc_user_network_db)
-+ docconf.set('PACKAGE_VERSION', version_data.get('LXC_VERSION'))
-+ docconf.set('docdtd', '"-//OASIS//DTD DocBook XML" "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"')
-+-sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false, version: '>=0.8')
-+-if not sgml2man.found()
-+-    sgml2man = find_program('docbook2man', required: false, version: '<0.8')
-+-    if sgml2man.found()
-+-        docconf.set('docdtd', '"-//Davenport//DTD DocBook V3.0//EN"')
-+-    elif want_mans
-+-        error('missing required docbook2x or docbook-utils dependency')
-+-    endif
-+-endif
-++sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false)
-+ 
-+ ## Threads.
-+ threads = dependency('threads')
-diff --git a/pkgs/by-name/lx/lxc/package.nix b/pkgs/by-name/lx/lxc/package.nix
-new file mode 100644
-index 000000000000..ba817c1e2e50
---- /dev/null
-+++ b/pkgs/by-name/lx/lxc/package.nix
-@@ -0,0 +1,97 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  dbus,
-+  docbook2x,
-+  libapparmor,
-+  libcap,
-+  libseccomp,
-+  libselinux,
-+  meson,
-+  ninja,
-+  nixosTests,
-+  openssl,
-+  pkg-config,
-+  systemd,
-+  nix-update-script,
++++ b/pkgs/by-name/op/openvswitch/generic.nix
+@@ -0,0 +1,135 @@
++{ version
++, hash
++, updateScriptArgs ? ""
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lxc";
-+  version = "6.0.0";
++{ lib
++, stdenv
++, fetchurl
++, autoconf
++, automake
++, installShellFiles
++, iproute2
++, kernel ? null
++, libcap_ng
++, libtool
++, openssl
++, perl
++, pkg-config
++, procps
++, python3
++, sphinxHook
++, util-linux
++, which
++, writeScript
++}:
 +
-+  src = fetchFromGitHub {
-+    owner = "lxc";
-+    repo = "lxc";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-D994gekFgW/1Q4iVFM/3Zi0JXKn9Ghfd3UcjckVfoFY=";
++let
++  _kernel = kernel;
++in stdenv.mkDerivation rec {
++  pname = "openvswitch";
++  inherit version;
++
++  kernel = lib.optional (_kernel != null) _kernel.dev;
++
++  src = fetchurl {
++    url = "https://www.openvswitch.org/releases/${pname}-${version}.tar.gz";
++    inherit hash;
 +  };
 +
-+  nativeBuildInputs = [
-+    docbook2x
-+    meson
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    dbus
-+    libapparmor
-+    libcap
-+    libseccomp
-+    libselinux
-+    openssl
-+    systemd
++  outputs = [
++    "out"
++    "man"
 +  ];
 +
 +  patches = [
-+    # fix docbook2man version detection
-+    ./docbook-hack.patch
-+
-+    # fix linking
-+    ./4428.diff
++    # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
++    ./patches/disable-bash-arg-completion-test.patch
 +  ];
 +
-+  mesonFlags = [
-+    "-Dinstall-init-files=false"
-+    "-Dinstall-state-dirs=false"
-+    "-Dspecfile=false"
-+    # re-enable when fixed https://github.com/lxc/lxc/issues/4427
-+    # "-Dtools-multicall=true"
++  nativeBuildInputs = [
++    autoconf
++    automake
++    installShellFiles
++    libtool
++    pkg-config
++    sphinxHook
++  ];
++
++  sphinxBuilders = [
++    "man"
++  ];
++
++  sphinxRoot = "./Documentation";
++
++  buildInputs = [
++    libcap_ng
++    openssl
++    perl
++    procps
++    python3
++    util-linux
++    which
++  ];
++
++  preConfigure = "./boot.sh";
++
++  configureFlags = [
++    "--localstatedir=/var"
++    "--sharedstatedir=/var"
++    "--sbindir=$(out)/bin"
++  ] ++ (lib.optionals (_kernel != null) ["--with-linux"]);
++
++  # Leave /var out of this!
++  installFlags = [
++    "LOGDIR=$(TMPDIR)/dummy"
++    "RUNDIR=$(TMPDIR)/dummy"
++    "PKIDIR=$(TMPDIR)/dummy"
 +  ];
 +
 +  enableParallelBuilding = true;
 +
++  postInstall = ''
++    installShellCompletion --bash utilities/ovs-appctl-bashcomp.bash
++    installShellCompletion --bash utilities/ovs-vsctl-bashcomp.bash
++  '';
++
 +  doCheck = true;
++  preCheck = ''
++    export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
++    export RECHECK=yes
 +
-+  passthru = {
-+    tests = {
-+      incus-legacy-init = nixosTests.incus.container-legacy-init;
-+      incus-systemd-init = nixosTests.incus.container-systemd-init;
-+      lxd = nixosTests.lxd.container;
-+    };
++    patchShebangs tests/
++  '';
 +
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "v(6.0.*)"
-+      ];
-+    };
-+  };
++  nativeCheckInputs = [
++    iproute2
++  ] ++ (with python3.pkgs; [
++    netaddr
++    pyparsing
++    pytest
++  ]);
 +
-+  meta = {
-+    homepage = "https://linuxcontainers.org/";
-+    description = "Userspace tools for Linux Containers, a lightweight virtualization system";
-+    license = lib.licenses.gpl2;
++  passthru.updateScript = writeScript "ovs-update.nu" ''
++    ${./update.nu} ${updateScriptArgs}
++  '';
 +
++  meta = with lib; {
++    changelog = "https://www.openvswitch.org/releases/NEWS-${version}.txt";
++    description = "A multilayer virtual switch";
 +    longDescription = ''
-+      LXC containers are often considered as something in the middle between a chroot and a
-+      full fledged virtual machine. The goal of LXC is to create an environment as close as
-+      possible to a standard Linux installation but without the need for a separate kernel.
++      Open vSwitch is a production quality, multilayer virtual switch
++      licensed under the open source Apache 2.0 license. It is
++      designed to enable massive network automation through
++      programmatic extension, while still supporting standard
++      management interfaces and protocols (e.g. NetFlow, sFlow, SPAN,
++      RSPAN, CLI, LACP, 802.1ag). In addition, it is designed to
++      support distribution across multiple physical servers similar
++      to VMware's vNetwork distributed vswitch or Cisco's Nexus 1000V.
 +    '';
-+
-+    platforms = lib.platforms.linux;
-+    maintainers = lib.teams.lxc.members;
++    homepage = "https://www.openvswitch.org/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ netixx kmcopper ];
++    platforms = platforms.linux;
 +  };
-+})
-diff --git a/pkgs/os-specific/linux/lxc/add-meson-options.patch b/pkgs/os-specific/linux/lxc/add-meson-options.patch
++}
+diff --git a/pkgs/by-name/op/openvswitch/lts.nix b/pkgs/by-name/op/openvswitch/lts.nix
+new file mode 100644
+index 000000000000..93ccbfcee95d
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/lts.nix
+@@ -0,0 +1,5 @@
++import ./generic.nix {
++  version = "2.17.9";
++  hash = "sha256-4bP6RyZ2YmhT8i1j+VnlrQYeG/V+G71ETQ7Yj5R++LE=";
++  updateScriptArgs = "--lts=true --regex '2\.17.*'";
++}
+diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
+new file mode 100644
+index 000000000000..0ea5b6391605
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/package.nix
+@@ -0,0 +1,4 @@
++import ./generic.nix {
++  version = "3.3.0";
++  hash = "sha256-Gvy4H7lHwL6IWGaZXWwIjmHfQ1YRFXiSBqKzP3vBsF8=";
++}
+diff --git a/pkgs/by-name/op/openvswitch/patches/disable-bash-arg-completion-test.patch b/pkgs/by-name/op/openvswitch/patches/disable-bash-arg-completion-test.patch
+new file mode 100644
+index 000000000000..2b4542741763
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/patches/disable-bash-arg-completion-test.patch
+@@ -0,0 +1,12 @@
++diff --git a/tests/completion.at b/tests/completion.at
++index b6155af25..6367cb545 100644
++--- a/tests/completion.at
+++++ b/tests/completion.at
++@@ -425,6 +425,7 @@ AT_CLEANUP
++ 
++ 
++ AT_SETUP([vsctl-bashcomp - argument completion])
+++AT_SKIP_IF([true])
++ AT_SKIP_IF([test -z ${BASH_VERSION+x}])
++ AT_SKIP_IF([eval 'test ${BASH_VERSINFO[[0]]} -lt 4'])
++ OVS_VSWITCHD_START(
+diff --git a/pkgs/by-name/op/openvswitch/update.nu b/pkgs/by-name/op/openvswitch/update.nu
+new file mode 100755
+index 000000000000..5d457dda5f3e
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/update.nu
+@@ -0,0 +1,19 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i nu -p nushell common-updater-scripts
++
++def main [--lts: bool = false, --regex: string] {
++  let tags = list-git-tags --url=https://github.com/openvswitch/ovs | lines | sort --natural | str replace v ''
++
++  let latest_tag = if $regex == null { $tags } else { $tags | find --regex $regex } | last
++  let current_version = nix eval --raw -f default.nix $"openvswitch(if $lts {"-lts"}).version" | str trim
++
++  if $latest_tag != $current_version {
++    if $lts {
++      update-source-version openvswitch-lts $latest_tag $"--file=(pwd)/pkgs/os-specific/linux/openvswitch/lts.nix"
++    } else {
++      update-source-version openvswitch $latest_tag $"--file=(pwd)/pkgs/os-specific/linux/openvswitch/default.nix"
++    }
++  }
++
++  {"lts?": $lts, before: $current_version, after: $latest_tag}
++}
+diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
 deleted file mode 100644
-index 01aea4df2747..000000000000
---- a/pkgs/os-specific/linux/lxc/add-meson-options.patch
+index 0ea5b6391605..000000000000
+--- a/pkgs/os-specific/linux/openvswitch/default.nix
 +++ /dev/null
-@@ -1,153 +0,0 @@
--diff --git a/meson.build b/meson.build
--index 21a8705d0..f12b81442 100644
----- a/meson.build
--+++ b/meson.build
--@@ -50,7 +50,7 @@ rootfsmount = get_option('rootfs-mount-path')
-- user_network_db_opt = get_option('usernet-db-path')
-- user_network_conf_opt = get_option('usernet-config-path')
-- 
---bashcompletiondir = join_paths('/', 'usr', 'share', 'bash-completion', 'completions')
--+bashcompletiondir = join_paths(prefixdir, get_option('datadir'), 'bash-completion', 'completions')
-- bindir = join_paths(prefixdir, get_option('bindir'))
-- datadir = join_paths(prefixdir, get_option('datadir'))
-- mandir = join_paths(prefixdir, get_option('mandir'))
--@@ -123,22 +123,6 @@ conf.set('PACKAGE_VERSION', meson.project_version())
-- conf.set('RUNTIME_PATH', runtimepath)
-- conf.set('SYSCONFDIR', sysconfdir)
-- 
---# Set sysconfdir
---fs = import('fs')
---distrosysconfdir = get_option('distrosysconfdir')
---if distrosysconfdir != ''
---    distrosysconfdir = join_paths(sysconfdir, distrosysconfdir)
---    conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
---elif fs.is_dir('/etc/sysconfig')
---    distrosysconfdir = join_paths(sysconfdir, 'sysconfig')
---    conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
---elif fs.is_dir('/etc/default')
---    distrosysconfdir = join_paths(sysconfdir, 'default')
---    conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
---else
---    error('"distrosysconfdir" is not set')
---endif
---
-- # Cross-compile on Android.
-- srcconf.set10('IS_BIONIC', host_machine.system() == 'android')
-- 
--@@ -148,6 +132,7 @@ coverity = get_option('coverity-build')
-- init_script = get_option('init-script')
-- sanitize = get_option('b_sanitize')
-- want_examples = get_option('examples')
--+want_install_init = get_option('install-init-files')
-- want_io_uring = get_option('io-uring-event-loop')
-- want_pam_cgroup = get_option('pam-cgroup')
-- want_mans = get_option('man')
--@@ -160,10 +145,30 @@ want_openssl = get_option('openssl')
-- want_selinux = get_option('selinux')
-- want_oss_fuzz = get_option('oss-fuzz')
-- want_seccomp = get_option('seccomp')
--+want_spec = get_option('specfile')
--+want_state_dirs = get_option('install-state-dirs')
-- want_thread_safety = get_option('thread-safety')
-- want_memfd_rexec = get_option('memfd-rexec')
-- want_sd_bus = get_option('sd-bus')
-- 
--+# Set sysconfdir
--+fs = import('fs')
--+if want_install_init
--+    distrosysconfdir = get_option('distrosysconfdir')
--+    if distrosysconfdir != ''
--+        distrosysconfdir = join_paths(sysconfdir, distrosysconfdir)
--+        conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
--+    elif fs.is_dir('/etc/sysconfig')
--+        distrosysconfdir = join_paths(sysconfdir, 'sysconfig')
--+        conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
--+    elif fs.is_dir('/etc/default')
--+        distrosysconfdir = join_paths(sysconfdir, 'default')
--+        conf.set('LXC_DISTRO_SYSCONF', distrosysconfdir)
--+    else
--+        error('"distrosysconfdir" is not set')
--+    endif
--+endif
--+
-- srcconf.set_quoted('DEFAULT_CGROUP_PATTERN', cgrouppattern)
-- if coverity
--     srcconf.set('ENABLE_COVERITY_BUILD', 1)
--@@ -926,14 +931,16 @@ if want_apparmor
-- endif
-- subdir('config/bash')
-- subdir('config/etc')
---subdir('config/init/common')
---subdir('config/init/systemd')
---subdir('config/init/sysvinit')
---subdir('config/init/upstart')
--+if want_install_init
--+    subdir('config/init/common')
--+    subdir('config/init/systemd')
--+    subdir('config/init/sysvinit')
--+    subdir('config/init/upstart')
--+    subdir('config/sysconfig')
--+endif
-- if want_selinux
--     subdir('config/selinux')
-- endif
---subdir('config/sysconfig')
-- subdir('config/templates')
-- subdir('config/templates/common.conf.d')
-- subdir('config/yum')
--@@ -963,21 +970,25 @@ pkg_config_file = pkgconfig.generate(liblxc,
-- )
-- 
-- # Empty dirs.
---install_emptydir(join_paths(localstatedir, 'cache', 'lxc'))
---install_emptydir(join_paths(localstatedir, 'lib', 'lxc'))
--+if want_state_dirs
--+    install_emptydir(join_paths(localstatedir, 'cache', 'lxc'))
--+    install_emptydir(join_paths(localstatedir, 'lib', 'lxc'))
--+endif
-- 
-- # RPM spec file.
---specconf = configuration_data()
---specconf.set('LXC_VERSION_BASE', meson.project_version())
---specconf.set('LXC_VERSION_BETA', version_data.get('LXC_VERSION_BETA'))
---specconf.set('PACKAGE', meson.project_name())
---specconf.set('LXC_DISTRO_SYSCONF', conf.get('LXC_DISTRO_SYSCONF'))
---
---configure_file(
---    configuration: specconf,
---    input: 'lxc.spec.in',
---    output: 'lxc.spec',
---    install: false)
--+if want_spec
--+    specconf = configuration_data()
--+    specconf.set('LXC_VERSION_BASE', meson.project_version())
--+    specconf.set('LXC_VERSION_BETA', version_data.get('LXC_VERSION_BETA'))
--+    specconf.set('PACKAGE', meson.project_name())
--+    specconf.set('LXC_DISTRO_SYSCONF', conf.get('LXC_DISTRO_SYSCONF'))
--+
--+    configure_file(
--+        configuration: specconf,
--+        input: 'lxc.spec.in',
--+        output: 'lxc.spec',
--+        install: false)
--+endif
-- 
-- # Build overview.
-- status = [
--diff --git a/meson_options.txt b/meson_options.txt
--index 9803473d2..84a6d45b5 100644
----- a/meson_options.txt
--+++ b/meson_options.txt
--@@ -120,3 +120,12 @@ option('memfd-rexec', type : 'boolean', value : 'true',
-- 
-- option('distrosysconfdir', type : 'string', value: '',
--        description: 'relative path to sysconfdir for distro default configuration')
--+
--+option('specfile', type : 'boolean', value: true,
--+       description: 'whether to prepare RPM spec')
--+
--+option('install-init-files', type : 'boolean', value: true,
--+       description: 'whether to install init files for local init (e.g. systemd, sysvinit)')
--+
--+option('install-state-dirs', type : 'boolean', value: true,
--+       description: 'whether to create state directories on install')
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+@@ -1,4 +0,0 @@
+-import ./generic.nix {
+-  version = "3.3.0";
+-  hash = "sha256-Gvy4H7lHwL6IWGaZXWwIjmHfQ1YRFXiSBqKzP3vBsF8=";
+-}
+diff --git a/pkgs/os-specific/linux/openvswitch/generic.nix b/pkgs/os-specific/linux/openvswitch/generic.nix
 deleted file mode 100644
-index e525c9c3f5f7..000000000000
---- a/pkgs/os-specific/linux/lxc/default.nix
+index ce800a7ba992..000000000000
+--- a/pkgs/os-specific/linux/openvswitch/generic.nix
 +++ /dev/null
-@@ -1,91 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  docbook2x,
--  libapparmor,
--  libcap,
--  libseccomp,
--  libselinux,
--  meson,
--  ninja,
--  nix-update-script,
--  nixosTests,
--  openssl,
--  pkg-config,
--  systemd,
+@@ -1,135 +0,0 @@
+-{ version
+-, hash
+-, updateScriptArgs ? ""
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "lxc";
--  version = "5.0.3";
+-{ lib
+-, stdenv
+-, fetchurl
+-, autoconf
+-, automake
+-, installShellFiles
+-, iproute2
+-, kernel ? null
+-, libcap_ng
+-, libtool
+-, openssl
+-, perl
+-, pkg-config
+-, procps
+-, python3
+-, sphinxHook
+-, util-linux
+-, which
+-, writeScript
+-}:
 -
--  src = fetchFromGitHub {
--    owner = "lxc";
--    repo = "lxc";
--    rev = "refs/tags/lxc-${version}";
--    hash = "sha256-lnLmLgWXt3pI2S+4OeHRlPP5gui7S7ZXXClFt+n/8sY=";
+-let
+-  _kernel = kernel;
+-in stdenv.mkDerivation rec {
+-  pname = "openvswitch";
+-  inherit version;
+-
+-  kernel = lib.optional (_kernel != null) _kernel.dev;
+-
+-  src = fetchurl {
+-    url = "https://www.openvswitch.org/releases/${pname}-${version}.tar.gz";
+-    inherit hash;
 -  };
 -
--  nativeBuildInputs = [
--    docbook2x
--    meson
--    ninja
--    pkg-config
--  ];
--
--  buildInputs = [
--    libapparmor
--    libcap
--    libseccomp
--    libselinux
--    openssl
--    systemd
+-  outputs = [
+-    "out"
+-    "man"
 -  ];
 -
 -  patches = [
--     # make build more nix compatible
--    ./add-meson-options.patch
--
--    # fix docbook2man version detection
--    ./docbook-hack.patch
+-    # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
+-    ./patches/disable-bash-arg-completion-test.patch
 -  ];
 -
--  mesonFlags = [
--    "-Dinstall-init-files=false"
--    "-Dinstall-state-dirs=false"
--    "-Dspecfile=false"
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    installShellFiles
+-    libtool
+-    pkg-config
+-    sphinxHook
+-  ];
+-
+-  sphinxBuilders = [
+-    "man"
+-  ];
+-
+-  sphinxRoot = "./Documentation";
+-
+-  buildInputs = [
+-    libcap_ng
+-    openssl
+-    perl
+-    procps
+-    python3
+-    util-linux
+-    which
+-  ];
+-
+-  preConfigure = "./boot.sh";
+-
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--sharedstatedir=/var"
+-    "--sbindir=$(out)/bin"
+-  ] ++ (lib.optionals (_kernel != null) ["--with-linux"]);
+-
+-  # Leave /var out of this!
+-  installFlags = [
+-    "LOGDIR=$(TMPDIR)/dummy"
+-    "RUNDIR=$(TMPDIR)/dummy"
+-    "PKIDIR=$(TMPDIR)/dummy"
 -  ];
 -
 -  enableParallelBuilding = true;
 -
+-  postInstall = ''
+-    installShellCompletion --bash utilities/ovs-appctl-bashcomp.bash
+-    installShellCompletion --bash utilities/ovs-vsctl-bashcomp.bash
+-  '';
+-
 -  doCheck = true;
+-  preCheck = ''
+-    export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
+-    export RECHECK=yes
 -
--  passthru = {
--    tests = {
--      incus-legacy-init = nixosTests.incus.container-legacy-init;
--      incus-systemd-init = nixosTests.incus.container-systemd-init;
--    };
--    updateScript = nix-update-script {
--      extraArgs = [
--        "-vr"
--        "lxc-(.*)"
--      ];
--    };
--  };
+-    patchShebangs tests/
+-  '';
 -
--  meta = {
--    homepage = "https://linuxcontainers.org/";
--    description = "Userspace tools for Linux Containers, a lightweight virtualization system";
--    license = lib.licenses.gpl2;
+-  nativeCheckInputs = [
+-    iproute2
+-  ] ++ (with python3.pkgs; [
+-    netaddr
+-    pyparsing
+-    pytest
+-  ]);
 -
+-  passthru.updateScript = writeScript "ovs-update.nu" ''
+-    ${./update.nu} ${updateScriptArgs}
+-  '';
+-
+-  meta = with lib; {
+-    changelog = "https://www.openvswitch.org/releases/NEWS-${version}.txt";
+-    description = "A multilayer virtual switch";
 -    longDescription = ''
--      LXC containers are often considered as something in the middle between a chroot and a
--      full fledged virtual machine. The goal of LXC is to create an environment as close as
--      possible to a standard Linux installation but without the need for a separate kernel.
+-      Open vSwitch is a production quality, multilayer virtual switch
+-      licensed under the open source Apache 2.0 license. It is
+-      designed to enable massive network automation through
+-      programmatic extension, while still supporting standard
+-      management interfaces and protocols (e.g. NetFlow, sFlow, SPAN,
+-      RSPAN, CLI, LACP, 802.1ag). In addition, it is designed to
+-      support distribution across multiple physical servers similar
+-      to VMware's vNetwork distributed vswitch or Cisco's Nexus 1000V.
 -    '';
--
--    platforms = lib.platforms.linux;
--    maintainers = lib.teams.lxc.members;
+-    homepage = "https://www.openvswitch.org/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ netixx kmcopper ];
+-    platforms = platforms.linux;
 -  };
 -}
-diff --git a/pkgs/os-specific/linux/lxc/docbook-hack.patch b/pkgs/os-specific/linux/lxc/docbook-hack.patch
+diff --git a/pkgs/os-specific/linux/openvswitch/lts.nix b/pkgs/os-specific/linux/openvswitch/lts.nix
 deleted file mode 100644
-index f758014efbaa..000000000000
---- a/pkgs/os-specific/linux/lxc/docbook-hack.patch
+index 93ccbfcee95d..000000000000
+--- a/pkgs/os-specific/linux/openvswitch/lts.nix
 +++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/meson.build b/meson.build
--index d1527679e..360824994 100644
----- a/meson.build
--+++ b/meson.build
--@@ -320,15 +320,7 @@ docconf.set('LXC_USERNIC_CONF', lxc_user_network_conf)
-- docconf.set('LXC_USERNIC_DB', lxc_user_network_db)
-- docconf.set('PACKAGE_VERSION', version_data.get('LXC_VERSION'))
-- docconf.set('docdtd', '"-//OASIS//DTD DocBook XML" "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"')
---sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false, version: '>=0.8')
---if not sgml2man.found()
---    sgml2man = find_program('docbook2man', required: false, version: '<0.8')
---    if sgml2man.found()
---        docconf.set('docdtd', '"-//Davenport//DTD DocBook V3.0//EN"')
---    elif want_mans
---        error('missing required docbook2x or docbook-utils dependency')
---    endif
---endif
--+sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false)
+@@ -1,5 +0,0 @@
+-import ./generic.nix {
+-  version = "2.17.9";
+-  hash = "sha256-4bP6RyZ2YmhT8i1j+VnlrQYeG/V+G71ETQ7Yj5R++LE=";
+-  updateScriptArgs = "--lts=true --regex '2\.17.*'";
+-}
+diff --git a/pkgs/os-specific/linux/openvswitch/patches/disable-bash-arg-completion-test.patch b/pkgs/os-specific/linux/openvswitch/patches/disable-bash-arg-completion-test.patch
+deleted file mode 100644
+index 2b4542741763..000000000000
+--- a/pkgs/os-specific/linux/openvswitch/patches/disable-bash-arg-completion-test.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/tests/completion.at b/tests/completion.at
+-index b6155af25..6367cb545 100644
+---- a/tests/completion.at
+-+++ b/tests/completion.at
+-@@ -425,6 +425,7 @@ AT_CLEANUP
 - 
-- ## Threads.
-- threads = dependency('threads')
+- 
+- AT_SETUP([vsctl-bashcomp - argument completion])
+-+AT_SKIP_IF([true])
+- AT_SKIP_IF([test -z ${BASH_VERSION+x}])
+- AT_SKIP_IF([eval 'test ${BASH_VERSINFO[[0]]} -lt 4'])
+- OVS_VSWITCHD_START(
+diff --git a/pkgs/os-specific/linux/openvswitch/update.nu b/pkgs/os-specific/linux/openvswitch/update.nu
+deleted file mode 100755
+index 5d457dda5f3e..000000000000
+--- a/pkgs/os-specific/linux/openvswitch/update.nu
++++ /dev/null
+@@ -1,19 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i nu -p nushell common-updater-scripts
+-
+-def main [--lts: bool = false, --regex: string] {
+-  let tags = list-git-tags --url=https://github.com/openvswitch/ovs | lines | sort --natural | str replace v ''
+-
+-  let latest_tag = if $regex == null { $tags } else { $tags | find --regex $regex } | last
+-  let current_version = nix eval --raw -f default.nix $"openvswitch(if $lts {"-lts"}).version" | str trim
+-
+-  if $latest_tag != $current_version {
+-    if $lts {
+-      update-source-version openvswitch-lts $latest_tag $"--file=(pwd)/pkgs/os-specific/linux/openvswitch/lts.nix"
+-    } else {
+-      update-source-version openvswitch $latest_tag $"--file=(pwd)/pkgs/os-specific/linux/openvswitch/default.nix"
+-    }
+-  }
+-
+-  {"lts?": $lts, before: $current_version, after: $latest_tag}
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 467311d641ce..c8430e5653fa 100644
+index c8430e5653fa..7d8a44f862b6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10529,8 +10529,6 @@ with pkgs;
+@@ -11543,9 +11543,7 @@ with pkgs;
+   opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
+   opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
  
-   lwc = callPackage ../tools/misc/lwc { };
- 
--  lxc = callPackage ../os-specific/linux/lxc {  };
+-  openvswitch = callPackage ../os-specific/linux/openvswitch { };
 -
-   lxd-image-server = callPackage ../tools/virtualization/lxd-image-server { };
+-  openvswitch-lts = callPackage ../os-specific/linux/openvswitch/lts.nix { };
++  openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
  
-   lzfse = callPackage ../tools/compression/lzfse { };
+   ovn-lts = callPackage ../by-name/ov/ovn/lts.nix { };
+ 

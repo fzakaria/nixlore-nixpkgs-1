@@ -1,27 +1,15 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-rc.1
-Date: Fri, 26 Apr 2024 16:24:03 +0000
-Message-ID: <306959.rc1581262184@nixpkgs.nixlore.dev>
-In-Reply-To: <306959.rc1581151271@nixpkgs.nixlore.dev>
-References: <306959@nixpkgs.nixlore.dev> <306959.rc1581151271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.transitions: disable failing tests on x86_64
+Date: Fri, 26 Apr 2024 16:25:45 +0000
+Message-ID: <306969.merged.1714148745@nixpkgs.nixlore.dev>
+In-Reply-To: <306969@nixpkgs.nixlore.dev>
+References: <306969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306959#discussion_r1581262184
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-> @@ -61,48 +58,46 @@
-> [...]
->      };
->    });
->  in
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "zrythm";
-> -  version = "1.0.0-beta.4.9.1";
-> +  version = "1.0.0-rc.0";
-
-It still doesn't have a tar.gz on https://www.zrythm.org/releases/ so I can't switch to there just yet
+Merged into master as e77daaf53c8b84e2a7b09e43041048af0160accb.

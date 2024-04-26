@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] azure-cli-extensions.appservice-kube: 0.1.9 -> 0.1.10
-Date: Fri, 26 Apr 2024 14:50:16 +0000
-Message-ID: <306999.patch.48906871f13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] azure-cli-extensions.automation: 0.2.2 -> 1.0.0b1
+Date: Fri, 26 Apr 2024 14:50:17 +0000
+Message-ID: <306999.patch.50baaf5074f1@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/48906871f13c87ca0d4c4875f74c77db16411baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/50baaf5074f1fefb5646f32cee596f34a38be044
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 866abad39823..ea46c2f46ce8 100644
+index ea46c2f46ce8..c3ecce197507 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -106,9 +106,9 @@
+@@ -134,9 +134,9 @@
    };
-   appservice-kube = mkAzExtension rec {
-     pname = "appservice-kube";
--    version = "0.1.9";
-+    version = "0.1.10";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/appservice_kube-${version}-py2.py3-none-any.whl";
--    sha256 = "9107762296c67ef4035256a9790b075040f263804116a3f9a6866227ff6019ed";
-+    sha256 = "7fd72d27e4b0eceda3b2b4f301c7a0c3068fea8b96d70f9fcaad142240de7d0d";
-     description = "Microsoft Azure Command-Line Tools App Service on Kubernetes Extension";
+   automation = mkAzExtension rec {
+     pname = "automation";
+-    version = "0.2.2";
++    version = "1.0.0b1";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/automation-${version}-py3-none-any.whl";
+-    sha256 = "1337a8bf90739df646231533801cce9050bad641c627382468c86af5f2f99d89";
++    sha256 = "d31fe0433fa30a6e009f7b9bee6c417a686ed87502dd987b9ac8ad113383915b";
+     description = "Microsoft Azure Command-Line Tools AutomationClient Extension";
    };
-   astronomer = mkAzExtension rec {
+   azure-firewall = mkAzExtension rec {

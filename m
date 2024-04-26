@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.yamale: 5.1.0 -> 5.2.0
-Date: Fri, 26 Apr 2024 07:20:44 +0000
-Message-ID: <306888.r2024291608@nixpkgs.nixlore.dev>
-In-Reply-To: <306888@nixpkgs.nixlore.dev>
-References: <306888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtmultimedia: fix mingw support
+Date: Fri, 26 Apr 2024 07:22:06 +0000
+Message-ID: <306866.rc1580584578@nixpkgs.nixlore.dev>
+In-Reply-To: <306866.patch.a83bb5b50a74@nixpkgs.nixlore.dev>
+References: <306866@nixpkgs.nixlore.dev> <306866.patch.a83bb5b50a74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306888#pullrequestreview-2024291608
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306866#discussion_r1580584578
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+> @@ -40,6 +40,8 @@ qtModule {
+>    patches = lib.optionals stdenv.hostPlatform.isMinGW [
+>      ../patches/qtmultimedia-windows-no-uppercase-libs.patch
+>      ../patches/qtmultimedia-windows-resolve-function-name.patch
+> +  ] ++ [
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I am confused why this PR is about mingw but the patch is not under the condition.

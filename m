@@ -1,20 +1,22 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] octoprint: 1.9.3 -> 1.10.0
-Date: Fri, 26 Apr 2024 05:11:12 +0000
-Message-ID: <306861.r2024143736@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 05:18:42 +0000
+Message-ID: <306861.c2078649813@nixpkgs.nixlore.dev>
 In-Reply-To: <306861@nixpkgs.nixlore.dev>
 References: <306861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306861#pullrequestreview-2024143736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306861#issuecomment-2078649813
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Big update. CVE fixes for [CVE-2024-23637](https://nvd.nist.gov/vuln/detail/CVE-2024-23637) and [CVE-2024-28237](https://nvd.nist.gov/vuln/detail/CVE-2024-28237).
-LGTM!
+Result of `nixpkgs-review pr 306861` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+2 packages built:
+
+- octoprint
+- octoprint.dist

@@ -1,56 +1,41 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprlandPlugins.hy3: 0.38.0 -> 0.39.1
-Date: Fri, 26 Apr 2024 09:33:28 +0000
-Message-ID: <306939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprlandPlugins.hy3: 0.38.0 -> 0.39.1
+Date: Fri, 26 Apr 2024 09:33:29 +0000
+Message-ID: <306939.patch.bb690edbc5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <306939@nixpkgs.nixlore.dev>
+References: <306939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306939/commits/bb690edbc5b7bad298a4e280ff0e6ece8687a7e6
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hyprland was updated to 0.39.1 and the plugin version should match Hyprland's.
-
-Trying to get rid of the [Hydra build failure](https://hydra.nixos.org/build/257659611) too.
-
-I'm unable to try out the plugin right now.
-
-## Description of changes
-
-Upstream changelog:
--  fixup: fix hook + layout breakage  https://github.com/outfoxxed/hy3/commit/e6cabcfa3d303c47406e458f662564d50883b4f2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Hyprland was updated to 0.39.1 and the plugin version should match
+Hyprland's.
 ---
+ .../window-managers/hyprwm/hyprland/plugins.nix             | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306939
-base-commit: c82a0a78f6ad12c7932435221f8542cb12bd4e12
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+index 53113b3e8bff..76754dd5f0d8 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/plugins.nix
+@@ -24,13 +24,13 @@ let
+     hy3 = { fetchFromGitHub, cmake, hyprland }:
+       mkHyprlandPlugin hyprland {
+         pluginName = "hy3";
+-        version = "0.38.0";
++        version = "0.39.1";
+ 
+         src = fetchFromGitHub {
+           owner = "outfoxxed";
+           repo = "hy3";
+-          rev = "hl0.38.0";
+-          hash = "sha256-ZVwX5yM97R6MLk64dQG5KqYOR4L4HxEEV+xzQi+NGrk=";
++          rev = "hl0.39.1";
++          hash = "sha256-PqVld+oFziSt7VZTNBomPyboaMEAIkerPQFwNJL/Wjw=";
+         };
+ 
+         nativeBuildInputs = [ cmake ];

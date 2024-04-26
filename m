@@ -1,24 +1,55 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Fri, 26 Apr 2024 08:25:34 +0000
-Message-ID: <291705.c2078892477@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 08:39:13 +0000
+Message-ID: <291705.c2078915855@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2078892477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2078915855
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-`python311Packages.jaxlib` is broken on `master`:
-```
-Running phase: configurePhase
-fixed output derivation was built for a different bazel version
-     got: bazel-6.4.0
-     expected: bazel-6.5.0
-```
+Result of `nixpkgs-review pr 291705` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This PR at least fixes it.
+  4 packages marked as broken and skipped:
+
+- libretranslate
+- libretranslate.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+
+  24 packages failed to build:
+
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+  3 packages built:
+
+- cudaPackages_11.backendStdenv
+- cudaPackages_11.markForCudatoolkitRootHook
+- cudaPackages_11.setupCudaHook

@@ -1,27 +1,27 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
-Date: Fri, 26 Apr 2024 00:18:43 +0000
-Message-ID: <306767.rc1580279042@nixpkgs.nixlore.dev>
-In-Reply-To: <306767@nixpkgs.nixlore.dev>
-References: <306767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks: unstable-2024-04-02 -> 0-unstable-2024-04-27
+Date: Fri, 26 Apr 2024 00:25:11 +0000
+Message-ID: <306865.rc1580286918@nixpkgs.nixlore.dev>
+In-Reply-To: <306865.rc1580238522@nixpkgs.nixlore.dev>
+References: <306865@nixpkgs.nixlore.dev> <306865.rc1580238522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#discussion_r1580279042
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306865#discussion_r1580286918
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pd/package.nix b/pkgs/by-name/pd/pd/package.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/by-name/la/labwc-tweaks/package.nix b/pkgs/by-name/la/labwc-tweaks/package.nix
+> @@ -1,44 +1,42 @@
 > [...]
-> +, python3
-> +}: let
-> +  shortrev = builtins.substring 0 9 rev;
-> +in stdenv_32bit.mkDerivation rec {
-> +  pname = "pd";
-> +  version = shortrev;
-> +
-> +  meta = with lib; {
+>  , unstableGitUpdater
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation {
+>    pname = "labwc-tweaks";
+> -  version = "unstable-2024-04-02";
+> +  version = "unstable-2024-04-25";
 
-meta is usually last in mkDerivation
+It can be done, but it seems that the update script will remove the "0-" prefix when generating  update PRs automatically.

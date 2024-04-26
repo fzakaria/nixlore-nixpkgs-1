@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index-vector-stores-qdrant: 0.2.5 -> 0.2.7
-Date: Fri, 26 Apr 2024 07:17:40 +0000
-Message-ID: <306807.merged.1714115860@nixpkgs.nixlore.dev>
-In-Reply-To: <306807@nixpkgs.nixlore.dev>
-References: <306807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1135 -> 3.0.1136
+Date: Fri, 26 Apr 2024 07:17:50 +0000
+Message-ID: <306802.merged.1714115870@nixpkgs.nixlore.dev>
+In-Reply-To: <306802@nixpkgs.nixlore.dev>
+References: <306802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306802
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b95ceeace97446c4ed67108c114c608d9250c9e.
+Merged into master as e409c9c1ebb99a158691ee8a81526bfab59f2e4c.

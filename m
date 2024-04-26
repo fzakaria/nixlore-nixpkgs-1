@@ -1,23 +1,29 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Fri, 26 Apr 2024 22:16:25 +0000
-Message-ID: <301354.rc1581581559@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.rc1581199878@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.rc1581199878@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 22:20:12 +0000
+Message-ID: <301354.rc1581583322@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.rc1581275190@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.rc1581275190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581581559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581583322
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -969,7 +972,7 @@ in
->          sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zstd
->  
->          # CF dependencies - don’t rebuild them.
-> -        icu libiconv libxml2 zlib;
-> +        icu libiconv libiconv-darwin libxml2 zlib;
+> diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +}:
+> +
+> +lib.fix (
+> +  drv:
+> +  let
+> +    # Avoid infinite recursions:
+> +    # - ATF uses Kyua for testing, which depends on Lutok; and
+> +    # - Kyua depends on Lutok, so use one that doesn’t itself use Kyua for testing.
 
-It might be possible to inherit only libiconv-darwin. The intent is both refer to the same path. If I just inherit libiconv, libicon-darwin would refer to the one from the current stage instead of the previous one.
+ATF and Lutok depend on Kyua for testing. Lutok depends on ATF and Kyua for testing. Kyua has a hard dependency on Lutok and depends on ATF for testing. Everything that depends on things for testing runs autotools to generate their configure scripts, which means the check inputs have to be build inputs for their autoconf macros.
+
+The overrides are meant to break the cycle and avoid running the Kyua test suite four times in the bootstrap.

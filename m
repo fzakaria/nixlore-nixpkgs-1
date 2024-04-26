@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] azure-cli-extensions.self-help: 0.2.0 -> 0.3.0
-Date: Fri, 26 Apr 2024 14:50:32 +0000
-Message-ID: <306999.patch.9cbd5eb32ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] azure-cli-extensions.spring: 1.19.3 -> 1.21.0
+Date: Fri, 26 Apr 2024 14:50:33 +0000
+Message-ID: <306999.patch.90c73ec869d8@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/9cbd5eb32ff857c8dc5147889f07ff1b65242090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/90c73ec869d86a84540d9e39cbfb9182db56e924
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 7aa013263fec..f029a70dd12b 100644
+index f029a70dd12b..da50f9fc6a80 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -855,9 +855,9 @@
+@@ -876,9 +876,9 @@
    };
-   self-help = mkAzExtension rec {
-     pname = "self-help";
--    version = "0.2.0";
-+    version = "0.3.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/self_help-${version}-py3-none-any.whl";
--    sha256 = "a57d629f75443666af570188716eaf2b9182da41f6d2f958f6d53d79b830b23e";
-+    sha256 = "0545610ee482069ad89c3fcc342e3d94f72b4d5eb139312c778501c843e8216d";
-     description = "Microsoft Azure Command-Line Tools SelfHelp Extension";
+   spring = mkAzExtension rec {
+     pname = "spring";
+-    version = "1.19.3";
++    version = "1.21.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/spring-${version}-py3-none-any.whl";
+-    sha256 = "80cbd41e563231e500670402b01e95150adce18b7c128320c3d2393284e0d5d5";
++    sha256 = "a513aff7c4034e4b7016b948ae6fcfabcc0c754c1631d619233ea7bf61508ab1";
+     description = "Microsoft Azure Command-Line Tools spring Extension";
    };
-   sentinel = mkAzExtension rec {
+   spring-cloud = mkAzExtension rec {

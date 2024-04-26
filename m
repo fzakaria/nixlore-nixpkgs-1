@@ -1,59 +1,33 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mopidy: pipewire connection fails
-Date: Fri, 26 Apr 2024 21:09:38 +0000
-Message-ID: <307061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-by-name: Skip instead of canceling on conflicts
+Date: Fri, 26 Apr 2024 21:12:24 +0000
+Message-ID: <307062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307061
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307062
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-Apr 26 16:39:27 nixos mopidy[405711]: [ALSOFT] (EE) Failed to connect PipeWire event context (errno: 112)
-Apr 26 16:39:27 nixos mopidy[405711]: WARNING  2024-04-26 16:39:27,945 [405711:MainThread] mopidy.audio.gst
-Apr 26 16:39:27 nixos mopidy[405711]:   GStreamer warning: Failed to connect: Connection refused
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable mopidy with `services.mopidy.enable = true;`
-2. try to play any song in ncmpcpp
-3. doesn't play
+## Description of changes
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+This avoids sending emails when there's merge conflicts. The check will appear to be green, but it doesn't matter since the PR can't be merged anyways. Thanks for pointing this out @FedericoSchonborn :)
 
-mopidy would be able to connect to pipewire
+I admit I'm only fixing the `check-by-name` action that I've been maintaining, but the same fix should be applicable to the others (all the ones that have `pull_request_target`). Edit: Actually no, the others don't have that super fancy mergability check, will be harder to adapt without that.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+The implementation is a bit hacky (though it also removes a previous hack). Unfortunately there's no better way to do that right now: https://github.com/actions/runner/issues/662
 
-### Additional context
-Add any other context about the problem here.
+I've tested this to work correctly in
+- https://github.com/tweag/nixpkgs/pull/93
 
-### Notify maintainers
-
-@fpletz
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.6-zen1, NixOS, 24.05 (Uakari), 24.05.20240424.8a30b52`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/s6dwp581gngnw81h5qn52h2nqb70cvz9-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/307061
+GitHub: https://github.com/NixOS/nixpkgs/pull/307062
+base-commit: b0c0fba855b854e15619d4c59f7c9d3e29459c4b

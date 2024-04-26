@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.92.0 -> 0.92.1
-Date: Fri, 26 Apr 2024 10:16:59 +0000
-Message-ID: <306862.merged.1714126619@nixpkgs.nixlore.dev>
-In-Reply-To: <306862@nixpkgs.nixlore.dev>
-References: <306862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Fri, 26 Apr 2024 10:17:20 +0000
+Message-ID: <306767.rc1580814945@nixpkgs.nixlore.dev>
+In-Reply-To: <306767.rc1580243138@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev> <306767.rc1580243138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306862
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#discussion_r1580814945
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d606e956473a21ee1d77021258dbaea0ad4c473.
+> diff --git a/pkgs/by-name/pd/pd/package.nix b/pkgs/by-name/pd/pd/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +, pkg-config
+> +, python3
+> +}: let
+> +  shortrev = builtins.substring 0 9 rev;
+> +in stdenv_32bit.mkDerivation rec {
+> +  pname = "pd";
+> +  version = shortrev;
+
+I found the rule: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming !
+
+Too bad for being in sync with upstream then :/

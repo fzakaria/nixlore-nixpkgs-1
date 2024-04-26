@@ -1,27 +1,21 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytermusic: init at 0.1.0
-Date: Fri, 26 Apr 2024 18:50:09 +0000
-Message-ID: <306630.rc1581412521@nixpkgs.nixlore.dev>
-In-Reply-To: <306630.rc1581345020@nixpkgs.nixlore.dev>
-References: <306630@nixpkgs.nixlore.dev> <306630.rc1581345020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Leave the Determinate Systems community
+Date: Fri, 26 Apr 2024 18:53:17 +0000
+Message-ID: <307033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306630#discussion_r1581412521
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307033
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/ytermusic/package.nix b/pkgs/by-name/yt/ytermusic/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    alsa-lib
-> +    dbus
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "TUI based Youtube Music Player that aims to be as fast and simple as possible";
-> +    homepage = "https://github.com/ccgauche/ytermusic";
-> +    changelog = "https://github.com/ccgauche/ytermusic/releases/tag/beta-0.1.0";
+## Description of changes
 
-That works, thank you
+Due to a clerical error on my part, it seems I accidentally joined the wrong community! I'm not quite sure how, but I ended up in the Determinate Systems community when I was looking for Nix. Thanks to https://determinate.systems/posts/on-community-in-nix/ for clearing up my confusion!
+
+This does orphan a small number of packages, but I trust that the Determinate Systems community can work that out.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307033
+base-commit: cdb768311c9cb84db47a1b6aaec3f51c5a773379

@@ -1,15 +1,17 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytermusic: init at 0.1.0
-Date: Fri, 26 Apr 2024 17:31:59 +0000
-Message-ID: <306630.c2079802130@nixpkgs.nixlore.dev>
-In-Reply-To: <306630@nixpkgs.nixlore.dev>
-References: <306630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vacuum-map-parser-roborock: 0.1.1 -> 0.1.2
+Date: Fri, 26 Apr 2024 17:36:43 +0000
+Message-ID: <307012.r2025542969@nixpkgs.nixlore.dev>
+In-Reply-To: <307012@nixpkgs.nixlore.dev>
+References: <307012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306630#issuecomment-2079802130
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307012#pullrequestreview-2025542969
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. Let me know if there's anything else I need to fix :smiley:
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>

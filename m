@@ -1,50 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.azure-mgmt-recoveryservicesbackup: refactor
-Date: Fri, 26 Apr 2024 15:39:12 +0000
-Message-ID: <307008.patch.1f1bde86985a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.azure-mgmt-recoveryservicesbackup: format with nixfmt
+Date: Fri, 26 Apr 2024 15:39:13 +0000
+Message-ID: <307008.patch.4f462d1cda69@nixpkgs.nixlore.dev>
 In-Reply-To: <307008@nixpkgs.nixlore.dev>
 References: <307008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307008/commits/1f1bde86985ac6ec007e288051f0e6011942eab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307008/commits/4f462d1cda69028590c24d5529a9575925e7984a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-recoveryservicesbackup/default.nix        | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../default.nix                               | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-index 4c9cff33cb3a..9c9ba97b64c5 100644
+index 9c9ba97b64c5..5504636c0443 100644
 --- a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-@@ -5,12 +5,13 @@
- , fetchPypi
- , isodate
- , pythonOlder
-+, setuptools
+@@ -1,11 +1,12 @@
+-{ lib
+-, azure-common
+-, azure-mgmt-core
+-, buildPythonPackage
+-, fetchPypi
+-, isodate
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  azure-common,
++  azure-mgmt-core,
++  buildPythonPackage,
++  fetchPypi,
++  isodate,
++  pythonOlder,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-recoveryservicesbackup";
-   version = "9.1.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -19,7 +20,11 @@ buildPythonPackage rec {
+@@ -20,9 +21,7 @@ buildPythonPackage rec {
      hash = "sha256-Hp/UBsDJ7iYn9aNx8BL4dzQvf8bzOyVk/NFNbwZjzQ8=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
      azure-common
-     azure-mgmt-core
-     isodate
+@@ -33,9 +32,7 @@ buildPythonPackage rec {
+   # Module has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "azure.mgmt.recoveryservicesbackup"
+-  ];
++  pythonImportsCheck = [ "azure.mgmt.recoveryservicesbackup" ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Recovery Services Backup Management Client Library";

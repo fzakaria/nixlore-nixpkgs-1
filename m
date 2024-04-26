@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmagent: 1.100.1 -> 1.101.0
-Date: Fri, 26 Apr 2024 15:09:21 +0000
-Message-ID: <307003.patch.212764dcc1ab@nixpkgs.nixlore.dev>
-In-Reply-To: <307003@nixpkgs.nixlore.dev>
-References: <307003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.{cymem,spacy-transformers}: modernize
+Date: Fri, 26 Apr 2024 15:11:48 +0000
+Message-ID: <306990.c2079586149@nixpkgs.nixlore.dev>
+In-Reply-To: <306990@nixpkgs.nixlore.dev>
+References: <306990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307003/commits/212764dcc1ab33ed3c0b82a82b2dd326b8a52859
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306990#issuecomment-2079586149
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/vmagent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 306990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/vmagent/default.nix b/pkgs/servers/monitoring/vmagent/default.nix
-index 6267b14c0f4c..c4222623eeb8 100644
---- a/pkgs/servers/monitoring/vmagent/default.nix
-+++ b/pkgs/servers/monitoring/vmagent/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchFromGitHub, buildGoModule }:
- buildGoModule rec {
-   pname = "vmagent";
--  version = "1.100.1";
-+  version = "1.101.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     rev = "v${version}";
--    sha256 = "sha256-OheW6sCn/yXgSrtUe1zqDGaH6G8HG4QRQhFznaZGvX0=";
-+    sha256 = "sha256-Jjz/CbVCvc9NFbvzYTFthG8cov4pYpc6y1A1Kmd3Mjg=";
-   };
- 
-   ldflags = [ "-s" "-w" "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${version}" ];
+  24 packages built:
+
+- python311Packages.cymem
+- python311Packages.cymem.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.preshed
+- python311Packages.preshed.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.thinc
+- python311Packages.thinc.dist
+- python312Packages.cymem
+- python312Packages.cymem.dist
+- python312Packages.preshed
+- python312Packages.preshed.dist
+- python312Packages.thinc
+- python312Packages.thinc.dist

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] azure-cli-extensions.astronomer: init at 1.0.0
-Date: Fri, 26 Apr 2024 14:50:04 +0000
-Message-ID: <306999.patch.0301d0487d95@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] azure-cli-extensions.blockchain: remove
+Date: Fri, 26 Apr 2024 14:50:05 +0000
+Message-ID: <306999.patch.37650e2f1205@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/0301d0487d9550be7be449c9fc27ac8f59da9361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/37650e2f120539da89f2a939e8f3e02eb89a9dd4
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/admin/azure-cli/extensions-generated.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/admin/azure-cli/extensions-generated.nix | 7 -------
+ pkgs/tools/admin/azure-cli/extensions-manual.nix    | 3 +++
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 8e872e7bba25..78183ddaa150 100644
+index 78183ddaa150..1aac6b1fad79 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -111,6 +111,13 @@
-     sha256 = "9107762296c67ef4035256a9790b075040f263804116a3f9a6866227ff6019ed";
-     description = "Microsoft Azure Command-Line Tools App Service on Kubernetes Extension";
+@@ -181,13 +181,6 @@
+     sha256 = "f71250d1c26690cc0e175cd5c9bcd59e76c7b701bb3a47c8273e4cf8bcca878e";
+     description = "Microsoft Azure Command-Line Tools BillingBenefits Extension";
    };
-+  astronomer = mkAzExtension rec {
-+    pname = "astronomer";
-+    version = "1.0.0";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/astronomer-${version}-py3-none-any.whl";
-+    sha256 = "b4ca41b5d9cb77aed2b462ded4a392ae3ce896ce8d9cb94a08671d0cb68176cd";
-+    description = "Microsoft Azure Command-Line Tools Astronomer Extension";
-+  };
-   authV2 = mkAzExtension rec {
-     pname = "authV2";
-     version = "0.1.3";
+-  blockchain = mkAzExtension rec {
+-    pname = "blockchain";
+-    version = "0.1.1";
+-    url = "https://azcliprod.blob.core.windows.net/cli-extensions/blockchain-${version}-py3-none-any.whl";
+-    sha256 = "95a4788ab10052f6c1b4122db6ab140705db528e5cb3db3358580d703a2a7204";
+-    description = "Microsoft Azure Command-Line Tools BlockchainManagementClient Extension";
+-  };
+   blueprint = mkAzExtension rec {
+     pname = "blueprint";
+     version = "0.3.2";
+diff --git a/pkgs/tools/admin/azure-cli/extensions-manual.nix b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+index e69888b216b9..1ae9845f2d45 100644
+--- a/pkgs/tools/admin/azure-cli/extensions-manual.nix
++++ b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+@@ -13,4 +13,7 @@
+       distro
+     ];
+   };
++
++  # Removed extensions
++  blockchain = throw "The 'blockchain' extension for azure-cli was deprecated upstream"; # Added 2024-04-26
+ }

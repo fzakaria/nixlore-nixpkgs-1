@@ -1,367 +1,345 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/make-initrd-ng: Pass contents as JSON
-Date: Fri, 26 Apr 2024 21:27:50 +0000
-Message-ID: <307068.patch.e6c544270cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/make-initrd-ng: dlopen ELF notes
+Date: Fri, 26 Apr 2024 21:27:51 +0000
+Message-ID: <307068.patch.6f959a9e9607@nixpkgs.nixlore.dev>
 In-Reply-To: <307068@nixpkgs.nixlore.dev>
 References: <307068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068/commits/e6c544270cf74d8dc2d67e042bfa44d41af30895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068/commits/6f959a9e9607defbabdbd2c5c77096f205989eef
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/systemd-types.nix                   | 45 +++++++++-----
- nixos/modules/system/boot/systemd/initrd.nix  |  8 +--
- .../modules/system/boot/systemd/shutdown.nix  | 10 ++-
- pkgs/build-support/kernel/make-initrd-ng.nix  |  2 +-
- .../kernel/make-initrd-ng/Cargo.lock          | 61 ++++++++++++++++---
- .../kernel/make-initrd-ng/Cargo.toml          |  2 +
- .../kernel/make-initrd-ng/src/main.rs         | 29 +++++----
- 7 files changed, 110 insertions(+), 47 deletions(-)
+ nixos/lib/systemd-types.nix                   |  26 ++++
+ nixos/modules/system/boot/systemd/initrd.nix  |   2 -
+ .../kernel/make-initrd-ng/src/main.rs         | 133 +++++++++++++++---
+ 3 files changed, 137 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
-index f3bc8e06d9cb..7b5e3b69dda7 100644
+index 7b5e3b69dda7..65ddb2458627 100644
 --- a/nixos/lib/systemd-types.nix
 +++ b/nixos/lib/systemd-types.nix
-@@ -45,12 +45,35 @@ let
- 
+@@ -46,12 +46,14 @@ let
    inherit (lib.types)
      attrsOf
-+    coercedTo
+     coercedTo
++    enum
      lines
      listOf
      nullOr
-+    oneOf
-+    package
+     oneOf
+     package
      path
++    singleLineStr
      submodule
      ;
-+
-+  initrdStorePathModule = { config, ... }: {
-+    options = {
-+      enable = (mkEnableOption "copying of this file and symlinking it") // { default = true; };
-+
-+      target = mkOption {
-+        type = nullOr path;
-+        description = ''
-+          Path of the symlink.
-+        '';
-+        default = null;
-+      };
-+
-+      source = mkOption {
-+        type = path;
-+        description = "Path of the source file.";
-+      };
-+    };
-+  };
-+
- in
  
- {
-@@ -86,31 +109,23 @@ in
-   automounts = listOf (submodule [ stage2AutomountOptions unitConfig automountConfig ]);
-   initrdAutomounts = attrsOf (submodule [ stage1AutomountOptions unitConfig automountConfig ]);
- 
-+  initrdStorePath = listOf (coercedTo
-+    (oneOf [ singleLineStr package ])
-+    (source: { inherit source; })
-+    (submodule initrdStorePathModule));
-+
-   initrdContents = attrsOf (submodule ({ config, options, name, ... }: {
-+    imports = [ initrdStorePathModule ];
-     options = {
--      enable = (mkEnableOption "copying of this file and symlinking it") // { default = true; };
--
--      target = mkOption {
--        type = path;
--        description = ''
--          Path of the symlink.
--        '';
--        default = name;
--      };
--
-       text = mkOption {
-         default = null;
-         type = nullOr lines;
-         description = "Text of the file.";
+@@ -71,6 +73,30 @@ let
+         type = path;
+         description = "Path of the source file.";
        };
--
--      source = mkOption {
--        type = path;
--        description = "Path of the source file.";
--      };
++
++      dlopen = {
++        usePriority = mkOption {
++          type = enum [ "required" "recommended" "suggested" ];
++          default = "recommended";
++          description = ''
++            Priority of dlopen ELF notes to include. "required" is
++            minimal, "recommended" includes "required", and
++            "suggested" includes "recommended".
++
++            See: https://systemd.io/ELF_DLOPEN_METADATA/
++          '';
++        };
++
++        features = mkOption {
++          type = listOf singleLineStr;
++          default = [ ];
++          description = ''
++            Features to enable via dlopen ELF notes. These will be in
++            addition to anything included via 'usePriority',
++            regardless of their priority.
++          '';
++        };
++      };
      };
+   };
  
-     config = {
-+      target = mkDefault name;
-       source = mkIf (config.text != null) (
-         let name' = "initrd-" + baseNameOf name;
-         in mkDerivedConfig options.text (pkgs.writeText name')
 diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 24b4ba5ecc22..9f813eab2e2d 100644
+index 9f813eab2e2d..f2ffb9209719 100644
 --- a/nixos/modules/system/boot/systemd/initrd.nix
 +++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -112,8 +112,7 @@ let
-     inherit (config.boot.initrd) compressor compressorArgs prepend;
-     inherit (cfg) strip;
- 
--    contents = map (path: { object = path; symlink = ""; }) (subtractLists cfg.suppressedStorePaths cfg.storePaths)
--      ++ mapAttrsToList (_: v: { object = v.source; symlink = v.target; }) (filterAttrs (_: v: v.enable) cfg.contents);
-+    contents = lib.filter ({ source, ... }: !lib.elem source cfg.suppressedStorePaths) cfg.storePaths;
-   };
- 
- in {
-@@ -172,7 +171,7 @@ in {
-       description = ''
-         Store paths to copy into the initrd as well.
-       '';
--      type = with types; listOf (oneOf [ singleLineStr package ]);
-+      type = utils.systemdUtils.types.initrdStorePath;
-       default = [];
-     };
- 
-@@ -491,7 +490,8 @@ in {
+@@ -488,8 +488,6 @@ in {
+         # fido2 support
+         "${cfg.package}/lib/cryptsetup/libcryptsetup-token-systemd-fido2.so"
          "${pkgs.libfido2}/lib/libfido2.so.1"
-       ] ++ optionals cfg.package.withKmod [
-         "${pkgs.kmod.lib}/lib/libkmod.so.2"
--      ] ++ jobScripts;
-+      ] ++ jobScripts
-+      ++ map (c: builtins.removeAttrs c ["text"]) (builtins.attrValues cfg.contents);
+-      ] ++ optionals cfg.package.withKmod [
+-        "${pkgs.kmod.lib}/lib/libkmod.so.2"
+       ] ++ jobScripts
+       ++ map (c: builtins.removeAttrs c ["text"]) (builtins.attrValues cfg.contents);
  
-       targets.initrd.aliases = ["default.target"];
-       units =
-diff --git a/nixos/modules/system/boot/systemd/shutdown.nix b/nixos/modules/system/boot/systemd/shutdown.nix
-index 5c2525a57b4b..48477954e20c 100644
---- a/nixos/modules/system/boot/systemd/shutdown.nix
-+++ b/nixos/modules/system/boot/systemd/shutdown.nix
-@@ -2,10 +2,7 @@
- 
-   cfg = config.systemd.shutdownRamfs;
- 
--  ramfsContents = let
--    storePaths = map (p: "${p}\n") cfg.storePaths;
--    contents = lib.mapAttrsToList (_: v: "${v.source}\n${v.target}") (lib.filterAttrs (_: v: v.enable) cfg.contents);
--  in pkgs.writeText "shutdown-ramfs-contents" (lib.concatStringsSep "\n" (storePaths ++ contents));
-+  ramfsContents = pkgs.writeText "shutdown-ramfs-contents.json" (builtins.toJSON cfg.storePaths);
- 
- in {
-   options.systemd.shutdownRamfs = {
-@@ -24,7 +21,7 @@ in {
-       description = ''
-         Store paths to copy into the shutdown ramfs as well.
-       '';
--      type = lib.types.listOf lib.types.singleLineStr;
-+      type = utils.systemdUtils.types.initrdStorePath;
-       default = [];
-     };
-   };
-@@ -35,7 +32,8 @@ in {
-       "/etc/initrd-release".source = config.environment.etc.os-release.source;
-       "/etc/os-release".source = config.environment.etc.os-release.source;
-     };
--    systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"];
-+    systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"]
-+      ++ map (c: builtins.removeAttrs c ["text"]) (builtins.attrValues cfg.contents);
- 
-     systemd.mounts = [{
-       what = "tmpfs";
-diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
-index 65e143cb7349..c70e9cc6dc2e 100644
---- a/pkgs/build-support/kernel/make-initrd-ng.nix
-+++ b/pkgs/build-support/kernel/make-initrd-ng.nix
-@@ -72,7 +72,7 @@ in
-   ${if makeUInitrd then "uInitrdCompression" else null} = uInitrdCompression;
- 
-   passAsFile = ["contents"];
--  contents = lib.concatMapStringsSep "\n" ({ object, symlink, ... }: "${object}\n${lib.optionalString (symlink != null) symlink}") contents + "\n";
-+  contents = builtins.toJSON contents;
- 
-   nativeBuildInputs = [makeInitrdNGTool libarchive] ++ lib.optional makeUInitrd ubootTools ++ lib.optional strip binutils;
- 
-diff --git a/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock b/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
-index 61f71f642777..ce5f5ef00971 100644
---- a/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
-+++ b/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
-@@ -29,11 +29,17 @@ version = "0.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ce23b50ad8242c51a442f3ff322d56b02f08852c77e4c0b4d3fd684abc89c683"
- 
-+[[package]]
-+name = "itoa"
-+version = "1.0.11"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
-+
- [[package]]
- name = "log"
--version = "0.4.20"
-+version = "0.4.21"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b5e6163cb8c49088c2c36f57875e58ccd8c87c7427f7fbd50ea6710b2f3f2e8f"
-+checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
- 
- [[package]]
- name = "make-initrd-ng"
-@@ -41,6 +47,8 @@ version = "0.1.0"
- dependencies = [
-  "eyre",
-  "goblin",
-+ "serde",
-+ "serde_json",
- ]
- 
- [[package]]
-@@ -57,22 +65,28 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
- 
- [[package]]
- name = "proc-macro2"
--version = "1.0.78"
-+version = "1.0.86"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2422ad645d89c99f8f3e6b88a9fdeca7fabeac836b1002371c4367c8f984aae"
-+checksum = "5e719e8df665df0d1c8fbfd238015744736151d4445ec0836b8e628aae103b77"
- dependencies = [
-  "unicode-ident",
- ]
- 
- [[package]]
- name = "quote"
--version = "1.0.35"
-+version = "1.0.36"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "291ec9ab5efd934aaf503a6466c5d5251535d108ee747472c3977cc5acc868ef"
-+checksum = "0fa76aaf39101c457836aec0ce2316dbdc3ab723cdda1c6bd4e6ad4208acaca7"
- dependencies = [
-  "proc-macro2",
- ]
- 
-+[[package]]
-+name = "ryu"
-+version = "1.0.18"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f3cb5ba0dc43242ce17de99c180e96db90b235b8a9fdc9543c96d2209116bd9f"
-+
- [[package]]
- name = "scroll"
- version = "0.11.0"
-@@ -93,11 +107,42 @@ dependencies = [
-  "syn",
- ]
- 
-+[[package]]
-+name = "serde"
-+version = "1.0.203"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7253ab4de971e72fb7be983802300c30b5a7f0c2e56fab8abfc6a214307c0094"
-+dependencies = [
-+ "serde_derive",
-+]
-+
-+[[package]]
-+name = "serde_derive"
-+version = "1.0.203"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "500cbc0ebeb6f46627f50f3f5811ccf6bf00643be300b4c3eabc0ef55dc5b5ba"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn",
-+]
-+
-+[[package]]
-+name = "serde_json"
-+version = "1.0.118"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "d947f6b3163d8857ea16c4fa0dd4840d52f3041039a85decd46867eb1abef2e4"
-+dependencies = [
-+ "itoa",
-+ "ryu",
-+ "serde",
-+]
-+
- [[package]]
- name = "syn"
--version = "2.0.48"
-+version = "2.0.68"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0f3531638e407dfc0814761abb7c00a5b54992b849452a0646b7f65c9f770f3f"
-+checksum = "901fa70d88b9d6c98022e23b4136f9f3e54e4662c3bc1bd1d84a42a9a0f0c1e9"
- dependencies = [
-  "proc-macro2",
-  "quote",
-diff --git a/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml b/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
-index 028833c12bb5..69081b94d892 100644
---- a/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
-+++ b/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
-@@ -9,3 +9,5 @@ edition = "2018"
- [dependencies]
- eyre = "0.6.8"
- goblin = "0.5.0"
-+serde = { version = "1.0", features = ["derive"] }
-+serde_json = "1.0"
 diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
-index daa688976c6c..cb4200214684 100644
+index cb4200214684..29f10552bdef 100644
 --- a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
 +++ b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
-@@ -3,7 +3,6 @@ use std::env;
+@@ -1,4 +1,4 @@
+-use std::collections::{HashSet, VecDeque};
++use std::collections::{BTreeSet, HashSet, VecDeque};
+ use std::env;
  use std::ffi::{OsStr, OsString};
  use std::fs;
- use std::hash::Hash;
--use std::io::{BufRead, BufReader};
- use std::iter::FromIterator;
- use std::os::unix;
- use std::path::{Component, Path, PathBuf};
-@@ -11,6 +10,13 @@ use std::process::Command;
- 
- use eyre::Context;
+@@ -12,10 +12,41 @@ use eyre::Context;
  use goblin::{elf::Elf, Object};
-+use serde::Deserialize;
-+
-+#[derive(Deserialize, Debug)]
-+struct StoreInput {
-+    source: String,
-+    target: Option<String>,
+ use serde::Deserialize;
+ 
++#[derive(PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Debug, Deserialize, Hash)]
++#[serde(rename_all = "lowercase")]
++enum DLOpenPriority {
++    Required,
++    Recommended,
++    Suggested,
 +}
++
++#[derive(PartialEq, Eq, Debug, Deserialize, Clone, Hash)]
++#[serde(rename_all = "camelCase")]
++struct DLOpenConfig {
++    use_priority: DLOpenPriority,
++    features: BTreeSet<String>,
++}
++
+ #[derive(Deserialize, Debug)]
++struct DLOpenNote {
++    soname: Vec<String>,
++    feature: Option<String>,
++    // description is in the spec, but we don't need it here.
++    // description: Option<String>,
++    priority: Option<DLOpenPriority>,
++}
++
++#[derive(Deserialize, Debug, PartialEq, Eq, Hash, Clone)]
+ struct StoreInput {
+     source: String,
+     target: Option<String>,
++    dlopen: Option<DLOpenConfig>,
++}
++
++#[derive(PartialEq, Eq, Hash, Clone)]
++struct StorePath {
++    path: Box<Path>,
++    dlopen: Option<DLOpenConfig>,
+ }
  
  struct NonRepeatingQueue<T> {
-     queue: VecDeque<T>,
-@@ -231,26 +237,23 @@ fn handle_path(
+@@ -48,13 +79,47 @@ impl<T: Clone + Eq + Hash> NonRepeatingQueue<T> {
+     }
+ }
  
- fn main() -> eyre::Result<()> {
-     let args: Vec<String> = env::args().collect();
--    let input =
--        fs::File::open(&args[1]).wrap_err_with(|| format!("failed to open file {:?}", &args[1]))?;
-+    let contents =
-+        fs::read(&args[1]).wrap_err_with(|| format!("failed to open file {:?}", &args[1]))?;
-+    let input = serde_json::from_slice::<Vec<StoreInput>>(&contents)
-+        .wrap_err_with(|| format!("failed to parse JSON in {:?}", &args[1]))?;
+-fn add_dependencies<P: AsRef<Path> + AsRef<OsStr>>(
++fn add_dependencies<P: AsRef<Path> + AsRef<OsStr> + std::fmt::Debug>(
+     source: P,
+     elf: Elf,
+-    queue: &mut NonRepeatingQueue<Box<Path>>,
+-) {
++    contents: &[u8],
++    dlopen: &Option<DLOpenConfig>,
++    queue: &mut NonRepeatingQueue<StorePath>,
++) -> eyre::Result<()> {
+     if let Some(interp) = elf.interpreter {
+-        queue.push_back(Box::from(Path::new(interp)));
++        queue.push_back(StorePath {
++            path: Box::from(Path::new(interp)),
++            dlopen: dlopen.clone(),
++        });
++    }
++
++    let mut dlopen_libraries = vec![];
++    if let Some(dlopen) = dlopen {
++        for n in elf
++            .iter_note_sections(&contents, Some(".note.dlopen"))
++            .into_iter()
++            .flatten()
++        {
++            let note = n.wrap_err_with(|| format!("bad note in {:?}", source))?;
++            // Payload is padded and zero terminated
++            let payload = &note.desc[..note
++                .desc
++                .iter()
++                .position(|x| *x == 0)
++                .unwrap_or(note.desc.len())];
++            let parsed = serde_json::from_slice::<Vec<DLOpenNote>>(payload)?;
++            for mut parsed_note in parsed {
++                if dlopen.use_priority
++                    >= parsed_note.priority.unwrap_or(DLOpenPriority::Recommended)
++                    || parsed_note
++                        .feature
++                        .map(|f| dlopen.features.contains(&f))
++                        .unwrap_or(false)
++                {
++                    dlopen_libraries.append(&mut parsed_note.soname);
++                }
++            }
++        }
+     }
+ 
+     let rpaths = if elf.runpaths.len() > 0 {
+@@ -71,13 +136,21 @@ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr>>(
+         .map(|p| Box::<Path>::from(Path::new(p)))
+         .collect::<Vec<_>>();
+ 
+-    for line in elf.libraries {
++    for line in elf
++        .libraries
++        .into_iter()
++        .map(|s| s.to_string())
++        .chain(dlopen_libraries)
++    {
+         let mut found = false;
+         for path in &rpaths_as_path {
+-            let lib = path.join(line);
++            let lib = path.join(&line);
+             if lib.exists() {
+                 // No need to recurse. The queue will bring it back round.
+-                queue.push_back(Box::from(lib.as_path()));
++                queue.push_back(StorePath {
++                    path: Box::from(lib.as_path()),
++                    dlopen: dlopen.clone(),
++                });
+                 found = true;
+                 break;
+             }
+@@ -92,6 +165,8 @@ fn add_dependencies<P: AsRef<Path> + AsRef<OsStr>>(
+             );
+         }
+     }
++
++    Ok(())
+ }
+ 
+ fn copy_file<
+@@ -100,7 +175,8 @@ fn copy_file<
+ >(
+     source: P,
+     target: S,
+-    queue: &mut NonRepeatingQueue<Box<Path>>,
++    dlopen: &Option<DLOpenConfig>,
++    queue: &mut NonRepeatingQueue<StorePath>,
+ ) -> eyre::Result<()> {
+     fs::copy(&source, &target)
+         .wrap_err_with(|| format!("failed to copy {:?} to {:?}", source, target))?;
+@@ -109,7 +185,7 @@ fn copy_file<
+         fs::read(&source).wrap_err_with(|| format!("failed to read from {:?}", source))?;
+ 
+     if let Ok(Object::Elf(e)) = Object::parse(&contents) {
+-        add_dependencies(source, e, queue);
++        add_dependencies(source, e, &contents, &dlopen, queue)?;
+ 
+         // Make file writable to strip it
+         let mut permissions = fs::metadata(&target)
+@@ -138,14 +214,18 @@ fn copy_file<
+ 
+ fn queue_dir<P: AsRef<Path> + std::fmt::Debug>(
+     source: P,
+-    queue: &mut NonRepeatingQueue<Box<Path>>,
++    dlopen: &Option<DLOpenConfig>,
++    queue: &mut NonRepeatingQueue<StorePath>,
+ ) -> eyre::Result<()> {
+     for entry in
+         fs::read_dir(&source).wrap_err_with(|| format!("failed to read dir {:?}", source))?
+     {
+         let entry = entry?;
+         // No need to recurse. The queue will bring us back round here on its own.
+-        queue.push_back(Box::from(entry.path().as_path()));
++        queue.push_back(StorePath {
++            path: Box::from(entry.path().as_path()),
++            dlopen: dlopen.clone(),
++        });
+     }
+ 
+     Ok(())
+@@ -153,12 +233,12 @@ fn queue_dir<P: AsRef<Path> + std::fmt::Debug>(
+ 
+ fn handle_path(
+     root: &Path,
+-    p: &Path,
+-    queue: &mut NonRepeatingQueue<Box<Path>>,
++    p: StorePath,
++    queue: &mut NonRepeatingQueue<StorePath>,
+ ) -> eyre::Result<()> {
+     let mut source = PathBuf::new();
+     let mut target = Path::new(root).to_path_buf();
+-    let mut iter = p.components().peekable();
++    let mut iter = p.path.components().peekable();
+     while let Some(comp) = iter.next() {
+         match comp {
+             Component::Prefix(_) => panic!("This tool is not meant for Windows"),
+@@ -182,7 +262,7 @@ fn handle_path(
+                     .wrap_err_with(|| format!("failed to get symlink metadata for {:?}", source))?
+                     .file_type();
+                 if typ.is_file() && !target.exists() {
+-                    copy_file(&source, &target, queue)?;
++                    copy_file(&source, &target, &p.dlopen, queue)?;
+ 
+                     if let Some(filename) = source.file_name() {
+                         source.set_file_name(OsString::from_iter([
+@@ -193,7 +273,10 @@ fn handle_path(
+ 
+                         let wrapped_path = source.as_path();
+                         if wrapped_path.exists() {
+-                            queue.push_back(Box::from(wrapped_path));
++                            queue.push_back(StorePath {
++                                path: Box::from(wrapped_path),
++                                dlopen: p.dlopen.clone(),
++                            });
+                         }
+                     }
+                 } else if typ.is_symlink() {
+@@ -213,7 +296,10 @@ fn handle_path(
+                     }
+                     let link_target_path = source.as_path();
+                     if link_target_path.exists() {
+-                        queue.push_back(Box::from(link_target_path));
++                        queue.push_back(StorePath {
++                            path: Box::from(link_target_path),
++                            dlopen: p.dlopen.clone(),
++                        });
+                     }
+                     break;
+                 } else if typ.is_dir() {
+@@ -224,7 +310,7 @@ fn handle_path(
+ 
+                     // Only recursively copy if the directory is the target object
+                     if iter.peek().is_none() {
+-                        queue_dir(&source, queue)
++                        queue_dir(&source, &p.dlopen, queue)
+                             .wrap_err_with(|| format!("failed to queue dir {:?}", source))?;
+                     }
+                 }
+@@ -244,11 +330,14 @@ fn main() -> eyre::Result<()> {
      let output = &args[2];
      let out_path = Path::new(output);
  
-     let mut queue = NonRepeatingQueue::<Box<Path>>::new();
+-    let mut queue = NonRepeatingQueue::<Box<Path>>::new();
++    let mut queue = NonRepeatingQueue::<StorePath>::new();
  
--    let mut lines = BufReader::new(input).lines();
--    while let Some(obj) = lines.next() {
--        // Lines should always come in pairs
--        let obj = obj?;
--        let sym = lines.next().unwrap()?;
--
--        let obj_path = Path::new(&obj);
-+    for sp in input {
-+        let obj_path = Path::new(&sp.source);
-         queue.push_back(Box::from(obj_path));
--        if !sym.is_empty() {
--            println!("{} -> {}", &sym, &obj);
-+        if let Some(target) = sp.target {
-+            println!("{} -> {}", &target, &sp.source);
+     for sp in input {
+         let obj_path = Path::new(&sp.source);
+-        queue.push_back(Box::from(obj_path));
++        queue.push_back(StorePath {
++            path: Box::from(obj_path),
++            dlopen: sp.dlopen,
++        });
+         if let Some(target) = sp.target {
+             println!("{} -> {}", &target, &sp.source);
              // We don't care about preserving symlink structure here
-             // nearly as much as for the actual objects.
--            let link_string = format!("{}/{}", output, sym);
-+            let link_string = format!("{}/{}", output, target);
-             let link_path = Path::new(&link_string);
-             let mut link_parent = link_path.to_path_buf();
-             link_parent.pop();
+@@ -264,7 +353,7 @@ fn main() -> eyre::Result<()> {
+         }
+     }
+     while let Some(obj) = queue.pop_front() {
+-        handle_path(out_path, &*obj, &mut queue)?;
++        handle_path(out_path, obj, &mut queue)?;
+     }
+ 
+     Ok(())

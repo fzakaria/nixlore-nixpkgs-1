@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.24.0 -> 2.25.0
-Date: Fri, 26 Apr 2024 11:00:56 +0000
-Message-ID: <306949.patch.1c3dd8a5e20d@nixpkgs.nixlore.dev>
-In-Reply-To: <306949@nixpkgs.nixlore.dev>
-References: <306949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: allow passing parameters to auth endpoint
+Date: Fri, 26 Apr 2024 11:09:01 +0000
+Message-ID: <306938.rc1580874931@nixpkgs.nixlore.dev>
+In-Reply-To: <306938.patch.ea525d3d11c8@nixpkgs.nixlore.dev>
+References: <306938@nixpkgs.nixlore.dev> <306938.patch.ea525d3d11c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306949/commits/1c3dd8a5e20d3b084af7b26147cfef065b8408bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306938#discussion_r1580874931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/phrase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+> @@ -25,10 +25,41 @@ in
+> [...]
+>      virtualHosts = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> +      type = let
+> +        vhostSubmodule = types.submodule {
+> +          options = {
+> +            allowed_groups = mkOption {
+> +              type = types.nullOr (types.listOf types.str);
 
-diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
-index c06b1d386768..70b08aa96a92 100644
---- a/pkgs/tools/misc/phrase-cli/default.nix
-+++ b/pkgs/tools/misc/phrase-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.24.0";
-+  version = "2.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-i1gf/xTdZaseUiu70i0Yh+DZlRoJjKYG1Q+D7uUyMl8=";
-+    sha256 = "sha256-JVelz5I6HWgoqqkfNzb0DlAA4DsydBzdcxEIdKs24i4=";
-   };
- 
--  vendorHash = "sha256-+UjUk2Uf4ESHkUSM9X+a3fBF05cVsQ4JwPn93hbELLs=";
-+  vendorHash = "sha256-8lqiseOJ8eDvY4J/MimKVvh5euHfOgQLjhKf7sPS6AE=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+Should we assert that people do not set strings like &? or so here?

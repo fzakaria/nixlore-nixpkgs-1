@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sunshine: add autoStart attr
-Date: Fri, 26 Apr 2024 11:14:14 +0000
-Message-ID: <306761.c2079184568@nixpkgs.nixlore.dev>
-In-Reply-To: <306761@nixpkgs.nixlore.dev>
-References: <306761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.7.0 -> 2.7.1
+Date: Fri, 26 Apr 2024 11:16:31 +0000
+Message-ID: <306943.c2079187728@nixpkgs.nixlore.dev>
+In-Reply-To: <306943@nixpkgs.nixlore.dev>
+References: <306943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306761#issuecomment-2079184568
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306943#issuecomment-2079187728
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There wasn't really a need for this change. You can could just override the attribute to an empty list with mkForce.
+Result of `nixpkgs-review pr 306943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- crocoddyl
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.pinocchio

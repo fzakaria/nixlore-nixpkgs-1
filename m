@@ -1,71 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.transitions: disable failing tests on x86_64
-Date: Fri, 26 Apr 2024 13:53:05 +0000
-Message-ID: <306969.c2079442954@nixpkgs.nixlore.dev>
-In-Reply-To: <306969@nixpkgs.nixlore.dev>
-References: <306969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcipher: 4.5.6 -> 4.5.7
+Date: Fri, 26 Apr 2024 13:53:56 +0000
+Message-ID: <306700.r2025113944@nixpkgs.nixlore.dev>
+In-Reply-To: <306700@nixpkgs.nixlore.dev>
+References: <306700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306969#issuecomment-2079442954
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306700#pullrequestreview-2025113944
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- peering-manager
-
-  49 packages built:
-
-- home-assistant-component-tests.roomba
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.volvooncall
-- napalm
-- napalm.dist
-- python311Packages.amqtt
-- python311Packages.amqtt.dist
-- python311Packages.consonance
-- python311Packages.consonance.dist
-- python311Packages.dissononce
-- python311Packages.dissononce.dist
-- python311Packages.junos-eznc
-- python311Packages.junos-eznc.dist
-- python311Packages.napalm
-- python311Packages.napalm-hp-procurve
-- python311Packages.napalm-hp-procurve.dist
-- python311Packages.napalm.dist
-- python311Packages.pysnooz
-- python311Packages.pysnooz.dist
-- python311Packages.roombapy
-- python311Packages.roombapy.dist
-- python311Packages.transitions
-- python311Packages.transitions.dist
-- python311Packages.volvooncall
-- python311Packages.volvooncall.dist
-- python311Packages.yowsup
-- python311Packages.yowsup.dist
-- python312Packages.amqtt
-- python312Packages.amqtt.dist
-- python312Packages.consonance
-- python312Packages.consonance.dist
-- python312Packages.dissononce
-- python312Packages.dissononce.dist
-- python312Packages.junos-eznc
-- python312Packages.junos-eznc.dist
-- python312Packages.napalm
-- python312Packages.napalm-hp-procurve
-- python312Packages.napalm-hp-procurve.dist
-- python312Packages.napalm.dist
-- python312Packages.pysnooz
-- python312Packages.pysnooz.dist
-- python312Packages.roombapy
-- python312Packages.roombapy.dist
-- python312Packages.transitions
-- python312Packages.transitions.dist
-- python312Packages.volvooncall
-- python312Packages.volvooncall.dist
-- python312Packages.yowsup
-- python312Packages.yowsup.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

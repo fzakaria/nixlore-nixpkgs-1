@@ -1,32 +1,51 @@
-From: "Preston Hunt" <me@prestonhunt.com>
+From: "Kaldesyvon" <Kaldesyvon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/initrd-network: run DHCP in background
-Date: Fri, 26 Apr 2024 19:01:37 +0000
-Message-ID: <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
-In-Reply-To: <307035@nixpkgs.nixlore.dev>
-References: <307035@nixpkgs.nixlore.dev>
+Subject: NixOS installer cannot detect connection to internet
+Date: Fri, 26 Apr 2024 19:01:47 +0000
+Message-ID: <307036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307035/commits/fc54f3f7dc3d460003dd8755a2b33e11ecf57ae0
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307036
+X-GitHub-Login: Kaldesyvon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/initrd-network.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Describe the bug
+At the first page of NixOS installer I get error that says I am not connected to the Internet. So I connected and it did not recognize that I am on internet although the ping to 8.8.8.8 works
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index 179297619367..ea2d5e3ea7ff 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -152,7 +152,8 @@ in
-           # Acquire DHCP leases.
-           for iface in ${dhcpIfShellExpr}; do
-             echo "acquiring IP address via DHCP on $iface..."
--            udhcpc --quit --now -i $iface -O staticroutes --script ${udhcpcScript} ${udhcpcArgs}
-+            # run DHCP in the background until it acquires an address
-+            udhcpc --quit -i $iface -O staticroutes --script ${udhcpcScript} ${udhcpcArgs} &
-           done
-         ''
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have Lenovo V330-ARR (AMD Ryzen 5 2500U/8GB DDR4/256GB SSD)
+2. Try to install NixOS from USB
+
+### Expected behavior
+Expected behavior should be that installer would detected that I am on Internet
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/48415649/f5a70d56-cda6-4ace-bf48-a761fd656df4)
+
+### Additional context
+I tried couple of restarts, other installer mode (debug, copytoram) and also I tried connecting to wire but nothing helped
+
+### Notify maintainers
+
+### Metadata
+```console
+[nixos@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: "x86_64-linux"
+ - host os: Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.6621.dd37924974b9
+ - multi-user?: yes
+ - sandbox: yes
+ - version: nix-env (Nix) 2.18.1
+ - channels(root): "nixos-23.11.6621.dd37924974b9"
+ - nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307036

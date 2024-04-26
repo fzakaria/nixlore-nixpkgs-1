@@ -1,43 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: 1.23.11 -> 1.23.12
-Date: Fri, 26 Apr 2024 20:10:50 +0000
-Message-ID: <307049.patch.316d6d0d2570@nixpkgs.nixlore.dev>
-In-Reply-To: <307049@nixpkgs.nixlore.dev>
-References: <307049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.rq: fix duplicate disabled test in rq
+Date: Fri, 26 Apr 2024 20:11:03 +0000
+Message-ID: <307050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307049/commits/316d6d0d2570ddeecc2579a7f19c0736ee4e345c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307050
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4880437ddeef49cdc793af638d90f99be766a866)
----
- pkgs/servers/monitoring/uptime-kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/monitoring/uptime-kuma/default.nix b/pkgs/servers/monitoring/uptime-kuma/default.nix
-index 7b82a205b264..5588c777912f 100644
---- a/pkgs/servers/monitoring/uptime-kuma/default.nix
-+++ b/pkgs/servers/monitoring/uptime-kuma/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "uptime-kuma";
--  version = "1.23.11";
-+  version = "1.23.12";
- 
-   src = fetchFromGitHub {
-     owner = "louislam";
-     repo = "uptime-kuma";
-     rev = version;
--    hash = "sha256-PhIe2aDz6hr8001LL8N5L8jcUyzuamU0yYIVKcwmTlw=";
-+    hash = "sha256-uMdqCK0aJcnLJoceLs95En2qTZalcTfLWUBAJJt4ovk=";
-   };
- 
--  npmDepsHash = "sha256-Jyp/xY9K3sfqVnR7NQhgly8B54FmvnrStFO2GO2Kszs=";
-+  npmDepsHash = "sha256-gt7Ci8jh1u+i/PaNYp2mr9YPUOwYMMZtZ9Oic4i8chs=";
- 
-   patches = [
-     # Fixes the permissions of the database being not set correctly
+This reverts commit 68a17d0de410ed5643660a460ed91499126fb3b0.
+
+It was also committed in cb7133f6f323a6b040f5497c90723cd74ab69452 and is causing evaluation failures on `staging`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307050
+base-commit: 037c0663b9d1eaf1fbeffede5b8e9acd99569b9c

@@ -1,28 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetbrains: 2024.1 -> 2024.1.2
-Date: Fri, 26 Apr 2024 15:48:19 +0000
-Message-ID: <306356.c2079652114@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 15:50:04 +0000
+Message-ID: <306356.r2025367510@nixpkgs.nixlore.dev>
 In-Reply-To: <306356@nixpkgs.nixlore.dev>
 References: <306356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306356#issuecomment-2079652114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306356#pullrequestreview-2025367510
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
+LGTM. Update script is in sync for me.
 
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.phpstorm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- jetbrains.writerside
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

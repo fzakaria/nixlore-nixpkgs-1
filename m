@@ -1,15 +1,33 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
-Date: Fri, 26 Apr 2024 16:36:57 +0000
-Message-ID: <306767.c2079725828@nixpkgs.nixlore.dev>
-In-Reply-To: <306767@nixpkgs.nixlore.dev>
-References: <306767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apptainer, singularity: refactor defaultPath substitution
+Date: Fri, 26 Apr 2024 16:38:49 +0000
+Message-ID: <306716.c2079728476@nixpkgs.nixlore.dev>
+In-Reply-To: <306716@nixpkgs.nixlore.dev>
+References: <306716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2079725828
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306716#issuecomment-2079728476
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and for information, I did put "Perfect Dark" in the description so that it'll show up when searching for it on search.nixos.org. Just like Shipwright with Ocarina of Time.
+Thank you.
+
+> although I lack knowledge to properly understand those changes.
+
+It goes quite deep into the implementation detail of Apptainer/Singularity.
+
+IIUC, Apptainer/Singularity relies heavily on third-party commands instead library functions. One can think of it as a shell application (although written in Go) that builds and runs SquashFS images.
+
+Inside the upstream sources, there exist hard-coded `PATH` variables known as `defaultPath` or `DefaultPath`. The values are FHS system-level bin paths. The purpose is to get command executables from places only sysadmins can touch, ensuring that Apptainer/Singularity won't accidentally run malicious third-parly executables placed by unprivileged users (as root or with the SUID-bit-set runner).
+
+For obvious reasons, we need to patch those `defaultPath`s, or Apptainer/Singularity won't work as expected.
+
+Apptainer:
+* defaultPath: https://github.com/search?q=repo%3Aapptainer%2Fapptainer%20defaultPath&type=code
+* findBin: https://github.com/apptainer/apptainer/blob/a5eb75435672593edb3a4691fd310b99796453c4/internal/pkg/util/bin/bin.go#L20
+
+SingularityCE:
+* https://github.com/search?q=repo%3Asylabs%2Fsingularity%20defaultPath&type=code
+* https://github.com/sylabs/singularity/blob/e0050f087c6e0cfc984ba67b8aa6fafbfa3e53a6/internal/pkg/util/bin/bin.go#L14

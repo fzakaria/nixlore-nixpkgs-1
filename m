@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.7.1_=E2=86=92_1.7.2?=
-Date: Fri, 26 Apr 2024 05:51:41 +0000
-Message-ID: <306092.c2078679654@nixpkgs.nixlore.dev>
-In-Reply-To: <306092@nixpkgs.nixlore.dev>
-References: <306092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshot-qt: support wayland
+Date: Fri, 26 Apr 2024 05:54:27 +0000
+Message-ID: <306362.merged.1714110867@nixpkgs.nixlore.dev>
+In-Reply-To: <306362@nixpkgs.nixlore.dev>
+References: <306362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306092#issuecomment-2078679654
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306362
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build easycrypt framac
+Merged into master as 3770a9be203a83a21c1490c477785b49fbe21b66.

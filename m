@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Fri, 26 Apr 2024 10:49:04 +0000
-Message-ID: <291705.c2079148602@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 16:14:27 +0000
+Message-ID: <291705.c2079693826@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2079148602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2079693826
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 291705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  82 packages marked as broken and skipped:
+  18 packages marked as broken and skipped:
 
-- cudaPackages_11.cudnn_7_4
-- cudaPackages_11.cudnn_7_4.dev
-- cudaPackages_11.cudnn_7_4.lib
-- cudaPackages_11.cudnn_7_4.static
-- cudaPackages_11.cudnn_7_6
-- cudaPackages_11.cudnn_7_6.dev
-- cudaPackages_11.cudnn_7_6.lib
-- cudaPackages_11.cudnn_7_6.static
-- cudaPackages_11.cudnn_8_0
-- cudaPackages_11.cudnn_8_0.dev
-- cudaPackages_11.cudnn_8_0.lib
-- cudaPackages_11.cudnn_8_0.static
-- cudaPackages_11.cudnn_8_1
-- cudaPackages_11.cudnn_8_1.dev
-- cudaPackages_11.cudnn_8_1.lib
-- cudaPackages_11.cudnn_8_1.static
-- cudaPackages_11.cudnn_8_2
-- cudaPackages_11.cudnn_8_2.dev
-- cudaPackages_11.cudnn_8_2.lib
-- cudaPackages_11.cudnn_8_2.static
-- cudaPackages_11.cudnn_8_3
-- cudaPackages_11.cudnn_8_3.dev
-- cudaPackages_11.cudnn_8_3.lib
-- cudaPackages_11.cudnn_8_3.static
-- cudaPackages_11.cudnn_8_4
-- cudaPackages_11.cudnn_8_4.dev
-- cudaPackages_11.cudnn_8_4.lib
-- cudaPackages_11.cudnn_8_4.static
-- cudaPackages_11.cudnn_8_5
-- cudaPackages_11.cudnn_8_5.dev
-- cudaPackages_11.cudnn_8_5.lib
-- cudaPackages_11.cudnn_8_5.static
-- cudaPackages_11.nccl-tests
-- cudaPackages_11.nvidia_driver
-- cudaPackages_11.nvidia_driver.bin
-- cudaPackages_11.nvidia_driver.lib
-- cudaPackages_11.tensorrt_8_0
-- cudaPackages_11.tensorrt_8_0.bin
-- cudaPackages_11.tensorrt_8_0.dev
-- cudaPackages_11.tensorrt_8_0.lib
-- cudaPackages_11.tensorrt_8_0.python
-- cudaPackages_11.tensorrt_8_0.sample
-- cudaPackages_11.tensorrt_8_0.static
-- cudaPackages_11.tensorrt_8_2
-- cudaPackages_11.tensorrt_8_2.bin
-- cudaPackages_11.tensorrt_8_2.dev
-- cudaPackages_11.tensorrt_8_2.lib
-- cudaPackages_11.tensorrt_8_2.python
-- cudaPackages_11.tensorrt_8_2.sample
-- cudaPackages_11.tensorrt_8_2.static
-- cudaPackages_11.tensorrt_8_4
-- cudaPackages_11.tensorrt_8_4.bin
-- cudaPackages_11.tensorrt_8_4.dev
-- cudaPackages_11.tensorrt_8_4.lib
-- cudaPackages_11.tensorrt_8_4.python
-- cudaPackages_11.tensorrt_8_4.sample
-- cudaPackages_11.tensorrt_8_4.static
-- cudaPackages_11.tensorrt_8_5
-- cudaPackages_11.tensorrt_8_5.bin
-- cudaPackages_11.tensorrt_8_5.dev
-- cudaPackages_11.tensorrt_8_5.lib
-- cudaPackages_11.tensorrt_8_5.python
-- cudaPackages_11.tensorrt_8_5.sample
-- cudaPackages_11.tensorrt_8_5.static
 - python311Packages.distrax
 - python311Packages.distrax.dist
 - python311Packages.dm-sonnet
@@ -99,10 +35,8 @@ Result of `nixpkgs-review pr 291705` run on x86_64-linux [1](https://github.com/
 - tts
 - tts.dist
 
-  44 packages failed to build:
+  40 packages failed to build:
 
-- cudaPackages_11.nsight_systems (cudaPackages_11.nsight_systems.bin)
-- cudaPackages_11.tensorrt (cudaPackages_11.tensorrt.bin ,cudaPackages_11.tensorrt.dev ,cudaPackages_11.tensorrt.lib ,cudaPackages_11.tensorrt.python ,cudaPackages_11.tensorrt.sample ,cudaPackages_11.tensorrt.static ,cudaPackages_11.tensorrt_8_6 ,cudaPackages_11.tensorrt_8_6.bin ,cudaPackages_11.tensorrt_8_6.dev ,cudaPackages_11.tensorrt_8_6.lib ,cudaPackages_11.tensorrt_8_6.python ,cudaPackages_11.tensorrt_8_6.sample ,cudaPackages_11.tensorrt_8_6.static)
 - python311Packages.aeppl
 - python311Packages.aeppl.dist
 - python311Packages.aesara
@@ -127,8 +61,6 @@ Result of `nixpkgs-review pr 291705` run on x86_64-linux [1](https://github.com/
 - python311Packages.pymc.dist
 - python311Packages.pytensor
 - python311Packages.pytensor.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
 - python311Packages.vqgan-jax
 - python311Packages.vqgan-jax.dist
 - python312Packages.aeppl
@@ -146,59 +78,8 @@ Result of `nixpkgs-review pr 291705` run on x86_64-linux [1](https://github.com/
 - python312Packages.torchrl
 - python312Packages.torchrl.dist
 
-  141 packages built:
+  92 packages built:
 
-- cudaPackages_11.backendStdenv
-- cudaPackages_11.cuda_cccl (cudaPackages_11.cuda_cccl.dev)
-- cudaPackages_11.cuda_cudart (cudaPackages_11.cuda_cudart.dev ,cudaPackages_11.cuda_cudart.lib ,cudaPackages_11.cuda_cudart.static ,cudaPackages_11.cuda_cudart.stubs)
-- cudaPackages_11.cuda_cuobjdump (cudaPackages_11.cuda_cuobjdump.bin)
-- cudaPackages_11.cuda_cupti (cudaPackages_11.cuda_cupti.dev ,cudaPackages_11.cuda_cupti.lib ,cudaPackages_11.cuda_cupti.sample ,cudaPackages_11.cuda_cupti.static)
-- cudaPackages_11.cuda_cuxxfilt (cudaPackages_11.cuda_cuxxfilt.bin ,cudaPackages_11.cuda_cuxxfilt.dev ,cudaPackages_11.cuda_cuxxfilt.static)
-- cudaPackages_11.cuda_demo_suite
-- cudaPackages_11.cuda_documentation
-- cudaPackages_11.cuda_gdb (cudaPackages_11.cuda_gdb.bin)
-- cudaPackages_11.cuda_memcheck (cudaPackages_11.cuda_memcheck.bin)
-- cudaPackages_11.cuda_nsight (cudaPackages_11.cuda_nsight.bin)
-- cudaPackages_11.cuda_nvcc (cudaPackages_11.cuda_nvcc.bin ,cudaPackages_11.cuda_nvcc.dev ,cudaPackages_11.cuda_nvcc.static)
-- cudaPackages_11.cuda_nvdisasm (cudaPackages_11.cuda_nvdisasm.bin)
-- cudaPackages_11.cuda_nvml_dev (cudaPackages_11.cuda_nvml_dev.dev ,cudaPackages_11.cuda_nvml_dev.lib)
-- cudaPackages_11.cuda_nvprof (cudaPackages_11.cuda_nvprof.bin ,cudaPackages_11.cuda_nvprof.lib)
-- cudaPackages_11.cuda_nvprune (cudaPackages_11.cuda_nvprune.bin)
-- cudaPackages_11.cuda_nvrtc (cudaPackages_11.cuda_nvrtc.dev ,cudaPackages_11.cuda_nvrtc.lib ,cudaPackages_11.cuda_nvrtc.static)
-- cudaPackages_11.cuda_nvtx (cudaPackages_11.cuda_nvtx.dev ,cudaPackages_11.cuda_nvtx.lib)
-- cudaPackages_11.cuda_nvvp (cudaPackages_11.cuda_nvvp.bin)
-- cudaPackages_11.cuda_profiler_api (cudaPackages_11.cuda_profiler_api.dev)
-- cudaPackages_11.cuda_sanitizer_api (cudaPackages_11.cuda_sanitizer_api.bin)
-- cudaPackages_11.cudatoolkit
-- cudaPackages_11.cudatoolkit-legacy-runfile
-- cudaPackages_11.cudatoolkit-legacy-runfile.doc
-- cudaPackages_11.cudatoolkit-legacy-runfile.lib
-- cudaPackages_11.cudnn (cudaPackages_11.cudnn.dev ,cudaPackages_11.cudnn.lib ,cudaPackages_11.cudnn.static ,cudaPackages_11.cudnn_8_9 ,cudaPackages_11.cudnn_8_9.dev ,cudaPackages_11.cudnn_8_9.lib ,cudaPackages_11.cudnn_8_9.static)
-- cudaPackages_11.cudnn_8_6 (cudaPackages_11.cudnn_8_6.dev ,cudaPackages_11.cudnn_8_6.lib ,cudaPackages_11.cudnn_8_6.static)
-- cudaPackages_11.cudnn_8_7 (cudaPackages_11.cudnn_8_7.dev ,cudaPackages_11.cudnn_8_7.lib ,cudaPackages_11.cudnn_8_7.static)
-- cudaPackages_11.cudnn_8_8 (cudaPackages_11.cudnn_8_8.dev ,cudaPackages_11.cudnn_8_8.lib ,cudaPackages_11.cudnn_8_8.static)
-- cudaPackages_11.cutensor (cudaPackages_11.cutensor.dev ,cudaPackages_11.cutensor.lib ,cudaPackages_11.cutensor.static)
-- cudaPackages_11.cutensor_1_3 (cudaPackages_11.cutensor_1_3.dev ,cudaPackages_11.cutensor_1_3.lib ,cudaPackages_11.cutensor_1_3.static)
-- cudaPackages_11.cutensor_1_4 (cudaPackages_11.cutensor_1_4.dev ,cudaPackages_11.cutensor_1_4.lib ,cudaPackages_11.cutensor_1_4.static)
-- cudaPackages_11.cutensor_1_5 (cudaPackages_11.cutensor_1_5.dev ,cudaPackages_11.cutensor_1_5.lib ,cudaPackages_11.cutensor_1_5.static)
-- cudaPackages_11.cutensor_1_6 (cudaPackages_11.cutensor_1_6.dev ,cudaPackages_11.cutensor_1_6.lib ,cudaPackages_11.cutensor_1_6.static)
-- cudaPackages_11.fabricmanager (cudaPackages_11.fabricmanager.bin ,cudaPackages_11.fabricmanager.dev ,cudaPackages_11.fabricmanager.lib)
-- cudaPackages_11.libcublas (cudaPackages_11.libcublas.dev ,cudaPackages_11.libcublas.lib ,cudaPackages_11.libcublas.static)
-- cudaPackages_11.libcufft (cudaPackages_11.libcufft.dev ,cudaPackages_11.libcufft.lib ,cudaPackages_11.libcufft.static)
-- cudaPackages_11.libcufile (cudaPackages_11.libcufile.dev ,cudaPackages_11.libcufile.lib ,cudaPackages_11.libcufile.sample ,cudaPackages_11.libcufile.static)
-- cudaPackages_11.libcurand (cudaPackages_11.libcurand.dev ,cudaPackages_11.libcurand.lib ,cudaPackages_11.libcurand.static)
-- cudaPackages_11.libcusolver (cudaPackages_11.libcusolver.dev ,cudaPackages_11.libcusolver.lib ,cudaPackages_11.libcusolver.static)
-- cudaPackages_11.libcusparse (cudaPackages_11.libcusparse.dev ,cudaPackages_11.libcusparse.lib ,cudaPackages_11.libcusparse.static)
-- cudaPackages_11.libnpp (cudaPackages_11.libnpp.dev ,cudaPackages_11.libnpp.lib ,cudaPackages_11.libnpp.static)
-- cudaPackages_11.libnvidia_nscq (cudaPackages_11.libnvidia_nscq.lib)
-- cudaPackages_11.libnvjpeg (cudaPackages_11.libnvjpeg.dev ,cudaPackages_11.libnvjpeg.lib ,cudaPackages_11.libnvjpeg.static)
-- cudaPackages_11.markForCudatoolkitRootHook
-- cudaPackages_11.nccl
-- cudaPackages_11.nccl.dev
-- cudaPackages_11.nsight_compute (cudaPackages_11.nsight_compute.bin)
-- cudaPackages_11.nvidia_fs
-- cudaPackages_11.saxpy
-- cudaPackages_11.setupCudaHook
 - libretranslate (python311Packages.libretranslate)
 - libretranslate.dist (python311Packages.libretranslate.dist)
 - python311Packages.argos-translate-files
@@ -250,6 +131,8 @@ Result of `nixpkgs-review pr 291705` run on x86_64-linux [1](https://github.com/
 - python311Packages.skrl.dist
 - python311Packages.tensorflow-bin
 - python311Packages.tensorflow-bin.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
 - python311Packages.translatehtml
 - python311Packages.translatehtml.dist
 - python311Packages.uproot

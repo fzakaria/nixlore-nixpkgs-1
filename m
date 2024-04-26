@@ -1,176 +1,367 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] systemd: use autoPatchElfHook for dlopen dependencies
-Date: Fri, 26 Apr 2024 21:27:49 +0000
-Message-ID: <307068.patch.2328731ad041@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/make-initrd-ng: Pass contents as JSON
+Date: Fri, 26 Apr 2024 21:27:50 +0000
+Message-ID: <307068.patch.e6c544270cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <307068@nixpkgs.nixlore.dev>
 References: <307068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068/commits/2328731ad041735a2260698574ce6599591f33ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068/commits/e6c544270cf74d8dc2d67e042bfa44d41af30895
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 133 +--------------------
- 1 file changed, 2 insertions(+), 131 deletions(-)
+ nixos/lib/systemd-types.nix                   | 45 +++++++++-----
+ nixos/modules/system/boot/systemd/initrd.nix  |  8 +--
+ .../modules/system/boot/systemd/shutdown.nix  | 10 ++-
+ pkgs/build-support/kernel/make-initrd-ng.nix  |  2 +-
+ .../kernel/make-initrd-ng/Cargo.lock          | 61 ++++++++++++++++---
+ .../kernel/make-initrd-ng/Cargo.toml          |  2 +
+ .../kernel/make-initrd-ng/src/main.rs         | 29 +++++----
+ 7 files changed, 110 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 656661677a9b..97f0d87d0fa4 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -17,6 +17,7 @@
- , gperf
- , getent
- , glibcLocales
-+, autoPatchelfHook
+diff --git a/nixos/lib/systemd-types.nix b/nixos/lib/systemd-types.nix
+index f3bc8e06d9cb..7b5e3b69dda7 100644
+--- a/nixos/lib/systemd-types.nix
++++ b/nixos/lib/systemd-types.nix
+@@ -45,12 +45,35 @@ let
  
-   # glib is only used during tests (test-bus-gvariant, test-bus-marshal)
- , glib
-@@ -290,137 +291,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace \
-       "/usr/lib/systemd/boot/efi" \
-       "$out/lib/systemd/boot/efi"
--  '' + (
--    let
--      # The following patches references to dynamic libraries to ensure that all
--      # the features that are implemented via dlopen(3) are available (or
--      # explicitly deactivated) by pointing dlopen to the absolute store path
--      # instead of relying on the linkers runtime lookup code.
--      #
--      # All of the shared library references have to be handled. When new ones
--      # are introduced by upstream (or one of our patches) they must be
--      # explicitly declared, otherwise the build will fail.
--      #
--      # As of systemd version 247 we've seen a few errors like `libpcre2.… not
--      # found` when using e.g. --grep with journalctl. Those errors should
--      # become less unexpected now.
--      #
--      # There are generally two classes of dlopen(3) calls. Those that we want
--      # to support and those that should be deactivated / unsupported. This
--      # change enforces that we handle all dlopen calls explicitly. Meaning:
--      # There is not a single dlopen call in the source code tree that we did
--      # not explicitly handle.
--      #
--      # In order to do this we introduced a list of attributes that maps from
--      # shared object name to the package that contains them. The package can be
--      # null meaning the reference should be nuked and the shared object will
--      # never be loadable during runtime (because it points at an invalid store
--      # path location).
--      #
--      # To get a list of dynamically loaded libraries issue something like
--      #   `grep -ri '"lib[a-zA-Z0-9-]*\.so[\.0-9a-zA-z]*"'' $src`
--      # and update the list below.
--      dlopenLibs =
--        let
--          opt = condition: pkg: if condition then pkg else null;
--        in
--        [
--          # bpf compilation support. We use libbpf 1 now.
--          { name = "libbpf.so.1"; pkg = opt withLibBPF libbpf; }
--          { name = "libbpf.so.0"; pkg = null; }
+   inherit (lib.types)
+     attrsOf
++    coercedTo
+     lines
+     listOf
+     nullOr
++    oneOf
++    package
+     path
+     submodule
+     ;
++
++  initrdStorePathModule = { config, ... }: {
++    options = {
++      enable = (mkEnableOption "copying of this file and symlinking it") // { default = true; };
++
++      target = mkOption {
++        type = nullOr path;
++        description = ''
++          Path of the symlink.
++        '';
++        default = null;
++      };
++
++      source = mkOption {
++        type = path;
++        description = "Path of the source file.";
++      };
++    };
++  };
++
+ in
+ 
+ {
+@@ -86,31 +109,23 @@ in
+   automounts = listOf (submodule [ stage2AutomountOptions unitConfig automountConfig ]);
+   initrdAutomounts = attrsOf (submodule [ stage1AutomountOptions unitConfig automountConfig ]);
+ 
++  initrdStorePath = listOf (coercedTo
++    (oneOf [ singleLineStr package ])
++    (source: { inherit source; })
++    (submodule initrdStorePathModule));
++
+   initrdContents = attrsOf (submodule ({ config, options, name, ... }: {
++    imports = [ initrdStorePathModule ];
+     options = {
+-      enable = (mkEnableOption "copying of this file and symlinking it") // { default = true; };
 -
--          # We did never provide support for libxkbcommon
--          { name = "libxkbcommon.so.0"; pkg = null; }
--
--          # qrencode
--          { name = "libqrencode.so.4"; pkg = opt withQrencode qrencode; }
--          { name = "libqrencode.so.3"; pkg = null; }
--
--          # Password quality
--          # We currently do not package passwdqc, only libpwquality.
--          { name = "libpwquality.so.1"; pkg = opt withPasswordQuality libpwquality; }
--          { name = "libpasswdqc.so.1"; pkg = null; }
--
--          # Only include cryptsetup if it is enabled. We might not be able to
--          # provide it during "bootstrap" in e.g. the minimal systemd build as
--          # cryptsetup has udev (aka systemd) in it's dependencies.
--          { name = "libcryptsetup.so.12"; pkg = opt withCryptsetup cryptsetup; }
--
--          # We are using libidn2 so we only provide that and ignore the others.
--          # Systemd does this decision during configure time and uses ifdef's to
--          # enable specific branches. We can safely ignore (nuke) the libidn "v1"
--          # libraries.
--          { name = "libidn2.so.0"; pkg = opt withLibidn2 libidn2; }
--          { name = "libidn.so.12"; pkg = null; }
--          { name = "libidn.so.11"; pkg = null; }
--
--          # journalctl --grep requires libpcre so let's provide it
--          { name = "libpcre2-8.so.0"; pkg = pcre2; }
--
--          # Support for TPM2 in systemd-cryptsetup, systemd-repart and systemd-cryptenroll
--          { name = "libtss2-esys.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
--          { name = "libtss2-rc.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
--          { name = "libtss2-mu.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
--          { name = "libtss2-tcti-"; pkg = opt withTpm2Tss tpm2-tss; }
--          { name = "libfido2.so.1"; pkg = opt withFido2 libfido2; }
--
--          # inspect-elf support
--          { name = "libelf.so.1"; pkg = opt withCoredump elfutils; }
--          { name = "libdw.so.1"; pkg = opt withCoredump elfutils; }
--
--          # Support for PKCS#11 in systemd-cryptsetup, systemd-cryptenroll and systemd-homed
--          { name = "libp11-kit.so.0"; pkg = opt (withHomed || withCryptsetup) p11-kit; }
--
--          # Compression
--          { name = "liblz4.so.1"; pkg = opt withCompression lz4; }
--          { name = "liblzma.so.5"; pkg = opt withCompression xz; }
--          { name = "libzstd.so.1"; pkg = opt withCompression zstd; }
--
--          { name = "libip4tc.so.2"; pkg = opt withIptables iptables; }
--          { name = "libarchive.so.13"; pkg = opt withLibarchive libarchive; }
--          { name = "libkmod.so.2"; pkg = opt withKmod kmod; }
--          { name = "libgcrypt.so.20"; pkg = opt wantGcrypt libgcrypt; }
--        ];
--
--      patchDlOpen = dl:
--        let
--          library = "${lib.makeLibraryPath [ dl.pkg ]}/${dl.name}";
--        in
--        if dl.pkg == null then ''
--          # remove the dependency on the library by replacing it with an invalid path
--          for file in $(grep -lr '"${dl.name}"' src); do
--            echo "patching dlopen(\"${dl.name}\", …) in $file to an invalid store path ("${builtins.storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/${dl.name}")…"
--            substituteInPlace "$file" --replace '"${dl.name}"' '"${builtins.storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-not-implemented/${dl.name}"'
--          done
--        '' else ''
--          # ensure that the library we provide actually exists
--          if ! [ -e ${library} ]; then
--            # exceptional case, details:
--            # https://github.com/systemd/systemd-stable/blob/v249-stable/src/shared/tpm2-util.c#L157
--            if ! [[ "${library}" =~ .*libtss2-tcti-$ ]]; then
--              echo 'The shared library `${library}` does not exist but was given as substitute for `${dl.name}`'
--              exit 1
--            fi
--          fi
--          # make the path to the dependency explicit
--          for file in $(grep -lr '"${dl.name}"' src); do
--            echo "patching dlopen(\"${dl.name}\", …) in $file to ${library}…"
--            substituteInPlace "$file" --replace '"${dl.name}"' '"${library}"'
--          done
--
+-      target = mkOption {
+-        type = path;
+-        description = ''
+-          Path of the symlink.
 -        '';
--    in
--    # patch all the dlopen calls to contain absolute paths to the libraries
--    lib.concatMapStringsSep "\n" patchDlOpen dlopenLibs
--  )
--  # finally ensure that there are no left-over dlopen calls (or rather strings
--  # pointing to shared libraries) that we didn't handle
--  + ''
--    if grep -qr '"lib[a-zA-Z0-9-]*\.so[\.0-9a-zA-z]*"' src; then
--      echo "Found unhandled dynamic library calls: "
--      grep -r '"lib[a-zA-Z0-9-]*\.so[\.0-9a-zA-z]*"' src
--      exit 1
--    fi
-   ''
-   # Finally, patch shebangs in scripts used at build time. This must not patch
-   # scripts that will end up in the output, to avoid build platform references
-@@ -448,6 +318,7 @@ stdenv.mkDerivation (finalAttrs: {
-       glibcLocales
-       getent
-       m4
-+      autoPatchelfHook
+-        default = name;
+-      };
+-
+       text = mkOption {
+         default = null;
+         type = nullOr lines;
+         description = "Text of the file.";
+       };
+-
+-      source = mkOption {
+-        type = path;
+-        description = "Path of the source file.";
+-      };
+     };
  
-       intltool
-       gettext
+     config = {
++      target = mkDefault name;
+       source = mkIf (config.text != null) (
+         let name' = "initrd-" + baseNameOf name;
+         in mkDerivedConfig options.text (pkgs.writeText name')
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 24b4ba5ecc22..9f813eab2e2d 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -112,8 +112,7 @@ let
+     inherit (config.boot.initrd) compressor compressorArgs prepend;
+     inherit (cfg) strip;
+ 
+-    contents = map (path: { object = path; symlink = ""; }) (subtractLists cfg.suppressedStorePaths cfg.storePaths)
+-      ++ mapAttrsToList (_: v: { object = v.source; symlink = v.target; }) (filterAttrs (_: v: v.enable) cfg.contents);
++    contents = lib.filter ({ source, ... }: !lib.elem source cfg.suppressedStorePaths) cfg.storePaths;
+   };
+ 
+ in {
+@@ -172,7 +171,7 @@ in {
+       description = ''
+         Store paths to copy into the initrd as well.
+       '';
+-      type = with types; listOf (oneOf [ singleLineStr package ]);
++      type = utils.systemdUtils.types.initrdStorePath;
+       default = [];
+     };
+ 
+@@ -491,7 +490,8 @@ in {
+         "${pkgs.libfido2}/lib/libfido2.so.1"
+       ] ++ optionals cfg.package.withKmod [
+         "${pkgs.kmod.lib}/lib/libkmod.so.2"
+-      ] ++ jobScripts;
++      ] ++ jobScripts
++      ++ map (c: builtins.removeAttrs c ["text"]) (builtins.attrValues cfg.contents);
+ 
+       targets.initrd.aliases = ["default.target"];
+       units =
+diff --git a/nixos/modules/system/boot/systemd/shutdown.nix b/nixos/modules/system/boot/systemd/shutdown.nix
+index 5c2525a57b4b..48477954e20c 100644
+--- a/nixos/modules/system/boot/systemd/shutdown.nix
++++ b/nixos/modules/system/boot/systemd/shutdown.nix
+@@ -2,10 +2,7 @@
+ 
+   cfg = config.systemd.shutdownRamfs;
+ 
+-  ramfsContents = let
+-    storePaths = map (p: "${p}\n") cfg.storePaths;
+-    contents = lib.mapAttrsToList (_: v: "${v.source}\n${v.target}") (lib.filterAttrs (_: v: v.enable) cfg.contents);
+-  in pkgs.writeText "shutdown-ramfs-contents" (lib.concatStringsSep "\n" (storePaths ++ contents));
++  ramfsContents = pkgs.writeText "shutdown-ramfs-contents.json" (builtins.toJSON cfg.storePaths);
+ 
+ in {
+   options.systemd.shutdownRamfs = {
+@@ -24,7 +21,7 @@ in {
+       description = ''
+         Store paths to copy into the shutdown ramfs as well.
+       '';
+-      type = lib.types.listOf lib.types.singleLineStr;
++      type = utils.systemdUtils.types.initrdStorePath;
+       default = [];
+     };
+   };
+@@ -35,7 +32,8 @@ in {
+       "/etc/initrd-release".source = config.environment.etc.os-release.source;
+       "/etc/os-release".source = config.environment.etc.os-release.source;
+     };
+-    systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"];
++    systemd.shutdownRamfs.storePaths = [pkgs.runtimeShell "${pkgs.coreutils}/bin"]
++      ++ map (c: builtins.removeAttrs c ["text"]) (builtins.attrValues cfg.contents);
+ 
+     systemd.mounts = [{
+       what = "tmpfs";
+diff --git a/pkgs/build-support/kernel/make-initrd-ng.nix b/pkgs/build-support/kernel/make-initrd-ng.nix
+index 65e143cb7349..c70e9cc6dc2e 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng.nix
++++ b/pkgs/build-support/kernel/make-initrd-ng.nix
+@@ -72,7 +72,7 @@ in
+   ${if makeUInitrd then "uInitrdCompression" else null} = uInitrdCompression;
+ 
+   passAsFile = ["contents"];
+-  contents = lib.concatMapStringsSep "\n" ({ object, symlink, ... }: "${object}\n${lib.optionalString (symlink != null) symlink}") contents + "\n";
++  contents = builtins.toJSON contents;
+ 
+   nativeBuildInputs = [makeInitrdNGTool libarchive] ++ lib.optional makeUInitrd ubootTools ++ lib.optional strip binutils;
+ 
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock b/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
+index 61f71f642777..ce5f5ef00971 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
++++ b/pkgs/build-support/kernel/make-initrd-ng/Cargo.lock
+@@ -29,11 +29,17 @@ version = "0.3.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ce23b50ad8242c51a442f3ff322d56b02f08852c77e4c0b4d3fd684abc89c683"
+ 
++[[package]]
++name = "itoa"
++version = "1.0.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "49f1f14873335454500d59611f1cf4a4b0f786f9ac11f4312a78e4cf2566695b"
++
+ [[package]]
+ name = "log"
+-version = "0.4.20"
++version = "0.4.21"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b5e6163cb8c49088c2c36f57875e58ccd8c87c7427f7fbd50ea6710b2f3f2e8f"
++checksum = "90ed8c1e510134f979dbc4f070f87d4313098b704861a105fe34231c70a3901c"
+ 
+ [[package]]
+ name = "make-initrd-ng"
+@@ -41,6 +47,8 @@ version = "0.1.0"
+ dependencies = [
+  "eyre",
+  "goblin",
++ "serde",
++ "serde_json",
+ ]
+ 
+ [[package]]
+@@ -57,22 +65,28 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+ 
+ [[package]]
+ name = "proc-macro2"
+-version = "1.0.78"
++version = "1.0.86"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e2422ad645d89c99f8f3e6b88a9fdeca7fabeac836b1002371c4367c8f984aae"
++checksum = "5e719e8df665df0d1c8fbfd238015744736151d4445ec0836b8e628aae103b77"
+ dependencies = [
+  "unicode-ident",
+ ]
+ 
+ [[package]]
+ name = "quote"
+-version = "1.0.35"
++version = "1.0.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "291ec9ab5efd934aaf503a6466c5d5251535d108ee747472c3977cc5acc868ef"
++checksum = "0fa76aaf39101c457836aec0ce2316dbdc3ab723cdda1c6bd4e6ad4208acaca7"
+ dependencies = [
+  "proc-macro2",
+ ]
+ 
++[[package]]
++name = "ryu"
++version = "1.0.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f3cb5ba0dc43242ce17de99c180e96db90b235b8a9fdc9543c96d2209116bd9f"
++
+ [[package]]
+ name = "scroll"
+ version = "0.11.0"
+@@ -93,11 +107,42 @@ dependencies = [
+  "syn",
+ ]
+ 
++[[package]]
++name = "serde"
++version = "1.0.203"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7253ab4de971e72fb7be983802300c30b5a7f0c2e56fab8abfc6a214307c0094"
++dependencies = [
++ "serde_derive",
++]
++
++[[package]]
++name = "serde_derive"
++version = "1.0.203"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "500cbc0ebeb6f46627f50f3f5811ccf6bf00643be300b4c3eabc0ef55dc5b5ba"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn",
++]
++
++[[package]]
++name = "serde_json"
++version = "1.0.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d947f6b3163d8857ea16c4fa0dd4840d52f3041039a85decd46867eb1abef2e4"
++dependencies = [
++ "itoa",
++ "ryu",
++ "serde",
++]
++
+ [[package]]
+ name = "syn"
+-version = "2.0.48"
++version = "2.0.68"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0f3531638e407dfc0814761abb7c00a5b54992b849452a0646b7f65c9f770f3f"
++checksum = "901fa70d88b9d6c98022e23b4136f9f3e54e4662c3bc1bd1d84a42a9a0f0c1e9"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml b/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
+index 028833c12bb5..69081b94d892 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
++++ b/pkgs/build-support/kernel/make-initrd-ng/Cargo.toml
+@@ -9,3 +9,5 @@ edition = "2018"
+ [dependencies]
+ eyre = "0.6.8"
+ goblin = "0.5.0"
++serde = { version = "1.0", features = ["derive"] }
++serde_json = "1.0"
+diff --git a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+index daa688976c6c..cb4200214684 100644
+--- a/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
++++ b/pkgs/build-support/kernel/make-initrd-ng/src/main.rs
+@@ -3,7 +3,6 @@ use std::env;
+ use std::ffi::{OsStr, OsString};
+ use std::fs;
+ use std::hash::Hash;
+-use std::io::{BufRead, BufReader};
+ use std::iter::FromIterator;
+ use std::os::unix;
+ use std::path::{Component, Path, PathBuf};
+@@ -11,6 +10,13 @@ use std::process::Command;
+ 
+ use eyre::Context;
+ use goblin::{elf::Elf, Object};
++use serde::Deserialize;
++
++#[derive(Deserialize, Debug)]
++struct StoreInput {
++    source: String,
++    target: Option<String>,
++}
+ 
+ struct NonRepeatingQueue<T> {
+     queue: VecDeque<T>,
+@@ -231,26 +237,23 @@ fn handle_path(
+ 
+ fn main() -> eyre::Result<()> {
+     let args: Vec<String> = env::args().collect();
+-    let input =
+-        fs::File::open(&args[1]).wrap_err_with(|| format!("failed to open file {:?}", &args[1]))?;
++    let contents =
++        fs::read(&args[1]).wrap_err_with(|| format!("failed to open file {:?}", &args[1]))?;
++    let input = serde_json::from_slice::<Vec<StoreInput>>(&contents)
++        .wrap_err_with(|| format!("failed to parse JSON in {:?}", &args[1]))?;
+     let output = &args[2];
+     let out_path = Path::new(output);
+ 
+     let mut queue = NonRepeatingQueue::<Box<Path>>::new();
+ 
+-    let mut lines = BufReader::new(input).lines();
+-    while let Some(obj) = lines.next() {
+-        // Lines should always come in pairs
+-        let obj = obj?;
+-        let sym = lines.next().unwrap()?;
+-
+-        let obj_path = Path::new(&obj);
++    for sp in input {
++        let obj_path = Path::new(&sp.source);
+         queue.push_back(Box::from(obj_path));
+-        if !sym.is_empty() {
+-            println!("{} -> {}", &sym, &obj);
++        if let Some(target) = sp.target {
++            println!("{} -> {}", &target, &sp.source);
+             // We don't care about preserving symlink structure here
+             // nearly as much as for the actual objects.
+-            let link_string = format!("{}/{}", output, sym);
++            let link_string = format!("{}/{}", output, target);
+             let link_path = Path::new(&link_string);
+             let mut link_parent = link_path.to_path_buf();
+             link_parent.pop();

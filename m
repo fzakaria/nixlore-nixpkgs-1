@@ -1,52 +1,62 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] fixes for package
-Date: Fri, 26 Apr 2024 21:48:52 +0000
-Message-ID: <307074.patch.880ad2fa4858@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] fixes for module
+Date: Fri, 26 Apr 2024 21:48:53 +0000
+Message-ID: <307074.patch.384773eefb33@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/880ad2fa48581eb757e7d5ed83727988f09155c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/384773eefb33aeca6e9d659881c5906788cd38c7
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/package.nix | 27 ---------------------------
- 1 file changed, 27 deletions(-)
- delete mode 100644 pkgs/by-name/te/package.nix
+ nixos/modules/hardware/temp-throttle.nix | 27 +++++++++++++++---------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/te/package.nix b/pkgs/by-name/te/package.nix
-deleted file mode 100644
-index 858bdb926e63..000000000000
---- a/pkgs/by-name/te/package.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib, stdenv, fetchFromGithub }:
--
--pkgs.stdenv.mkDerivation {
--  pname = "temp-throttle";
--  version = "3.01";
--  src = pkgs.fetchFromGitHub {
--    owner = "Sepero";
--    repo = "temp-throttle";
--    rev = "fd4a429a3cba0eb980f91c81e9ef5bd70f4d94c2";
--    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
--  };
--  meta = with lib; {
--    homepage = "https://github.com/Sepero/temp-throttle";
--    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
--    mainProgram = "temp-throttle";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ Sepero ];
--  };
--
--  installPhase = ''
--    mkdir -p $out/bin $out/etc
--    cp usr/sbin/temp-throttle $out/bin/
--    cp etc/temp-throttle.conf $out/etc/temp-throttle.conf.example
--  '';
--}
--
+diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
+index 674ae755cf0b..13159b0f0044 100644
+--- a/nixos/modules/hardware/temp-throttle.nix
++++ b/nixos/modules/hardware/temp-throttle.nix
+@@ -2,22 +2,29 @@
+ 
+ let
+   cfg = config.services.temp-throttle;
+-  configFile = with builtins;
+-    "MAX_TEMP=" + toString cfg.max_temp + "\n" +
+-    (if cfg.interval  != null then "INTERVAL="  + toString cfg.interval + "\n" else "") +
+-    (if cfg.temp_file != null then "TEMP_FILE=" + cfg.interval          + "\n" else "") +
+-    (if cfg.core      != null then "CORE="      + toString cfg.core     + "\n" else "") +
+-    (if cfg.log_file  != null then "LOG_FILE="  + cfg.interval          + "\n" else "")
++  configFile = let toString = builtins.toString; in
++    "MAX_TEMP=${toString cfg.max_temp}\n" +
++    lib.optionalString (cfg.interval  != null) "INTERVAL=${toString cfg.interval}\n" +
++    lib.optionalString (cfg.temp_file != null) "TEMP_FILE=${cfg.temp_file}\n" +
++    lib.optionalString (cfg.core      != null) "CORE=${toString cfg.core}\n" +
++    lib.optionalString (cfg.log_file  != null) "LOG_FILE=${cfg.log_file}\n"
+   ;
+ in
+ {
+-  options = with lib; with lib.types; {
++  options = 
++  let
++    mkOption = lib.mkOption;
++    nullOr = lib.types.nullOr;
++    str = lib.types.str;
++    int = lib.types.int;
++  in
++  {
+     services.temp-throttle = {
+-      enable = mkEnableOption "Whether to enable temp-throttle service";
++      enable = lib.mkEnableOption "Whether to enable temp-throttle service";
+       package = mkOption {
+-        type = package;
++        type = lib.types.package;
+         default = pkgs.temp-throttle;
+-        defaultText = literalExpression "pkgs.temp-throttle";
++        defaultText = lib.literalExpression "pkgs.temp-throttle";
+       };
+       max_temp = mkOption {
+         type = int;

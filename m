@@ -1,17 +1,15 @@
-From: "zlepper" <zlepper@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2024.1 -> 2024.1.2
-Date: Fri, 26 Apr 2024 04:18:42 +0000
-Message-ID: <306356.c2078600937@nixpkgs.nixlore.dev>
-In-Reply-To: <306356@nixpkgs.nixlore.dev>
-References: <306356@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.7.1_=E2=86=92_1.7.2?=
+Date: Fri, 26 Apr 2024 05:51:41 +0000
+Message-ID: <306092.c2078679654@nixpkgs.nixlore.dev>
+In-Reply-To: <306092@nixpkgs.nixlore.dev>
+References: <306092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306356#issuecomment-2078600937
-X-GitHub-Login: zlepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306092#issuecomment-2078679654
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you re-run the script and rebase? I did a re-run here and did not match properly, likely outdated by now.
-
-Script has been rerun and git rebased :)
+@GrahamcOfBorg build easycrypt framac

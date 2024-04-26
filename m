@@ -1,23 +1,38 @@
-From: "keksbg" <keksbg@users.noreply.github.com>
+From: "Stella" <keksbg@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: remove keksbg
-Date: Fri, 26 Apr 2024 18:35:55 +0000
-Message-ID: <307027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Removed `keksbg` from maintainers
+Date: Fri, 26 Apr 2024 18:35:56 +0000
+Message-ID: <307027.patch.8657c0b7c4e3@nixpkgs.nixlore.dev>
+In-Reply-To: <307027@nixpkgs.nixlore.dev>
+References: <307027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307027/commits/8657c0b7c4e329b20537042f0b739c49d4666b7f
 X-GitHub-Login: keksbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-tl;dr: Removed self from maintainers due to inactivity.
-
-I've been inactive for some time on nixpkgs and haven't been able to maintain the dwarfs package. Recently there was also a PR requesting an update which I can't really do.
-
-I haven't been using nix for some time, I've switched away from NixOS and won't be doing much with nix for the foreseeable future. As such, I'm removing myself from all maintainer roles for the time being.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/307027
-base-commit: cdb768311c9cb84db47a1b6aaec3f51c5a773379
+ maintainers/maintainer-list.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7641288dceaf..2ab459c3edb1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10381,15 +10381,6 @@
+     github = "keenanweaver";
+     githubId = 37268985;
+   };
+-  keksbg = {
+-    email = "keksbg@riseup.net";
+-    name = "Stella";
+-    github = "keksbg";
+-    githubId = 10682187;
+-    keys = [{
+-      fingerprint = "AB42 1F18 5A19 A160 AD77  9885 3D6D CA5B 6F2C 2A7A";
+-    }];
+-  };
+   keldu = {
+     email = "mail@keldu.de";
+     github = "keldu";

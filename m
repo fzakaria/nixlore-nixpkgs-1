@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcpu: 0.7.0 -> 0.8.0
-Date: Fri, 26 Apr 2024 08:40:22 +0000
-Message-ID: <306683.merged.1714120822@nixpkgs.nixlore.dev>
-In-Reply-To: <306683@nixpkgs.nixlore.dev>
-References: <306683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] R: 4.3.3 -> 4.4.0
+Date: Fri, 26 Apr 2024 08:46:35 +0000
+Message-ID: <306933.c2078927918@nixpkgs.nixlore.dev>
+In-Reply-To: <306933@nixpkgs.nixlore.dev>
+References: <306933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306683
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306933#issuecomment-2078927918
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14765c6f4a3d7a4cc7c75bed4d311bd2bf83c05.
+Should I also bump CRAN packages?

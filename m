@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.azure-mgmt-frontdoor: 1.1.0 -> 1.2.0
-Date: Fri, 26 Apr 2024 17:53:55 +0000
-Message-ID: <307021.c2079832063@nixpkgs.nixlore.dev>
-In-Reply-To: <307021@nixpkgs.nixlore.dev>
-References: <307021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: add sarcasticadmin as maintainer
+Date: Fri, 26 Apr 2024 17:55:28 +0000
+Message-ID: <307015.r2025571233@nixpkgs.nixlore.dev>
+In-Reply-To: <307015@nixpkgs.nixlore.dev>
+References: <307015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307021#issuecomment-2079832063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307015#pullrequestreview-2025571233
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.azure-mgmt-frontdoor
-- python311Packages.azure-mgmt-frontdoor.dist
-- python312Packages.azure-mgmt-frontdoor
-- python312Packages.azure-mgmt-frontdoor.dist
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

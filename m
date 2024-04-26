@@ -1,41 +1,40 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_068/100]_template-glib:_3.36.1_=E2=86=92_3.36.2?=
-Date: Fri, 26 Apr 2024 20:05:15 +0000
-Message-ID: <307048.patch.4076034b1e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] xdg-desktop-portal: Add missing gobject-introspection
+Date: Fri, 26 Apr 2024 20:05:16 +0000
+Message-ID: <307048.patch.9719df6297b9@nixpkgs.nixlore.dev>
 In-Reply-To: <307048@nixpkgs.nixlore.dev>
 References: <307048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307048/commits/4076034b1e0b25d323f71e48a98b3ea79143bd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307048/commits/9719df6297b9f2d6857ccb07096caa420ce23f64
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/template-glib/-/compare/3.36.1...3.36.2
-
-Changelog-Reviewed-By: Maxine Aubrey <max@ine.dev>
+This is needed to find GLib typelib:
+ImportError: cannot import name GLib, introspection typelib not found
 ---
- pkgs/development/libraries/template-glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/template-glib/default.nix b/pkgs/development/libraries/template-glib/default.nix
-index fae25d959d3d..71960010d56d 100644
---- a/pkgs/development/libraries/template-glib/default.nix
-+++ b/pkgs/development/libraries/template-glib/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 626c40f3bb33..60249c76b37d 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -20,6 +20,7 @@
+ , pipewire
+ , gdk-pixbuf
+ , librsvg
++, gobject-introspection
+ , python3
+ , pkg-config
+ , stdenv
+@@ -97,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "template-glib";
--  version = "3.36.1";
-+  version = "3.36.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "OxZ6Fzha10WvviD634EGxm0wxb10bVqh2b236AP2pQM=";
-+    hash = "sha256-ACDzpAGIjOdjs6F1CML1jpGXKkg6DFR6/bfMviVhmUg=";
-   };
- 
-   nativeBuildInputs = [
+   nativeCheckInputs = [
++    gobject-introspection
+     python3.pkgs.pytest
+     python3.pkgs.python-dbusmock
+     python3.pkgs.pygobject3

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/36] azure-cli-extensions.stack-hci-vm: 0.1.11 -> 1.1.2
-Date: Fri, 26 Apr 2024 14:50:34 +0000
-Message-ID: <306999.patch.1d2f7c411eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/36] azure-cli-extensions.support: 1.0.3 -> 1.0.4
+Date: Fri, 26 Apr 2024 14:50:35 +0000
+Message-ID: <306999.patch.dc9d2bd330be@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/1d2f7c411eb38c0ea4d1ea87d91d2d7172d897c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/dc9d2bd330be2b4db08613e941edbaa396b6b1d5
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/admin/azure-cli/extensions-generated.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/admin/azure-cli/extensions-generated.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index da50f9fc6a80..314e9228abad 100644
+index 314e9228abad..4b07c2abbd3c 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -897,10 +897,10 @@
+@@ -953,9 +953,9 @@
    };
-   stack-hci-vm = mkAzExtension rec {
-     pname = "stack-hci-vm";
--    version = "0.1.11";
--    url = "https://hybridaksstorage.z13.web.core.windows.net/SelfServiceVM/CLI/stack_hci_vm-${version}.1-py3-none-any.whl";
--    sha256 = "cc99134288545178d08b18abd5b7c9e3d099d2add8b52ab9308f6c5fd97ae60c";
--    description = "Microsoft Azure Command-Line Tools AzureStackHCIClient Extension ";
-+    version = "1.1.2";
-+    url = "https://hybridaksstorage.z13.web.core.windows.net/SelfServiceVM/CLI/stack_hci_vm-${version}-py3-none-any.whl";
-+    sha256 = "eac2401a6aebfcacd2f9d7dd468c00024b2b83ecfe72e33c77697b04a2af0d20";
-+    description = "Microsoft Azure Command-Line Tools Stack-HCi-VM Extension";
+   support = mkAzExtension rec {
+     pname = "support";
+-    version = "1.0.3";
++    version = "1.0.4";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/support-${version}-py2.py3-none-any.whl";
+-    sha256 = "9f5b4ebc6a90b48d2a3c18ce7b74d89240275dcf23aa836b8509882b1ee28c56";
++    sha256 = "ac554e2b6362a9a6ff8e03000730df31dd72781aba8bbdcf05ceb44ce1b680a0";
+     description = "Microsoft Azure Command-Line Tools Support Extension";
    };
-   standbypool = mkAzExtension rec {
-     pname = "standbypool";
+   timeseriesinsights = mkAzExtension rec {

@@ -1,17 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.5 -> 1.0.6
-Date: Fri, 26 Apr 2024 23:02:23 +0000
-Message-ID: <307002.r2025965764@nixpkgs.nixlore.dev>
-In-Reply-To: <307002@nixpkgs.nixlore.dev>
-References: <307002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Fri, 26 Apr 2024 23:02:26 +0000
+Message-ID: <306767.c2080216041@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307002#pullrequestreview-2025965764
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2080216041
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+I forgot to say that I added the `pie` hardening flag as it is disabled by default.
+I know it's not too important, but a networking multiplayer version is being worked on.

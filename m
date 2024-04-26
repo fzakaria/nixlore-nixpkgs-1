@@ -1,40 +1,55 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] removed trailing whitespace
-Date: Fri, 26 Apr 2024 21:48:54 +0000
-Message-ID: <307074.patch.868983d83e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] corrected package location
+Date: Fri, 26 Apr 2024 21:48:55 +0000
+Message-ID: <307074.patch.218e466a9dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/868983d83e98b40d1ec87e5f732bb0a895e43efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/218e466a9dfd56e08b176385e9a88dc091af10c2
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/temp-throttle.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/te/temp-throttle/package.nix | 30 +++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/te/temp-throttle/package.nix
 
-diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
-index 13159b0f0044..a8e1a2fd0732 100644
---- a/nixos/modules/hardware/temp-throttle.nix
-+++ b/nixos/modules/hardware/temp-throttle.nix
-@@ -11,7 +11,7 @@ let
-   ;
- in
- {
--  options = 
-+  options =
-   let
-     mkOption = lib.mkOption;
-     nullOr = lib.types.nullOr;
-@@ -62,7 +62,7 @@ in
-         pkgs.bash
-       ];
-       serviceConfig = with builtins; {
--        ExecStart = "${cfg.package}/bin/temp-throttle -c " + 
-+        ExecStart = "${cfg.package}/bin/temp-throttle -c " +
-           toFile "temp-throttle.conf" configFile;
-         Type = "simple";
-       };
+diff --git a/pkgs/by-name/te/temp-throttle/package.nix b/pkgs/by-name/te/temp-throttle/package.nix
+new file mode 100644
+index 000000000000..b0632744a754
+--- /dev/null
++++ b/pkgs/by-name/te/temp-throttle/package.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub }:
++
++let
++  version = "3.01";
++in
++stdenv.mkDerivation {
++  inherit version;
++  pname = "temp-throttle";
++  src = fetchFromGitHub {
++    owner = "Sepero";
++    repo = "temp-throttle";
++    rev = "v${version}";
++    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
++  };
++  meta = with lib; {
++    homepage = "https://github.com/Sepero/temp-throttle";
++    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
++    mainProgram = "temp-throttle";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ Sepero ];
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin $out/etc
++    cp usr/sbin/temp-throttle $out/bin/
++    cp etc/temp-throttle.conf $out/etc/temp-throttle.conf.example
++  '';
++}
++

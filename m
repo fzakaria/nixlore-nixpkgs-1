@@ -1,86 +1,45 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] melonDS: 0.9.5-unstable-2024-01-17 -> 0.9.5-unstable-2024-04-18
-Date: Fri, 26 Apr 2024 13:31:58 +0000
-Message-ID: <306979.patch.d3a2542d8559@nixpkgs.nixlore.dev>
-In-Reply-To: <306979@nixpkgs.nixlore.dev>
-References: <306979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] energyplus: init at 24.1.0
+Date: Fri, 26 Apr 2024 13:32:42 +0000
+Message-ID: <306971.c2079406414@nixpkgs.nixlore.dev>
+In-Reply-To: <306971@nixpkgs.nixlore.dev>
+References: <306971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306979/commits/d3a2542d8559f13d2846c78d1c015374434d2da5
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306971#issuecomment-2079406414
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melonDS/package.nix | 30 +++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ Solved
+If the `fixupPhase` is enabled, we get the following errors btw
+```
+RPATH of binary /nix/store/20fgr0lmipjxh4p7k4q9ykbfxfhhpx7q-energyplus-24.1.0/bin/energyplus contains a forbidden reference to /build/
+/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 74: pop_var_context: head of shell_variables not a function context
+/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 1410: pop_var_context: head of shell_variables not a function context
+/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 1549: pop_var_context: head of shell_variables not a function context
+```
+I don't know what they mean yet and I'm still looking into them. Help is also appreciated.
 
-diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
-index bb0499f97277..334b5909496c 100644
---- a/pkgs/by-name/me/melonDS/package.nix
-+++ b/pkgs/by-name/me/melonDS/package.nix
-@@ -3,13 +3,14 @@
- , cmake
- , extra-cmake-modules
- , fetchFromGitHub
-+, libGL
- , libarchive
- , libpcap
- , libsForQt5
- , libslirp
--, libGL
- , pkg-config
- , stdenv
-+, unstableGitUpdater
- , wayland
- , zstd
- }:
-@@ -22,13 +23,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "melonDS";
--  version = "0.9.5-unstable-2024-01-17";
-+  version = "0.9.5-unstable-2024-04-18";
- 
-   src = fetchFromGitHub {
-     owner = "melonDS-emu";
-     repo = "melonDS";
--    rev = "7897bd387bfd37615a049eba28d02dc23cfa5194";
--    hash = "sha256-7BrUa8QJnudJkiCtuBdfar+FeeJSrdMGJdhXrPP6uww=";
-+    rev = "ba8d547dfa81539f4e8474152d92e866ad89241b";
-+    hash = "sha256-va4KegM2z0GSA43goUynRPNPvQnrV2b8oNOfLKPE+Zc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -55,9 +56,30 @@ stdenv.mkDerivation (finalAttrs: {
-     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpcap ]}"
-   ];
- 
-+  passthru = {
-+    updateScript = unstableGitUpdater { };
-+  };
-+
-   meta = {
-     homepage = "https://melonds.kuribo64.net/";
-     description = "Work in progress Nintendo DS emulator";
-+    longDescription = ''
-+      melonDS aims at providing fast and accurate Nintendo DS emulation. While
-+      it is still a work in progress, it has a pretty solid set of features:
-+
-+      - Nearly complete core (CPU, video, audio, ...)
-+      - JIT recompiler for fast emulation
-+      - OpenGL renderer, 3D upscaling
-+      - RTC, microphone, lid close/open
-+      - Joystick support
-+      - Savestates
-+      - Various display position/sizing/rotation modes
-+      - (WIP) Wifi: local multiplayer, online connectivity
-+      - (WIP) DSi emulation
-+      - DLDI
-+      - (WIP) GBA slot add-ons
-+      - and more are planned!
-+    '';
-     license = with lib.licenses; [ gpl3Plus ];
-     mainProgram = "melonDS";
-     maintainers = with lib.maintainers; [
+---
+
+Update: Ok the latter errors don't seem to be relevant following this answer here: https://discourse.nixos.org/t/bash-pop-var-context-head-of-shell-variables-not-a-function-context/26324/3. So I'll just focus on the first line reported here
+
+---
+
+Update: I found nothing really comparable except for open threads so I took a deeper look into the `RPATH` of the binary and it looks like it really includes a random reference to the build dir
+```
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [/build/source/build/Products::/nix/store/df1h9w5pvgg64ljkja2vcq12a2adv0al-energyplus-24.1.0/lib:/nix/store/j6mwswpa6zqhdm1lm2lv9iix3arn774g-glibc-2.38-27/lib:/nix/store/giyri337jb6sa1qyff6qp771qfq10yhf-gcc-12.3.0-lib/lib]
+ 0x000000000000000c (INIT)               0x40b000
+ 0x000000000000000d (FINI)               0x422cf0
+```
+---
+
+Update: I was able to resolve this manually on my machine by copying the binary from the store and running `patchelf --shrink-rpath energyplus` on it. But I couldn't incorporate this into the build process yet.
+
+---
+
+Update: Just found out that shrinking the RPATH is already a step in the fixupPhase and for some reason it removes the references to the libenergyplusapi.so, so I just decided to use `dontPatchELF` in the end.

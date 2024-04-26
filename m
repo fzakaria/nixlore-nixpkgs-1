@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove patka
+Subject: Re: [PATCH 0/1] nixos/tayga: add mappings option
 Date: Fri, 26 Apr 2024 20:17:48 +0000
-Message-ID: <307047.c2080062817@nixpkgs.nixlore.dev>
-In-Reply-To: <307047@nixpkgs.nixlore.dev>
-References: <307047@nixpkgs.nixlore.dev>
+Message-ID: <307051.rc1581492587@nixpkgs.nixlore.dev>
+In-Reply-To: <307051.patch.e83b8cfd4337@nixpkgs.nixlore.dev>
+References: <307051@nixpkgs.nixlore.dev> <307051.patch.e83b8cfd4337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307047#issuecomment-2080062817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307051#discussion_r1581492587
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid this PR is missing a proper description of the reasoning behind its changes. Take some inspiration from https://github.com/NixOS/nixpkgs/pull/307033 if you can.
+> diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
+> @@ -103,13 +105,20 @@ in
+>        dataDir = mkOption {
+>          type = types.path;
+>          default = "/var/lib/tayga";
+> -        description = "Directory for persistent data";
+> +        description = "Directory for persistent data.";
+
+I'm unsure about the trailing dots, any specific reason you added them?

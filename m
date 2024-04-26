@@ -1,55 +1,68 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electron-mail: 5.1.8 -> 5.2.2
-Date: Fri, 26 Apr 2024 01:52:17 +0000
-Message-ID: <306893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electron-mail: 5.1.8 -> 5.2.2
+Date: Fri, 26 Apr 2024 01:52:18 +0000
+Message-ID: <306893.patch.52a732062c0d@nixpkgs.nixlore.dev>
+In-Reply-To: <306893@nixpkgs.nixlore.dev>
+References: <306893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306893/commits/52a732062c0d65efcc477998b31b35c0652a3d5c
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes broken login due to outdated client package.
-
 * Update electron-mail from 5.1.8 to 5.2.2.
 * Add changelog URL.
 * Set updateScript to nix-update-script.
-* Format with `nixfmt-rfc-style`.
-
-Changelog: https://github.com/vladimiry/ElectronMail/releases/tag/v5.2.2
-
-Just the broken login fix, a few small bugfixes, and updated electron version. No major changes.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mailreaders/electron-mail/default.nix       | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/306893
-base-commit: 955abd615d2fe51d855e5fc3b9e2034d388d2cdb
+diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+index bf40dba20861..d7c971c66a5d 100644
+--- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
+@@ -1,16 +1,22 @@
+-{ appimageTools, lib, fetchurl }:
++{
++  appimageTools,
++  lib,
++  fetchurl,
++  nix-update-script,
++}:
+ 
+ let
+   pname = "electron-mail";
+-  version = "5.1.8";
++  version = "5.2.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
+-    sha256 = "sha256-btqlxFrQUyb728i99IE65A9jwEFNvJ5b6zji0kwwATU=";
++    sha256 = "sha256-bGqTPP+djpr+RFS6X7jUlSbxl7UDUaZLWQ3D/R76zEI=";
+   };
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
+-in appimageTools.wrapType2 {
++in
++appimageTools.wrapType2 {
+   inherit pname version src;
+ 
+   extraInstallCommands = ''
+@@ -25,6 +31,8 @@ in appimageTools.wrapType2 {
+     pkgs.libappindicator-gtk3
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "ElectronMail is an Electron-based unofficial desktop client for ProtonMail";
+     mainProgram = "electron-mail";
+@@ -32,5 +40,6 @@ in appimageTools.wrapType2 {
+     license = licenses.gpl3;
+     maintainers = [ maintainers.princemachiavelli ];
+     platforms = [ "x86_64-linux" ];
++    changelog = "https://github.com/vladimiry/ElectronMail/releases/tag/v${version}";
+   };
+ }

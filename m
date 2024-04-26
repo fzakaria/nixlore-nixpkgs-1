@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove some unnecessary parens
-Date: Fri, 26 Apr 2024 12:09:36 +0000
-Message-ID: <306957.c2079262993@nixpkgs.nixlore.dev>
-In-Reply-To: <306957@nixpkgs.nixlore.dev>
-References: <306957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-camo: 2.4.12 -> 2.4.13
+Date: Fri, 26 Apr 2024 12:10:21 +0000
+Message-ID: <306950.r2024896173@nixpkgs.nixlore.dev>
+In-Reply-To: <306950@nixpkgs.nixlore.dev>
+References: <306950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306957#issuecomment-2079262993
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306950#pullrequestreview-2024896173
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean if we're touching that stuff anyway, we might as well reformat it to look cleaner.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

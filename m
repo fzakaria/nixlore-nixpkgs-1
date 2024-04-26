@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/36] azure-cli-extensions.compute-diagnostic-rp: init at 1.0.0b1
-Date: Fri, 26 Apr 2024 14:50:06 +0000
-Message-ID: <306999.patch.dfa9b50457cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/36] azure-cli-extensions.edgezones: init at 1.0.0b1
+Date: Fri, 26 Apr 2024 14:50:07 +0000
+Message-ID: <306999.patch.f97f2317d620@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/dfa9b50457cc248f02228191715353c6074ef42b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/f97f2317d620ac6ba50c7dc26cd2c126b6cbd083
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 1aac6b1fad79..827221892f01 100644
+index 827221892f01..109d569bc058 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -202,6 +202,13 @@
-     sha256 = "9ea6162d37fc3390be4dce64cb05c5c588070104f3e92a701ab475473565a8a9";
-     description = "Translate ARM template to executable Azure CLI scripts";
+@@ -398,6 +398,13 @@
+     sha256 = "186a06d0f8603f7e0faeed5296ecc73bf1096e0d681acea42d5ebccc1670357b";
+     description = "Microsoft Azure Command-Line Tools EdgeOrderManagementClient Extension";
    };
-+  compute-diagnostic-rp = mkAzExtension rec {
-+    pname = "compute-diagnostic-rp";
++  edgezones = mkAzExtension rec {
++    pname = "edgezones";
 +    version = "1.0.0b1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/compute_diagnostic_rp-${version}-py3-none-any.whl";
-+    sha256 = "810e93ce00c7d03df6da9a0faf57b966fb6da582311f9cae74b2b7e1e3c41423";
-+    description = "Microsoft Azure Command-Line Tools ComputeDiagnosticRp Extension";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/edgezones-${version}-py3-none-any.whl";
++    sha256 = "98f1b962dcbb078cfb8cd12d40a58d01bcc37db441570f84e293ba0ba52c6c08";
++    description = "Microsoft Azure Command-Line Tools Edgezones Extension";
 +  };
-   confidentialledger = mkAzExtension rec {
-     pname = "confidentialledger";
-     version = "1.0.0";
+   elastic = mkAzExtension rec {
+     pname = "elastic";
+     version = "1.0.0b2";

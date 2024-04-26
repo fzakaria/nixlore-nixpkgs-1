@@ -1,19 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cfergeau" <cfergeau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapper: 0.5.2 -> 0.6.0; clean up and move to finalAttrs
-Date: Fri, 26 Apr 2024 14:27:31 +0000
-Message-ID: <306548.c2079505579@nixpkgs.nixlore.dev>
-In-Reply-To: <306548@nixpkgs.nixlore.dev>
-References: <306548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfkit: init at 0.5.0
+Date: Fri, 26 Apr 2024 14:30:11 +0000
+Message-ID: <306438.c2079510487@nixpkgs.nixlore.dev>
+In-Reply-To: <306438@nixpkgs.nixlore.dev>
+References: <306438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306548#issuecomment-2079505579
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306438#issuecomment-2079510487
+X-GitHub-Login: cfergeau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works ...okay? But I have no idea why it plays media in another window
+This should return:
+```
+% codesign -dv --entitlements - $(which vfkit)
 
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/7d4adaff-6764-4854-9dc0-f0de0e0eaff0)
-
-Does it work on GNOME?
+Executable=/usr/local/bin/vfkit
+Identifier=vfkit-arm64-55554944d6cf2e8494f7355d8afc1af5531eef5c
+Format=Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=129517 flags=0x2(adhoc) hashes=4036+7 location=embedded
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=0 size=12
+[Dict]
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.virtualization
+	[Value]
+		[Bool] true
+```

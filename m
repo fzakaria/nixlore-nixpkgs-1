@@ -1,27 +1,56 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _1oom: 1.0 -> 1.8.1, added update script
-Date: Fri, 26 Apr 2024 06:09:36 +0000
-Message-ID: <306860.rc1580521671@nixpkgs.nixlore.dev>
-In-Reply-To: <306860.rc1580516246@nixpkgs.nixlore.dev>
-References: <306860@nixpkgs.nixlore.dev> <306860.rc1580516246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.1 -> 0.4.2
+Date: Fri, 26 Apr 2024 06:14:56 +0000
+Message-ID: <306898.c2078701090@nixpkgs.nixlore.dev>
+In-Reply-To: <306898@nixpkgs.nixlore.dev>
+References: <306898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306860#discussion_r1580521671
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306898#issuecomment-2078701090
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/1oom/default.nix b/pkgs/games/1oom/default.nix
-> @@ -1,29 +1,33 @@
-> [...]
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-+HwSykSyAGHtITVOu4nIG87kWwVxGyFXb/NRSjhWlvs=";
-> +  src = fetchFromGitHub {
-> +    owner = "1oom-fork";
-> +    repo = "1oom";
-> +    rev = "refs/tags/f${version}";
-> +    sha256 = "sha256-sBVcPR4+MDjyOLgrB4VcVy0cDyyG5MVY9vNhWwqAhBA=";
+Result of `nixpkgs-review pr 306898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Missed that, thanks
+  6 packages failed to build:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  29 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist

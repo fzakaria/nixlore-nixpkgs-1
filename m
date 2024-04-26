@@ -1,47 +1,114 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove patka
-Date: Fri, 26 Apr 2024 19:53:31 +0000
-Message-ID: <307047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove patka
+Date: Fri, 26 Apr 2024 19:53:32 +0000
+Message-ID: <307047.patch.0757a7527936@nixpkgs.nixlore.dev>
+In-Reply-To: <307047@nixpkgs.nixlore.dev>
+References: <307047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307047/commits/0757a7527936159c1a00b2e174ea467bd22525d7
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                       | 6 ------
+ pkgs/applications/networking/trayscale/default.nix    | 2 +-
+ pkgs/by-name/pa/paratest/package.nix                  | 2 +-
+ pkgs/by-name/pe/pest/package.nix                      | 2 +-
+ pkgs/by-name/ph/phpactor/package.nix                  | 2 +-
+ pkgs/by-name/ph/phpunit/package.nix                   | 2 +-
+ pkgs/development/php-packages/phpinsights/default.nix | 2 +-
+ 7 files changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307047
-base-commit: 81409c711e64a1d7d9ab3f2c2a47d8f32131a3c7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f91384cccb24..102206d650a7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15393,12 +15393,6 @@
+     githubId = 72527881;
+     name = "PassiveLemon";
+   };
+-  patka = {
+-    email = "patka@patka.dev";
+-    github = "patka-123";
+-    githubId = 69802930;
+-    name = "patka";
+-  };
+   patricksjackson = {
+     email = "patrick@jackson.dev";
+     github = "patricksjackson";
+diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
+index 33c7666fcf4e..e5ab2e2a1a85 100644
+--- a/pkgs/applications/networking/trayscale/default.nix
++++ b/pkgs/applications/networking/trayscale/default.nix
+@@ -50,7 +50,7 @@ buildGoModule rec {
+     description = "An unofficial GUI wrapper around the Tailscale CLI client";
+     homepage = "https://github.com/DeedleFake/trayscale";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ patka ];
++    maintainers = [ ];
+     mainProgram = "trayscale";
+   };
+ }
+diff --git a/pkgs/by-name/pa/paratest/package.nix b/pkgs/by-name/pa/paratest/package.nix
+index 8961c70f551c..855db7c079d6 100644
+--- a/pkgs/by-name/pa/paratest/package.nix
++++ b/pkgs/by-name/pa/paratest/package.nix
+@@ -23,6 +23,6 @@
+     homepage = "https://github.com/paratestphp/paratest";
+     license = lib.licenses.mit;
+     mainProgram = "paratest";
+-    maintainers = with lib.maintainers; [ patka ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/pe/pest/package.nix b/pkgs/by-name/pe/pest/package.nix
+index 6b7231ec8f8e..7431914a48ee 100644
+--- a/pkgs/by-name/pe/pest/package.nix
++++ b/pkgs/by-name/pe/pest/package.nix
+@@ -21,6 +21,6 @@ php.buildComposerProject (finalAttrs: {
+     homepage = "https://pestphp.com";
+     license = lib.licenses.mit;
+     mainProgram = "pest";
+-    maintainers = with lib.maintainers; [ patka ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
+index 80dc6f2e6f89..6e22a98ce2ec 100644
+--- a/pkgs/by-name/ph/phpactor/package.nix
++++ b/pkgs/by-name/ph/phpactor/package.nix
+@@ -30,6 +30,6 @@ php.buildComposerProject (finalAttrs: {
+     homepage = "https://github.com/phpactor/phpactor";
+     license = lib.licenses.mit;
+     mainProgram = "phpactor";
+-    maintainers = [ lib.maintainers.patka ] ++ lib.teams.php.members;
++    maintainers = lib.teams.php.members;
+   };
+ })
+diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
+index e11c6812c4bf..ef614ce0849c 100644
+--- a/pkgs/by-name/ph/phpunit/package.nix
++++ b/pkgs/by-name/ph/phpunit/package.nix
+@@ -22,6 +22,6 @@ php.buildComposerProject (finalAttrs: {
+     homepage = "https://phpunit.de";
+     license = lib.licenses.bsd3;
+     mainProgram = "phpunit";
+-    maintainers = [ lib.maintainers.onny lib.maintainers.patka ] ++ lib.teams.php.members;
++    maintainers = [ lib.maintainers.onny ] ++ lib.teams.php.members;
+   };
+ })
+diff --git a/pkgs/development/php-packages/phpinsights/default.nix b/pkgs/development/php-packages/phpinsights/default.nix
+index 64e3fc59b58a..dd5b1ebce02b 100644
+--- a/pkgs/development/php-packages/phpinsights/default.nix
++++ b/pkgs/development/php-packages/phpinsights/default.nix
+@@ -24,6 +24,6 @@ php.buildComposerProject (finalAttrs: {
+     homepage = "https://phpinsights.com/";
+     license = lib.licenses.mit;
+     mainProgram = "phpinsights";
+-    maintainers = with lib.maintainers; [ patka ];
++    maintainers = [ ];
+   };
+ })

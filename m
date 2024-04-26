@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: document release process, version upkeep and user guidelines
-Date: Fri, 26 Apr 2024 15:43:02 +0000
-Message-ID: <298359.merged.1714146182@nixpkgs.nixlore.dev>
-In-Reply-To: <298359@nixpkgs.nixlore.dev>
-References: <298359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndi: 5.6.0 -> 5.6.1 + update src and fix lib symlink
+Date: Fri, 26 Apr 2024 19:55:56 +0000
+Message-ID: <298259.c2080037358@nixpkgs.nixlore.dev>
+In-Reply-To: <298259@nixpkgs.nixlore.dev>
+References: <298259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298359
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298259#issuecomment-2080037358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 137791797c932f3b7947b27ebb546f37c70a6ad0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/exclude-package-from-cache-nixos-org/44178/1

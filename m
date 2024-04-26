@@ -1,32 +1,44 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] hammer module
-Date: Fri, 26 Apr 2024 21:48:57 +0000
-Message-ID: <307074.patch.cd46fa342d25@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] nixfmt package
+Date: Fri, 26 Apr 2024 21:48:58 +0000
+Message-ID: <307074.patch.8e17d3af8d02@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/cd46fa342d25cd7f4d975cb2e1f1117c47a043d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/8e17d3af8d029f903a47e9abda55c4e6f33ea7a9
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/temp-throttle.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/by-name/te/temp-throttle/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
-index a8e1a2fd0732..c1aeb27980c6 100644
---- a/nixos/modules/hardware/temp-throttle.nix
-+++ b/nixos/modules/hardware/temp-throttle.nix
-@@ -58,9 +58,6 @@ in
-     systemd.services.temp-throttle = {
-       description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
-       wantedBy = [ "basic.target" ];
--      path = [
--        pkgs.bash
--      ];
-       serviceConfig = with builtins; {
-         ExecStart = "${cfg.package}/bin/temp-throttle -c " +
-           toFile "temp-throttle.conf" configFile;
+diff --git a/pkgs/by-name/te/temp-throttle/package.nix b/pkgs/by-name/te/temp-throttle/package.nix
+index 4641b41e2d19..5355d7e08431 100644
+--- a/pkgs/by-name/te/temp-throttle/package.nix
++++ b/pkgs/by-name/te/temp-throttle/package.nix
+@@ -1,9 +1,7 @@
+ { lib, stdenv, fetchFromGitHub }:
+ 
+-let
+-  version = "3.01";
+-in
+-stdenv.mkDerivation {
++let version = "3.01";
++in stdenv.mkDerivation {
+   pname = "temp-throttle";
+   inherit version;
+   src = fetchFromGitHub {
+@@ -23,7 +21,8 @@ stdenv.mkDerivation {
+   '';
+   meta = {
+     homepage = "https://github.com/Sepero/temp-throttle";
+-    description = "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
++    description =
++      "Linux shell script for throttling system CPU frequency based on a desired maximum temperature";
+     mainProgram = "temp-throttle";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;

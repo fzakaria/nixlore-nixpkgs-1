@@ -1,19 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.70.0 -> 0.71.0
-Date: Fri, 26 Apr 2024 12:52:51 +0000
-Message-ID: <306966.r2024982790@nixpkgs.nixlore.dev>
-In-Reply-To: <306966@nixpkgs.nixlore.dev>
-References: <306966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projectlibre: 1.7.0 -> 1.9.3
+Date: Fri, 26 Apr 2024 12:53:20 +0000
+Message-ID: <306766.r2024983826@nixpkgs.nixlore.dev>
+In-Reply-To: <306766@nixpkgs.nixlore.dev>
+References: <306766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306966#pullrequestreview-2024982790
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306766#pullrequestreview-2024983826
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested locally, everything seems to work. LGTM
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

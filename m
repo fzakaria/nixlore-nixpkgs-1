@@ -1,17 +1,15 @@
-From: "JGerardoHarlan" <JGerardoHarlan@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azure-cli: immutable command index & add extensions
-Date: Thu, 25 Apr 2024 17:33:53 +0000
-Message-ID: <276695.c2077808909@nixpkgs.nixlore.dev>
-In-Reply-To: <276695@nixpkgs.nixlore.dev>
-References: <276695@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.dlib segfault
+Date: Fri, 26 Apr 2024 01:46:23 +0000
+Message-ID: <277004.c2078483996@nixpkgs.nixlore.dev>
+In-Reply-To: <277004@nixpkgs.nixlore.dev>
+References: <277004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#issuecomment-2077808909
-X-GitHub-Login: JGerardoHarlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277004#issuecomment-2078483996
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not seeing azure-devops in the extensions - some poking around suggests that's because `query-extension-index.sh` was run with the `--cli-version` flag below `2.30.0`. `az --version` reports 2.58.0 on nixos-unstable (which is how I've found to currently access these changes), Was this done intentionally? Am I just missing something obvious?
-
- I'm attempting to use universal package artifacts in devops, and this PR was very promising until I realized the devops extension is missing.
+Issue not happening anymore! Closing.

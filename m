@@ -1,98 +1,104 @@
 From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] invidious: determine version string components in update script
-Date: Fri, 26 Apr 2024 22:56:34 +0000
-Message-ID: <307083.patch.9e0ab0983a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] invidious: make versions overridable
+Date: Fri, 26 Apr 2024 22:56:35 +0000
+Message-ID: <307083.patch.69d88e341d62@nixpkgs.nixlore.dev>
 In-Reply-To: <307083@nixpkgs.nixlore.dev>
 References: <307083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083/commits/9e0ab0983a910b9f2b2253cc5991cf89d7eebe9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083/commits/69d88e341d62f9ff51cb1151c1c5e863227d5d26
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/invidious/default.nix   | 14 ++++++++------
- pkgs/servers/invidious/update.sh     |  5 +++++
- pkgs/servers/invidious/versions.json |  4 +++-
- 3 files changed, 16 insertions(+), 7 deletions(-)
+ pkgs/servers/invidious/default.nix | 25 ++++++++++++++++++-------
+ pkgs/servers/invidious/videojs.nix | 12 ++++++++----
+ pkgs/top-level/all-packages.nix    |  5 +----
+ 3 files changed, 27 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
-index b02fccec080c..2c398e6bbbd2 100644
+index 2c398e6bbbd2..b63e14e907c3 100644
 --- a/pkgs/servers/invidious/default.nix
 +++ b/pkgs/servers/invidious/default.nix
-@@ -2,8 +2,8 @@
- let
+@@ -1,5 +1,15 @@
+-{ lib, stdenv, crystal, fetchFromGitea, librsvg, pkg-config, libxml2, openssl, shards, sqlite, videojs, nixosTests }:
+-let
++{ lib
++, callPackage
++, crystal
++, fetchFromGitea
++, librsvg
++, pkg-config
++, libxml2
++, openssl
++, shards
++, sqlite
++, nixosTests
++
    # All versions, revisions, and checksums are stored in ./versions.json.
    # The update process is the following:
--  #   * pick the latest commit
--  #   * update .invidious.rev, .invidious.version, and .invidious.hash
-+  #   * pick the latest tag
-+  #   * update .invidious.version, .invidious.date, .invidious.commit and .invidious.hash
-   #   * prefetch the videojs dependencies with scripts/fetch-player-dependencies.cr
-   #     and update .videojs.hash (they are normally fetched during build
+   #   * pick the latest tag
+@@ -9,10 +19,11 @@ let
    #     but nix's sandboxing does not allow that)
-@@ -21,7 +21,7 @@ crystal.buildCrystalPackage rec {
-   src = fetchFromGitea {
-     domain = "gitea.invidious.io";
+   #   * if shard.lock changed
+   #     * recreate shards.nix by running crystal2nix
+-  #     * update lsquic and boringssl if necessarry, lsquic.cr depends on
+-  #       the same version of lsquic and lsquic requires the boringssl
+-  #       commit mentioned in its README
+-  versions = lib.importJSON ./versions.json;
++, versions ? lib.importJSON ./versions.json
++}:
++let
++  # normally video.js is downloaded at build time
++  videojs = callPackage ./videojs.nix { inherit versions; };
+ in
+ crystal.buildCrystalPackage rec {
+   pname = "invidious";
+@@ -23,7 +34,7 @@ crystal.buildCrystalPackage rec {
      owner = "iv-org";
--    repo = pname;
-+    repo = "invidious";
+     repo = "invidious";
      fetchSubmodules = true;
-     rev = "v${version}";
+-    rev = "v${version}";
++    rev = versions.invidious.rev or "v${version}";
      inherit (versions.invidious) hash;
-@@ -37,6 +37,8 @@ crystal.buildCrystalPackage rec {
-       # This always uses the latest commit which invalidates the cache even if
-       # the assets were not changed
-       assetCommitTemplate = ''{{ "#{`git rev-list HEAD --max-count=1 --abbrev-commit -- assets`.strip}" }}'';
-+
-+      inherit (versions.invidious) commit date;
-     in
-     ''
-       for d in ${videojs}/*; do ln -s "$d" assets/videojs; done
-@@ -45,9 +47,9 @@ crystal.buildCrystalPackage rec {
-       # build-time
-       substituteInPlace src/invidious.cr \
-           --replace-fail ${lib.escapeShellArg branchTemplate} '"master"' \
--          --replace-fail ${lib.escapeShellArg commitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"' \
--          --replace-fail ${lib.escapeShellArg versionTemplate} '"${lib.concatStringsSep "." (lib.drop 2 (lib.splitString "-" version))}"' \
--          --replace-fail ${lib.escapeShellArg assetCommitTemplate} '"${lib.substring 0 7 versions.invidious.rev}"'
-+          --replace-fail ${lib.escapeShellArg commitTemplate} '"${commit}"' \
-+          --replace-fail ${lib.escapeShellArg versionTemplate} '"${date}"' \
-+          --replace-fail ${lib.escapeShellArg assetCommitTemplate} '"${commit}"'
+   };
  
-       # Patch the assets and locales paths to be absolute
-       substituteInPlace src/invidious.cr \
-diff --git a/pkgs/servers/invidious/update.sh b/pkgs/servers/invidious/update.sh
-index 64911449630c..2ba5c3452c6c 100755
---- a/pkgs/servers/invidious/update.sh
-+++ b/pkgs/servers/invidious/update.sh
-@@ -44,7 +44,12 @@ if [ "$new_version" = "$old_version" ]; then
-     exit
- fi
+diff --git a/pkgs/servers/invidious/videojs.nix b/pkgs/servers/invidious/videojs.nix
+index 35ad0b1f0655..dcd6e9e97cbf 100644
+--- a/pkgs/servers/invidious/videojs.nix
++++ b/pkgs/servers/invidious/videojs.nix
+@@ -1,8 +1,12 @@
+-{ lib, stdenvNoCC, cacert, crystal, openssl, pkg-config, invidious }:
++{ stdenvNoCC
++, cacert
++, crystal
++, openssl
++, pkg-config
++, invidious
++, versions
++}:
  
-+commit="$(git -C "$git_dir" rev-list "$new_tag" --max-count=1 --abbrev-commit)"
-+date="$(git -C "$git_dir" log -1 --format=%cd --date=format:%Y.%m.%d)"
-+json_set '.invidious.date' "$date"
-+json_set '.invidious.commit' "$commit"
- json_set '.invidious.version' "$new_version"
-+
- new_hash=$(nix-prefetch -I 'nixpkgs=../../..' "$pkg")
- json_set '.invidious.hash' "$new_hash"
+-let
+-  versions = lib.importJSON ./versions.json;
+-in
+ stdenvNoCC.mkDerivation {
+   name = "videojs";
  
-diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
-index f6931c5fcd8d..35a6f77b84b6 100644
---- a/pkgs/servers/invidious/versions.json
-+++ b/pkgs/servers/invidious/versions.json
-@@ -1,7 +1,9 @@
- {
-   "invidious": {
-     "hash": "sha256-YZ+uhn1ESuRTZxAMoxKCpxEaUfeCUqOrSr3LkdbrTkU=",
--    "version": "2.20240427"
-+    "version": "2.20240427",
-+    "date": "2024.04.27",
-+    "commit": "eda7444c"
-   },
-   "videojs": {
-     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0054b6f0a94..4f975e4a4e34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9258,10 +9258,7 @@ with pkgs;
+ 
+   internetarchive = with python3Packages; toPythonApplication internetarchive;
+ 
+-  invidious = callPackage ../servers/invidious {
+-    # normally video.js is downloaded at build time
+-    videojs = callPackage ../servers/invidious/videojs.nix { };
+-  };
++  invidious = callPackage ../servers/invidious { };
+ 
+   invoice2data  = callPackage ../tools/text/invoice2data  { };
+ 

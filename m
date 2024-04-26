@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] azure-cli-extensions.vm-repair: 1.0.0b1 -> 1.0.5
-Date: Fri, 26 Apr 2024 14:50:37 +0000
-Message-ID: <306999.patch.51d46d5aa04c@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] azure-cli-extensions.workloads: 0.1.0a1 -> 1.1.0b1
+Date: Fri, 26 Apr 2024 14:50:38 +0000
+Message-ID: <306999.patch.dca69ae22527@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/51d46d5aa04cbfd3c7a7ecf3ef7b69503dc1f3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/dca69ae225270fed574697118c5b5fd89e1f5db9
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 71daf632cd6a..2bb6a8aa21a4 100644
+index 2bb6a8aa21a4..a6b09821283f 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -1002,9 +1002,9 @@
+@@ -1023,9 +1023,9 @@
    };
-   vm-repair = mkAzExtension rec {
-     pname = "vm-repair";
--    version = "1.0.0b1";
-+    version = "1.0.5";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/vm_repair-${version}-py2.py3-none-any.whl";
--    sha256 = "7e6b9fb9952a56811d65de87b87b0403a6161edfa82284a43fa58f176e397b8b";
-+    sha256 = "f2f7bc5698f89e0f6254464dc18d04d477dab4aab93296a46649018723855b26";
-     description = "Auto repair commands to fix VMs";
+   workloads = mkAzExtension rec {
+     pname = "workloads";
+-    version = "0.1.0a1";
++    version = "1.1.0b1";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/workloads-${version}-py3-none-any.whl";
+-    sha256 = "0e5ba95c3799d043fc2ba869ce0c5b2eea200357a8b0cbd2b2733bb91d4cc7a8";
++    sha256 = "262c41b08b831d689802634bb1a0fea0add38c3611f27b2036576d45232a1ff5";
+     description = "Microsoft Azure Command-Line Tools Workloads Extension";
    };
-   vmware = mkAzExtension rec {
+ }

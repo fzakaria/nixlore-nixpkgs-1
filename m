@@ -1,81 +1,94 @@
-From: "Leandro Reina" <leandro.reina@ororatech.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] python312Packages.libpcap: 1.11.0b7 -> 1.11.0b8
-Date: Fri, 26 Apr 2024 21:48:41 +0000
-Message-ID: <307074.patch.efc6b886c9c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] nixos/lxc: add package option and use for incus/lxd
+Date: Fri, 26 Apr 2024 21:48:42 +0000
+Message-ID: <307074.patch.fa222768d0ef@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/efc6b886c9c024931b993161ccffa92357cfe67d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/fa222768d0efd2003a019b177835ac589aa90176
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixed the check phase
 ---
- .../python-modules/libpcap/default.nix        | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ nixos/modules/virtualisation/incus.nix | 7 ++++++-
+ nixos/modules/virtualisation/lxc.nix   | 9 +++++----
+ nixos/modules/virtualisation/lxd.nix   | 9 +++++----
+ 3 files changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libpcap/default.nix b/pkgs/development/python-modules/libpcap/default.nix
-index 2da09a58df91..54a130659455 100644
---- a/pkgs/development/python-modules/libpcap/default.nix
-+++ b/pkgs/development/python-modules/libpcap/default.nix
-@@ -7,11 +7,12 @@
- , pkgsLibpcap
- , pkg-about
- , setuptools
-+, pytestCheckHook
- }:
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 5d0225a6a51d..2d7ccac7d92c 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -112,7 +112,12 @@ in
  
- buildPythonPackage rec {
-   pname = "libpcap";
--  version = "1.11.0b7";
-+  version = "1.11.0b8";
-   format = "pyproject";
+       package = lib.mkPackageOption pkgs "incus-lts" { };
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-gEWFqmeOJTVHdjcSOxfVLZtrNSO3CTY1L2VcXOu7q7k=";
-+    hash = "sha256-6XhEVOO2Z2rFZiMz4d32tTR+xUu1KdMdDjChmt2wsQo=";
+-      lxcPackage = lib.mkPackageOption pkgs "lxc" { };
++      lxcPackage = lib.mkOption {
++        type = lib.types.package;
++        default = config.virtualisation.lxc.package;
++        defaultText = lib.literalExpression "config.virtualisation.lxc.package";
++        description = "The lxc package to use.";
++      };
+ 
+       clientPackage = lib.mkOption {
+         type = lib.types.package;
+diff --git a/nixos/modules/virtualisation/lxc.nix b/nixos/modules/virtualisation/lxc.nix
+index 7d7d48db924f..1ef322588a68 100644
+--- a/nixos/modules/virtualisation/lxc.nix
++++ b/nixos/modules/virtualisation/lxc.nix
+@@ -32,6 +32,7 @@ in
+             {manpage}`lxc.system.conf(5)`.
+           '';
+       };
++    package = lib.mkPackageOption pkgs "lxc" { };
+ 
+     defaultConfig =
+       lib.mkOption {
+@@ -57,19 +58,19 @@ in
+   ###### implementation
+ 
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.lxc ];
++    environment.systemPackages = [ cfg.package ];
+     environment.etc."lxc/lxc.conf".text = cfg.systemConfig;
+     environment.etc."lxc/lxc-usernet".text = cfg.usernetConfig;
+     environment.etc."lxc/default.conf".text = cfg.defaultConfig;
+     systemd.tmpfiles.rules = [ "d /var/lib/lxc/rootfs 0755 root root -" ];
+ 
+-    security.apparmor.packages = [ pkgs.lxc ];
++    security.apparmor.packages = [ cfg.package ];
+     security.apparmor.policies = {
+       "bin.lxc-start".profile = ''
+-        include ${pkgs.lxc}/etc/apparmor.d/usr.bin.lxc-start
++        include ${cfg.package}/etc/apparmor.d/usr.bin.lxc-start
+       '';
+       "lxc-containers".profile = ''
+-        include ${pkgs.lxc}/etc/apparmor.d/lxc-containers
++        include ${cfg.package}/etc/apparmor.d/lxc-containers
+       '';
+     };
    };
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 51d9a9482091..4c94b3dfe946 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -35,10 +35,11 @@ in {
  
-   nativeBuildInputs = [
-@@ -29,7 +30,7 @@ buildPythonPackage rec {
-   # tox is listed in build requirements but not actually used to build
-   # keeping it as a requirement breaks the build unnecessarily
-   postPatch = ''
--    sed  -i "/requires/s/, 'tox>=3.25.1'//"  pyproject.toml
-+    sed -i "/requires/s/, 'tox>=[^']*'//" pyproject.toml
-     cat <<EOF >src/libpcap/libpcap.cfg
-     [libpcap]
-     LIBPCAP = ${pkgsLibpcap}/lib/libpcap${stdenv.hostPlatform.extensions.sharedLibrary}
-@@ -42,8 +43,15 @@ buildPythonPackage rec {
-     pkg-about
-   ];
+       package = lib.mkPackageOption pkgs "lxd-lts" { };
  
--  # Project has tests, but I can't get them to run even outside of nix
--  doCheck = false;
-+  preCheck = ''
-+    pushd tests
-+  '';
-+  postCheck = ''
-+    popd
-+  '';
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
+-      lxcPackage = lib.mkPackageOption pkgs "lxc" {
+-        extraDescription = ''
+-          Required for AppArmor profiles.
+-        '';
++      lxcPackage = lib.mkOption {
++        type = lib.types.package;
++        default = config.virtualisation.lxc.package;
++        defaultText = lib.literalExpression "config.virtualisation.lxc.package";
++        description = "The lxc package to use.";
+       };
  
-   pythonImportsCheck = [
-     "libpcap"
-@@ -61,6 +69,7 @@ buildPythonPackage rec {
-       It is fully compliant implementation of the original C libpcap from 1.0.0 up to 1.9.0 API and the WinPcap’s 4.1.3 libpcap (1.0.0rel0b) API by implementing whole its functionality in a clean Python instead of C.
-     '';
-     homepage = "https://github.com/karpierz/libpcap/";
-+    changelog = "https://github.com/karpierz/libpcap/blob/${version}/CHANGES.rst";
-     license = licenses.bsd3;
-     maintainers = teams.ororatech.members;
-   };
+       zfsSupport = lib.mkOption {

@@ -1,27 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: allow passing parameters to auth endpoint
-Date: Fri, 26 Apr 2024 12:49:26 +0000
-Message-ID: <306938.rc1580987072@nixpkgs.nixlore.dev>
-In-Reply-To: <306938.rc1580874931@nixpkgs.nixlore.dev>
-References: <306938@nixpkgs.nixlore.dev> <306938.rc1580874931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Fri, 26 Apr 2024 12:51:19 +0000
+Message-ID: <306767.c2079330194@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306938#discussion_r1580987072
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2079330194
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
-> @@ -25,10 +25,41 @@ in
-> [...]
->      virtualHosts = mkOption {
-> -      type = types.listOf types.str;
-> -      default = [];
-> +      type = let
-> +        vhostSubmodule = types.submodule {
-> +          options = {
-> +            allowed_groups = mkOption {
-> +              type = types.nullOr (types.listOf types.str);
+> You can read https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming to make a choice.
 
-Looks like urlencoding does work.
+I read that part but it doesn't clear the ambiguity of this situation. And doesn't talk about potential trademark issues.
+
+That kind of projects already make many people anxious with respect to legality.
+
+For instance, the decomp of Ocarina of Time explicitly avoids any references to "Zelda" or "Ocarina of Time".
+
+I really don't like `pd` (it's slang for fagg*t in french) but I thought maintainers might push back on `perfect_dark`.

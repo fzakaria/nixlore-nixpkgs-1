@@ -1,15 +1,17 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wlroots
-Date: Wed, 24 Apr 2024 02:15:01 +0000
-Message-ID: <299270.closed.1713924901@nixpkgs.nixlore.dev>
-In-Reply-To: <299270@nixpkgs.nixlore.dev>
-References: <299270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: Fix GameMode not being detected
+Date: Fri, 26 Apr 2024 14:19:35 +0000
+Message-ID: <299304.c2079491061@nixpkgs.nixlore.dev>
+In-Reply-To: <299304@nixpkgs.nixlore.dev>
+References: <299304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299270
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299304#issuecomment-2079491061
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3833

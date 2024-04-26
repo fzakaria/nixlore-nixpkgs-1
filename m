@@ -1,35 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rq: disable failing tests
-Date: Fri, 26 Apr 2024 14:24:17 +0000
-Message-ID: <306989.c2079499852@nixpkgs.nixlore.dev>
-In-Reply-To: <306989@nixpkgs.nixlore.dev>
-References: <306989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
+Date: Fri, 26 Apr 2024 14:25:54 +0000
+Message-ID: <306730.c2079502735@nixpkgs.nixlore.dev>
+In-Reply-To: <306730@nixpkgs.nixlore.dev>
+References: <306730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306989#issuecomment-2079499852
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306730#issuecomment-2079502735
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- peering-manager
-
-  13 packages built:
-
-- netbox (netbox_3_7)
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.rq
-- python311Packages.rq.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
-- python312Packages.django-rq
-- python312Packages.django-rq.dist
-- python312Packages.rq
-- python312Packages.rq.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
+There is no branch of yet. So if you get your pull request finished up soon, just merging it, will also make it available in the upcoming release. If not, we can still backport it, if the current approach is unusable without this change anyway.

@@ -1,33 +1,36 @@
 From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] envoy: Update hash after bazel_6 upgrade
-Date: Fri, 26 Apr 2024 09:35:28 +0000
-Message-ID: <306940.patch.cff95b162407@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.jaxlib: Update hashes after bazel_6 upgrade
+Date: Fri, 26 Apr 2024 09:35:29 +0000
+Message-ID: <306940.patch.de97cff9572d@nixpkgs.nixlore.dev>
 In-Reply-To: <306940@nixpkgs.nixlore.dev>
 References: <306940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306940/commits/cff95b162407cb092273dcb9476ff42d5d6e933a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306940/commits/de97cff9572dd2dd2809b6a864bb2ecbd4006076
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/envoy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jaxlib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-index 6125463f1bff..8a91e361f37f 100644
---- a/pkgs/servers/http/envoy/default.nix
-+++ b/pkgs/servers/http/envoy/default.nix
-@@ -32,8 +32,8 @@ let
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index c95edf66fc12..cfca1f170ea4 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -364,10 +364,10 @@ let
+       ];
  
-   # these need to be updated for any changes to fetchAttrs
-   depsHash = {
--    x86_64-linux = "sha256-Pj176fQts/H+BlzsVkx+OlUF+4+GHutnNZ5f+eagMmk=";
--    aarch64-linux = "sha256-5El0WOYTLiBKhYxRXKJFv1m2M8jZlN1cYrJDnRX2wYs=";
-+    x86_64-linux = "sha256-S2qfgaKyBSgCU6CkhLwezbgVqqqaFYAHQMCbYjwYRxY=";
-+    aarch64-linux = "sha256-Ge6qfzjwdh9078LE5k9hqFMKx7yc2buoYOpB9IIBS/s=";
-   }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
- in
- buildBazelPackage {
+       sha256 = (if cudaSupport then {
+-        x86_64-linux = "sha256-IEKoHjCOtKZKvU/DUUjbvXldORFJuyO1R3F6CZZDXxM=";
++        x86_64-linux = "sha256-8JilAoTbqOjOOJa/Zc/n/quaEDcpdcLXCNb34mfB+OM=";
+       } else {
+-        x86_64-linux = "sha256-IE4+Tk4llo85u3NjakvY04tPw4R1bidyecPpQ4gknR8=";
+-        aarch64-linux = "sha256-NehnpA4m+Fynvh0S6WKy/v9ab81487NE9ahvbS70wjY=";
++        x86_64-linux = "sha256-iqS+I1FQLNWXNMsA20cJp7YkyGUeshee5b2QfRBNZtk=";
++        aarch64-linux = "sha256-qmJ0Fm/VGMTmko4PhKs1P8/GLEJmVxb8xg+ss/HsakY==";
+       }).${effectiveStdenv.system} or (throw "jaxlib: unsupported system: ${effectiveStdenv.system}");
+     };
+ 

@@ -1,21 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Raroh73" <Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMavenPackage: use nativeBuildInputs in .fetchedMavenDeps as well
-Date: Fri, 26 Apr 2024 09:05:38 +0000
-Message-ID: <304497.r2024513039@nixpkgs.nixlore.dev>
-In-Reply-To: <304497@nixpkgs.nixlore.dev>
-References: <304497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commafeed: init at 4.3.3
+Date: Fri, 26 Apr 2024 15:25:35 +0000
+Message-ID: <304257.rc1581194492@nixpkgs.nixlore.dev>
+In-Reply-To: <304257.rc1580049397@nixpkgs.nixlore.dev>
+References: <304257@nixpkgs.nixlore.dev> <304257.rc1580049397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304497#pullrequestreview-2024513039
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304257#discussion_r1581194492
+X-GitHub-Login: Raroh73
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    ''
+> +      git.branch = none
+> +      git.build.time = 1970-01-01T00:00:00+0000
+> +      git.build.version = ${common.version}
+> +      git.commit.id = none
+> +      git.commit.id.abbrev = none
+> +    ''
+> +  );
 
-Since this is a FOD, any added complexity/variance in the FOD increases the risk of accidentally changing the behavior (and thus the resulting hash) without noticing it (as you still had the already-built 'old' hash in your cache). For that reason I would prefer introducing a new parameter to pass additional dependencies to the deps' `nativeBuildInputs`.
-
-This change still LGTM, feel free to merge as-is or apply this suggestion.
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+Fixed.

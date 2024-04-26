@@ -1,15 +1,15 @@
-From: "JGerardoHarlan" <JGerardoHarlan@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-cli: allow manual packaging of extensions with dependencies
-Date: Fri, 26 Apr 2024 15:41:39 +0000
-Message-ID: <306986.c2079641908@nixpkgs.nixlore.dev>
-In-Reply-To: <306986@nixpkgs.nixlore.dev>
-References: <306986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anydesk: 6.3.1 -> 6.3.2
+Date: Fri, 26 Apr 2024 15:41:44 +0000
+Message-ID: <306850.c2079642036@nixpkgs.nixlore.dev>
+In-Reply-To: <306850@nixpkgs.nixlore.dev>
+References: <306850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306986#issuecomment-2079641908
-X-GitHub-Login: JGerardoHarlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306850#issuecomment-2079642036
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen It does appear to be working! Thank you!
+Should close #306631

@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-icon-theme: 23.12.02 -> 24.04.22
-Date: Fri, 26 Apr 2024 21:43:35 +0000
-Message-ID: <307022.merged.1714167815@nixpkgs.nixlore.dev>
-In-Reply-To: <307022@nixpkgs.nixlore.dev>
-References: <307022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.coredis: 4.16.0 -> 4.17.0
+Date: Fri, 26 Apr 2024 21:49:32 +0000
+Message-ID: <306673.r2025920149@nixpkgs.nixlore.dev>
+In-Reply-To: <306673@nixpkgs.nixlore.dev>
+References: <306673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307022
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306673#pullrequestreview-2025920149
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f7f136bd65f7655e406eb4de54771961cb54386.
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

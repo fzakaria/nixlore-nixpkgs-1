@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.fetchers: Add uppercase proxy environment variables
-Date: Fri, 26 Apr 2024 12:49:17 +0000
-Message-ID: <306928.c2079325596@nixpkgs.nixlore.dev>
-In-Reply-To: <306928@nixpkgs.nixlore.dev>
-References: <306928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: allow passing parameters to auth endpoint
+Date: Fri, 26 Apr 2024 12:49:26 +0000
+Message-ID: <306938.rc1580987072@nixpkgs.nixlore.dev>
+In-Reply-To: <306938.rc1580874931@nixpkgs.nixlore.dev>
+References: <306938@nixpkgs.nixlore.dev> <306938.rc1580874931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306928#issuecomment-2079325596
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306938#discussion_r1580987072
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git commit message is missing the (IMHO very important) context from the PR message.
+> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
+> @@ -25,10 +25,41 @@ in
+> [...]
+>      virtualHosts = mkOption {
+> -      type = types.listOf types.str;
+> -      default = [];
+> +      type = let
+> +        vhostSubmodule = types.submodule {
+> +          options = {
+> +            allowed_groups = mkOption {
+> +              type = types.nullOr (types.listOf types.str);
+
+Looks like urlencoding does work.

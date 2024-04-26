@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] azure-cli-extensions.firmwareanalysis: init at 1.0.0
-Date: Fri, 26 Apr 2024 14:50:09 +0000
-Message-ID: <306999.patch.bc93e9633baf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] azure-cli-extensions.mdp: init at 1.0.0b1
+Date: Fri, 26 Apr 2024 14:50:10 +0000
+Message-ID: <306999.patch.1308d3dbb9e1@nixpkgs.nixlore.dev>
 In-Reply-To: <306999@nixpkgs.nixlore.dev>
 References: <306999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/bc93e9633baf66287f706521393787bda32bffae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306999/commits/1308d3dbb9e108e403f70b29bc1af6c2a4deb629
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index cb4bbc45aa00..32c48cfa51f0 100644
+index 32c48cfa51f0..5829f897a973 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -433,6 +433,13 @@
-     sha256 = "b83f723baae0ea04557a87f358fa2131baf15d45cd3aba7a9ab42d14ec80df38";
-     description = "Manage customer ExpressRoute circuits using an ExpressRoute cross-connection";
+@@ -650,6 +650,13 @@
+     sha256 = "22ddf4b1cdc77e99262cb6089c4d96040065828a1d38a2709fdb945d3c851839";
+     description = "Support for Management Partner preview";
    };
-+  firmwareanalysis = mkAzExtension rec {
-+    pname = "firmwareanalysis";
-+    version = "1.0.0";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/firmwareanalysis-${version}-py3-none-any.whl";
-+    sha256 = "1c3df1441de76edb08bed05ac279dd2b02bd6fab68a0b9a495dfd7ecce3e92cb";
-+    description = "Microsoft Azure Command-Line Tools Firmwareanalysis Extension";
++  mdp = mkAzExtension rec {
++    pname = "mdp";
++    version = "1.0.0b1";
++    url = "https://azcliprod.blob.core.windows.net/cli-extensions/mdp-${version}-py3-none-any.whl";
++    sha256 = "7875607d84eaf835afe73b9eee9280a5169c5b0b1dd1b66a6eff593fe292a4de";
++    description = "Microsoft Azure Command-Line Tools Mdp Extension";
 +  };
-   fleet = mkAzExtension rec {
-     pname = "fleet";
-     version = "1.0.3";
+   mixed-reality = mkAzExtension rec {
+     pname = "mixed-reality";
+     version = "0.0.5";

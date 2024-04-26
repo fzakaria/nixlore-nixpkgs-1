@@ -1,48 +1,39 @@
 From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] Converted all to nixfmt.
-Date: Fri, 26 Apr 2024 21:49:00 +0000
-Message-ID: <307074.patch.f81003a6cb82@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] Bump to version 3.02
+Date: Fri, 26 Apr 2024 21:49:01 +0000
+Message-ID: <307074.patch.c762bd1a7c0d@nixpkgs.nixlore.dev>
 In-Reply-To: <307074@nixpkgs.nixlore.dev>
 References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/f81003a6cb825f6907dff12837dd0b709c089b90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/c762bd1a7c0dac470d3a21227e335e1f12ef2e96
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/temp-throttle.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/by-name/te/temp-throttle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
-index 28a9daf3a534..9dea2eaf30e8 100644
---- a/nixos/modules/hardware/temp-throttle.nix
-+++ b/nixos/modules/hardware/temp-throttle.nix
-@@ -2,13 +2,18 @@
+diff --git a/pkgs/by-name/te/temp-throttle/package.nix b/pkgs/by-name/te/temp-throttle/package.nix
+index 5355d7e08431..9c1a3cd8181c 100644
+--- a/pkgs/by-name/te/temp-throttle/package.nix
++++ b/pkgs/by-name/te/temp-throttle/package.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub }:
  
- let
-   cfg = config.services.temp-throttle;
--  configFile = let toString = builtins.toString; in
--    "MAX_TEMP=${toString cfg.max_temp}\n" +
--    lib.optionalString (cfg.interval  != null) "INTERVAL=${toString cfg.interval}\n" +
--    lib.optionalString (cfg.temp_file != null) "TEMP_FILE=${cfg.temp_file}\n" +
--    lib.optionalString (cfg.core      != null) "CORE=${toString cfg.core}\n" +
--    lib.optionalString (cfg.log_file  != null) "LOG_FILE=${cfg.log_file}\n"
--  ;
-+  configFile = let toString = builtins.toString;
-+  in ''
-+    MAX_TEMP=${toString cfg.max_temp}
-+  '' + lib.optionalString (cfg.interval != null) ''
-+    INTERVAL=${toString cfg.interval}
-+  '' + lib.optionalString (cfg.temp_file != null) ''
-+    TEMP_FILE=${cfg.temp_file}
-+  '' + lib.optionalString (cfg.core != null) ''
-+    CORE=${toString cfg.core}
-+  '' + lib.optionalString (cfg.log_file != null) ''
-+    LOG_FILE=${cfg.log_file}
-+  '';
- in {
-   options = let
-     mkOption = lib.mkOption;
+-let version = "3.01";
++let version = "3.02";
+ in stdenv.mkDerivation {
+   pname = "temp-throttle";
+   inherit version;
+@@ -8,7 +8,7 @@ in stdenv.mkDerivation {
+     owner = "Sepero";
+     repo = "temp-throttle";
+     rev = "v${version}";
+-    sha256 = "sha256-dprVBzjLbytCb6eo656XWjF0klMy3zej7FCI9fUYAmg=";
++    sha256 = "sha256-xy1Wh09FkiZAoYU1KwDeBR5q+rCUQIULejlWdmhi+2o=";
+   };
+   installPhase = ''
+     runHook preInstall

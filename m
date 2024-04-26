@@ -1,33 +1,28 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Fri, 26 Apr 2024 16:36:52 +0000
-Message-ID: <301354.rc1581275190@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.patch.7709e10c5f70@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.patch.7709e10c5f70@nixpkgs.nixlore.dev>
+Date: Fri, 26 Apr 2024 18:53:54 +0000
+Message-ID: <301354.rc1581416951@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.patch.0b0685ab4be2@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.patch.0b0685ab4be2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581275190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581416951
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +}:
+> +      url = "https://github.com/freebsd/atf/commit/fb22f3837bcfdce5ce8b3c0e18af131bb6902a02.patch";
+> +      hash = "sha256-p4L3sxSYfMSzwKrUDlEZpoJydbaK3Hcbvn90KlPHkic=";
+> +    })
+> +  ];
 > +
-> +lib.fix (
-> +  drv:
-> +  let
-> +    # Avoid infinite recursions:
-> +    # - ATF uses Kyua for testing, which depends on Lutok; and
-> +    # - Kyua depends on Lutok, so use one that doesn’t itself use Kyua for testing.
+> +  postPatch =
+> +    lib.optionalString finalAttrs.doInstallCheck ''
+> +      # https://github.com/freebsd/atf/issues/61
 
-```suggestion
-    # - Lutok depends on ATF, so use one that doesn’t itself use Kyua for testing.
-```
-
-I'm not quite sure what you want the comment to read. AFAIU ATF -> Kyua -> Lutok. So, trying to turn the comments into symbols, ATF -> Kyua (Kyua -> Lutok) and Kyua -> Lutok are not by themselves enough to cause a circular dependency. I think the second bullet is alread captured by the "which" clause in the first bullet point.
-
-From the code it does look like the circularity is Lutok depending on ATF. And the Kyua override here is just to speed things up.
+Not very important but this applies to the next three substitutes?
+The issue isn't very clear to me either. Is c_helpers an included binary that's not building properly?

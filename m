@@ -1,54 +1,81 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] Request to Added temp-throttle package
-Date: Fri, 26 Apr 2024 21:48:40 +0000
-Message-ID: <307074@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] python312Packages.libpcap: 1.11.0b7 -> 1.11.0b8
+Date: Fri, 26 Apr 2024 21:48:41 +0000
+Message-ID: <307074.patch.efc6b886c9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <307074@nixpkgs.nixlore.dev>
+References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074/commits/efc6b886c9c024931b993161ccffa92357cfe67d
 X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I am the author of temp-throttle. This is a request to add package. Service module also coming- I wanted to test pull request of package first.
-
-It is a Linux shell script for throttling system CPU frequency based on a desired maximum temperature. Prevent system overheating due to bad thermal/fan drivers, or passive cooling, or broken fans.
-
-- Homepage https://github.com/Sepero/temp-throttle
-- Great Reviews http://seperohacker.blogspot.com/2012/10/linux-keep-your-cpu-cool-with-frequency.html
-
-## Things done
-
-It is written entirely in Bash and GNU utils. Compatible with all architectures of Linux. Linux only.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also fixed the check phase
 ---
+ .../python-modules/libpcap/default.nix        | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307074
-base-commit: 8a327edf3a07f4d7df7e47814da16cb8e5972427
+diff --git a/pkgs/development/python-modules/libpcap/default.nix b/pkgs/development/python-modules/libpcap/default.nix
+index 2da09a58df91..54a130659455 100644
+--- a/pkgs/development/python-modules/libpcap/default.nix
++++ b/pkgs/development/python-modules/libpcap/default.nix
+@@ -7,11 +7,12 @@
+ , pkgsLibpcap
+ , pkg-about
+ , setuptools
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "libpcap";
+-  version = "1.11.0b7";
++  version = "1.11.0b8";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    hash = "sha256-gEWFqmeOJTVHdjcSOxfVLZtrNSO3CTY1L2VcXOu7q7k=";
++    hash = "sha256-6XhEVOO2Z2rFZiMz4d32tTR+xUu1KdMdDjChmt2wsQo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,7 +30,7 @@ buildPythonPackage rec {
+   # tox is listed in build requirements but not actually used to build
+   # keeping it as a requirement breaks the build unnecessarily
+   postPatch = ''
+-    sed  -i "/requires/s/, 'tox>=3.25.1'//"  pyproject.toml
++    sed -i "/requires/s/, 'tox>=[^']*'//" pyproject.toml
+     cat <<EOF >src/libpcap/libpcap.cfg
+     [libpcap]
+     LIBPCAP = ${pkgsLibpcap}/lib/libpcap${stdenv.hostPlatform.extensions.sharedLibrary}
+@@ -42,8 +43,15 @@ buildPythonPackage rec {
+     pkg-about
+   ];
+ 
+-  # Project has tests, but I can't get them to run even outside of nix
+-  doCheck = false;
++  preCheck = ''
++    pushd tests
++  '';
++  postCheck = ''
++    popd
++  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "libpcap"
+@@ -61,6 +69,7 @@ buildPythonPackage rec {
+       It is fully compliant implementation of the original C libpcap from 1.0.0 up to 1.9.0 API and the WinPcap’s 4.1.3 libpcap (1.0.0rel0b) API by implementing whole its functionality in a clean Python instead of C.
+     '';
+     homepage = "https://github.com/karpierz/libpcap/";
++    changelog = "https://github.com/karpierz/libpcap/blob/${version}/CHANGES.rst";
+     license = licenses.bsd3;
+     maintainers = teams.ororatech.members;
+   };

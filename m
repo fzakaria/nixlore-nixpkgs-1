@@ -1,48 +1,23 @@
-From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labelle: 1.1.0 --> 1.2.0
-Date: Fri, 26 Apr 2024 20:45:48 +0000
-Message-ID: <307059.patch.3482d590e062@nixpkgs.nixlore.dev>
-In-Reply-To: <307059@nixpkgs.nixlore.dev>
-References: <307059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: skip pre-releases in update script
+Date: Fri, 26 Apr 2024 21:00:40 +0000
+Message-ID: <307056.rc1581527465@nixpkgs.nixlore.dev>
+In-Reply-To: <307056.patch.9ca7c0dd160b@nixpkgs.nixlore.dev>
+References: <307056@nixpkgs.nixlore.dev> <307056.patch.9ca7c0dd160b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307059/commits/3482d590e062c51797a26dbe01681171a105a02c
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307056#discussion_r1581527465
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labelle/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+> @@ -19,7 +19,9 @@ LATEST_TAG_RAWFILE=${WORKDIR}/latest_tag.json
+>  curl --silent -f ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+>      https://api.github.com/repos/k3s-io/k3s/releases > ${LATEST_TAG_RAWFILE}
+>  
+> -LATEST_TAG_NAME=$(jq 'map(.tag_name)' ${LATEST_TAG_RAWFILE} | \
+> +LATEST_TAG_NAME=$(cat ${LATEST_TAG_RAWFILE} | \
 
-diff --git a/pkgs/by-name/la/labelle/package.nix b/pkgs/by-name/la/labelle/package.nix
-index 39d4a1f76a6b..4affc6ef54e1 100644
---- a/pkgs/by-name/la/labelle/package.nix
-+++ b/pkgs/by-name/la/labelle/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "labelle";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "labelle-org";
-     repo = "labelle";
-     rev = "v${version}";
--    hash = "sha256-JnV5A3/toTCHCEb0dygouR9MZfk2kdmsKVscwYI2y/Y=";
-+    hash = "sha256-fLlYqJs/V5t8IdfVkfBsjtjM1rRdCyTYF87G+h1VU5Y=";
-   };
- 
-   postPatch = ''
-@@ -39,6 +39,8 @@ python3Packages.buildPythonApplication rec {
-     pyqt6
-     python-barcode
-     pyusb
-+    rich
-+    typer
-   ];
- 
-   desktopItems = [
+I have used `cat` on purpose (instead of last argument of `jq`). I want the input file to be first because it's naturally easier to understand this way. I'm optimizing for being easy to read/understand instead of performance.

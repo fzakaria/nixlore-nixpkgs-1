@@ -1,81 +1,78 @@
-From: "vytskalt" <vytskalt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.av (cross compilation to aarch64)
-Date: Fri, 26 Apr 2024 21:21:18 +0000
-Message-ID: <307065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxStable: 1.24.0 -> 1.26.0
+Date: Fri, 26 Apr 2024 21:23:32 +0000
+Message-ID: <307066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307065
-X-GitHub-Login: vytskalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307066
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-`nix build nixpkgs#pkgsCross.aarch64-multiplatform.python3Packages.av -v -L`
+Changes
+http://nginx.org/en/CHANGES-1.26
 
-### Build log
+The 1.24.x branch is now considered EOL.
 
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/8llfjajnr3xbc6x9k96w5xjfb78clmxj-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/test_videoframe.py
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-* Getting build dependencies for wheel...
-pkg-config is required for building PyAV
-```
+## Things done
 
-### Additional context
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-N/A
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Notify maintainers
+  8 packages built:
 
-No maintainers are defined, but @fabaff and @mweinelt were last to update it
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- nginx
+- nginx.doc
+- nginxShibboleth
+- nginxShibboleth.doc
 
-### Metadata
+Result of `nixpkgs-review pr 307066` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+  8 packages built:
 
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.26, NixOS, 24.05 (Uakari), 24.05.20240410.1042fd8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/r1g09wfd968168f6drdl7agfaf3msik4-source`
-```
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- nginx (nginxStable)
+- nginx.doc (nginxStable.doc)
+- nginxShibboleth
+- nginxShibboleth.doc
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/307065
+GitHub: https://github.com/NixOS/nixpkgs/pull/307066
+base-commit: b91aa478c9cf6bb2455f3bf94dca6de7eaa10fd5

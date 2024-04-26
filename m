@@ -1,45 +1,49 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] energyplus: init at 24.1.0
-Date: Fri, 26 Apr 2024 13:32:42 +0000
-Message-ID: <306971.c2079406414@nixpkgs.nixlore.dev>
-In-Reply-To: <306971@nixpkgs.nixlore.dev>
-References: <306971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.8.11 -> 1.8.12
+Date: Fri, 26 Apr 2024 13:33:19 +0000
+Message-ID: <306980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306971#issuecomment-2079406414
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306980
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Solved
-If the `fixupPhase` is enabled, we get the following errors btw
-```
-RPATH of binary /nix/store/20fgr0lmipjxh4p7k4q9ykbfxfhhpx7q-energyplus-24.1.0/bin/energyplus contains a forbidden reference to /build/
-/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 74: pop_var_context: head of shell_variables not a function context
-/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 1410: pop_var_context: head of shell_variables not a function context
-/nix/store/kv5wkk7xgc8paw9azshzlmxraffqcg0i-stdenv-linux/setup: line 1549: pop_var_context: head of shell_variables not a function context
-```
-I don't know what they mean yet and I'm still looking into them. Help is also appreciated.
+Diff: https://github.com/SagerNet/sing-box/compare/v1.8.11...v1.8.12
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Update: Ok the latter errors don't seem to be relevant following this answer here: https://discourse.nixos.org/t/bash-pop-var-context-head-of-shell-variables-not-a-function-context/26324/3. So I'll just focus on the first line reported here
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Update: I found nothing really comparable except for open threads so I took a deeper look into the `RPATH` of the binary and it looks like it really includes a random reference to the build dir
-```
- 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
- 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
- 0x000000000000001d (RUNPATH)            Library runpath: [/build/source/build/Products::/nix/store/df1h9w5pvgg64ljkja2vcq12a2adv0al-energyplus-24.1.0/lib:/nix/store/j6mwswpa6zqhdm1lm2lv9iix3arn774g-glibc-2.38-27/lib:/nix/store/giyri337jb6sa1qyff6qp771qfq10yhf-gcc-12.3.0-lib/lib]
- 0x000000000000000c (INIT)               0x40b000
- 0x000000000000000d (FINI)               0x422cf0
-```
----
-
-Update: I was able to resolve this manually on my machine by copying the binary from the store and running `patchelf --shrink-rpath energyplus` on it. But I couldn't incorporate this into the build process yet.
-
----
-
-Update: Just found out that shrinking the RPATH is already a step in the fixupPhase and for some reason it removes the references to the libenergyplusapi.so, so I just decided to use `dontPatchELF` in the end.
+GitHub: https://github.com/NixOS/nixpkgs/pull/306980
+base-commit: 2c14f74b2b102f84d56662091425c6cbd3a141ec

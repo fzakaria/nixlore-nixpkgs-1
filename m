@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lapce: 0.3.1 -> 0.4.0
-Date: Fri, 26 Apr 2024 07:40:29 +0000
-Message-ID: <306918.c2078812910@nixpkgs.nixlore.dev>
-In-Reply-To: <306918@nixpkgs.nixlore.dev>
-References: <306918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1136 -> 3.0.1137
+Date: Fri, 26 Apr 2024 07:42:43 +0000
+Message-ID: <306927.c2078816002@nixpkgs.nixlore.dev>
+In-Reply-To: <306927@nixpkgs.nixlore.dev>
+References: <306927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306918#issuecomment-2078812910
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306927#issuecomment-2078816002
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 306927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- lapce
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

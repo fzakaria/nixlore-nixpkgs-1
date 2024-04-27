@@ -1,45 +1,42 @@
 From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] duckdb, python311Packages.duckdb: 0.10.1 -> 0.10.2
-Date: Sat, 27 Apr 2024 15:21:20 +0000
-Message-ID: <307241.patch.47ac2255fe8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.sqlgot: 21.1.1 -> 23.12.1
+Date: Sat, 27 Apr 2024 15:21:21 +0000
+Message-ID: <307241.patch.c813ec9a6b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <307241@nixpkgs.nixlore.dev>
 References: <307241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307241/commits/47ac2255fe8c77b57fb3663d9f9d4a48bc914ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307241/commits/c813ec9a6b2eda15f7d21aaf1830bd73c6bf389e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/duckdb/duckdb/releases/tag/v0.10.2
+https://github.com/tobymao/sqlglot/releases/tag/v23.12.1
+https://github.com/tobymao/sqlglot/compare/v21.1.1...v23.12.1
 ---
- pkgs/development/libraries/duckdb/default.nix   | 1 +
- pkgs/development/libraries/duckdb/versions.json | 6 +++---
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlglot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
-index 03857e962a83..343574f251a8 100644
---- a/pkgs/development/libraries/duckdb/default.nix
-+++ b/pkgs/development/libraries/duckdb/default.nix
-@@ -98,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-         # fails with Out of Memory Error
-         "test/sql/copy/parquet/batched_write/batch_memory_usage.test"
-         # wants http connection
-+        "test/sql/copy/csv/recursive_query_csv.test"
-         "test/sql/copy/csv/test_mixed_lines.test"
-       ] ++ lib.optionals stdenv.isAarch64 [
-         "test/sql/aggregate/aggregates/test_kurtosis.test"
-diff --git a/pkgs/development/libraries/duckdb/versions.json b/pkgs/development/libraries/duckdb/versions.json
-index efb151413e3d..de679be88599 100644
---- a/pkgs/development/libraries/duckdb/versions.json
-+++ b/pkgs/development/libraries/duckdb/versions.json
-@@ -1,5 +1,5 @@
- {
--  "version": "0.10.1",
--  "rev": "4a89d97db8a5a23a15f3025c8d2d2885337c2637",
--  "hash": "sha256-/j/DaUzsfACI5Izr4lblkYmIEmKsOXr760UTwC0l/qg="
-+  "version": "0.10.2",
-+  "rev": "1601d94f94a7e0d2eb805a94803eb1e3afbbe4ed",
-+  "hash": "sha256-CTZ90KJvLPQqu1FYciEWsxJbvybCjeBsi/12bkfVd9Q="
- }
+diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
+index 7eb9ee70eca9..c25a2c10bc59 100644
+--- a/pkgs/development/python-modules/sqlglot/default.nix
++++ b/pkgs/development/python-modules/sqlglot/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "sqlglot";
+-  version = "21.1.1";
++  version = "23.12.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     repo = "sqlglot";
+     owner = "tobymao";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xMKDkhotVBkLzn+f9RMGCPfWTF4Rz9a193nSJv5z+iA=";
++    hash = "sha256-VUG/l1iZ/8vAJwhktN/tx8U8KVLgaghUPArtxEyIA54=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,15 +1,22 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_invidious_0.20.1-unstable-2024-03-31_?= =?utf-8?q?=E2=86=92_Release_v2.20240427?=
-Date: Sat, 27 Apr 2024 07:53:20 +0000
-Message-ID: <307162.c2080405838@nixpkgs.nixlore.dev>
-In-Reply-To: <307162@nixpkgs.nixlore.dev>
-References: <307162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Intel VTune
+Date: Sat, 27 Apr 2024 07:58:44 +0000
+Message-ID: <307132.rc1581754428@nixpkgs.nixlore.dev>
+In-Reply-To: <307132@nixpkgs.nixlore.dev>
+References: <307132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307162#issuecomment-2080405838
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132#discussion_r1581754428
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as there already is a pr
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -666,6 +667,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      vtune = 327;
+
+Do we actually need fixed uids here? We only do this for services that acquire a lot of state and where chown on startup to fixup ids would be too slow.

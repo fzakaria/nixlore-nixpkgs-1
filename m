@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cachelib: 0.12.0 -> 0.13.0
-Date: Sat, 27 Apr 2024 03:09:52 +0000
-Message-ID: <303946.closed.1714187392@nixpkgs.nixlore.dev>
-In-Reply-To: <303946@nixpkgs.nixlore.dev>
-References: <303946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.11] sweethome3d.application: 7.2 -> 7.3
+Date: Sat, 27 Apr 2024 05:33:09 +0000
+Message-ID: <304031.c2080372133@nixpkgs.nixlore.dev>
+In-Reply-To: <304031@nixpkgs.nixlore.dev>
+References: <304031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303946
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304031#issuecomment-2080372133
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 304031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- sweethome3d.application
+- sweethome3d.furniture-editor
+- sweethome3d.textures-editor

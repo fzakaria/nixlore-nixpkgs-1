@@ -1,59 +1,58 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] lager: move to finalAttrs explicitly use lib where needed
-Date: Sat, 27 Apr 2024 11:19:31 +0000
-Message-ID: <307188.patch.ffe2d584e8e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] steamPackages.steam-runtime: move to finalAttrs explicitly use lib where needed
+Date: Sat, 27 Apr 2024 11:19:32 +0000
+Message-ID: <307188.patch.cfe7930b9465@nixpkgs.nixlore.dev>
 In-Reply-To: <307188@nixpkgs.nixlore.dev>
 References: <307188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/ffe2d584e8e6d715573b89324accf603846f3266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/cfe7930b9465ed85df67f60c33a3a7fd6cd7a0fc
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lager/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/games/steam/runtime.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/la/lager/package.nix b/pkgs/by-name/la/lager/package.nix
-index 11b7595fcccb..1786e0cc503d 100644
---- a/pkgs/by-name/la/lager/package.nix
-+++ b/pkgs/by-name/la/lager/package.nix
-@@ -8,15 +8,17 @@
- , zug
+diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+index 8e0492b69af8..563a09d36907 100644
+--- a/pkgs/games/steam/runtime.nix
++++ b/pkgs/games/steam/runtime.nix
+@@ -4,16 +4,16 @@
+ , writeShellScript, curl, nix-update
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "lager";
-   version = "0.1.0";
-+
-   src = fetchFromGitHub {
-     owner = "arximboldi";
-     repo = "lager";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-KTHrVV/186l4klwlcfDwFsKVoOVqWCUPzHnIbWuatbg=";
+ 
+   pname = "steam-runtime";
+   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/latest-steam-client-general-availability/VERSION.txt
+   version = "0.20231127.68515";
+ 
+   src = fetchurl {
+-    url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
+-    sha256 = "sha256-invUOdJGNhrswsj9Vj/bSAkEigWtBQ554sBAyvPf0mk=";
+-    name = "scout-runtime-${version}.tar.gz";
++    url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${finalAttrs.version}/steam-runtime.tar.xz";
++    hash = "sha256-invUOdJGNhrswsj9Vj/bSAkEigWtBQ554sBAyvPf0mk=";
++    name = "scout-runtime-${finalAttrs.version}.tar.gz";
    };
-+
-   buildInputs = [
-     boost
-     immer
-@@ -28,10 +30,11 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-Dlager_BUILD_EXAMPLES=OFF"
-   ];
+ 
+   buildCommand = ''
+@@ -28,10 +28,10 @@ stdenv.mkDerivation rec {
+     '';
+   };
+ 
 -  meta = with lib; {
--    homepage    = "https://github.com/arximboldi/lager";
-+
 +  meta = {
-+    homepage = "https://github.com/arximboldi/lager";
-     description = "C++ library for value-oriented design using the unidirectional data-flow architecture — Redux for C++";
--    license     = licenses.mit;
--    maintainers = with maintainers; [ nek0 ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nek0 ];
+     description = "The official runtime used by Steam";
+     homepage = "https://github.com/ValveSoftware/steam-runtime";
+-    license = licenses.unfreeRedistributable; # Includes NVIDIA CG toolkit
+-    maintainers = with maintainers; [ hrdinka abbradar ];
++    license = lib.licenses.unfreeRedistributable; # Includes NVIDIA CG toolkit
++    maintainers = with lib.maintainers; [ hrdinka abbradar ];
    };
 -}
 +})

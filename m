@@ -1,17 +1,15 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dxvk_2: 2.3 -> 2.3.1
-Date: Sat, 27 Apr 2024 02:01:29 +0000
-Message-ID: <302187.c2080317194@nixpkgs.nixlore.dev>
-In-Reply-To: <302187@nixpkgs.nixlore.dev>
-References: <302187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.robotframework-requests: 0.9.6 -> 0.9.7
+Date: Sat, 27 Apr 2024 03:05:16 +0000
+Message-ID: <302479.closed.1714187116@nixpkgs.nixlore.dev>
+In-Reply-To: <302479@nixpkgs.nixlore.dev>
+References: <302479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302187#issuecomment-2080317194
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this package builds but does not work still I receive the error `0328:err:module:import_dll Library libmcfgthread-1.dll (which is needed by L"C:\\windows\\system32\\dxgi.dll")`
-
-Edit: Seems like an issue w/ my build machine's cache, I was able to rebuild and confirm that star citizen at least runs without issue
+Closed without merging.

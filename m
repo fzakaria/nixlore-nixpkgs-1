@@ -1,54 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ruff: 0.4.1 -> 0.4.2
-Date: Sat, 27 Apr 2024 18:38:25 +0000
-Message-ID: <307279.c2081124973@nixpkgs.nixlore.dev>
-In-Reply-To: <307279@nixpkgs.nixlore.dev>
-References: <307279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove andrew-d as a maintainer
+Date: Sat, 27 Apr 2024 18:38:36 +0000
+Message-ID: <307278.r2026704875@nixpkgs.nixlore.dev>
+In-Reply-To: <307278@nixpkgs.nixlore.dev>
+References: <307278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307279#issuecomment-2081124973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307278#pullrequestreview-2026704875
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages failed to build:
-
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-
-  27 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
-- uv
-- vunnel
-- vunnel.dist
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>

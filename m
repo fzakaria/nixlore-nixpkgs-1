@@ -1,101 +1,43 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/87] haskellPackages: fix build of gargoyle libs
-Date: Sat, 27 Apr 2024 12:53:04 +0000
-Message-ID: <307204.patch.3afb2cb944c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/87] haskellPackages.xmobar: Enable separate bin output
+Date: Sat, 27 Apr 2024 12:53:05 +0000
+Message-ID: <307204.patch.58f0ebf2c58b@nixpkgs.nixlore.dev>
 In-Reply-To: <307204@nixpkgs.nixlore.dev>
 References: <307204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204/commits/3afb2cb944c508a6bdd435215b544aef10781e93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204/commits/58f0ebf2c58b3301f4d0ce78b083959a8e76aa8b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- .../configuration-hackage2nix/transitive-broken.yaml        | 3 ---
- pkgs/development/haskell-modules/hackage-packages.nix       | 5 -----
- 4 files changed, 6 insertions(+), 9 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 402fe4b56c1e..a0a33a708511 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1366,6 +1366,12 @@ self: super: {
-     pkgs.postgresqlTestHook
-   ] super.users-postgresql-simple;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 01c366b57962..0c6435771e54 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1377,4 +1377,6 @@ self: super: builtins.intersectAttrs super {
+   pvar = dontCheck super.pvar;
  
-+  # Need https://github.com/obsidiansystems/gargoyle/pull/45
-+  gargoyle = doJailbreak super.gargoyle;
-+  gargoyle-postgresql = doJailbreak super.gargoyle-postgresql;
-+  gargoyle-postgresql-nix = doJailbreak (addBuildTool [pkgs.postgresql] super.gargoyle-postgresql-nix);
-+  gargoyle-postgresql-connect = doJailbreak super.gargoyle-postgresql-connect;
+   kmonad = enableSeparateBinOutput super.kmonad;
 +
-   # PortMidi needs an environment variable to have ALSA find its plugins:
-   # https://github.com/NixOS/nixpkgs/issues/6860
-   PortMidi = overrideCabal (drv: {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 2c1c9578a5b7..e3659feac16f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1899,7 +1899,6 @@ broken-packages:
-   - gang-of-threads # failure in job https://hydra.nixos.org/build/252716251 at 2024-03-16
-   - Ganymede # failure in job https://hydra.nixos.org/build/233248892 at 2023-09-02
-   - garepinoh # failure in job https://hydra.nixos.org/build/233238111 at 2023-09-02
--  - gargoyle # failure in job https://hydra.nixos.org/build/233196445 at 2023-09-02
-   - gas # failure in job https://hydra.nixos.org/build/233233966 at 2023-09-02
-   - gasp # failure in job https://hydra.nixos.org/build/252731457 at 2024-03-16
-   - gather # failure in job https://hydra.nixos.org/build/233208848 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index b58da3ac10b6..262ebdfe76ac 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -1487,9 +1487,6 @@ dont-distribute-packages:
-  - galois-fft
-  - galois-field
-  - gamma
-- - gargoyle-postgresql
-- - gargoyle-postgresql-connect
-- - gargoyle-postgresql-nix
-  - gbs-downloader
-  - gbu
-  - gdax
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 238ba5f804ff..44974e80814f 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -114574,8 +114574,6 @@ self: {
-        ];
-        description = "Automatically spin up and spin down local daemons";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
++  xmobar = enableSeparateBinOutput super.xmobar;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d0a75821593e..10d16f2d9729 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35872,7 +35872,7 @@ with pkgs;
  
-   "gargoyle-postgresql" = callPackage
-@@ -114597,7 +114595,6 @@ self: {
-        ];
-        description = "Manage PostgreSQL servers with gargoyle";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+   xlife = callPackage ../applications/graphics/xlife { };
  
-   "gargoyle-postgresql-connect" = callPackage
-@@ -114615,7 +114612,6 @@ self: {
-        ];
-        description = "Connect to gargoyle-managed postgresql instances";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+-  xmobar = haskellPackages.xmobar;
++  xmobar = haskellPackages.xmobar.bin;
  
-   "gargoyle-postgresql-nix" = callPackage
-@@ -114636,7 +114632,6 @@ self: {
-        ];
-        description = "Manage PostgreSQL servers with gargoyle and nix";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
+   xmonad-log = callPackage ../tools/misc/xmonad-log { };
  
-   "garlic-bread" = callPackage

@@ -1,31 +1,21 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/proxmox-image: change scsi controller model to upstream default
-Date: Sat, 27 Apr 2024 19:21:54 +0000
-Message-ID: <307287.patch.523f157dba0a@nixpkgs.nixlore.dev>
-In-Reply-To: <307287@nixpkgs.nixlore.dev>
-References: <307287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.10.0 -> 6.11.1
+Date: Sat, 27 Apr 2024 19:22:14 +0000
+Message-ID: <307073.c2081157836@nixpkgs.nixlore.dev>
+In-Reply-To: <307073@nixpkgs.nixlore.dev>
+References: <307073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307287/commits/523f157dba0a1eec1a42090fcd5bc58b71593fbd
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307073#issuecomment-2081157836
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/proxmox-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Do you also see these repeating messages?
 
-diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-index 00c39f255447..01ad86c08cd7 100644
---- a/nixos/modules/virtualisation/proxmox-image.nix
-+++ b/nixos/modules/virtualisation/proxmox-image.nix
-@@ -16,7 +16,7 @@ with lib;
-       };
-       scsihw = mkOption {
-         type = types.str;
--        default = "virtio-scsi-pci";
-+        default = "virtio-scsi-single";
-         example = "lsi";
-         description = ''
-           SCSI controller type. Must be one of the supported values given in
+I have no message about wayland (not a single word in the entire console output), but I do have the "WARNING: Could not lock System prefs." repeating message.
+
+>Is your system wayland or xorg? 
+
+I've got wayland, plasma6, sddm and intel graphics.

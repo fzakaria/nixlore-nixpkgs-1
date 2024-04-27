@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
-Date: Sat, 27 Apr 2024 13:53:35 +0000
-Message-ID: <298849.c2080715138@nixpkgs.nixlore.dev>
-In-Reply-To: <298849@nixpkgs.nixlore.dev>
-References: <298849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfautomv: 0.5.4 -> 0.6.2
+Date: Sat, 27 Apr 2024 23:49:44 +0000
+Message-ID: <298656.c2081252713@nixpkgs.nixlore.dev>
+In-Reply-To: <298656@nixpkgs.nixlore.dev>
+References: <298656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2080715138
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298656#issuecomment-2081252713
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this didn't eval yet?
+from ofborg:
+```
+error: hash mismatch in fixed-output derivation '/nix/store/hm0c2b6k214dwg8i14a9k9gnadbqwbbb-tfautomv-0.6.2-go-modules.drv':
+         specified: sha256-Wc5hpiHL5I01IodcHX0IzeKfthkFS7SuUxmaxOU6WkA=
+            got:    sha256-BZ8IhVPxZTPQXBotFBrxV3dfwvst0te8R84I/urq3gY=
+```

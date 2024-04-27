@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] movim: include authentication patch & remove parallel dependency
-Date: Sat, 27 Apr 2024 07:30:14 +0000
-Message-ID: <307130.c2080399824@nixpkgs.nixlore.dev>
-In-Reply-To: <307130@nixpkgs.nixlore.dev>
-References: <307130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: 0.99.15 -> 0.99.16
+Date: Sat, 27 Apr 2024 07:32:29 +0000
+Message-ID: <307103.merged.1714203149@nixpkgs.nixlore.dev>
+In-Reply-To: <307103@nixpkgs.nixlore.dev>
+References: <307103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307130#issuecomment-2080399824
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307103
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By 20 files, I meant 20 for script, 20 for styles, & several more for SVGs
+Merged into master as c10070baea796470deee3a55f5660252b7629e1b.

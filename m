@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jnv: 0.2.1 -> 0.2.2
-Date: Sat, 27 Apr 2024 00:25:54 +0000
-Message-ID: <305736.merged.1714177554@nixpkgs.nixlore.dev>
-In-Reply-To: <305736@nixpkgs.nixlore.dev>
-References: <305736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonCatchConflictsHook: prevent exponential worst-case
+Date: Sat, 27 Apr 2024 01:07:06 +0000
+Message-ID: <305619.c2080285658@nixpkgs.nixlore.dev>
+In-Reply-To: <305619@nixpkgs.nixlore.dev>
+References: <305619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305736
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305619#issuecomment-2080285658
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfd1fc8087b5c2fe6559b1ed19bd51ace30c7e17.
+I updated the target branch

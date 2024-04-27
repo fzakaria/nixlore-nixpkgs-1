@@ -1,40 +1,41 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/shiori: fix nixos types for paths
-Date: Sat, 27 Apr 2024 02:43:55 +0000
-Message-ID: <307123.patch.992f8bf968f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/shiori: fix BindPaths conditions if databaseUrl is not set
+Date: Sat, 27 Apr 2024 02:43:56 +0000
+Message-ID: <307123.patch.84a8354c5809@nixpkgs.nixlore.dev>
 In-Reply-To: <307123@nixpkgs.nixlore.dev>
 References: <307123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307123/commits/992f8bf968f23b026ed5355332d3b2434ea5515b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307123/commits/84a8354c5809e41b1e57d1537bb23e7378e6ad1a
 X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/shiori.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/shiori.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
-index 208b5432ef8a..53662010070c 100644
+index 53662010070c..2dc76ca00fde 100644
 --- a/nixos/modules/services/web-apps/shiori.nix
 +++ b/nixos/modules/services/web-apps/shiori.nix
-@@ -31,7 +31,7 @@ in {
-       };
+@@ -80,10 +80,14 @@ in {
  
-       environmentFile = lib.mkOption {
--        type = lib.types.null or lib.types.path;
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         example = "/path/to/environmentFile";
-         description = ''
-@@ -42,7 +42,7 @@ in {
-       };
+           # For SSL certificates, and the resolv.conf
+           "/etc"
+-        ] ++ lib.optional (lib.strings.hasInfix "postgres" cfg.databaseUrl
+-          && config.services.postgresql.enable) "/run/postgresql"
+-          ++ lib.optional (lib.strings.hasInfix "mysql" cfg.databaseUrl
+-            && config.services.mysql.enable) "/var/run/mysqld";
++        ] ++ lib.optional (config.services.postgresql.enable &&
++                           cfg.databaseUrl != null &&
++                           lib.strings.hasPrefix "postgres://" cfg.databaseUrl)
++            "/run/postgresql"
++          ++ lib.optional (config.services.mysql.enable &&
++                           cfg.databaseUrl != null &&
++                           lib.strings.hasPrefix "mysql://" cfg.databaseUrl)
++            "/var/run/mysqld";
  
-       databaseUrl = lib.mkOption {
--        type = lib.types.null or lib.types.str;
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "postgresql:///shiori?host=/run/postgresql";
-         description = "The connection URL to connect to MySQL or PostgreSQL";
+         CapabilityBoundingSet = "";
+         AmbientCapabilities = "CAP_NET_BIND_SERVICE";

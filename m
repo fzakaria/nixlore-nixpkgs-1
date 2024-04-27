@@ -1,32 +1,31 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/87] haskellPackages.dependent-sum: remove doJailbreak
-Date: Sat, 27 Apr 2024 12:52:56 +0000
-Message-ID: <307204.patch.8a55e42de4ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/87] haskellPackages.patch: remove dontCheck
+Date: Sat, 27 Apr 2024 12:52:57 +0000
+Message-ID: <307204.patch.a78477d2ba00@nixpkgs.nixlore.dev>
 In-Reply-To: <307204@nixpkgs.nixlore.dev>
 References: <307204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204/commits/8a55e42de4ecd75b3ac25ca34127e2649d2ef6c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204/commits/a78477d2ba0022ec78d0a6a98fdf52232aee4372
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 402fe4b56c1e..792676b660c5 100644
+index 792676b660c5..d3b4452976f7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1847,9 +1847,6 @@ self: super: {
-   # https://github.com/adnelson/semver-range/issues/15
-   semver-range = dontCheck super.semver-range;
+@@ -1395,8 +1395,6 @@ self: super: {
+   # Fix build with attr-2.4.48 (see #53716)
+   xattr = appendPatch ./patches/xattr-fix-build.patch super.xattr;
  
--  # https://github.com/obsidiansystems/dependent-sum/issues/55
--  dependent-sum = doJailbreak super.dependent-sum;
+-  patch = dontCheck super.patch;
 -
-   # 2022-06-19: Disable checks because of https://github.com/reflex-frp/reflex/issues/475
-   reflex = doJailbreak (dontCheck super.reflex);
- 
+   esqueleto =
+     overrideCabal
+       (drv: {

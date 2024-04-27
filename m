@@ -1,58 +1,85 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acorn: remove
-Date: Sat, 27 Apr 2024 14:09:26 +0000
-Message-ID: <307222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acorn: remove
+Date: Sat, 27 Apr 2024 14:09:27 +0000
+Message-ID: <307222.patch.7dc4349dce11@nixpkgs.nixlore.dev>
+In-Reply-To: <307222@nixpkgs.nixlore.dev>
+References: <307222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307222/commits/7dc4349dce1195ed689feb605935541fc4f84b7c
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream project was archived: https://github.com/acorn-io/runtime
-Announcement: https://www.acorn.io/resources/blog/our-new-focus-developing-an-llm-app-platform-based-on-gpt-script-technology
-
-Package is also vulnerable against:
-
-https://pkg.go.dev/vuln/GO-2024-2687
-https://pkg.go.dev/vuln/GO-2024-2611
-https://pkg.go.dev/vuln/GO-2024-2466
-https://pkg.go.dev/vuln/GO-2024-2456
-https://pkg.go.dev/vuln/GO-2023-2402
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ .../networking/cluster/acorn/default.nix      | 32 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/acorn/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307222
-base-commit: 36134ff4010203894314216675326404fbead273
+diff --git a/pkgs/applications/networking/cluster/acorn/default.nix b/pkgs/applications/networking/cluster/acorn/default.nix
+deleted file mode 100644
+index f26ebfc4c02f..000000000000
+--- a/pkgs/applications/networking/cluster/acorn/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "acorn";
+-  version = "0.10.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "acorn-io";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-Zw/OqN4d5iukh9oUXjczMvNKYkcGSUoDEwfti7uzZXQ=";
+-  };
+-
+-  vendorHash = "sha256-d/1Rqh00THUwcMBWloevfKbScaWhVG5r/32Q4zYUaJg=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/acorn-io/acorn/pkg/version.Tag=v${version}"
+-  ];
+-
+-  # integration tests require network and kubernetes master
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    homepage = "https://docs.acorn.io";
+-    changelog = "https://github.com/acorn-io/${pname}/releases/tag/v${version}";
+-    description = "A simple application deployment framework for Kubernetes";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ urandom ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ab41a56873f9..ba7d542e6409 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -58,6 +58,7 @@ mapAliases ({
+ 
+   AusweisApp2 = ausweisapp; # Added 2023-11-08
+   a4term = a4; # Added 2023-10-06
++  acorn = throw "acorn has been removed as the upstream project was archived"; # Added 2024-04-27
+   adtool = throw "'adtool' has been removed, as it was broken and unmaintained";
+   advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
+   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f87c5df60db..77d7988f96b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29668,8 +29668,6 @@ with pkgs;
+       requests requests-toolbelt setuptools sqlalchemy fusepy;
+   };
+ 
+-  acorn = callPackage ../applications/networking/cluster/acorn { };
+-
+   inherit (qt6Packages.callPackage ../applications/office/activitywatch { })
+     aw-qt
+     aw-server-rust

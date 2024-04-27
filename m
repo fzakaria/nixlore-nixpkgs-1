@@ -1,217 +1,145 @@
 From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] intel-oneapi-vtune: init at 2025.0.1
-Date: Sat, 27 Apr 2024 03:47:55 +0000
-Message-ID: <307132.patch.e85bff2164b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] intel-vtune-sepdk: init
+Date: Sat, 27 Apr 2024 03:47:56 +0000
+Message-ID: <307132.patch.26dc08626bce@nixpkgs.nixlore.dev>
 In-Reply-To: <307132@nixpkgs.nixlore.dev>
 References: <307132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132/commits/e85bff2164b9e9058dff94c11cd93b73d3efb43b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132/commits/26dc08626bcef7802e58d4e1d50b99ab71f1a60d
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/in/intel-oneapi-vtune/package.nix | 142 ++++++++++++++++++
- pkgs/by-name/in/intel-oneapi-vtune/update.sh  |  42 ++++++
- 2 files changed, 184 insertions(+)
- create mode 100644 pkgs/by-name/in/intel-oneapi-vtune/package.nix
- create mode 100755 pkgs/by-name/in/intel-oneapi-vtune/update.sh
+ .../linux/intel-vtune-sepdk/default.nix       | 106 ++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
 
-diff --git a/pkgs/by-name/in/intel-oneapi-vtune/package.nix b/pkgs/by-name/in/intel-oneapi-vtune/package.nix
+diff --git a/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix b/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
 new file mode 100644
-index 000000000000..2de5be57e844
+index 000000000000..bd69321476c5
 --- /dev/null
-+++ b/pkgs/by-name/in/intel-oneapi-vtune/package.nix
-@@ -0,0 +1,142 @@
++++ b/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
+@@ -0,0 +1,106 @@
 +{
-+  alsa-lib,
-+  atk,
-+  autoPatchelfHook,
-+  cairo,
-+  cups,
-+  dbus,
-+  elfutils,
-+  expat,
-+  fetchurl,
-+  file-rename,
-+  glib,
-+  gtk3,
++  bash,
++  coreutils,
++  gnugrep,
++  gnused,
++  intel-oneapi-vtune,
++  kernel,
 +  kmod,
 +  lib,
-+  libdrm,
-+  libndctl,
-+  libsafec,
-+  libxcrypt-legacy,
-+  libxkbcommon,
-+  mesa,
-+  ncurses5,
-+  nspr,
-+  nss,
-+  opencl-clang,
++  makeWrapper,
 +  p7zip,
-+  pango,
++  procps,
++  python3,
++  shadow,
 +  stdenv,
-+  systemd,
-+  wrapGAppsHook3,
-+  xorg,
++  which,
 +}:
 +
-+stdenv.mkDerivation (
-+  finalAttrs:
-+  let
-+    versionMajorMinor = lib.versions.majorMinor finalAttrs.version;
-+  in
-+  {
-+    pname = "intel-oneapi-vtune";
-+    version = "2025.0.1";
++let
++  binPath = lib.makeBinPath [
++    bash
++    coreutils
++    gnugrep
++    gnused
++    kmod
++    procps
++    python3
++    shadow
++    which
++  ];
++  libexecDir = "\${out}/libexec/intel-vtune-sepdk";
++  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86";
++  versionMajorMinor = lib.versions.majorMinor intel-oneapi-vtune.version;
++in
++stdenv.mkDerivation {
++  pname = "intel-vtune-sepdk";
++  version = "${intel-oneapi-vtune.version}-${kernel.version}";
 +
-+    src = fetchurl {
-+      url = "https://installer.repos.intel.com/oneapi/vtune/lin/intel.oneapi.lin.vtune,v=2025.0.1%2B14/cupPayload.cup";
-+      sha256 = "1pzh0kx7wxwr48rbv7wfkpkixqxsaass3xkpwhvvkdm09v5fhm7h";
-+    };
++  inherit (intel-oneapi-vtune) src;
 +
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+      file-rename
-+      p7zip
-+      wrapGAppsHook3
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    p7zip
++  ] ++ kernel.moduleBuildDependencies;
++
++  makeFlags = [
++    "KERNEL_SRC_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "KERNEL_VERSION=${kernel.modDirVersion}" # Output of `uname -r`
++    "MACH=x86_64" # Output of `uname -m`
++    "SMP=1"
++    "VERBOSE=1"
++    "INSTALL=${libexecDir}"
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++    7za x $src _installdir/vtune/${versionMajorMinor}/sepdk
++    cd _installdir/vtune/${versionMajorMinor}/sepdk/src
++    runHook postUnpack
++  '';
++
++  prePatch = ''
++    # Allow using --load-in-tree-driver option
++    substituteInPlace insmod-sep pax/insmod-pax socperf/src/insmod-socperf \
++      --replace-fail IS_INTREE_DRIVER_OS=0 IS_INTREE_DRIVER_OS=1
++  '';
++
++  preBuild = ''
++    makeFlags="$makeFlags KBUILD_EXTRA_SYMBOLS=$PWD/socperf/src/Module.symvers"
++  '';
++
++  preInstall = "mkdir -p ${libexecDir}";
++
++  postInstall = ''
++    # Install wrappers to bin
++    for i in insmod-sep pax/insmod-pax socperf/src/insmod-socperf \
++             rmmod-sep  pax/rmmod-pax  socperf/src/rmmod-socperf; do
++      sed -i '
++        s/^PATH=/# &/;
++        # Do not check for su to make it usable with clean PATH (e.g. as systemd service)
++        s/\(\bCOMMANDS_TO_CHECK="[^"]*\)''${SU}\([^"]*"\)/\1\2/;
++      ' ${libexecDir}/$i
++      makeWrapper ${libexecDir}/$i $out/bin/''${i##*/} --prefix PATH : "${binPath}"
++    done
++
++    # Install kernel modules
++    mkdir -p ${modDestDir}/{socperf,sepdk/sep,sepdk/pax}
++    ln -s ${libexecDir}/sep5-*.ko ${modDestDir}/sepdk/sep/sep5.ko
++    ln -s ${libexecDir}/pax/pax-*.ko ${modDestDir}/sepdk/pax/pax.ko
++    ln -s ${libexecDir}/socperf/src/socperf3-*.ko ${modDestDir}/socperf/socperf3.ko
++  '';
++
++  meta = {
++    description = "Kernel module for Intel VTune Profiler";
++    homepage = "https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-0/sep-driver.html";
++    license = [
++      lib.licenses.bsd3
++      lib.licenses.gpl2Only
++      lib.licenses.unfree
 +    ];
++    maintainers = [ lib.maintainers.xzfc ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 3cabaec2c7b1..9b07bbcd7189 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -392,6 +392,8 @@ in {
+ 
+     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
+ 
++    intel-vtune-sepdk = callPackage ../os-specific/linux/intel-vtune-sepdk { };
 +
-+    buildInputs = [
-+      alsa-lib
-+      atk
-+      cairo
-+      cups
-+      dbus
-+      elfutils
-+      expat
-+      glib
-+      gtk3
-+      kmod
-+      libdrm
-+      libndctl
-+      libsafec
-+      libxcrypt-legacy
-+      libxkbcommon
-+      mesa
-+      ncurses5
-+      nspr
-+      nss
-+      opencl-clang
-+      pango
-+      stdenv.cc.cc.lib
-+      xorg.libX11
-+      xorg.libXcomposite
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXrandr
-+      xorg.libxcb
-+    ];
-+
-+    unpackPhase = ''
-+      runHook preUnpack
-+
-+      7za x $src _installdir/vtune/${versionMajorMinor}
-+
-+      # Fix percent-encoded filenames, e.g. "libstdc%2B%2B.so.6" -> "libstdc++.so.6"
-+      find -depth -name '*%*' -execdir rename 's/%2B/+/g; s/%5B/[/g; s/%5D/]/g' {} \;
-+
-+      runHook postUnpack
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/opt/intel/oneapi
-+      mv _installdir/vtune $out/opt/intel/oneapi
-+      ln -s $out/opt/intel/oneapi/vtune/{${versionMajorMinor},latest}
-+
-+      mkdir -p $out/bin
-+      for bin in vtune vtune-backend vtune-gui; do
-+        ln -s $out/opt/intel/oneapi/vtune/${versionMajorMinor}/bin64/$bin $out/bin/
-+      done
-+
-+      mkdir -p $out/share/applications
-+      cp $out/opt/intel/oneapi/vtune/${versionMajorMinor}/bin64/vtune-gui.desktop $out/share/applications/
-+      sed -i $out/share/applications/vtune-gui.desktop -e "
-+        s|^Exec=.*|Exec=vtune-gui|g;
-+        s|^Icon=./|Icon=$out/opt/intel/oneapi/vtune/${versionMajorMinor}/bin64/|g;
-+      "
-+
-+      runHook postInstall
-+    '';
-+
-+    autoPatchelfIgnoreMissingDeps = [
-+      "libffi.so.6" # Used in vendored python
-+      "libgdbm.so.4" # Used in vendored python
-+      "libgdbm_compat.so.4" # Used in vendored python
-+      "libsycl.so.8" # Used in bin64/self_check_apps/matrix.dpcpp/matrix.dpcpp
-+    ];
-+
-+    runtimeDependencies = [
-+      systemd # for zygote (vtune-gui)
-+    ];
-+
-+    passthru.updateScript = ./update.sh;
-+
-+    meta = {
-+      changelog = "https://www.intel.com/content/www/us/en/developer/articles/release-notes/vtune-profiler-release-notes.html";
-+      description = "Performance analysis tool for x86-based machines";
-+      homepage = "https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html";
-+      license = lib.licenses.unfree;
-+      maintainers = [ lib.maintainers.xzfc ];
-+      platforms = [ "x86_64-linux" ];
-+    };
-+  }
-+)
-diff --git a/pkgs/by-name/in/intel-oneapi-vtune/update.sh b/pkgs/by-name/in/intel-oneapi-vtune/update.sh
-new file mode 100755
-index 000000000000..5536c846f8e8
---- /dev/null
-+++ b/pkgs/by-name/in/intel-oneapi-vtune/update.sh
-@@ -0,0 +1,42 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq common-updater-scripts
-+
-+set -e
-+
-+# Check on https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler-download.html
-+DOWNLOAD_ID=bef05a56-52f3-40ad-a91a-040a98316680
-+
-+INSTALLER_URL=$(
-+    curl --silent "https://www.intel.com/libs/apps/intel/idz/productsinfo?downloadId=$DOWNLOAD_ID" |
-+        jq -r '
-+            .downloads.downloads.productVersionsBuilds[0].files[]
-+            | select (.operatingSystem == "Linux" and .fileType == "Custom Package")
-+            .url
-+        ' |
-+        uniq
-+)
-+echo "INSTALLER_URL=$INSTALLER_URL"
-+[ "$INSTALLER_URL" ] || exit 1
-+
-+{
-+    read -r CUP_URL
-+    read -r VERSION
-+} < <(
-+    curl --silent "$INSTALLER_URL" |
-+        sed '0,/^__CONTENT__$/d' |
-+        tar -zx -O --wildcards './packages/intel.oneapi.lin.vtune,v=*/manifest.json' |
-+        jq -r '
-+            [(.payloads[] | select (.fileName == "cupPayload.cup") | .url),
-+             (.version | split("+")[0])
-+            ][]
-+        '
-+)
-+echo "CUP_URL=$CUP_URL"
-+echo "VERSION=$VERSION"
-+[ "$CUP_URL" ] || exit 1
-+[ "$VERSION" ] || exit 1
-+
-+CUP_HASH=$(nix-prefetch-url "$CUP_URL")
-+echo "CUP_HASH=$CUP_HASH"
-+
-+update-source-version intel-oneapi-vtune "$VERSION" "$CUP_HASH" "$CUP_URL"
+     ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
+ 
+     ivsc-driver = callPackage ../os-specific/linux/ivsc-driver {};

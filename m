@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corretto21: init at 21.0.3.9.1
-Date: Sat, 27 Apr 2024 00:36:59 +0000
-Message-ID: <306922.merged.1714178219@nixpkgs.nixlore.dev>
-In-Reply-To: <306922@nixpkgs.nixlore.dev>
-References: <306922@nixpkgs.nixlore.dev>
+Subject: Re: flutter: fetching dependencies via `dart pub get` results in TLS error if run in sandbox
+Date: Sat, 27 Apr 2024 01:05:38 +0000
+Message-ID: <307017.c2080284506@nixpkgs.nixlore.dev>
+In-Reply-To: <307017@nixpkgs.nixlore.dev>
+References: <307017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306922
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307017#issuecomment-2080284506
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28668355dffa775109ab2735dd1ff45b4598886e.
+That's exactly the hints I was looking for, thanks a lot!
+I'll check that out soon.
+Would PRs adding new `targetPlatform`s be appreciated (if there is a good way and I can find it) then?

@@ -1,19 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bazel_6: Upgrade dependent packages after 6.4.0 -> 6.5.0
-Date: Sat, 27 Apr 2024 02:22:25 +0000
-Message-ID: <306940.r2026146638@nixpkgs.nixlore.dev>
-In-Reply-To: <306940@nixpkgs.nixlore.dev>
-References: <306940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Leave the Determinate Systems community
+Date: Sat, 27 Apr 2024 02:28:46 +0000
+Message-ID: <307033.merged.1714184926@nixpkgs.nixlore.dev>
+In-Reply-To: <307033@nixpkgs.nixlore.dev>
+References: <307033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306940#pullrequestreview-2026146638
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307033
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks.
-
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+Merged into master as 30c31ffec4e91d53bc73bdabbec4204edc716b57.

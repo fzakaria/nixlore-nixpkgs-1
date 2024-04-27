@@ -1,27 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Leave the Determinate Systems community
-Date: Sat, 27 Apr 2024 05:55:50 +0000
-Message-ID: <307033.c2080377682@nixpkgs.nixlore.dev>
-In-Reply-To: <307033@nixpkgs.nixlore.dev>
-References: <307033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.azure-mgmt-recoveryservicesbackup: 9.0.0 -> 9.1.0
+Date: Sat, 27 Apr 2024 06:57:13 +0000
+Message-ID: <307008.r2026462428@nixpkgs.nixlore.dev>
+In-Reply-To: <307008@nixpkgs.nixlore.dev>
+References: <307008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307033#issuecomment-2080377682
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307008#pullrequestreview-2026462428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joepie91 
+Approved.
 
-> I imagine that this comment is more appropriately directed at Eelco, given their apparent attempt in the referenced blogpost to imply that Nix is a Determinate Systems project.
+Change looks good to me.
 
-I really don't see how you arrived at that interpretation, since my post *explicitly says the exact opposite*:
-
-> The assertion that Determinate Systems “owns” Nix or seeks to exert outsized influence over the project, the community, or the foundation is patently false: I am the only member of the Nix team who works for Determinate Systems.
-
-@roberth 
-
-> Is DetSys hosting something?
-
-I don't believe we are. You can see where all our infrastructure lives in the https://github.com/NixOS/infra repo.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

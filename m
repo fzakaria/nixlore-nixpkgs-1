@@ -1,47 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feroxbuster: 2.10.2 -> 2.10.3
-Date: Sat, 27 Apr 2024 13:05:04 +0000
-Message-ID: <307207.patch.db76929d686f@nixpkgs.nixlore.dev>
-In-Reply-To: <307207@nixpkgs.nixlore.dev>
-References: <307207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove fogti
+Date: Sat, 27 Apr 2024 13:05:56 +0000
+Message-ID: <307208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307207/commits/db76929d686f5879be658a84f3e137a7c32ed363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307208
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/feroxbuster/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This essentially echos the sentiment of #306702, #307173, #307186.
+Recent controversies, the debate around moderation and around the Andur'l sponsorship has made it apparent that I don't want to be part of this community anymore.  The problems around the maintenance of the Nix package manager were apparent to me for a long time, and sufficed for me to try to build my own similar systems (see also [RIIR Nix](https://riir-nix.github.io/)). This collection of problems and their history first somewhat drove me away from this, it now becomes apparent that I don't want to return given these circumstances.
 
-diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
-index 5871895cd9c0..0459519c43f7 100644
---- a/pkgs/tools/security/feroxbuster/default.nix
-+++ b/pkgs/tools/security/feroxbuster/default.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "feroxbuster";
--  version = "2.10.2";
-+  version = "2.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "epi052";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jsaUSnqzqeKxos8fDvaOAzuGWxn5tJYjFp4qolWRRs4=";
-+    hash = "sha256-3cznGVpZISLD2TbsHYyYYUTD55NmgBdNJ44V4XfZ40k=";
-   };
- 
-   # disable linker overrides on aarch64-linux
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-     rm .cargo/config
-   '';
- 
--  cargoHash = "sha256-xACWDgFrZXcxbfczR9tfT1CTaPnDHBITbg3x8+708gE=";
-+  cargoHash = "sha256-hOIOcz7YyZbQNScsY0jdxGLZQnWRBsFOzmRdu8oWIN8=";
- 
-   OPENSSL_NO_VENDOR = true;
- 
+Feel free to remove the following packages, which were essentially personal tools:
+- `apc-temp-fetch`: this is outdated anyways, it needs `flit` to build now, see also: https://github.com/fogti/portage-zscheile/blob/53bcaab3e9c92a0fe63194f548b146b1df12814f/net-analyzer/APC-Temp-fetch/APC-Temp-fetch-0.0.9.ebuild
+- `libowlevelzs`
+- `zs-apc-spdu-ctl`
+- `zs-wait4host`
+- `zstxtns-utils`
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307208
+base-commit: 1a462800bf6640bf5c02856ce20044020597eec3

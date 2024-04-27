@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] anydesk: 6.3.0 -> 6.3.2
-Date: Sat, 27 Apr 2024 11:27:40 +0000
-Message-ID: <307183.r2026634508@nixpkgs.nixlore.dev>
-In-Reply-To: <307183@nixpkgs.nixlore.dev>
-References: <307183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: migrate some packages to finalAttrs, also reference lib explicitly in meta
+Date: Sat, 27 Apr 2024 11:27:41 +0000
+Message-ID: <307188.c2080459203@nixpkgs.nixlore.dev>
+In-Reply-To: <307188@nixpkgs.nixlore.dev>
+References: <307188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307183#pullrequestreview-2026634508
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188#issuecomment-2080459203
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @Aleksanaa I do have some other packages, which should be moved to `finalAttrs` as well, would it be fine to include them in this PR?
 
-You should manually cherry-pick all other commits, including a7e26c5949710061c5ee1cb61829b254f432739c
+Okay, like `treewide: migrate my packages to finalAttrs`
+
+Also you can get rid of `meta = with lib;` altogether, or you may accidentally use `lib.version`

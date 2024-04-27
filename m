@@ -1,46 +1,119 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginx-sso: add ambroisie as maintainer
-Date: Sat, 27 Apr 2024 12:20:24 +0000
-Message-ID: <307195.patch.1259c7fe8529@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginx-sso: move to 'pkgs/by-name'
+Date: Sat, 27 Apr 2024 12:20:25 +0000
+Message-ID: <307195.patch.6b581926000c@nixpkgs.nixlore.dev>
 In-Reply-To: <307195@nixpkgs.nixlore.dev>
 References: <307195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307195/commits/1259c7fe852976173e6d56eec17639902b81303b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307195/commits/6b581926000c3f17400b564c4bc656c0fc24ea1f
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes the NixOS test as well.
 ---
- nixos/tests/nginx-sso.nix          | 2 +-
- pkgs/servers/nginx-sso/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ng/nginx-sso/package.nix | 36 +++++++++++++++++++++++++++
+ pkgs/servers/nginx-sso/default.nix    | 36 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/ng/nginx-sso/package.nix
+ delete mode 100644 pkgs/servers/nginx-sso/default.nix
 
-diff --git a/nixos/tests/nginx-sso.nix b/nixos/tests/nginx-sso.nix
-index 8c837cf033dc..2bb9c7a1c3bb 100644
---- a/nixos/tests/nginx-sso.nix
-+++ b/nixos/tests/nginx-sso.nix
-@@ -1,7 +1,7 @@
- import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "nginx-sso";
-   meta = {
--    maintainers = with pkgs.lib.maintainers; [ ];
-+    maintainers = with pkgs.lib.maintainers; [ ambroisie ];
+diff --git a/pkgs/by-name/ng/nginx-sso/package.nix b/pkgs/by-name/ng/nginx-sso/package.nix
+new file mode 100644
+index 000000000000..578d55b4477e
+--- /dev/null
++++ b/pkgs/by-name/ng/nginx-sso/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nixosTests
++}:
++
++buildGoModule rec {
++  pname = "nginx-sso";
++  version = "0.27.3";
++
++  src = fetchFromGitHub {
++    owner = "Luzifer";
++    repo = "nginx-sso";
++    rev = "v${version}";
++    hash = "sha256-8ZfNHjf5sbcBasu3o3AHCL0tGROixdNZkDF9yd/uPbs=";
++  };
++
++  vendorHash = "sha256-bquK6/xT+xhEGBDeNN3U1qwSxrHWQhdHNuw9RXoqM+8=";
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -R $src/frontend $out/share
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) nginx-sso;
++  };
++
++  meta = with lib; {
++    description = "SSO authentication provider for the auth_request nginx module";
++    homepage = "https://github.com/Luzifer/nginx-sso";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ambroisie ];
++    mainProgram = "nginx-sso";
++  };
++}
+diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+deleted file mode 100644
+index 578d55b4477e..000000000000
+--- a/pkgs/servers/nginx-sso/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, nixosTests
+-}:
+-
+-buildGoModule rec {
+-  pname = "nginx-sso";
+-  version = "0.27.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "Luzifer";
+-    repo = "nginx-sso";
+-    rev = "v${version}";
+-    hash = "sha256-8ZfNHjf5sbcBasu3o3AHCL0tGROixdNZkDF9yd/uPbs=";
+-  };
+-
+-  vendorHash = "sha256-bquK6/xT+xhEGBDeNN3U1qwSxrHWQhdHNuw9RXoqM+8=";
+-
+-  postInstall = ''
+-    mkdir -p $out/share
+-    cp -R $src/frontend $out/share
+-  '';
+-
+-  passthru.tests = {
+-    inherit (nixosTests) nginx-sso;
+-  };
+-
+-  meta = with lib; {
+-    description = "SSO authentication provider for the auth_request nginx module";
+-    homepage = "https://github.com/Luzifer/nginx-sso";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ambroisie ];
+-    mainProgram = "nginx-sso";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f87c5df60db..0848fa89b186 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26346,8 +26346,6 @@ with pkgs;
+       if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
    };
  
-   nodes.machine = {
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index 1995792d5d82..578d55b4477e 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -30,7 +30,7 @@ buildGoModule rec {
-     description = "SSO authentication provider for the auth_request nginx module";
-     homepage = "https://github.com/Luzifer/nginx-sso";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ ambroisie ];
-     mainProgram = "nginx-sso";
-   };
- }
+-  nginx-sso = callPackage ../servers/nginx-sso { };
+-
+   immudb = callPackage ../servers/nosql/immudb { };
+ 
+   influxdb = callPackage ../servers/nosql/influxdb { };

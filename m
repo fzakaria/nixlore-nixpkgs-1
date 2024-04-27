@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-cli: 0.4.6 -> 0.4.7
-Date: Sat, 27 Apr 2024 12:24:42 +0000
-Message-ID: <307160.merged.1714220682@nixpkgs.nixlore.dev>
-In-Reply-To: <307160@nixpkgs.nixlore.dev>
-References: <307160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.11] anydesk: 6.3.0 -> 6.3.2
+Date: Sat, 27 Apr 2024 12:25:07 +0000
+Message-ID: <307183.c2080532810@nixpkgs.nixlore.dev>
+In-Reply-To: <307183@nixpkgs.nixlore.dev>
+References: <307183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307160
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307183#issuecomment-2080532810
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c39ced2a778d38032c1f76767fd7d703aa85bf.
+Yes, do backport all previous commits, that haven't been in release/23.11 to prevent breakage.

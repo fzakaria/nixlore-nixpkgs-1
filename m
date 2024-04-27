@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.es-client: 8.12.8 -> 8.13.0
-Date: Sat, 27 Apr 2024 03:02:23 +0000
-Message-ID: <298423.closed.1714186943@nixpkgs.nixlore.dev>
-In-Reply-To: <298423@nixpkgs.nixlore.dev>
-References: <298423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndi: 5.6.0 -> 5.6.1 + update src and fix lib symlink
+Date: Sat, 27 Apr 2024 07:45:01 +0000
+Message-ID: <298259.r2026544078@nixpkgs.nixlore.dev>
+In-Reply-To: <298259@nixpkgs.nixlore.dev>
+References: <298259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298423
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298259#pullrequestreview-2026544078
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+PR title should be updated to indicate the version change as well.

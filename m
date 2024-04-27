@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasabiwallet: 2.0.6 -> 2.0.7.1
-Date: Sat, 27 Apr 2024 01:27:33 +0000
-Message-ID: <304572.merged.1714181253@nixpkgs.nixlore.dev>
-In-Reply-To: <304572@nixpkgs.nixlore.dev>
-References: <304572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.2342 -> 0.21.2392
+Date: Sat, 27 Apr 2024 01:27:41 +0000
+Message-ID: <304566.c2080303335@nixpkgs.nixlore.dev>
+In-Reply-To: <304566@nixpkgs.nixlore.dev>
+References: <304566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304566#issuecomment-2080303335
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90a90c7ca756c6c5b712dba48c61524e5e205ab0.
+Result of `nixpkgs-review pr 304566` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jackett

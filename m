@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 7.0.0 -> 7.0.1
-Date: Sat, 27 Apr 2024 14:12:56 +0000
-Message-ID: <307202.merged.1714227176@nixpkgs.nixlore.dev>
-In-Reply-To: <307202@nixpkgs.nixlore.dev>
-References: <307202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.playwrightcapture: 1.24.5 -> 1.24.6
+Date: Sat, 27 Apr 2024 14:16:53 +0000
+Message-ID: <307079.r2026656115@nixpkgs.nixlore.dev>
+In-Reply-To: <307079@nixpkgs.nixlore.dev>
+References: <307079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307202
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307079#pullrequestreview-2026656115
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8276784e6c79e6d02e80f3009b12fb3638260456.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "wr7" <wr7@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glsl_analyzer: init at 1.4.5
-Date: Sat, 27 Apr 2024 01:36:26 +0000
-Message-ID: <295076.c2080306462@nixpkgs.nixlore.dev>
-In-Reply-To: <295076@nixpkgs.nixlore.dev>
-References: <295076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basalt-monado: init at 0-unstable-2024-06-21
+Date: Sat, 27 Apr 2024 06:45:59 +0000
+Message-ID: <295107.c2080389533@nixpkgs.nixlore.dev>
+In-Reply-To: <295107@nixpkgs.nixlore.dev>
+References: <295107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295076#issuecomment-2080306462
-X-GitHub-Login: wr7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295107#issuecomment-2080389533
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream now compiles with Zig 12 (https://github.com/nolanderc/glsl_analyzer/pull/56). I've just updated the package to use that instead of my Zig 11 patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I also rebased.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3834

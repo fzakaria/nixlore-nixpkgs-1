@@ -1,49 +1,48 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] drawio: 24.1.0 -> 24.2.5
-Date: Sat, 27 Apr 2024 20:10:54 +0000
-Message-ID: <307295.patch.625ab14e702c@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nzbget: 23.0 -> 24.0
+Date: Sat, 27 Apr 2024 20:10:55 +0000
+Message-ID: <307295.patch.7c33df682fb3@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/625ab14e702c7b167bbc4fe820aec30f2cf29cd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/7c33df682fb3c57f1ddbce062bb5eb3f40de83d0
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jgraph/drawio-desktop/releases/tag/v24.2.5
 ---
- pkgs/applications/graphics/drawio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/nzbget/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index b53879974d00..330e88c50ef7 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/tools/networking/nzbget/default.nix b/pkgs/tools/networking/nzbget/default.nix
+index 574045aaa10b..c1eff0920f0b 100644
+--- a/pkgs/tools/networking/nzbget/default.nix
++++ b/pkgs/tools/networking/nzbget/default.nix
+@@ -19,23 +19,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "24.1.0";
-+  version = "24.2.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nzbget";
+-  version = "23.0";
++  version = "24.0";
  
    src = fetchFromGitHub {
-     owner = "jgraph";
-     repo = "drawio-desktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-vwytqlPv8LfOceuBs/MNPxzO1ZYv1hwjIRyBh/wuVEU=";
-+    hash = "sha256-8Cs+uME6uXWIWeuS9cgKnlYJG/m13l2BIVNDG0bqEmc=";
+     owner = "nzbgetcom";
+     repo = "nzbget";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JqC82zpsIqRYB7128gTSOQMWJFR/t63NJXlPgGqP0jE=";
++    hash = "sha256-vEtbf4y3Jc69FrEzGE34Xt/4oDmZlWTbwispvoypRI0=";
    };
  
-   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+-  patches = [
+-    # add nzbget-ng patch not in nzbgetcom for buffer overflow issue -- see https://github.com/nzbget-ng/nzbget/pull/43
+-    (fetchpatch {
+-      url = "https://github.com/nzbget-ng/nzbget/commit/8fbbbfb40003c6f32379a562ce1d12515e61e93e.patch";
+-      hash = "sha256-mgI/twEoMTFMFGfH1/Jm6mE9u9/CE6RwELCSGx5erUo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
  
-   offlineCache = fetchYarnDeps {
-     yarnLock = src + "/yarn.lock";
--    hash = "sha256-mRnGsfxrdfzk6+z07174zZ7pcS68Zut6inuBPZkLtWQ=";
-+    hash = "sha256-tQFcdZc+4N6TYY6MDAwUgpaIvqYkU681DbuYCQhvJ1c=";
-   };
- 
-   nativeBuildInputs = [
+   buildInputs = [

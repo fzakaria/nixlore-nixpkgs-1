@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: add passthru tests
-Date: Sat, 27 Apr 2024 11:43:23 +0000
-Message-ID: <306054.merged.1714218203@nixpkgs.nixlore.dev>
-In-Reply-To: <306054@nixpkgs.nixlore.dev>
-References: <306054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: 0.10.2 -> 0.10.5
+Date: Sat, 27 Apr 2024 11:52:07 +0000
+Message-ID: <305845.c2080467362@nixpkgs.nixlore.dev>
+In-Reply-To: <305845@nixpkgs.nixlore.dev>
+References: <305845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306054
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305845#issuecomment-2080467362
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe10d3c0748feb1fd5cf6b4558194fbd452a17a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3835

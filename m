@@ -1,15 +1,15 @@
-From: "sentientmonkey" <sentientmonkey@users.noreply.github.com>
+From: "peeley" <peeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x3270: 4.0ga9 -> 4.3ga8
-Date: Sat, 27 Apr 2024 17:24:28 +0000
-Message-ID: <304988.c2081106359@nixpkgs.nixlore.dev>
-In-Reply-To: <304988@nixpkgs.nixlore.dev>
-References: <304988@nixpkgs.nixlore.dev>
+Subject: Re: am2rlauncher: Fails to open up any .zip file
+Date: Sat, 27 Apr 2024 17:25:08 +0000
+Message-ID: <304963.closed.1714238708@nixpkgs.nixlore.dev>
+In-Reply-To: <304963@nixpkgs.nixlore.dev>
+References: <304963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304988#issuecomment-2081106359
-X-GitHub-Login: sentientmonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304963
+X-GitHub-Login: peeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed and rebased all of the changes so this should be ready. @SuperSandro2000 let me know if the open issues are ok if if there's anything we should do to resolve. Thanks so much for your help!
+Closed.

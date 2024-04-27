@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mypaint: Apply some crash fixes
-Date: Sat, 27 Apr 2024 00:46:20 +0000
-Message-ID: <286291.merged.1714178780@nixpkgs.nixlore.dev>
-In-Reply-To: <286291@nixpkgs.nixlore.dev>
-References: <286291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
+Date: Sat, 27 Apr 2024 09:13:46 +0000
+Message-ID: <286184.c2080426479@nixpkgs.nixlore.dev>
+In-Reply-To: <286184@nixpkgs.nixlore.dev>
+References: <286184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286291
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184#issuecomment-2080426479
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e32ea4fa2981cf744068cf0094c6a164277107b.
+I submitted a NixOS Mailserver MR to test this MR:
+- MR: https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/merge_requests/324
+- Hydra jobset: https://hydra.nix-community.org/jobset/simple-nixos-mailserver/324#tabs-evaluations
+
+ Tests are currently failing because of:
+```
+error: The option `nodes.server.services.dovecot2.sieve.extensions' does not exist.
+``` 
+
+@ntninja Could you provide the migration path?

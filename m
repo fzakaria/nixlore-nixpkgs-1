@@ -1,49 +1,46 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.imagededup: fix pytest7 by ignoring warnings
-Date: Sat, 27 Apr 2024 19:21:25 +0000
-Message-ID: <307286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.imagededup: fix pytest7 by ignoring warnings
+Date: Sat, 27 Apr 2024 19:21:26 +0000
+Message-ID: <307286.patch.1e99ef5ee6a7@nixpkgs.nixlore.dev>
+In-Reply-To: <307286@nixpkgs.nixlore.dev>
+References: <307286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307286/commits/1e99ef5ee6a76d24d4e7f51737d882f621acc2e5
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-currently broken due to pytest-7 update. This should fix it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/imagededup/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307286
-base-commit: 2b1f64b358f2cab62617f26b3870fd0ee375d848
+diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
+index 7b5be6e31709..a8de28de438e 100644
+--- a/pkgs/development/python-modules/imagededup/default.nix
++++ b/pkgs/development/python-modules/imagededup/default.nix
+@@ -14,6 +14,7 @@
+ , torch
+ , torchvision
+ , tqdm
++, fetchpatch
+ }:
+ let
+   MobileNetV3 = fetchurl {
+@@ -77,6 +78,15 @@ buildPythonPackage rec {
+     "imagededup"
+   ];
+ 
++  patches = [
++    # https://github.com/idealo/imagededup/pull/217
++    (fetchpatch {
++      name = "pytest-warnings-none.patch";
++      url = "https://github.com/idealo/imagededup/commit/e2d7a21568e3115acd0632af569549c511ad5c0d.patch";
++      hash = "sha256-AQwJpU3Ag6ONRAw0z8so5icW4fRpMHuBOMT5X+HsQ2w=";
++    })
++  ];
++
+   meta = with lib; {
+     homepage = "https://idealo.github.io/imagededup/";
+     changelog = "https://github.com/idealo/imagededup/releases/tag/${src.rev}";

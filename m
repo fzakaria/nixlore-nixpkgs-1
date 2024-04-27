@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.soco: 0.30.2 -> 0.30.3
-Date: Sat, 27 Apr 2024 03:12:16 +0000
-Message-ID: <304156.closed.1714187536@nixpkgs.nixlore.dev>
-In-Reply-To: <304156@nixpkgs.nixlore.dev>
-References: <304156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
+Date: Sat, 27 Apr 2024 06:02:58 +0000
+Message-ID: <304094.c2080379442@nixpkgs.nixlore.dev>
+In-Reply-To: <304094@nixpkgs.nixlore.dev>
+References: <304094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304156
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#issuecomment-2080379442
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1605

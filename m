@@ -1,17 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.2.4 -> 0.2.13
-Date: Sat, 27 Apr 2024 22:27:55 +0000
-Message-ID: <307301.r2026755030@nixpkgs.nixlore.dev>
-In-Reply-To: <307301@nixpkgs.nixlore.dev>
-References: <307301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.imagededup: fix pytest7 by ignoring warnings
+Date: Sat, 27 Apr 2024 22:32:15 +0000
+Message-ID: <307286.merged.1714257135@nixpkgs.nixlore.dev>
+In-Reply-To: <307286@nixpkgs.nixlore.dev>
+References: <307286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307301#pullrequestreview-2026755030
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307286
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+Merged into master as 2058a82fb0d09431e0c449bf29ea96c10c821da8.

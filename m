@@ -1,17 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx-sso: add ambroisie as maintainer
-Date: Sat, 27 Apr 2024 12:23:21 +0000
-Message-ID: <307195.rc1581821851@nixpkgs.nixlore.dev>
-In-Reply-To: <307195.rc1581821750@nixpkgs.nixlore.dev>
-References: <307195@nixpkgs.nixlore.dev> <307195.rc1581821750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-cli: 0.4.6 -> 0.4.7
+Date: Sat, 27 Apr 2024 12:24:04 +0000
+Message-ID: <307160.r2026641495@nixpkgs.nixlore.dev>
+In-Reply-To: <307160@nixpkgs.nixlore.dev>
+References: <307160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307195#discussion_r1581821851
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307160#pullrequestreview-2026641495
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/package.nix b/pkgs/by-name/ng/package.nix
+Approved.
 
-Urgh, messed up my `mv`, sorry about that.
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

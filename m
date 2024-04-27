@@ -1,32 +1,17 @@
-From: "w1kee" <w1kee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: griddycode
-Date: Sat, 27 Apr 2024 14:37:46 +0000
-Message-ID: <307232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.120.2 -> 1.121
+Date: Sat, 27 Apr 2024 14:37:58 +0000
+Message-ID: <307215.r2026659068@nixpkgs.nixlore.dev>
+In-Reply-To: <307215@nixpkgs.nixlore.dev>
+References: <307215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307232
-X-GitHub-Login: w1kee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307215#pullrequestreview-2026659068
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-A code editor made with Godot.
-
-**Metadata**
-
-* homepage URL: https://github.com/face-hh/griddycode
-* source URL: https://github.com/face-hh/griddycode
-* license: apache-2.0
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/307232
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

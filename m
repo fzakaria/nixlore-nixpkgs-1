@@ -1,41 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.python-whois: 0.9.3 -> 0.9.4
-Date: Sat, 27 Apr 2024 17:42:52 +0000
-Message-ID: <307274.patch.bd8957601332@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.python-whois: format with nixfmt
+Date: Sat, 27 Apr 2024 17:42:53 +0000
+Message-ID: <307274.patch.c21d362df9a2@nixpkgs.nixlore.dev>
 In-Reply-To: <307274@nixpkgs.nixlore.dev>
 References: <307274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307274/commits/bd8957601332218546c762c4a06a30cb9b96b1cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307274/commits/c21d362df9a2aeba17637f98e2fe43ea2c676683
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-whois/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/python-whois/default.nix   | 31 ++++++++-----------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-whois/default.nix b/pkgs/development/python-modules/python-whois/default.nix
-index a9bb5cdd8e38..84a769e32ffc 100644
+index 84a769e32ffc..be1186c5ee9c 100644
 --- a/pkgs/development/python-modules/python-whois/default.nix
 +++ b/pkgs/development/python-modules/python-whois/default.nix
-@@ -11,14 +11,15 @@
+@@ -1,12 +1,13 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pynose
+-, pytestCheckHook
+-, python-dateutil
+-, pythonOlder
+-, setuptools
+-, simplejson
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pynose,
++  pytestCheckHook,
++  python-dateutil,
++  pythonOlder,
++  setuptools,
++  simplejson,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-whois";
--  version = "0.9.3";
-+  version = "0.9.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-jdoscMD4nw+PxIpCNweJMyv/9nm1+kYgSIhBUdJso84=";
-+    pname = "python_whois";
-+    inherit version;
-+    hash = "sha256-d7xzR7+BXWXM0ZZxHCmDdlLwdYWu2tPDwE3YhWUf16c=";
+@@ -22,13 +23,9 @@ buildPythonPackage rec {
+     hash = "sha256-d7xzR7+BXWXM0ZZxHCmDdlLwdYWu2tPDwE3YhWUf16c=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    python-dateutil
+-  ];
++  dependencies = [ python-dateutil ];
+ 
+   nativeCheckInputs = [
+     pynose
+@@ -46,9 +43,7 @@ buildPythonPackage rec {
+     "test_simple_unicode_domain"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "whois"
+-  ];
++  pythonImportsCheck = [ "whois" ];
+ 
+   meta = with lib; {
+     description = "Python module to produce parsed WHOIS data";

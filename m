@@ -1,15 +1,17 @@
-From: "rohanssrao" <rohanssrao@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lumafly: init at 3.2.0.0
-Date: Sat, 27 Apr 2024 13:57:39 +0000
-Message-ID: <306907.c2080723694@nixpkgs.nixlore.dev>
-In-Reply-To: <306907@nixpkgs.nixlore.dev>
-References: <306907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.10.8 -> 0.10.9
+Date: Sat, 27 Apr 2024 14:09:16 +0000
+Message-ID: <307024.r2026655224@nixpkgs.nixlore.dev>
+In-Reply-To: <307024@nixpkgs.nixlore.dev>
+References: <307024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306907#issuecomment-2080723694
-X-GitHub-Login: rohanssrao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307024#pullrequestreview-2026655224
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

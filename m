@@ -1,28 +1,28 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/31] rivercarro: move zig pin to top-level
-Date: Sat, 27 Apr 2024 17:22:49 +0000
-Message-ID: <307268.patch.5188a4999c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/31] waylock: move zig pin to top-level
+Date: Sat, 27 Apr 2024 17:22:50 +0000
+Message-ID: <307268.patch.724be2958f73@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/5188a4999c180028185bdabf13afed7eeddae31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/724be2958f738928dd6e823164ccd52a0223f664
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rivercarro/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/waylock/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/rivercarro/default.nix b/pkgs/applications/misc/rivercarro/default.nix
-index 93b476973f55..93a31b5dd143 100644
---- a/pkgs/applications/misc/rivercarro/default.nix
-+++ b/pkgs/applications/misc/rivercarro/default.nix
-@@ -5,7 +5,7 @@
- , river
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
+index 9ed2cc12131e..7ca34c07f8cd 100644
+--- a/pkgs/applications/misc/waylock/default.nix
++++ b/pkgs/applications/misc/waylock/default.nix
+@@ -7,7 +7,7 @@
+ , scdoc
  , wayland
  , wayland-protocols
 -, zig_0_11
@@ -30,36 +30,27 @@ index 93b476973f55..93a31b5dd143 100644
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     river
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     scdoc
      wayland
-     wayland-protocols
 -    zig_0_11.hook
 +    zig.hook
    ];
  
-   meta = with lib; {
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ kraem ];
--    inherit (zig_0_11.meta) platforms;
-+    inherit (zig.meta) platforms;
-     mainProgram = "rivercarro";
-   };
- })
+   buildInputs = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b5cc1aad75f..32e90376b732 100644
+index 32e90376b732..128c67e6c0bb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6172,7 +6172,9 @@ with pkgs;
-     zig = zig_0_11;
-   };
+@@ -31790,7 +31790,9 @@ with pkgs;
  
--  rivercarro = callPackage ../applications/misc/rivercarro { };
-+  rivercarro = callPackage ../applications/misc/rivercarro {
+   waycorner = callPackage ../applications/misc/waycorner { };
+ 
+-  waylock = callPackage ../applications/misc/waylock { };
++  waylock = callPackage ../applications/misc/waylock {
 +    zig = zig_0_11;
 +  };
  
-   river-luatile = callPackage ../applications/misc/river-luatile{ };
+   wayshot = callPackage ../tools/misc/wayshot { };
  

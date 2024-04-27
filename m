@@ -1,75 +1,53 @@
 From: "Torben Schweren" <torben@schweren.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] inputmodule-control: init at v0.2.0
-Date: Sat, 27 Apr 2024 19:58:21 +0000
-Message-ID: <307293.patch.bcab2a1246c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/inputmodule: init module
+Date: Sat, 27 Apr 2024 19:58:22 +0000
+Message-ID: <307293.patch.6cc454478df7@nixpkgs.nixlore.dev>
 In-Reply-To: <307293@nixpkgs.nixlore.dev>
 References: <307293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293/commits/bcab2a1246c53d95270601068378d2e5f2eb379c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293/commits/6cc454478df780595e9022abf553ab12ea6a5926
 X-GitHub-Login: Kitt3120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged this as it was still missing from nixpkgs and to further support NixOS on Framework laptops. Repo: https://github.com/FrameworkComputer/inputmodule-rs Release: https://github.com/FrameworkComputer/inputmodule-rs/releases/tag/v0.2.0
 ---
- .../in/inputmodule-control/package.nix        | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/in/inputmodule-control/package.nix
+ nixos/modules/hardware/inputmodule.nix | 15 +++++++++++++++
+ nixos/modules/module-list.nix          |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 nixos/modules/hardware/inputmodule.nix
 
-diff --git a/pkgs/by-name/in/inputmodule-control/package.nix b/pkgs/by-name/in/inputmodule-control/package.nix
+diff --git a/nixos/modules/hardware/inputmodule.nix b/nixos/modules/hardware/inputmodule.nix
 new file mode 100644
-index 000000000000..0133a868ad8b
+index 000000000000..a563de4006dd
 --- /dev/null
-+++ b/pkgs/by-name/in/inputmodule-control/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/hardware/inputmodule.nix
+@@ -0,0 +1,15 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  testers,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  inputmodule-control,
-+  pkg-config,
-+  libudev-zero,
++  pkgs,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "inputmodule-control";
-+  version = "0.2.0";
++{
++  options.hardware.inputmodule.enable = lib.mkEnableOption ''Support for Framework input modules'';
 +
-+  src = fetchFromGitHub {
-+    owner = "FrameworkComputer";
-+    repo = "inputmodule-rs";
-+    rev = "v${version}";
-+    hash = "sha256-5sqTkaGqmKDDH7byDZ84rzB3FTu9AKsWxA6EIvUrLCU=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-s5k23p0Fo+DQvGpDvy/VmGNFK7ZysqLIyDPuUn6n724=";
-+
-+  buildAndTestSubdir = "inputmodule-control";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ libudev-zero ];
-+
-+  postInstall = ''
-+    install -Dm644 release/50-framework-inputmodule.rules $out/etc/udev/rules.d/50-framework-inputmodule.rules
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = inputmodule-control;
-+  };
-+
-+  meta = {
-+    description = "CLI tool to control Framework input modules like the LED matrix";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "inputmodule-control";
-+    homepage = "https://github.com/FrameworkComputer/inputmodule-rs";
-+    downloadPage = "https://github.com/FrameworkComputer/inputmodule-rs/releases/tag/${src.rev}";
-+    changelog = "https://github.com/FrameworkComputer/inputmodule-rs/releases/tag/${src.rev}";
-+    maintainers = with lib.maintainers; [ Kitt3120 ];
++  config = lib.mkIf config.hardware.inputmodule.enable {
++    environment.systemPackages = [ pkgs.inputmodule-control ];
++    services.udev.packages = [ pkgs.inputmodule-control ];
 +  };
 +}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2f0e4fe6fbca..8a3e8b898a9a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -71,6 +71,7 @@
+   ./hardware/hackrf.nix
+   ./hardware/i2c.nix
+   ./hardware/infiniband.nix
++  ./hardware/inputmodule.nix
+   ./hardware/keyboard/qmk.nix
+   ./hardware/keyboard/teck.nix
+   ./hardware/keyboard/uhk.nix

@@ -1,35 +1,34 @@
-From: "purrpurrn" <scrcpynovideoaudiocodecraw+hdmzwl@gmail.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] maintainer: add purrpurrn
-Date: Sat, 27 Apr 2024 20:11:31 +0000
-Message-ID: <307295.patch.1b00e2f2f825@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] nixos-option: fix self inclusive src
+Date: Sat, 27 Apr 2024 20:11:32 +0000
+Message-ID: <307295.patch.85d9fab80234@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/1b00e2f2f825cba943fdbc735908b14d935f5d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/85d9fab802349f71be79cfac98fdda78a6bd141a
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/nix/nixos-option/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 59a1b30923af..36716ae1f460 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16307,6 +16307,12 @@
-     githubId = 5636;
-     name = "Steve Purcell";
-   };
-+  purrpurrn = {
-+    email = "scrcpynovideoaudiocodecraw+nixpkgs@gmail.com";
-+    github = "purrpurrn";
-+    githubId = 142632643;
-+    name = "purrpurrn";
+diff --git a/pkgs/tools/nix/nixos-option/default.nix b/pkgs/tools/nix/nixos-option/default.nix
+index 37018ac25a0b..d6cfc630d6e3 100644
+--- a/pkgs/tools/nix/nixos-option/default.nix
++++ b/pkgs/tools/nix/nixos-option/default.nix
+@@ -10,7 +10,10 @@
+ stdenv.mkDerivation {
+   name = "nixos-option";
+ 
+-  src = ./.;
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.fileFilter (file: file.name != "default.nix") ./.;
 +  };
-   putchar = {
-     email = "slim.cadoux@gmail.com";
-     matrix = "@putch4r:matrix.org";
+   postInstall = ''
+     installManPage ${./nixos-option.8}
+   '';

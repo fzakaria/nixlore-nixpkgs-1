@@ -1,70 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] step-ca: format with nixfmt
-Date: Sat, 27 Apr 2024 20:59:58 +0000
-Message-ID: <307307.patch.d3f38e70bdd8@nixpkgs.nixlore.dev>
-In-Reply-To: <307307@nixpkgs.nixlore.dev>
-References: <307307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {,ungoogled-}chromium: 124.0.6367.60 -> 124.0.6367.91, chromedriver: 123.0.6312.122 -> 124.0.6367.91
+Date: Sat, 27 Apr 2024 21:01:55 +0000
+Message-ID: <307308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307307/commits/d3f38e70bdd8cb171b992356f269f6dcf32701f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307308
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/step-ca/default.nix | 31 ++++++++++++++-----------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index 154082b98831..72f80c3c79ea 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, buildGoModule
--, coreutils
--, pcsclite
--, PCSC
--, pkg-config
--, hsmSupport ? true
--, nixosTests
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  coreutils,
-+  pcsclite,
-+  PCSC,
-+  pkg-config,
-+  hsmSupport ? true,
-+  nixosTests,
- }:
- 
- buildGoModule rec {
-@@ -23,9 +24,7 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-XlfdIg8YHCeCvc7kZczUxlxUonyZSQATgsxLTMvNDk4=";
- 
--  nativeBuildInputs = lib.optionals hsmSupport [
--    pkg-config
--  ];
-+  nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
- 
-   buildInputs =
-     lib.optionals (hsmSupport && stdenv.isLinux) [ pcsclite ]
-@@ -62,6 +61,10 @@ buildGoModule rec {
-     homepage = "https://smallstep.com/certificates/";
-     changelog = "https://github.com/smallstep/certificates/releases/tag/v${version}";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ cmcdragonkai mohe2015 techknowlogick ];
-+    maintainers = with maintainers; [
-+      cmcdragonkai
-+      mohe2015
-+      techknowlogick
-+    ];
-   };
- }
+Note that there's currently no release blog entry for .91 specifically.
+
+https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_24.html
+
+This update includes 4 security fixes.
+
+CVEs:
+CVE-2024-4058 CVE-2024-4059 CVE-2024-4060
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (only `ungoogled-chromium`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (only `ungoogled-chromium`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307308
+base-commit: 3ed7049cddddc675ea43a2c8b1c925e69230aa43

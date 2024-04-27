@@ -1,17 +1,24 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser segfaults when saving an image on wayland
-Date: Sat, 27 Apr 2024 13:25:33 +0000
-Message-ID: <307095.c2080655289@nixpkgs.nixlore.dev>
-In-Reply-To: <307095@nixpkgs.nixlore.dev>
-References: <307095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] sngrep: add patch for CVE-2024-3119 & CVE-2024-3120
+Date: Sat, 27 Apr 2024 13:26:30 +0000
+Message-ID: <307212.rc1581830793@nixpkgs.nixlore.dev>
+In-Reply-To: <307212.rc1581830306@nixpkgs.nixlore.dev>
+References: <307212@nixpkgs.nixlore.dev> <307212.rc1581830306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307095#issuecomment-2080655289
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307212#discussion_r1581830793
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experience the same issue on both Firefox and Tor Browser.
+> diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
+> @@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/irontec/sngrep/commit/ad1daf15c8387bfbb48097c25197bf330d2d98fc.patch";
+>        hash = "sha256-g8fxvxi3d7jmZEKTbxqw29hJbm/ShsKKxstsOUGxTug=";
+>      })
+> +    ./1.7.0-CVE-2024-3119-CVE-2024-3120.patch
 
-I am also using Hyprland VM if that matters.
+:cursing_face: 
+
+well caught.

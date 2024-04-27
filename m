@@ -1,49 +1,81 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubidump: unstable-2019-09-11 -> 0-unstable-2023-09-20
-Date: Sat, 27 Apr 2024 15:56:22 +0000
-Message-ID: <307247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubidump: unstable-2019-09-11 -> 0-unstable-2023-09-20
+Date: Sat, 27 Apr 2024 15:56:23 +0000
+Message-ID: <307247.patch.86261903fbab@nixpkgs.nixlore.dev>
+In-Reply-To: <307247@nixpkgs.nixlore.dev>
+References: <307247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307247/commits/86261903fbab129869bea2e8e0d0c6b5b24f761b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/nlitsme/ubidump/compare/0691f1a9a38604c2baf8c9af6b826eb2632af74a...c8cffcbb8c2d61ebece81dff643b8eccfe6d5642
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/ubidump/default.nix | 42 +++++++++-------------
+ 1 file changed, 17 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307247
-base-commit: 3af282374194ad97fd9642e7245f6264631282a2
+diff --git a/pkgs/tools/filesystems/ubidump/default.nix b/pkgs/tools/filesystems/ubidump/default.nix
+index c038042b6871..72ef56fa47f8 100644
+--- a/pkgs/tools/filesystems/ubidump/default.nix
++++ b/pkgs/tools/filesystems/ubidump/default.nix
+@@ -1,35 +1,28 @@
+-{ lib, fetchFromGitHub, python3 }:
+-
+-python3.pkgs.buildPythonApplication rec {
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++}:
+ 
++python3.pkgs.buildPythonApplication {
+   pname = "ubidump";
+-  version = "unstable-2019-09-11";
+-  format = "other";
++  version = "0-unstable-2023-09-20";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nlitsme";
+-    repo = pname;
+-    rev = "0691f1a9a38604c2baf8c9af6b826eb2632af74a";
+-    sha256 = "1hiivlgni4r3nd5n2rzl5qzw6y2wpjpmyls5lybrc8imd6rmj3w2";
++    repo = "ubidump";
++    rev = "c8cffcbb8c2d61ebece81dff643b8eccfe6d5642";
++    sha256 = "sha256-R568pV3bkdpNAexr8tfAbXVpvHEx/9r1KDWhDM+HyVg=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ crcmod python-lzo setuptools ];
+-
+-  dontBuild = true;
+-
+-  patchPhase = ''
+-    sed -i '1s;^;#!${python3.interpreter}\n;' ubidump.py
+-    patchShebangs ubidump.py
+-  '';
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  installPhase = ''
+-    install -D -m755 ubidump.py $out/bin/ubidump
+-    wrapProgram $out/bin/ubidump --set PYTHONPATH $PYTHONPATH
+-  '';
+-
+-  installCheckPhase = ''
+-    $out/bin/ubidump -h  > /dev/null
+-  '';
++  dependencies = with python3.pkgs; [
++    setuptools # pkg_resources
++    python-lzo
++    crcmod
++  ];
+ 
+   meta = with lib; {
+     description = "View or extract the contents of UBIFS images";
+@@ -39,4 +32,3 @@ python3.pkgs.buildPythonApplication rec {
+     mainProgram = "ubidump";
+   };
+ }
+-

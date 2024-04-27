@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: remove MP2E from maintainers
-Date: Sat, 27 Apr 2024 14:53:45 +0000
-Message-ID: <307087.c2080836820@nixpkgs.nixlore.dev>
-In-Reply-To: <307087@nixpkgs.nixlore.dev>
-References: <307087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clapper: fix clappersink and remove unused wayland dependency
+Date: Sat, 27 Apr 2024 14:54:18 +0000
+Message-ID: <307224.r2026662667@nixpkgs.nixlore.dev>
+In-Reply-To: <307224@nixpkgs.nixlore.dev>
+References: <307224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307087#issuecomment-2080836820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307224#pullrequestreview-2026662667
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1606
+Looks like the bug is fixed!
+![image](https://github.com/NixOS/nixpkgs/assets/50095635/dd6d7066-1ada-4f25-a3cd-b42f2a0c203e)
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

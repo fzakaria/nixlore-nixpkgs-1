@@ -1,82 +1,31 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-rest-mfa: init at 1.2.2
-Date: Sat, 27 Apr 2024 15:42:26 +0000
-Message-ID: <307244.patch.f007c7efc2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <307244@nixpkgs.nixlore.dev>
-References: <307244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperspeedcube: init at 1.0.6
+Date: Sat, 27 Apr 2024 15:42:51 +0000
+Message-ID: <307226.rc1581849278@nixpkgs.nixlore.dev>
+In-Reply-To: <307226.r2026668521@nixpkgs.nixlore.dev>
+References: <307226@nixpkgs.nixlore.dev> <307226.r2026668521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307244/commits/f007c7efc2d8d31eb1d68a08fb90c45a0654c424
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307226#discussion_r1581849278
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-rest-mfa/default.nix               | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-rest-mfa/default.nix
+> diff --git a/pkgs/games/hyperspeedcube/default.nix b/pkgs/games/hyperspeedcube/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +      --add-needed ${libGL}/lib/libEGL.so.1 \
+> +      $out/bin/hyperspeedcube
+> +    wrapProgram $out/bin/hyperspeedcube --set WAYLAND_DISPLAY "" --set XDG_SESSION_TYPE ""
+> +    touch $out/bin/nonportable
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''
 
-diff --git a/pkgs/development/python-modules/django-rest-mfa/default.nix b/pkgs/development/python-modules/django-rest-mfa/default.nix
-new file mode 100644
-index 000000000000..d6fd91d73a77
---- /dev/null
-+++ b/pkgs/development/python-modules/django-rest-mfa/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitLab
-+, poetry-core
-+, djangorestframework
-+, fido2
-+, pyotp
-+, user-agents
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-rest-mfa";
-+  version = "1.2.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitLab {
-+    owner = "burke-software";
-+    repo = "django-rest-mfa";
-+    rev = "v${version}";
-+    hash = "sha256-qXPHoV567adcSyeCuEvgvZJ+cZhDqq4WV2QSNoKcX88=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  dependencies = [
-+    djangorestframework
-+    fido2
-+    pyotp
-+    user-agents
-+  ];
-+
-+  pythonImportsCheck = [ "django_rest_mfa" ];
-+
-+  meta = {
-+    description = "OTP and FIDO2 multi-factor authentication endpoints built with Django Rest Framework";
-+    homepage = "https://gitlab.com/burke-software/django-rest-mfa";
-+    changelog = "https://gitlab.com/burke-software/django-rest-mfa/-/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21d881d64262..e36028ded42c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3306,6 +3306,8 @@ self: super: with self; {
- 
-   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
- 
-+  django-rest-mfa = callPackage ../development/python-modules/django-rest-mfa { };
-+
-   django-rest-polymorphic = callPackage ../development/python-modules/django-rest-polymorphic { };
- 
-   django-rest-registration = callPackage ../development/python-modules/django-rest-registration { };
+```suggestion
+    longDescription = ''
+```
+
+Also, write a short, one-line `description`  according to the guidelines.

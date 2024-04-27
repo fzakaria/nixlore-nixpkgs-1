@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.levenshtein: 0.25.0 -> 0.25.1
-Date: Sat, 27 Apr 2024 20:42:55 +0000
-Message-ID: <305943.merged.1714250575@nixpkgs.nixlore.dev>
-In-Reply-To: <305943@nixpkgs.nixlore.dev>
-References: <305943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isolate: add module and module tests
+Date: Sat, 27 Apr 2024 20:48:21 +0000
+Message-ID: <305853.merged.1714250901@nixpkgs.nixlore.dev>
+In-Reply-To: <305853@nixpkgs.nixlore.dev>
+References: <305853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305943
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305853
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d205c7146fb04255a8bd6a6a109c56471e04888.
+Merged into master as 3ed7049cddddc675ea43a2c8b1c925e69230aa43.

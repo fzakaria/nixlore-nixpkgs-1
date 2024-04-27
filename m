@@ -1,37 +1,38 @@
-From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] tex-fmt: init at 0.1.0
-Date: Sat, 27 Apr 2024 20:10:02 +0000
-Message-ID: <307295@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] oelint-adv: 5.3.0 -> 5.3.1
+Date: Sat, 27 Apr 2024 20:10:03 +0000
+Message-ID: <307295.patch.44fec1784ac9@nixpkgs.nixlore.dev>
+In-Reply-To: <307295@nixpkgs.nixlore.dev>
+References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/44fec1784ac9d1c3694342beecf93a91c5004a21
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-tex-fmt is a LaTeX formatter written in Rust.
-https://github.com/WGUNDERWOOD/tex-fmt/
-It is a work in progress but the current version v0.1.0 has basic functionality.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/307295
-base-commit: 974ef78455ae5806cf23b764c73f22ec757fdcd6
+ pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
+index 74a1f0c933b4..2656d2dd6f77 100644
+--- a/pkgs/by-name/oe/oelint-adv/package.nix
++++ b/pkgs/by-name/oe/oelint-adv/package.nix
+@@ -6,13 +6,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "oelint-adv";
+-  version = "5.3.0";
++  version = "5.3.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "oelint_adv";
+-    hash = "sha256-EAYHxp7pXXYNYRGsQ3XckRxDM1pFHgiZr+gj8fJLqa0=";
++    hash = "sha256-8fftHQpv2GZhi3ZDXYUG7uAiWuuX79dntGAbKIvv4Kc=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

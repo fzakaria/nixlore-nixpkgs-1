@@ -1,46 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Himadri Bhattacharjee" <lavafroth@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] csvlens: 0.8.1 -> 0.9.0
-Date: Sat, 27 Apr 2024 20:10:19 +0000
-Message-ID: <307295.patch.45061f29e12f@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] universal-android-debloater: link binary to to wayland and xkbcommon
+Date: Sat, 27 Apr 2024 20:10:20 +0000
+Message-ID: <307295.patch.7888a47ca522@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/45061f29e12f29e12073835c6c9c2b4a6b9eb427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/7888a47ca5226486b0a33807aadda2b1627d86c9
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/csvlens/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/un/universal-android-debloater/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cs/csvlens/package.nix b/pkgs/by-name/cs/csvlens/package.nix
-index 7995881c2eaf..7840dba022d2 100644
---- a/pkgs/by-name/cs/csvlens/package.nix
-+++ b/pkgs/by-name/cs/csvlens/package.nix
-@@ -7,20 +7,20 @@
+diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+index ad5cf9d11e06..f48cfebe0ecd 100644
+--- a/pkgs/by-name/un/universal-android-debloater/package.nix
++++ b/pkgs/by-name/un/universal-android-debloater/package.nix
+@@ -6,6 +6,8 @@
+ , freetype
+ , lib
+ , libglvnd
++, libxkbcommon
++, wayland
+ , makeWrapper
+ , mold
+ , pkg-config
+@@ -47,7 +49,7 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "csvlens";
--  version = "0.8.1";
-+  version = "0.9.0";
+   postInstall = ''
+     wrapProgram $out/bin/uad-ng \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd libxkbcommon wayland xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
+       --suffix PATH : ${lib.makeBinPath [ android-tools ]}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "YS-L";
-     repo = "csvlens";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4lKiqojBF8mqAp56eTDfJcK276IzEDLA3pORKIZpC94=";
-+    hash = "sha256-Qpda9qADnj3eGz+nvD6VgxUOwTXrFI1rMam6+sfK6MQ=";
+@@ -57,7 +59,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation";
+     license = licenses.gpl3Only;
+     mainProgram = "uad-ng";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ lavafroth ];
+     platforms = platforms.linux;
    };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
-   ];
- 
--  cargoHash = "sha256-EzM7qGor/B17N4KDTsQzgiV4pgXE2D47RZcrmKVkPu8=";
-+  cargoHash = "sha256-PDOuAz+ov1S7i7TpRp4YaeoQQJ4paal6FI0VU25d4zU=";
- 
-   meta = with lib; {
-     description = "Command line csv viewer";
+ }

@@ -1,50 +1,53 @@
-From: "daudi" <daudi@users.noreply.github.com>
+From: "David Whiting" <david@davidwhiting.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfstudio: 2023.0.3 -> 2024.0.0
-Date: Sat, 27 Apr 2024 19:32:56 +0000
-Message-ID: <307290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfstudio: 2023.0.3 -> 2024.0.0
+Date: Sat, 27 Apr 2024 19:32:57 +0000
+Message-ID: <307290.patch.446fe02b0151@nixpkgs.nixlore.dev>
+In-Reply-To: <307290@nixpkgs.nixlore.dev>
+References: <307290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307290/commits/446fe02b01518647ae7aa4a59f87667437757f69
 X-GitHub-Login: daudi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to version 2024.0.0
-https://kbpdfstudio.qoppa.com/whats-new-in-pdf-studio-2024/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/pdfstudio/default.nix | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307290
-base-commit: 2ebb39172c43c37ee935a6cc0baef2b31a646dd9
+diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
+index 21874519a7c7..c463a288491b 100644
+--- a/pkgs/applications/misc/pdfstudio/default.nix
++++ b/pkgs/applications/misc/pdfstudio/default.nix
+@@ -77,4 +77,16 @@ in
+     };
+     jdk = jdk17;
+   };
++  pdfstudio2024 = callPackage ./common.nix rec {
++    inherit desktopName longDescription pname program year;
++    version = "${year}.0.0";
++    src = fetchurl {
++      url = "https://download.qoppa.com/pdfstudio/v${year}/PDFStudio_v${dot2dash version}_linux64.deb";
++      sha256 = "sha256-9TMSKtBE0+T7wRnBgtUjRr/JUmCaYdyD/7y0ML37wCM=";
++    };
++    extraBuildInputs = [
++      (lib.getLib stdenv.cc.cc)  # for libstdc++.so.6 and libgomp.so.1
++    ];
++    jdk = jdk17;
++  };
+ }.${pname}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0848fa89b186..f8ccba03c65a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29698,6 +29698,8 @@ with pkgs;
+ 
+   pdfstudio2023 = callPackage ../applications/misc/pdfstudio { year = "2023"; };
+ 
++  pdfstudio2024 = callPackage ../applications/misc/pdfstudio { year = "2024"; };
++
+   pdfstudioviewer = callPackage ../applications/misc/pdfstudio { program = "pdfstudioviewer"; };
+ 
+   abaddon = callPackage ../applications/networking/instant-messengers/abaddon { };

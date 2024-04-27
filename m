@@ -1,17 +1,26 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sat, 27 Apr 2024 21:32:18 +0000
-Message-ID: <301354.c2081188190@nixpkgs.nixlore.dev>
-In-Reply-To: <301354@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 21:35:41 +0000
+Message-ID: <301354.rc1581910375@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.rc1581802104@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.rc1581802104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#issuecomment-2081188190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581910375
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Saw you talking to infinisil about role.bash, did you end up finding a good resolution?
+> diff --git a/pkgs/by-name/ky/kyua/kyua-check-hook.sh b/pkgs/by-name/ky/kyua/kyua-check-hook.sh
+> @@ -0,0 +1,10 @@
+> +kyuaCheckPhase() {
+> +    runHook preCheck
+> +    # Kyua expects to save test results in ~/.kyua/store
+> +    HOME=$TMPDIR kyua test
+> +    runHook postCheck
+> +}
+> +
+> +if [ -z "${dontUseKyuaCheck-}" -a -z "${checkPhase-}" ]; then
 
-I passthru libiconvReal’s `setupHook` and use it in libiconv-darwin. libiconvReal isn’t in `by-name`, so it get to cheat for now. I’ll let whoever ends up moving it deal with how to handle `role.bash` if/when it’s moved there.
+Ah, so not all that consistent. I’ll make the change.

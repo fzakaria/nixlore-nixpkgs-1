@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redocly-cli: 1.6.0 -> 1.12.0, rename to redocly
-Date: Sat, 27 Apr 2024 06:02:58 +0000
-Message-ID: <304094.c2080379442@nixpkgs.nixlore.dev>
-In-Reply-To: <304094@nixpkgs.nixlore.dev>
-References: <304094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vibrantlinux: 2.1.10 -> 2.2.0
+Date: Sat, 27 Apr 2024 07:13:22 +0000
+Message-ID: <304265.c2080396224@nixpkgs.nixlore.dev>
+In-Reply-To: <304265@nixpkgs.nixlore.dev>
+References: <304265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304094#issuecomment-2080379442
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304265#issuecomment-2080396224
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+No pressure ^^
+I have added myself as maintainer to these two packages so at least for these, you shouldn't have to worry too much :D
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1605
+There also won't be many more updates to the software for the foreseeable future, so it's fairly low maintenance anyway :D

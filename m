@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.marimo: 0.4.4 -> 0.4.7
-Date: Sat, 27 Apr 2024 21:04:30 +0000
-Message-ID: <307310.patch.dbe09e6eef4b@nixpkgs.nixlore.dev>
-In-Reply-To: <307310@nixpkgs.nixlore.dev>
-References: <307310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.gastempt: fixed build
+Date: Sat, 27 Apr 2024 21:04:40 +0000
+Message-ID: <307175.r2026746231@nixpkgs.nixlore.dev>
+In-Reply-To: <307175@nixpkgs.nixlore.dev>
+References: <307175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307310/commits/dbe09e6eef4b26cde1f4aa3c3e68a2da68283aac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307175#pullrequestreview-2026746231
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index b082da997d04..47ee0ed04f8c 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.4.4";
-+  version = "0.4.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-M6zvr3F67++UOjBVPVTuCJIRikNK/daV5Aq6x/LTreI=";
-+    hash = "sha256-shB7TIllXRja0RNLu+IyvFBQViee4Ypj5KGWh3AlMB4=";
-   };
- 
-   build-system = [
+Seems to work fine:
+
+![image](https://github.com/NixOS/nixpkgs/assets/8224569/6cc57622-0a91-4bc2-b7d3-6ad5771b1c84)
+
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

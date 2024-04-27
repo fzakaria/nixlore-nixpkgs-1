@@ -1,27 +1,17 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sat, 27 Apr 2024 15:36:01 +0000
-Message-ID: <301354.rc1581848324@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.rc1581843988@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.rc1581843988@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 15:37:21 +0000
+Message-ID: <301354.c2080923465@nixpkgs.nixlore.dev>
+In-Reply-To: <301354@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581848324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#issuecomment-2080923465
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyua/package.nix b/pkgs/by-name/ky/kyua/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      # Fix a linking error on Darwin. Embedding an archive in an archive isn’t portable.
-> +      substituteInPlace cli/Makefile.am.inc \
-> +        --replace-fail 'libcli_a_LIBADD = libutils.a' "" \
-> +        --replace-fail 'CLI_LIBS = ' 'CLI_LIBS = libutils.a '
-> +    ''
-> +    # These tests fail on Darwin or are unreliable.
-> +    + lib.optionalString (finalAttrs.doInstallCheck && stdenv.isDarwin) ''
-> +      sed -i utils/process/Makefile.am.inc -e '/executor_pid_test/d'
+> Build passed on aarch64-darwin before the last force push, x86_64-darwin is still going. Should I re-run again? I didn't see much change in the last force push.
 
-I’d like to use `substituteInPlace` for everything, but it can’t delete whole lines.
+Probably not. The last force push changed it to use the setup hooks from libiconvReal, but they’re identical to the existing hooks. (Did that last build include the `kyuaSetupHook` change? That might be worth testing at least on aarch64-darwin if it gets past the first build of libiconv-darwin.)

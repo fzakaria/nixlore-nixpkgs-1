@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasabiwallet: 2.0.6 -> 2.0.7.1
-Date: Sat, 27 Apr 2024 04:19:05 +0000
-Message-ID: <306770.closed.1714191545@nixpkgs.nixlore.dev>
-In-Reply-To: <306770@nixpkgs.nixlore.dev>
-References: <306770@nixpkgs.nixlore.dev>
+Subject: Re: qq: login info is reset upon rebooting
+Date: Sat, 27 Apr 2024 04:40:08 +0000
+Message-ID: <306930.c2080358511@nixpkgs.nixlore.dev>
+In-Reply-To: <306930@nixpkgs.nixlore.dev>
+References: <306930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306770
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306930#issuecomment-2080358511
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are you using impermanence or any root-on-tmpfs scheme?

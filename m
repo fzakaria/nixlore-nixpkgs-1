@@ -1,47 +1,104 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: 15.0.0 -> 16.0.0
-Date: Sat, 27 Apr 2024 20:57:01 +0000
-Message-ID: <307306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: 15.0.0 -> 16.0.0
+Date: Sat, 27 Apr 2024 20:57:02 +0000
+Message-ID: <307306.patch.a79cf570c1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <307306@nixpkgs.nixlore.dev>
+References: <307306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307306/commits/a79cf570c1e63081d7c7f151a87a5ccb00dffbff
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arrow-cpp/package.nix            | 16 ++++++++--------
+ .../python-modules/pyarrow/default.nix           | 12 ------------
+ 2 files changed, 8 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307306
-base-commit: 82deee3bfbf7dcb08ee8c3a1df2c1852101f49c9
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 23a2432c824e..723acbc2531f 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -64,26 +64,26 @@ let
+     name = "arrow-testing";
+     owner = "apache";
+     repo = "arrow-testing";
+-    rev = "ad82a736c170e97b7c8c035ebd8a801c17eec170";
+-    hash = "sha256-wN0dam0ZXOAJ+D8bGDMhsdaV3llI9LsiCXwqW9mR3gQ=";
++    rev = "25d16511e8d42c2744a1d94d90169e3a36e92631";
++    hash = "sha256-fXeWM/8jBfJY7KL6PVfRbzB8i4sp6PHsnMSHCX5kzfI=";
+   };
+ 
+   parquet-testing = fetchFromGitHub {
+     name = "parquet-testing";
+     owner = "apache";
+     repo = "parquet-testing";
+-    rev = "d69d979223e883faef9dc6fe3cf573087243c28a";
+-    hash = "sha256-CUckfNjfDW05crWigzMP5b9UynviXKGZUlIr754OoGU=";
++    rev = "74278bc4a1122d74945969e6dec405abd1533ec3";
++    hash = "sha256-WbpndtAviph6+I/F2bevuMI9DkfSv4SMPgMaP98k6Qo=";
+   };
+ 
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "arrow-cpp";
+-  version = "15.0.0";
++  version = "16.0.0";
+ 
+   src = fetchurl {
+     url = "mirror://apache/arrow/arrow-${finalAttrs.version}/apache-arrow-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-Ad0/cOhdm1uTPsksDbik71BKUQX3jS2GIuhCeftFwl0=";
++    hash = "sha256-n0BRrpRzyXmR2a+AHi+UrjRVBncZyn+QuBN/nppwC40=";
+   };
+ 
+   sourceRoot = "apache-arrow-${finalAttrs.version}/cpp";
+@@ -116,8 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ARROW_SUBSTRAIT_URL = fetchFromGitHub {
+     owner = "substrait-io";
+     repo = "substrait";
+-    rev = "v0.27.0";
+-    hash = "sha256-wptEAXembah04pzqAz6UHeUxp+jMf6Lh/IdyuIhy/a8=";
++    rev = "v0.44.0";
++    hash = "sha256-V739IFTGPtbGPlxcOi8sAaYSDhNUEpITvN9IqdPReug=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index da50d8f45735..d88cd0abeba9 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -34,15 +34,6 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "apache-arrow-${version}/python";
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml setup.py \
+-      --replace "setuptools_scm < 8.0.0" "setuptools_scm"
+-  '' + lib.optionalString (pythonAtLeast "3.12") ''
+-    substituteInPlace ./cmake_modules/FindPython3Alt.cmake --replace-fail \
+-      "from distutils import sysconfig" \
+-      "import sysconfig"
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     cython_0
+@@ -78,8 +69,6 @@ buildPythonPackage rec {
+   PYARROW_WITH_HDFS = zero_or_one true;
+   PYARROW_WITH_PARQUET = zero_or_one true;
+   PYARROW_WITH_PARQUET_ENCRYPTION = zero_or_one true;
+-  # Plasma is deprecated since arrow 10.0.0
+-  PYARROW_WITH_PLASMA = zero_or_one false;
+   PYARROW_WITH_S3 = zero_or_one arrow-cpp.enableS3;
+   PYARROW_WITH_GCS = zero_or_one arrow-cpp.enableGcs;
+   PYARROW_BUNDLE_ARROW_CPP_HEADERS = zero_or_one false;
+@@ -172,7 +161,6 @@ buildPythonPackage rec {
+     "feather"
+     "flight"
+     "fs"
+-    "hdfs"
+     "json"
+     "parquet"
+   ];

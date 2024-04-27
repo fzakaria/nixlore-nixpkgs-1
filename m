@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: unstable-2024-01-03 -> unstable-2024-04-24
-Date: Sat, 27 Apr 2024 14:24:21 +0000
-Message-ID: <307152.merged.1714227861@nixpkgs.nixlore.dev>
-In-Reply-To: <307152@nixpkgs.nixlore.dev>
-References: <307152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airlift: 0.3.1 -> 0.4.0
+Date: Sat, 27 Apr 2024 14:24:53 +0000
+Message-ID: <307150.r2026657459@nixpkgs.nixlore.dev>
+In-Reply-To: <307150@nixpkgs.nixlore.dev>
+References: <307150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307150#pullrequestreview-2026657459
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8fa41d4bea35bc7df89eb7adebf65d9aa69e251.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

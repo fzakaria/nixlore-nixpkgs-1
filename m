@@ -1,30 +1,59 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tmuxp: add pyyaml as build dep, to fix build error
-Date: Sat, 27 Apr 2024 14:46:43 +0000
-Message-ID: <307233.patch.54b3a6cf309a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tmuxp: cleanup, remove recursion
+Date: Sat, 27 Apr 2024 14:46:44 +0000
+Message-ID: <307233.patch.ddc51f131f47@nixpkgs.nixlore.dev>
 In-Reply-To: <307233@nixpkgs.nixlore.dev>
 References: <307233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307233/commits/54b3a6cf309af5c917aa292eabaa0369fae785cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307233/commits/ddc51f131f479348fbf92fea0af7e66cfc65451b
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+use lib explicitly
 ---
- pkgs/tools/misc/tmuxp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/tmuxp/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-index f718a59350a9..e6dbc49ada49 100644
+index e6dbc49ada49..0d92123c2725 100644
 --- a/pkgs/tools/misc/tmuxp/default.nix
 +++ b/pkgs/tools/misc/tmuxp/default.nix
-@@ -19,6 +19,7 @@ python3Packages.buildPythonApplication rec {
-   propagatedBuildInputs = with python3Packages; [
-     colorama
-     libtmux
-+    pyyaml
-   ];
+@@ -1,13 +1,16 @@
+ { lib, python3Packages, fetchPypi, installShellFiles }:
  
-   # No tests in archive
+-python3Packages.buildPythonApplication rec {
++let
+   pname = "tmuxp";
+   version = "1.46.0";
++  hash = "sha256-+aXpsB4mjw9sZLalv3knW8okP+mh2P/nbZCiCwa3UBU=";
++in
++python3Packages.buildPythonApplication {
++  inherit pname version;
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-+aXpsB4mjw9sZLalv3knW8okP+mh2P/nbZCiCwa3UBU=";
++    inherit pname version hash;
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,12 +34,12 @@ python3Packages.buildPythonApplication rec {
+       --zsh <(shtab --shell=zsh -u tmuxp.cli.create_parser)
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "tmux session manager";
+     homepage = "https://tmuxp.git-pull.com/";
+     changelog = "https://github.com/tmux-python/tmuxp/raw/v${version}/CHANGES";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg otavio ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ peterhoeg otavio ];
+     mainProgram = "tmuxp";
+   };
+ }

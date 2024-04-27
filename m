@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradioMinimal: 3.10.9.2 -> 3.10.10.0
-Date: Sat, 27 Apr 2024 19:32:03 +0000
-Message-ID: <306936.merged.1714246323@nixpkgs.nixlore.dev>
-In-Reply-To: <306936@nixpkgs.nixlore.dev>
-References: <306936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaynotificationcenter: add gvfs, libnotify to `buildInputs`
+Date: Sat, 27 Apr 2024 20:03:07 +0000
+Message-ID: <307040.r2026736551@nixpkgs.nixlore.dev>
+In-Reply-To: <307040@nixpkgs.nixlore.dev>
+References: <307040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306936
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307040#pullrequestreview-2026736551
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18967e98c27c329a27b5e8b50cdd9748b501bbd4.
+Approved.
+
+Reviewed-by: berbiche <berbiche@users.noreply.github.com>

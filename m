@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.minisat: 0.5 -> 0.6
-Date: Sat, 27 Apr 2024 12:10:51 +0000
-Message-ID: <307194.patch.d8ee498af73f@nixpkgs.nixlore.dev>
-In-Reply-To: <307194@nixpkgs.nixlore.dev>
-References: <307194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.11] anydesk: 6.3.0 -> 6.3.2
+Date: Sat, 27 Apr 2024 12:16:43 +0000
+Message-ID: <307183.c2080515426@nixpkgs.nixlore.dev>
+In-Reply-To: <307183@nixpkgs.nixlore.dev>
+References: <307183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307194/commits/d8ee498af73f48cf2b1472c4fd02a10526930023
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307183#issuecomment-2080515426
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/minisat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/minisat/default.nix b/pkgs/development/ocaml-modules/minisat/default.nix
-index 257bbde0531c..3a7c222c9572 100644
---- a/pkgs/development/ocaml-modules/minisat/default.nix
-+++ b/pkgs/development/ocaml-modules/minisat/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "minisat";
--  version = "0.5";
-+  version = "0.6";
- 
-   minimalOCamlVersion = "4.05";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner  = "c-cube";
-     repo   = "ocaml-minisat";
-     rev    = "v${version}";
--    hash   = "sha256-hqGSHxhT+Z2slRCIXnfYuasG1K3tVG/tsM0IXxmy9hQ=";
-+    hash   = "sha256-dH0Ndlyo/DTZ6Ao1S478aBuxoZFSkRBi5HblkTWCPas=";
-   };
- 
-   meta = {
+Thanks @JohnRTitor, done.
+Should we also backport other changes like https://github.com/NixOS/nixpkgs/pull/281319/commits/ae8abf36cfcdad2ccc3bf3e9c4ca7089021c51e7 or only version bumps?

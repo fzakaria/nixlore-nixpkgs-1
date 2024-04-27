@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jplephem: 2.21 -> 2.22
-Date: Sat, 27 Apr 2024 08:21:10 +0000
-Message-ID: <306864.merged.1714206070@nixpkgs.nixlore.dev>
-In-Reply-To: <306864@nixpkgs.nixlore.dev>
-References: <306864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.2.19 -> 0.3.5
+Date: Sat, 27 Apr 2024 08:26:02 +0000
+Message-ID: <306972.r2026609603@nixpkgs.nixlore.dev>
+In-Reply-To: <306972@nixpkgs.nixlore.dev>
+References: <306972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306864
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306972#pullrequestreview-2026609603
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60cb88cc491e819c16fc579fd697d33defd2a8e3.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

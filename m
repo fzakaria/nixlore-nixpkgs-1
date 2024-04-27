@@ -1,36 +1,26 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sat, 27 Apr 2024 15:32:31 +0000
-Message-ID: <301354.rc1581847732@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.rc1581275190@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.rc1581275190@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 15:34:43 +0000
+Message-ID: <301354.rc1581848131@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.rc1581802104@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.rc1581802104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581847732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581848131
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +}:
+> diff --git a/pkgs/by-name/ky/kyua/kyua-check-hook.sh b/pkgs/by-name/ky/kyua/kyua-check-hook.sh
+> @@ -0,0 +1,10 @@
+> +kyuaCheckPhase() {
+> +    runHook preCheck
+> +    # Kyua expects to save test results in ~/.kyua/store
+> +    HOME=$TMPDIR kyua test
+> +    runHook postCheck
+> +}
 > +
-> +lib.fix (
-> +  drv:
-> +  let
-> +    # Avoid infinite recursions:
-> +    # - ATF uses Kyua for testing, which depends on Lutok; and
-> +    # - Kyua depends on Lutok, so use one that doesn’t itself use Kyua for testing.
+> +if [ -z "${dontUseKyuaCheck-}" -a -z "${checkPhase-}" ]; then
 
-Something like this?
-
-```nix
-# Avoid infinite recursions:
-# - Lutok depends on ATF and Kyua for testing; but
-# - ATF depends on Kyua for testing, and Kyua depends on Lutok as a build input.
-# To break the cycle (ATF -> Kyua -> Lutok -> ATF and Kyua):
-# - Build ATF without testing (avoiding the Kyua dependency); and
-# - Build Kyua against a version of Lutok without testing (also avoiding the ATF and Kyua dependencies).
-```
+I’d prefer to keep it that way if possible for consistency with the other hooks in nixpkgs.

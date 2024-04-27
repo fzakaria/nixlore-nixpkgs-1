@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240418git228a25674 -> 1.15.0+20240426git72f3c383b
-Date: Sat, 27 Apr 2024 14:12:37 +0000
-Message-ID: <307000.merged.1714227157@nixpkgs.nixlore.dev>
-In-Reply-To: <307000@nixpkgs.nixlore.dev>
-References: <307000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rq: disable failing tests
+Date: Sat, 27 Apr 2024 14:13:28 +0000
+Message-ID: <306989.c2080755110@nixpkgs.nixlore.dev>
+In-Reply-To: <306989@nixpkgs.nixlore.dev>
+References: <306989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306989#issuecomment-2080755110
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1edf030c64934bd8597b858759db894df727482a.
+Superseded by https://github.com/NixOS/nixpkgs/pull/306969

@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
-Date: Sat, 27 Apr 2024 23:21:05 +0000
-Message-ID: <307184.c2081234169@nixpkgs.nixlore.dev>
-In-Reply-To: <307184@nixpkgs.nixlore.dev>
-References: <307184@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffoscope
+Date: Sat, 27 Apr 2024 23:26:53 +0000
+Message-ID: <307280.c2081238587@nixpkgs.nixlore.dev>
+In-Reply-To: <307280@nixpkgs.nixlore.dev>
+References: <307280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#issuecomment-2081234169
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307280#issuecomment-2081238587
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.cc-wrapper
+~~builds fine~~ fails on 7bb2ccd8cdc44c91edba16c48d2c8f331fb3d856 as well fwiw
+
+bisected to f4ed855c24c13495a68b352fc7c39acb15dc0447

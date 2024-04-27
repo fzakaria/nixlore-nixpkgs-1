@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: 0.14.0.2 -> 0.14.2, fix build on aarch64
-Date: Sat, 27 Apr 2024 07:42:43 +0000
-Message-ID: <307158.c2080403183@nixpkgs.nixlore.dev>
-In-Reply-To: <307158@nixpkgs.nixlore.dev>
-References: <307158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpv-webm: unstable-2023-11-18 -> unstable-2024-04-22
+Date: Sat, 27 Apr 2024 07:46:59 +0000
+Message-ID: <307149.merged.1714204019@nixpkgs.nixlore.dev>
+In-Reply-To: <307149@nixpkgs.nixlore.dev>
+References: <307149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307158#issuecomment-2080403183
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307149
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm that it builds on the two linux platforms.
+Merged into master as cc66da3b73501bef12cc42660abe4da90e3e791c.

@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corretto21: init at 21.0.3.9.1
-Date: Sat, 27 Apr 2024 00:20:36 +0000
-Message-ID: <306922.c2080263279@nixpkgs.nixlore.dev>
-In-Reply-To: <306922@nixpkgs.nixlore.dev>
-References: <306922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 2700 -> 2746
+Date: Sat, 27 Apr 2024 00:22:49 +0000
+Message-ID: <307025.merged.1714177369@nixpkgs.nixlore.dev>
+In-Reply-To: <307025@nixpkgs.nixlore.dev>
+References: <307025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306922#issuecomment-2080263279
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307025
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build corretto11 corretto17 corretto19
+Merged into master as 0d39633df0f60f368576e6d01e06ba967e78c8e8.

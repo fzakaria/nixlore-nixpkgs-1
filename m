@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/66] Merge release-23.11 into staging-next-23.11
-Date: Sat, 27 Apr 2024 08:53:45 +0000
-Message-ID: <307168.patch.63aebef3c324@nixpkgs.nixlore.dev>
-In-Reply-To: <307168@nixpkgs.nixlore.dev>
-References: <307168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.7874 -> 1.0.7952
+Date: Sat, 27 Apr 2024 08:55:17 +0000
+Message-ID: <307085.merged.1714208117@nixpkgs.nixlore.dev>
+In-Reply-To: <307085@nixpkgs.nixlore.dev>
+References: <307085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307168/commits/63aebef3c324ed1293217c054e6ce8bb4a8448d5
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307085
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 63aebef3c324ed1293217c054e6ce8bb4a8448d5 is a merge and has no patch of its own.]
+Merged into master as f81079cf20f1b5168e6b16f16771222fb88e3028.

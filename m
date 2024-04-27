@@ -1,40 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python311Packages.recipe-scrapers: 14.55.0 -> 14.56.0
-Date: Sat, 27 Apr 2024 20:11:20 +0000
-Message-ID: <307295.patch.9eef57a7dead@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] palemoon-bin: 33.0.2 -> 33.1.0
+Date: Sat, 27 Apr 2024 20:11:21 +0000
+Message-ID: <307295.patch.2000cd1189ae@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/9eef57a7deadd9c84b09a20273c0320ae6c808f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/2000cd1189aef561565d42d409e824462f277c43
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index 70a852bfb1a0..4c9ad2d8295e 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 0d268502b14f..9b3ea171b4f5 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -20,7 +20,7 @@
  
- buildPythonPackage rec {
-   pname = "recipe-scrapers";
--  version = "14.55.0";
-+  version = "14.56.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.0.2";
++  version = "33.1.0";
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "hhursev";
-     repo = "recipe-scrapers";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HjR4Lwlcrpeqv6BXI+aYCL9e7ZTaTa522z0lSW03wW0=";
-+    hash = "sha256-+9oQLCuR+rRCG5tnyofHd8WMkQ5QPsWfLCnwIDU5d9o=";
-   };
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
  
-   nativeBuildInputs = [
+@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
+     in {
+       gtk3 = fetchzip {
+         urls = urlRegionVariants "gtk3";
+-        hash = "sha256-Kahnwlj9PIWB24lvH6h9cZK459NW2Vo2g6ckuv0Ax48=";
++        hash = "sha256-qjztSvNL7KNFG3sszgk5qH77do0HFQ8YTrgjFi2ZM00=";
+       };
+       gtk2 = fetchzip {
+         urls = urlRegionVariants "gtk2";
+-        hash = "sha256-XOiLGmU8O96clUpnp/OkzXmWR1PJ2AdzbVFj6adbcvY=";
++        hash = "sha256-q4zAmnCN9SHGb8PthjAx7d5FKq/oAQ8c0R+U1SWqjAA=";
+       };
+     };
+ 

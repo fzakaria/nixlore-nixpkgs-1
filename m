@@ -1,19 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {SDL2_mixer,SDL2_net}: adopted by AndersonTorres
-Date: Sat, 27 Apr 2024 14:52:34 +0000
-Message-ID: <307078.c2080834481@nixpkgs.nixlore.dev>
-In-Reply-To: <307078@nixpkgs.nixlore.dev>
-References: <307078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mgba: remove MP2E from maintainers
+Date: Sat, 27 Apr 2024 14:53:45 +0000
+Message-ID: <307087.c2080836820@nixpkgs.nixlore.dev>
+In-Reply-To: <307087@nixpkgs.nixlore.dev>
+References: <307087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307078#issuecomment-2080834481
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307087#issuecomment-2080836820
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package files are not moved but deleted and created. Could you check it again?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is how Git works, unfortunately. It renders big changes as "delete-then-recreate".
-
-If you look at each individual commit, you will see clearly the files being explicitly moved instead of deleted-then-recreated.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1606

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: init at 4.6.2 for x86_64-darwin
-Date: Thu, 25 Apr 2024 00:22:44 +0000
-Message-ID: <289999.c2076085422@nixpkgs.nixlore.dev>
-In-Reply-To: <289999@nixpkgs.nixlore.dev>
-References: <289999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlivePackages: init
+Date: Sat, 27 Apr 2024 20:10:49 +0000
+Message-ID: <289854.merged.1714248649@nixpkgs.nixlore.dev>
+In-Reply-To: <289854@nixpkgs.nixlore.dev>
+References: <289854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289999#issuecomment-2076085422
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289854
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thanegill Can you resubmit this PR with that fix?
+Merged into master as 18a47ee4c1ea17e76873388275d2bf2b8bfdc7fe.

@@ -1,28 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
-Date: Sat, 27 Apr 2024 14:06:46 +0000
-Message-ID: <296709.rc1581836201@nixpkgs.nixlore.dev>
-In-Reply-To: <296709.rc1578097617@nixpkgs.nixlore.dev>
-References: <296709@nixpkgs.nixlore.dev> <296709.rc1578097617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
+Date: Sat, 27 Apr 2024 14:59:36 +0000
+Message-ID: <296769.c2080848613@nixpkgs.nixlore.dev>
+In-Reply-To: <296769@nixpkgs.nixlore.dev>
+References: <296769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#discussion_r1581836201
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2080848613
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch b/pkgs/tools/package-management/nix/patches/2_3/CVE-2024-27297.patch
-> @@ -1,375 +0,0 @@
-> [...]
-> -     tests.setuid = pkgs.lib.genAttrs
-> -       ["i686-linux" "x86_64-linux"]
-> -       (system:
-> -diff --git a/tests/nixos/ca-fd-leak/default.nix b/tests/nixos/ca-fd-leak/default.nix
-> -new file mode 100644
-> -index 000000000..c252caa4d
-> ---- /dev/null
-> -+++ b/tests/nixos/ca-fd-leak/default.nix
-
-That's absolutely right.
-I just can't read diffs of patches. :facepalm:
+So continuing from https://github.com/NixOS/nix/pull/10610#issuecomment-2080102957, my thought is similar to the talk of NixOS module system modularity. Just as we'd like multiple PostgreSQL "instances", for example, I think we should be very careful to destinguish a package in isolation, which does not care how it is used (e.g. choosing its deps) --- it is function, from an instantiate package in a package set, which is not a function.

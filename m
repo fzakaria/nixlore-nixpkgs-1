@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame: unstable-2024-04-10 -> unstable-2024-04-26
-Date: Sat, 27 Apr 2024 07:14:15 +0000
-Message-ID: <307135.merged.1714202055@nixpkgs.nixlore.dev>
-In-Reply-To: <307135@nixpkgs.nixlore.dev>
-References: <307135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] movim: include authentication patch & remove parallel dependency
+Date: Sat, 27 Apr 2024 07:15:09 +0000
+Message-ID: <307130.c2080396633@nixpkgs.nixlore.dev>
+In-Reply-To: <307130@nixpkgs.nixlore.dev>
+References: <307130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307135
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307130#issuecomment-2080396633
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d781ba0cb57bae0259bce124ca0b11b4b86951d.
+I agree it isn’t ideal. Should be around 20 files. The parallel code was fine til it broke for me this week due to negative value errors when trying to spawn parallels process.
+-- 
+toastal ไข่ดาว | https://toast.al
+PGP: 7944 74b7 d236 dab9 c9ef  e7f9 5cce 6f14 66d4 7c9e

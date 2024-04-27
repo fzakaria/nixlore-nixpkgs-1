@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.7.3 -> 3.7.4
-Date: Sat, 27 Apr 2024 18:32:05 +0000
-Message-ID: <307057.r2026703929@nixpkgs.nixlore.dev>
-In-Reply-To: <307057@nixpkgs.nixlore.dev>
-References: <307057@nixpkgs.nixlore.dev>
+Subject: Re: koodo-reader: Electron ozone flags are not populated on wayland
+Date: Sat, 27 Apr 2024 18:35:48 +0000
+Message-ID: <307245.c2081124384@nixpkgs.nixlore.dev>
+In-Reply-To: <307245@nixpkgs.nixlore.dev>
+References: <307245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307057#pullrequestreview-2026703929
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307245#issuecomment-2081124384
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+I'm not a wayland user, so I usually just copy this line from other electron apps' definitions and hope it works. I think the issue here is that when `wrapGAppsHook` is present `makeWrapper` will use the binary implementation, which doesn't expand shell variables, thus not making this work. It looks like I forgot about this behaviour when packaging this.

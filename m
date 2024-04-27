@@ -1,86 +1,83 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python311Packages.nbdev: 2.3.13 -> 2.3.14
-Date: Sat, 27 Apr 2024 20:10:36 +0000
-Message-ID: <307295.patch.66673d8f46d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python311Packages.papermill: 2.5.0 -> 2.6.0
+Date: Sat, 27 Apr 2024 20:10:37 +0000
+Message-ID: <307295.patch.6ec512c92d3f@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/66673d8f46d5205b02dac84692c2865ac5113da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/6ec512c92d3ff2fe8086d8658bd8843324a468f7
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fastai/nbdev/blob/2.3.14/CHANGELOG.md
+Diff: https://github.com/nteract/papermill/compare/refs/tags/2.5.0...2.6.0
 ---
- .../python-modules/nbdev/default.nix          | 34 ++++++++++++-------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+ .../python-modules/papermill/default.nix      | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
-index 8a298ec19f67..ee82753ae822 100644
---- a/pkgs/development/python-modules/nbdev/default.nix
-+++ b/pkgs/development/python-modules/nbdev/default.nix
-@@ -1,40 +1,50 @@
+diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
+index b419398eef99..743812b84b62 100644
+--- a/pkgs/development/python-modules/papermill/default.nix
++++ b/pkgs/development/python-modules/papermill/default.nix
+@@ -1,5 +1,7 @@
  { lib
- , buildPythonPackage
- , fetchPypi
--, fastprogress
-+, pythonRelaxDepsHook
-+, setuptools
-+, ipywidgets
- , fastcore
--, asttokens
- , astunparse
- , watchdog
- , execnb
- , ghapi
- , pyyaml
--, quarto
+ , stdenv
++, aiohttp
++, ansicolors
+ , azure-datalake-store
+ , azure-identity
+ , azure-storage-blob
+@@ -17,8 +19,8 @@
+ , pygithub
+ , pytest-mock
+ , pytestCheckHook
++, pythonAtLeast
  , pythonOlder
- }:
+-, pythonRelaxDepsHook
+ , pyyaml
+ , requests
+ , setuptools
+@@ -28,7 +30,7 @@
  
  buildPythonPackage rec {
-   pname = "nbdev";
--  version = "2.3.13";
--  format = "setuptools";
-+  version = "2.3.14";
-+  pyproject = true;
+   pname = "papermill";
+-  version = "2.5.0";
++  version = "2.6.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Umkf3CcRRSS+pK3UKeTg+Ru3TW+qHNoQ2F6nUk8jQUU=";
-+    hash = "sha256-9Tacr4mWmjXspKKCkFDWYeT7KkBh4/3f6UOkfj0/leg=";
+   disabled = pythonOlder "3.8";
+@@ -37,19 +39,14 @@ buildPythonPackage rec {
+     owner = "nteract";
+     repo = "papermill";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-x6f5hhTdOPDVFiBvRhfrXq1wd5keYiuUshXnT0IkjX0=";
++    hash = "sha256-NxC5+hRDdMCl/7ZIho5ml4hdENrgO+wzi87GRPeMv8Q=";
    };
  
--  propagatedBuildInputs = [
--    fastprogress
--    fastcore
--    asttokens
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "ipywidgets"
-+  ];
-+
+-  pythonRelaxDeps = [
+-    "aiohttp"
+-  ];
+-
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
 +  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     astunparse
--    watchdog
-     execnb
-+    fastcore
-     ghapi
-+    ipywidgets
-     pyyaml
--    quarto
-+    watchdog
+     setuptools
    ];
  
-   # no real tests
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     pyyaml
+     nbformat
+@@ -58,6 +55,9 @@ buildPythonPackage rec {
+     requests
+     entrypoints
+     tenacity
++    ansicolors
++  ] ++ lib.optionals (pythonAtLeast "3.12") [
++    aiohttp
+   ];
+ 
+   passthru.optional-dependencies = {

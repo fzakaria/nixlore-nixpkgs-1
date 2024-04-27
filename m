@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.b64: fixed build
-Date: Sat, 27 Apr 2024 10:17:51 +0000
-Message-ID: <306214.merged.1714213071@nixpkgs.nixlore.dev>
-In-Reply-To: <306214@nixpkgs.nixlore.dev>
-References: <306214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-22
+Date: Sat, 27 Apr 2024 10:47:37 +0000
+Message-ID: <306080.c2080449253@nixpkgs.nixlore.dev>
+In-Reply-To: <306080@nixpkgs.nixlore.dev>
+References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306214
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2080449253
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 836c8c541e71e8be7f6a3601e6fb25a52a47373f.
+- [x] `python3Packages.urwid` tests regressed, probably after glib or related upgrades
+  https://hydra.nixos.org/build/257645050/nixlog/2/tail
+  (all four platforms, both python versions, review says ~300 builds block because of that)
+- [x] `python3Packages.pydbus` also looks like the same gobject-introspection issue
+  https://hydra.nixos.org/build/257595285/nixlog/3/tail
+
+EDIT: both addressed by dd897ede49954633e34ae9ec694ab7be361993d2

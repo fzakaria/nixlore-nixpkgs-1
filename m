@@ -1,36 +1,21 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: init at 0.4.1
-Date: Fri, 26 Apr 2024 20:12:51 +0000
-Message-ID: <270372.r2025796631@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 06:05:31 +0000
+Message-ID: <270372.c2080380142@nixpkgs.nixlore.dev>
 In-Reply-To: <270372@nixpkgs.nixlore.dev>
 References: <270372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#pullrequestreview-2025796631
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270372#issuecomment-2080380142
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also, would it make sense to have an `-unfree` variant in nixpkgs with rar support? Otherwise users would have to overlay the package to enable this.
 
-I've built and run the app. I don't have any games to test it with on this machine, but logging in seems to work ok.
+I don't know what the norm is, but I'd be happy to do so. Seems better than randomly failing to install mods.
 
-The nxm handler desktop entry appears to be correct now:
+Do you know of any example packages which do this? I'd want to reuse all the code from the free version in the unfree version, without duplication.
 
-```
-[Desktop Entry]
-Name=NexusMods.App NXM Handler
-Terminal=false
-Type=Application
-Path=/nix/store/47cq3fxvi7zqqd7kkc0mxc0s0z7hwy8m-nexus-mods-app-0.4.1/bin
-Exec=/nix/store/47cq3fxvi7zqqd7kkc0mxc0s0z7hwy8m-nexus-mods-app-0.4.1/bin/NexusMods.App protocol-invoke --url %u
-MimeType=x-scheme-handler/nxm
-NoDisplay=true
-```
-
-One issue with the file being created at runtime, is that when it is run via `nix run` or a shell, the desktop entry is still installed to `~/.local/share/applications`. I don't know if that is expected for nix packages?
-
-Also, would it make sense to have an `-unfree` variant in nixpkgs with rar support? Otherwise users would have to overlay the package to enable this.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+And thank you heaps for testing!

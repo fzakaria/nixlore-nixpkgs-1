@@ -1,81 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] rustscan: 2.1.1 -> 2.2.2
-Date: Sat, 27 Apr 2024 20:10:30 +0000
-Message-ID: <307295.patch.45a1209b1cce@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python311Packages.anywidget: 0.9.9 -> 0.9.10
+Date: Sat, 27 Apr 2024 20:10:31 +0000
+Message-ID: <307295.patch.069d4b025e87@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/45a1209b1ccef63707c4389f22d5c3a6543151ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/069d4b025e87d45aca3f51d6caf40542288bdf2f
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RustScan/RustScan/compare/refs/tags/2.1.1...2.2.2
-
-Changelog: https://github.com/RustScan/RustScan/releases/tag/2.2.2
+Changelog: https://github.com/manzt/anywidget/releases/tag/anywidget%400.9.10
 ---
- pkgs/tools/security/rustscan/default.nix | 36 ++++++++++++++----------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/anywidget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/rustscan/default.nix b/pkgs/tools/security/rustscan/default.nix
-index d08b44f00f3e..238fa8fcc5e3 100644
---- a/pkgs/tools/security/rustscan/default.nix
-+++ b/pkgs/tools/security/rustscan/default.nix
-@@ -1,23 +1,26 @@
--{ lib
--, stdenv
--, rustPlatform
--, fetchCrate
--, nmap
--, Security
--, perl
--, python3
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nmap,
-+  perl,
-+  python3,
-+  rustPlatform,
-+  Security,
- }:
+diff --git a/pkgs/development/python-modules/anywidget/default.nix b/pkgs/development/python-modules/anywidget/default.nix
+index 07c6bb744923..767fc775851d 100644
+--- a/pkgs/development/python-modules/anywidget/default.nix
++++ b/pkgs/development/python-modules/anywidget/default.nix
+@@ -14,14 +14,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rustscan";
--  version = "2.1.1";
-+  version = "2.2.2";
+ buildPythonPackage rec {
+   pname = "anywidget";
+-  version = "0.9.9";
++  version = "0.9.10";
+   pyproject = true;
  
--  src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-yGVhbI1LivTIQEgqOK59T1+8SiTJBPIdftiXkwE4lZM=";
-+  src = fetchFromGitHub {
-+    owner = "RustScan";
-+    repo = "RustScan";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-67XNEKzR72NOYlPbz2E9yf+THa1XN6muFJG2/iJa8AU=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vs5tYcVabzlkCeu1p20mDo9LIh+cUeUWFQc3o18WUu8=";
++    hash = "sha256-OQpigkCYHAmBPHUjJ53cq4L/T9Moet1UM7eLE2kIkGg=";
    };
  
--  cargoHash = "sha256-UR3ktV80QU0N3f7qmqdhYpc5uwoPq4UvN40zEuMbp+Q=";
-+  cargoHash = "sha256-U9Kn9xAG+emyi8cWUCNP32z7f19MK8AGgGR6vFJd62Q=";
- 
-   postPatch = ''
-     substituteInPlace src/scripts/mod.rs \
-@@ -27,10 +30,13 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
--  nativeCheckInputs = [ perl python3 ];
-+  nativeCheckInputs = [
-+    perl
-+    python3
-+  ];
- 
--  # these tests require network access
-   checkFlags = [
-+    # These tests require network access
-     "--skip=parse_correct_host_addresses"
-     "--skip=parse_hosts_file_and_incorrect_hosts"
-   ];
+   # We do not need the jupyterlab build dependency, because we do not need to

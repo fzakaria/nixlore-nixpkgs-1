@@ -1,123 +1,243 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] linuxwave: migrate to by-name
-Date: Sat, 27 Apr 2024 17:23:05 +0000
-Message-ID: <307268.patch.7c29ec7c6a2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] mepo: migrate to by-name
+Date: Sat, 27 Apr 2024 17:23:06 +0000
+Message-ID: <307268.patch.e37da5b5cc24@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/7c29ec7c6a2b9f1c5a80761280b9a6129d26aa6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/e37da5b5cc24be4af5de2bff065dc3d9c9ba953b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/linuxwave/package.nix  | 38 ++++++++++++++++++++++++++
- pkgs/tools/audio/linuxwave/default.nix | 38 --------------------------
- pkgs/top-level/all-packages.nix        |  2 +-
- 3 files changed, 39 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/li/linuxwave/package.nix
- delete mode 100644 pkgs/tools/audio/linuxwave/default.nix
+ pkgs/applications/misc/mepo/default.nix | 98 -------------------------
+ pkgs/by-name/me/mepo/package.nix        | 98 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 3 files changed, 99 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mepo/default.nix
+ create mode 100644 pkgs/by-name/me/mepo/package.nix
 
-diff --git a/pkgs/by-name/li/linuxwave/package.nix b/pkgs/by-name/li/linuxwave/package.nix
-new file mode 100644
-index 000000000000..a86297347b23
---- /dev/null
-+++ b/pkgs/by-name/li/linuxwave/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, installShellFiles
-+, zig
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "linuxwave";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "orhun";
-+    repo = "linuxwave";
-+    rev = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-5c8h9bAe3Qv7PJ3PPcwMJYKPlWsmnqshe6vLIgtdDiQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    zig.hook
-+  ];
-+
-+  postInstall = ''
-+    installManPage man/linuxwave.1
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/orhun/linuxwave";
-+    description = "Generate music from the entropy of Linux";
-+    changelog = "https://github.com/orhun/linuxwave/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ figsoda ];
-+    inherit (zig.meta) platforms;
-+    mainProgram = "linuxwave";
-+  };
-+})
-diff --git a/pkgs/tools/audio/linuxwave/default.nix b/pkgs/tools/audio/linuxwave/default.nix
+diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
 deleted file mode 100644
-index a86297347b23..000000000000
---- a/pkgs/tools/audio/linuxwave/default.nix
+index 835dbc3d6bd3..000000000000
+--- a/pkgs/applications/misc/mepo/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
+@@ -1,98 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromGitHub
--, installShellFiles
+-, fetchFromSourcehut
+-, SDL2
+-, SDL2_gfx
+-, SDL2_image
+-, SDL2_ttf
+-, busybox
+-, curl
+-, findutils
+-, geoclue2-with-demo-agent
+-, gpsd
+-, jq
+-, makeWrapper
+-, ncurses
+-, pkg-config
+-, util-linux
+-, xwininfo
+-, zenity
 -, zig
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "linuxwave";
--  version = "0.1.5";
+-  pname = "mepo";
+-  version = "1.2.0";
 -
--  src = fetchFromGitHub {
--    owner = "orhun";
--    repo = "linuxwave";
--    rev = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-5c8h9bAe3Qv7PJ3PPcwMJYKPlWsmnqshe6vLIgtdDiQ=";
+-  src = fetchFromSourcehut {
+-    owner = "~mil";
+-    repo = "mepo";
+-    rev = finalAttrs.version;
+-    hash = "sha256-sxN7yTnk3KDAkP/d3miKa2bEgB3AUaf9/M9ajJyRt3g=";
 -  };
 -
 -  nativeBuildInputs = [
--    installShellFiles
+-    pkg-config
 -    zig.hook
+-    makeWrapper
 -  ];
 -
+-  buildInputs = [
+-    curl
+-    SDL2
+-    SDL2_gfx
+-    SDL2_image
+-    SDL2_ttf
+-    jq
+-    ncurses
+-  ];
+-
+-  doCheck = true;
+-
 -  postInstall = ''
--    installManPage man/linuxwave.1
+-    install -d $out/share/man/man1
+-    $out/bin/mepo -docman > $out/share/man/man1/mepo.1
+-  '';
+-
+-  postFixup = ''
+-    substituteInPlace $out/bin/mepo_ui_menu_user_pin_updater.sh \
+-      --replace /usr/libexec/geoclue-2.0 ${geoclue2-with-demo-agent}/libexec/geoclue-2.0
+-    substituteInPlace $out/bin/mepo_ui_central_menu.sh \
+-      --replace "grep mepo_" "grep '^\.mepo_\|^mepo_'" \
+-      --replace " ls " " ls -a " #circumvent wrapping for script detection
+-    for program in $out/bin/* ; do
+-      wrapProgram $program \
+-        --suffix PATH : $out/bin:${lib.makeBinPath ([
+-          busybox
+-          curl
+-          findutils
+-          gpsd
+-          jq
+-          ncurses
+-          util-linux
+-          xwininfo
+-          zenity
+-        ])}
+-    done
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/orhun/linuxwave";
--    description = "Generate music from the entropy of Linux";
--    changelog = "https://github.com/orhun/linuxwave/blob/${finalAttrs.src.rev}/CHANGELOG.md";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ figsoda ];
--    inherit (zig.meta) platforms;
--    mainProgram = "linuxwave";
+-    homepage = "https://mepo.milesalan.com";
+-    description = "Fast, simple, and hackable OSM map viewer";
+-    longDescription = ''
+-      Mepo is a fast, simple, and hackable OSM map viewer for desktop & mobile
+-      Linux devices (like the PinePhone, Librem 5, postmarketOS devices etc.)
+-      and both environment's various user interfaces (Wayland & X
+-      inclusive). Environments supported include Phosh, Sxmo, Plasma Mobile,
+-      desktop X, and desktop Wayland. Mepo works both offline and online,
+-      features a minimalist both touch/mouse and keyboard compatible interface,
+-      and offers a UNIX-philosophy inspired underlying design, exposing a
+-      powerful command language called Mepolang capable of being scripted to
+-      provide things like custom bounding-box search scripts, bookmarks, and
+-      more.
+-    '';
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ sikmir McSinyx laalsaas ];
+-    platforms = lib.platforms.linux;
 -  };
 -})
+diff --git a/pkgs/by-name/me/mepo/package.nix b/pkgs/by-name/me/mepo/package.nix
+new file mode 100644
+index 000000000000..835dbc3d6bd3
+--- /dev/null
++++ b/pkgs/by-name/me/mepo/package.nix
+@@ -0,0 +1,98 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++, SDL2
++, SDL2_gfx
++, SDL2_image
++, SDL2_ttf
++, busybox
++, curl
++, findutils
++, geoclue2-with-demo-agent
++, gpsd
++, jq
++, makeWrapper
++, ncurses
++, pkg-config
++, util-linux
++, xwininfo
++, zenity
++, zig
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mepo";
++  version = "1.2.0";
++
++  src = fetchFromSourcehut {
++    owner = "~mil";
++    repo = "mepo";
++    rev = finalAttrs.version;
++    hash = "sha256-sxN7yTnk3KDAkP/d3miKa2bEgB3AUaf9/M9ajJyRt3g=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    zig.hook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    curl
++    SDL2
++    SDL2_gfx
++    SDL2_image
++    SDL2_ttf
++    jq
++    ncurses
++  ];
++
++  doCheck = true;
++
++  postInstall = ''
++    install -d $out/share/man/man1
++    $out/bin/mepo -docman > $out/share/man/man1/mepo.1
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/bin/mepo_ui_menu_user_pin_updater.sh \
++      --replace /usr/libexec/geoclue-2.0 ${geoclue2-with-demo-agent}/libexec/geoclue-2.0
++    substituteInPlace $out/bin/mepo_ui_central_menu.sh \
++      --replace "grep mepo_" "grep '^\.mepo_\|^mepo_'" \
++      --replace " ls " " ls -a " #circumvent wrapping for script detection
++    for program in $out/bin/* ; do
++      wrapProgram $program \
++        --suffix PATH : $out/bin:${lib.makeBinPath ([
++          busybox
++          curl
++          findutils
++          gpsd
++          jq
++          ncurses
++          util-linux
++          xwininfo
++          zenity
++        ])}
++    done
++  '';
++
++  meta = {
++    homepage = "https://mepo.milesalan.com";
++    description = "Fast, simple, and hackable OSM map viewer";
++    longDescription = ''
++      Mepo is a fast, simple, and hackable OSM map viewer for desktop & mobile
++      Linux devices (like the PinePhone, Librem 5, postmarketOS devices etc.)
++      and both environment's various user interfaces (Wayland & X
++      inclusive). Environments supported include Phosh, Sxmo, Plasma Mobile,
++      desktop X, and desktop Wayland. Mepo works both offline and online,
++      features a minimalist both touch/mouse and keyboard compatible interface,
++      and offers a UNIX-philosophy inspired underlying design, exposing a
++      powerful command language called Mepolang capable of being scripted to
++      provide things like custom bounding-box search scripts, bookmarks, and
++      more.
++    '';
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ sikmir McSinyx laalsaas ];
++    platforms = lib.platforms.linux;
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index abb409ae7520..5981174b730d 100644
+index 5981174b730d..0c0dc5fd57e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9764,7 +9764,7 @@ with pkgs;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-   };
+@@ -32778,7 +32778,7 @@ with pkgs;
  
--  linuxwave = callPackage ../tools/audio/linuxwave {
-+  linuxwave = callPackage ../by-name/li/linuxwave/package.nix {
-     zig = zig_0_10;
-   };
+   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
  
+-  mepo = callPackage ../applications/misc/mepo {
++  mepo = callPackage ../by-name/me/mepo/package.nix {
+     inherit (gnome) zenity;
+     zig = zig_0_11;
+   };

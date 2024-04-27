@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcdeb: 0.3.20-unstable-2024-03-26 -> 0.3.20-unstable-2024-04-09
-Date: Sat, 27 Apr 2024 01:24:24 +0000
-Message-ID: <303858.merged.1714181064@nixpkgs.nixlore.dev>
-In-Reply-To: <303858@nixpkgs.nixlore.dev>
-References: <303858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefoxpwa: add fhs wrapper to run downloaded binaries
+Date: Sat, 27 Apr 2024 02:11:16 +0000
+Message-ID: <304039.rc1581712252@nixpkgs.nixlore.dev>
+In-Reply-To: <304039.patch.aca15021d66f@nixpkgs.nixlore.dev>
+References: <304039@nixpkgs.nixlore.dev> <304039.patch.aca15021d66f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303858
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304039#discussion_r1581712252
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e05bfc8f24d0edd2220130c4cbba470eca0d59.
+> diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
+> @@ -16,84 +16,111 @@
+> [...]
+> +    runScript = "${unwrapped}/bin/.firefoxpwa-wrapped";
+> +    targetPkgs = pkgs: [
+> +      pkgs.dbus-glib
+> +      pkgs.gtk3
+> +      pkgs.alsaLib
+> +      pkgs.xorg.libXtst
+> +      pkgs.xorg.libX11
+> +    ];
+
+Perhaps use firefox-unwrapped's buildInputs?
+
+```suggestion
+    targetPkgs = _: firefox-unwrapped.buildInputs;
+```

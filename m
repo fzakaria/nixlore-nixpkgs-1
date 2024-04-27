@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ndi: 5.6.0 -> 5.6.1 + update src and fix lib symlink
-Date: Fri, 26 Apr 2024 19:55:56 +0000
-Message-ID: <298259.c2080037358@nixpkgs.nixlore.dev>
-In-Reply-To: <298259@nixpkgs.nixlore.dev>
-References: <298259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jaraco-abode: 5.1.0 -> 5.1.1
+Date: Sat, 27 Apr 2024 03:01:54 +0000
+Message-ID: <298524.closed.1714186914@nixpkgs.nixlore.dev>
+In-Reply-To: <298524@nixpkgs.nixlore.dev>
+References: <298524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298259#issuecomment-2080037358
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298524
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/exclude-package-from-cache-nixos-org/44178/1
+Closed without merging.

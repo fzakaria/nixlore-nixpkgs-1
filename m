@@ -1,125 +1,137 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] cyber: migrate to by-name
-Date: Sat, 27 Apr 2024 17:23:02 +0000
-Message-ID: <307268.patch.5299b338f1c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] dt: migrate to by-name
+Date: Sat, 27 Apr 2024 17:23:03 +0000
+Message-ID: <307268.patch.f41efbfe99e5@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/5299b338f1c07a7244b35f64a925224d679d10cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/f41efbfe99e55d9cca974d12ac7c08d57de30535
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cy/cyber/package.nix             | 39 +++++++++++++++++++
- .../interpreters/cyber/default.nix            | 39 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 40 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/cy/cyber/package.nix
- delete mode 100644 pkgs/development/interpreters/cyber/default.nix
+ pkgs/by-name/dt/dt/package.nix  | 45 +++++++++++++++++++++++++++++++++
+ pkgs/tools/text/dt/default.nix  | 45 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 +-
+ 3 files changed, 46 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/dt/dt/package.nix
+ delete mode 100644 pkgs/tools/text/dt/default.nix
 
-diff --git a/pkgs/by-name/cy/cyber/package.nix b/pkgs/by-name/cy/cyber/package.nix
+diff --git a/pkgs/by-name/dt/dt/package.nix b/pkgs/by-name/dt/dt/package.nix
 new file mode 100644
-index 000000000000..c36f80f5c39f
+index 000000000000..6e3779451a68
 --- /dev/null
-+++ b/pkgs/by-name/cy/cyber/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/dt/dt/package.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, testers
 +, zig
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "cyber";
-+  version = "unstable-2023-09-19";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dt";
++  version = "1.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "fubark";
-+    repo = "cyber";
-+    rev = "f95cd189cf090d26542a87b1d2ced461e75fa1a7";
-+    hash = "sha256-ctEd8doXMKq3L9/T+jOcWqlBQN0pVhsu9DjBXsg/u/4=";
++    owner = "so-dang-cool";
++    repo = "dt";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-qHfvHf4T0wWnzqp5FfLg7n7te24xc2aMEdTK3Iia8Q0=";
 +  };
 +
-+  nativeBuildInputs = [
-+    zig.hook
-+  ];
++  nativeBuildInputs = [ zig.hook ];
 +
-+  zigBuildFlags = [
-+    "cli"
-+  ];
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
 +
-+  env = {
-+    COMMIT = lib.substring 0 7 src.rev;
++  meta = {
++    homepage = "https://dt.plumbing";
++    description = "Duct tape for your unix pipes";
++    longDescription = ''
++      dt is a utility and programming language. The utility is intended for
++      ergonomic in-the-shell execution. The language is straightforward (in
++      the most literal sense) with a minimal syntax that allows for
++      high-level, higher-order programming.
++
++      It's meant to supplement (not replace!) other tools like awk, sed,
++      xargs, and shell built-ins. Something like the Perl one-liners popular
++      yesteryear, but hopefully easier to read and reason through.
++
++      In short, dt is intended to be generally useful, with zero pretense of
++      elegance.
++    '';
++    changelog = "https://github.com/so-dang-cool/dt/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ booniepepper ];
++    platforms = lib.platforms.unix;
++    mainProgram = "dt";
 +  };
-+
-+  meta = with lib; {
-+    description = "A fast, efficient, and concurrent scripting language";
-+    mainProgram = "cyber";
-+    homepage = "https://github.com/fubark/cyber";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    inherit (zig.meta) platforms;
-+    broken = stdenv.isDarwin;
-+  };
-+}
-diff --git a/pkgs/development/interpreters/cyber/default.nix b/pkgs/development/interpreters/cyber/default.nix
++})
+diff --git a/pkgs/tools/text/dt/default.nix b/pkgs/tools/text/dt/default.nix
 deleted file mode 100644
-index c36f80f5c39f..000000000000
---- a/pkgs/development/interpreters/cyber/default.nix
+index 6e3779451a68..000000000000
+--- a/pkgs/tools/text/dt/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,45 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
+-, testers
 -, zig
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "cyber";
--  version = "unstable-2023-09-19";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "dt";
+-  version = "1.3.1";
 -
 -  src = fetchFromGitHub {
--    owner = "fubark";
--    repo = "cyber";
--    rev = "f95cd189cf090d26542a87b1d2ced461e75fa1a7";
--    hash = "sha256-ctEd8doXMKq3L9/T+jOcWqlBQN0pVhsu9DjBXsg/u/4=";
+-    owner = "so-dang-cool";
+-    repo = "dt";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-qHfvHf4T0wWnzqp5FfLg7n7te24xc2aMEdTK3Iia8Q0=";
 -  };
 -
--  nativeBuildInputs = [
--    zig.hook
--  ];
+-  nativeBuildInputs = [ zig.hook ];
 -
--  zigBuildFlags = [
--    "cli"
--  ];
+-  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
 -
--  env = {
--    COMMIT = lib.substring 0 7 src.rev;
+-  meta = {
+-    homepage = "https://dt.plumbing";
+-    description = "Duct tape for your unix pipes";
+-    longDescription = ''
+-      dt is a utility and programming language. The utility is intended for
+-      ergonomic in-the-shell execution. The language is straightforward (in
+-      the most literal sense) with a minimal syntax that allows for
+-      high-level, higher-order programming.
+-
+-      It's meant to supplement (not replace!) other tools like awk, sed,
+-      xargs, and shell built-ins. Something like the Perl one-liners popular
+-      yesteryear, but hopefully easier to read and reason through.
+-
+-      In short, dt is intended to be generally useful, with zero pretense of
+-      elegance.
+-    '';
+-    changelog = "https://github.com/so-dang-cool/dt/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ booniepepper ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "dt";
 -  };
--
--  meta = with lib; {
--    description = "A fast, efficient, and concurrent scripting language";
--    mainProgram = "cyber";
--    homepage = "https://github.com/fubark/cyber";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
--    inherit (zig.meta) platforms;
--    broken = stdenv.isDarwin;
--  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ed0f9661778..939628928d58 100644
+index 939628928d58..d5544a057bc3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30261,7 +30261,7 @@ with pkgs;
+@@ -602,7 +602,7 @@ with pkgs;
  
-   cwm = callPackage ../applications/window-managers/cwm { };
+   dsq = callPackage ../tools/misc/dsq { };
  
--  cyber = callPackage ../development/interpreters/cyber {
-+  cyber = callPackage ../by-name/cy/cyber/package.nix {
+-  dt = callPackage ../tools/text/dt {
++  dt = callPackage ../by-name/dt/dt/package.nix {
      zig = zig_0_11;
    };
  

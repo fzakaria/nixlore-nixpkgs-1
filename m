@@ -1,69 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pysigma-backend-elasticsearch: format with nixfmt
-Date: Sat, 27 Apr 2024 01:56:15 +0000
-Message-ID: <307114.patch.df708ff63f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <307114@nixpkgs.nixlore.dev>
-References: <307114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opencc: fix cross compilation
+Date: Sat, 27 Apr 2024 02:04:36 +0000
+Message-ID: <307115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307114/commits/df708ff63f6b1feccd6539804614d802fd5ec133
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307115
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pysigma-backend-elasticsearch/default.nix | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-index a405f859e693..4fea0395ef6f 100644
---- a/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-elasticsearch/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, poetry-core
--, pysigma
--, pytestCheckHook
--, pythonOlder
--, requests
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pysigma,
-+  pytestCheckHook,
-+  pythonOlder,
-+  requests,
- }:
- 
- buildPythonPackage rec {
-@@ -27,22 +28,16 @@ buildPythonPackage rec {
-       --replace-fail " --cov=sigma --cov-report term --cov-report xml:cov.xml" ""
-   '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  dependencies = [
--    pysigma
--  ];
-+  dependencies = [ pysigma ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     requests
-   ];
- 
--  pythonImportsCheck = [
--    "sigma.backends.elasticsearch"
--  ];
-+  pythonImportsCheck = [ "sigma.backends.elasticsearch" ];
- 
-   disabledTests = [
-     # Tests requires network access
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307115
+base-commit: 90f39f623a1a2be35d9a4944209aae21fbdd8add

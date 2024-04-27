@@ -1,10 +1,12 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "Tom" <twitchyliquid64@ciphersink.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove twitchyliquid64
-Date: Sat, 27 Apr 2024 05:40:39 +0000
-Message-ID: <307151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove twitchyliquid64
+Date: Sat, 27 Apr 2024 05:40:40 +0000
+Message-ID: <307151.patch.97bb1199c0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <307151@nixpkgs.nixlore.dev>
+References: <307151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307151/commits/97bb1199c0b6670b95e71fa5fc75f7fe9a09e0a3
 X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +16,106 @@ Yall won't miss me. The packages I leave orphaned are trivially updated as depen
 
 But passively endorsing the direction this organization and its leadership is something I can't do.
 
-To those who still have faith in turning this around, you da real MVP :vulcan_salute:
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To those who still have faith in turning this around, you da real MVP 🖖
 ---
+ maintainers/maintainer-list.nix                  | 6 ------
+ nixos/modules/services/networking/tailscale.nix  | 2 +-
+ pkgs/development/libraries/wlroots/protocols.nix | 2 +-
+ pkgs/servers/tailscale/default.nix               | 2 +-
+ pkgs/tools/misc/maker-panel/default.nix          | 2 +-
+ pkgs/tools/wayland/sirula/default.nix            | 2 +-
+ pkgs/tools/wayland/wl-mirror/default.nix         | 2 +-
+ 7 files changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307151
-base-commit: b35d724afe129b2ed42d46e3f0fe55cc5015ad99
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c7be881f00cb..fc9ca20aa912 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20709,12 +20709,6 @@
+     githubId = 131159000;
+     name = "Nitin Passa";
+   };
+-  twitchyliquid64 = {
+-    name = "Tom";
+-    email = "twitchyliquid64@ciphersink.net";
+-    github = "twitchyliquid64";
+-    githubId = 6328589;
+-  };
+   twz123 = {
+     name = "Tom Wieczorek";
+     email = "tom@bibbu.net";
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 70d510340330..a79e47d8491b 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -6,7 +6,7 @@ let
+   cfg = config.services.tailscale;
+   isNetworkd = config.networking.useNetworkd;
+ in {
+-  meta.maintainers = with maintainers; [ mbaillie twitchyliquid64 mfrw ];
++  meta.maintainers = with maintainers; [ mbaillie mfrw ];
+ 
+   options.services.tailscale = {
+     enable = mkEnableOption "Tailscale client daemon";
+diff --git a/pkgs/development/libraries/wlroots/protocols.nix b/pkgs/development/libraries/wlroots/protocols.nix
+index 0a747c1e86a4..fa69879ae97e 100644
+--- a/pkgs/development/libraries/wlroots/protocols.nix
++++ b/pkgs/development/libraries/wlroots/protocols.nix
+@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
+     homepage    = "https://gitlab.freedesktop.org/wlroots/wlr-protocols";
+     license     = licenses.mit; # See file headers
+     platforms   = platforms.linux;
+-    maintainers = with maintainers; [ twitchyliquid64 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index ba4864487cb8..20637c70129f 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -65,6 +65,6 @@ buildGoModule {
+     description = "The node agent for Tailscale, a mesh VPN built on WireGuard";
+     license = licenses.bsd3;
+     mainProgram = "tailscale";
+-    maintainers = with maintainers; [ mbaillie twitchyliquid64 jk mfrw ];
++    maintainers = with maintainers; [ mbaillie jk mfrw ];
+   };
+ }
+diff --git a/pkgs/tools/misc/maker-panel/default.nix b/pkgs/tools/misc/maker-panel/default.nix
+index cbe618d406fe..12a5d46547a2 100644
+--- a/pkgs/tools/misc/maker-panel/default.nix
++++ b/pkgs/tools/misc/maker-panel/default.nix
+@@ -32,6 +32,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Make mechanical PCBs by combining shapes together";
+     homepage = "https://github.com/twitchyliquid64/maker-panel";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ twitchyliquid64 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/tools/wayland/sirula/default.nix b/pkgs/tools/wayland/sirula/default.nix
+index c190c232fdae..afb10c2a49bf 100644
+--- a/pkgs/tools/wayland/sirula/default.nix
++++ b/pkgs/tools/wayland/sirula/default.nix
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Simple app launcher for wayland written in rust";
+     homepage = "https://github.com/DorianRudolph/sirula";
+     license = with licenses; [ gpl3Plus ];
+-    maintainers = with maintainers; [ twitchyliquid64 ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/wayland/wl-mirror/default.nix b/pkgs/tools/wayland/wl-mirror/default.nix
+index 73355f0877d8..96830926a671 100644
+--- a/pkgs/tools/wayland/wl-mirror/default.nix
++++ b/pkgs/tools/wayland/wl-mirror/default.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Ferdi265/wl-mirror";
+     description = "A simple Wayland output mirror client";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ synthetica twitchyliquid64 ];
++    maintainers = with maintainers; [ synthetica ];
+     platforms = platforms.linux;
+   };
+ }

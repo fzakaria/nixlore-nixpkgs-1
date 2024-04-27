@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphene-hardened-malloc: migrate to by-name, build light variant
-Date: Fri, 26 Apr 2024 13:05:09 +0000
-Message-ID: <266540.merged.1714136709@nixpkgs.nixlore.dev>
-In-Reply-To: <266540@nixpkgs.nixlore.dev>
-References: <266540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2023.7.2 -> 2023.10.2.5
+Date: Sat, 27 Apr 2024 02:47:47 +0000
+Message-ID: <266272.c2080331934@nixpkgs.nixlore.dev>
+In-Reply-To: <266272@nixpkgs.nixlore.dev>
+References: <266272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266540
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266272#issuecomment-2080331934
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01a730b41edd5c255729801f52bec487dfe13991.
+Closed by #276325.

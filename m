@@ -1,23 +1,23 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig.hook: support zig 0.12; ncdu: 2.3 -> 2.4, bump zig to 0.12
-Date: Sat, 27 Apr 2024 15:53:39 +0000
-Message-ID: <307243.rc1581850609@nixpkgs.nixlore.dev>
-In-Reply-To: <307243.rc1581848929@nixpkgs.nixlore.dev>
-References: <307243@nixpkgs.nixlore.dev> <307243.rc1581848929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
+Date: Sat, 27 Apr 2024 15:54:42 +0000
+Message-ID: <307184.rc1581850910@nixpkgs.nixlore.dev>
+In-Reply-To: <307184.patch.767598a9fef9@nixpkgs.nixlore.dev>
+References: <307184@nixpkgs.nixlore.dev> <307184.patch.767598a9fef9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307243#discussion_r1581850609
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#discussion_r1581850910
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
-> @@ -2,23 +2,23 @@
->  , stdenv
->  , fetchurl
->  , ncurses
-> -, zig_0_11
-> +, zig_0_12
+> diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+> @@ -46,6 +46,17 @@ in stdenv.mkDerivation {
+>        $READELF -d ./atomics.so | grep libatomic.so && echo "ok" >&2 || echo "failed" >&2
+>      ''}
+>  
+> +    # Test that linking libc++ works, and statically.
+> +    ${lib.optionalString isCxx ''
 
-I've checked `doc/hooks/zig.section.md` and `pkgs/top-level/all-packages.nix`, It seems no other package use `zig = zig_0_1*`.
+Is this the right condition? we need to make sure we're using `libc++` not `libstdc++` or whatever.

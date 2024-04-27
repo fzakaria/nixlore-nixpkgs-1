@@ -1,17 +1,15 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Tue, 23 Apr 2024 12:21:35 +0000
-Message-ID: <287236.r2017089223@nixpkgs.nixlore.dev>
-In-Reply-To: <287236@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
+Date: Sat, 27 Apr 2024 12:09:04 +0000
+Message-ID: <287249.c2080500587@nixpkgs.nixlore.dev>
+In-Reply-To: <287249@nixpkgs.nixlore.dev>
+References: <287249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#pullrequestreview-2017089223
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#issuecomment-2080500587
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Tom-Hubrecht <Tom-Hubrecht@users.noreply.github.com>
+@ofBorg build sheldon

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mlflow: 2.11.3 -> 2.12.1
-Date: Sat, 27 Apr 2024 11:13:33 +0000
-Message-ID: <304824.merged.1714216413@nixpkgs.nixlore.dev>
-In-Reply-To: <304824@nixpkgs.nixlore.dev>
-References: <304824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20230801_a -> 20240401_a; fix build on darwin
+Date: Sat, 27 Apr 2024 11:56:58 +0000
+Message-ID: <304813.merged.1714219018@nixpkgs.nixlore.dev>
+In-Reply-To: <304813@nixpkgs.nixlore.dev>
+References: <304813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304824
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304813
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a73d1a6353b78083e2a98d10862a2b218888e9.
+Merged into master as ef401a37024bfc5c10029ad418dde4efb7470f9b.

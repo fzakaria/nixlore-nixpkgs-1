@@ -1,27 +1,27 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sat, 27 Apr 2024 10:16:37 +0000
-Message-ID: <301354.rc1581789523@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.rc1581470170@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.rc1581470170@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 10:27:11 +0000
+Message-ID: <301354.rc1581792429@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.rc1581560292@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.rc1581560292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581789523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581792429
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyua/package.nix b/pkgs/by-name/ky/kyua/package.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/by-name/li/libiconv-darwin/package.nix b/pkgs/by-name/li/libiconv-darwin/package.nix
+> @@ -0,0 +1,97 @@
 > [...]
-> +    autoreconfHook
-> +    pkg-config
-> +  ];
+> +    runHook preInstallCheck
+> +    meson test --no-rebuild
+> +    runHook postInstallCheck
+> +  '';
 > +
-> +  enableParallelBuilding = true;
+> +  passthru.updateScript = gitUpdater { rev-prefix = "libiconv-"; };
 > +
-> +  env.NIX_CFLAGS_COMPILE =
-> +    # UF_NOUNLINK is unsupported on Darwin, but define it anyway. Kyua builds, and the tests pass.
+> +  __structuredAttrs = true;
 
-So that leaves more mainline BSD?
+OK, so for new, not necessarily for old updated packages.

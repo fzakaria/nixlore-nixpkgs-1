@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] flexget: 3.11.29 -> 3.11.30
-Date: Sat, 27 Apr 2024 20:11:05 +0000
-Message-ID: <307295.patch.e126113745b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Revert "dvc: 3.50.0 -> 3.50.1"
+Date: Sat, 27 Apr 2024 20:11:06 +0000
+Message-ID: <307295.patch.f97f602e8293@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/e126113745b0185abc4b75b9756e01a7b6bfc38f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/f97f602e82932cfb64aa68600a815beb2b6f7075
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.29...v3.11.30
-
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.30
+This reverts commit 124fc242c15349850743dde1255a5c53734c7132.
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
+ pkgs/development/python-modules/dvc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index f2d45faae812..66947266d202 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+index 47c07b911e60..f9190e727a1d 100644
+--- a/pkgs/development/python-modules/dvc/default.nix
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -58,7 +58,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.11.29";
-+  version = "3.11.30";
+ buildPythonPackage rec {
+   pname = "dvc";
+-  version = "3.50.1";
++  version = "3.50.0";
    pyproject = true;
  
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rtLn3QkcVwCh2DfJmtkKvZQcFL/zlZCh7VTUpWtQErw=";
-+    hash = "sha256-msvNZ3kE48dNnhtUWLGxulb2iZ78hhyg7fVL2OSOdyY=";
+   disabled = pythonOlder "3.8";
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = "dvc";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-sY4iU2YdljgpWQXwL8sE424ft0LDjcKf0Q2xZeyv4xs=";
++    hash = "sha256-/MvKWpJzKWLj1+y8nPMQiAwdktmQyJNM+s6ctYNk9u0=";
    };
  
-   postPatch = ''
+   pythonRelaxDeps = [

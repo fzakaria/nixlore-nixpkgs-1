@@ -1,51 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustscan: 2.1.1 -> 2.2.2
-Date: Sat, 27 Apr 2024 21:11:02 +0000
-Message-ID: <307314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustscan: refactor
+Date: Sat, 27 Apr 2024 21:11:03 +0000
+Message-ID: <307314.patch.faf0f4fa13c9@nixpkgs.nixlore.dev>
+In-Reply-To: <307314@nixpkgs.nixlore.dev>
+References: <307314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307314/commits/faf0f4fa13c969c9de71642acf56133ad9937107
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RustScan/RustScan/compare/refs/tags/2.1.1...2.2.2
-
-Changelog: https://github.com/RustScan/RustScan/releases/tag/2.2.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/rustscan/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307314
-base-commit: deed6fb8f3dafc8e686d000ae398bbb653abce88
+diff --git a/pkgs/tools/security/rustscan/default.nix b/pkgs/tools/security/rustscan/default.nix
+index 5189b7c882b7..d08b44f00f3e 100644
+--- a/pkgs/tools/security/rustscan/default.nix
++++ b/pkgs/tools/security/rustscan/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, rustPlatform, fetchCrate, nmap, stdenv, Security, perl, python3 }:
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++, nmap
++, Security
++, perl
++, python3
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustscan";
+@@ -6,14 +14,14 @@ rustPlatform.buildRustPackage rec {
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-yGVhbI1LivTIQEgqOK59T1+8SiTJBPIdftiXkwE4lZM=";
++    hash = "sha256-yGVhbI1LivTIQEgqOK59T1+8SiTJBPIdftiXkwE4lZM=";
+   };
+ 
+-  cargoSha256 = "sha256-UR3ktV80QU0N3f7qmqdhYpc5uwoPq4UvN40zEuMbp+Q=";
++  cargoHash = "sha256-UR3ktV80QU0N3f7qmqdhYpc5uwoPq4UvN40zEuMbp+Q=";
+ 
+   postPatch = ''
+     substituteInPlace src/scripts/mod.rs \
+-      --replace 'call_format = "nmap' 'call_format = "${nmap}/bin/nmap'
++      --replace-fail 'call_format = "nmap' 'call_format = "${nmap}/bin/nmap'
+     patchShebangs fixtures/.rustscan_scripts/*
+   '';
+ 
+@@ -29,9 +37,10 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "Faster Nmap Scanning with Rust";
+-    mainProgram = "rustscan";
+     homepage = "https://github.com/RustScan/RustScan";
++    changelog = "https://github.com/RustScan/RustScan/releases/tag/${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ figsoda ];
++    mainProgram = "rustscan";
+   };
+ }

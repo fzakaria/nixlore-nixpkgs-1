@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] movim: include authentication patch & remove parallel dependency
-Date: Sat, 27 Apr 2024 07:17:56 +0000
-Message-ID: <307130.rc1581748853@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 07:18:03 +0000
+Message-ID: <307130.rc1581748864@nixpkgs.nixlore.dev>
 In-Reply-To: <307130.patch.13852fc9ad82@nixpkgs.nixlore.dev>
 References: <307130@nixpkgs.nixlore.dev> <307130.patch.13852fc9ad82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307130#discussion_r1581748853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307130#discussion_r1581748864
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +      file="$1"
 > +      tmp="$(mktemp)"
-> +      esbuild $file --minify --target=${lib.escapeShellArg minify.script.target} --outfile=$tmp
+> +      lightningcss $file --minify --browserslist --output-file=$tmp
 > +      [[ "$(stat -c %s $tmp)" -lt "$(stat -c %s $file)" ]] && mv $tmp $file
 > +    }
 > +
-> +    find ./public -type f -iname "*.js" | while read -r file; do
-> +      script_minify $file &
+> +    find ./public -type f -iname "*.css" | while read -r file; do
+> +      style_minify $file &
 
 ```suggestion
-      script_minify $file
+      style_minify $file
 ```

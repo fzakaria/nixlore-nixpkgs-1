@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.17.11.3835 -> 6.0.2.4680
-Date: Sat, 27 Apr 2024 01:57:58 +0000
-Message-ID: <305257.merged.1714183078@nixpkgs.nixlore.dev>
-In-Reply-To: <305257@nixpkgs.nixlore.dev>
-References: <305257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmtoy: 0.0.0-unstable-2023-05-21 -> 0-unstable-2024-04-18
+Date: Sat, 27 Apr 2024 02:05:43 +0000
+Message-ID: <305258.merged.1714183543@nixpkgs.nixlore.dev>
+In-Reply-To: <305258@nixpkgs.nixlore.dev>
+References: <305258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305258
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90f39f623a1a2be35d9a4944209aae21fbdd8add.
+Merged into master as 0917ba8de6ad8753d935c70ff8a3229ef174bb5c.

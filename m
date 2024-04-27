@@ -1,49 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] microsoft-edge: 124.0.2478.51 -> 124.0.2478.67
-Date: Sat, 27 Apr 2024 20:10:13 +0000
-Message-ID: <307295.patch.33f11aa33cfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] eigenmath: unstable-2024-04-19 -> unstable-2024-04-26
+Date: Sat, 27 Apr 2024 20:10:14 +0000
+Message-ID: <307295.patch.612bfef93d1f@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/33f11aa33cfa646218dcc63750ffe10089278620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/612bfef93d1f91601d97355d2cb7092b7d45f87c
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index fbffb1a9e61b..f07e5e938856 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "124.0.2478.51";
-+    version = "124.0.2478.67";
-     revision = "1";
--    hash = "sha256-qQTRPkQBLRZhOqBT8U0PGcmmR2zNRxJiFl3N2UPwoSo=";
-+    hash = "sha256-EywgM3G0Yph3dofullSVZpXSvT2MHc4uPyGAoaXCgN8=";
+diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
+index 743770758251..029138a852fa 100644
+--- a/pkgs/applications/science/math/eigenmath/default.nix
++++ b/pkgs/applications/science/math/eigenmath/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eigenmath";
+-  version = "unstable-2024-04-19";
++  version = "unstable-2024-04-26";
+ 
+   src = fetchFromGitHub {
+     owner = "georgeweigt";
+     repo = pname;
+-    rev = "5d5a538e7c378e9e2d9fabdf88fa2c6dd6d13e2c";
+-    hash = "sha256-vPj3YKNJAZgdhw/VVrJIo2P7IyHrt7hVpnUQCUCZmR8=";
++    rev = "14a55ff60d078b752033b4ae29d332b04b6e8912";
++    hash = "sha256-p7wcLmssTqs3LCkZWB9rhCXEc4IVgZJNBvRhS51oH5E=";
    };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "125.0.2518.0";
-+    version = "125.0.2535.6";
-     revision = "1";
--    hash = "sha256-q4TVpO0SxSSLMv/NtmJIOzClT2WqUss2qfE5vgj4O7E=";
-+    hash = "sha256-iD/e7AuPG0uNZY20wFQRbvAaKmaUw2RKeRJADU1MFRI=";
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "124.0.2478.51";
-+    version = "124.0.2478.67";
-     revision = "1";
--    hash = "sha256-dAiTS+KvKVwL6tNp4YsQfH4wdNIJoBJngcLBXgHArjE=";
-+    hash = "sha256-PRL2aiebCoK0eGJWlvI+Gsk14FltV+GaQdojLuDFimU=";
-   };
- }
+ 
+   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''

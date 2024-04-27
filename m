@@ -1,69 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python312Packages.aiocsv: format with nixfmt
-Date: Sat, 27 Apr 2024 20:11:03 +0000
-Message-ID: <307295.patch.1293a50445cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Revert "python312Packages.msgraph-sdk: 1.2.0 -> 1.3.0"
+Date: Sat, 27 Apr 2024 20:11:04 +0000
+Message-ID: <307295.patch.a22a12c2581a@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/1293a50445cc6bc17668b62ea9e1eb3154d90684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/a22a12c2581a0d5246489f7b3a6dd40c0fa62267
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiocsv/default.nix         | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocsv/default.nix b/pkgs/development/python-modules/aiocsv/default.nix
-index 86455fe36d76..f4697daee6c8 100644
---- a/pkgs/development/python-modules/aiocsv/default.nix
-+++ b/pkgs/development/python-modules/aiocsv/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, aiofiles
--, buildPythonPackage
--, cython
--, fetchFromGitHub
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, typing-extensions
-+{
-+  lib,
-+  aiofiles,
-+  buildPythonPackage,
-+  cython,
-+  fetchFromGitHub,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  typing-extensions,
- }:
+diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
+index 93b3b99acc32..7dc4e3fd062f 100644
+--- a/pkgs/development/python-modules/msgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-     setuptools
-   ];
+   pname = "msgraph-sdk";
+-  version = "1.3.0";
++  version = "1.2.0";
+   pyproject = true;
  
--  dependencies = [
--    typing-extensions
--  ];
-+  dependencies = [ typing-extensions ];
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "microsoftgraph";
+     repo = "msgraph-sdk-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RdjACxEB4w1Sbdf8lPHd12XcEMXBqaa84mF9XvavyHo=";
++    hash = "sha256-UaGdusPGWlF7gTzpCq9WrF/evdDSK5srrkH8/Vz9O8M=";
+   };
  
-   nativeCheckInputs = [
-     aiofiles
-@@ -43,9 +42,7 @@ buildPythonPackage rec {
-     export CYTHONIZE=1
-   '';
- 
--  pythonImportsCheck = [
--    "aiocsv"
--  ];
-+  pythonImportsCheck = [ "aiocsv" ];
- 
-   disabledTestPaths = [
-     # Import issue
+   build-system = [ setuptools ];

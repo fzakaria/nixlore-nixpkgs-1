@@ -1,65 +1,53 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] colorstorm: move zig pin to top-level
-Date: Sat, 27 Apr 2024 17:22:47 +0000
-Message-ID: <307268.patch.79ab4574b515@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] mepo: move zig pin to top-level
+Date: Sat, 27 Apr 2024 17:22:48 +0000
+Message-ID: <307268.patch.64a6f376e32f@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/79ab4574b515f3fae2387237802dafd0bd9f814b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/64a6f376e32f19d803137c4f3ae24431fa137923
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/colorstorm/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/mepo/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix         | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/colorstorm/default.nix b/pkgs/applications/misc/colorstorm/default.nix
-index ddb429dae33f..d3892204afcd 100644
---- a/pkgs/applications/misc/colorstorm/default.nix
-+++ b/pkgs/applications/misc/colorstorm/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, zig_0_9
+diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+index 23a57c343b4f..835dbc3d6bd3 100644
+--- a/pkgs/applications/misc/mepo/default.nix
++++ b/pkgs/applications/misc/mepo/default.nix
+@@ -17,7 +17,7 @@
+ , util-linux
+ , xwininfo
+ , zenity
+-, zig_0_11
 +, zig
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = [
--    zig_0_9.hook
+     pkg-config
+-    zig_0_11.hook
 +    zig.hook
+     makeWrapper
    ];
  
-   meta = {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/benbusby/colorstorm";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ];
--    inherit (zig_0_9.meta) platforms;
-+    inherit (zig.meta) platforms;
-     mainProgram = "colorstorm";
-   };
- })
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 185d4f4dde27..0acb9fc12671 100644
+index 0acb9fc12671..5b5cc1aad75f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -520,7 +520,9 @@ with pkgs;
+@@ -32756,6 +32756,7 @@ with pkgs;
  
-   colorpicker = callPackage ../tools/misc/colorpicker { };
+   mepo = callPackage ../applications/misc/mepo {
+     inherit (gnome) zenity;
++    zig = zig_0_11;
+   };
  
--  colorstorm = callPackage ../applications/misc/colorstorm { };
-+  colorstorm = callPackage ../applications/misc/colorstorm {
-+    zig = zig_0_9;
-+  };
- 
-   comedilib = callPackage ../development/libraries/comedilib {  };
- 
+   meshcentral = callPackage ../tools/admin/meshcentral { };

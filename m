@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.uproot: 5.3.2 -> 5.3.6, python311Packages.coffea: 2024.4.1 -> 2024.5.0
-Date: Sat, 27 Apr 2024 22:22:37 +0000
-Message-ID: <307316.c2081216588@nixpkgs.nixlore.dev>
-In-Reply-To: <307316@nixpkgs.nixlore.dev>
-References: <307316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
+Date: Sat, 27 Apr 2024 22:23:28 +0000
+Message-ID: <307329.closed.1714256608@nixpkgs.nixlore.dev>
+In-Reply-To: <307329@nixpkgs.nixlore.dev>
+References: <307329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307316#issuecomment-2081216588
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307329
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307316` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-
-  8 packages built:
-
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
+Closed without merging.

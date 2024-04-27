@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig.hook: support zig 0.12; ncdu: 2.3 -> 2.4, bump zig to 0.12
-Date: Sat, 27 Apr 2024 16:28:00 +0000
-Message-ID: <307243.r2026674611@nixpkgs.nixlore.dev>
-In-Reply-To: <307243@nixpkgs.nixlore.dev>
-References: <307243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.0.2 -> 2.1.0
+Date: Sat, 27 Apr 2024 16:29:21 +0000
+Message-ID: <307223.c2081027305@nixpkgs.nixlore.dev>
+In-Reply-To: <307223@nixpkgs.nixlore.dev>
+References: <307223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307243#pullrequestreview-2026674611
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307223#issuecomment-2081027305
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Not yet. :) I’m honestly not even using nixd yet, but plan to give it a run soon. I am following your releases though and figured I’d bump the version.

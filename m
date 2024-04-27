@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
-Date: Fri, 26 Apr 2024 11:00:11 +0000
-Message-ID: <302427.c2079164235@nixpkgs.nixlore.dev>
-In-Reply-To: <302427@nixpkgs.nixlore.dev>
-References: <302427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.reuse: refactor
+Date: Sat, 27 Apr 2024 00:18:55 +0000
+Message-ID: <302524.merged.1714177135@nixpkgs.nixlore.dev>
+In-Reply-To: <302524@nixpkgs.nixlore.dev>
+References: <302524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2079164235
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302524
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, keep in mind `Unix` is not `Linux` + `Darwin` and `all` is not `x86_64` + `aarch64`
+Merged into master as cf52d5e8620883184959e7983f95e985ab9f201d.

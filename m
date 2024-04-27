@@ -1,31 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefoxpwa: add fhs wrapper to run downloaded binaries
-Date: Sat, 27 Apr 2024 02:11:16 +0000
-Message-ID: <304039.rc1581712252@nixpkgs.nixlore.dev>
-In-Reply-To: <304039.patch.aca15021d66f@nixpkgs.nixlore.dev>
-References: <304039@nixpkgs.nixlore.dev> <304039.patch.aca15021d66f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cachelib: 0.12.0 -> 0.13.0
+Date: Sat, 27 Apr 2024 03:09:52 +0000
+Message-ID: <303946.c2080338394@nixpkgs.nixlore.dev>
+In-Reply-To: <303946@nixpkgs.nixlore.dev>
+References: <303946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304039#discussion_r1581712252
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303946#issuecomment-2080338394
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-> @@ -16,84 +16,111 @@
-> [...]
-> +    runScript = "${unwrapped}/bin/.firefoxpwa-wrapped";
-> +    targetPkgs = pkgs: [
-> +      pkgs.dbus-glib
-> +      pkgs.gtk3
-> +      pkgs.alsaLib
-> +      pkgs.xorg.libXtst
-> +      pkgs.xorg.libX11
-> +    ];
-
-Perhaps use firefox-unwrapped's buildInputs?
-
-```suggestion
-    targetPkgs = _: firefox-unwrapped.buildInputs;
-```
+#305242

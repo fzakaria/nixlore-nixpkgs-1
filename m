@@ -1,28 +1,39 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Sat, 27 Apr 2024 15:44:57 +0000
-Message-ID: <296769.c2080938552@nixpkgs.nixlore.dev>
-In-Reply-To: <296769@nixpkgs.nixlore.dev>
-References: <296769@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 15:53:04 +0000
+Message-ID: <296769.rc1581850540@nixpkgs.nixlore.dev>
+In-Reply-To: <296769.patch.5e36866e386c@nixpkgs.nixlore.dev>
+References: <296769@nixpkgs.nixlore.dev> <296769.patch.5e36866e386c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2080938552
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#discussion_r1581850540
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But what happens if I try to instantiate this package within a package set that doesn't have a `postgresql_14` attribute?
+> diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+> @@ -1,46 +1,41 @@
+> [...]
+> -, lib
+> -, stdenv
+> -, fetchurl
+> -, nixos
+> -, testers
+> -, hello
+> -}:
+> +{ mkPackageWithDeps, layers }: mkPackageWithDeps ({ stdenv, fetchurl, testers, lib, callPackage, nixos }: [
 
-I would prefer something like either
+Consider adding `layers` as well as a function `overrideLayers` to the call here, such that they don't come from the normal fixpoint. Otherwise it's not possible to override that `layers`, which someone will inevitably need.
 
- - a separate `package.nix` and `deps.nix`
- -  a `package.nix` with
-    ```nix
-    {
-       function = ...;
-       dep-defaults = ...;
-    }
-    ```
-
-for a bit more of a by-construction guarantee the package function stands alone without the defaults.
+It also makes the separation of concerns a bit nicer:
+```nix
+# 1 parameter to declare that we'll be doing it the layered way
+{ mkPackageWithDeps }: mkPackageWithDeps ({
+  # all the rest goes here
+  layers, ...
+}: [
+  # ...
+])
+```
+That changes the fixpoint "state" from just overlays to `{ overlays = <composition of functions>; layers = <attrset of functions brought into scope by mkPackageWithDeps>; }`, but that seems manageable and not something users have to be aware of, as long as it works correctly. It's still just a single fixpoint, so it seems feasible to get it right.

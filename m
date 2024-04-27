@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] oelint-adv: 5.3.0 -> 5.3.1
-Date: Sat, 27 Apr 2024 20:10:03 +0000
-Message-ID: <307295.patch.44fec1784ac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] taler-exchange: 0.10.1 -> 0.10.2
+Date: Sat, 27 Apr 2024 20:10:04 +0000
+Message-ID: <307295.patch.ab706e261f52@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/44fec1784ac9d1c3694342beecf93a91c5004a21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/ab706e261f5204317387bfafd47550fc6fb50eb4
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/taler-exchange/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 74a1f0c933b4..2656d2dd6f77 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
+index e077b3d7d10b..d5139dafaa6b 100644
+--- a/pkgs/by-name/ta/taler-exchange/package.nix
++++ b/pkgs/by-name/ta/taler-exchange/package.nix
+@@ -21,7 +21,7 @@
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "oelint-adv";
--  version = "5.3.0";
-+  version = "5.3.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_adv";
--    hash = "sha256-EAYHxp7pXXYNYRGsQ3XckRxDM1pFHgiZr+gj8fJLqa0=";
-+    hash = "sha256-8fftHQpv2GZhi3ZDXYUG7uAiWuuX79dntGAbKIvv4Kc=";
+ let
+-  version = "0.10.1";
++  version = "0.10.2";
+ in
+ stdenv.mkDerivation {
+   pname = "taler-exchange";
+@@ -31,14 +31,7 @@ stdenv.mkDerivation {
+     url = "https://git.taler.net/exchange.git";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-SKnMep8bMQaJt4r3u0SrzwYSuFbzv4RnflbutSqwtPg=";
+-
+-    # When fetching submodules without the .git folder we get the following error:
+-    # "Server does not allow request for unadvertised object"
+-    leaveDotGit = true;
+-    postFetch = ''
+-      rm -rf $out/.git
+-    '';
++    hash = "sha256-dl8lZ7uKUr+KSUaT4xlkaX3W5UoW2Zfu/0iVXvLejnA=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [
+   nativeBuildInputs = [

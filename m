@@ -1,22 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add Intel VTune
-Date: Sat, 27 Apr 2024 07:58:44 +0000
-Message-ID: <307132.rc1581754428@nixpkgs.nixlore.dev>
-In-Reply-To: <307132@nixpkgs.nixlore.dev>
-References: <307132@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 07:59:46 +0000
+Message-ID: <307132.rc1581754533@nixpkgs.nixlore.dev>
+In-Reply-To: <307132.patch.4a32ac7311f2@nixpkgs.nixlore.dev>
+References: <307132@nixpkgs.nixlore.dev> <307132.patch.4a32ac7311f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132#discussion_r1581754428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132#discussion_r1581754533
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -666,6 +667,7 @@ in
->        rstudio-server = 324;
->        localtimed = 325;
->        automatic-timezoned = 326;
-> +      vtune = 327;
+> diff --git a/nixos/modules/programs/vtune.nix b/nixos/modules/programs/vtune.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      (mkIf (cfg.package != null) { environment.systemPackages = [ cfg.package ]; })
+> +
+> +      (mkIf (cfg.modulePackage != null) {
+> +        boot.extraModulePackages = [ cfg.modulePackage ];
+> +
+> +        environment.systemPackages = [ cfg.modulePackage ];
+> +
+> +        users.groups.vtune.gid = config.ids.gids.vtune;
 
-Do we actually need fixed uids here? We only do this for services that acquire a lot of state and where chown on startup to fixup ids would be too slow.
+This group is used for accessing some devices in /dev?

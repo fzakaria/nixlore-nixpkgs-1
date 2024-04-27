@@ -1,27 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] missidentify: init at 1.0
-Date: Sat, 27 Apr 2024 08:48:36 +0000
-Message-ID: <289535.rc1581764935@nixpkgs.nixlore.dev>
-In-Reply-To: <289535.rc1581750315@nixpkgs.nixlore.dev>
-References: <289535@nixpkgs.nixlore.dev> <289535.rc1581750315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] s2n-tls: 1.3.56 -> 1.4.5
+Date: Sat, 27 Apr 2024 10:24:03 +0000
+Message-ID: <289328.c2080443862@nixpkgs.nixlore.dev>
+In-Reply-To: <289328@nixpkgs.nixlore.dev>
+References: <289328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#discussion_r1581764935
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289328#issuecomment-2080443862
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/missidentify/package.nix b/pkgs/by-name/mi/missidentify/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    })
-> +    # fix darwin build
-> +    ./fix-darwin-build.patch
-> +  ];
-> +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  configureFlags = lib.optionals (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) [ "--build=arm" ];
+I realise this is an old PR, but unless there's a really good reason for it, I think we should avoid a 1.3 -> 1.4 upgrade in the stable branch.
 
-It should
+If you really need https://github.com/aws/s2n-tls/pull/4352 in 23.11, my first suggestion would be to try backporting that patch.

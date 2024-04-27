@@ -1,39 +1,19 @@
-From: "Elliot" <hack00mind@gmail.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.0200 -> 9.1.0377
-Date: Sat, 27 Apr 2024 11:30:59 +0000
-Message-ID: <307189.patch.afb7fd40b799@nixpkgs.nixlore.dev>
-In-Reply-To: <307189@nixpkgs.nixlore.dev>
-References: <307189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
+Date: Sat, 27 Apr 2024 11:32:04 +0000
+Message-ID: <307184.c2080460132@nixpkgs.nixlore.dev>
+In-Reply-To: <307184@nixpkgs.nixlore.dev>
+References: <307184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307189/commits/afb7fd40b799abfcbdc1f37d4145ab68a380a808
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#issuecomment-2080460132
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the reference to the closed PR, I had missed that and the additional context. I would like to see this fix landed so I'll leave this open for comments; I take it that this won't fix things for older LLVMs. Advice welcomed.
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 74afc2182dd5..8b38e1c6e6e4 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0200";
-+  version = "9.1.0377";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-MAMd+k4GpFUwEZzQTWtzSpYY6AEez+FMiqexozYK3Y4=";
-+    hash = "sha256-cfN/QbnpWIQmLtpXWPc1JnaaX+J10ietObN/B9lE1F0=";
-   };
- 
-   enableParallelBuilding = true;
+I'd be interested if the community might also accept this since it fixes things more recent toolchains at least, even if it doesn't fix all of them (which could be fixed at a later date).
+
+I've pulled across the test you wrote for #305876.

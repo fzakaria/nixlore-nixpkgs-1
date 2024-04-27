@@ -1,56 +1,55 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] syslog-ng: move to finalAttrs explicitly use lib where needed
-Date: Sat, 27 Apr 2024 11:19:26 +0000
-Message-ID: <307188.patch.32016912f45a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] sndio: move to finalAttrs explicitly use lib where needed
+Date: Sat, 27 Apr 2024 11:19:27 +0000
+Message-ID: <307188.patch.987fc18a1298@nixpkgs.nixlore.dev>
 In-Reply-To: <307188@nixpkgs.nixlore.dev>
 References: <307188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/32016912f45a53cdb05a53245bc6d6e91d7f595b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/987fc18a1298819085d54612db4f0fc32e170685
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syslogng/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/misc/sndio/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sy/syslogng/package.nix b/pkgs/by-name/sy/syslogng/package.nix
-index 8b261dcb060f..c8f45f834a67 100644
---- a/pkgs/by-name/sy/syslogng/package.nix
-+++ b/pkgs/by-name/sy/syslogng/package.nix
-@@ -59,14 +59,14 @@ let
-   ];
-   py = python3.withPackages python-deps;
- in
+diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
+index a65c0cd7b0f5..2da49d1f45bc 100644
+--- a/pkgs/misc/sndio/default.nix
++++ b/pkgs/misc/sndio/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, alsa-lib, fixDarwinDylibNames }:
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "syslog-ng";
-   version = "4.7.1";
+   pname = "sndio";
+   version = "1.9.0";
  
-   src = fetchFromGitHub {
-     owner = "syslog-ng";
-     repo = "syslog-ng";
--    rev = "syslog-ng-${version}";
-+    rev = "syslog-ng-${finalAttrs.version}";
-     hash = "sha256-runFMUxQv7B023I38QfGqn89ZbzA5vMXHOOkYwMxArI=";
-     fetchSubmodules = true;
+   src = fetchurl {
+-    url = "https://www.sndio.org/sndio-${version}.tar.gz";
+-    sha256 = "sha256-8wgm/JwH42nTkk1fzt9qClPA30rh9atQ/pzygFQPaZo=";
++    url = "https://www.sndio.org/sndio-${finalAttrs.version}.tar.gz";
++    hash = "sha256-8wgm/JwH42nTkk1fzt9qClPA30rh9atQ/pzygFQPaZo=";
    };
-@@ -117,11 +117,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+@@ -19,11 +19,11 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://www.syslog-ng.com";
-     description = "Next-generation syslogd with advanced networking and filtering capabilities";
--    license = with licenses; [ gpl2Plus lgpl21Plus ];
--    maintainers = with maintainers; [ vifino ];
--    platforms = platforms.linux;
-+    license = with lib.licenses; [ gpl2Plus lgpl21Plus ];
-+    maintainers = with lib.maintainers; [ vifino ];
-+    platforms = lib.platforms.linux;
+     homepage = "https://www.sndio.org";
+     description = "Small audio and MIDI framework part of the OpenBSD project";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ Madouura ];
+-    platforms = platforms.all;
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ Madouura ];
++    platforms = lib.platforms.all;
    };
 -}
 +})

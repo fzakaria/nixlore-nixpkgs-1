@@ -1,42 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] broot: 1.36.1 -> 1.37.0
-Date: Sat, 27 Apr 2024 20:10:07 +0000
-Message-ID: <307295.patch.b6eb5da011f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] chatterino2: 2.5.0 -> 2.5.1
+Date: Sat, 27 Apr 2024 20:10:08 +0000
+Message-ID: <307295.patch.34815a774df5@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/b6eb5da011f75b7ec9865ed7b486babb1683a2a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/34815a774df57eee5f6d7de0682e29349b8ad2eb
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/chatterino2/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 4a2470e86ffa..b136dcb6ad93 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -18,16 +18,16 @@
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index 0f27e7a77022..5b1f1f574008 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -2,12 +2,12 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.36.1";
-+  version = "1.37.0";
- 
+ stdenv.mkDerivation rec {
+   pname = "chatterino2";
+-  version = "2.5.0";
++  version = "2.5.1";
    src = fetchFromGitHub {
-     owner = "Canop";
+     owner = "Chatterino";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-mwccjsrveqoepBaCeQaija3DsXcuMtCK5PyoghtAJ9w=";
-+    hash = "sha256-IJSXP4B07/0ZHzuAmPBXn/n0O7LOYNTB812sKz+mGuc=";
+-    sha256 = "sha256-uR2X0NNSLyOx5n3mZcp6+wW/7L7rHHH2MlOF+c0Uzm0=";
++    sha256 = "sha256-c3Vhzes54xLjKV0Of7D1eFpQvIWJwcUBXvLT2p6VwBE=";
+     fetchSubmodules = true;
    };
- 
--  cargoHash = "sha256-GykLzXKFtebFuOWLtZ2Qj5OrZXiSrfEJ98cog5PwCfQ=";
-+  cargoHash = "sha256-jsy7FtTX/iG3TPdbYemG+6jbguQN4LoYMgscMffik7g=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   nativeBuildInputs = [ cmake pkg-config qt6.wrapQtAppsHook ];

@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "w1kee" <w1kee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: 2.10.2 -> 2.10.3
-Date: Sat, 27 Apr 2024 14:37:30 +0000
-Message-ID: <307207.merged.1714228650@nixpkgs.nixlore.dev>
-In-Reply-To: <307207@nixpkgs.nixlore.dev>
-References: <307207@nixpkgs.nixlore.dev>
+Subject: Package request: griddycode
+Date: Sat, 27 Apr 2024 14:37:46 +0000
+Message-ID: <307232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307207
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307232
+X-GitHub-Login: w1kee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfe9aa83191446b542871363c6665397e4330fc2.
+**Project description**
+
+A code editor made with Godot.
+
+**Metadata**
+
+* homepage URL: https://github.com/face-hh/griddycode
+* source URL: https://github.com/face-hh/griddycode
+* license: apache-2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307232

@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
-Date: Sat, 27 Apr 2024 08:04:18 +0000
-Message-ID: <303285.c2080409139@nixpkgs.nixlore.dev>
-In-Reply-To: <303285@nixpkgs.nixlore.dev>
-References: <303285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goread: init at 1.6.4
+Date: Sat, 27 Apr 2024 14:45:30 +0000
+Message-ID: <303237.rc1581841514@nixpkgs.nixlore.dev>
+In-Reply-To: <303237.patch.f2df620aaf23@nixpkgs.nixlore.dev>
+References: <303237@nixpkgs.nixlore.dev> <303237.patch.f2df620aaf23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2080409139
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303237#discussion_r1581841514
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is he supposed to be an RM if he was just banned?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10191,6 +10191,12 @@
+> [...]
+>      name = "Mia Kanashi";
+>    };
+> +  kanielrkirby = {
+> +    email = "kanielrkirby@runbox.com";
+> +    github = "kanielrkirby";
+> +    githubId = 77940607;
+> +    name = "Kaniel Kirby";
+> +  };
 
-Indeed, he is no longer a release manager for this cycle, as he has lost access to the NixOS organization due to the ban.
-
-@Mic92 is now a release manager for NixOS 24.05.
+please split this into a separate commit titled `maintainers: add kanielrkirby`

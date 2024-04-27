@@ -1,17 +1,17 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaynotificationcenter: add gvfs, libnotify to `buildInputs`
-Date: Sat, 27 Apr 2024 20:03:07 +0000
-Message-ID: <307040.r2026736551@nixpkgs.nixlore.dev>
-In-Reply-To: <307040@nixpkgs.nixlore.dev>
-References: <307040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] changedetection-io: 0.45.9 -> 0.45.21
+Date: Sat, 27 Apr 2024 20:11:21 +0000
+Message-ID: <307053.r2026737454@nixpkgs.nixlore.dev>
+In-Reply-To: <307053@nixpkgs.nixlore.dev>
+References: <307053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307040#pullrequestreview-2026736551
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307053#pullrequestreview-2026737454
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

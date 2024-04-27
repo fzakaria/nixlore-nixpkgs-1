@@ -1,37 +1,22 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] v2ray-domain-list-community: 20240410101316 -> 20240426060244
-Date: Sat, 27 Apr 2024 17:07:01 +0000
-Message-ID: <307265.patch.2a74763f5e53@nixpkgs.nixlore.dev>
-In-Reply-To: <307265@nixpkgs.nixlore.dev>
-References: <307265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.peaqevcore: 19.9.0 -> 19.9.2
+Date: Sat, 27 Apr 2024 17:07:45 +0000
+Message-ID: <307263.c2081098064@nixpkgs.nixlore.dev>
+In-Reply-To: <307263@nixpkgs.nixlore.dev>
+References: <307263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307265/commits/2a74763f5e53d8f62f7a5bf2d1ce4f4a3740c63b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307263#issuecomment-2081098064
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/v2ray-domain-list-community/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 307263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-index 098c95a73d8a..c8ca0bc93957 100644
---- a/pkgs/data/misc/v2ray-domain-list-community/default.nix
-+++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20240410101316";
-+    version = "20240426060244";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-llj1z9fIzELeIIhyW6dmAl8Z/0DtZq3tkMrfwSJkZbE=";
-+      hash = "sha256-DkZcqjYwXRNlRnfwbRZL6zlkYL9kig3cZ5H6LEzakeY=";
-     };
-     vendorHash = "sha256-azvMUi8eLNoNofRa2X4SKTTiMd6aOyO6H/rOiKjkpIY=";
-     meta = with lib; {
+  4 packages built:
+
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist
+- python312Packages.peaqevcore
+- python312Packages.peaqevcore.dist

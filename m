@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clapper: fix clappersink and remove unused wayland dependency
-Date: Sat, 27 Apr 2024 14:29:49 +0000
-Message-ID: <307224.c2080788372@nixpkgs.nixlore.dev>
-In-Reply-To: <307224@nixpkgs.nixlore.dev>
-References: <307224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-psutil: 5.9.5.20240316 -> 5.9.5.20240423
+Date: Sat, 27 Apr 2024 14:29:53 +0000
+Message-ID: <307091.merged.1714228193@nixpkgs.nixlore.dev>
+In-Reply-To: <307091@nixpkgs.nixlore.dev>
+References: <307091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307224#issuecomment-2080788372
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 also do you want to maintain this package?
+Merged into master as e11847ad981b045686f72ef6596eef5d4432ffd8.

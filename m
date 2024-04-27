@@ -1,143 +1,233 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/31] poop: migrate to by-name
-Date: Sat, 27 Apr 2024 17:23:08 +0000
-Message-ID: <307268.patch.d7f9bd53f549@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/31] river: migrate to by-name
+Date: Sat, 27 Apr 2024 17:23:09 +0000
+Message-ID: <307268.patch.a3241bb7c5cb@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/d7f9bd53f5493753b4284a5978bfb93438587d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/a3241bb7c5cb83523dab350e4a928025ab2b983b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/poop/package.nix | 48 ++++++++++++++++++++++++++++++++
- pkgs/tools/misc/poop/default.nix | 48 --------------------------------
- pkgs/top-level/all-packages.nix  |  2 +-
- 3 files changed, 49 insertions(+), 49 deletions(-)
- create mode 100644 pkgs/by-name/po/poop/package.nix
- delete mode 100644 pkgs/tools/misc/poop/default.nix
+ .../window-managers/river/default.nix         | 93 -------------------
+ pkgs/by-name/ri/river/package.nix             | 93 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 94 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/river/default.nix
+ create mode 100644 pkgs/by-name/ri/river/package.nix
 
-diff --git a/pkgs/by-name/po/poop/package.nix b/pkgs/by-name/po/poop/package.nix
-new file mode 100644
-index 000000000000..9ebd98f0fac3
---- /dev/null
-+++ b/pkgs/by-name/po/poop/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, zig
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "poop";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "andrewrk";
-+    repo = "poop";
-+    rev = version;
-+    hash = "sha256-ekZpulQ1NpEOCG9KU2I4O0NL8mD+CC7bKF0tZbl7vHo=";
-+  };
-+
-+  # fix compilation with zig 0.11
-+  patches = [
-+    # https://github.com/andrewrk/poop/pull/41
-+    (fetchpatch {
-+      name = "update-to-zig-0-11-0.patch";
-+      url = "https://github.com/andrewrk/poop/commit/15c794d9dea91570485104cda26346f2ae5c9365.patch";
-+      hash = "sha256-iv3IuYIDPzs98wiTXcO0igngaRRdQnASvzA4bYET54c=";
-+    })
-+    # https://github.com/andrewrk/poop/pull/36
-+    (fetchpatch {
-+      name = "update-zig-to-latest-0-11-0-dev-3883-7166407d8.patch";
-+      url = "https://github.com/andrewrk/poop/commit/b1ca37c0cf637e9bbbf24cd243bafaedf02fa8c7.patch";
-+      hash = "sha256-/j2zqi0Q2Pl7ZL+4GflwD/MnqcKScT/1SdYJAQ3o4bU=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    zig.hook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Compare the performance of multiple commands with a colorful terminal user interface";
-+    homepage = "https://github.com/andrewrk/poop";
-+    changelog = "https://github.com/andrewrk/poop/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    platforms = platforms.linux;
-+    mainProgram = "poop";
-+  };
-+}
-diff --git a/pkgs/tools/misc/poop/default.nix b/pkgs/tools/misc/poop/default.nix
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
 deleted file mode 100644
-index 9ebd98f0fac3..000000000000
---- a/pkgs/tools/misc/poop/default.nix
+index d8ae4955c9d0..000000000000
+--- a/pkgs/applications/window-managers/river/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,93 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromGitHub
--, fetchpatch
+-, fetchFromGitea
+-, libGL
+-, libX11
+-, libevdev
+-, libinput
+-, libxkbcommon
+-, pixman
+-, pkg-config
+-, scdoc
+-, udev
+-, wayland
+-, wayland-protocols
+-, wlroots
+-, xwayland
 -, zig
+-, withManpages ? true
+-, xwaylandSupport ? true
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "poop";
--  version = "0.4.0";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "river";
+-  version = "0.3.0";
 -
--  src = fetchFromGitHub {
--    owner = "andrewrk";
--    repo = "poop";
--    rev = version;
--    hash = "sha256-ekZpulQ1NpEOCG9KU2I4O0NL8mD+CC7bKF0tZbl7vHo=";
+-  outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+-
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "river";
+-    repo = "river";
+-    rev = "refs/tags/v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-6LZuWx0sC6bW0K7D0PR8hJlVW6i6NIzOOORdMu3Gk5U=";
 -  };
--
--  # fix compilation with zig 0.11
--  patches = [
--    # https://github.com/andrewrk/poop/pull/41
--    (fetchpatch {
--      name = "update-to-zig-0-11-0.patch";
--      url = "https://github.com/andrewrk/poop/commit/15c794d9dea91570485104cda26346f2ae5c9365.patch";
--      hash = "sha256-iv3IuYIDPzs98wiTXcO0igngaRRdQnASvzA4bYET54c=";
--    })
--    # https://github.com/andrewrk/poop/pull/36
--    (fetchpatch {
--      name = "update-zig-to-latest-0-11-0-dev-3883-7166407d8.patch";
--      url = "https://github.com/andrewrk/poop/commit/b1ca37c0cf637e9bbbf24cd243bafaedf02fa8c7.patch";
--      hash = "sha256-/j2zqi0Q2Pl7ZL+4GflwD/MnqcKScT/1SdYJAQ3o4bU=";
--    })
--  ];
 -
 -  nativeBuildInputs = [
+-    pkg-config
+-    wayland
+-    xwayland
 -    zig.hook
--  ];
+-  ]
+-  ++ lib.optional withManpages scdoc;
 -
--  meta = with lib; {
--    description = "Compare the performance of multiple commands with a colorful terminal user interface";
--    homepage = "https://github.com/andrewrk/poop";
--    changelog = "https://github.com/andrewrk/poop/releases/tag/${src.rev}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
--    platforms = platforms.linux;
--    mainProgram = "poop";
+-  buildInputs = [
+-    libGL
+-    libevdev
+-    libinput
+-    libxkbcommon
+-    pixman
+-    udev
+-    wayland-protocols
+-    wlroots
+-  ] ++ lib.optional xwaylandSupport libX11;
+-
+-  dontConfigure = true;
+-
+-  zigBuildFlags = lib.optional withManpages "-Dman-pages"
+-                  ++ lib.optional xwaylandSupport "-Dxwayland";
+-
+-  postInstall = ''
+-    install contrib/river.desktop -Dt $out/share/wayland-sessions
+-  '';
+-
+-  passthru.providedSessions = [ "river" ];
+-
+-  meta = {
+-    homepage = "https://codeberg.org/river/river";
+-    description = "A dynamic tiling wayland compositor";
+-    longDescription = ''
+-      River is a dynamic tiling Wayland compositor with flexible runtime
+-      configuration.
+-
+-      Its design goals are:
+-      - Simple and predictable behavior, river should be easy to use and have a
+-        low cognitive load.
+-      - Window management based on a stack of views and tags.
+-      - Dynamic layouts generated by external, user-written executables. A
+-        default rivertile layout generator is provided.
+-      - Scriptable configuration and control through a custom Wayland protocol
+-        and separate riverctl binary implementing it.
+-    '';
+-    changelog = "https://codeberg.org/river/river/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      adamcstephens
+-      moni
+-      rodrgz
+-    ];
+-    mainProgram = "river";
+-    platforms = lib.platforms.linux;
 -  };
--}
+-})
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+new file mode 100644
+index 000000000000..d8ae4955c9d0
+--- /dev/null
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -0,0 +1,93 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, libGL
++, libX11
++, libevdev
++, libinput
++, libxkbcommon
++, pixman
++, pkg-config
++, scdoc
++, udev
++, wayland
++, wayland-protocols
++, wlroots
++, xwayland
++, zig
++, withManpages ? true
++, xwaylandSupport ? true
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "river";
++  version = "0.3.0";
++
++  outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "river";
++    repo = "river";
++    rev = "refs/tags/v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-6LZuWx0sC6bW0K7D0PR8hJlVW6i6NIzOOORdMu3Gk5U=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    wayland
++    xwayland
++    zig.hook
++  ]
++  ++ lib.optional withManpages scdoc;
++
++  buildInputs = [
++    libGL
++    libevdev
++    libinput
++    libxkbcommon
++    pixman
++    udev
++    wayland-protocols
++    wlroots
++  ] ++ lib.optional xwaylandSupport libX11;
++
++  dontConfigure = true;
++
++  zigBuildFlags = lib.optional withManpages "-Dman-pages"
++                  ++ lib.optional xwaylandSupport "-Dxwayland";
++
++  postInstall = ''
++    install contrib/river.desktop -Dt $out/share/wayland-sessions
++  '';
++
++  passthru.providedSessions = [ "river" ];
++
++  meta = {
++    homepage = "https://codeberg.org/river/river";
++    description = "A dynamic tiling wayland compositor";
++    longDescription = ''
++      River is a dynamic tiling Wayland compositor with flexible runtime
++      configuration.
++
++      Its design goals are:
++      - Simple and predictable behavior, river should be easy to use and have a
++        low cognitive load.
++      - Window management based on a stack of views and tags.
++      - Dynamic layouts generated by external, user-written executables. A
++        default rivertile layout generator is provided.
++      - Scriptable configuration and control through a custom Wayland protocol
++        and separate riverctl binary implementing it.
++    '';
++    changelog = "https://codeberg.org/river/river/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      adamcstephens
++      moni
++      rodrgz
++    ];
++    mainProgram = "river";
++    platforms = lib.platforms.linux;
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 960567e4e492..32d10d73ad77 100644
+index 32d10d73ad77..4cb157a85f44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3104,7 +3104,7 @@ with pkgs;
+@@ -6171,7 +6171,7 @@ with pkgs;
  
-   pikchr = callPackage ../tools/graphics/pikchr { };
+   rex = callPackage ../tools/system/rex { };
  
--  poop = callPackage ../tools/misc/poop {
-+  poop = callPackage ../by-name/po/poop/package.nix {
+-  river = callPackage ../applications/window-managers/river {
++  river = callPackage ../by-name/ri/river/package.nix {
+     wlroots = wlroots_0_17;
      zig = zig_0_11;
    };
- 

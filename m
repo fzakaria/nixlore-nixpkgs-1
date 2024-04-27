@@ -1,45 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sebastian Johansson" <dusty@chcl.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] palemoon-bin: 33.0.2 -> 33.1.0
-Date: Sat, 27 Apr 2024 20:11:21 +0000
-Message-ID: <307295.patch.2000cd1189ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] Remove self from maintainer list
+Date: Sat, 27 Apr 2024 20:11:22 +0000
+Message-ID: <307295.patch.b5248898c4a0@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/2000cd1189aef561565d42d409e824462f277c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/b5248898c4a03247f67d560e45e0c9d98eebf505
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 0d268502b14f..9b3ea171b4f5 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.0.2";
-+  version = "33.1.0";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
-     in {
-       gtk3 = fetchzip {
-         urls = urlRegionVariants "gtk3";
--        hash = "sha256-Kahnwlj9PIWB24lvH6h9cZK459NW2Vo2g6ckuv0Ax48=";
-+        hash = "sha256-qjztSvNL7KNFG3sszgk5qH77do0HFQ8YTrgjFi2ZM00=";
-       };
-       gtk2 = fetchzip {
-         urls = urlRegionVariants "gtk2";
--        hash = "sha256-XOiLGmU8O96clUpnp/OkzXmWR1PJ2AdzbVFj6adbcvY=";
-+        hash = "sha256-q4zAmnCN9SHGb8PthjAx7d5FKq/oAQ8c0R+U1SWqjAA=";
-       };
-     };
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f401de4e995c..59a1b30923af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3546,12 +3546,6 @@
+     githubId = 1118859;
+     name = "Scott Worley";
+   };
+-  ChlorideCull = {
+-    email = "nixrelated@chcl.se";
+-    github = "ChlorideCull";
+-    githubId = 4977063;
+-    name = "Sebastian Johansson";
+-  };
+   choochootrain = {
+     email = "hurshal@imap.cc";
+     github = "choochootrain";

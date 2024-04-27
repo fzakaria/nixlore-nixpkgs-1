@@ -1,22 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "szaffarano" <szaffarano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.imagededup: fix pytest7 by ignoring warnings
-Date: Sat, 27 Apr 2024 20:07:04 +0000
-Message-ID: <307286.c2081168376@nixpkgs.nixlore.dev>
-In-Reply-To: <307286@nixpkgs.nixlore.dev>
-References: <307286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: fix wrapper variable expansion
+Date: Sat, 27 Apr 2024 20:08:49 +0000
+Message-ID: <307288.r2026737156@nixpkgs.nixlore.dev>
+In-Reply-To: <307288@nixpkgs.nixlore.dev>
+References: <307288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307286#issuecomment-2081168376
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307288#pullrequestreview-2026737156
+X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Hey! thanks a lot for the prompt reply and fix!
+Applying your patch now it works as expected. 🚀
 
-- python311Packages.imagededup
-- python311Packages.imagededup.dist
-- python312Packages.imagededup
-- python312Packages.imagededup.dist
+Reviewed-by: szaffarano <szaffarano@users.noreply.github.com>

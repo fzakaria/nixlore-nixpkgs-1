@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdatachannel: 0.20.2 -> 0.20.3
-Date: Sat, 27 Apr 2024 01:42:45 +0000
-Message-ID: <304801.merged.1714182165@nixpkgs.nixlore.dev>
-In-Reply-To: <304801@nixpkgs.nixlore.dev>
-References: <304801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker-full: 0.23.0 -> 0.24.0
+Date: Sat, 27 Apr 2024 01:44:46 +0000
+Message-ID: <304952.closed.1714182286@nixpkgs.nixlore.dev>
+In-Reply-To: <304952@nixpkgs.nixlore.dev>
+References: <304952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304952
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a33236b64b5c1d30bc5ece1c97eadfe7000106.
+Closed without merging.

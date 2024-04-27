@@ -1,127 +1,119 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/31] zon2nix: migrate to by-name
-Date: Sat, 27 Apr 2024 17:23:13 +0000
-Message-ID: <307268.patch.dae63f829154@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/31] ztags: migrate to by-name
+Date: Sat, 27 Apr 2024 17:23:14 +0000
+Message-ID: <307268.patch.d65acfa03d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/dae63f829154f48add758547a44d77794ba762a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/d65acfa03d7d06e2615e9db742722434cd91a094
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zo/zon2nix/package.nix | 40 +++++++++++++++++++++++++++++
- pkgs/tools/nix/zon2nix/default.nix  | 40 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 +-
- 3 files changed, 41 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/zo/zon2nix/package.nix
- delete mode 100644 pkgs/tools/nix/zon2nix/default.nix
+ pkgs/by-name/zt/ztags/package.nix             | 36 +++++++++++++++++++
+ pkgs/development/tools/misc/ztags/default.nix | 36 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 37 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/zt/ztags/package.nix
+ delete mode 100644 pkgs/development/tools/misc/ztags/default.nix
 
-diff --git a/pkgs/by-name/zo/zon2nix/package.nix b/pkgs/by-name/zo/zon2nix/package.nix
+diff --git a/pkgs/by-name/zt/ztags/package.nix b/pkgs/by-name/zt/ztags/package.nix
 new file mode 100644
-index 000000000000..e63533e0a9f5
+index 000000000000..d599da435efd
 --- /dev/null
-+++ b/pkgs/by-name/zo/zon2nix/package.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/zt/ztags/package.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, scdoc
 +, zig
-+, nix
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "zon2nix";
-+  version = "0.1.2";
++stdenv.mkDerivation {
++  pname = "ztags";
++  version = "unstable-2023-09-07";
 +
 +  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = "zon2nix";
-+    rev = "v${version}";
-+    hash = "sha256-pS0D+wdebtpNaGpDee9aBwEKTDvNU56VXer9uzULXcM=";
++    owner = "gpanders";
++    repo = "ztags";
++    rev = "6cdbd6dcdeda0d1ab9ad30261000e3d21b2407e6";
++    hash = "sha256-lff5L7MG8RJdJM/YebJKDkKfkG4oumC0HytiCUOUG5Q=";
 +  };
 +
 +  nativeBuildInputs = [
++    scdoc
 +    zig.hook
 +  ];
 +
-+  zigBuildFlags = [
-+    "-Dnix=${lib.getExe nix}"
-+  ];
-+
-+  zigCheckFlags = [
-+    "-Dnix=${lib.getExe nix}"
-+  ];
++  postInstall = ''
++    zig build docs --prefix $out
++  '';
 +
 +  meta = with lib; {
-+    description = "Convert the dependencies in `build.zig.zon` to a Nix expression";
-+    mainProgram = "zon2nix";
-+    homepage = "https://github.com/nix-community/zon2nix";
-+    changelog = "https://github.com/nix-community/zon2nix/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mpl20;
++    description = "Generate tags files for Zig projects";
++    homepage = "https://github.com/gpanders/ztags";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "ztags";
 +    inherit (zig.meta) platforms;
 +  };
 +}
-diff --git a/pkgs/tools/nix/zon2nix/default.nix b/pkgs/tools/nix/zon2nix/default.nix
+diff --git a/pkgs/development/tools/misc/ztags/default.nix b/pkgs/development/tools/misc/ztags/default.nix
 deleted file mode 100644
-index e63533e0a9f5..000000000000
---- a/pkgs/tools/nix/zon2nix/default.nix
+index d599da435efd..000000000000
+--- a/pkgs/development/tools/misc/ztags/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,36 +0,0 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
+-, scdoc
 -, zig
--, nix
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "zon2nix";
--  version = "0.1.2";
+-stdenv.mkDerivation {
+-  pname = "ztags";
+-  version = "unstable-2023-09-07";
 -
 -  src = fetchFromGitHub {
--    owner = "nix-community";
--    repo = "zon2nix";
--    rev = "v${version}";
--    hash = "sha256-pS0D+wdebtpNaGpDee9aBwEKTDvNU56VXer9uzULXcM=";
+-    owner = "gpanders";
+-    repo = "ztags";
+-    rev = "6cdbd6dcdeda0d1ab9ad30261000e3d21b2407e6";
+-    hash = "sha256-lff5L7MG8RJdJM/YebJKDkKfkG4oumC0HytiCUOUG5Q=";
 -  };
 -
 -  nativeBuildInputs = [
+-    scdoc
 -    zig.hook
 -  ];
 -
--  zigBuildFlags = [
--    "-Dnix=${lib.getExe nix}"
--  ];
--
--  zigCheckFlags = [
--    "-Dnix=${lib.getExe nix}"
--  ];
+-  postInstall = ''
+-    zig build docs --prefix $out
+-  '';
 -
 -  meta = with lib; {
--    description = "Convert the dependencies in `build.zig.zon` to a Nix expression";
--    mainProgram = "zon2nix";
--    homepage = "https://github.com/nix-community/zon2nix";
--    changelog = "https://github.com/nix-community/zon2nix/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.mpl20;
+-    description = "Generate tags files for Zig projects";
+-    homepage = "https://github.com/gpanders/ztags";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ figsoda ];
+-    mainProgram = "ztags";
 -    inherit (zig.meta) platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9fb11a597ea..4d09d40d631d 100644
+index 4d09d40d631d..9c2593cabf8f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19989,7 +19989,7 @@ with pkgs;
+@@ -19993,7 +19993,7 @@ with pkgs;
+     zig = zig_0_11;
+   };
  
-   tockloader = callPackage ../development/tools/misc/tockloader { };
- 
--  zon2nix = callPackage ../tools/nix/zon2nix {
-+  zon2nix = callPackage ../by-name/zo/zon2nix/package.nix {
+-  ztags = callPackage ../development/tools/misc/ztags {
++  ztags = callPackage ../by-name/zt/ztags/package.nix {
      zig = zig_0_11;
    };
  

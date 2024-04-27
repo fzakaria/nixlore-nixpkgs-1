@@ -1,30 +1,32 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Request to Added temp-throttle package
-Date: Sat, 27 Apr 2024 06:19:03 +0000
-Message-ID: <307074.rc1581741860@nixpkgs.nixlore.dev>
-In-Reply-To: <307074.rc1581734727@nixpkgs.nixlore.dev>
-References: <307074@nixpkgs.nixlore.dev> <307074.rc1581734727@nixpkgs.nixlore.dev>
+Subject: Package request: HDOS
+Date: Sat, 27 Apr 2024 06:23:31 +0000
+Message-ID: <307154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#discussion_r1581741860
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307154
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/temp-throttle.nix b/nixos/modules/hardware/temp-throttle.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    (if cfg.interval  != null then "INTERVAL="  + toString cfg.interval + "\n" else "") +
-> +    (if cfg.temp_file != null then "TEMP_FILE=" + cfg.interval          + "\n" else "") +
-> +    (if cfg.core      != null then "CORE="      + toString cfg.core     + "\n" else "") +
-> +    (if cfg.log_file  != null then "LOG_FILE="  + cfg.interval          + "\n" else "")
-> +  ;
-> +in
-> +{
-> +  options = with lib; with lib.types; {
+**Project description**
 
-> Is keeping with `lib.types` okay?
+HDOS is a propritery client for Old School Runescape that has better performance and graphics 
 
-No, better to avoid it.
-See rationale in https://nix.dev/guides/best-practices#with-scopes.
+**Metadata**
+
+* homepage URL: https://hdos.dev/
+* source URL: N/A
+* license: proprietary
+* platforms: linux, darwin, possibly BSDs via Java? 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307154

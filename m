@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Sat, 27 Apr 2024 07:48:44 +0000
-Message-ID: <290715.c2080404772@nixpkgs.nixlore.dev>
-In-Reply-To: <290715@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: support dns through systemd-resolved
+Date: Sat, 27 Apr 2024 22:45:17 +0000
+Message-ID: <290901.r2026757878@nixpkgs.nixlore.dev>
+In-Reply-To: <290901@nixpkgs.nixlore.dev>
+References: <290901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2080404772
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290901#pullrequestreview-2026757878
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I definitely feel like using a versioned function makes way more sense, given how often pnpm updates its lockfile format (writing a Rust program for it like fetchNpmDeps would prove to be quite cumbersome, I imagine) — plus, not all projects immediately update to the latest lockfile version anyway :) We can just remove old versions if all pnpm versions that use it go EOL so having too many (largely) duplicate functions shouldn't be *that* bad
+Approved.
+
+Reviewed-by: squalus <squalus@users.noreply.github.com>

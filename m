@@ -1,147 +1,177 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/31] rivercarro: migrate to by-name
-Date: Sat, 27 Apr 2024 17:23:10 +0000
-Message-ID: <307268.patch.899b5a864e71@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/31] waylock: migrate to by-name
+Date: Sat, 27 Apr 2024 17:23:11 +0000
+Message-ID: <307268.patch.e4deb700469e@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/899b5a864e71ad8c32c2feb4b5a9aa7855fb302f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/e4deb700469e5f1b8c4d9a85afe20dbf596d3996
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rivercarro/default.nix | 50 -------------------
- pkgs/by-name/ri/rivercarro/package.nix        | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 51 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/misc/rivercarro/default.nix
- create mode 100644 pkgs/by-name/ri/rivercarro/package.nix
+ pkgs/applications/misc/waylock/default.nix | 52 ----------------------
+ pkgs/applications/misc/waylock/update.nu   |  5 ---
+ pkgs/by-name/wa/waylock/package.nix        | 52 ++++++++++++++++++++++
+ pkgs/by-name/wa/waylock/update.nu          |  5 +++
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 5 files changed, 58 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/applications/misc/waylock/default.nix
+ delete mode 100755 pkgs/applications/misc/waylock/update.nu
+ create mode 100644 pkgs/by-name/wa/waylock/package.nix
+ create mode 100755 pkgs/by-name/wa/waylock/update.nu
 
-diff --git a/pkgs/applications/misc/rivercarro/default.nix b/pkgs/applications/misc/rivercarro/default.nix
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
 deleted file mode 100644
-index 93a31b5dd143..000000000000
---- a/pkgs/applications/misc/rivercarro/default.nix
+index 7ca34c07f8cd..000000000000
+--- a/pkgs/applications/misc/waylock/default.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,52 +0,0 @@
 -{ lib
 -, stdenv
--, fetchFromSourcehut
+-, fetchFromGitea
+-, libxkbcommon
+-, pam
 -, pkg-config
--, river
+-, scdoc
 -, wayland
 -, wayland-protocols
 -, zig
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "rivercarro";
--  version = "0.3.0";
+-  pname = "waylock";
+-  version = "1.0.0";
 -
--  src = fetchFromSourcehut {
--    owner = "~novakane";
--    repo = "rivercarro";
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "ifreund";
+-    repo = "waylock";
 -    rev = "v${finalAttrs.version}";
 -    fetchSubmodules = true;
--    hash = "sha256-lucwn9MmyVd4pynuG/ZAXnZ384wdS0gi7JN44vNQA1I=";
+-    hash = "sha256-Z5YNaR+jocJ4hS7NT8oAlrMnqNfD8KRzOyyqdVGDSl0=";
 -  };
 -
 -  nativeBuildInputs = [
 -    pkg-config
--    river
+-    scdoc
 -    wayland
--    wayland-protocols
 -    zig.hook
 -  ];
 -
--  meta = with lib; {
--    homepage = "https://git.sr.ht/~novakane/rivercarro";
--    description = "A layout generator for river Wayland compositor, fork of rivertile";
--    longDescription = ''
--      A slightly modified version of rivertile layout generator for river.
+-  buildInputs = [
+-    wayland-protocols
+-    libxkbcommon
+-    pam
+-  ];
 -
--      Compared to rivertile, rivercarro adds:
--      - Monocle layout, views will takes all the usable area on the screen.
--      - Gaps instead of padding around views or layout area.
--      - Modify gaps size at runtime.
--      - Smart gaps, if there is only one view, gaps will be disable.
--      - Limit the width of the usable area of the screen.
--    '';
--    changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ kraem ];
--    inherit (zig.meta) platforms;
--    mainProgram = "rivercarro";
+-  zigBuildFlags = [ "-Dman-pages" ];
+-
+-  passthru.updateScript = ./update.nu;
+-
+-  meta = {
+-    homepage = "https://codeberg.org/ifreund/waylock";
+-    changelog = "https://codeberg.org/ifreund/waylock/releases/tag/v${finalAttrs.version}";
+-    description = "A small screenlocker for Wayland compositors";
+-    license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ adamcstephens jordanisaacs ];
+-    mainProgram = "waylock";
+-    platforms = lib.platforms.linux;
 -  };
 -})
-diff --git a/pkgs/by-name/ri/rivercarro/package.nix b/pkgs/by-name/ri/rivercarro/package.nix
+diff --git a/pkgs/applications/misc/waylock/update.nu b/pkgs/applications/misc/waylock/update.nu
+deleted file mode 100755
+index 514a755db1a3..000000000000
+--- a/pkgs/applications/misc/waylock/update.nu
++++ /dev/null
+@@ -1,5 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i nu -p nushell common-updater-scripts
+-
+-let latest_tag = list-git-tags --url=https://codeberg.org/ifreund/waylock | lines | sort --natural | str replace v '' | last
+-update-source-version waylock $latest_tag
+diff --git a/pkgs/by-name/wa/waylock/package.nix b/pkgs/by-name/wa/waylock/package.nix
 new file mode 100644
-index 000000000000..93a31b5dd143
+index 000000000000..7ca34c07f8cd
 --- /dev/null
-+++ b/pkgs/by-name/ri/rivercarro/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/wa/waylock/package.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, stdenv
-+, fetchFromSourcehut
++, fetchFromGitea
++, libxkbcommon
++, pam
 +, pkg-config
-+, river
++, scdoc
 +, wayland
 +, wayland-protocols
 +, zig
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "rivercarro";
-+  version = "0.3.0";
++  pname = "waylock";
++  version = "1.0.0";
 +
-+  src = fetchFromSourcehut {
-+    owner = "~novakane";
-+    repo = "rivercarro";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "ifreund";
++    repo = "waylock";
 +    rev = "v${finalAttrs.version}";
 +    fetchSubmodules = true;
-+    hash = "sha256-lucwn9MmyVd4pynuG/ZAXnZ384wdS0gi7JN44vNQA1I=";
++    hash = "sha256-Z5YNaR+jocJ4hS7NT8oAlrMnqNfD8KRzOyyqdVGDSl0=";
 +  };
 +
 +  nativeBuildInputs = [
 +    pkg-config
-+    river
++    scdoc
 +    wayland
-+    wayland-protocols
 +    zig.hook
 +  ];
 +
-+  meta = with lib; {
-+    homepage = "https://git.sr.ht/~novakane/rivercarro";
-+    description = "A layout generator for river Wayland compositor, fork of rivertile";
-+    longDescription = ''
-+      A slightly modified version of rivertile layout generator for river.
++  buildInputs = [
++    wayland-protocols
++    libxkbcommon
++    pam
++  ];
 +
-+      Compared to rivertile, rivercarro adds:
-+      - Monocle layout, views will takes all the usable area on the screen.
-+      - Gaps instead of padding around views or layout area.
-+      - Modify gaps size at runtime.
-+      - Smart gaps, if there is only one view, gaps will be disable.
-+      - Limit the width of the usable area of the screen.
-+    '';
-+    changelog = "https://git.sr.ht/~novakane/rivercarro/refs/v${finalAttrs.version}";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ kraem ];
-+    inherit (zig.meta) platforms;
-+    mainProgram = "rivercarro";
++  zigBuildFlags = [ "-Dman-pages" ];
++
++  passthru.updateScript = ./update.nu;
++
++  meta = {
++    homepage = "https://codeberg.org/ifreund/waylock";
++    changelog = "https://codeberg.org/ifreund/waylock/releases/tag/v${finalAttrs.version}";
++    description = "A small screenlocker for Wayland compositors";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ adamcstephens jordanisaacs ];
++    mainProgram = "waylock";
++    platforms = lib.platforms.linux;
 +  };
 +})
+diff --git a/pkgs/by-name/wa/waylock/update.nu b/pkgs/by-name/wa/waylock/update.nu
+new file mode 100755
+index 000000000000..514a755db1a3
+--- /dev/null
++++ b/pkgs/by-name/wa/waylock/update.nu
+@@ -0,0 +1,5 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i nu -p nushell common-updater-scripts
++
++let latest_tag = list-git-tags --url=https://codeberg.org/ifreund/waylock | lines | sort --natural | str replace v '' | last
++update-source-version waylock $latest_tag
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4cb157a85f44..e4edfde1a894 100644
+index e4edfde1a894..ec346d67d5aa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6176,7 +6176,7 @@ with pkgs;
-     zig = zig_0_11;
-   };
+@@ -31810,7 +31810,7 @@ with pkgs;
  
--  rivercarro = callPackage ../applications/misc/rivercarro {
-+  rivercarro = callPackage ../by-name/ri/rivercarro/package.nix {
+   waycorner = callPackage ../applications/misc/waycorner { };
+ 
+-  waylock = callPackage ../applications/misc/waylock {
++  waylock = callPackage ../by-name/wa/waylock/package.nix {
      zig = zig_0_11;
    };
  

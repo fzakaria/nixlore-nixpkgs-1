@@ -1,35 +1,30 @@
 From: "Sebastian Johansson" <dusty@chcl.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Remove self from maintainer list
-Date: Sat, 27 Apr 2024 20:11:22 +0000
-Message-ID: <307295.patch.b5248898c4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] lprint: remove self from maintainer list
+Date: Sat, 27 Apr 2024 20:11:23 +0000
+Message-ID: <307295.patch.52f200d7a560@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/b5248898c4a03247f67d560e45e0c9d98eebf505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/52f200d7a560d5239676dc9afd7d9fe19eaddf15
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/lp/lprint/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f401de4e995c..59a1b30923af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3546,12 +3546,6 @@
-     githubId = 1118859;
-     name = "Scott Worley";
+diff --git a/pkgs/by-name/lp/lprint/package.nix b/pkgs/by-name/lp/lprint/package.nix
+index 26167ccb0d6c..deefd68a73b4 100644
+--- a/pkgs/by-name/lp/lprint/package.nix
++++ b/pkgs/by-name/lp/lprint/package.nix
+@@ -39,6 +39,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/michaelrsweet/lprint";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ChlorideCull ];
++    maintainers = with maintainers; [ ];
    };
--  ChlorideCull = {
--    email = "nixrelated@chcl.se";
--    github = "ChlorideCull";
--    githubId = 4977063;
--    name = "Sebastian Johansson";
--  };
-   choochootrain = {
-     email = "hurshal@imap.cc";
-     github = "choochootrain";
+ }

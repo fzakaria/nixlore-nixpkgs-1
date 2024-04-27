@@ -1,16 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.rsbml: fix build
-Date: Sat, 27 Apr 2024 20:38:55 +0000
-Message-ID: <305638.c2081176065@nixpkgs.nixlore.dev>
-In-Reply-To: <305638@nixpkgs.nixlore.dev>
-References: <305638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonCatchConflictsHook: prevent exponential worst-case
+Date: Sat, 27 Apr 2024 21:36:32 +0000
+Message-ID: <305619.r2026749350@nixpkgs.nixlore.dev>
+In-Reply-To: <305619@nixpkgs.nixlore.dev>
+References: <305619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305638#issuecomment-2081176065
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305619#pullrequestreview-2026749350
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, let's try again with static xml lib on darwin. Fingers crossed.
-@ofborg build rPackages.rsbml
+Approved.
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

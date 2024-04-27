@@ -1,43 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dirigera: 1.1.5 -> 1.1.6
-Date: Sat, 27 Apr 2024 18:00:17 +0000
-Message-ID: <307277.patch.b0920c5e93e1@nixpkgs.nixlore.dev>
-In-Reply-To: <307277@nixpkgs.nixlore.dev>
-References: <307277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove andrew-d as a maintainer
+Date: Sat, 27 Apr 2024 18:06:45 +0000
+Message-ID: <307278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307277/commits/b0920c5e93e164bc3086be909c110a6feacf143e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307278
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Leggin/dirigera/compare/refs/tags/v1.1.5...v1.1.6
+I am deeply saddened at the fact that I need to do this. I have no interest in re-litigating everything that has happened over the past weeks and months, but I want to make my position(s) extremely clear:
 
-Changelog: https://github.com/Leggin/dirigera/releases/tag/v1.1.6
+The thought of any of my work contributing to someone's death by drone makes me feel physically ill.
+
+Recent communications from senior members of the NixOS community have made it clear that leadership is unaware or uninterested in the basics of how to run and moderate a community in a way that is resilient to bad actors. The recent post by @edolstra is oblivious, and gives me no confidence that the Nix/NixOS community is a place that I want to remain involved in going forward. I am thus choosing to remove myself from such a community.
+
+I also hereby resign from the ACME team.
+
+See also: #307033
+
 ---
- pkgs/development/python-modules/dirigera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dirigera/default.nix b/pkgs/development/python-modules/dirigera/default.nix
-index 453c12e68445..36789741f83a 100644
---- a/pkgs/development/python-modules/dirigera/default.nix
-+++ b/pkgs/development/python-modules/dirigera/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dirigera";
--  version = "1.1.5";
-+  version = "1.1.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Leggin";
-     repo = "dirigera";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nR3L2Uwoxyr2TqzuaDoRqJlaVuunusOBV2B05cG6V8E=";
-+    hash = "sha256-OXq8eJyZQBsJEK81GxstfMHqDShlZyOWSXLwP9Zfpqw=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/307278
+base-commit: 6e9b53ea995a9f0be768ecb188166ad0f4d33fbf

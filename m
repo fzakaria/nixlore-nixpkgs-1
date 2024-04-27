@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] step-cli: 0.26.0 -> 0.26.1
-Date: Sat, 27 Apr 2024 21:12:42 +0000
-Message-ID: <307304.c2081183856@nixpkgs.nixlore.dev>
-In-Reply-To: <307304@nixpkgs.nixlore.dev>
-References: <307304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.markets: fix build
+Date: Sat, 27 Apr 2024 21:14:50 +0000
+Message-ID: <307180.r2026747175@nixpkgs.nixlore.dev>
+In-Reply-To: <307180@nixpkgs.nixlore.dev>
+References: <307180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307304#issuecomment-2081183856
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307180#pullrequestreview-2026747175
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Builds on x86_64-linux, and examples work. I also get a warning:
+`No 'gsl-config' config script found, limiting extensibility.`
 
-- step-cli
+Reviewed-by: Kupac <Kupac@users.noreply.github.com>

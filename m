@@ -1,67 +1,59 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] anydesk: cleanup, move to finalAttrs use lib explicitly only when needed
-Date: Sat, 27 Apr 2024 11:19:24 +0000
-Message-ID: <307188.patch.26aa9804868d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] whatsapp-for-linux: move to finalAttrs explicitly use lib where needed
+Date: Sat, 27 Apr 2024 11:19:25 +0000
+Message-ID: <307188.patch.cfb69b971ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <307188@nixpkgs.nixlore.dev>
 References: <307188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/26aa9804868d8ea6a31a00f1a29ae7e890cfec07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188/commits/cfb69b971ba2ea92a8f0a7f14bda4f3d09dd99a3
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/anydesk/default.nix      | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../whatsapp-for-linux/default.nix               | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index 5053de0ecb35..ef1c08ef2dcc 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+index 366dcbeffaea..efb0fc95f33c 100644
+--- a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
+@@ -25,15 +25,15 @@
+ , xorg
+ }:
  
- let
-   description = "Desktop sharing application, providing remote support and online meetings";
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation (finalAttrs: {
-   pname = "anydesk";
-   version = "6.3.2";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "whatsapp-for-linux";
+   version = "1.6.4";
  
-   src = fetchurl {
-     urls = [
--      "https://download.anydesk.com/linux/anydesk-${version}-amd64.tar.gz"
--      "https://download.anydesk.com/linux/generic-linux/anydesk-${version}-amd64.tar.gz"
-+      "https://download.anydesk.com/linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-+      "https://download.anydesk.com/linux/generic-linux/anydesk-${finalAttrs.version}-amd64.tar.gz"
-     ];
-     hash = "sha256-nSY4qHRsEvQk4M3JDHalAk3C6Y21WlfDQ2Gpp6/jjMs=";
+   src = fetchFromGitHub {
+     owner = "eneshecan";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-DU9tvIvDfOtBydR68yeRMFYdMjiBrOobCDXIZMmm7pQ=";
++    repo = "whatsapp-for-linux";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DU9tvIvDfOtBydR68yeRMFYdMjiBrOobCDXIZMmm7pQ=";
    };
-@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
-   postFixup = ''
-     patchelf \
-       --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--      --set-rpath "${lib.makeLibraryPath buildInputs}" \
-+      --set-rpath "${lib.makeLibraryPath finalAttrs.buildInputs}" \
-       $out/bin/anydesk
  
-     # pangox is not actually necessary (it was only added as a part of gtkglext)
-@@ -77,12 +77,12 @@ in stdenv.mkDerivation rec {
-     };
-   };
+   nativeBuildInputs = [
+@@ -68,12 +68,12 @@ stdenv.mkDerivation rec {
+     xorg.libXtst
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     inherit description;
-     homepage = "https://www.anydesk.com";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
+     homepage = "https://github.com/eneshecan/whatsapp-for-linux";
+     description = "Whatsapp desktop messaging app";
+     mainProgram = "whatsapp-for-linux";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ bartuka ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ bartuka ];
      platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ shyim cheriimoya ];
-+    maintainers = with lib.maintainers; [ shyim cheriimoya ];
    };
 -}
 +})

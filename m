@@ -1,24 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.taskw-ng: refactor
-Date: Sat, 27 Apr 2024 16:37:38 +0000
-Message-ID: <307249.c2081042617@nixpkgs.nixlore.dev>
-In-Reply-To: <307249@nixpkgs.nixlore.dev>
-References: <307249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.cdcs: 0.2.2 -> 0.2.3
+Date: Sat, 27 Apr 2024 16:38:04 +0000
+Message-ID: <307094.r2026676050@nixpkgs.nixlore.dev>
+In-Reply-To: <307094@nixpkgs.nixlore.dev>
+References: <307094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307249#issuecomment-2081042617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307094#pullrequestreview-2026676050
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+Change looks good to me.
 
-- python311Packages.taskw-ng
-- python311Packages.taskw-ng.dist
-- python312Packages.taskw-ng
-- python312Packages.taskw-ng.dist
-- syncall
-- syncall.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

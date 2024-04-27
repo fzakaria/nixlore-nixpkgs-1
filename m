@@ -1,31 +1,17 @@
-From: "aleksana" <me@aleksana.moe>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clapper: add aleksana to maintainers
-Date: Sat, 27 Apr 2024 14:25:07 +0000
-Message-ID: <307224.patch.e89f066f0194@nixpkgs.nixlore.dev>
-In-Reply-To: <307224@nixpkgs.nixlore.dev>
-References: <307224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeol: 0.9.14 -> 0.9.15
+Date: Sat, 27 Apr 2024 14:25:38 +0000
+Message-ID: <307128.r2026657546@nixpkgs.nixlore.dev>
+In-Reply-To: <307128@nixpkgs.nixlore.dev>
+References: <307128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307224/commits/e89f066f019405f2c9ba378480b79b8a8e1282cc
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307128#pullrequestreview-2026657546
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-index 2d63e21fda90..b638bc3afd7d 100644
---- a/pkgs/applications/video/clapper/default.nix
-+++ b/pkgs/applications/video/clapper/default.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/Rafostar/clapper";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ aleksana ];
-     platforms = platforms.linux;
-   };
- })
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

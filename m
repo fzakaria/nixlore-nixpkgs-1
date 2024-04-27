@@ -1,29 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperspeedcube: init at 1.0.6
-Date: Sat, 27 Apr 2024 15:47:26 +0000
-Message-ID: <307226.rc1581849875@nixpkgs.nixlore.dev>
-In-Reply-To: <307226.r2026668521@nixpkgs.nixlore.dev>
-References: <307226@nixpkgs.nixlore.dev> <307226.r2026668521@nixpkgs.nixlore.dev>
+Subject: Re: tor-browser segfaults when saving an image on wayland
+Date: Sat, 27 Apr 2024 15:47:51 +0000
+Message-ID: <307095.c2080944529@nixpkgs.nixlore.dev>
+In-Reply-To: <307095@nixpkgs.nixlore.dev>
+References: <307095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307226#discussion_r1581849875
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307095#issuecomment-2080944529
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hyperspeedcube/default.nix b/pkgs/games/hyperspeedcube/default.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +     "key-names-1.5.1" = "sha256-ZO3mlCoUHCaMnxD2vQno6GNx0+JmwZ8OiqpyveiVfvc=";
-> +    };
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
-> +    xorg.libxcb.dev
+Found a permanent workaround using `about:config`:
+Set `widget.use-xdg-desktop-portal.file-picker` to `1` (instead of default `2`).
 
-```suggestion
-    (lib.getDev libxcb)
-```
+But this only works for systems using `xdg-desktop-portal`.
+
+There is some documentation about these options in the Arch Wiki:
+https://wiki.archlinux.org/title/Firefox#XDG_Desktop_Portal_integration

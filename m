@@ -1,43 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.neo4j: 5.19.0 -> 5.20.0
-Date: Sat, 27 Apr 2024 10:45:33 +0000
-Message-ID: <307181.patch.32c79ab37d6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.neo4j: format with nixfmt
+Date: Sat, 27 Apr 2024 10:45:34 +0000
+Message-ID: <307181.patch.cbad46708703@nixpkgs.nixlore.dev>
 In-Reply-To: <307181@nixpkgs.nixlore.dev>
 References: <307181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307181/commits/32c79ab37d6cb5d08d8113ab49ce4d9ce5ef1665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307181/commits/cbad467087036c4853f4350485be78cf6d589142
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/neo4j/neo4j-python-driver/compare/refs/tags/5.19.0...5.20.0
-
-Changelog: https://github.com/neo4j/neo4j-python-driver/releases/tag/5.20.0
 ---
- pkgs/development/python-modules/neo4j/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/neo4j/default.nix          | 37 ++++++++-----------
+ 1 file changed, 15 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index cbe5d8f54fa6..6ba0f887edb6 100644
+index 6ba0f887edb6..bb1541fe7234 100644
 --- a/pkgs/development/python-modules/neo4j/default.nix
 +++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -12,7 +12,7 @@
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, numpy
+-, pandas
+-, pyarrow
+-, pythonOlder
+-, pytz
+-, setuptools
+-, tomlkit
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  numpy,
++  pandas,
++  pyarrow,
++  pythonOlder,
++  pytz,
++  setuptools,
++  tomlkit,
+ }:
  
  buildPythonPackage rec {
-   pname = "neo4j";
--  version = "5.19.0";
-+  version = "5.20.0";
-   pyproject = true;
+@@ -32,9 +33,7 @@ buildPythonPackage rec {
+       --replace-fail '#readme = "README.rst"' 'version = "${version}"'
+   '';
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bI6LIzh2+Kf6IIWEt1vT0E821lAPy/Nj2hkeAnRfV4M=";
-+    hash = "sha256-ebWEtsgVj2NLYAKe8z6ge6TvnPmXh0Mqkx0b+ZcOePY=";
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     pytz
+@@ -42,24 +41,18 @@ buildPythonPackage rec {
+   ];
+ 
+   passthru.optional-dependencies = {
+-    numpy = [
+-      numpy
+-    ];
++    numpy = [ numpy ];
+     pandas = [
+       numpy
+       pandas
+     ];
+-    pyarrow = [
+-      pyarrow
+-    ];
++    pyarrow = [ pyarrow ];
    };
  
-   postPatch = ''
+   # Missing dependencies
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "neo4j"
+-  ];
++  pythonImportsCheck = [ "neo4j" ];
+ 
+   meta = with lib; {
+     description = "Neo4j Bolt Driver for Python";

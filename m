@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Revert "python312Packages.msgraph-sdk: 1.2.0 -> 1.3.0"
-Date: Sat, 27 Apr 2024 20:11:04 +0000
-Message-ID: <307295.patch.a22a12c2581a@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] flexget: 3.11.29 -> 3.11.30
+Date: Sat, 27 Apr 2024 20:11:05 +0000
+Message-ID: <307295.patch.e126113745b0@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/a22a12c2581a0d5246489f7b3a6dd40c0fa62267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/e126113745b0185abc4b75b9756e01a7b6bfc38f
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.29...v3.11.30
+
+Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.30
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
+ pkgs/applications/networking/flexget/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 93b3b99acc32..7dc4e3fd062f 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index f2d45faae812..66947266d202 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -6,7 +6,7 @@
  
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.3.0";
-+  version = "1.2.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.11.29";
++  version = "3.11.30";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
+   # Fetch from GitHub in order to use `requirements.in`
+@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "Flexget";
+     repo = "Flexget";
      rev = "refs/tags/v${version}";
--    hash = "sha256-RdjACxEB4w1Sbdf8lPHd12XcEMXBqaa84mF9XvavyHo=";
-+    hash = "sha256-UaGdusPGWlF7gTzpCq9WrF/evdDSK5srrkH8/Vz9O8M=";
+-    hash = "sha256-rtLn3QkcVwCh2DfJmtkKvZQcFL/zlZCh7VTUpWtQErw=";
++    hash = "sha256-msvNZ3kE48dNnhtUWLGxulb2iZ78hhyg7fVL2OSOdyY=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Sat, 27 Apr 2024 06:22:49 +0000
-Message-ID: <293498.rc1581742225@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 13:16:18 +0000
+Message-ID: <293498.rc1581829370@nixpkgs.nixlore.dev>
 In-Reply-To: <293498.rc1531436723@nixpkgs.nixlore.dev>
 References: <293498@nixpkgs.nixlore.dev> <293498.rc1531436723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r1581742225
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r1581829370
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +  dontFixup = args.dontFixup or true;
 > +  dontCheck = args.dontCheck or true;
 
-Once again an excellent analysis from you, @ShamrockLee 😃👍
+> Anything we can do to confirm that the dontCheck used in the python packages is indeed a mistake prior to creating a PR?
 
-`pkgs/by-name/py/pyxel/package.nix` seems to also use `dontCheck` and is built using `buildPythonApplication` (defined in [`pkgs/development/interpreters/python/python-packages-base.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/python-packages-base.nix), which also does not seem to offer `dontCheck`).
-Anything we can do to confirm that the `dontCheck` used in the python packages is indeed a mistake prior to creating a PR? Or should I (unless you prefer to do it yourself) create a PR to get more eyes on this?
+The proof turns out to be quite simple:
+
+```
+nix-repl> pkgs = import ./. { }             
+nix-repl> pkgs.pyxel
+«derivation /nix/store/rr3d1w5j622sy9xw032wzp69dr8fz15j-pyxel-2.0.7.drv»
+
+nix-repl> pkgs.pyxel.doInstallCheck
+true
+
+nix-repl> (pkgs.pyxel.overridePythonAttrs (_: { doCheck = false; }))
+«derivation /nix/store/mycyaxdzwqgi6x0aylzmljh7zb0xr22w-pyxel-2.0.7.drv»
+
+nix-repl> (pkgs.pyxel.overridePythonAttrs (_: { doCheck = false; })).doInstallCheck
+false
+```
+
+> Or should I (unless you prefer to do it yourself) create a PR to get more eyes on this?
+
+It would be helpful for people who use and maintain these packages.
+
+That said, I wonder whether those packages really need their install checks disabled if they build fine without. Feel free to tag the package maintainers in the PR description.

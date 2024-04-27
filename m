@@ -1,49 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] diffoscope: disable radare2 to fix tests
-Date: Sat, 27 Apr 2024 23:39:49 +0000
-Message-ID: <307337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] diffoscope: downgrade tlsh
+Date: Sat, 27 Apr 2024 23:39:50 +0000
+Message-ID: <307337.patch.675ece97388f@nixpkgs.nixlore.dev>
+In-Reply-To: <307337@nixpkgs.nixlore.dev>
+References: <307337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307337/commits/675ece97388fc1bdec2d231a43ca1a016d717ad5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #307280.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/diffoscope/default.nix | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307337
-base-commit: 9ff80fe827c9ed5cb7da5fbc2ed689359e9bb014
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 55a02002e257..01d74b9c5306 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -76,8 +76,26 @@
+ , writeScript
+ }:
+ 
++let
++  python = python3.override {
++    packageOverrides = final: prev: {
++      # version 4 or newer would log the followng error but tests currently don't fail because radare2 is disabled
++      # ValueError: argument TNULL is not a TLSH hex string
++      tlsh = prev.tlsh.overridePythonAttrs ({ src, ... }: let
++        version = "3.19.1";
++      in {
++        inherit version;
++        src = src.override {
++          rev = version;
++          hash = "sha256-ZYEjT/yShfA4+zpbGOtaFOx1nSSOWPtMvskPhHv3c9U=";
++        };
++      });
++    };
++  };
++in
++
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+-python3.pkgs.buildPythonApplication rec {
++python.pkgs.buildPythonApplication rec {
+   pname = "diffoscope";
+   version = "265";
+ 
+@@ -160,7 +178,7 @@ python3.pkgs.buildPythonApplication rec {
+     zip
+     zstd
+   ]
+-  ++ (with python3.pkgs; [
++  ++ (with python.pkgs; [
+     argcomplete
+     debian
+     defusedxml
+@@ -209,7 +227,7 @@ python3.pkgs.buildPythonApplication rec {
+       wabt
+       xmlbeans
+     ]
+-    ++ (with python3.pkgs; [
++    ++ (with python.pkgs; [
+       androguard
+       binwalk
+       guestfs
+@@ -224,7 +242,7 @@ python3.pkgs.buildPythonApplication rec {
+     ++ lib.optionals (stdenv.hostPlatform.system != "aarch64-darwin") [ gnumeric ]
+   ));
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python.pkgs; [
+     pytestCheckHook
+   ] ++ pythonPath;
+ 

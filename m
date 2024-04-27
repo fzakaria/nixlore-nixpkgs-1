@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python311Packages.plotnine: 0.13.4 -> 0.13.5
-Date: Sat, 27 Apr 2024 20:10:25 +0000
-Message-ID: <307295.patch.9cc900db2dd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] mafft: 7.525 -> 7.526
+Date: Sat, 27 Apr 2024 20:10:26 +0000
+Message-ID: <307295.patch.d41361d20f57@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/9cc900db2dd2179db06df75dbafcd73118826d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/d41361d20f57e538de7c51f2ea0b407ffed3de14
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.com/sysimm/mafft/-/compare/v7.525...v7.526
 ---
- pkgs/development/python-modules/plotnine/default.nix | 4 ++--
+ pkgs/applications/science/biology/mafft/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
-index a25dcd9125f0..fb86d44472d2 100644
---- a/pkgs/development/python-modules/plotnine/default.nix
-+++ b/pkgs/development/python-modules/plotnine/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/science/biology/mafft/default.nix b/pkgs/applications/science/biology/mafft/default.nix
+index f2e3ead2e913..bc9ab7ad79b3 100644
+--- a/pkgs/applications/science/biology/mafft/default.nix
++++ b/pkgs/applications/science/biology/mafft/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "plotnine";
--  version = "0.13.4";
-+  version = "0.13.5";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "mafft";
+-  version = "7.525";
++  version = "7.526";
  
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "has2k1";
-     repo = "plotnine";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ylsaV5yWVbxvD74spAI5tDwIjjue7MOMaGgp4Dc8Nhk=";
-+    hash = "sha256-vGxsBcY4CRT4rBUq0AQ4oo0etKK+CtUD487VvnoK/rI=";
+   src = fetchFromGitLab {
+     owner = "sysimm";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ckBmvFssYAmYcBHAEftjQqBV0MB0theGfemaPx3XUws=";
++    sha256 = "sha256-VNe00r12qEkLEbpZdJCe5xZ73JA3uAmuAeG+eSeRDI0=";
    };
  
-   postPatch = ''
+   preBuild = ''

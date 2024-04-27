@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coredis: 4.16.0 -> 4.17.0
-Date: Sat, 27 Apr 2024 03:17:02 +0000
-Message-ID: <305453.closed.1714187822@nixpkgs.nixlore.dev>
-In-Reply-To: <305453@nixpkgs.nixlore.dev>
-References: <305453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.mBvs: fixed build
+Date: Sat, 27 Apr 2024 04:05:33 +0000
+Message-ID: <305311.merged.1714190733@nixpkgs.nixlore.dev>
+In-Reply-To: <305311@nixpkgs.nixlore.dev>
+References: <305311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305311
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as bd5b7e29338b1a673b55af61fb9f192295b0c8ae.

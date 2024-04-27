@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] clash-verge-rev: 1.5.11 -> 1.6.0
-Date: Sat, 27 Apr 2024 20:11:40 +0000
-Message-ID: <307295.patch.183b2f44f210@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] weston: 13.0.0 -> 13.0.1
+Date: Sat, 27 Apr 2024 20:11:41 +0000
+Message-ID: <307295.patch.de549dff8e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <307295@nixpkgs.nixlore.dev>
 References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/183b2f44f210b2c3e860d17b8c8aace2a5b1a2bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295/commits/de549dff8e9b2b09cedf970ee5c7c1a7743c6b52
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clash-verge-rev/package.nix | 4 ++--
+ pkgs/applications/window-managers/weston/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-index 95415d03cfec..b262d0f7547e 100644
---- a/pkgs/by-name/cl/clash-verge-rev/package.nix
-+++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+index b4472425324e..a4e36c18368e 100644
+--- a/pkgs/applications/window-managers/weston/default.nix
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -19,11 +19,11 @@
  
- clash-verge.overrideAttrs (old: rec {
-   pname = "clash-verge-rev";
--  version = "1.5.11";
-+  version = "1.6.0";
+ stdenv.mkDerivation rec {
+   pname = "weston";
+-  version = "13.0.0";
++  version = "13.0.1";
  
    src = fetchurl {
-     url = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/clash-verge_${version}_amd64.deb";
--    hash = "sha256-FoNWCH4SE7DnKoDMwdUiTnWoFwHSUCAIDQhvgZdgyeU=";
-+    hash = "sha256-wSpWTQ+AuDG3zKocDVatRqVW5yhrOtcbNI+jfMOaXvg=";
+     url = "https://gitlab.freedesktop.org/wayland/weston/-/releases/${version}/downloads/weston-${version}.tar.xz";
+-    hash = "sha256-Uv8dSqI5Si5BbIWjOLYnzpf6cdQ+t2L9Sq8UXTb8eVo=";
++    hash = "sha256-6hVmq09f/Ofp/U96H8pbMMquTVACO/RZITmUCU4Cspo=";
    };
  
-   meta = old.meta // (with lib; {
+   postPatch = ''

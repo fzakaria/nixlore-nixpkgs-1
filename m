@@ -1,145 +1,126 @@
 From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] intel-vtune-sepdk: init
-Date: Sat, 27 Apr 2024 03:47:56 +0000
-Message-ID: <307132.patch.26dc08626bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/vtune: init module
+Date: Sat, 27 Apr 2024 03:47:57 +0000
+Message-ID: <307132.patch.4a32ac7311f2@nixpkgs.nixlore.dev>
 In-Reply-To: <307132@nixpkgs.nixlore.dev>
 References: <307132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132/commits/26dc08626bcef7802e58d4e1d50b99ab71f1a60d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132/commits/4a32ac7311f23d4a17f6f294d19e1df5afc4f90d
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/intel-vtune-sepdk/default.nix       | 106 ++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/vtune.nix              | 74 +++++++++++++++++++
+ 3 files changed, 77 insertions(+)
+ create mode 100644 nixos/modules/programs/vtune.nix
 
-diff --git a/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix b/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 3cc413fcac5e..366d4a81ad82 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -83,6 +83,8 @@
+ 
+ - [Conduwuit](https://conduwuit.puppyirl.gay/), a federated chat server implementing the Matrix protocol, forked from Conduit. Available as [services.conduwuit](#opt-services.conduwuit.enable).
+ 
++- [Intel VTune Profiler](https://www.intel.com/content/www/us/en/developer/tools/oneapi/vtune-profiler.html), a performance analysis tool for x86-based machines. Available as [programs.vtune](#opt-programs.vtune.enable).
++
+ - [Readeck](https://readeck.org/), a read-it later web-application. Available as [services.readeck](#opt-services.readeck.enable).
+ 
+ - [Traccar](https://www.traccar.org/), a modern GPS Tracking Platform. Available as [services.traccar](#opt-services.traccar.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2367ba3ba7d7..eb0224fa18c1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -319,6 +319,7 @@
+   ./programs/vim.nix
+   ./programs/virt-manager.nix
+   ./programs/vivid.nix
++  ./programs/vtune.nix
+   ./programs/wavemon.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/hyprlock.nix
+diff --git a/nixos/modules/programs/vtune.nix b/nixos/modules/programs/vtune.nix
 new file mode 100644
-index 000000000000..bd69321476c5
+index 000000000000..9ace5cbc338f
 --- /dev/null
-+++ b/pkgs/os-specific/linux/intel-vtune-sepdk/default.nix
-@@ -0,0 +1,106 @@
++++ b/nixos/modules/programs/vtune.nix
+@@ -0,0 +1,74 @@
 +{
-+  bash,
-+  coreutils,
-+  gnugrep,
-+  gnused,
-+  intel-oneapi-vtune,
-+  kernel,
-+  kmod,
++  config,
 +  lib,
-+  makeWrapper,
-+  p7zip,
-+  procps,
-+  python3,
-+  shadow,
-+  stdenv,
-+  which,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  binPath = lib.makeBinPath [
-+    bash
-+    coreutils
-+    gnugrep
-+    gnused
-+    kmod
-+    procps
-+    python3
-+    shadow
-+    which
-+  ];
-+  libexecDir = "\${out}/libexec/intel-vtune-sepdk";
-+  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86";
-+  versionMajorMinor = lib.versions.majorMinor intel-oneapi-vtune.version;
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    mkMerge
++    mkOption
++    mkPackageOption
++    types
++    ;
++
++  cfg = config.programs.vtune;
 +in
-+stdenv.mkDerivation {
-+  pname = "intel-vtune-sepdk";
-+  version = "${intel-oneapi-vtune.version}-${kernel.version}";
++{
++  options.programs.vtune = {
++    enable = mkEnableOption "VTune Profiler";
 +
-+  inherit (intel-oneapi-vtune) src;
++    package = mkPackageOption pkgs "intel-oneapi-vtune" {
++      nullable = true;
++      extraDescription = ''
++        Set to `null` to install only the kernel module.
++      '';
++    };
 +
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    p7zip
-+  ] ++ kernel.moduleBuildDependencies;
-+
-+  makeFlags = [
-+    "KERNEL_SRC_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "KERNEL_VERSION=${kernel.modDirVersion}" # Output of `uname -r`
-+    "MACH=x86_64" # Output of `uname -m`
-+    "SMP=1"
-+    "VERBOSE=1"
-+    "INSTALL=${libexecDir}"
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    7za x $src _installdir/vtune/${versionMajorMinor}/sepdk
-+    cd _installdir/vtune/${versionMajorMinor}/sepdk/src
-+    runHook postUnpack
-+  '';
-+
-+  prePatch = ''
-+    # Allow using --load-in-tree-driver option
-+    substituteInPlace insmod-sep pax/insmod-pax socperf/src/insmod-socperf \
-+      --replace-fail IS_INTREE_DRIVER_OS=0 IS_INTREE_DRIVER_OS=1
-+  '';
-+
-+  preBuild = ''
-+    makeFlags="$makeFlags KBUILD_EXTRA_SYMBOLS=$PWD/socperf/src/Module.symvers"
-+  '';
-+
-+  preInstall = "mkdir -p ${libexecDir}";
-+
-+  postInstall = ''
-+    # Install wrappers to bin
-+    for i in insmod-sep pax/insmod-pax socperf/src/insmod-socperf \
-+             rmmod-sep  pax/rmmod-pax  socperf/src/rmmod-socperf; do
-+      sed -i '
-+        s/^PATH=/# &/;
-+        # Do not check for su to make it usable with clean PATH (e.g. as systemd service)
-+        s/\(\bCOMMANDS_TO_CHECK="[^"]*\)''${SU}\([^"]*"\)/\1\2/;
-+      ' ${libexecDir}/$i
-+      makeWrapper ${libexecDir}/$i $out/bin/''${i##*/} --prefix PATH : "${binPath}"
-+    done
-+
-+    # Install kernel modules
-+    mkdir -p ${modDestDir}/{socperf,sepdk/sep,sepdk/pax}
-+    ln -s ${libexecDir}/sep5-*.ko ${modDestDir}/sepdk/sep/sep5.ko
-+    ln -s ${libexecDir}/pax/pax-*.ko ${modDestDir}/sepdk/pax/pax.ko
-+    ln -s ${libexecDir}/socperf/src/socperf3-*.ko ${modDestDir}/socperf/socperf3.ko
-+  '';
-+
-+  meta = {
-+    description = "Kernel module for Intel VTune Profiler";
-+    homepage = "https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-0/sep-driver.html";
-+    license = [
-+      lib.licenses.bsd3
-+      lib.licenses.gpl2Only
-+      lib.licenses.unfree
-+    ];
-+    maintainers = [ lib.maintainers.xzfc ];
-+    platforms = [ "x86_64-linux" ];
++    modulePackage = mkOption {
++      type = types.nullOr types.package;
++      default = config.boot.kernelPackages.intel-vtune-sepdk.override {
++        intel-oneapi-vtune = config.programs.package or pkgs.intel-oneapi-vtune;
++      };
++      defaultText = ''
++        config.boot.kernelPackages.intel-vtune-sepdk.override {
++          intel-oneapi-vtune = config.programs.vtune.package or pkgs.intel-oneapi-vtune;
++        }
++      '';
++      example = "config.boot.kernelPackages.intel-vtune-sepdk";
++      description = ''
++        The package to use for the VTune Profiler kernel module.
++        Set to `null` to disable the kernel module.
++        An user should be in the `vtune` group to use the module.
++      '';
++    };
 +  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 3cabaec2c7b1..9b07bbcd7189 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -392,6 +392,8 @@ in {
- 
-     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
- 
-+    intel-vtune-sepdk = callPackage ../os-specific/linux/intel-vtune-sepdk { };
 +
-     ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
- 
-     ivsc-driver = callPackage ../os-specific/linux/ivsc-driver {};
++  config = mkIf cfg.enable (mkMerge [
++    (mkIf (cfg.package != null) { environment.systemPackages = [ cfg.package ]; })
++
++    (mkIf (cfg.modulePackage != null) {
++      boot.extraModulePackages = [ cfg.modulePackage ];
++
++      environment.systemPackages = [ cfg.modulePackage ];
++
++      users.groups.vtune = { };
++
++      systemd.services.vtune-sep5 = {
++        description = "Load VTune SEP5 driver";
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          Type = "oneshot";
++          ExecStart = "${cfg.modulePackage}/bin/insmod-sep --load-in-tree-driver";
++          ExecStop = "${cfg.modulePackage}/bin/rmmod-sep";
++          RemainAfterExit = true;
++        };
++      };
++    })
++  ]);
++
++  meta.maintainers = [ lib.maintainers.xzfc ];
++}

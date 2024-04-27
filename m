@@ -1,40 +1,58 @@
-From: "mateusz.baczek@creotech.pl" <mateusz.baczek@creotech.pl>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Rustdesk: fix desktop item not being created
-Date: Sat, 27 Apr 2024 14:06:18 +0000
-Message-ID: <307221.patch.a77b665dc805@nixpkgs.nixlore.dev>
-In-Reply-To: <307221@nixpkgs.nixlore.dev>
-References: <307221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acorn: remove
+Date: Sat, 27 Apr 2024 14:09:26 +0000
+Message-ID: <307222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307221/commits/a77b665dc8059c1daf17a3ab37102a8560ec279f
-X-GitHub-Login: Wint3rmute
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307222
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to copyDesktopItems not being present in nativeBuildInputs,
-the desktop items for Rustdesk were not created.
----
- pkgs/applications/networking/remote/rustdesk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
-index ed3027afe84b..d220b87f2a22 100644
---- a/pkgs/applications/networking/remote/rustdesk/default.nix
-+++ b/pkgs/applications/networking/remote/rustdesk/default.nix
-@@ -31,6 +31,7 @@
- , darwin
- , alsa-lib
- , makeDesktopItem
-+, copyDesktopItems
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -83,6 +84,7 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   nativeBuildInputs = [
-+    copyDesktopItems
-     pkg-config
-     rustPlatform.bindgenHook
-     wrapGAppsHook
+Upstream project was archived: https://github.com/acorn-io/runtime
+Announcement: https://www.acorn.io/resources/blog/our-new-focus-developing-an-llm-app-platform-based-on-gpt-script-technology
+
+Package is also vulnerable against:
+
+https://pkg.go.dev/vuln/GO-2024-2687
+https://pkg.go.dev/vuln/GO-2024-2611
+https://pkg.go.dev/vuln/GO-2024-2466
+https://pkg.go.dev/vuln/GO-2024-2456
+https://pkg.go.dev/vuln/GO-2023-2402
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307222
+base-commit: 36134ff4010203894314216675326404fbead273

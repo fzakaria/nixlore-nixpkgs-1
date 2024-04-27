@@ -1,26 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sat, 27 Apr 2024 15:34:43 +0000
-Message-ID: <301354.rc1581848131@nixpkgs.nixlore.dev>
-In-Reply-To: <301354.rc1581802104@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev> <301354.rc1581802104@nixpkgs.nixlore.dev>
+Date: Sat, 27 Apr 2024 15:36:01 +0000
+Message-ID: <301354.rc1581848324@nixpkgs.nixlore.dev>
+In-Reply-To: <301354.rc1581843988@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev> <301354.rc1581843988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581848131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#discussion_r1581848324
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ky/kyua/kyua-check-hook.sh b/pkgs/by-name/ky/kyua/kyua-check-hook.sh
-> @@ -0,0 +1,10 @@
-> +kyuaCheckPhase() {
-> +    runHook preCheck
-> +    # Kyua expects to save test results in ~/.kyua/store
-> +    HOME=$TMPDIR kyua test
-> +    runHook postCheck
-> +}
-> +
-> +if [ -z "${dontUseKyuaCheck-}" -a -z "${checkPhase-}" ]; then
+> diff --git a/pkgs/by-name/ky/kyua/package.nix b/pkgs/by-name/ky/kyua/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +      # Fix a linking error on Darwin. Embedding an archive in an archive isn’t portable.
+> +      substituteInPlace cli/Makefile.am.inc \
+> +        --replace-fail 'libcli_a_LIBADD = libutils.a' "" \
+> +        --replace-fail 'CLI_LIBS = ' 'CLI_LIBS = libutils.a '
+> +    ''
+> +    # These tests fail on Darwin or are unreliable.
+> +    + lib.optionalString (finalAttrs.doInstallCheck && stdenv.isDarwin) ''
+> +      sed -i utils/process/Makefile.am.inc -e '/executor_pid_test/d'
 
-I’d prefer to keep it that way if possible for consistency with the other hooks in nixpkgs.
+I’d like to use `substituteInPlace` for everything, but it can’t delete whole lines.

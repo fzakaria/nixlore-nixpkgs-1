@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-js: 2.5.301 -> 2.5.302
+Subject: [PATCH 77/87] Merge pull request #311403 from alexfmpe/hnix
 Date: Sat, 27 Apr 2024 12:53:48 +0000
-Message-ID: <307165.merged.1714222428@nixpkgs.nixlore.dev>
-In-Reply-To: <307165@nixpkgs.nixlore.dev>
-References: <307165@nixpkgs.nixlore.dev>
+Message-ID: <307204.patch.1c387916b705@nixpkgs.nixlore.dev>
+In-Reply-To: <307204@nixpkgs.nixlore.dev>
+References: <307204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307165
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307204/commits/1c387916b705d0e66e8a02a3958cd8551717218d
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c227fd362f3b9e48b47a205554a77fc148da3480.
+[nixlore: commit 1c387916b705d0e66e8a02a3958cd8551717218d is a merge and has no patch of its own.]

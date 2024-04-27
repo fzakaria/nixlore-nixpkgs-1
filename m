@@ -1,45 +1,45 @@
 From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.duckdb: fix setup.py substitutions, use scm pretend version
-Date: Sat, 27 Apr 2024 15:21:19 +0000
-Message-ID: <307241.patch.a7d41d4e028c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] duckdb, python311Packages.duckdb: 0.10.1 -> 0.10.2
+Date: Sat, 27 Apr 2024 15:21:20 +0000
+Message-ID: <307241.patch.47ac2255fe8c@nixpkgs.nixlore.dev>
 In-Reply-To: <307241@nixpkgs.nixlore.dev>
 References: <307241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307241/commits/a7d41d4e028c50c3c6135946e345f7d093687573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307241/commits/47ac2255fe8c77b57fb3663d9f9d4a48bc914ec5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-replacement in setup.py is now indented in an if statement so replace
-with 'pass' rather than an empty string to fix parse errors
-
-OVERRIDE_GIT_DESCRIBE broke and no longer defines the version and thus
-requires SETUPTOOLS_SCM_PRETEND_VERSION
+https://github.com/duckdb/duckdb/releases/tag/v0.10.2
 ---
- pkgs/development/python-modules/duckdb/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/duckdb/default.nix   | 1 +
+ pkgs/development/libraries/duckdb/versions.json | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index 83fd0bbb6908..34f20998ef3d 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     # 2. default to extension autoload & autoinstall disabled
-     substituteInPlace setup.py \
-       --replace-fail "ParallelCompile()" 'ParallelCompile("NIX_BUILD_CORES")' \
--      --replace-fail "define_macros.extend([('DUCKDB_EXTENSION_AUTOLOAD_DEFAULT', '1'), ('DUCKDB_EXTENSION_AUTOINSTALL_DEFAULT', '1')])" ""
-+      --replace-fail "define_macros.extend([('DUCKDB_EXTENSION_AUTOLOAD_DEFAULT', '1'), ('DUCKDB_EXTENSION_AUTOINSTALL_DEFAULT', '1')])" "pass"
-   '';
- 
-   env = {
-@@ -34,8 +34,6 @@ buildPythonPackage rec {
-     OVERRIDE_GIT_DESCRIBE="v${version}-0-g${rev}";
-   };
- 
--  dontPretendSetuptoolsSCMVersion = true;
--
-   nativeBuildInputs = [
-     pybind11
-     setuptools-scm
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index 03857e962a83..343574f251a8 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -98,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+         # fails with Out of Memory Error
+         "test/sql/copy/parquet/batched_write/batch_memory_usage.test"
+         # wants http connection
++        "test/sql/copy/csv/recursive_query_csv.test"
+         "test/sql/copy/csv/test_mixed_lines.test"
+       ] ++ lib.optionals stdenv.isAarch64 [
+         "test/sql/aggregate/aggregates/test_kurtosis.test"
+diff --git a/pkgs/development/libraries/duckdb/versions.json b/pkgs/development/libraries/duckdb/versions.json
+index efb151413e3d..de679be88599 100644
+--- a/pkgs/development/libraries/duckdb/versions.json
++++ b/pkgs/development/libraries/duckdb/versions.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "0.10.1",
+-  "rev": "4a89d97db8a5a23a15f3025c8d2d2885337c2637",
+-  "hash": "sha256-/j/DaUzsfACI5Izr4lblkYmIEmKsOXr760UTwC0l/qg="
++  "version": "0.10.2",
++  "rev": "1601d94f94a7e0d2eb805a94803eb1e3afbbe4ed",
++  "hash": "sha256-CTZ90KJvLPQqu1FYciEWsxJbvybCjeBsi/12bkfVd9Q="
+ }

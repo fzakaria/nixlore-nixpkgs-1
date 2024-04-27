@@ -1,64 +1,56 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] ztags: move zig pin to top-level
-Date: Sat, 27 Apr 2024 17:22:52 +0000
-Message-ID: <307268.patch.bd54bc520c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] dt: move zig pin to top-level
+Date: Sat, 27 Apr 2024 17:22:53 +0000
+Message-ID: <307268.patch.01b69bcd681f@nixpkgs.nixlore.dev>
 In-Reply-To: <307268@nixpkgs.nixlore.dev>
 References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/bd54bc520c9927d489ae0eafdc961abeeac438ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268/commits/01b69bcd681f225fc8298190bf0c5ad2f31a397d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/ztags/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 4 +++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/text/dt/default.nix  | 4 ++--
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ztags/default.nix b/pkgs/development/tools/misc/ztags/default.nix
-index 25010cc0cc67..d599da435efd 100644
---- a/pkgs/development/tools/misc/ztags/default.nix
-+++ b/pkgs/development/tools/misc/ztags/default.nix
+diff --git a/pkgs/tools/text/dt/default.nix b/pkgs/tools/text/dt/default.nix
+index aa478b16dd69..6e3779451a68 100644
+--- a/pkgs/tools/text/dt/default.nix
++++ b/pkgs/tools/text/dt/default.nix
 @@ -2,7 +2,7 @@
  , stdenv
  , fetchFromGitHub
- , scdoc
+ , testers
 -, zig_0_11
 +, zig
  }:
  
- stdenv.mkDerivation {
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     scdoc
--    zig_0_11.hook
-+    zig.hook
-   ];
- 
-   postInstall = ''
-@@ -31,6 +31,6 @@ stdenv.mkDerivation {
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
-     mainProgram = "ztags";
--    inherit (zig_0_11.meta) platforms;
-+    inherit (zig.meta) platforms;
+ stdenv.mkDerivation (finalAttrs: {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-qHfvHf4T0wWnzqp5FfLg7n7te24xc2aMEdTK3Iia8Q0=";
    };
- }
+ 
+-  nativeBuildInputs = [ zig_0_11.hook ];
++  nativeBuildInputs = [ zig.hook ];
+ 
+   passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0d393162931c..1182a62af909 100644
+index 1182a62af909..5fe3e738fcf5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19977,7 +19977,9 @@ with pkgs;
+@@ -602,7 +602,9 @@ with pkgs;
  
-   zon2nix = callPackage ../tools/nix/zon2nix { };
+   dsq = callPackage ../tools/misc/dsq { };
  
--  ztags = callPackage ../development/tools/misc/ztags { };
-+  ztags = callPackage ../development/tools/misc/ztags {
+-  dt = callPackage ../tools/text/dt { };
++  dt = callPackage ../tools/text/dt {
 +    zig = zig_0_11;
 +  };
  
-   ### DEVELOPMENT / LIBRARIES
+   dtv-scan-tables = callPackage ../data/misc/dtv-scan-tables { };
  

@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eyeD3: fix cross compilation
-Date: Sat, 27 Apr 2024 16:02:08 +0000
-Message-ID: <307214.merged.1714233728@nixpkgs.nixlore.dev>
-In-Reply-To: <307214@nixpkgs.nixlore.dev>
-References: <307214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] shiori: 1.5.5 -> 1.7.0
+Date: Sat, 27 Apr 2024 16:03:00 +0000
+Message-ID: <307123.rc1581851918@nixpkgs.nixlore.dev>
+In-Reply-To: <307123.rc1581749179@nixpkgs.nixlore.dev>
+References: <307123@nixpkgs.nixlore.dev> <307123.rc1581749179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307214
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307123#discussion_r1581851918
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77759bd39047f1b92f12b26b55029f0cc2c88093.
+> diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
+> @@ -78,7 +108,8 @@ in {
+>          ProtectKernelTunables = true;
+>  
+>          RestrictNamespaces = true;
+> -        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+> +        # Prevents shiori from connecting from UNIX socket.
+> +        # RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+
+There is always something new to learn! made a rebase with these changes :)

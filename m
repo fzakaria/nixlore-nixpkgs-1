@@ -1,51 +1,40 @@
-From: "Wint3rmute" <Wint3rmute@users.noreply.github.com>
+From: "mateusz.baczek@creotech.pl" <mateusz.baczek@creotech.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Rustdesk: fix desktop item not being created
-Date: Sat, 27 Apr 2024 14:06:17 +0000
-Message-ID: <307221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Rustdesk: fix desktop item not being created
+Date: Sat, 27 Apr 2024 14:06:18 +0000
+Message-ID: <307221.patch.a77b665dc805@nixpkgs.nixlore.dev>
+In-Reply-To: <307221@nixpkgs.nixlore.dev>
+References: <307221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307221/commits/a77b665dc8059c1daf17a3ab37102a8560ec279f
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Due to `copyDesktopItems` not being present in Rustdesk's `nativeBuildInputs`, the desktop items for Rustdesk were not created. This MR fixes that, desktop item is now created. Link to `makeDesktopItem` docs i used to figure out what the issue was: https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/trivial-build-helpers.chapter.md#usage-2-of-makedesktopitem
-
-We're using RustDesk daily at work, so after rebuilding my system with the fix, I was able to run RustDesk from my desktop launcher and connect to one of my remote laptops. Looks like it's all working as intended.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Due to copyDesktopItems not being present in nativeBuildInputs,
+the desktop items for Rustdesk were not created.
 ---
+ pkgs/applications/networking/remote/rustdesk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307221
-base-commit: 92943bab3655f0522ce9de3714e8d4c11d92b3a2
+diff --git a/pkgs/applications/networking/remote/rustdesk/default.nix b/pkgs/applications/networking/remote/rustdesk/default.nix
+index ed3027afe84b..d220b87f2a22 100644
+--- a/pkgs/applications/networking/remote/rustdesk/default.nix
++++ b/pkgs/applications/networking/remote/rustdesk/default.nix
+@@ -31,6 +31,7 @@
+ , darwin
+ , alsa-lib
+ , makeDesktopItem
++, copyDesktopItems
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -83,6 +84,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   nativeBuildInputs = [
++    copyDesktopItems
+     pkg-config
+     rustPlatform.bindgenHook
+     wrapGAppsHook

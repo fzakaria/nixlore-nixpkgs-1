@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libinput: move out of xserver
-Date: Sat, 27 Apr 2024 21:23:06 +0000
-Message-ID: <304902.merged.1714252986@nixpkgs.nixlore.dev>
-In-Reply-To: <304902@nixpkgs.nixlore.dev>
-References: <304902@nixpkgs.nixlore.dev>
+Subject: Re: Foldingathome ROCM GPU Support
+Date: Sat, 27 Apr 2024 23:20:40 +0000
+Message-ID: <304868.c2081233779@nixpkgs.nixlore.dev>
+In-Reply-To: <304868@nixpkgs.nixlore.dev>
+References: <304868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304868#issuecomment-2081233779
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85808e4b33f65c7d418db493f18243db4285094c.
+Oh I just realized `extraPkgs` isn't available. Thank you anyways for trying to help

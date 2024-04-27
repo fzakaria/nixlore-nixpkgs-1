@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylyrics: 0.2.19 -> 0.3.5
-Date: Sat, 27 Apr 2024 11:11:29 +0000
-Message-ID: <306972.c2080455168@nixpkgs.nixlore.dev>
-In-Reply-To: <306972@nixpkgs.nixlore.dev>
-References: <306972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.38.0 -> 0.39.1
+Date: Sat, 27 Apr 2024 11:13:33 +0000
+Message-ID: <306939.r2026632029@nixpkgs.nixlore.dev>
+In-Reply-To: <306939@nixpkgs.nixlore.dev>
+References: <306939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306972#issuecomment-2080455168
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306939#pullrequestreview-2026632029
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306972` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- waylyrics
+Reviewed-by: wineee <wineee@users.noreply.github.com>

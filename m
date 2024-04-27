@@ -1,15 +1,17 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kcmutils: add option to remove dependency on `qtspeech` and other accessiblity packages
-Date: Tue, 23 Apr 2024 20:45:44 +0000
-Message-ID: <299101.closed.1713905144@nixpkgs.nixlore.dev>
-In-Reply-To: <299101@nixpkgs.nixlore.dev>
-References: <299101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.6.5 -> 1.7.0
+Date: Sat, 27 Apr 2024 09:44:35 +0000
+Message-ID: <299102.r2026621604@nixpkgs.nixlore.dev>
+In-Reply-To: <299102@nixpkgs.nixlore.dev>
+References: <299102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299101
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299102#pullrequestreview-2026621604
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: budimanjojo <budimanjojo@users.noreply.github.com>

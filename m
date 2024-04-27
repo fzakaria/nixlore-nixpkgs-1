@@ -1,15 +1,26 @@
-From: "carjorvaz" <carjorvaz@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyglet: fix ffmpeg dependency
-Date: Sat, 27 Apr 2024 16:54:27 +0000
-Message-ID: <307023.c2081086588@nixpkgs.nixlore.dev>
-In-Reply-To: <307023@nixpkgs.nixlore.dev>
-References: <307023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradioMinimal: 3.10.9.2 -> 3.10.10.0
+Date: Sat, 27 Apr 2024 17:02:14 +0000
+Message-ID: <306936.c2081096302@nixpkgs.nixlore.dev>
+In-Reply-To: <306936@nixpkgs.nixlore.dev>
+References: <306936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307023#issuecomment-2081086588
-X-GitHub-Login: carjorvaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306936#issuecomment-2081096302
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done :+1:
+Result of `nixpkgs-review pr 306936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- gnss-sdr
+- gnuradio
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio

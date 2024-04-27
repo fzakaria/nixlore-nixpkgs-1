@@ -1,78 +1,120 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.pymatgen: 2024.2.23 -> 2024.4.13
-Date: Sat, 27 Apr 2024 00:17:03 +0000
-Message-ID: <307094.patch.0d9c130d7546@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.pymatgen: format with nixfmt
+Date: Sat, 27 Apr 2024 00:17:04 +0000
+Message-ID: <307094.patch.6ed283340429@nixpkgs.nixlore.dev>
 In-Reply-To: <307094@nixpkgs.nixlore.dev>
 References: <307094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307094/commits/0d9c130d7546f39a85e279ec4a3eca824a61bfe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307094/commits/6ed2833404297a1f3bee0d48f5d0df92c79b84f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/materialsproject/pymatgen/compare/refs/tags/v2024.2.23...v2024.4.13
-
-Changelog: https://github.com/materialsproject/pymatgen/releases/tag/v2024.4.13
 ---
- .../python-modules/pymatgen/default.nix       | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../python-modules/pymatgen/default.nix       | 71 +++++++++----------
+ 1 file changed, 34 insertions(+), 37 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
-index 0c19f32aa75a..f667752779cd 100644
+index f667752779cd..59981da7e780 100644
 --- a/pkgs/development/python-modules/pymatgen/default.nix
 +++ b/pkgs/development/python-modules/pymatgen/default.nix
-@@ -31,7 +31,7 @@
+@@ -1,32 +1,33 @@
+-{ lib
+-, stdenv
+-, ase
+-, buildPythonPackage
+-, cython
+-, fetchFromGitHub
+-, glibcLocales
+-, joblib
+-, matplotlib
+-, monty
+-, networkx
+-, oldest-supported-numpy
+-, palettable
+-, pandas
+-, plotly
+-, pybtex
+-, pydispatcher
+-, pytest-xdist
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, ruamel-yaml
+-, scipy
+-, seekpath
+-, setuptools
+-, spglib
+-, sympy
+-, tabulate
+-, uncertainties
++{
++  lib,
++  stdenv,
++  ase,
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  glibcLocales,
++  joblib,
++  matplotlib,
++  monty,
++  networkx,
++  oldest-supported-numpy,
++  palettable,
++  pandas,
++  plotly,
++  pybtex,
++  pydispatcher,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  ruamel-yaml,
++  scipy,
++  seekpath,
++  setuptools,
++  spglib,
++  sympy,
++  tabulate,
++  uncertainties,
+ }:
  
  buildPythonPackage rec {
-   pname = "pymatgen";
--  version = "2024.2.23";
-+  version = "2024.4.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
+@@ -39,13 +40,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "materialsproject";
      repo = "pymatgen";
-     rev= "refs/tags/v${version}";
--    hash = "sha256-eswoup9ACj/PHVW3obcnZjD4tWemsmROZFtwGGigEYE=";
-+    hash = "sha256-vjasWQgwjtoM/6Y1HwK1otMFejRWEj+YBxaIYDDSeeo=";
+-    rev= "refs/tags/v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-vjasWQgwjtoM/6Y1HwK1otMFejRWEj+YBxaIYDDSeeo=";
    };
  
-   build-system = [
-@@ -71,6 +71,12 @@ buildPythonPackage rec {
-     uncertainties
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   nativeBuildInputs = [
+     cython
+@@ -105,9 +104,7 @@ buildPythonPackage rec {
+     "test_unconverged"
    ];
  
-+  passthru.optional-dependencies = {
-+    ase = [ ase ];
-+    joblib = [ joblib ];
-+    seekpath = [ seekpath ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-@@ -90,14 +96,15 @@ buildPythonPackage rec {
-     "test_egg_sources_txt_is_complete"
-     # borderline precision failure
-     "test_thermal_conductivity"
-+    # AssertionError
-+    "test_dict_functionality"
-+    "test_mean_field"
-+    "test_potcar_not_found"
-+    "test_read_write_lobsterin"
-+    "test_snl"
-+    "test_unconverged"
-   ];
+-  pythonImportsCheck = [
+-    "pymatgen"
+-  ];
++  pythonImportsCheck = [ "pymatgen" ];
  
--  passthru.optional-dependencies = {
--    ase = [ ase ];
--    joblib = [ joblib ];
--    seekpath = [ seekpath ];
--  };
--
-   pythonImportsCheck = [
-     "pymatgen"
-   ];
+   meta = with lib; {
+     description = "A robust materials analysis code that defines core object representations for structures and molecules";
+@@ -115,6 +112,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/materialsproject/pymatgen/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psyanticy ];
+-    broken = stdenv.isDarwin;  # tests segfault. that's bad.
++    broken = stdenv.isDarwin; # tests segfault. that's bad.
+   };
+ }

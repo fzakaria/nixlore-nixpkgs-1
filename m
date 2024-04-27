@@ -1,48 +1,109 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.taskw-ng: refactor
-Date: Sat, 27 Apr 2024 15:58:56 +0000
-Message-ID: <307249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.taskw-ng: refactor
+Date: Sat, 27 Apr 2024 15:58:57 +0000
+Message-ID: <307249.patch.a8476d88b79e@nixpkgs.nixlore.dev>
+In-Reply-To: <307249@nixpkgs.nixlore.dev>
+References: <307249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307249/commits/a8476d88b79ebe8bdd44f9d1bb80038d02b7686b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/257124459)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- switch to pythonRelaxDepsHook
+- update license (acc. https://github.com/bergercookie/taskw-ng/blob/master/pyproject.toml#L5)
+- relax packaging
+- add description
 ---
+ .../python-modules/taskw-ng/default.nix       | 47 ++++++++++---------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307249
-base-commit: 3af282374194ad97fd9642e7245f6264631282a2
+diff --git a/pkgs/development/python-modules/taskw-ng/default.nix b/pkgs/development/python-modules/taskw-ng/default.nix
+index 28c15922d254..15f6412831d6 100644
+--- a/pkgs/development/python-modules/taskw-ng/default.nix
++++ b/pkgs/development/python-modules/taskw-ng/default.nix
+@@ -1,13 +1,16 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, poetry-core
+-, poetry-dynamic-versioning
+-, kitchen
+-, packaging
+-, python-dateutil
+-, pytz
+-, taskwarrior
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  kitchen,
++  packaging,
++  poetry-core,
++  poetry-dynamic-versioning,
++  python-dateutil,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  pytz,
++  taskwarrior,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,23 +18,27 @@ buildPythonPackage rec {
+   version = "0.2.6";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "bergercookie";
+     repo = "taskw-ng";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-tlidTt0TzWnvfajYiIfvRv7OfakHY6zWAicmAwq/Z8w=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'pytz = "^2023.3.post1"' 'pytz = "*"'
+-  '';
++  pythonRelaxDeps = [
++    "packaging"
++    "pytz"
++  ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+     poetry-dynamic-versioning
+   ];
+ 
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
+   propagatedBuildInputs = [
+     kitchen
+     packaging
+@@ -39,18 +46,16 @@ buildPythonPackage rec {
+     pytz
+   ];
+ 
+-  checkInputs = [
+-    taskwarrior
+-  ];
++  checkInputs = [ taskwarrior ];
+ 
+   # TODO: doesn't pass because `can_use` fails and `task --version` seems not to be answering.
+   # pythonImportsCheck = [ "taskw_ng" ];
+ 
+   meta = with lib; {
+-    description = "";
++    description = "Module to interact with the Taskwarrior API";
+     homepage = "https://github.com/bergercookie/taskw-ng";
+     changelog = "https://github.com/bergercookie/taskw-ng/blob/${src.rev}/CHANGELOG.rst";
+-    license = licenses.gpl3Only;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ raitobezarius ];
+   };
+ }

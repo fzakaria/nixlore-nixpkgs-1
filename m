@@ -1,42 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/66] imagemagick: 7.1.1-29 -> 7.1.1-30
-Date: Sat, 27 Apr 2024 08:52:52 +0000
-Message-ID: <307168.patch.7b891dfe1038@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/66] giflib: don't build HTML documentation
+Date: Sat, 27 Apr 2024 08:52:53 +0000
+Message-ID: <307168.patch.2f4c51e29f41@nixpkgs.nixlore.dev>
 In-Reply-To: <307168@nixpkgs.nixlore.dev>
 References: <307168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307168/commits/7b891dfe1038cdb988df9d639389a5cd0ee7c1b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307168/commits/2f4c51e29f41f265bac49e0899e3b2af757a93a4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-29...7.1.1-30
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit f5efe3768a56d98bca4ea26c76c3df6ab1e5b89a)
+(cherry picked from commit e748b3a37e2f0bcb58952e81a6ae7335eff4499f)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/giflib/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 8fe391173d66..40b844d1b7cf 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
+diff --git a/pkgs/development/libraries/giflib/default.nix b/pkgs/development/libraries/giflib/default.nix
+index 486aebf6703a..1e41c22794a7 100644
+--- a/pkgs/development/libraries/giflib/default.nix
++++ b/pkgs/development/libraries/giflib/default.nix
+@@ -4,7 +4,6 @@
+ , fetchpatch
+ , fixDarwinDylibNames
+ , pkgsStatic
+-, imagemagick_light
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-29";
-+  version = "7.1.1-30";
+ stdenv.mkDerivation rec {
+@@ -29,9 +28,7 @@ stdenv.mkDerivation rec {
+     ./mingw-install-exes.patch
+   ];
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-W9WbHzmTa0dA9+mOxXu88qmN1mO9ORaH0Nj6r2s1Q+E=";
-+    hash = "sha256-btXl1J/WjV+5BZibgUzylVmBrhR3KBK/ZSbP0B2fM5c=";
-   };
+-  nativeBuildInputs = [
+-    imagemagick_light
+-  ] ++ lib.optionals stdenv.isDarwin [
++  nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     fixDarwinDylibNames
+   ];
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+@@ -39,7 +36,11 @@ stdenv.mkDerivation rec {
+     "PREFIX=${builtins.placeholder "out"}"
+   ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
++  postPatch = ''
++    # we don't want to build HTML documentation
++    substituteInPlace doc/Makefile \
++      --replace-fail "all: allhtml manpages" "all: manpages"
++  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
+     # Upstream build system does not support NOT building shared libraries.
+     sed -i '/all:/ s/$(LIBGIFSO)//' Makefile
+     sed -i '/all:/ s/$(LIBUTILSO)//' Makefile

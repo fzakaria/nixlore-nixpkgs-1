@@ -1,48 +1,49 @@
-From: "Patrick Steinhardt" <ps@pks.im>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-appservice-irc: fix chown of registration.yml in pre-script
-Date: Sat, 27 Apr 2024 19:13:17 +0000
-Message-ID: <307285.patch.37331493bbd5@nixpkgs.nixlore.dev>
-In-Reply-To: <307285@nixpkgs.nixlore.dev>
-References: <307285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.imagededup: fix pytest7 by ignoring warnings
+Date: Sat, 27 Apr 2024 19:21:25 +0000
+Message-ID: <307286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307285/commits/37331493bbd51f1bc31c6ba5a623be8f7513245e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307286
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the startup, the matrix-appservice-irc service sets up the
-registration file such that it can be used by matrix-synapse. Part of
-that setup requires us to change the group of said file so that the home
-server can read it. Consequently, we need CAP_CHOWN and require that the
-@chown system calls are allowed.
+## Description of changes
 
-While we supposedly set up both of these, the setup of system calls is
-broken as we have both an allow and a deny list of syscalls. But while
-the allow list contains "@chown", the deny list contains "@privileged"
-which contains "@chown" itself. So ultimately, we end up denying
-"@chown".
+currently broken due to pytest-7 update. This should fix it.
 
-Fix this issue by specifying "@chown" after the deny list.
+## Things done
 
-(cherry picked from commit ff3358b3f5802d1b1ec61e79657f9220b0d75da5)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/matrix/appservice-irc.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
-index c79cd799b4d0..ed15641e3710 100644
---- a/nixos/modules/services/matrix/appservice-irc.nix
-+++ b/nixos/modules/services/matrix/appservice-irc.nix
-@@ -214,8 +214,9 @@ in {
-         RestrictRealtime = true;
-         PrivateMounts = true;
-         SystemCallFilter = [
--          "@system-service @pkey @chown"
-+          "@system-service @pkey"
-           "~@privileged @resources"
-+          "@chown"
-         ];
-         SystemCallArchitectures = "native";
-         # AF_UNIX is required to connect to a postgres socket.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307286
+base-commit: 2b1f64b358f2cab62617f26b3870fd0ee375d848

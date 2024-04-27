@@ -1,54 +1,123 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [23.11] anydesk: 6.3.0 -> 6.3.2
-Date: Sat, 27 Apr 2024 10:47:02 +0000
-Message-ID: <307183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] anydesk: use desktopItems, move passthru before meta
+Date: Sat, 27 Apr 2024 10:47:03 +0000
+Message-ID: <307183.patch.52c0a717534c@nixpkgs.nixlore.dev>
+In-Reply-To: <307183@nixpkgs.nixlore.dev>
+References: <307183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307183/commits/52c0a717534c43fcb1c7dd5b54894f1e1bda92e8
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Backport of https://github.com/NixOS/nixpkgs/pull/306850.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit c21d0c384484712202bb9f5a69858739f31742f5)
 ---
+ .../networking/remote/anydesk/default.nix     | 57 +++++++++----------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-Result of `nixpkgs-review pr 307183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- anydesk
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307183
-base-commit: 7370d59f24c2e3dc513e3cec2d6290dbd987404d
+diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
+index 66b8f8d59bd8..1f60abbcf970 100644
+--- a/pkgs/applications/networking/remote/anydesk/default.nix
++++ b/pkgs/applications/networking/remote/anydesk/default.nix
+@@ -1,44 +1,22 @@
+ { lib, stdenv, fetchurl, makeWrapper, makeDesktopItem, genericUpdater, writeShellScript
+ , atk, cairo, gdk-pixbuf, glib, gnome2, gtk2, libGLU, libGL, pango, xorg, minizip
+-, lsb-release, freetype, fontconfig, polkit, polkit_gnome, pciutils
++, lsb-release, freetype, fontconfig, polkit, polkit_gnome, pciutils, copyDesktopItems
+ , pulseaudio }:
+ 
+ let
+   description = "Desktop sharing application, providing remote support and online meetings";
+-
+-  desktopItem = makeDesktopItem {
+-    name = "AnyDesk";
+-    exec = "@out@/bin/anydesk %u";
+-    icon = "anydesk";
+-    desktopName = "AnyDesk";
+-    genericName = description;
+-    categories = [ "Network" ];
+-    startupNotify = false;
+-  };
+-
+ in stdenv.mkDerivation rec {
+   pname = "anydesk";
+   version = "6.3.0";
+ 
+   src = fetchurl {
+     urls = [
+-      "https://download.anydesk.com/linux/${pname}-${version}-amd64.tar.gz"
+-      "https://download.anydesk.com/linux/generic-linux/${pname}-${version}-amd64.tar.gz"
++      "https://download.anydesk.com/linux/anydesk-${version}-amd64.tar.gz"
++      "https://download.anydesk.com/linux/generic-linux/anydesk-${version}-amd64.tar.gz"
+     ];
+     hash = "sha256-seMzfTXOGa+TljgpmIsgFOis+79r0bWt+4vH3Nb+5FI=";
+   };
+ 
+-  passthru = {
+-    updateScript = genericUpdater {
+-      versionLister = writeShellScript "anydesk-versionLister" ''
+-        curl -s https://anydesk.com/en/downloads/linux \
+-          | grep "https://[a-z0-9._/-]*-amd64.tar.gz" -o \
+-          | uniq \
+-          | sed 's,.*/anydesk-\(.*\)-amd64.tar.gz,\1,g'
+-      '';
+-    };
+-  };
+-
+   buildInputs = [
+     atk cairo gdk-pixbuf glib gtk2 stdenv.cc.cc pango
+     gnome2.gtkglext libGLU libGL minizip freetype
+@@ -48,7 +26,19 @@ in stdenv.mkDerivation rec {
+     libXrandr libXtst libXt libICE libSM libXrender
+   ]);
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "AnyDesk";
++      exec = "${placeholder "out"}/bin/anydesk %u";
++      icon = "anydesk";
++      desktopName = "AnyDesk";
++      genericName = description;
++      categories = [ "Network" ];
++      startupNotify = false;
++    })
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -57,7 +47,6 @@ in stdenv.mkDerivation rec {
+     install -m755 anydesk $out/bin/anydesk
+     cp copyright README $out/share/doc/anydesk
+     cp -r icons/hicolor/* $out/share/icons/hicolor/
+-    cp ${desktopItem}/share/applications/*.desktop $out/share/applications
+ 
+     runHook postInstall
+   '';
+@@ -75,11 +64,19 @@ in stdenv.mkDerivation rec {
+ 
+     wrapProgram $out/bin/anydesk \
+       --prefix PATH : ${lib.makeBinPath [ lsb-release pciutils ]}
+-
+-    substituteInPlace $out/share/applications/*.desktop \
+-      --subst-var out
+   '';
+ 
++  passthru = {
++    updateScript = genericUpdater {
++      versionLister = writeShellScript "anydesk-versionLister" ''
++        curl -s https://anydesk.com/en/downloads/linux \
++          | grep "https://[a-z0-9._/-]*-amd64.tar.gz" -o \
++          | uniq \
++          | sed 's,.*/anydesk-\(.*\)-amd64.tar.gz,\1,g'
++      '';
++    };
++  };
++
+   meta = with lib; {
+     inherit description;
+     homepage = "https://www.anydesk.com";

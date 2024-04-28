@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkdocs-simple-hooks: drop
-Date: Sun, 28 Apr 2024 08:20:03 +0000
-Message-ID: <306210.merged.1714292403@nixpkgs.nixlore.dev>
-In-Reply-To: <306210@nixpkgs.nixlore.dev>
-References: <306210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-22
+Date: Sun, 28 Apr 2024 08:29:15 +0000
+Message-ID: <306080.c2081390514@nixpkgs.nixlore.dev>
+In-Reply-To: <306080@nixpkgs.nixlore.dev>
+References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306210
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2081390514
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b57afc9bfb2b6c5d92f5d0a3db9f949598c4b5d5.
+> https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2080449253
+
+Adding `gobject-introspection` to its `nativeCheckInputs` seems to fix the build, I wonder if this can be related to https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-1987088766.

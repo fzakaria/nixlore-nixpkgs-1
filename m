@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/knot: use a more precise type for .settings
-Date: Sun, 28 Apr 2024 13:02:24 +0000
-Message-ID: <307440.c2081478276@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 13:02:30 +0000
+Message-ID: <307440.c2081478312@nixpkgs.nixlore.dev>
 In-Reply-To: <307440@nixpkgs.nixlore.dev>
 References: <307440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307440#issuecomment-2081478276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307440#issuecomment-2081478312
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

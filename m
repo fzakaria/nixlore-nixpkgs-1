@@ -1,22 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
-Date: Sun, 28 Apr 2024 09:42:43 +0000
-Message-ID: <307184.c2081412888@nixpkgs.nixlore.dev>
-In-Reply-To: <307184@nixpkgs.nixlore.dev>
-References: <307184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove andrew-d as a maintainer
+Date: Sun, 28 Apr 2024 09:45:17 +0000
+Message-ID: <307278.c2081413645@nixpkgs.nixlore.dev>
+In-Reply-To: <307278@nixpkgs.nixlore.dev>
+References: <307278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#issuecomment-2081412888
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307278#issuecomment-2081413645
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've accounted for everything that was known (and mentioned in the other thread https://github.com/NixOS/nixpkgs/pull/305876).
+I thought the same immediately but didn't want to say anything out of fear of more straining discussions. 
 
-Most recent update:
-* For versions before 16, merge the two archive files with `ar`.
-* Fix the cc-wrapper tests.
-* Update PR title / commit message.
-* Do the merging differently if `cxxabi != null`.
-* Move the `LIBCXX_STATICALLY_LINK_ABI_IN_STATIC_LIBRARY` flag from `cxxabiCMakeFlags` to `cxxCMakeFlags`. It relates to the ABI but it is a `libcxx` flag.
+The fundamental core of free and open source software is, that you can't control who uses it or not. Licenses which try to control who uses a software, are not considered free.

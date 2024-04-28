@@ -1,19 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.13.2 -> 2.15.1
-Date: Sun, 28 Apr 2024 04:06:05 +0000
-Message-ID: <307395.c2081318297@nixpkgs.nixlore.dev>
-In-Reply-To: <307395@nixpkgs.nixlore.dev>
-References: <307395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.marimo: 0.4.4 -> 0.4.7
+Date: Sun, 28 Apr 2024 04:07:05 +0000
+Message-ID: <307310.merged.1714277225@nixpkgs.nixlore.dev>
+In-Reply-To: <307310@nixpkgs.nixlore.dev>
+References: <307310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307395#issuecomment-2081318297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307310
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307395` at b5c1c7ef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- pdm
+Merged into master as 593bf4f781d1968741977d5f197716651723778d.

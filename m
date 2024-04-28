@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.mlt: 7.22.0 -> 7.24.0
+Subject: [PATCH 1/1] mlt: 7.22.0 -> 7.24.0
 Date: Sun, 28 Apr 2024 01:44:12 +0000
-Message-ID: <307357.patch.f858ba78b099@nixpkgs.nixlore.dev>
-In-Reply-To: <307357@nixpkgs.nixlore.dev>
-References: <307357@nixpkgs.nixlore.dev>
+Message-ID: <307358.patch.5b3afe506883@nixpkgs.nixlore.dev>
+In-Reply-To: <307358@nixpkgs.nixlore.dev>
+References: <307358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307357/commits/f858ba78b0992ed19b984ef2297335599af0d3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307358/commits/5b3afe50688322714a6cef954d63417f88012901
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

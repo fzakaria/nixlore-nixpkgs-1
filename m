@@ -1,36 +1,21 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediathekview: build from source
-Date: Sun, 28 Apr 2024 15:24:09 +0000
-Message-ID: <306292.rc1582201063@nixpkgs.nixlore.dev>
-In-Reply-To: <306292.rc1582155929@nixpkgs.nixlore.dev>
-References: <306292@nixpkgs.nixlore.dev> <306292.rc1582155929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-22
+Date: Sun, 28 Apr 2024 15:26:53 +0000
+Message-ID: <306080.c2081520383@nixpkgs.nixlore.dev>
+In-Reply-To: <306080@nixpkgs.nixlore.dev>
+References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306292#discussion_r1582201063
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2081520383
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
-> @@ -1,49 +1,93 @@
-> [...]
->  
-> +  mvnParameters = toString [
-> +    "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
-> +    "-Dmaven.test.skip=true"
-> +    {
-> +      x86_64-linux = "-Plinux_64bit";
-> +      aarch64-linux = "-Plinux_arm_64bit";
-> +    }.${stdenv.hostPlatform.system}
+Yeah, sounds like the issue of GLib bindings not being automatically pulled into `pygobject3` by `libgirepository` any more (see also https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2049784712). We should actually need just `glib` and `gobject-introspection.setupHook` but adding `gobject-introspection` propagates both.
 
-tbh, I haven't had a deeper look into this and I am not sure how to handle this properly for different architectures. Any suggestion welcome.
+I believe it should be possible to use `pygobject3` without `GLib` bindings in theory so propagating `glib` is not exactly correct. But since all practical projects will probably need `GLib` or `GObject` anyway, it might still be a a good idea to propagate `glib` from `pygobject3`.
 
-Is it acceptable to change:
-```
--    platforms = lib.platforms.linux;
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
+We probably want to propagate `gobject-introspection.setupHook` from `pygobject3` all the time because without the environment variables set by the setup hook, no bindings will be available. Not sure how setup hooks interact with propagation though.
 
-```
-
-Or completely remove `aarch64-linux`?
+I do not think we do not want to propagate `gobject-introspection` since it now just contains typelibs for bunch of third-party libraries (e.g. cairo, fontconfig, xrandr…) which are not needed most of the time, the old libgirepository (which is usually only linked against) and build tools (needed for producing bindings, not for consuming them).

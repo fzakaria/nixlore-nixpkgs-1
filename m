@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jicofo: 1.0-1075 -> 1.0-1078
-Date: Sun, 28 Apr 2024 09:39:10 +0000
-Message-ID: <307411.merged.1714297150@nixpkgs.nixlore.dev>
-In-Reply-To: <307411@nixpkgs.nixlore.dev>
-References: <307411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
+Date: Sun, 28 Apr 2024 09:39:31 +0000
+Message-ID: <307184.c2081411965@nixpkgs.nixlore.dev>
+In-Reply-To: <307184@nixpkgs.nixlore.dev>
+References: <307184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307411
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#issuecomment-2081411965
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17bd78663575dad2581d723085278cb71d0c054a.
+@ofborg build tests.cc-wrapper

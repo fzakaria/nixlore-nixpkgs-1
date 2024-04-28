@@ -1,17 +1,28 @@
-From: "HealsCodes" <HealsCodes@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Corretto build fails on macos
-Date: Sun, 28 Apr 2024 13:15:16 +0000
-Message-ID: <290341.c2081482145@nixpkgs.nixlore.dev>
-In-Reply-To: <290341@nixpkgs.nixlore.dev>
-References: <290341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] credo: init at 1.7.4
+Date: Sun, 28 Apr 2024 21:10:59 +0000
+Message-ID: <290445.rc1582393863@nixpkgs.nixlore.dev>
+In-Reply-To: <290445.patch.7936e7cca68c@nixpkgs.nixlore.dev>
+References: <290445@nixpkgs.nixlore.dev> <290445.patch.7936e7cca68c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290341#issuecomment-2081482145
-X-GitHub-Login: HealsCodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290445#discussion_r1582393863
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would very much like to install any of the corretto versions (preferably 17) but I'm running into this issue as probably any other macOS user currently is.
+> diff --git a/pkgs/development/beam-modules/credo/default.nix b/pkgs/development/beam-modules/credo/default.nix
+> @@ -0,0 +1,61 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, makeWrapper
+> +, beamPackages
+> +, elixir
+> +, erlang
+> +, rebar3
+> +, ...
 
-If there's any build testing etc. I can offer on an ARM64 Mac then I'm more than happy to!
+is this needed?
+```suggestion
+```

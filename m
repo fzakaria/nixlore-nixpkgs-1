@@ -1,15 +1,29 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] srgn: init at 0.10.2
-Date: Sun, 28 Apr 2024 22:19:04 +0000
-Message-ID: <293076.c2081677719@nixpkgs.nixlore.dev>
-In-Reply-To: <293076@nixpkgs.nixlore.dev>
-References: <293076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plex: Harden plex service
+Date: Sun, 28 Apr 2024 22:29:32 +0000
+Message-ID: <293118.rc1582423558@nixpkgs.nixlore.dev>
+In-Reply-To: <293118.patch.201a5ff61faa@nixpkgs.nixlore.dev>
+References: <293118@nixpkgs.nixlore.dev> <293118.patch.201a5ff61faa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293076#issuecomment-2081677719
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293118#discussion_r1582423558
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the commits should be squashed, with the init message updated to the actual version.
+> diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+> @@ -133,6 +133,23 @@ in
+> [...]
+> +        PrivateTmp = true;
+> +        PrivateDevices = true;
+> +        ProtectSystem = true;
+> +        ProtectHome = true;
+> +        ProtectControlGroups = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        RestrictAddressFamilies = ["AF_UNIX" "AF_INET" "AF_INET5" "AF_NETLINK"];
+
+```suggestion
+        RestrictAddressFamilies = ["AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK"];
+```

@@ -1,15 +1,27 @@
-From: "Kaldesyvon" <Kaldesyvon@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer cannot detect connection to internet
-Date: Sun, 28 Apr 2024 08:35:35 +0000
-Message-ID: <307036.closed.1714293335@nixpkgs.nixlore.dev>
-In-Reply-To: <307036@nixpkgs.nixlore.dev>
-References: <307036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] energyplus: init at 24.1.0
+Date: Sun, 28 Apr 2024 09:30:21 +0000
+Message-ID: <306971.rc1582070341@nixpkgs.nixlore.dev>
+In-Reply-To: <306971.patch.813d93b2c9c6@nixpkgs.nixlore.dev>
+References: <306971@nixpkgs.nixlore.dev> <306971.patch.813d93b2c9c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307036
-X-GitHub-Login: Kaldesyvon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306971#discussion_r1582070341
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/en/energyplus/package.nix b/pkgs/by-name/en/energyplus/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    mkdir -p $out
+> +    export SRC=$(pwd)
+> +
+> +    cd $out
+> +    cmake $SRC
+> +
+> +    cd $SRC
+> +    make -j 32
+
+This is unusual — what's all this doing in installPhase?

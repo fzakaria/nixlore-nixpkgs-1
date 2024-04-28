@@ -1,17 +1,19 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frr: 9.1 -> 10.0
-Date: Sun, 28 Apr 2024 15:52:08 +0000
-Message-ID: <304232.c2081530566@nixpkgs.nixlore.dev>
-In-Reply-To: <304232@nixpkgs.nixlore.dev>
-References: <304232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.aqua: init at 2024.1
+Date: Sun, 28 Apr 2024 16:48:45 +0000
+Message-ID: <304506.r2027179213@nixpkgs.nixlore.dev>
+In-Reply-To: <304506@nixpkgs.nixlore.dev>
+References: <304506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#issuecomment-2081530566
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304506#pullrequestreview-2027179213
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @woffs What's your opinion regarding the breaking changes list?
+Approved.
 
-per-daemon conf has to be replaced by unified config. this has to be reworked in the module, but seems to simplify things.
+![image0](https://github.com/NixOS/nixpkgs/assets/19699320/dbc0b83b-d0dc-47b0-8a5f-2d8f2e46f413)
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

@@ -1,51 +1,210 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "DataHearth" <dev@antoine-langlois.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] insomnia: 8.6.1 -> 9.0.0
-Date: Sun, 28 Apr 2024 22:21:36 +0000
-Message-ID: <307571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: update datahearth fingerprints
+Date: Sun, 28 Apr 2024 22:21:37 +0000
+Message-ID: <307571.patch.be0cfacc2ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <307571@nixpkgs.nixlore.dev>
+References: <307571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307571/commits/be0cfacc2ed3db4ed50b43e9bd7f00e4c03c6e52
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added support for x86 & x64 Darwin platform
-- Use universal `appimage` for x86 & x64 Linux platform
-- Update version from 8.6.1 to 9.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           |  11 +-
+ pkgs/development/web/insomnia/default.nix | 151 +++++++++-------------
+ 2 files changed, 72 insertions(+), 90 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307571
-base-commit: a1fd087b05f9061cb75d8e912d9cc879bb24ee2b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ff48ec64b1ed..9a27f15139dc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4505,9 +4505,14 @@
+     github = "DataHearth";
+     githubId = 28595242;
+     name = "DataHearth";
+-    keys = [{
+-      fingerprint = "A129 2547 0298 BFEE 7EE0  92B3 946E 2D0C 410C 7B3D";
+-    }];
++    keys = [
++      {
++        fingerprint = "A129 2547 0298 BFEE 7EE0 92B3 946E 2D0C 410C 7B3D";
++      }
++      {
++        fingerprint = "FFC4 92C1 5320 B05D 0F8D 7D58 ABF6 737C 6339 6D35";
++      }
++    ];
+   };
+   davegallant = {
+     name = "Dave Gallant";
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index 0d9b0e422b50..29c5e7ffd65d 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -1,100 +1,77 @@
+-{ lib, stdenv, makeWrapper, fetchurl, dpkg, alsa-lib, atk, cairo, cups, dbus, expat
+-, fontconfig, freetype, gdk-pixbuf, glib, pango, mesa, nspr, nss, gtk3
+-, at-spi2-atk, gsettings-desktop-schemas, gobject-introspection, wrapGAppsHook3
+-, libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
+-, libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence, nghttp2
+-, libudev0-shim, glibc, curl, openssl, autoPatchelfHook }:
+-
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools
++}:
+ let
+-  runtimeLibs = lib.makeLibraryPath [
+-    curl
+-    glibc
+-    libudev0-shim
+-    nghttp2
+-    openssl
+-    stdenv.cc.cc.lib
+-  ];
+-in stdenv.mkDerivation rec {
+   pname = "insomnia";
+   version = "8.6.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
+-    hash = "sha256-qy2j6kdmtDgfTab8gTz7eb/uNKwtzbxcoJHNibVa35c=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    dpkg
+-    makeWrapper
+-    gobject-introspection
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    at-spi2-atk
+-    atk
+-    cairo
+-    cups
+-    dbus
+-    expat
+-    fontconfig
+-    freetype
+-    gdk-pixbuf
+-    glib
+-    pango
+-    gtk3
+-    gsettings-desktop-schemas
+-    libX11
+-    libXScrnSaver
+-    libXcomposite
+-    libXcursor
+-    libXdamage
+-    libXext
+-    libXfixes
+-    libXi
+-    libXrandr
+-    libXrender
+-    libXtst
+-    libxcb
+-    libxshmfence
+-    mesa # for libgbm
+-    nspr
+-    nss
+-  ];
++    x86_64-darwin = {
++      url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.dmg";
++      hash = "sha256-4Y6e5cQ9J0enp2teXVNCvrjbhH130op45BVxZxA74JE";
++    };
++    x86_64-linux = {
++      url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.AppImage";
++      hash = lib.fakeHash;
++    };
++  }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+ 
+-  dontBuild = true;
+-  dontConfigure = true;
+-  dontWrapGApps = true;
++  meta = with lib; {
++    homepage = "https://insomnia.rest";
++    description = " The open-source, cross-platform API client for GraphQL, REST, WebSockets, SSE and gRPC. With Cloud, Local and Git storage. ";
++    mainProgram = "insomnia";
++    changelog = "https://github.com/Kong/insomnia/releases/tag/core@${version}";
++    license = licenses.asl20;
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    maintainers = with maintainers; [ markus1189 babariviere kashw2 DataHearth ];
++  };
++in
++if stdenv.isDarwin then stdenv.mkDerivation {
++  inherit pname version src meta;
++    sourceRoot = ".";
+ 
+-  unpackPhase = "dpkg-deb -x $src .";
++    unpackCmd = ''
++    echo "Creating temp directory"
++    mnt=$(TMPDIR=/tmp mktemp -d -t nix-XXXXXXXXXX)
++    function finish {
++      echo "Ejecting temp directory"
++      /usr/bin/hdiutil detach $mnt -force
++      rm -rf $mnt
++    }
++    # Detach volume when receiving SIG "0"
++    trap finish EXIT
++    # Mount DMG file
++    echo "Mounting DMG file into \"$mnt\""
++    /usr/bin/hdiutil attach -nobrowse -mountpoint $mnt $curSrc
++    # Copy content to local dir for later use
++    echo 'Copying extracted content into "sourceRoot"'
++    cp -a $mnt/Insomnia.app $PWD/
++  '';
+ 
+   installPhase = ''
+-    mkdir -p $out/share/insomnia $out/lib $out/bin
+-
+-    mv usr/share/* $out/share/
+-    mv opt/Insomnia/* $out/share/insomnia
+-
+-    ln -s $out/share/insomnia/insomnia $out/bin/insomnia
+-    sed -i 's|\/opt\/Insomnia|'$out'/bin|g' $out/share/applications/insomnia.desktop
++    runHook preInstall
++    mkdir -p "$out/Applications"
++    mv Insomnia.app $out/Applications/
++    runHook postInstall
+   '';
++} else {
++  inherit pname version src meta;
+ 
+-  preFixup = ''
+-    wrapProgramShell "$out/bin/insomnia" \
+-        "''${gappsWrapperArgs[@]}" \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}" \
+-        --prefix LD_LIBRARY_PATH : ${runtimeLibs}
++  extraInstallCommands = let
++    appimageContents = appimageTools.extract {
++      inherit pname version src;
++    };
++  in ''
++    # Replace version from binary name
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++    # Install XDG Desktop file and its icon
++    install -Dm444 ${appimageContents}/insomnia.desktop -t $out/share/applications
++    install -Dm444 ${appimageContents}/insomnia.png -t $out/share/pixmaps
++    # Replace wrong exec statement in XDG Desktop file
++    substituteInPlace $out/share/applications/insomnia.desktop \
++        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
+   '';
+-
+-  meta = with lib; {
+-    homepage = "https://insomnia.rest/";
+-    description = "The most intuitive cross-platform REST API Client";
+-    mainProgram = "insomnia";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ markus1189 babariviere kashw2 ];
+-  };
+-
+ }

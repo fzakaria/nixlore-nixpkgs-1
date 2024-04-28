@@ -1,75 +1,17 @@
-From: "Tobias Pflug" <tobias.pflug@gmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove 'gilligan' as maintainer
-Date: Sun, 28 Apr 2024 19:01:33 +0000
-Message-ID: <307544.patch.be5f1347c71e@nixpkgs.nixlore.dev>
-In-Reply-To: <307544@nixpkgs.nixlore.dev>
-References: <307544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add ffmpeg, ffmpeg_6, ffmpeg_7
+Date: Sun, 28 Apr 2024 19:03:45 +0000
+Message-ID: <307500.r2027233522@nixpkgs.nixlore.dev>
+In-Reply-To: <307500@nixpkgs.nixlore.dev>
+References: <307500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307544/commits/be5f1347c71e06e5d201e154c6a97c5cd34e58e3
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307500#pullrequestreview-2027233522
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                   | 6 ------
- pkgs/applications/misc/volnoti/default.nix        | 2 +-
- pkgs/development/tools/misc/hydra-cli/default.nix | 2 +-
- pkgs/development/web/nodejs/nodejs.nix            | 2 +-
- 4 files changed, 3 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 103b15e37926..f401de4e995c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7354,12 +7354,6 @@
-     githubId = 104317939;
-     name = "gilice";
-   };
--  gilligan = {
--    email = "tobias.pflug@gmail.com";
--    github = "gilligan";
--    githubId = 27668;
--    name = "Tobias Pflug";
--  };
-   gin66 = {
-     email = "jochen@kiemes.de";
-     github = "gin66";
-diff --git a/pkgs/applications/misc/volnoti/default.nix b/pkgs/applications/misc/volnoti/default.nix
-index b54df7e95168..bd61cd753f98 100644
---- a/pkgs/applications/misc/volnoti/default.nix
-+++ b/pkgs/applications/misc/volnoti/default.nix
-@@ -33,6 +33,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/davidbrazdil/volnoti";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.gilligan ];
-+    maintainers = [];
-   };
- }
-diff --git a/pkgs/development/tools/misc/hydra-cli/default.nix b/pkgs/development/tools/misc/hydra-cli/default.nix
-index 6044aa99216b..104f105ac4ce 100644
---- a/pkgs/development/tools/misc/hydra-cli/default.nix
-+++ b/pkgs/development/tools/misc/hydra-cli/default.nix
-@@ -44,6 +44,6 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "hydra-cli";
-     homepage = "https://github.com/nlewo/hydra-cli";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ gilligan lewo ];
-+    maintainers = with maintainers; [ lewo ];
-   };
- }
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 987749a1eb72..91038467914d 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -206,7 +206,7 @@ let
-       homepage = "https://nodejs.org";
-       changelog = "https://github.com/nodejs/node/releases/tag/v${version}";
-       license = licenses.mit;
--      maintainers = with maintainers; [ goibhniu gilligan cko ];
-+      maintainers = with maintainers; [ goibhniu cko ];
-       platforms = platforms.linux ++ platforms.darwin;
-       mainProgram = "node";
-       knownVulnerabilities = optional (versionOlder version "18") "This NodeJS release has reached its end of life. See https://nodejs.org/en/about/releases/.";
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

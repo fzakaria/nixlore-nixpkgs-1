@@ -1,29 +1,35 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] srgn: init at 0.10.2
-Date: Sun, 28 Apr 2024 21:31:03 +0000
-Message-ID: <293076.rc1582397811@nixpkgs.nixlore.dev>
-In-Reply-To: <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
-References: <293076@nixpkgs.nixlore.dev> <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 21:32:49 +0000
+Message-ID: <293076.r2027363859@nixpkgs.nixlore.dev>
+In-Reply-To: <293076@nixpkgs.nixlore.dev>
+References: <293076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293076#discussion_r1582397811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293076#pullrequestreview-2027363859
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "9df9fe772df140c2cd0f3c8311c1e12c210838de";
-> +    hash = "sha256-qUkuE0Tws7pl0Hd9Dsi6+V74ErCv+BwdvTdCbvAjgIc=";
-> +  };
-> +
-> +  cargoHash = "sha256-B0epxhyPoImoclQRQHVgKPxnEdb8ER2mjJgse7FtgqU=";
-> +
-> +  meta = with lib; {
-> +    description = "A code surgeon for precise text and code transplantation.";
+Result of `nixpkgs-review pr 293076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "A code surgeon for precise text and code transplantation";
-```
+  1 package built:
+
+- srgn
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [ ] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored

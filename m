@@ -1,37 +1,44 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plover.dev: 4.0.0.dev10 -> 4.0.0
-Date: Sun, 28 Apr 2024 13:49:33 +0000
-Message-ID: <303669.rc1582162305@nixpkgs.nixlore.dev>
-In-Reply-To: <303669.rc1581847396@nixpkgs.nixlore.dev>
-References: <303669@nixpkgs.nixlore.dev> <303669.rc1581847396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.numba-scipy: 0.3.1 -> 0.4.0
+Date: Sun, 28 Apr 2024 20:24:26 +0000
+Message-ID: <303852.c2081643364@nixpkgs.nixlore.dev>
+In-Reply-To: <303852@nixpkgs.nixlore.dev>
+References: <303852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303669#discussion_r1582162305
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303852#issuecomment-2081643364
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-> @@ -1,13 +1,72 @@
-> [...]
-> +      pythonImportsCheck = [
-> +        "rtf_tokenize"
-> +      ];
-> +    };
-> +  in mkDerivationWith buildPythonPackage rec {
->      pname = "plover";
-> -    version = "4.0.0.dev10";
-> +    version = "4.0.0.dev12";
+Result of `nixpkgs-review pr 303852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah I see, I don't think you'd need to add a new derivation `plover.rc`, I think `plover.dev` would be fine with a release candidate version -- I think the distinction is full/stable releases vs development releases, and a release candidate I would say is a development release (on its way to being a full release though).
+  16 packages failed to build:
 
-The other way of looking at it is, I don't believe v4.0.0rc2 breaks anything new that v4.0.0dev10 or v4.0.0dev12 doesn't already break.
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python312Packages.aeppl
+- python312Packages.aeppl.dist
+- python312Packages.aesara
+- python312Packages.aesara.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
 
-I.e. both have the following
+  4 packages built:
 
-> Warning: Version 4 is a major change and the configuration file it creates is not compatible with Plover 3 or earlier. Please backup your plover.cfg
+- python311Packages.numba-scipy
+- python311Packages.numba-scipy.dist
+- python312Packages.numba-scipy
+- python312Packages.numba-scipy.dist
 
-and this might be the reason for `plover.stable` vs `plover.dev`, but it's not a reason to have `plover.dev` vs `plover.rc` if this makes sense.
-
-So upgrading to v4.0.0rc2 but keeping it under `plover.dev` should be fine.
+fixes python312Packages.numba-scipy, but python311Packages.pytensor failure is new, the rest are present on hydra.
+Lets wait until https://github.com/NixOS/nixpkgs/pull/296665 is merged and check anew

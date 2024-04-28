@@ -1,17 +1,23 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Sun, 28 Apr 2024 00:37:22 +0000
-Message-ID: <306648.r2026857195@nixpkgs.nixlore.dev>
-In-Reply-To: <306648@nixpkgs.nixlore.dev>
-References: <306648@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 00:39:02 +0000
+Message-ID: <306648.rc1581979281@nixpkgs.nixlore.dev>
+In-Reply-To: <306648.patch.19b941d2b1ec@nixpkgs.nixlore.dev>
+References: <306648@nixpkgs.nixlore.dev> <306648.patch.19b941d2b1ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#pullrequestreview-2026857195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1581979281
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -90,12 +92,16 @@ stdenv.mkDerivation rec {
+>      cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
+>      popd
+>  
+> -    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
+> +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Try to do that with `patchShebangs`

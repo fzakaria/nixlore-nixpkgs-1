@@ -1,74 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.elastic-transport: 8.12.0 -> 8.13.0
-Date: Sun, 28 Apr 2024 08:30:28 +0000
-Message-ID: <307423.patch.39422c2d5201@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.elastic-transport: format with nixfmt
+Date: Sun, 28 Apr 2024 08:30:29 +0000
+Message-ID: <307423.patch.d9bf39974e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <307423@nixpkgs.nixlore.dev>
 References: <307423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307423/commits/39422c2d52016b300836e41110b4e00709b5bef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307423/commits/d9bf39974e6e177227c3b782133fba7b20580d25
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elastic/elastic-transport-python/compare/refs/tags/v8.12.0...v8.13.0
-
-Changelog: https://github.com/elastic/elastic-transport-python/releases/tag/v8.13.0
 ---
- .../python-modules/elastic-transport/default.nix     | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../elastic-transport/default.nix             | 45 +++++++++----------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index 2b5095286b7a..8d780a41292b 100644
+index 8d780a41292b..defdb327a279 100644
 --- a/pkgs/development/python-modules/elastic-transport/default.nix
 +++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -4,11 +4,15 @@
- , certifi
- , fetchFromGitHub
- , mock
-+, opentelemetry-api
-+, opentelemetry-sdk
-+, orjson
- , pytest-asyncio
- , pytest-httpserver
- , pytestCheckHook
- , pythonOlder
- , requests
-+, respx
- , setuptools
- , trustme
- , urllib3
-@@ -16,7 +20,7 @@
+@@ -1,21 +1,22 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, certifi
+-, fetchFromGitHub
+-, mock
+-, opentelemetry-api
+-, opentelemetry-sdk
+-, orjson
+-, pytest-asyncio
+-, pytest-httpserver
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, respx
+-, setuptools
+-, trustme
+-, urllib3
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  certifi,
++  fetchFromGitHub,
++  mock,
++  opentelemetry-api,
++  opentelemetry-sdk,
++  orjson,
++  pytest-asyncio,
++  pytest-httpserver,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  respx,
++  setuptools,
++  trustme,
++  urllib3,
+ }:
  
  buildPythonPackage rec {
-   pname = "elastic-transport";
--  version = "8.12.0";
-+  version = "8.13.0";
-   pyproject = true;
+@@ -37,9 +38,7 @@ buildPythonPackage rec {
+       --replace-fail " --cov-report=term-missing --cov=elastic_transport" ""
+   '';
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +29,7 @@ buildPythonPackage rec {
-     owner = "elastic";
-     repo = "elastic-transport-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZLzaCiopdkhpqjzZzv/NT1+f5bHZYuqQvSgM5jeMaqg=";
-+    hash = "sha256-KmZCaAbzbfqbPwFuF43ckwgVhZVbPvwjF7uqPKHml9Q=";
-   };
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
-   postPatch = ''
-@@ -45,10 +49,14 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aiohttp
-     mock
-+    opentelemetry-api
-+    opentelemetry-sdk
-+    orjson
-     pytest-asyncio
-     pytest-httpserver
-     pytestCheckHook
-     requests
-+    respx
+   dependencies = [
+     urllib3
+@@ -60,9 +59,7 @@ buildPythonPackage rec {
      trustme
    ];
  
+-  pythonImportsCheck = [
+-    "elastic_transport"
+-  ];
++  pythonImportsCheck = [ "elastic_transport" ];
+ 
+   disabledTests = [
+     # Tests require network access

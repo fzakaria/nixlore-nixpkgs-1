@@ -1,49 +1,74 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs: add mailutils support
-Date: Sun, 28 Apr 2024 02:28:06 +0000
-Message-ID: <307372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs: use lib.* functions
+Date: Sun, 28 Apr 2024 02:28:07 +0000
+Message-ID: <307372.patch.a70cc6d86692@nixpkgs.nixlore.dev>
+In-Reply-To: <307372@nixpkgs.nixlore.dev>
+References: <307372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307372/commits/a70cc6d8669272f204a0a478ff74c7039a35ff79
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resurrecting https://github.com/NixOS/nixpkgs/pull/291209 and https://github.com/NixOS/nixpkgs/pull/291017
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/editors/emacs/make-emacs.nix | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307372
-base-commit: 7d53398bba7899a788ecb8754f51715162156272
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index f252923897d1..0fd5a6b626c0 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -307,31 +307,33 @@ mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
+ 
+   configureFlags = [
+-    "--disable-build-details" # for a (more) reproducible build
+-    "--with-modules"
++    (lib.enableFeature false "build-details") # for a (more) reproducible build
++    (lib.withFeature true "modules")
+   ] ++ (if withNS then [
+-    "--disable-ns-self-contained"
++    (lib.enableFeature false "ns-self-contained")
+   ] else if withX then [
+-    "--with-x-toolkit=${toolkit}"
+-    "--with-xft"
+-    "--with-cairo"
++    (lib.withFeatureAs true "x-toolkit" toolkit)
++    (lib.withFeature true "cairo")
++    (lib.withFeature true "xft")
+   ] else if withPgtk then [
+-    "--with-pgtk"
++    (lib.withFeature true "pgtk")
+   ] else [
+-    "--with-gif=no"
+-    "--with-jpeg=no"
+-    "--with-png=no"
+-    "--with-tiff=no"
+-    "--with-x=no"
+-    "--with-xpm=no"
++    (lib.withFeature false "gif")
++    (lib.withFeature false "jpeg")
++    (lib.withFeature false "png")
++    (lib.withFeature false "tiff")
++    (lib.withFeature false "x")
++    (lib.withFeature false "xpm")
+   ])
+   ++ lib.optionals (variant == "macport") [
+-    "--enable-mac-app=$$out/Applications"
+-    "--with-gnutls=yes"
+-    "--with-mac"
+-    "--with-xml2=yes"
++    (lib.enableFeatureAs true "mac-app" "$$out/Applications")
++    (lib.withFeature true "gnutls")
++    (lib.withFeature true "mac")
++    (lib.withFeature true "xml2")
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    (lib.withFeature withNS "ns")
+   ]
+-  ++ (lib.optional stdenv.isDarwin (lib.withFeature withNS "ns"))
+   ++ [
+     (lib.withFeature withCompressInstall "compress-install")
+     (lib.withFeature withToolkitScrollBars "toolkit-scroll-bars")

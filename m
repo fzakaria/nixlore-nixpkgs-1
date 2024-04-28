@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: 24.04.13 -> 24.04.28
-Date: Sun, 28 Apr 2024 23:22:31 +0000
-Message-ID: <307582.patch.502842af540b@nixpkgs.nixlore.dev>
-In-Reply-To: <307582@nixpkgs.nixlore.dev>
-References: <307582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] palemoon-bin: 33.0.2 -> 33.1.0
+Date: Sun, 28 Apr 2024 23:26:15 +0000
+Message-ID: <307561.r2027405623@nixpkgs.nixlore.dev>
+In-Reply-To: <307561@nixpkgs.nixlore.dev>
+References: <307561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307582/commits/502842af540b039ccff1a31a6f14586164d6f3ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307561#pullrequestreview-2027405623
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/shotcut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 25fe296df2da..87732ad75b8c 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -21,13 +21,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shotcut";
--  version = "24.04.13";
-+  version = "24.04.28";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xEdCsvclZXCJgoOnx5ZyOElCXjGpbrOtC7VOR5Hgvpg=";
-+    hash = "sha256-iMg2XrTrLFZXXvnJ7lMdkxf/LTaL9bh9Nc2jsPOS0eo=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake wrapQtAppsHook ];
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

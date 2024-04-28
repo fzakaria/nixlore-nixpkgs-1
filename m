@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] treewide: pin zig package in top-level instead of the function
-Date: Sun, 28 Apr 2024 06:03:06 +0000
-Message-ID: <307268.c2081346783@nixpkgs.nixlore.dev>
-In-Reply-To: <307268@nixpkgs.nixlore.dev>
-References: <307268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.epitran: init at 1.24
+Date: Sun, 28 Apr 2024 06:03:41 +0000
+Message-ID: <307105.r2026903524@nixpkgs.nixlore.dev>
+In-Reply-To: <307105@nixpkgs.nixlore.dev>
+References: <307105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268#issuecomment-2081346783
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307105#pullrequestreview-2026903524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict, please rebase.
+Approved.
 
-Also, should we move `zig = zig_0_11;` to aliases, so that every `zig` in Nixpkgs is guaranteed to be overridden?
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

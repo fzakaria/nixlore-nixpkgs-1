@@ -1,43 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.aiovodafone: 0.5.4 -> 0.6.0
-Date: Sun, 28 Apr 2024 08:16:43 +0000
-Message-ID: <307422.patch.422cafb41681@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.aiovodafone: refactor
+Date: Sun, 28 Apr 2024 08:16:44 +0000
+Message-ID: <307422.patch.03c23e1ea6b9@nixpkgs.nixlore.dev>
 In-Reply-To: <307422@nixpkgs.nixlore.dev>
 References: <307422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307422/commits/422cafb4168191cb2b766ab6ea03381e080c8644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307422/commits/03c23e1ea6b958f5474172e3f0295d14739b1996
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aiovodafone/compare/refs/tags/v0.5.4...v0.6.0
-
-Changelog: https://github.com/chemelli74/aiovodafone/blob/v0.6.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiovodafone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiovodafone/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index cd19fc80327b..82d1dd41161b 100644
+index 82d1dd41161b..7b8a12e63f1c 100644
 --- a/pkgs/development/python-modules/aiovodafone/default.nix
 +++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiovodafone";
--  version = "0.5.4";
-+  version = "0.6.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "0.6.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
      owner = "chemelli74";
-     repo = "aiovodafone";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-J2VdRxCzIjRUOqQW4YzOC8RRth9tibBS9YuizveqhhI=";
-+    hash = "sha256-sy7/nCthmfI0WdBkwBU83fifcYTe9zUBOpxV7RX9F6w=";
-   };
+@@ -24,14 +24,14 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace " --cov=aiovodafone --cov-report=term-missing:skip-covered" ""
++      --replace-fail " --cov=aiovodafone --cov-report=term-missing:skip-covered" ""
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     beautifulsoup4
+   ];

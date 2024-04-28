@@ -1,33 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bitwarden-directory-connector-cli: add wants network-online.target
-Date: Sun, 28 Apr 2024 16:18:50 +0000
-Message-ID: <307499.patch.e4de1c0b19fd@nixpkgs.nixlore.dev>
-In-Reply-To: <307499@nixpkgs.nixlore.dev>
-References: <307499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenizers: fix cross build
+Date: Sun, 28 Apr 2024 16:19:02 +0000
+Message-ID: <307496.rc1582229493@nixpkgs.nixlore.dev>
+In-Reply-To: <307496.patch.c7a2a23394ba@nixpkgs.nixlore.dev>
+References: <307496@nixpkgs.nixlore.dev> <307496.patch.c7a2a23394ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307499/commits/e4de1c0b19fd9a968b306a5bab27f2245773e57e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307496#discussion_r1582229493
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the following warning:
+> diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+> @@ -90,6 +93,10 @@ buildPythonPackage rec {
+>      rustc
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    huggingface-hub
 
-trace: warning: bitwarden-directory-connector-cli.timer is ordered after 'network-online.target' but doesn't depend on it
----
- .../services/security/bitwarden-directory-connector-cli.nix      | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index d21322caf4c3..fef4a8864897 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -260,6 +260,7 @@ in {
-         description = "Sync timer for Bitwarden Directory Connector";
-         wantedBy = ["timers.target"];
-         after = ["network-online.target"];
-+        wants = ["network-online.target"];
-         timerConfig = {
-           OnCalendar = cfg.interval;
-           Unit = "bitwarden-directory-connector-cli.service";
+Could you please add this to `dependencies` instead of `propagatedBuildInputs`?

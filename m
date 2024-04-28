@@ -1,37 +1,51 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] moodle-dl: add update script
-Date: Sun, 28 Apr 2024 08:09:06 +0000
-Message-ID: <307421.patch.569639b5c06d@nixpkgs.nixlore.dev>
-In-Reply-To: <307421@nixpkgs.nixlore.dev>
-References: <307421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.aiovodafone: 0.5.4 -> 0.6.0
+Date: Sun, 28 Apr 2024 08:16:42 +0000
+Message-ID: <307422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421/commits/569639b5c06d85968315ee7d609e91466c5196dd
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307422
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/moodle-dl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/chemelli74/aiovodafone/compare/refs/tags/v0.5.4...v0.6.0
 
-diff --git a/pkgs/tools/networking/moodle-dl/default.nix b/pkgs/tools/networking/moodle-dl/default.nix
-index fe3a45b7a691..df65265127b1 100644
---- a/pkgs/tools/networking/moodle-dl/default.nix
-+++ b/pkgs/tools/networking/moodle-dl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3Packages, fetchFromGitHub }:
-+{ lib, python3Packages, fetchFromGitHub, gitUpdater }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "moodle-dl";
-@@ -29,6 +29,8 @@ python3Packages.buildPythonApplication rec {
-   # upstream has no tests
-   doCheck = false;
- 
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = with lib; {
-     homepage = "https://github.com/C0D3D3V/Moodle-Downloader-2";
-     maintainers = [ maintainers.kmein ];
+Changelog: https://github.com/chemelli74/aiovodafone/blob/v0.6.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307422
+base-commit: 30ddacc06345a478f9528fa29e2c8857b90381b2

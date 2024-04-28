@@ -1,48 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_*.libcxx: include libcxxabi within libcxx
-Date: Sun, 28 Apr 2024 22:16:47 +0000
-Message-ID: <307184.rc1582419756@nixpkgs.nixlore.dev>
-In-Reply-To: <307184.patch.767598a9fef9@nixpkgs.nixlore.dev>
-References: <307184@nixpkgs.nixlore.dev> <307184.patch.767598a9fef9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
+Date: Sun, 28 Apr 2024 22:21:12 +0000
+Message-ID: <307431.rc1582421189@nixpkgs.nixlore.dev>
+In-Reply-To: <307431.rc1582090061@nixpkgs.nixlore.dev>
+References: <307431@nixpkgs.nixlore.dev> <307431.rc1582090061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307184#discussion_r1582419756
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#discussion_r1582421189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-> @@ -123,9 +129,28 @@ stdenv.mkDerivation (rec {
-> [...]
-> +      create libcxx.a
-> +      addlib $scratch/libcxx.a
-> +      addlib $scratch/libcxxabi.a
-> +      save
-> +      end
-> +    MRI
-> +      mv libcxx.a $out/lib/libc++.a
-> +      rm -rf $scratch
+> diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+> @@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      description = "User-friendly TeX/LaTeX authoring tool for the KDE desktop environment";
+>      homepage = "https://www.kde.org/applications/office/kile/";
+> -    maintainers = with lib.maintainers; [ fridh ];
 
-this can be simplified to:
-```suggestion
-     $AR -M <<MRI
-        create $out/lib/libc++.a
-        addlib $out/lib/libc++.a
-        addlib $libcxxabi
-        save
-        end
-    MRI
-```
-`ar` in newer versions of binutils can handle `+`.  (i initially was testing with ar from binutils 2.38 which can't handle `+`).
-
-also. note that gnu binutils adds objects to the archive in LIFO order, so when you look at the result `ar t result/lib/libc++.a` the objects will be reversed. this can be fixed, if desired, by adding an additional mri script.
-```bash
-      $AR -M <<MRI
-        create $out/lib/libc++.a
-        addlib $out/lib/libc++.a
-        save
-        end
-    MRI
-```
-this is what is done in the diff embedded in  https://github.com/NixOS/nixpkgs/pull/307184#issuecomment-2080457122
+@AndersonTorres I am not aware that we are checking this on nixpkgs level, likely some editor linter but I personally think it is fine to ignore that to explicitly document that the package have no maintainer.

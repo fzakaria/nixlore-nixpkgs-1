@@ -1,20 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] turbo: 1.11.3 -> 1.13.2
-Date: Sat, 27 Apr 2024 15:08:28 +0000
-Message-ID: <301781.r2026664310@nixpkgs.nixlore.dev>
-In-Reply-To: <301781@nixpkgs.nixlore.dev>
-References: <301781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opentelemetry-api: 1.23.0 -> 1.24.0
+Date: Sun, 28 Apr 2024 02:03:42 +0000
+Message-ID: <301950.closed.1714269822@nixpkgs.nixlore.dev>
+In-Reply-To: <301950@nixpkgs.nixlore.dev>
+References: <301950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301781#pullrequestreview-2026664310
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301950
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Several packages disable auto updates, some disable telemetry. 
-I don't think we have a set policy on it, what would you prefer?
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Closed without merging.

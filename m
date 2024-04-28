@@ -1,21 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koodo-reader: fix wrapper variable expansion
-Date: Sun, 28 Apr 2024 01:45:50 +0000
-Message-ID: <307288.r2026866916@nixpkgs.nixlore.dev>
-In-Reply-To: <307288@nixpkgs.nixlore.dev>
-References: <307288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.77.0 -> 0.77.1
+Date: Sun, 28 Apr 2024 01:50:10 +0000
+Message-ID: <307312.r2026867301@nixpkgs.nixlore.dev>
+In-Reply-To: <307312@nixpkgs.nixlore.dev>
+References: <307312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307288#pullrequestreview-2026866916
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307312#pullrequestreview-2026867301
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Fix works as expected when comparing to before the fix.
-
-(NB: filed issue for the underlying cause is #172583)
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
-Date: Sun, 28 Apr 2024 17:15:20 +0000
-Message-ID: <298641.c2081559896@nixpkgs.nixlore.dev>
-In-Reply-To: <298641@nixpkgs.nixlore.dev>
-References: <298641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: warn about buildFlags only when using buildPhase provided by buildGoModule
+Date: Sun, 28 Apr 2024 19:55:32 +0000
+Message-ID: <298847.c2081633454@nixpkgs.nixlore.dev>
+In-Reply-To: <298847@nixpkgs.nixlore.dev>
+References: <298847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2081559896
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298847#issuecomment-2081633454
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For `jq`: wouldn't it be better to add another `wrapProgram` to the `netdata` package rather than modify the service?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hmm, we already have a bunch of things we have in systemd's unit path, I'm not sure what does that buy us? Putting it in the netdata package means rebuilding the package, putting it in the service means rebuilding the service unit.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3842

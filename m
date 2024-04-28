@@ -1,19 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stduuid: fix cmake version
-Date: Sun, 28 Apr 2024 00:56:28 +0000
-Message-ID: <307320.rc1581982377@nixpkgs.nixlore.dev>
-In-Reply-To: <307320.rc1581917083@nixpkgs.nixlore.dev>
-References: <307320@nixpkgs.nixlore.dev> <307320.rc1581917083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-hashmap: init at 1.3.12
+Date: Sun, 28 Apr 2024 00:56:38 +0000
+Message-ID: <307346.c2081270213@nixpkgs.nixlore.dev>
+In-Reply-To: <307346@nixpkgs.nixlore.dev>
+References: <307346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307320#discussion_r1581982377
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307346#issuecomment-2081270213
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/stduuid/fix-version.patch b/pkgs/development/libraries/stduuid/fix-version.patch
-> @@ -0,0 +1,60 @@
-> +From c889d9f8b419ced3254ec552c81993bab81fa841 Mon Sep 17 00:00:00 2001
+See #https://github.com/NixOS/nixpkgs/pull/252573#issuecomment-2081268784.
 
-Use the long format with git hash.
+I updated the package to `by-name` style.
+
+This is a cherry-pick of that PR's commit, not a package that I added. So I believe it is acceptable that I merge it.

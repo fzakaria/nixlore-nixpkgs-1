@@ -1,40 +1,38 @@
 From: "Dan Callaghan" <djc@djc.id.au>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_python3Packages.fonttools:_4.49.0_=E2=86=92_4.51.0?=
-Date: Sun, 28 Apr 2024 03:15:17 +0000
-Message-ID: <307382.patch.83d65683a47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.glyphsets: add missing dependency on pyyaml
+Date: Sun, 28 Apr 2024 03:15:18 +0000
+Message-ID: <307382.patch.823676555d29@nixpkgs.nixlore.dev>
 In-Reply-To: <307382@nixpkgs.nixlore.dev>
 References: <307382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307382/commits/83d65683a47d34a1c34f9666f926c3cc59db0826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307382/commits/823676555d29c0390c19d8bb2ae32af06c4584bb
 X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fonttools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/glyphsets/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index be573a627e99..57e8372efa76 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "fonttools";
--  version = "4.49.0";
-+  version = "4.51.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner  = pname;
-     repo   = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-8xQVuAnIS/mwYKwI+ow0YArIP8wFTKWGLZ+NCgIFYok=";
-+    hash = "sha256-JUAFGLjyq/2OXlhTB6dIcO3Mq7Rx1HII+sg2TaQfPYU=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
+index 5decc00464a3..8d523b5929aa 100644
+--- a/pkgs/development/python-modules/glyphsets/default.nix
++++ b/pkgs/development/python-modules/glyphsets/default.nix
+@@ -6,6 +6,7 @@
+ , gflanguages
+ , glyphslib
+ , pytestCheckHook
++, pyyaml
+ , requests
+ , setuptools
+ , setuptools-scm
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+     fonttools
+     gflanguages
+     glyphslib
++    pyyaml
+     requests
+     setuptools
+     unicodedata2

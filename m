@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: remove vimplugin prefix
-Date: Sun, 28 Apr 2024 15:19:39 +0000
-Message-ID: <307167.rc1582200384@nixpkgs.nixlore.dev>
-In-Reply-To: <307167@nixpkgs.nixlore.dev>
-References: <307167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuifimanager: 4.0.0 -> 4.0.5
+Date: Sun, 28 Apr 2024 15:20:30 +0000
+Message-ID: <307438.c2081518622@nixpkgs.nixlore.dev>
+In-Reply-To: <307438@nixpkgs.nixlore.dev>
+References: <307438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307167#discussion_r1582200384
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307438#issuecomment-2081518622
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
-> @@ -415,7 +415,10 @@ rec {
->  
->    toVimPlugin = drv:
->      drv.overrideAttrs(oldAttrs: {
-> -      name = "vimplugin-${oldAttrs.name}";
-> +      name =
-> +        if lib.strings.hasPrefix "vimplugin" oldAttrs.name
-> +        then oldAttrs.name
-> +        else "vimplugin-${oldAttrs.name}";
+> sure, @NixOS/nixpkgs-merge-bot merge
 
-I am not sure about that. It's not a huge problem if the prefix is added several time IMO, aka we can catch it like you did.
-And if we really wanted to make the name idempotent, it would be best to check if it's a vimplugin already via passthru.vimPlugin.
+Try again with the exact message? Seems that it's not happy with the `sure` part: https://github.com/NixOS/nixpkgs-merge-bot/blob/cae47034242b6604db5199a73e5f4ce5121ffa74/nixpkgs_merge_bot/webhook/issue_comment.py#L33

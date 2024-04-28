@@ -1,27 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.12.4 -> 2.13.0
-Date: Sun, 28 Apr 2024 12:51:06 +0000
-Message-ID: <307020.rc1582150792@nixpkgs.nixlore.dev>
-In-Reply-To: <307020.rc1582150581@nixpkgs.nixlore.dev>
-References: <307020@nixpkgs.nixlore.dev> <307020.rc1582150581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Sun, 28 Apr 2024 13:03:13 +0000
+Message-ID: <306767.c2081478522@nixpkgs.nixlore.dev>
+In-Reply-To: <306767@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307020#discussion_r1582150792
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#issuecomment-2081478522
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-> @@ -371,18 +373,18 @@ let
-> [...]
-> -  version = "2.12.4";
-> +  version = "2.13.0";
->    src = fetchFromGitHub {
->      owner = "go-skynet";
->      repo = "LocalAI";
-> -    rev = "v${version}";
-> -    hash = "sha256-piu2B6u4ZfxiOd9SXrE7jiiiwL2SM8EqXo2s5qeKRl0=";
-> +    rev = "V${version}";
-
-which makes me update the hash
+I pushed 3 changes:
+- The expression now supports providing the 3 alternative ROM variants.
+- I created a `longdescription` to explain how to select a ROM variant and how to provide it.
+- I removed the explicitly set `-Og` optimization flag so that the one from `stdenv` is used (defaults to`-O2`)

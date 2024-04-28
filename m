@@ -1,15 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.7.8 -> 1.7.9
-Date: Sun, 28 Apr 2024 14:53:13 +0000
-Message-ID: <307463.c2081511369@nixpkgs.nixlore.dev>
-In-Reply-To: <307463@nixpkgs.nixlore.dev>
-References: <307463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyphen: 0.14.0 -> 0.15.0
+Date: Sun, 28 Apr 2024 14:53:44 +0000
+Message-ID: <307416.rc1582196464@nixpkgs.nixlore.dev>
+In-Reply-To: <307416.patch.9b2ca9d6269f@nixpkgs.nixlore.dev>
+References: <307416@nixpkgs.nixlore.dev> <307416.patch.9b2ca9d6269f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307463#issuecomment-2081511369
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307416#discussion_r1582196464
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/python-modules/pyphen/default.nix b/pkgs/development/python-modules/pyphen/default.nix
+> @@ -8,14 +8,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pyphen";
+> -  version = "0.14.0";
+> +  version = "0.15.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
+
+```suggestion
+  disabled = pythonOlder "3.8";
+```

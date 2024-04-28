@@ -1,26 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
-Date: Sun, 28 Apr 2024 03:14:55 +0000
-Message-ID: <304476.rc1582004108@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 03:15:30 +0000
+Message-ID: <304476.rc1582004161@nixpkgs.nixlore.dev>
 In-Reply-To: <304476.patch.87861b98b3ae@nixpkgs.nixlore.dev>
 References: <304476@nixpkgs.nixlore.dev> <304476.patch.87861b98b3ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1582004108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#discussion_r1582004161
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1578,9 +1578,8 @@ with pkgs;
->    aefs = callPackage ../tools/filesystems/aefs { };
+> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+> @@ -1,108 +1,169 @@
+> [...]
+> +
+> +  llvmPackages_15,
+> +  darwin
+>  }:
 >  
->    aegisub = callPackage ../by-name/ae/aegisub/package.nix ({
-> -    boost = boost179;
-> -    luajit = luajit.override { enable52Compat = true; };
-> -    wxGTK = wxGTK32;
-> +    ffmpeg = ffmpeg;
-> +    wxGTK = wxGTK31;
+>  let
+> +  # Fix https://github.com/boostorg/mpl/issues/69
+> +  inherit (llvmPackages_15) stdenv;
 
-Is there any workaround with wxGTK32? wxGTK31 is deprecated since 2022.
+Same question for llvmPackages_15.

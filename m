@@ -1,69 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semgrep: 1.69.0 -> 1.70.0
-Date: Sun, 28 Apr 2024 11:40:08 +0000
-Message-ID: <307439.patch.2d6ebfc3eca4@nixpkgs.nixlore.dev>
-In-Reply-To: <307439@nixpkgs.nixlore.dev>
-References: <307439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/knot: use a more precise type for .settings
+Date: Sun, 28 Apr 2024 11:42:16 +0000
+Message-ID: <307440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307439/commits/2d6ebfc3eca408ade6b49dcd37cd8a0fa2ac3e35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307440
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/semgrep/common.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+See discussion on PR #304373
 
-diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
-index 9fb3ae427a2e..ee56a4c9d82d 100644
---- a/pkgs/tools/security/semgrep/common.nix
-+++ b/pkgs/tools/security/semgrep/common.nix
-@@ -1,9 +1,9 @@
- { lib }:
- 
- rec {
--  version = "1.69.0";
-+  version = "1.70.0";
- 
--  srcHash = "sha256-LA0mRuYJg97tMbmlmJpZ8wQc83S/jXNWBUjcoXSqoVo=";
-+  srcHash = "sha256-+fpXHUqTltS+eHvX5qVSLqJkFZGXJ6fTmezDdkocXmY=";
- 
-   # submodule dependencies
-   # these are fetched so we:
-@@ -13,8 +13,8 @@ rec {
-     "cli/src/semgrep/semgrep_interfaces" = {
-       owner = "semgrep";
-       repo = "semgrep-interfaces";
--      rev = "d5b91fa4f6a03240db31e9bbbc5376a99bc8eeea";
--      hash = "sha256-IQ22HvO0gHAfbZrt+bz1yMb/XRZOU+z03X+SOK9iDQs=";
-+      rev = "df63c8fe4695d742eb7c027cd5d12ccbb3395dab";
-+      hash = "sha256-UHF0rGKYCiefU42bk5T3oBW2GYT4HGSmRQYprfneOlY=";
-     };
-   };
- 
-@@ -25,19 +25,19 @@ rec {
-   core = {
-     x86_64-linux = {
-       platform = "any";
--      hash = "sha256-QFE8NzGW2kkP5xtmbXgxE1OAxz6z7MT8wW/EmIVMgHE=";
-+      hash = "sha256-DjIv5LTOZbjIr8BFqnIpH5h09KtxrggtA3xdCZ+OvZ8=";
-     };
-     aarch64-linux = {
-       platform = "musllinux_1_0_aarch64.manylinux2014_aarch64";
--      hash = "sha256-E1fGT5TO2DbP4oYtkRs794jXGOp75q3o+xlOao8E7Lk=";
-+      hash = "sha256-09zeVoSb61WeKHJZOLIHXHP+m6X5k7x38iU8jlpubBk=";
-     };
-     x86_64-darwin = {
-       platform = "macosx_10_14_x86_64";
--      hash = "sha256-oWY57rQvxjMIhzjR62cpIVmKynmdF3zQOLMHBjbf1ig=";
-+      hash = "sha256-nRpkJEeO8/cQmScg8vNuRLFfKcJZ7vG7pP37FqgcNlQ=";
-     };
-     aarch64-darwin = {
-       platform = "macosx_11_0_arm64";
--      hash = "sha256-L2eFkahzwfBzPcx7Zq+NhtgJvBq5W1vZ4m1YNQ3dWAo=";
-+      hash = "sha256-SzqFYyWJFNyW5H5xEcxF1GsuLK9GoaqiAx94X754QpI=";
-     };
-   };
- 
+## Things done
+
+- Build-related checklist items are not applicable here
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)): `nixosTests.knot`, `.kea`, `.prometheus-exporters.knot`
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307440
+base-commit: cc1c4a2832714f26c7e226bb3a8b73f4903383a8

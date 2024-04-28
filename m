@@ -1,19 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel-hashmap: init at 1.3.12
-Date: Sun, 28 Apr 2024 00:56:38 +0000
-Message-ID: <307346.c2081270213@nixpkgs.nixlore.dev>
-In-Reply-To: <307346@nixpkgs.nixlore.dev>
-References: <307346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodeinfo: init at 0.3.2
+Date: Sun, 28 Apr 2024 01:02:54 +0000
+Message-ID: <307090.c2081271707@nixpkgs.nixlore.dev>
+In-Reply-To: <307090@nixpkgs.nixlore.dev>
+References: <307090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307346#issuecomment-2081270213
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307090#issuecomment-2081271707
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #https://github.com/NixOS/nixpkgs/pull/252573#issuecomment-2081268784.
+@xzfc sorry to ask but `nix-repl> :b nodeinfo` don't work (on my pc) - sorry I'm still learning to package ;)
 
-I updated the package to `by-name` style.
-
-This is a cherry-pick of that PR's commit, not a package that I added. So I believe it is acceptable that I merge it.
+can you please point me to the specific docs?

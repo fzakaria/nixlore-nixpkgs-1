@@ -1,17 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc-tweaks-gtk: init at 0-unstable-2024-04-07
-Date: Sun, 28 Apr 2024 11:33:37 +0000
-Message-ID: <307434.r2026982498@nixpkgs.nixlore.dev>
-In-Reply-To: <307434@nixpkgs.nixlore.dev>
-References: <307434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
+Date: Sun, 28 Apr 2024 11:39:50 +0000
+Message-ID: <307431.rc1582090061@nixpkgs.nixlore.dev>
+In-Reply-To: <307431.patch.5772ac5a7591@nixpkgs.nixlore.dev>
+References: <307431@nixpkgs.nixlore.dev> <307431.patch.5772ac5a7591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307434#pullrequestreview-2026982498
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#discussion_r1582090061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+> @@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      description = "User-friendly TeX/LaTeX authoring tool for the KDE desktop environment";
+>      homepage = "https://www.kde.org/applications/office/kile/";
+> -    maintainers = with lib.maintainers; [ fridh ];
 
-reword the commit - you forgot the `...: init at ...`
+Please keep the maintainers line, sot hat it is obvious that the package has no maintainer.

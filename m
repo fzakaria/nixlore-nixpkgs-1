@@ -1,8 +1,8 @@
 From: "purrpurrn" <purrpurrn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpvScripts.memo: init at 0-unstable-2023-10-31
-Date: Sun, 28 Apr 2024 20:53:32 +0000
-Message-ID: <288105.closed.1714337612@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 21:02:10 +0000
+Message-ID: <288105.reopened.1714338130@nixpkgs.nixlore.dev>
 In-Reply-To: <288105@nixpkgs.nixlore.dev>
 References: <288105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

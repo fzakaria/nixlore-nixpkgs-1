@@ -1,20 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfautomv: 0.5.4 -> 0.6.2
-Date: Sat, 27 Apr 2024 23:49:44 +0000
-Message-ID: <298656.c2081252713@nixpkgs.nixlore.dev>
-In-Reply-To: <298656@nixpkgs.nixlore.dev>
-References: <298656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.quantile-forest: init at 1.3.4
+Date: Sun, 28 Apr 2024 09:43:29 +0000
+Message-ID: <298571.rc1582072463@nixpkgs.nixlore.dev>
+In-Reply-To: <298571.patch.600500636510@nixpkgs.nixlore.dev>
+References: <298571@nixpkgs.nixlore.dev> <298571.patch.600500636510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298656#issuecomment-2081252713
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298571#discussion_r1582072463
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from ofborg:
+> diff --git a/pkgs/development/python-modules/quantile-forest/default.nix b/pkgs/development/python-modules/quantile-forest/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    repo = "quantile-forest";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-hzLJq0y+qjc48PfHW3i73x9safGOy0V1HEQ5WR8IXpI=";
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
+> +    cython_3
+
+```suggestion
+    cython
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/hm0c2b6k214dwg8i14a9k9gnadbqwbbb-tfautomv-0.6.2-go-modules.drv':
-         specified: sha256-Wc5hpiHL5I01IodcHX0IzeKfthkFS7SuUxmaxOU6WkA=
-            got:    sha256-BZ8IhVPxZTPQXBotFBrxV3dfwvst0te8R84I/urq3gY=
-```
+`cython` should refer to cython 3 now.

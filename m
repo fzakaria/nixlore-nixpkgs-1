@@ -1,47 +1,74 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moodle-dl: 2.2.2.4 -> 2.3.7, add update script
-Date: Sun, 28 Apr 2024 08:09:03 +0000
-Message-ID: <307421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xmpppy: init at 0.7.1
+Date: Sun, 28 Apr 2024 08:09:04 +0000
+Message-ID: <307421.patch.a406a5c66e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <307421@nixpkgs.nixlore.dev>
+References: <307421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421/commits/a406a5c66e6ab2d9a27192617618c2617ac429c8
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xmpppy/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xmpppy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307421
-base-commit: f83721777dbfa3199b91c9b6e967fbbb3dfbe3f0
+diff --git a/pkgs/development/python-modules/xmpppy/default.nix b/pkgs/development/python-modules/xmpppy/default.nix
+new file mode 100644
+index 000000000000..648508d35414
+--- /dev/null
++++ b/pkgs/development/python-modules/xmpppy/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gitUpdater,
++  six,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "xmpppy";
++  version = "0.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "xmpppy";
++    repo = "xmpppy";
++    rev = "refs/tags/${version}";
++    hash = "sha256-SnzIjEWSCdiCtD8bmPTH02JprmZhrABB4HCqtt2RBuk=";
++  };
++
++  dependencies = [ six ];
++
++  build-system = [ setuptools ];
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = with lib; {
++    description = "Python 2/3 implementation of XMPP";
++    homepage = "https://github.com/xmpppy/xmpppy";
++    changelog = "https://github.com/xmpppy/xmpppy/blob/${version}/CHANGES.rst";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ jopejoe1 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f1d1e3da3068..adf1c4bd4f94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17021,6 +17021,8 @@ self: super: with self; {
+ 
+   xmodem = callPackage ../development/python-modules/xmodem { };
+ 
++  xmpppy = callPackage ../development/python-modules/xmpppy { };
++
+   xnatpy = callPackage ../development/python-modules/xnatpy { };
+ 
+   xnd = callPackage ../development/python-modules/xnd { };

@@ -1,15 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "brettmc" <brettmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x3270: 4.0ga9 -> 4.3ga8
-Date: Sun, 28 Apr 2024 03:25:46 +0000
-Message-ID: <304988.c2081309318@nixpkgs.nixlore.dev>
-In-Reply-To: <304988@nixpkgs.nixlore.dev>
-References: <304988@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
+Date: Sun, 28 Apr 2024 11:55:26 +0000
+Message-ID: <304809.c2081449511@nixpkgs.nixlore.dev>
+In-Reply-To: <304809@nixpkgs.nixlore.dev>
+References: <304809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304988#issuecomment-2081309318
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809#issuecomment-2081449511
+X-GitHub-Login: brettmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Thanks for the info, I've since added macos to our builds, and it successfully revealed the issue reported here. There should be a new version in the coming days, and hopefully this will be the last macos incompatibility that makes it out into the wild.

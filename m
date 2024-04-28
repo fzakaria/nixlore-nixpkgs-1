@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.7.8 -> 1.7.9
-Date: Sun, 28 Apr 2024 14:54:40 +0000
-Message-ID: <307463.c2081511858@nixpkgs.nixlore.dev>
-In-Reply-To: <307463@nixpkgs.nixlore.dev>
-References: <307463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.57.5 -> 0.57.12
+Date: Sun, 28 Apr 2024 14:54:50 +0000
+Message-ID: <307412.c2081511894@nixpkgs.nixlore.dev>
+In-Reply-To: <307412@nixpkgs.nixlore.dev>
+References: <307412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307463#issuecomment-2081511858
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307412#issuecomment-2081511894
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Closing due to the conflict.

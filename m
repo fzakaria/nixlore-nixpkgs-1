@@ -1,83 +1,50 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python311Packages.papermill: 2.5.0 -> 2.6.0
-Date: Sun, 28 Apr 2024 04:38:56 +0000
-Message-ID: <307396.patch.4388b09ee0f1@nixpkgs.nixlore.dev>
-In-Reply-To: <307396@nixpkgs.nixlore.dev>
-References: <307396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-clone: fix compilation on Darwin
+Date: Sun, 28 Apr 2024 04:41:39 +0000
+Message-ID: <307397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307396/commits/4388b09ee0f12f64dea862f413e33f4c717f473f
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307397
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nteract/papermill/compare/refs/tags/2.5.0...2.6.0
----
- .../python-modules/papermill/default.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
-index b419398eef99..743812b84b62 100644
---- a/pkgs/development/python-modules/papermill/default.nix
-+++ b/pkgs/development/python-modules/papermill/default.nix
-@@ -1,5 +1,7 @@
- { lib
- , stdenv
-+, aiohttp
-+, ansicolors
- , azure-datalake-store
- , azure-identity
- , azure-storage-blob
-@@ -17,8 +19,8 @@
- , pygithub
- , pytest-mock
- , pytestCheckHook
-+, pythonAtLeast
- , pythonOlder
--, pythonRelaxDepsHook
- , pyyaml
- , requests
- , setuptools
-@@ -28,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "papermill";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -37,19 +39,14 @@ buildPythonPackage rec {
-     owner = "nteract";
-     repo = "papermill";
-     rev = "refs/tags/${version}";
--    hash = "sha256-x6f5hhTdOPDVFiBvRhfrXq1wd5keYiuUshXnT0IkjX0=";
-+    hash = "sha256-NxC5+hRDdMCl/7ZIho5ml4hdENrgO+wzi87GRPeMv8Q=";
-   };
- 
--  pythonRelaxDeps = [
--    "aiohttp"
--  ];
--
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     pyyaml
-     nbformat
-@@ -58,6 +55,9 @@ buildPythonPackage rec {
-     requests
-     entrypoints
-     tenacity
-+    ansicolors
-+  ] ++ lib.optionals (pythonAtLeast "3.12") [
-+    aiohttp
-   ];
- 
-   passthru.optional-dependencies = {
+## Description of changes
+
+[cargo-clone currently fails to link due to a missing framework (CoreServices)](https://hydra.nixos.org/build/256045258/nixlog/3). Fix it by adding CoreServices to `buildInputs`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307397
+base-commit: 91376bd301d53d0946a5dfb8fb235cfbb7104382

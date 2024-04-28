@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlt: 7.22.0 -> 7.24.0
-Date: Sun, 28 Apr 2024 01:44:12 +0000
-Message-ID: <307358.patch.5b3afe506883@nixpkgs.nixlore.dev>
-In-Reply-To: <307358@nixpkgs.nixlore.dev>
-References: <307358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: fix wrapper variable expansion
+Date: Sun, 28 Apr 2024 01:45:50 +0000
+Message-ID: <307288.r2026866916@nixpkgs.nixlore.dev>
+In-Reply-To: <307288@nixpkgs.nixlore.dev>
+References: <307288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307358/commits/5b3afe50688322714a6cef954d63417f88012901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307288#pullrequestreview-2026866916
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mlt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index abe368f2ea62..672bb36609ec 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -40,13 +40,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mlt";
--  version = "7.22.0";
-+  version = "7.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "mlt";
-     rev = "v${version}";
--    hash = "sha256-vJKpeEdQIWBQRRdDui5ibSZtD8qUlDZBD+UQE+0cQqk=";
-+    hash = "sha256-nQ9uRip6i9+/MziU4gQq1ah712J6f94cFQWTDYRjzyE=";
-   };
- 
-   nativeBuildInputs = [
+Fix works as expected when comparing to before the fix.
+
+(NB: filed issue for the underlying cause is #172583)
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: timeout
-Date: Sun, 28 Apr 2024 13:43:58 +0000
-Message-ID: <307462.c2081489545@nixpkgs.nixlore.dev>
-In-Reply-To: <307462@nixpkgs.nixlore.dev>
-References: <307462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
+Date: Sun, 28 Apr 2024 13:45:13 +0000
+Message-ID: <307431.rc1582161682@nixpkgs.nixlore.dev>
+In-Reply-To: <307431.rc1582090061@nixpkgs.nixlore.dev>
+References: <307431@nixpkgs.nixlore.dev> <307431.rc1582090061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2081489545
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#discussion_r1582161682
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have noted that down. I've updated the additional context section.
+> diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+> @@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      description = "User-friendly TeX/LaTeX authoring tool for the KDE desktop environment";
+>      homepage = "https://www.kde.org/applications/office/kile/";
+> -    maintainers = with lib.maintainers; [ fridh ];
+
+This was not a blocker from my side, I was legitimately asking why the linter complained about this.

@@ -1,15 +1,15 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Foldingathome ROCM GPU Support
-Date: Sat, 27 Apr 2024 23:20:40 +0000
-Message-ID: <304868.c2081233779@nixpkgs.nixlore.dev>
-In-Reply-To: <304868@nixpkgs.nixlore.dev>
-References: <304868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fast-histogram: 0.12 -> 0.14
+Date: Sun, 28 Apr 2024 02:51:58 +0000
+Message-ID: <304899.merged.1714272718@nixpkgs.nixlore.dev>
+In-Reply-To: <304899@nixpkgs.nixlore.dev>
+References: <304899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304868#issuecomment-2081233779
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304899
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I just realized `extraPkgs` isn't available. Thank you anyways for trying to help
+Merged into master as 781e589d07516ceedb6cbebb9678e9fe3b972734.

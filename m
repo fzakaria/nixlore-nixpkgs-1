@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-docutils: 0.20.0.20240406 -> 0.21.0.20240423
-Date: Sun, 28 Apr 2024 09:05:38 +0000
-Message-ID: <307328.merged.1714295138@nixpkgs.nixlore.dev>
-In-Reply-To: <307328@nixpkgs.nixlore.dev>
-References: <307328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.maestral: 1.9.2 -> 1.9.3
+Date: Sun, 28 Apr 2024 09:08:00 +0000
+Message-ID: <307414.c2081403020@nixpkgs.nixlore.dev>
+In-Reply-To: <307414@nixpkgs.nixlore.dev>
+References: <307414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307414#issuecomment-2081403020
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c375247b6df7d97ff006680821b0f3b3287eea76.
+Bigger PR already exists at https://github.com/NixOS/nixpkgs/pull/305814 if someone would only care to merge it.

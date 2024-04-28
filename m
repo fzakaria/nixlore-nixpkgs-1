@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpris-scrobbler: 0.5.0 -> 0.5.2
-Date: Sun, 28 Apr 2024 21:42:48 +0000
-Message-ID: <307565.patch.2e492cd65f92@nixpkgs.nixlore.dev>
-In-Reply-To: <307565@nixpkgs.nixlore.dev>
-References: <307565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] {,ungoogled-}chromium: 124.0.6367.60 -> 124.0.6367.91, chromedriver: 123.0.6312.122 -> 124.0.6367.91
+Date: Sun, 28 Apr 2024 21:43:31 +0000
+Message-ID: <307566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307565/commits/2e492cd65f9228f3daf7c12fd4e520d3dd69d514
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307566
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/mpris-scrobbler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #307308.
 
-diff --git a/pkgs/tools/audio/mpris-scrobbler/default.nix b/pkgs/tools/audio/mpris-scrobbler/default.nix
-index a5e7b2483305..13070ea70513 100644
---- a/pkgs/tools/audio/mpris-scrobbler/default.nix
-+++ b/pkgs/tools/audio/mpris-scrobbler/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mpris-scrobbler";
--  version = "0.5.0";
-+  version = "0.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "mariusor";
-     repo = "mpris-scrobbler";
-     rev = "v${version}";
--    sha256 = "sha256-HUEUkVL5d6FD698k8iSCJMNeSo8vGJCsExJW/E0EWpQ=";
-+    sha256 = "sha256-Gpgiu3wdxP4XjHzl1S4/wpTh2ZJjqowsD8wpbZuaySs=";
-   };
- 
-   postPatch = ''
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307566
+base-commit: 007064b6be0e8cb970d6e1a8902c30a3e99167e3

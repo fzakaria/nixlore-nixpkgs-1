@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/akkoma: Don't warn if no installWrapper
-Date: Sat, 27 Apr 2024 13:38:29 +0000
-Message-ID: <274389.merged.1714225109@nixpkgs.nixlore.dev>
-In-Reply-To: <274389@nixpkgs.nixlore.dev>
-References: <274389@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Kodi skin.arctic.horizon.2
+Date: Sun, 28 Apr 2024 00:07:40 +0000
+Message-ID: <274150.c2081257052@nixpkgs.nixlore.dev>
+In-Reply-To: <274150@nixpkgs.nixlore.dev>
+References: <274150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274389
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274150#issuecomment-2081257052
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e0b0c270792db5b30bae72b9c7fa45176a1474a.
+many `kodi` skins actually modify their own source code when they run which is incompatible with nix ... and frankly horrifying from a security point of view :cold_sweat: 
+
+it is unlikely we will add any `kodi` skins to nixpkgs

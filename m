@@ -1,39 +1,70 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/5]_gedit:_46.2_=E2=86=92_47.0?=
-Date: Sun, 28 Apr 2024 14:51:10 +0000
-Message-ID: <307483.patch.094802616669@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gnome-latex: adapt for libgedit-tepl rename
+Date: Sun, 28 Apr 2024 14:51:11 +0000
+Message-ID: <307483.patch.d062f067d87f@nixpkgs.nixlore.dev>
 In-Reply-To: <307483@nixpkgs.nixlore.dev>
 References: <307483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307483/commits/094802616669a2d50c612ccc8d185cb7c625bbd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307483/commits/d062f067d87f975951252a04c88da1126e9d2a3d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gedit/-/compare/46.2...47.0
 ---
- pkgs/applications/editors/gedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/gnome-latex/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/gedit/default.nix b/pkgs/applications/editors/gedit/default.nix
-index 7b2b36c9625f..9ec2d3329c1d 100644
---- a/pkgs/applications/editors/gedit/default.nix
-+++ b/pkgs/applications/editors/gedit/default.nix
-@@ -30,13 +30,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "46.2";
-+  version = "47.0";
- 
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
--    sha256 = "wIZkErrRR+us4tKC/8u1oOmjBLIP1VZAvuIcgebVAe8=";
-+    sha256 = "+kpZfjTHbUrJFDG1rm4ZHJbGsK8XAuCJmrNRme36G/o=";
+diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
+index 02012cbe7457..f78407731d26 100644
+--- a/pkgs/applications/editors/gnome-latex/default.nix
++++ b/pkgs/applications/editors/gnome-latex/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , autoreconfHook
+ , gtk-doc
+ , vala
+@@ -8,7 +9,6 @@
+ , wrapGAppsHook
+ , gsettings-desktop-schemas
+ , gspell
+-, libgedit-amtk
+ , libgedit-gtksourceview
+ , libgedit-tepl
+ , libgee
+@@ -29,6 +29,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1nVVY5sqFaiuvVTzNTVORP40MxQ648s8ynqOJvgRKto=";
    };
  
-   patches = [
++  patches = [
++    # Adapt for Tepl -> libgedit-tepl rename
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/swilmet/gnome-latex/-/commit/41e532c427f43a5eed9081766963d6e29a9975a1.patch";
++      hash = "sha256-gu8o/er4mP92dE5gWg9lGx5JwTHB8ytk3EMNlwlIpq4=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
+@@ -45,7 +53,6 @@ stdenv.mkDerivation rec {
+     glib
+     gsettings-desktop-schemas
+     gspell
+-    libgedit-amtk
+     libgedit-gtksourceview
+     libgedit-tepl
+     libgee
+@@ -66,7 +73,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Apps/GNOME-LaTeX";
++    homepage = "https://gitlab.gnome.org/swilmet/gnome-latex";
+     description = "A LaTeX editor for the GNOME desktop";
+     maintainers = with maintainers; [ manveru bobby285271 ];
+     license = licenses.gpl3Plus;

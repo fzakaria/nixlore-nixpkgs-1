@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 33.0.2 -> 33.1.0
-Date: Sun, 28 Apr 2024 14:55:48 +0000
-Message-ID: <307485.patch.dd7a10fac877@nixpkgs.nixlore.dev>
-In-Reply-To: <307485@nixpkgs.nixlore.dev>
-References: <307485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 2.26.0 -> 2.26.1
+Date: Sun, 28 Apr 2024 14:55:56 +0000
+Message-ID: <307407.r2027141305@nixpkgs.nixlore.dev>
+In-Reply-To: <307407@nixpkgs.nixlore.dev>
+References: <307407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307485/commits/dd7a10fac877d605b1cc91d3f3e94471d180622a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307407#pullrequestreview-2027141305
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 0d268502b14f..9b3ea171b4f5 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.0.2";
-+  version = "33.1.0";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
-     in {
-       gtk3 = fetchzip {
-         urls = urlRegionVariants "gtk3";
--        hash = "sha256-Kahnwlj9PIWB24lvH6h9cZK459NW2Vo2g6ckuv0Ax48=";
-+        hash = "sha256-qjztSvNL7KNFG3sszgk5qH77do0HFQ8YTrgjFi2ZM00=";
-       };
-       gtk2 = fetchzip {
-         urls = urlRegionVariants "gtk2";
--        hash = "sha256-XOiLGmU8O96clUpnp/OkzXmWR1PJ2AdzbVFj6adbcvY=";
-+        hash = "sha256-q4zAmnCN9SHGb8PthjAx7d5FKq/oAQ8c0R+U1SWqjAA=";
-       };
-     };
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

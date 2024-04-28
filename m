@@ -1,50 +1,54 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-clone: fix compilation on Darwin
-Date: Sun, 28 Apr 2024 04:41:39 +0000
-Message-ID: <307397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-clone: fix compilation on Darwin
+Date: Sun, 28 Apr 2024 04:41:40 +0000
+Message-ID: <307397.patch.23bc499189db@nixpkgs.nixlore.dev>
+In-Reply-To: <307397@nixpkgs.nixlore.dev>
+References: <307397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307397/commits/23bc499189dbfd1e5131182cb768ea067dac836b
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-[cargo-clone currently fails to link due to a missing framework (CoreServices)](https://hydra.nixos.org/build/256045258/nixlog/3). Fix it by adding CoreServices to `buildInputs`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cargo-clone currently fails to link due to a missing framework
+(CoreServices). Fix it by adding CoreServices to buildInputs.
 ---
+ pkgs/development/tools/rust/cargo-clone/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307397
-base-commit: 91376bd301d53d0946a5dfb8fb235cfbb7104382
+diff --git a/pkgs/development/tools/rust/cargo-clone/default.nix b/pkgs/development/tools/rust/cargo-clone/default.nix
+index 4ad07b579347..8ce7e006dce7 100644
+--- a/pkgs/development/tools/rust/cargo-clone/default.nix
++++ b/pkgs/development/tools/rust/cargo-clone/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , openssl
+ , stdenv
++, CoreServices
+ , Security
+ , SystemConfiguration
+ }:
+@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
++    CoreServices
+     Security
+     SystemConfiguration
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2f49bd9d1f8..4561001c30b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16683,7 +16683,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
+   cargo-clone = callPackage ../development/tools/rust/cargo-clone {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+   };
+   cargo-codspeed = callPackage ../development/tools/rust/cargo-codspeed {
+     rustPlatform = makeRustPlatform {

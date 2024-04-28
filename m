@@ -1,19 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.11.29 -> 3.11.30
-Date: Sun, 28 Apr 2024 18:17:17 +0000
-Message-ID: <307510.r2027210220@nixpkgs.nixlore.dev>
-In-Reply-To: <307510@nixpkgs.nixlore.dev>
-References: <307510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] freeipa: 4.11.0 -> 4.11.1
+Date: Sun, 28 Apr 2024 18:19:35 +0000
+Message-ID: <307480.r2027210591@nixpkgs.nixlore.dev>
+In-Reply-To: <307480@nixpkgs.nixlore.dev>
+References: <307480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307510#pullrequestreview-2027210220
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307480#pullrequestreview-2027210591
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
+`nixpkgs-review` happy, nixos x86_64
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,39 +1,47 @@
-From: "Colin" <colin@uninsane.org>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus_cplusplus: support cross compilation
-Date: Sun, 28 Apr 2024 08:07:11 +0000
-Message-ID: <307420.patch.da2f92606e01@nixpkgs.nixlore.dev>
-In-Reply-To: <307420@nixpkgs.nixlore.dev>
-References: <307420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] moodle-dl: 2.2.2.4 -> 2.3.7, add update script
+Date: Sun, 28 Apr 2024 08:09:03 +0000
+Message-ID: <307421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307420/commits/da2f92606e013202b67d85aa58b3bd986a3c93c8
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building examples requires executing a `dbusxx-xml2cpp` helper which is
-built earlier in the build process (for the host architecture), with no
-easy way to patch it for the correct architecture, so disable examples.
----
- pkgs/development/libraries/dbus-cplusplus/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/dbus-cplusplus/default.nix b/pkgs/development/libraries/dbus-cplusplus/default.nix
-index 310016363253..13776e891ce5 100644
---- a/pkgs/development/libraries/dbus-cplusplus/default.nix
-+++ b/pkgs/development/libraries/dbus-cplusplus/default.nix
-@@ -52,7 +52,12 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus glib expat ];
- 
--  configureFlags = [ "--disable-ecore" "--disable-tests" ];
-+  configureFlags = [
-+    "--disable-ecore"
-+    "--disable-tests"
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    "--disable-examples"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://dbus-cplusplus.sourceforge.net";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307421
+base-commit: f83721777dbfa3199b91c9b6e967fbbb3dfbe3f0

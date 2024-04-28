@@ -1,27 +1,15 @@
 From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cloak-pt: init at 2.9.0
-Date: Sun, 28 Apr 2024 14:26:43 +0000
-Message-ID: <294662.rc1582191390@nixpkgs.nixlore.dev>
-In-Reply-To: <294662.patch.59c11c6cabff@nixpkgs.nixlore.dev>
-References: <294662@nixpkgs.nixlore.dev> <294662.patch.59c11c6cabff@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 14:28:34 +0000
+Message-ID: <294662.r2027108019@nixpkgs.nixlore.dev>
+In-Reply-To: <294662@nixpkgs.nixlore.dev>
+References: <294662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#discussion_r1582191390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#pullrequestreview-2027108019
 X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloak-pt/package.nix b/pkgs/by-name/cl/cloak-pt/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  fetchFromGitHub,
-> +}:
-> +buildGoModule {
-> +  pname = "Cloak";
-> +  version = "2.8.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "BANanaD3V"; # Actual upstream (cbeuw) got a go.mod issue so we use this
-
-https://github.com/cbeuw/Cloak/pull/256 was merged, so you can use upstream
+Changes requested.

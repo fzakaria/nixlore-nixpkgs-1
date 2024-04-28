@@ -1,117 +1,161 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] codux: migrate to `by-name` overlay
-Date: Sun, 28 Apr 2024 06:58:28 +0000
-Message-ID: <307415.patch.add9ba5e9952@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] karmor: migrate to `by-name` overlay
+Date: Sun, 28 Apr 2024 06:58:29 +0000
+Message-ID: <307415.patch.de973ce81f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <307415@nixpkgs.nixlore.dev>
 References: <307415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307415/commits/add9ba5e9952e17250b67b80d8e8d951df11d625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307415/commits/de973ce81f4d11c9879957e6965772117783c455
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/codux/default.nix | 35 ---------------------
- pkgs/by-name/co/codux/package.nix           | 35 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 --
- 3 files changed, 35 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/applications/editors/codux/default.nix
- create mode 100644 pkgs/by-name/co/codux/package.nix
+ .../networking/cluster/karmor/default.nix     | 57 -------------------
+ pkgs/by-name/ka/karmor/package.nix            | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/karmor/default.nix
+ create mode 100644 pkgs/by-name/ka/karmor/package.nix
 
-diff --git a/pkgs/applications/editors/codux/default.nix b/pkgs/applications/editors/codux/default.nix
+diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
 deleted file mode 100644
-index e364aa5c7b01..000000000000
---- a/pkgs/applications/editors/codux/default.nix
+index b87c022d67a8..000000000000
+--- a/pkgs/applications/networking/cluster/karmor/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,57 +0,0 @@
 -{ lib
--, appimageTools
--, fetchurl
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, testers
+-, karmor
 -}:
 -
--let
--  pname = "codux";
--  version = "15.25.0";
+-buildGoModule rec {
+-  pname = "karmor";
+-  version = "1.2.1";
 -
--  src = fetchurl {
--    url = "https://github.com/wixplosives/codux-versions/releases/download/${version}/Codux-${version}.x86_64.AppImage";
--    sha256 = "sha256-9hO0n+ARAqwYWCbDAKpna1zS3pjHykB3+c6wunWrc6o=";
+-  src = fetchFromGitHub {
+-    owner = "kubearmor";
+-    repo = "kubearmor-client";
+-    rev = "v${version}";
+-    hash = "sha256-NNCV/+Jh/tjc7SC4E9/gtiVthVmAxZBOyW3MFISbkH4=";
 -  };
 -
--  appimageContents = appimageTools.extractType2 { inherit pname version src; };
--in
+-  vendorHash = "sha256-CKOZxmUVZWFb7cc+amPwyMv5ScujWeipEqm95m63SYk=";
 -
--appimageTools.wrapType2 rec {
--  inherit pname version src;
+-  nativeBuildInputs = [ installShellFiles ];
 -
--  extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
--    cp -r ${appimageContents}/usr/share/icons $out/share
--    substituteInPlace $out/share/applications/${pname}.desktop  --replace 'Exec=AppRun' 'Exec=${pname}'
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X=github.com/kubearmor/kubearmor-client/selfupdate.BuildDate=1970-01-01"
+-    "-X=github.com/kubearmor/kubearmor-client/selfupdate.GitSummary=${version}"
+-  ];
+-
+-  # integration tests require network access
+-  doCheck = false;
+-
+-  postInstall = ''
+-    mv $out/bin/{kubearmor-client,karmor}
+-    installShellCompletion --cmd karmor \
+-      --bash <($out/bin/karmor completion bash) \
+-      --fish <($out/bin/karmor completion fish) \
+-      --zsh  <($out/bin/karmor completion zsh)
 -  '';
 -
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = karmor;
+-      command = "karmor version || true";
+-    };
+-  };
+-
 -  meta = with lib; {
--    description = "A visual IDE for React";
--    homepage = "https://www.codux.com";
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ dit7ya kashw2 ];
--    mainProgram = "codux";
+-    description = "A client tool to help manage KubeArmor";
+-    mainProgram = "karmor";
+-    homepage = "https://kubearmor.io";
+-    changelog = "https://github.com/kubearmor/kubearmor-client/releases/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ urandom kashw2 ];
 -  };
 -}
-diff --git a/pkgs/by-name/co/codux/package.nix b/pkgs/by-name/co/codux/package.nix
+diff --git a/pkgs/by-name/ka/karmor/package.nix b/pkgs/by-name/ka/karmor/package.nix
 new file mode 100644
-index 000000000000..e364aa5c7b01
+index 000000000000..b87c022d67a8
 --- /dev/null
-+++ b/pkgs/by-name/co/codux/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/ka/karmor/package.nix
+@@ -0,0 +1,57 @@
 +{ lib
-+, appimageTools
-+, fetchurl
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, testers
++, karmor
 +}:
 +
-+let
-+  pname = "codux";
-+  version = "15.25.0";
++buildGoModule rec {
++  pname = "karmor";
++  version = "1.2.1";
 +
-+  src = fetchurl {
-+    url = "https://github.com/wixplosives/codux-versions/releases/download/${version}/Codux-${version}.x86_64.AppImage";
-+    sha256 = "sha256-9hO0n+ARAqwYWCbDAKpna1zS3pjHykB3+c6wunWrc6o=";
++  src = fetchFromGitHub {
++    owner = "kubearmor";
++    repo = "kubearmor-client";
++    rev = "v${version}";
++    hash = "sha256-NNCV/+Jh/tjc7SC4E9/gtiVthVmAxZBOyW3MFISbkH4=";
 +  };
 +
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-+in
++  vendorHash = "sha256-CKOZxmUVZWFb7cc+amPwyMv5ScujWeipEqm95m63SYk=";
 +
-+appimageTools.wrapType2 rec {
-+  inherit pname version src;
++  nativeBuildInputs = [ installShellFiles ];
 +
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+    substituteInPlace $out/share/applications/${pname}.desktop  --replace 'Exec=AppRun' 'Exec=${pname}'
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/kubearmor/kubearmor-client/selfupdate.BuildDate=1970-01-01"
++    "-X=github.com/kubearmor/kubearmor-client/selfupdate.GitSummary=${version}"
++  ];
++
++  # integration tests require network access
++  doCheck = false;
++
++  postInstall = ''
++    mv $out/bin/{kubearmor-client,karmor}
++    installShellCompletion --cmd karmor \
++      --bash <($out/bin/karmor completion bash) \
++      --fish <($out/bin/karmor completion fish) \
++      --zsh  <($out/bin/karmor completion zsh)
 +  '';
 +
++  passthru.tests = {
++    version = testers.testVersion {
++      package = karmor;
++      command = "karmor version || true";
++    };
++  };
++
 +  meta = with lib; {
-+    description = "A visual IDE for React";
-+    homepage = "https://www.codux.com";
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ dit7ya kashw2 ];
-+    mainProgram = "codux";
++    description = "A client tool to help manage KubeArmor";
++    mainProgram = "karmor";
++    homepage = "https://kubearmor.io";
++    changelog = "https://github.com/kubearmor/kubearmor-client/releases/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ urandom kashw2 ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3657826d24e0..a9295baa7ed8 100644
+index a9295baa7ed8..563c6d99951e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3613,8 +3613,6 @@ with pkgs;
+@@ -32490,8 +32490,6 @@ with pkgs;
  
-   codespell = callPackage ../development/tools/codespell { };
+   kiln = callPackage ../applications/misc/kiln { };
  
--  codux = callPackage ../applications/editors/codux { };
+-  karmor = callPackage ../applications/networking/cluster/karmor { };
 -
-   conjure = callPackage ../applications/graphics/conjure { };
+   kubernetes-code-generator = callPackage ../development/tools/kubernetes-code-generator { };
  
-   coolreader = libsForQt5.callPackage ../applications/misc/coolreader { };
+   kubernetes-controller-tools = callPackage ../development/tools/kubernetes-controller-tools { };

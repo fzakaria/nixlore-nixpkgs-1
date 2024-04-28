@@ -1,74 +1,61 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xmpppy: init at 0.7.1
-Date: Sun, 28 Apr 2024 08:09:04 +0000
-Message-ID: <307421.patch.a406a5c66e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] moodle-dl: 2.2.2.4 -> 2.3.7
+Date: Sun, 28 Apr 2024 08:09:05 +0000
+Message-ID: <307421.patch.db51201378f8@nixpkgs.nixlore.dev>
 In-Reply-To: <307421@nixpkgs.nixlore.dev>
 References: <307421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421/commits/a406a5c66e6ab2d9a27192617618c2617ac429c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307421/commits/db51201378f8328321a8773835b8c3639cc16c43
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xmpppy/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/xmpppy/default.nix
+ pkgs/tools/networking/moodle-dl/default.nix | 25 +++++++++++++--------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xmpppy/default.nix b/pkgs/development/python-modules/xmpppy/default.nix
-new file mode 100644
-index 000000000000..648508d35414
---- /dev/null
-+++ b/pkgs/development/python-modules/xmpppy/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  six,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "xmpppy";
-+  version = "0.7.1";
-+  pyproject = true;
-+
+diff --git a/pkgs/tools/networking/moodle-dl/default.nix b/pkgs/tools/networking/moodle-dl/default.nix
+index 76c3e4b1a20a..fe3a45b7a691 100644
+--- a/pkgs/tools/networking/moodle-dl/default.nix
++++ b/pkgs/tools/networking/moodle-dl/default.nix
+@@ -1,22 +1,29 @@
+-{ lib, python3Packages, fetchPypi }:
++{ lib, python3Packages, fetchFromGitHub }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "moodle-dl";
+-  version = "2.2.2.4";
++  version = "2.3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-76JU/uYJH7nVWCR+d8vvjYCCSMfe/8R9l756AmzZPHU=";
 +  src = fetchFromGitHub {
-+    owner = "xmpppy";
-+    repo = "xmpppy";
++    owner = "C0D3D3V";
++    repo = "Moodle-DL";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-SnzIjEWSCdiCtD8bmPTH02JprmZhrABB4HCqtt2RBuk=";
-+  };
-+
-+  dependencies = [ six ];
-+
-+  build-system = [ setuptools ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = with lib; {
-+    description = "Python 2/3 implementation of XMPP";
-+    homepage = "https://github.com/xmpppy/xmpppy";
-+    changelog = "https://github.com/xmpppy/xmpppy/blob/${version}/CHANGES.rst";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ jopejoe1 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f1d1e3da3068..adf1c4bd4f94 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17021,6 +17021,8 @@ self: super: with self; {
++    hash = "sha256-IBd8cVXxbQ8oR10RXSPmu5cLajn5PuNXomXHOWsXfdM=";
+   };
  
-   xmodem = callPackage ../development/python-modules/xmodem { };
+   propagatedBuildInputs = with python3Packages; [
+-    sentry-sdk
+-    colorama
+-    yt-dlp
++    aiodns
++    aiofiles
++    aiohttp
+     certifi
++    colorama
++    colorlog
+     html2text
++    readchar
+     requests
+-    aioxmpp
++    sentry-sdk
++    xmpppy
++    yt-dlp
+   ];
  
-+  xmpppy = callPackage ../development/python-modules/xmpppy { };
-+
-   xnatpy = callPackage ../development/python-modules/xnatpy { };
- 
-   xnd = callPackage ../development/python-modules/xnd { };
+   # upstream has no tests

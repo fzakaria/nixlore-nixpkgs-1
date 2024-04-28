@@ -1,25 +1,21 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: style guide for use of `with`
-Date: Sun, 28 Apr 2024 13:30:03 +0000
-Message-ID: <292468.c2081485920@nixpkgs.nixlore.dev>
-In-Reply-To: <292468@nixpkgs.nixlore.dev>
-References: <292468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrib24: init at 1.0.4
+Date: Sun, 28 Apr 2024 20:38:37 +0000
+Message-ID: <292150.c2081646887@nixpkgs.nixlore.dev>
+In-Reply-To: <292150@nixpkgs.nixlore.dev>
+References: <292150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2081485920
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292150#issuecomment-2081646887
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @inclyc could your `escaping-with` check be ran stand-alone?
-> 
-> That'd be great to have for CI in Nixpkgs.
+Result of `nixpkgs-review pr 292150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes. 
+  1 package built:
 
-https://github.com/nix-community/nixd/blob/main/libnixf/tools/nixf-tidy.cpp
+- aribb24
 
-`nixf-tidy`, processes the file (stdin) and emit JSON diagnostics.
-
-I have a draft action here: https://github.com/inclyc/nixf-tidy-action/blob/main/src/main.ts maybe someone would like to integrate it?
+please fix attribute name typo in commit message

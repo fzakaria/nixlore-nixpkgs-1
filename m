@@ -1,58 +1,58 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "vytskalt" <vytskalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tipidee: mark broken on Darwin
-Date: Sun, 28 Apr 2024 15:53:25 +0000
-Message-ID: <307495.patch.29f3a1862fba@nixpkgs.nixlore.dev>
-In-Reply-To: <307495@nixpkgs.nixlore.dev>
-References: <307495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tokenizers: fix cross build
+Date: Sun, 28 Apr 2024 15:54:55 +0000
+Message-ID: <307496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307495/commits/29f3a1862fba1f90d02adf1d24b7feb64022d7fc
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307496
+X-GitHub-Login: vytskalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/skaware-packages/build-skaware-package.nix | 5 +++--
- pkgs/development/skaware-packages/tipidee/default.nix       | 3 ++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index 56bbe6bec51b..4e912e3af2e8 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -26,7 +26,8 @@
- , maintainers ? [ ]
-   # : passthru arguments (e.g. tests)
- , passthru ? { }
--
-+  # : attributes to be merged into meta
-+, broken ? false
- }:
- 
- let
-@@ -125,7 +126,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     homepage = "https://skarnet.org/software/${pname}/";
--    inherit description platforms;
-+    inherit broken description platforms;
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers;
-       [ pmahoney Profpatsch qyliss ] ++ maintainers;
-diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
-index cc590f925858..8e858c858cb3 100644
---- a/pkgs/development/skaware-packages/tipidee/default.nix
-+++ b/pkgs/development/skaware-packages/tipidee/default.nix
-@@ -1,4 +1,4 @@
--{ skawarePackages, skalibs }:
-+{ skawarePackages, stdenv, skalibs }:
- 
- skawarePackages.buildPackage {
-   pname = "tipidee";
-@@ -35,4 +35,5 @@ skawarePackages.buildPackage {
-     mv examples $doc/share/doc/tipidee/examples
-   '';
- 
-+  broken = stdenv.isDarwin;
- }
+Closes #307257
+Based on #279145
+
+Also was getting this error:
+```
+Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for tokenizers-0.19.1-cp311-cp311-linux_aarch64.whl
+       >   - huggingface-hub not installed
+```
+which I fixed by adding huggingface-hub to ~~propagatedBuildInputs~~ `dependencies`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307496
+base-commit: 78470249e56f5ca53ca5f119c43419a03985e53f

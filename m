@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: fix self inclusive src
-Date: Sun, 28 Apr 2024 22:24:31 +0000
-Message-ID: <307564.merged.1714343071@nixpkgs.nixlore.dev>
-In-Reply-To: <307564@nixpkgs.nixlore.dev>
-References: <307564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 8.6.1 -> 9.0.0
+Date: Sun, 28 Apr 2024 22:28:31 +0000
+Message-ID: <307571.c2081680401@nixpkgs.nixlore.dev>
+In-Reply-To: <307571@nixpkgs.nixlore.dev>
+References: <307571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307571#issuecomment-2081680401
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a51f322073bfe7f854b22b516c434f7f820f268.
+Result of `nixpkgs-review pr 307571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- insomnia

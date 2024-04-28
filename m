@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot: use a more precise type for .settings
-Date: Sun, 28 Apr 2024 13:02:30 +0000
-Message-ID: <307440.c2081478312@nixpkgs.nixlore.dev>
-In-Reply-To: <307440@nixpkgs.nixlore.dev>
-References: <307440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fontbakery: fix passthru.tests for 0.12
+Date: Sun, 28 Apr 2024 13:04:24 +0000
+Message-ID: <307382.r2027087259@nixpkgs.nixlore.dev>
+In-Reply-To: <307382@nixpkgs.nixlore.dev>
+References: <307382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307440#issuecomment-2081478312
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307382#pullrequestreview-2027087259
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-307440-to-release-23.11 origin/release-23.11
-cd .worktree/backport-307440-to-release-23.11
-git switch --create backport-307440-to-release-23.11
-git cherry-pick -x 5cb7aa5ec9f97ccc7fd4287b7dd526e783d8358d
-```
+Thank you for cleaning this up!
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

@@ -1,34 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_miniz:_2.2.0_=E2=86=92_3.0.2?=
-Date: Sun, 28 Apr 2024 02:43:47 +0000
-Message-ID: <307371.rc1582000888@nixpkgs.nixlore.dev>
-In-Reply-To: <307371.patch.768e3b133718@nixpkgs.nixlore.dev>
-References: <307371@nixpkgs.nixlore.dev> <307371.patch.768e3b133718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler: move to pkgs/by-name
+Date: Sun, 28 Apr 2024 02:44:25 +0000
+Message-ID: <307166.merged.1714272265@nixpkgs.nixlore.dev>
+In-Reply-To: <307166@nixpkgs.nixlore.dev>
+References: <307166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307371#discussion_r1582000888
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307166
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/miniz/default.nix b/pkgs/development/libraries/miniz/default.nix
-> @@ -1,29 +1,40 @@
-> [...]
-> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +
->    meta = with lib; {
->      description = "Single C source file zlib-replacement library";
->      homepage = "https://github.com/richgel999/miniz";
->      license = licenses.mit;
->      maintainers = with maintainers; [ astro ];
->      platforms = platforms.unix;
-
-```suggestion
-  meta = {
-    description = "Single C source file zlib-replacement library";
-    homepage = "https://github.com/richgel999/miniz";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ astro ];
-    platforms = lib.platforms.unix;
-```
+Merged into master as e05b8bb9284ee39372a4475abae2c6cf49f81593.

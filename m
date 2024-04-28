@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manim: 0.18.0.post0 -> 0.18.1
+Subject: Re: [PATCH 0/1] tabnine: 4.10.0 -> 4.154.0
 Date: Sun, 28 Apr 2024 14:08:53 +0000
-Message-ID: <307474.c2081496359@nixpkgs.nixlore.dev>
-In-Reply-To: <307474@nixpkgs.nixlore.dev>
-References: <307474@nixpkgs.nixlore.dev>
+Message-ID: <307475.c2081496357@nixpkgs.nixlore.dev>
+In-Reply-To: <307475@nixpkgs.nixlore.dev>
+References: <307475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307474#issuecomment-2081496359
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307475#issuecomment-2081496357
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307474` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- tabnine
+- vimPlugins.cmp-tabnine
+- vimPlugins.compe-tabnine
+- vimPlugins.completion-tabnine

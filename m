@@ -1,15 +1,19 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] responsively-app: init at 1.15.0
-Date: Sun, 28 Apr 2024 13:18:54 +0000
-Message-ID: <307444.r2027092534@nixpkgs.nixlore.dev>
-In-Reply-To: <307444@nixpkgs.nixlore.dev>
-References: <307444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.7.8 -> 1.7.9
+Date: Sun, 28 Apr 2024 13:19:56 +0000
+Message-ID: <307463.r2027093422@nixpkgs.nixlore.dev>
+In-Reply-To: <307463@nixpkgs.nixlore.dev>
+References: <307463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307444#pullrequestreview-2027092534
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307463#pullrequestreview-2027093422
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Discord and Discord Canary work
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

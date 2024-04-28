@@ -1,49 +1,113 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: adopt orphaned packages
-Date: Sun, 28 Apr 2024 17:31:49 +0000
-Message-ID: <307518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: adopt orphaned packages
+Date: Sun, 28 Apr 2024 17:31:50 +0000
+Message-ID: <307518.patch.07a57da4df73@nixpkgs.nixlore.dev>
+In-Reply-To: <307518@nixpkgs.nixlore.dev>
+References: <307518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307518/commits/07a57da4df733c09b0c55b4b0acf8b5585f79ffc
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adopt some unmaintained packages, prompted by https://github.com/NixOS/nixpkgs/pull/307507
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitprompt-rs/default.nix | 3 +--
+ pkgs/development/tools/go-toml/default.nix                    | 3 +--
+ pkgs/development/tools/gotestsum/default.nix                  | 3 +--
+ pkgs/tools/networking/goflow2/default.nix                     | 3 +--
+ pkgs/tools/security/step-cli/default.nix                      | 2 +-
+ 5 files changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307518
-base-commit: f7ae5ead090e8b217e425d0326d83cb857a5c518
+diff --git a/pkgs/applications/version-management/gitprompt-rs/default.nix b/pkgs/applications/version-management/gitprompt-rs/default.nix
+index 3fc0d379af19..c4729126c037 100644
+--- a/pkgs/applications/version-management/gitprompt-rs/default.nix
++++ b/pkgs/applications/version-management/gitprompt-rs/default.nix
+@@ -1,5 +1,4 @@
+ { lib, fetchFromGitHub, rustPlatform, git }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "gitprompt-rs";
+   version = "0.3.0";
+@@ -22,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Simple Git prompt";
+     homepage = "https://github.com/9ary/gitprompt-rs";
+     license = with licenses; [ mpl20 ];
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ isabelroses ];
+     mainProgram = "gitprompt-rs";
+   };
+ }
+diff --git a/pkgs/development/tools/go-toml/default.nix b/pkgs/development/tools/go-toml/default.nix
+index 2fcb524b5930..6e0cf84a82cc 100644
+--- a/pkgs/development/tools/go-toml/default.nix
++++ b/pkgs/development/tools/go-toml/default.nix
+@@ -1,5 +1,4 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+-
+ buildGoModule rec {
+   pname = "go-toml";
+   version = "2.2.1";
+@@ -25,7 +24,7 @@ buildGoModule rec {
+     description = "Go library for the TOML language";
+     homepage = "https://github.com/pelletier/go-toml";
+     changelog = "https://github.com/pelletier/go-toml/releases/tag/v${version}";
+-    maintainers = [ ];
++    maintainers = [ maintainers.isabelroses ];
+     license = licenses.mit;
+   };
+ }
+diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
+index e3528c272192..c6ff6001e6c7 100644
+--- a/pkgs/development/tools/gotestsum/default.nix
++++ b/pkgs/development/tools/gotestsum/default.nix
+@@ -2,7 +2,6 @@
+ , fetchFromGitHub
+ , buildGoModule
+ }:
+-
+ buildGoModule rec {
+   pname = "gotestsum";
+   version = "1.10.1";
+@@ -33,6 +32,6 @@ buildGoModule rec {
+     mainProgram = "gotestsum";
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ isabelroses ];
+   };
+ }
+diff --git a/pkgs/tools/networking/goflow2/default.nix b/pkgs/tools/networking/goflow2/default.nix
+index 2a278a1c2a49..0909d0c7062c 100644
+--- a/pkgs/tools/networking/goflow2/default.nix
++++ b/pkgs/tools/networking/goflow2/default.nix
+@@ -2,7 +2,6 @@
+ , buildGoModule
+ , fetchFromGitHub
+ }:
+-
+ buildGoModule rec {
+   pname = "goflow2";
+   version = "2.1.3";
+@@ -26,6 +25,6 @@ buildGoModule rec {
+     description = "High performance sFlow/IPFIX/NetFlow Collector";
+     homepage = "https://github.com/netsampler/goflow2";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ isabelroses ];
+   };
+ }
+diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
+index afa484f6568b..d52a828ca590 100644
+--- a/pkgs/tools/security/step-cli/default.nix
++++ b/pkgs/tools/security/step-cli/default.nix
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     homepage = "https://smallstep.com/cli/";
+     changelog = "https://github.com/smallstep/cli/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ isabelroses ];
+     platforms = platforms.linux ++ platforms.darwin;
+     mainProgram = "step";
+   };

@@ -1,18 +1,15 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.dulwich: 0.21.7 -> 0.22.1
-Date: Sun, 28 Apr 2024 16:55:52 +0000
-Message-ID: <306291.c2081554680@nixpkgs.nixlore.dev>
-In-Reply-To: <306291@nixpkgs.nixlore.dev>
-References: <306291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-04-22
+Date: Sun, 28 Apr 2024 16:57:03 +0000
+Message-ID: <306080.c2081554969@nixpkgs.nixlore.dev>
+In-Reply-To: <306080@nixpkgs.nixlore.dev>
+References: <306080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291#issuecomment-2081554680
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2081554969
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was already reverted. 
-[You approved the reversal. 
-](https://github.com/NixOS/nixpkgs/pull/307380)
-Who gave you commit rights? 🤨
+IIRC setup hooks should combine well, i.e. get run even for inputs that were (transitively) propagated to the current build.

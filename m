@@ -1,15 +1,20 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-pandoc: init at 0.5.0
-Date: Fri, 26 Apr 2024 20:08:14 +0000
-Message-ID: <292105.c2080051551@nixpkgs.nixlore.dev>
-In-Reply-To: <292105@nixpkgs.nixlore.dev>
-References: <292105@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: style guide for use of `with`
+Date: Sun, 28 Apr 2024 11:10:33 +0000
+Message-ID: <292468.c2081437395@nixpkgs.nixlore.dev>
+In-Reply-To: <292468@nixpkgs.nixlore.dev>
+References: <292468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292105#issuecomment-2080051551
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2081437395
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've replaced the source code patching with `wrapProgram` now.
+> I've finally found a good example: `version` can come from both `lib` and the derivation itself.
+
+Yes, `with` can easily shadow other implicit bindings (as from `rec` etc.)
+I think it's still fine (and quite ergonomic) to use `with`... outside of *implicitly recursive* attrsets, which have other issues anyways when it comes to derivations, like overrides not behaving as one could hope.
+
+From that point of view, wouldn't it make more sense to deprecate the `mkDerivation rec { ... }` antipattern instead?

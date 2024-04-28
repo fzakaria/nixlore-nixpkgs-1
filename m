@@ -1,51 +1,47 @@
-From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
+From: "kotatsuyaki" <kotatsuyaki@mail.kotatsu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polonium: 1.0b1 -> 1.0rc
-Date: Sun, 28 Apr 2024 13:29:47 +0000
-Message-ID: <307468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polonium: 1.0b1 -> 1.0rc
+Date: Sun, 28 Apr 2024 13:29:48 +0000
+Message-ID: <307468.patch.c94b18774e49@nixpkgs.nixlore.dev>
+In-Reply-To: <307468@nixpkgs.nixlore.dev>
+References: <307468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307468/commits/c94b18774e497b158f99111b3d19594287c9003c
 X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update polonium to `1.0rc`.  [Link to changelog](https://github.com/zeroxoneafour/polonium/releases/tag/v1.0rc).
-
-Tested on Plasma `6.0.4` to be working.  Compared to the last version, the window-swapping (which is called "inserting" in polonium) shortcuts work more reliably on my setup with the updated version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307468
-base-commit: fe4d0e07ea17166d6c24423b03d367b536000086
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix b/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+index 10d4c7c1d98a..60638800fc90 100644
+--- a/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
++++ b/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+@@ -11,13 +11,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "polonium";
+-  version = "1.0b1";
++  version = "1.0rc";
+ 
+   src = fetchFromGitHub {
+     owner = "zeroxoneafour";
+     repo = pname;
+     rev = "v" + version;
+-    hash = "sha256-2uthjNhQm+hkRCPXGQm2LZunTj+J0SUuUfZL0PeRd4s=";
++    hash = "sha256-AdMeIUI7ZdctpG/kblGdk1DBy31nDyolPVcTvLEHnNs=";
+   };
+ 
+   npmDepsHash = "sha256-kaT3Uyq+/JkmebakG9xQuR4Kjo7vk6BzI1/LffOj/eo=";
+@@ -45,7 +45,7 @@ buildNpmPackage rec {
+   meta = with lib; {
+     description = "Auto-tiler that uses KWin 6.0+ tiling functionality";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
++    maintainers = with maintainers; [ peterhoeg kotatsuyaki ];
+     inherit (plasma-framework.meta) platforms;
+   };
+ }

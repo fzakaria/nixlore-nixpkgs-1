@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libseccomp: 2.5.4 -> 2.5.5
-Date: Mon, 22 Apr 2024 17:59:58 +0000
-Message-ID: <272452.c2070454332@nixpkgs.nixlore.dev>
-In-Reply-To: <272452@nixpkgs.nixlore.dev>
-References: <272452@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kodiPackages.sling
+Date: Sun, 28 Apr 2024 00:17:29 +0000
+Message-ID: <272503.c2081260523@nixpkgs.nixlore.dev>
+In-Reply-To: <272503@nixpkgs.nixlore.dev>
+References: <272503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272452#issuecomment-2070454332
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272503#issuecomment-2081260523
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scheduling a backport. This change only includes an update of the internal syscall table which is necessary for https://github.com/NixOS/nix/issues/10585.
+how did that work out for you?

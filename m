@@ -1,56 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mafft: enable simple test
-Date: Sun, 28 Apr 2024 04:58:59 +0000
-Message-ID: <307399.patch.ce0af18702c1@nixpkgs.nixlore.dev>
-In-Reply-To: <307399@nixpkgs.nixlore.dev>
-References: <307399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.2.18 -> 0.2.20
+Date: Sun, 28 Apr 2024 05:04:40 +0000
+Message-ID: <307335.merged.1714280680@nixpkgs.nixlore.dev>
+In-Reply-To: <307335@nixpkgs.nixlore.dev>
+References: <307335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307399/commits/ce0af18702c144542ff7017d568d6b16c6498e9c
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307335
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/mafft/default.nix         | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/pkgs/applications/science/biology/mafft/default.nix b/pkgs/applications/science/biology/mafft/default.nix
-index b003bb98b5f9..ca1f89388a44 100644
---- a/pkgs/applications/science/biology/mafft/default.nix
-+++ b/pkgs/applications/science/biology/mafft/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   fetchFromGitLab,
-+  runCommand,
-+  mafft,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -25,6 +27,24 @@ stdenv.mkDerivation (finalAttrs: {
-     "PREFIX=$(out)"
-   ];
- 
-+  passthru.tests = {
-+    simple = runCommand "${finalAttrs.pname}-test" { } ''
-+      mkdir $out
-+      cd ${finalAttrs.src}/test
-+      ${lib.getExe mafft} sample > $out/test.fftns2
-+      ${lib.getExe mafft} --maxiterate 100  sample > $out/test.fftnsi
-+      ${lib.getExe mafft} --globalpair sample > $out/test.gins1
-+      ${lib.getExe mafft} --globalpair --maxiterate 100  sample > $out/test.ginsi
-+      ${lib.getExe mafft} --localpair sample > $out/test.lins1
-+      ${lib.getExe mafft} --localpair --maxiterate 100  sample > $out/test.linsi
-+      diff $out/test.fftns2 sample.fftns2
-+      diff $out/test.fftnsi sample.fftnsi
-+      diff $out/test.gins1 sample.gins1
-+      diff $out/test.ginsi sample.ginsi
-+      diff $out/test.lins1 sample.lins1
-+    '';
-+  };
-+
-   meta = with lib; {
-     description = "Multiple alignment program for amino acid or nucleotide sequences";
-     homepage = "https://mafft.cbrc.jp/alignment/software/";
+Merged into master as 9516f3c963708933abe984df94a925af38916237.

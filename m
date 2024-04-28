@@ -1,58 +1,54 @@
-From: "vytskalt" <vytskalt@users.noreply.github.com>
+From: "vytskalt" <vytskalt@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tokenizers: fix cross build
-Date: Sun, 28 Apr 2024 15:54:55 +0000
-Message-ID: <307496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tokenizers: fix cross build
+Date: Sun, 28 Apr 2024 15:54:56 +0000
+Message-ID: <307496.patch.c7a2a23394ba@nixpkgs.nixlore.dev>
+In-Reply-To: <307496@nixpkgs.nixlore.dev>
+References: <307496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307496/commits/c7a2a23394ba6bf235e9f2604597fb7f64bfb794
 X-GitHub-Login: vytskalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #307257
-Based on #279145
-
-Also was getting this error:
-```
-Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for tokenizers-0.19.1-cp311-cp311-linux_aarch64.whl
-       >   - huggingface-hub not installed
-```
-which I fixed by adding huggingface-hub to ~~propagatedBuildInputs~~ `dependencies`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/tokenizers/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307496
-base-commit: 78470249e56f5ca53ca5f119c43419a03985e53f
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index 057190bda983..92d55ef4a235 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -4,6 +4,7 @@
+ , buildPythonPackage
+ , cargo
+ , datasets
++, huggingface-hub
+ , fetchFromGitHub
+ , fetchurl
+ , libiconv
+@@ -11,6 +12,7 @@
+ , openssl
+ , pkg-config
+ , pytestCheckHook
++, python
+ , pythonOlder
+ , requests
+ , rustPlatform
+@@ -80,6 +82,7 @@ buildPythonPackage rec {
+   };
+ 
+   sourceRoot = "${src.name}/bindings/python";
++  maturinBuildFlags = [ "--interpreter ${python.executable}" ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -105,6 +108,7 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     numpy
++    huggingface-hub
+   ];
+ 
+   nativeCheckInputs = [

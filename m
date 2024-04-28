@@ -1,47 +1,74 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel-hashmap: init at 1.3.12
-Date: Sun, 28 Apr 2024 00:47:45 +0000
-Message-ID: <307346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel-hashmap: init at 1.3.12
+Date: Sun, 28 Apr 2024 00:47:46 +0000
+Message-ID: <307346.patch.396177a40e23@nixpkgs.nixlore.dev>
+In-Reply-To: <307346@nixpkgs.nixlore.dev>
+References: <307346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307346/commits/396177a40e2322ec5b0a5e697eab9eb193259f76
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracted one of the two packages from PR #252573 by @natsukium.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/parallel-hashmap/package.nix | 49 ++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/pa/parallel-hashmap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307346
-base-commit: a2acec635dd260d8bfeb7c178f17c75d70056ac5
+diff --git a/pkgs/by-name/pa/parallel-hashmap/package.nix b/pkgs/by-name/pa/parallel-hashmap/package.nix
+new file mode 100644
+index 000000000000..767b760c920a
+--- /dev/null
++++ b/pkgs/by-name/pa/parallel-hashmap/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gtest
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "parallel-hashmap";
++  version = "1.3.12";
++
++  src = fetchFromGitHub {
++    owner = "greg7mdp";
++    repo = "parallel-hashmap";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-6KhzXUxa4WOsRrPmSSgguFxRGTOTIaxiJBFFSzOhch0=";
++  };
++
++  postPatch = ''
++    # don't download googletest, but build it from source
++    # https://github.com/greg7mdp/parallel-hashmap/blob/be6a2c79857c9ea76760ca6ce782e1609713428e/CMakeLists.txt#L98
++    substituteInPlace CMakeLists.txt \
++      --replace "include(cmake/DownloadGTest.cmake)" "add_subdirectory(${gtest.src} ./googletest-build EXCLUDE_FROM_ALL)"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DPHMAP_BUILD_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
++    "-DPHMAP_BUILD_EXAMPLES=OFF"
++  ];
++
++  nativeCheckInputs = [
++    gtest
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A family of header-only, very fast and memory-friendly hashmap and btree containers";
++    homepage = "https://github.com/greg7mdp/parallel-hashmap";
++    changelog = "https://github.com/greg7mdp/parallel-hashmap/releases/tag/${finalAttrs.src.rev}";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ natsukium ];
++  };
++})

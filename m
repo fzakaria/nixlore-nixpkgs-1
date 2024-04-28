@@ -1,43 +1,35 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] alacritty: 0.13.0 -> 0.13.1
-Date: Sun, 28 Apr 2024 20:23:55 +0000
-Message-ID: <307554.patch.d86b4629c84d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] alacritty: only depend on xdg-utils on Linux
+Date: Sun, 28 Apr 2024 20:23:56 +0000
+Message-ID: <307554.patch.a2d43e121377@nixpkgs.nixlore.dev>
 In-Reply-To: <307554@nixpkgs.nixlore.dev>
 References: <307554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554/commits/d86b4629c84de3e076b3434a8807de436d06ff31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554/commits/a2d43e1213770b99b3b49cac9304f3b2b25f9908
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alacritty/alacritty/releases/tag/v0.13.1
+This is technically not entirely correct (for BSDs etc), but there are other
+isLinux checks in the file so let's just do this to unblock Darwin users for now.
+
+Fixes #288468.
 ---
- pkgs/applications/terminal-emulators/alacritty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/terminal-emulators/alacritty/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/terminal-emulators/alacritty/default.nix b/pkgs/applications/terminal-emulators/alacritty/default.nix
-index a029dd992a36..4bcc6ee72b60 100644
+index 4bcc6ee72b60..2141d9246dae 100644
 --- a/pkgs/applications/terminal-emulators/alacritty/default.nix
 +++ b/pkgs/applications/terminal-emulators/alacritty/default.nix
-@@ -49,16 +49,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "alacritty";
--  version = "0.13.0";
-+  version = "0.13.1";
+@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5jStrLwuuFWlKHIPS5QJ4DUQj9kXLqlpRxeVDXK/uzU=";
-+    hash = "sha256-Nn/G7SkRuHXRSRgNjlmdX1G07sp7FPx8UyAn63Nivfg=";
-   };
+   outputs = [ "out" "terminfo" ];
  
--  cargoHash = "sha256-IdkDlxT7pvV+LYbEBsjNvDAWg9TDcmneLF1yrIU3BLU=";
-+  cargoHash = "sha256-vCoKaDd0mQRF6NNfK679FhEXuAdn/1o3F1gTfT8NK+0=";
- 
-   nativeBuildInputs = [
-     cmake
+-  postPatch = lib.optionalString (!xdg-utils.meta.broken) ''
++  postPatch = lib.optionalString stdenv.isLinux ''
+     substituteInPlace alacritty/src/config/ui_config.rs \
+       --replace xdg-open ${xdg-utils}/bin/xdg-open
+   '';

@@ -1,162 +1,49 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revup: rework
-Date: Sun, 28 Apr 2024 12:22:05 +0000
-Message-ID: <307451.patch.ad383c8ee548@nixpkgs.nixlore.dev>
-In-Reply-To: <307451@nixpkgs.nixlore.dev>
-References: <307451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixxc: remove `with lib;`
+Date: Sun, 28 Apr 2024 12:22:16 +0000
+Message-ID: <307452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307451/commits/ad383c8ee54888fd760b971f76715686503d48b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307452
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- get rid of rec (at all costs!)
-- passthru
-  - updateScript
-  - tests.version
----
- pkgs/by-name/re/revup/package.nix | 125 ++++++++++++++++--------------
- 1 file changed, 68 insertions(+), 57 deletions(-)
+Following https://github.com/NixOS/nixpkgs/issues/208242
 
-diff --git a/pkgs/by-name/re/revup/package.nix b/pkgs/by-name/re/revup/package.nix
-index 3046a893b4b9..8b179fb5d0f5 100644
---- a/pkgs/by-name/re/revup/package.nix
-+++ b/pkgs/by-name/re/revup/package.nix
-@@ -1,67 +1,78 @@
--{ lib
--, stdenv
--, python3
--, fetchPypi
-+{
-+  lib,
-+  fetchPypi,
-+  gitUpdater,
-+  python3Packages,
-+  stdenv,
-+  testers,
- }:
- 
- let
--  pname = "revup";
--  version = "0.3.0";
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-LrSRcnWc4AvWbpSrOLprs+rVM0sR1joLat3g9og6BwE=";
--  };
--in
--python3.pkgs.buildPythonPackage {
--  inherit pname version src;
-+  self = python3Packages.buildPythonApplication {
-+    pname = "revup";
-+    version = "0.3.0";
-+    pyproject = true;
-+
-+    src = fetchPypi {
-+      inherit (self) pname version;
-+      hash = "sha256-LrSRcnWc4AvWbpSrOLprs+rVM0sR1joLat3g9og6BwE=";
-+    };
- 
--  nativeBuildInputs = with python3.pkgs; [
--    pip
--    setuptools
--    wheel
--  ];
-+    nativeBuildInputs = with python3Packages; [
-+      pip
-+      setuptools
-+      wheel
-+    ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
--    aiohttp
--    aiosignal
--    async-lru
--    async-timeout
--    charset-normalizer
--    multidict
--    requests
--    rich
--    yarl
--  ];
-+    propagatedBuildInputs = with python3Packages; [
-+      aiohttp
-+      aiosignal
-+      async-lru
-+      async-timeout
-+      charset-normalizer
-+      multidict
-+      requests
-+      rich
-+      yarl
-+    ];
- 
--  nativeCheckInputs = with python3.pkgs; [
--    pytest
--  ];
-+    nativeCheckInputs = with python3Packages; [
-+      pytest
-+    ];
- 
--  meta = {
--    homepage = "https://github.com/Skydio/revup";
--    changelog = "https://github.com/Skydio/revup/releases/tag/v${version}";
--    description = " Revolutionary github tools";
--    longDescription = ''
--      Revup provides command-line tools that allow developers to iterate faster
--      on parallel changes and reduce the overhead of creating and maintaining
--      code reviews.
-+    passthru = {
-+      updateScript = gitUpdater { };
-+      tests.version = testers.testVersion {
-+        package = self;
-+      };
-+    };
- 
--      Features:
-+    meta = {
-+      homepage = "https://github.com/Skydio/revup";
-+      description = "Efficient git workflow and code review toolkit";
-+      longDescription = ''
-+        Revup provides command-line tools that allow developers to iterate
-+        faster on parallel changes and reduce the overhead of creating and
-+        maintaining code reviews.
- 
--      - Revup creates multiple independent chains of branches for you in the
--        background and without touching your working tree. It then creates and
--        manages github pull requests for all those branches.
--      - Pull requests target the actual base branch and can be merged manually
--        or by continuous integration
--      - Rebase detection saves time and continuous integration cost by not
--        re-pushing if the patch hasn't changed
--      - Adds reviewers, labels, and creates drafts all from the commit text
--      - Adds auto-updating "review graph" and "patchsets" elements to make pull
--        requests easier to navigate revup amend and revup restack save time by
--        replacing slow rebases
--    '';
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--    mainProgram = "revup";
-+        Features:
-+
-+        - Revup creates multiple independent chains of branches for you in the
-+          background and without touching your working tree. It then creates and
-+          manages github pull requests for all those branches.
-+        - Pull requests target the actual base branch and can be merged manually
-+          or by continuous integration
-+        - Rebase detection saves time and continuous integration cost by not
-+          re-pushing if the patch hasn't changed
-+        - Adds reviewers, labels, and creates drafts all from the commit text
-+        - Adds auto-updating "review graph" and "patchsets" elements to make
-+          pull requests easier to navigate
-+        - revup amend and revup restack save time by replacing slow rebases
-+      '';
-+      license = lib.licenses.mit;
-+      mainProgram = "revup";
-+      maintainers = with lib.maintainers; [ AndersonTorres ];
-+    };
-   };
--}
-+in
-+self
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307452
+base-commit: e82b22bf8d23eb2b835ff65fce3dc7d84d31481e

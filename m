@@ -1,48 +1,138 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6: drop debug and developerBuild in favor of cmakeBuildType
-Date: Sun, 28 Apr 2024 22:38:35 +0000
-Message-ID: <307573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6: drop debug and developerBuild in favor of cmakeBuildType
+Date: Sun, 28 Apr 2024 22:38:36 +0000
+Message-ID: <307573.patch.7c0bcd6197cc@nixpkgs.nixlore.dev>
+In-Reply-To: <307573@nixpkgs.nixlore.dev>
+References: <307573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307573/commits/7c0bcd6197ccddda5549d3dcfad7e72efc02548e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Alternative version of https://github.com/NixOS/nixpkgs/pull/299364, dropping the ad-hoc debug flags altogether.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-6/default.nix        |  6 ------
+ .../development/libraries/qt-6/hooks/qmake-hook.sh |  6 ------
+ .../libraries/qt-6/hooks/qtbase-setup-hook.sh      | 14 --------------
+ pkgs/development/libraries/qt-6/modules/qtbase.nix |  8 --------
+ 4 files changed, 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307573
-base-commit: 8e1bfd5a49c7794b3ca5cc4f2e094527687b37a0
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 6604596fe468..c4b851207954 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -15,10 +15,6 @@
+ , buildPackages
+ , python3
+ , config
+-
+-  # options
+-, developerBuild ? false
+-, debug ? false
+ }:
+ 
+ let
+@@ -47,7 +43,6 @@ let
+       qtbase = callPackage ./modules/qtbase.nix {
+         withGtk3 = !stdenv.hostPlatform.isMinGW;
+         inherit (srcs.qtbase) src version;
+-        inherit developerBuild;
+         inherit (darwin.apple_sdk_11_0.frameworks)
+           AGL AVFoundation AppKit Contacts CoreBluetooth EventKit GSS MetalKit;
+         patches = [
+@@ -197,7 +192,6 @@ let
+             name = "qmake6-hook";
+             propagatedBuildInputs = [ qtbase.dev ];
+             substitutions = {
+-              inherit debug;
+               fix_qmake_libtool = ./hooks/fix-qmake-libtool.sh;
+             };
+           } ./hooks/qmake-hook.sh)
+diff --git a/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
+index 8c4ce096443f..130e8290a3fe 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qmake-hook.sh
+@@ -18,12 +18,6 @@ qmakePrePhase() {
+         "NIX_OUTPUT_PLUGIN=${!outputBin}/${qtPluginPrefix:?}"
+     )
+ 
+-    if [ -n "@debug@" ]; then
+-        qmakeFlags+=("CONFIG+=debug")
+-    else
+-        qmakeFlags+=("CONFIG+=release")
+-    fi
+-
+     qmakeFlags+=("${qmakeFlags_orig[@]}")
+ }
+ prePhases+=" qmakePrePhase"
+diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+index 9bc68e6cd3d6..5006d6b65530 100644
+--- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+@@ -15,20 +15,6 @@ else # Only set up Qt once.
+     . @fix_qt_builtin_paths@
+     . @fix_qt_module_paths@
+ 
+-    # Disable debug symbols if qtbase was built without debugging.
+-    # This stops -dev paths from leaking into other outputs.
+-    if [ -z "@debug@" ]; then
+-        NIX_CFLAGS_COMPILE="${NIX_CFLAGS_COMPILE-}${NIX_CFLAGS_COMPILE:+ }-DQT_NO_DEBUG"
+-    fi
+-
+-    # Integration with CMake:
+-    # Set the CMake build type corresponding to how qtbase was built.
+-    if [ -n "@debug@" ]; then
+-        cmakeBuildType="Debug"
+-    else
+-        cmakeBuildType="Release"
+-    fi
+-
+     # Build tools are often confused if QMAKE is unset.
+     export QMAKE=@out@/bin/qmake
+ 
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+index a14028e1259a..a327b88991ef 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+@@ -92,13 +92,10 @@
+   # options
+ , libGLSupported ? stdenv.hostPlatform.isLinux
+ , libGL
+-, debug ? false
+-, developerBuild ? false
+ , qttranslations ? null
+ }:
+ 
+ let
+-  debugSymbols = debug || developerBuild;
+   isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ in
+ stdenv.mkDerivation rec {
+@@ -106,8 +103,6 @@ stdenv.mkDerivation rec {
+ 
+   inherit src version;
+ 
+-  debug = debugSymbols;
+-
+   propagatedBuildInputs = [
+     libxml2
+     libxslt
+@@ -195,7 +190,6 @@ stdenv.mkDerivation rec {
+     CoreBluetooth
+   ]
+   ++ lib.optional withGtk3 gtk3
+-  ++ lib.optional developerBuild gdb
+   ++ lib.optional (cups != null && lib.meta.availableOn stdenv.hostPlatform cups) cups
+   ++ lib.optional (libmysqlclient != null && !stdenv.hostPlatform.isMinGW) libmysqlclient
+   ++ lib.optional (postgresql != null && lib.meta.availableOn stdenv.hostPlatform postgresql) postgresql;
+@@ -266,8 +260,6 @@ stdenv.mkDerivation rec {
+     patchelf --add-rpath "${libmysqlclient}/lib/mariadb" $out/${qtPluginPrefix}/sqldrivers/libqsqlmysql.so
+   '';
+ 
+-  dontStrip = debugSymbols;
+-
+   dontWrapQtApps = true;
+ 
+   setupHook = ../hooks/qtbase-setup-hook.sh;

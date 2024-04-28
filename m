@@ -1,49 +1,49 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "Himadri Bhattacharjee" <lavafroth@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] universal-android-debloater: link binary to to wayland and xkbcommon
-Date: Sun, 28 Apr 2024 13:26:47 +0000
-Message-ID: <307466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] universal-android-debloater: link binary to to wayland and xkbcommon
+Date: Sun, 28 Apr 2024 13:26:48 +0000
+Message-ID: <307466.patch.a83c782c285a@nixpkgs.nixlore.dev>
+In-Reply-To: <307466@nixpkgs.nixlore.dev>
+References: <307466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307466/commits/a83c782c285ac867b51908be24b298ae6ff0355c
 X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR links the output binary to libwayland for winit to work and libxkbcommon to fix [Universal-Debloater-Alliance/universal-android-debloater-next-generation#432](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/issues/432)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/universal-android-debloater/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307466
-base-commit: 242b7421157ff44e58656c79c00aadf164150eae
+diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+index ad5cf9d11e06..f48cfebe0ecd 100644
+--- a/pkgs/by-name/un/universal-android-debloater/package.nix
++++ b/pkgs/by-name/un/universal-android-debloater/package.nix
+@@ -6,6 +6,8 @@
+ , freetype
+ , lib
+ , libglvnd
++, libxkbcommon
++, wayland
+ , makeWrapper
+ , mold
+ , pkg-config
+@@ -47,7 +49,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/uad-ng \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ fontconfig freetype libglvnd libxkbcommon wayland xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr ]} \
+       --suffix PATH : ${lib.makeBinPath [ android-tools ]}
+   '';
+ 
+@@ -57,7 +59,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation";
+     license = licenses.gpl3Only;
+     mainProgram = "uad-ng";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ lavafroth ];
+     platforms = platforms.linux;
+   };
+ }

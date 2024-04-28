@@ -1,29 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clatd: add module and test
-Date: Sun, 28 Apr 2024 17:33:54 +0000
-Message-ID: <305844.rc1582252061@nixpkgs.nixlore.dev>
-In-Reply-To: <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
-References: <305844@nixpkgs.nixlore.dev> <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] rocmPackages: use compressed device binaries to save space
+Date: Sun, 28 Apr 2024 17:55:12 +0000
+Message-ID: <305920.c2081575505@nixpkgs.nixlore.dev>
+In-Reply-To: <305920@nixpkgs.nixlore.dev>
+References: <305920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305844#discussion_r1582252061
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305920#issuecomment-2081575505
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/clatd.nix b/nixos/modules/services/networking/clatd.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network-online.target" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/clatd -c ${configFile}";
-> +        StartLimitIntervalSec = 0;
-> +
-> +        # Hardenin
-
-```suggestion
-        # Hardening
-```
+I already took a quick look and saw that I needed https://github.com/NixOS/nixpkgs/commit/590eabbd1545e40c81cdf81a69342e61c2e7884f on top of your branch to get `rocm-comgr` to build.

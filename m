@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: init darwin at 7.5.1
-Date: Sun, 28 Apr 2024 22:31:57 +0000
-Message-ID: <286188.rc1582424045@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 23:16:45 +0000
+Message-ID: <286188.rc1582434240@nixpkgs.nixlore.dev>
 In-Reply-To: <286188.rc1582415843@nixpkgs.nixlore.dev>
 References: <286188@nixpkgs.nixlore.dev> <286188.rc1582415843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582424045
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582434240
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    x86_64-darwin = callPackage ./signal-desktop-darwin.nix { };
 > +  }.${hostPlatform.system};
 
-Agreed, a good example of this with a package I am a maintainer of is Lens.
+Done. I also combined this with @RossComputerGuy's suggestion to change `hostPlatform` to `targetPlatform`.

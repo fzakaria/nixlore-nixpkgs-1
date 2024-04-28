@@ -1,25 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exam-monitor: init at 24044
-Date: Sun, 28 Apr 2024 20:50:33 +0000
-Message-ID: <291708.rc1582378378@nixpkgs.nixlore.dev>
-In-Reply-To: <291708.patch.8dc1cadca9a0@nixpkgs.nixlore.dev>
-References: <291708@nixpkgs.nixlore.dev> <291708.patch.8dc1cadca9a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nibtools: init at unstable-2024-02-22
+Date: Sun, 28 Apr 2024 21:16:46 +0000
+Message-ID: <291564.rc1582395295@nixpkgs.nixlore.dev>
+In-Reply-To: <291564.patch.6368a5e1afc9@nixpkgs.nixlore.dev>
+References: <291564@nixpkgs.nixlore.dev> <291564.patch.6368a5e1afc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291708#discussion_r1582378378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291564#discussion_r1582395295
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exam-monitor/package.nix b/pkgs/by-name/ex/exam-monitor/package.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, fetchurl, makeWrapper, jre }:
+> diff --git a/pkgs/by-name/ni/nibtools/package.nix b/pkgs/by-name/ni/nibtools/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +, fetchFromGitHub
+> +, opencbm
+> +, cc65
+> +}:
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "exam-monitor";
-> +  version = "24044";
+> +stdenv.mkDerivation {
+> +  pname = "nibtools";
+> +  version = "unstable-2024-02-22";
 
-```suggestion
-  version = "4.24044";
-```
+please prefix the version with a 0 or the last stable version

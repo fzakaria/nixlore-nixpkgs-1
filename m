@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.nvidia-ml-py: 12.535.133 -> 12.550.52
-Date: Sun, 28 Apr 2024 11:57:14 +0000
-Message-ID: <307446.patch.d11267c1d997@nixpkgs.nixlore.dev>
-In-Reply-To: <307446@nixpkgs.nixlore.dev>
-References: <307446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
+Date: Sun, 28 Apr 2024 11:58:43 +0000
+Message-ID: <307431.rc1582107140@nixpkgs.nixlore.dev>
+In-Reply-To: <307431.rc1582090061@nixpkgs.nixlore.dev>
+References: <307431@nixpkgs.nixlore.dev> <307431.rc1582090061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307446/commits/d11267c1d997a9633a17a7ffb35ee0f7a7429bb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#discussion_r1582107140
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+> @@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      description = "User-friendly TeX/LaTeX authoring tool for the KDE desktop environment";
+>      homepage = "https://www.kde.org/applications/office/kile/";
+> -    maintainers = with lib.maintainers; [ fridh ];
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index b5c8f5a53d68..b88947b15c70 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "nvidia-ml-py";
--  version = "12.535.133";
-+  version = "12.550.52";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-sVWa8NV90glVv1jQWv/3sWbd1ElH6zBRyZBWOHmesdw=";
-+    hash = "sha256-3+3XFDNccuZaMshun12xzUlSbUTW2McoCdmWlY9zTAc=";
-   };
- 
-   patches = [
+The linter does not like that and fails the PR.

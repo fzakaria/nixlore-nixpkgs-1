@@ -1,19 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4: use mesonBool/mesonEnable for package options
-Date: Sun, 28 Apr 2024 20:31:33 +0000
-Message-ID: <307513.r2027342826@nixpkgs.nixlore.dev>
-In-Reply-To: <307513@nixpkgs.nixlore.dev>
-References: <307513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: fix setuptools
+Date: Sun, 28 Apr 2024 20:32:25 +0000
+Message-ID: <307492.c2081645203@nixpkgs.nixlore.dev>
+In-Reply-To: <307492@nixpkgs.nixlore.dev>
+References: <307492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307513#pullrequestreview-2027342826
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307492#issuecomment-2081645203
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 307492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, thanks.
+  4 packages built:
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist

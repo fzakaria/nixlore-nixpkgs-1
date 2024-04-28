@@ -1,15 +1,23 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.opentelemetry-instrumentation: 0.44b0 -> 1.16.0
-Date: Sun, 28 Apr 2024 02:03:41 +0000
-Message-ID: <294912.closed.1714269821@nixpkgs.nixlore.dev>
-In-Reply-To: <294912@nixpkgs.nixlore.dev>
-References: <294912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ssg: init at 0.0.8
+Date: Sun, 28 Apr 2024 09:37:02 +0000
+Message-ID: <294847.rc1582071315@nixpkgs.nixlore.dev>
+In-Reply-To: <294847@nixpkgs.nixlore.dev>
+References: <294847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294847#discussion_r1582071315
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41686,6 +41686,8 @@ with pkgs;
+>  
+>    ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
+>  
+> +  ssg = with python3Packages; toPythonApplication ssg;
+
+The name `ssg` is short and may cause conflicts in the future.
+Would you still add the attribute at the top level? Of course, if it is necessary, we should add it.

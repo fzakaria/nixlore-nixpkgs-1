@@ -1,27 +1,39 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] projecthelper: init at 0.5.1
-Date: Sun, 28 Apr 2024 21:28:52 +0000
-Message-ID: <292183.rc1582397575@nixpkgs.nixlore.dev>
-In-Reply-To: <292183.rc1582396505@nixpkgs.nixlore.dev>
-References: <292183@nixpkgs.nixlore.dev> <292183.rc1582396505@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: style guide for use of `with`
+Date: Sun, 28 Apr 2024 22:19:32 +0000
+Message-ID: <292468.c2081677806@nixpkgs.nixlore.dev>
+In-Reply-To: <292468@nixpkgs.nixlore.dev>
+References: <292468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292183#discussion_r1582397575
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2081677806
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/projecthelper/package.nix b/pkgs/by-name/pr/projecthelper/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    x86_64-darwin = "https://github.com/NoUseFreak/projecthelper/releases/download/v0.5.1/projecthelper_Darwin_x86_64.tar.gz";
-> +    aarch64-darwin = "https://github.com/NoUseFreak/projecthelper/releases/download/v0.5.1/projecthelper_Darwin_arm64.tar.gz";
-> +  };
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "projecthelper";
-> +  version = "0.5.1";
-> +  src = fetchurl {
+> > From that point of view, wouldn't it make more sense to deprecate the mkDerivation rec { ... } antipattern instead?
+> 
+> I like that idea! Nonetheless `rec` has a long way to become really deprecated [...]
 
-name is misleading, nearly all archives are supported, All hashes must be updated
+Sure, and as @eclairevoyant pointed out, it's also dependent on (many) builders being updated.
+Thankfully, helpers have been submitted to make this much easier for builders' authors.
+
+> and a truckload of people will never change to it except if the manual says it should.
+
+The same is true of trying to remove `with lib;` etc.
+I think that makes it all the more important that we focus on the most approriate idioms to uniformise everything on.
+
+> I love the solution from [Best Practices](https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec) guide, but no one is ready for the elegance of self-reference yet :(
+
+If you mean naming the attrset to refer back to its contents, this does not solve the override issue either AFAIK.
+
+> > (lsp diagnostics)
+> 
+> Too dependent on tooling.
+
+Isn't this kind of thing what we have CI for?
+
+> A "true" solution would be a new keyword.
+
+@AndersonTorres, could you clarify why you think a new keyword & corresponding language feature would be needed?

@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: use stripJavaArchivesHook in trivial cases
-Date: Sat, 27 Apr 2024 07:43:08 +0000
-Message-ID: <297566.merged.1714203788@nixpkgs.nixlore.dev>
-In-Reply-To: <297566@nixpkgs.nixlore.dev>
-References: <297566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Anytype 0.39.0: Backport 23.11
+Date: Sun, 28 Apr 2024 21:01:14 +0000
+Message-ID: <298053.c2081654225@nixpkgs.nixlore.dev>
+In-Reply-To: <298053@nixpkgs.nixlore.dev>
+References: <298053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053#issuecomment-2081654225
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d3911e28686eae1dbbdadf6c5e6c260845c7be0.
+Current version on stable complains about an incompatible version for me (because I also use the Android app):
+![image](https://github.com/NixOS/nixpkgs/assets/3314323/f675e382-dd12-451d-a823-c3118f9606a7)
+
+I tried using anytype from nixos-unstable, but it fails with some mesa incompatibility issues.

@@ -1,17 +1,19 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "nebunebu" <nebunebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnott: 1.4.1 -> 1.5.0
-Date: Sun, 28 Apr 2024 03:50:58 +0000
-Message-ID: <307169.r2026879518@nixpkgs.nixlore.dev>
-In-Reply-To: <307169@nixpkgs.nixlore.dev>
-References: <307169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.triptych: init
+Date: Sun, 28 Apr 2024 03:52:19 +0000
+Message-ID: <307373.c2081315194@nixpkgs.nixlore.dev>
+In-Reply-To: <307373@nixpkgs.nixlore.dev>
+References: <307373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307169#pullrequestreview-2026879518
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307373#issuecomment-2081315194
+X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Reword the commit as:
+> 
+> `vimPlugins.triptych: init`
 
-Reviewed-by: polykernel <polykernel@users.noreply.github.com>
+Should be corrected now

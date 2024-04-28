@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.matrix-appservice-irc: systemd hardening breaks ExecStartPre script
-Date: Sat, 27 Apr 2024 19:12:40 +0000
-Message-ID: <273929.closed.1714245160@nixpkgs.nixlore.dev>
-In-Reply-To: <273929@nixpkgs.nixlore.dev>
-References: <273929@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pvr.zattoo
+Date: Sun, 28 Apr 2024 00:18:05 +0000
+Message-ID: <274015.c2081260710@nixpkgs.nixlore.dev>
+In-Reply-To: <274015@nixpkgs.nixlore.dev>
+References: <274015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274015#issuecomment-2081260710
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the @NixOS/kodi team was never pinged on this issue... do you still want this?

@@ -1,108 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Revert "python312Packages.dulwich: forma twith nixfmt"
-Date: Sun, 28 Apr 2024 16:52:19 +0000
-Message-ID: <307505.patch.31721067f4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Revert "python312Packages.dulwich: 0.21.7 -> 0.22.1"
+Date: Sun, 28 Apr 2024 16:52:20 +0000
+Message-ID: <307505.patch.448512cca0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <307505@nixpkgs.nixlore.dev>
 References: <307505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307505/commits/31721067f4efb6260a1ac77452646e1a5abce69e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307505/commits/448512cca0b9e03273bbd0e050fa1195a00e8de5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c220a30c605861a6087f32bcaf1e75f9aed6dfb4.
+This reverts commit 82d7a8b959a101dc9cc873b6aba3cfe45101f692.
 ---
- .../python-modules/dulwich/default.nix        | 56 ++++++++++---------
- 1 file changed, 29 insertions(+), 27 deletions(-)
+ .../python-modules/dulwich/default.nix        | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 5ce01aaad1b5..90d69cbc0a9d 100644
+index 90d69cbc0a9d..7e7e6fe10b9d 100644
 --- a/pkgs/development/python-modules/dulwich/default.nix
 +++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -1,23 +1,22 @@
--{
--  lib,
--  stdenv,
--  buildPythonPackage,
--  certifi,
--  fastimport,
--  fetchFromGitHub,
--  gevent,
--  geventhttpclient,
--  git,
--  glibcLocales,
--  gnupg,
--  gpgme,
--  paramiko,
--  pytest-xdist,
--  pytestCheckHook,
--  pythonOlder,
--  setuptools,
--  setuptools-rust,
--  urllib3,
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, certifi
-+, fastimport
-+, fetchFromGitHub
-+, gevent
-+, geventhttpclient
-+, git
-+, glibcLocales
-+, gnupg
-+, gpgme
-+, paramiko
-+, pytest-xdist
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, setuptools-rust
-+, urllib3
- }:
+@@ -21,16 +21,16 @@
  
  buildPythonPackage rec {
-@@ -45,12 +44,16 @@ buildPythonPackage rec {
-   ];
+   pname = "dulwich";
+-  version = "0.22.1";
++  version = "0.21.7";
+   pyproject = true;
  
-   passthru.optional-dependencies = {
--    fastimport = [ fastimport ];
-+    fastimport = [
-+      fastimport
-+    ];
-     pgp = [
-       gpgme
-       gnupg
-     ];
--    paramiko = [ paramiko ];
-+    paramiko = [
-+      paramiko
-+    ];
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jelmer";
+     repo = "dulwich";
+     rev = "refs/tags/${pname}-${version}";
+-    hash = "sha256-bf3ZUMX4afpdTBpFnx0HMyzCNG6V/p4eOl36djxGbtk=";
++    hash = "sha256-iP+6KtaQ8tfOobovSLSJZogS/XWW0LuHgE2oV8uQW/8=";
    };
  
-   nativeCheckInputs = [
-@@ -71,7 +74,9 @@ buildPythonPackage rec {
-     "tests/test_greenthreads.py"
-   ];
+   build-system = [
+@@ -63,15 +63,26 @@ buildPythonPackage rec {
+     glibcLocales
+     pytest-xdist
+     pytestCheckHook
+-  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ] ++ passthru.optional-dependencies.fastimport
++  ++ passthru.optional-dependencies.pgp
++  ++ passthru.optional-dependencies.paramiko;
  
--  pythonImportsCheck = [ "dulwich" ];
-+  pythonImportsCheck = [
-+    "dulwich"
+   doCheck = !stdenv.isDarwin;
+ 
++  disabledTests = [
++    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/tmpsqwlbpd1/\xc0'
++    "test_no_decode_encode"
++    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/tmpwmtfyvo2/refs.git/refs/heads/\xcd\xee\xe2\xe0\xff\xe2\xe5\xf2\xea\xe01'
++    "test_cyrillic"
++    # OSError: [Errno 84] Invalid or incomplete multibyte or wide character: b'/build/tmpfseetobk/test/\xc0'
++    "test_commit_no_encode_decode"
 +  ];
++
+   disabledTestPaths = [
+-    # Missing test inputs
+-    "tests/contrib/test_swift_smoke.py"
+-    # Import issue
+-    "tests/test_greenthreads.py"
++    # missing test inputs
++    "dulwich/contrib/test_swift_smoke.py"
++    # flaky on high core count >4
++    "dulwich/tests/compat/test_client.py"
+   ];
  
-   meta = with lib; {
-     description = "Implementation of the Git file formats and protocols";
-@@ -81,10 +86,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://www.dulwich.io/";
-     changelog = "https://github.com/jelmer/dulwich/blob/dulwich-${version}/NEWS";
--    license = with licenses; [
--      asl20
--      gpl2Plus
--    ];
-+    license = with licenses; [ asl20 gpl2Plus ];
-     maintainers = with maintainers; [ koral ];
-   };
- }
+   pythonImportsCheck = [

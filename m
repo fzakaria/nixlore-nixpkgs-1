@@ -1,16 +1,17 @@
-From: "zoechi" <zoechi@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb build requires a lot more memory than before
-Date: Sun, 28 Apr 2024 15:56:11 +0000
-Message-ID: <305015.c2081531566@nixpkgs.nixlore.dev>
-In-Reply-To: <305015@nixpkgs.nixlore.dev>
-References: <305015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x3270: 4.0ga9 -> 4.3ga8
+Date: Sun, 28 Apr 2024 18:16:47 +0000
+Message-ID: <304988.r2027210162@nixpkgs.nixlore.dev>
+In-Reply-To: <304988@nixpkgs.nixlore.dev>
+References: <304988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305015#issuecomment-2081531566
-X-GitHub-Login: zoechi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304988#pullrequestreview-2027210162
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to make `systemd.services.nix-daemon.environment.TMPDIR = "/var/tmp/nix-daemon";` work so that it doesn't use `/tmp` (tmpfs) when building, but it runs out of memory anyway on a 12G RAM vm.
-Another build attempte with 24G RAM is currently running...
+Approved.
+
+Reviewed-by: anna328p <anna328p@users.noreply.github.com>

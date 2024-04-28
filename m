@@ -1,49 +1,135 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <vizid1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.skops: init at 0.10
-Date: Sun, 28 Apr 2024 17:24:48 +0000
-Message-ID: <307515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.skops: init at 0.10
+Date: Sun, 28 Apr 2024 17:24:49 +0000
+Message-ID: <307515.patch.d1d926adf9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <307515@nixpkgs.nixlore.dev>
+References: <307515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307515/commits/d1d926adf9cd48c96afddd2a9ed5351e75c1d41f
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-skops is a Python library helping you share your scikit-learn based models and put them in production
-https://github.com/skops-dev/skops
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/skops/default.nix          | 96 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/skops/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307515
-base-commit: 9edd5ddbd2453e22d4c4820992563c7ba0930f7a
+diff --git a/pkgs/development/python-modules/skops/default.nix b/pkgs/development/python-modules/skops/default.nix
+new file mode 100644
+index 000000000000..73c5ab5fe1cc
+--- /dev/null
++++ b/pkgs/development/python-modules/skops/default.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  pytestCheckHook,
++  setuptools,
++
++  # for tests
++  rich,
++  catboost,
++  xgboost,
++  lightgbm,
++  pandas,
++  matplotlib,
++  flaky,
++  quantile-forest,
++  util-linux,
++
++  packaging,
++  tabulate,
++  huggingface-hub,
++  scikit-learn,
++}:
++
++buildPythonPackage rec {
++  pname = "skops";
++  version = "0.10";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "skops-dev";
++    repo = "skops";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-2uX5sGVdTnZEbl0VXI8E7h1pQYQVbpQeUKUchCZpgg4=";
++  };
++
++  # no need coverage tests
++  postPatch = ''
++    sed -i "/^addopts/d" pyproject.toml
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    packaging
++    tabulate
++    huggingface-hub
++    scikit-learn
++  ];
++
++  optional-dependencies = {
++    rich = [ rich ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    catboost
++    xgboost
++    lightgbm
++    pandas
++    matplotlib
++    flaky
++    quantile-forest
++    util-linux
++  ] ++ optional-dependencies.rich;
++
++  pytestFlagsArray = [
++    ''-m "not network"''
++    "skops"
++  ];
++
++  disabledTestPaths = [
++    # TODO: need fairlearn python module
++    "skops/card/tests/test_card.py"
++  ];
++
++  pythonImportsCheck = [
++    "skops"
++    "skops.hub_utils"
++    "skops.card"
++    "skops.io"
++  ];
++
++  meta = with lib; {
++    description = "Python library helping you share your scikit-learn based models and put them in production";
++    homepage = "https://github.com/skops-dev/skops";
++    changelog = "https://github.com/skops-dev/skops/releases/tag/v${version}";
++    broken = stdenv.isDarwin && stdenv.isx86_64;
++    license = licenses.mit;
++    maintainers = with maintainers; [ vizid ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 632a66425b20..30fc48308eed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13914,6 +13914,8 @@ self: super: with self; {
+ 
+   skodaconnect = callPackage ../development/python-modules/skodaconnect { };
+ 
++  skops = callPackage ../development/python-modules/skops { };
++
+   skorch = callPackage ../development/python-modules/skorch { };
+ 
+   skrl = callPackage ../development/python-modules/skrl { };

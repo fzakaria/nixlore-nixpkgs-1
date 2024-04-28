@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
-Date: Sun, 28 Apr 2024 18:14:17 +0000
-Message-ID: <303285.c2081584405@nixpkgs.nixlore.dev>
-In-Reply-To: <303285@nixpkgs.nixlore.dev>
-References: <303285@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup: periodic timers that for machines that are often suspended?
+Date: Sun, 28 Apr 2024 22:08:10 +0000
+Message-ID: <303322.c2081674420@nixpkgs.nixlore.dev>
+In-Reply-To: <303322@nixpkgs.nixlore.dev>
+References: <303322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2081584405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303322#issuecomment-2081674420
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't _think_ cancelling 24.05 would help, in the situation as I see it so far (though perhaps with a bit different arguments why).  Though sure, I believe it's important to watch oneself for burnout.
+@betalars you make a good point here... i think that is a reasonable default value
 
-Of course, regardless of the current situation, it can always happen that some (usually technical) issue is encountered, and it seems better to wait for fixing it instead of releasing half-broken.  So sometimes NixOS had the release delayed by a week or two IIRC, not a big deal in my eyes.
+can you please make a one line PR address this?

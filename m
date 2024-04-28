@@ -1,49 +1,90 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ax25ms: init at unstable-2024-04-28
-Date: Sun, 28 Apr 2024 17:38:53 +0000
-Message-ID: <307520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ax25ms: init at unstable-2024-04-28
+Date: Sun, 28 Apr 2024 17:38:54 +0000
+Message-ID: <307520.patch.822db70e70ef@nixpkgs.nixlore.dev>
+In-Reply-To: <307520@nixpkgs.nixlore.dev>
+References: <307520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520/commits/822db70e70ef0ec07620c0a5021565d16b357cde
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the amateur radio software https://github.com/ThomasHabets/ax25ms to Nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Alexis Hildebrandt <afh@surryhill.net>
 ---
+ pkgs/by-name/ax/ax25ms/package.nix | 64 ++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ax/ax25ms/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307520
-base-commit: 3be507be1e2ea19b8d53450bac494e2ac30a642c
+diff --git a/pkgs/by-name/ax/ax25ms/package.nix b/pkgs/by-name/ax/ax25ms/package.nix
+new file mode 100644
+index 000000000000..94a5ca9ce6f8
+--- /dev/null
++++ b/pkgs/by-name/ax/ax25ms/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoconf
++, protobuf
++, pkg-config
++, grpc
++, libtool
++, which
++, automake
++, libax25
++}:
++
++stdenv.mkDerivation {
++  pname = "ax25ms";
++  version = "0-unstable-2024-04-28";
++
++  src = fetchFromGitHub {
++    owner = "ThomasHabets";
++    repo = "ax25ms";
++    rev = "c7d7213bb182e4b60f655c3f9f1bcb2b2440406b";
++    hash = "sha256-GljGJa44topJ6T0g5wuU8GTHLKzNmQqUl8/AR+pw2+I=";
++  };
++
++  buildInputs = [
++    protobuf
++    grpc
++    libax25
++  ];
++
++  nativeBuildInputs = [
++    which
++    pkg-config
++    autoconf
++    libtool
++    automake
++  ];
++
++  preConfigure = ''
++    patchShebangs scripts
++    ./bootstrap.sh
++  '';
++
++  postInstall = ''
++    set +e
++    for binary_path in "$out/bin"/*; do
++      filename=$(basename "$binary_path")
++      mv "$binary_path" "$out/bin/ax25ms-$filename"
++    done
++    set -e
++  '';
++
++  meta = with lib; {
++    description = "Set of AX.25 microservices, designed to be pluggable for any implementation";
++    homepage = "https://github.com/ThomasHabets/ax25ms";
++    license = licenses.asl20;
++    maintainers = with maintainers; [
++      matthewcroughan
++      sarcasticadmin
++      pkharvey
++    ];
++    platforms = platforms.all;
++  };
++}

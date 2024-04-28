@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `wineWowPackages`: No printers found
-Date: Sun, 28 Apr 2024 14:42:30 +0000
-Message-ID: <307042.c2081508298@nixpkgs.nixlore.dev>
-In-Reply-To: <307042@nixpkgs.nixlore.dev>
-References: <307042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.llm-nvim: init at 2024-02-22
+Date: Sun, 28 Apr 2024 15:21:01 +0000
+Message-ID: <306828.c2081518742@nixpkgs.nixlore.dev>
+In-Reply-To: <306828@nixpkgs.nixlore.dev>
+References: <306828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307042#issuecomment-2081508298
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306828#issuecomment-2081518742
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the troubles, we've seen around WineWOW trying to call into 64bit libraries, might be worth a try to make it use the 32bit cups libraries. See https://github.com/NixOS/nixpkgs/pull/238991 cc @SuperSamus 
-
-Would also be interesting what your case does in the new WineWOW64 build.
+how does it find llm-ls ? anything we should patch here ?

@@ -1,37 +1,31 @@
-From: "TafkaMax" <TafkaMax@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_fluent-gtk-theme_2023-06-20_=E2=86=92_2024-04-2?= =?utf-8?q?8?=
-Date: Sun, 28 Apr 2024 16:59:58 +0000
-Message-ID: <307512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alacritty-theme: Fix `updateScript`, update
+Date: Sun, 28 Apr 2024 17:00:56 +0000
+Message-ID: <307504.rc1582243363@nixpkgs.nixlore.dev>
+In-Reply-To: <307504.patch.26540cc2ac43@nixpkgs.nixlore.dev>
+References: <307504@nixpkgs.nixlore.dev> <307504.patch.26540cc2ac43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307512
-X-GitHub-Login: TafkaMax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307504#discussion_r1582243363
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: fluent-gtk-theme
-- Latest released version: 2024-04-28
+> diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
+> @@ -26,9 +26,7 @@ stdenvNoCC.mkDerivation (self: {
+>      runHook postInstall
+>    '';
+>  
+> -  passthru.updateScript = nix-update-script {
+> -    extraArgs = [ "--version=branch" ];
+> -  };
+> +  passthru.updateScript = unstableGitUpdater {};
 
-- Current version on the unstable channel: 2023-06-20
-- Current version on the stable/release channel: 2023-06-20
+```suggestion
+  passthru.updateScript = unstableGitUpdater {
+    hardcodeZeroVersion = true;
+  };
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@romildo
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/307512
+Mind rebasing and setting this? Just merged  #280501 which adds this option, and should also fix the version scheme to use the `0-` prefix.

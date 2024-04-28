@@ -1,41 +1,86 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python311Packages.jupyterlab-server: 2.26.0 -> 2.27.1
-Date: Sun, 28 Apr 2024 04:38:54 +0000
-Message-ID: <307396.patch.2ac8fcc8c44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python311Packages.nbdev: 2.3.13 -> 2.3.14
+Date: Sun, 28 Apr 2024 04:38:55 +0000
+Message-ID: <307396.patch.41a295779438@nixpkgs.nixlore.dev>
 In-Reply-To: <307396@nixpkgs.nixlore.dev>
 References: <307396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307396/commits/2ac8fcc8c44c27d64404a73420d56f38cd1fcc91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307396/commits/41a295779438a498ce2b3512a2c621aea7a9f0b0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyterlab_server/blob/v2.27.1/CHANGELOG.md
+Changelog: https://github.com/fastai/nbdev/blob/2.3.14/CHANGELOG.md
 ---
- pkgs/development/python-modules/jupyterlab-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/nbdev/default.nix          | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab-server/default.nix b/pkgs/development/python-modules/jupyterlab-server/default.nix
-index f295ce204ad2..059cb1c5ac52 100644
---- a/pkgs/development/python-modules/jupyterlab-server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-server/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/nbdev/default.nix b/pkgs/development/python-modules/nbdev/default.nix
+index 8a298ec19f67..ee82753ae822 100644
+--- a/pkgs/development/python-modules/nbdev/default.nix
++++ b/pkgs/development/python-modules/nbdev/default.nix
+@@ -1,40 +1,50 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fastprogress
++, pythonRelaxDepsHook
++, setuptools
++, ipywidgets
+ , fastcore
+-, asttokens
+ , astunparse
+ , watchdog
+ , execnb
+ , ghapi
+ , pyyaml
+-, quarto
+ , pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyterlab-server";
--  version = "2.26.0";
-+  version = "2.27.1";
-   pyproject = true;
+   pname = "nbdev";
+-  version = "2.3.13";
+-  format = "setuptools";
++  version = "2.3.14";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
-     pname = "jupyterlab_server";
-     inherit version;
--    hash = "sha256-mzupHPKDf38ST8o21j88qArOK+1ImKY91H5lmMGrAG8=";
-+    hash = "sha256-CXtaxwm2dscoSsnF43PxGTClYfUs1ahuT8flqcioYx0=";
+     inherit pname version;
+-    hash = "sha256-Umkf3CcRRSS+pK3UKeTg+Ru3TW+qHNoQ2F6nUk8jQUU=";
++    hash = "sha256-9Tacr4mWmjXspKKCkFDWYeT7KkBh4/3f6UOkfj0/leg=";
    };
  
-   postPatch = ''
+-  propagatedBuildInputs = [
+-    fastprogress
+-    fastcore
+-    asttokens
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "ipywidgets"
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     astunparse
+-    watchdog
+     execnb
++    fastcore
+     ghapi
++    ipywidgets
+     pyyaml
+-    quarto
++    watchdog
+   ];
+ 
+   # no real tests

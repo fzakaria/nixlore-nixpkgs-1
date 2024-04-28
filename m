@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Sun, 28 Apr 2024 00:39:02 +0000
-Message-ID: <306648.rc1581979281@nixpkgs.nixlore.dev>
+Date: Sun, 28 Apr 2024 00:42:01 +0000
+Message-ID: <306648.rc1581979722@nixpkgs.nixlore.dev>
 In-Reply-To: <306648.patch.19b941d2b1ec@nixpkgs.nixlore.dev>
 References: <306648@nixpkgs.nixlore.dev> <306648.patch.19b941d2b1ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1581979281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1581979722
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > -    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
 > +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
+> +  '';
 
-Try to do that with `patchShebangs`
+Use `--prefix` flag for each path you add to `EMILUA_PATH`, idem for `NIX_PROFILES`.
+
+I'd recommend you make a temporary wrap flag array then add to the command like `${"$"}{thatFlagArray[@]}`.

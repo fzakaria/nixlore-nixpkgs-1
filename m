@@ -1,47 +1,164 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.busylight-for-humans: init at 0.32.0
-Date: Sun, 28 Apr 2024 13:37:47 +0000
-Message-ID: <307469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.busylight-for-humans: init at 0.32.0
+Date: Sun, 28 Apr 2024 13:37:48 +0000
+Message-ID: <307469.patch.78df97642439@nixpkgs.nixlore.dev>
+In-Reply-To: <307469@nixpkgs.nixlore.dev>
+References: <307469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307469/commits/78df97642439eba28b71ab7b3ed1ab061597a037
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bitvector-for-humans/default.nix          | 41 ++++++++++++
+ .../busylight-for-humans/default.nix          | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 112 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitvector-for-humans/default.nix
+ create mode 100644 pkgs/development/python-modules/busylight-for-humans/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307469
-base-commit: aeda87464f545fbe4ebb26a79e547b097b04789a
+diff --git a/pkgs/development/python-modules/bitvector-for-humans/default.nix b/pkgs/development/python-modules/bitvector-for-humans/default.nix
+new file mode 100644
+index 000000000000..5652d850a7ea
+--- /dev/null
++++ b/pkgs/development/python-modules/bitvector-for-humans/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch2,
++  poetry-core,
++  pytestCheckHook,
++}:
++buildPythonPackage rec {
++  pname = "bitvector-for-humans";
++  version = "0.14.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "JnyJny";
++    repo = "bitvector";
++    rev = version;
++    hash = "sha256-GVTRD83tq/Hea53US4drOD5ruoYCLTVd24aZOSdDsSo=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/JnyJny/bitvector/pull/1
++      name = "fix-poetry-core.patch";
++      url = "https://github.com/JnyJny/bitvector/commit/e5777f2425895ed854e54bed2ed9d993f6feaf2f.patch";
++      hash = "sha256-BG3IpDMys88RtkPOd58CWpRWKKzbNe5kV+64hWjtecE=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "bitvector" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/JnyJny/bitvector";
++    description = "This simple bit vector implementation aims to make addressing single bits a little less fiddly.";
++    license = licenses.asl20;
++    maintainers = teams.helsinki-systems.members;
++  };
++}
+diff --git a/pkgs/development/python-modules/busylight-for-humans/default.nix b/pkgs/development/python-modules/busylight-for-humans/default.nix
+new file mode 100644
+index 000000000000..6882416b57c8
+--- /dev/null
++++ b/pkgs/development/python-modules/busylight-for-humans/default.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch2,
++  poetry-core,
++  pytestCheckHook,
++  pytest-mock,
++  bitvector-for-humans,
++  hidapi,
++  loguru,
++  pyserial,
++  typer,
++  webcolors,
++}:
++buildPythonPackage rec {
++  pname = "busylight-for-humans";
++  version = "0.32.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "JnyJny";
++    repo = "busylight";
++    rev = version;
++    hash = "sha256-rdgkTk9x3bO5H01Bo2yOGIIxkoLv1k7kkJidJu/1HDQ=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/JnyJny/busylight/pull/369
++      name = "fix-poetry-core.patch";
++      url = "https://github.com/helsinki-systems/busylight/commit/74ca283e2250564f422d904ece1b9ab0dd9a8f6c.patch";
++      hash = "sha256-eif9ycSYL8ZpXsvNCOHDJlpj12oauyzlMKUScZMzllc=";
++    })
++  ];
++
++  build-system = [ poetry-core ];
++  dependencies = [
++    bitvector-for-humans
++    hidapi
++    loguru
++    pyserial
++    typer
++    webcolors
++  ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
++
++  disabledTestPaths = [ "tests/test_pydantic_models.py" ];
++
++  pythonImportsCheck = [ "busylight" ];
++
++  postInstall = ''
++    mkdir -p $out/lib/udev/rules.d
++    $out/bin/busylight udev-rules -o $out/lib/udev/rules.d/99-busylight.rules
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/JnyJny/busylight";
++    description = "Control USB connected presence lights from multiple vendors via the command-line or web API.";
++    mainProgram = "busylight";
++    license = licenses.asl20;
++    maintainers = teams.helsinki-systems.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e6b0da130ca3..c895c0da3615 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1614,6 +1614,8 @@ self: super: with self; {
+ 
+   bitvavo-aio = callPackage ../development/python-modules/bitvavo-aio { };
+ 
++  bitvector-for-humans = callPackage ../development/python-modules/bitvector-for-humans { };
++
+   bizkaibus = callPackage ../development/python-modules/bizkaibus { };
+ 
+   bjoern = callPackage ../development/python-modules/bjoern { };
+@@ -1869,6 +1871,8 @@ self: super: with self; {
+ 
+   bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
+ 
++  busylight-for-humans = callPackage ../development/python-modules/busylight-for-humans { };
++
+   busypie = callPackage ../development/python-modules/busypie { };
+ 
+   bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };

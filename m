@@ -1,31 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update `toPythonApplication` section according to RFC 140
-Date: Sun, 28 Apr 2024 14:50:59 +0000
-Message-ID: <294988.rc1582195606@nixpkgs.nixlore.dev>
-In-Reply-To: <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
-References: <294988@nixpkgs.nixlore.dev> <294988.patch.913bc7137722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloak-pt: init at 2.9.0
+Date: Sun, 28 Apr 2024 14:57:28 +0000
+Message-ID: <294662.rc1582197147@nixpkgs.nixlore.dev>
+In-Reply-To: <294662.patch.59c11c6cabff@nixpkgs.nixlore.dev>
+References: <294662@nixpkgs.nixlore.dev> <294662.patch.59c11c6cabff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988#discussion_r1582195606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#discussion_r1582197147
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -336,21 +336,72 @@ Python versions or modules, which is why they don't go in `python3Packages`.
+> diff --git a/pkgs/by-name/cl/cloak-pt/package.nix b/pkgs/by-name/cl/cloak-pt/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
+> +  doCheck = false;
 > +
-> +```nix
-> +{ python3Packages }:
-> +
-> +with python3Packages; toPythonApplication youtube-dl
-> +```
-> +
-> +Sometimes, the top-level Python application requires a specific Python
+> +  ldflags = [
+> +    "-X main.version=master(6b08af0)"
+> +  ];
+> +  meta = with lib; {
+> +    homepage = "https://github.com/cbeuw/Cloak/";
+> +    description = "Cloak is a pluggable transport that enhances traditional proxy tools like OpenVPN to evade sophisticated censorship and data discrimination.";
 
-@ShamrockLee 
-
-> Do we need to remind people to follow the "[changing the implicit default value](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults)" guide of name-based package directory when using a specific Python version?
-
-I have done it here, line 377
+```suggestion
+    description = "Pluggable transport that enhances traditional proxy tools like OpenVPN to evade sophisticated censorship and data discrimination";
+```

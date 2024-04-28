@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripdrag: 0.4.7 -> 0.4.8
-Date: Sun, 28 Apr 2024 02:47:38 +0000
-Message-ID: <307376.patch.7f88250b9ee9@nixpkgs.nixlore.dev>
-In-Reply-To: <307376@nixpkgs.nixlore.dev>
-References: <307376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_miniz:_2.2.0_=E2=86=92_3.0.2?=
+Date: Sun, 28 Apr 2024 02:48:02 +0000
+Message-ID: <307371.rc1582001303@nixpkgs.nixlore.dev>
+In-Reply-To: <307371.rc1582000625@nixpkgs.nixlore.dev>
+References: <307371@nixpkgs.nixlore.dev> <307371.rc1582000625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307376/commits/7f88250b9ee9540fcc6a4b1914a16d2cc98daaa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307371#discussion_r1582001303
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ripdrag/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/miniz/default.nix b/pkgs/development/libraries/miniz/default.nix
+> @@ -1,29 +1,40 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "richgel999";
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-7hc/yNJh4sD5zGQLeHjowbUtV/1mUDQre1tp9yKMSSY=";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+> +    sha256 = "sha256-3J0bkr2Yk+MJXilUqOCHsWzuykySv5B1nepmucvA4hg=";
 
-diff --git a/pkgs/tools/misc/ripdrag/default.nix b/pkgs/tools/misc/ripdrag/default.nix
-index b437018c8a7c..ac8772b30496 100644
---- a/pkgs/tools/misc/ripdrag/default.nix
-+++ b/pkgs/tools/misc/ripdrag/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ripdrag";
--  version = "0.4.7";
-+  version = "0.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "nik012003";
-     repo = "ripdrag";
-     rev = "v${version}";
--    hash = "sha256-nO+eiQLlK5sgOrFpYrP/svzUff0gKju1DjAUMEti6HM=";
-+    hash = "sha256-DjLQJUaSwglM9mtgKhG+JZ9vHTTfLXy21YLkZiPfTyE=";
-   };
- 
--  cargoHash = "sha256-/OAaxB1AzmuSTJiZKGoEkh0TcVu+HkBvEmgyeg8R1Ds=";
-+  cargoHash = "sha256-un7HE91w4p5+2LrjasKC8/q+nGg8F/6+ZACS5X3OJ1Q=";
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
- 
+Sure, I was avoiding changing what the maintainer did but I could easily do this.

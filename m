@@ -1,51 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.aiogram: 3.4.1 -> 3.5.0
-Date: Sun, 28 Apr 2024 18:02:51 +0000
-Message-ID: <307527.patch.14d4d773815a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.aiogram: refactor
+Date: Sun, 28 Apr 2024 18:02:52 +0000
+Message-ID: <307527.patch.b2559571414a@nixpkgs.nixlore.dev>
 In-Reply-To: <307527@nixpkgs.nixlore.dev>
 References: <307527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307527/commits/14d4d773815af666b2260383bb2913d12694ca89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307527/commits/b2559571414a7c41f883ba0316520950005e47cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aiogram/aiogram/compare/refs/tags/v3.4.1...v3.5.0
-
-Changelog: https://github.com/aiogram/aiogram/releases/tag/v3.5.0
 ---
- pkgs/development/python-modules/aiogram/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/aiogram/default.nix        | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index ed60684b9fa3..b3be6e4e17b9 100644
+index b3be6e4e17b9..04d415ca3d76 100644
 --- a/pkgs/development/python-modules/aiogram/default.nix
 +++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -24,7 +24,7 @@
+@@ -1,25 +1,25 @@
+ { lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, pytestCheckHook
++, aiofiles
+ , aiohttp
+ , aiohttp-socks
+-, aiofiles
+ , aresponses
+ , babel
++, buildPythonPackage
+ , certifi
++, fetchFromGitHub
++, gitUpdater
++, hatchling
+ , magic-filter
+ , pycryptodomex
++, pydantic
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytest-lazy-fixture
+-, redis
+-, hatchling
+-, pydantic
++, pytestCheckHook
++, pythonOlder
++, pythonRelaxDepsHook
+ , pytz
+-, gitUpdater
++, redis
+ }:
  
  buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.4.1";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "aiogram";
-     repo = "aiogram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2of4KHdpAATOt0dCqI3AmTJtdeN5SdiWydeGjtagABI=";
-+    hash = "sha256-NOaI01Lb969Lp/v38u2UipN9UbOQNJQEbN2JS3lmFno=";
+@@ -36,8 +36,11 @@ buildPythonPackage rec {
+     hash = "sha256-NOaI01Lb969Lp/v38u2UipN9UbOQNJQEbN2JS3lmFno=";
    };
  
-   nativeBuildInputs = [
-@@ -69,6 +69,7 @@ buildPythonPackage rec {
-   pytestFlagsArray = [
-     "-W" "ignore::pluggy.PluggyTeardownRaisedWarning"
-     "-W" "ignore::pytest.PytestDeprecationWarning"
-+    "-W"  "ignore::DeprecationWarning"
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
++  ];
++
++  nativeBuildInputs = [
+     pythonRelaxDepsHook
    ];
  
-   pythonImportsCheck = [ "aiogram" ];
+@@ -45,7 +48,7 @@ buildPythonPackage rec {
+     "pydantic"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiofiles
+     aiohttp
+     babel

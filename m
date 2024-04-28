@@ -1,31 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alacritty-theme: Fix `updateScript`, update
-Date: Sun, 28 Apr 2024 17:00:56 +0000
-Message-ID: <307504.rc1582243363@nixpkgs.nixlore.dev>
-In-Reply-To: <307504.patch.26540cc2ac43@nixpkgs.nixlore.dev>
-References: <307504@nixpkgs.nixlore.dev> <307504.patch.26540cc2ac43@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vimPlugins.auto-save-nvim_2022-11-01_?= =?utf-8?q?=E2=86=92_2024-04-25_(maintained_fork)?=
+Date: Sun, 28 Apr 2024 17:01:41 +0000
+Message-ID: <307501.c2081556177@nixpkgs.nixlore.dev>
+In-Reply-To: <307501@nixpkgs.nixlore.dev>
+References: <307501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307504#discussion_r1582243363
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307501#issuecomment-2081556177
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
-> @@ -26,9 +26,7 @@ stdenvNoCC.mkDerivation (self: {
->      runHook postInstall
->    '';
->  
-> -  passthru.updateScript = nix-update-script {
-> -    extraArgs = [ "--version=branch" ];
-> -  };
-> +  passthru.updateScript = unstableGitUpdater {};
-
-```suggestion
-  passthru.updateScript = unstableGitUpdater {
-    hardcodeZeroVersion = true;
-  };
-```
-
-Mind rebasing and setting this? Just merged  #280501 which adds this option, and should also fix the version scheme to use the `0-` prefix.
+For those wondering what the difference is: seems to include a new help file and refactored code. Haven't tested for any breaking changes between the two.

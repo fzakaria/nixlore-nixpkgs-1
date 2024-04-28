@@ -1,19 +1,17 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 124.0.2478.51 -> 124.0.2478.67
-Date: Sun, 28 Apr 2024 13:33:36 +0000
-Message-ID: <307436.r2027096494@nixpkgs.nixlore.dev>
-In-Reply-To: <307436@nixpkgs.nixlore.dev>
-References: <307436@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: timeout
+Date: Sun, 28 Apr 2024 13:37:29 +0000
+Message-ID: <307462.c2081487912@nixpkgs.nixlore.dev>
+In-Reply-To: <307462@nixpkgs.nixlore.dev>
+References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307436#pullrequestreview-2027096494
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2081487912
+X-GitHub-Login: Andreas02-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am on unstable, I linked the Nixpkgs revision I'm using.
 
-Did a quick browse looks good
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Sorry about that, I misread the version. I'll post my logs. Are you using Gnome Keyring?

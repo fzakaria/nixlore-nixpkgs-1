@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdatachannel: 0.20.3 -> 0.21.0
-Date: Sun, 28 Apr 2024 23:41:14 +0000
-Message-ID: <307586.patch.c3bb349e3468@nixpkgs.nixlore.dev>
-In-Reply-To: <307586@nixpkgs.nixlore.dev>
-References: <307586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: Use selected version of ffmpeg for all dependencies
+Date: Sun, 28 Apr 2024 23:42:20 +0000
+Message-ID: <307581.c2081701085@nixpkgs.nixlore.dev>
+In-Reply-To: <307581@nixpkgs.nixlore.dev>
+References: <307581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307586/commits/c3bb349e346875faa14d4b5a307af927c212ce97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307581#issuecomment-2081701085
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdatachannel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 307581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libdatachannel/default.nix b/pkgs/development/libraries/libdatachannel/default.nix
-index 6179bdac6d10..62fdba7ba66a 100644
---- a/pkgs/development/libraries/libdatachannel/default.nix
-+++ b/pkgs/development/libraries/libdatachannel/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdatachannel";
--  version = "0.20.3";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "paullouisageneau";
-     repo = "libdatachannel";
-     rev = "v${version}";
--    hash = "sha256-QVyHDeT5gh+e3jOx9PjubIVq1xQ9eA7CxbP91X/xxT8=";
-+    hash = "sha256-hxXDovJAmuh15jFaxY9aESoTVVJ3u2twsX31U3txans=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package failed to build:
+
+- pixinsight
+
+  20 packages built:
+
+- flowblade
+- hikounomizu
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.mlt
+- kdePackages.mlt.dev
+- krita
+- krita-plugin-gmic
+- libsForQt5.kdenlive
+- libsForQt5.mlt
+- libsForQt5.mlt.dev
+- mlt
+- mlt.dev
+- python311Packages.mlt
+- python311Packages.mlt.dev
+- python312Packages.mlt
+- python312Packages.mlt.dev
+- shotcut
+- synfigstudio

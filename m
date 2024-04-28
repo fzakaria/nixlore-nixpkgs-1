@@ -1,47 +1,45 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-python.debugpy: init at 2023.3.13121011
-Date: Sun, 28 Apr 2024 12:32:03 +0000
-Message-ID: <307453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ms-python.debugpy: init at 2023.3.13121011
+Date: Sun, 28 Apr 2024 12:32:04 +0000
+Message-ID: <307453.patch.d78c626d9b72@nixpkgs.nixlore.dev>
+In-Reply-To: <307453@nixpkgs.nixlore.dev>
+References: <307453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307453/commits/d78c626d9b7237b5722ca7dbbe2cedef0896ce68
 X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307453
-base-commit: 437ce9ad6db18ec6a78dc1f93611a9427f4aa947
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 07d8e5430a7b..7aa2ed840d27 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2853,6 +2853,22 @@ let
+ 
+       ms-python.python = callPackage ./ms-python.python { };
+ 
++      ms-python.debugpy = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "debugpy";
++          publisher = "ms-python";
++          version = "2023.3.13121011";
++          hash = "sha256-owYUEyQl2FQytApfuI97N4y9p7/dL0lu6EBk/AzSMjw=";
++        };
++        meta = {
++          description = "Python debugger (debugpy) extension for VS Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.debugpy";
++          homepage = "https://github.com/Microsoft/vscode-python-debugger";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.carlthome ];
++        };
++      };
++
+       ms-python.vscode-pylance = callPackage ./ms-python.vscode-pylance { };
+ 
+       ms-toolsai.datawrangler = buildVscodeMarketplaceExtension {

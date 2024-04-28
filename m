@@ -1,51 +1,61 @@
-From: "networkException" <git@nwex.de>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ungoogled-chromium: 124.0.6367.60-1 -> 124.0.6367.91-1
-Date: Sun, 28 Apr 2024 21:43:34 +0000
-Message-ID: <307566.patch.17cbce61f94a@nixpkgs.nixlore.dev>
-In-Reply-To: <307566@nixpkgs.nixlore.dev>
-References: <307566@nixpkgs.nixlore.dev>
+Subject: GRUB commands not available in specialisations
+Date: Sun, 28 Apr 2024 21:54:20 +0000
+Message-ID: <307567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307566/commits/17cbce61f94a836f9ae64de553247512d5ff1a69
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307567
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there's currently no release blog entry
-for .91 specifically.
+### Describe the bug
+When booted into any non-default specialisation, GRUB commands are not in the `PATH`.
 
-https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_24.html
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have GRUB set as your bootloader
+2. Boot into a non-default specialisation
+3. Try to run a GRUB command (i.e. `grub-reboot`)
 
-This update includes 4 security fixes.
+### Expected behavior
+Commands should be available in the `PATH`.
 
-CVEs:
-CVE-2024-4058 CVE-2024-4059 CVE-2024-4060
+### Additional context
+As far as I can tell, the cause is this:
 
-(cherry picked from commit 48f25ebe728c551bfb3bbafb237a28ecfda67bdc)
+GRUB is included in `environment.systemPackages` provided `boot.loader.grub.devices != [ "nodev" ]`
+https://github.com/NixOS/nixpkgs/blob/58a1abdbae3217ca6b702f03d3b35125d88a2994/nixos/modules/system/boot/loader/grub/grub.nix#L756
+https://github.com/NixOS/nixpkgs/blob/58a1abdbae3217ca6b702f03d3b35125d88a2994/nixos/modules/system/boot/loader/grub/grub.nix#L42-L47
+
+Specialisations set `boot.loader.grub.devices = [ "nodev" ]` to prevent them from reinstalling the bootloader.
+https://github.com/NixOS/nixpkgs/blob/58a1abdbae3217ca6b702f03d3b35125d88a2994/nixos/modules/system/activation/specialisation.nix#L67
+https://github.com/NixOS/nixpkgs/blob/5a46ac99919e8b36c3152505f07968d78a834f35/nixos/modules/system/activation/no-clone.nix#L6
+
+### Notify maintainers
+@samueldr 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05.20240419.5c24cf2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/v4pcs3nzx54m5bmxd39win0rgl2d2hbx-source`
+```
+
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 31f8fe214527..c3ef4848ee44 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2024-03-14";
-       };
-       ungoogled-patches = {
--        hash = "sha256-zgkt0stU/H5Mji429tigVbjOq27Op8UppHTjG6neoeA=";
--        rev = "124.0.6367.60-1";
-+        hash = "sha256-1/J3BhUlef8CH/jZ5P5fWGXnWxTiuB0Ep+AWrMrv9cE=";
-+        rev = "124.0.6367.91-1";
-       };
-     };
--    hash = "sha256-apEniFKhIxPo4nhp9gCU+WpiV/EB40qif4RfE7Uniog=";
--    hash_deb_amd64 = "sha256-rSbigG5/xbL32d1ntOn6gnZyxSpgrg1h7lb/RD4YROI=";
--    version = "124.0.6367.60";
-+    hash = "sha256-tajZtdiXgs5lRLTmDmgNTM2vD+N+LuWpBS0dYzxUsMA=";
-+    hash_deb_amd64 = "sha256-CyCbZQ5ce8WLTt2JVSqbDkLDboE4BloiZ8pJff3dmSY=";
-+    version = "124.0.6367.91";
-   };
- }
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307567

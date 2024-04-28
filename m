@@ -1,31 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_miniz:_2.2.0_=E2=86=92_3.0.2?=
-Date: Sun, 28 Apr 2024 02:45:36 +0000
-Message-ID: <307371.rc1582001018@nixpkgs.nixlore.dev>
-In-Reply-To: <307371.patch.768e3b133718@nixpkgs.nixlore.dev>
-References: <307371@nixpkgs.nixlore.dev> <307371.patch.768e3b133718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makemkv: add jchw to maintainers
+Date: Sun, 28 Apr 2024 02:45:37 +0000
+Message-ID: <307256.merged.1714272337@nixpkgs.nixlore.dev>
+In-Reply-To: <307256@nixpkgs.nixlore.dev>
+References: <307256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307371#discussion_r1582001018
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307256
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/miniz/default.nix b/pkgs/development/libraries/miniz/default.nix
-> @@ -1,29 +1,40 @@
-> [...]
-> +    repo = finalAttrs.pname;
-> +    rev = finalAttrs.version;
-> +    sha256 = "sha256-3J0bkr2Yk+MJXilUqOCHsWzuykySv5B1nepmucvA4hg=";
->    };
-> +  passthru.updateScript = nix-update-script {};
->  
-> -  nativeBuildInputs = [ cmake ];
-> +  nativeBuildInputs = [ cmake validatePkgConfig ];
-
-```suggestion
-
-  strictDeps = true;
-
-```
+Merged into master as ad6acfc3055cc798283b2080cee06d585b544824.

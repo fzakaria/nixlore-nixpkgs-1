@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solaar: 1.1.11 -> 1.1.12
-Date: Sun, 28 Apr 2024 02:50:28 +0000
-Message-ID: <307377.patch.2dda41f1a6c5@nixpkgs.nixlore.dev>
-In-Reply-To: <307377@nixpkgs.nixlore.dev>
-References: <307377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_miniz:_2.2.0_=E2=86=92_3.0.2?=
+Date: Sun, 28 Apr 2024 02:50:33 +0000
+Message-ID: <307371.rc1582001549@nixpkgs.nixlore.dev>
+In-Reply-To: <307371.rc1582000888@nixpkgs.nixlore.dev>
+References: <307371@nixpkgs.nixlore.dev> <307371.rc1582000888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307377/commits/2dda41f1a6c551b8070c920f5a51931a3c498222
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307371#discussion_r1582001549
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/solaar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/miniz/default.nix b/pkgs/development/libraries/miniz/default.nix
+> @@ -1,29 +1,40 @@
+> [...]
+> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +
+>    meta = with lib; {
+>      description = "Single C source file zlib-replacement library";
+>      homepage = "https://github.com/richgel999/miniz";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ astro ];
+>      platforms = platforms.unix;
 
-diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
-index f3cd458510b3..3b9ba7cbbf77 100644
---- a/pkgs/applications/misc/solaar/default.nix
-+++ b/pkgs/applications/misc/solaar/default.nix
-@@ -14,13 +14,13 @@
- # instead of adding this to `services.udev.packages` on NixOS,
- python3Packages.buildPythonApplication rec {
-   pname = "solaar";
--  version = "1.1.11";
-+  version = "1.1.12";
- 
-   src = fetchFromGitHub {
-     owner = "pwr-Solaar";
-     repo = "Solaar";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fVWfV7rEu/knysWUrPeokBBlSGnvNlpiptAd1M7ZVd8=";
-+    hash = "sha256-EXxAc25DLWAdcDVOlLC0uUWMIZf/SlouHD3syn0uSCI=";
-   };
- 
-   outputs = [ "out" "udev" ];
+Any justification for this?

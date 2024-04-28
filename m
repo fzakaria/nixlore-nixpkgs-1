@@ -1,98 +1,19 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.anthropic: 0.19.1 -> 0.25.6
-Date: Sun, 28 Apr 2024 05:19:35 +0000
-Message-ID: <307401.patch.6da08f5f1152@nixpkgs.nixlore.dev>
-In-Reply-To: <307401@nixpkgs.nixlore.dev>
-References: <307401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove andrew-d as a maintainer
+Date: Sun, 28 Apr 2024 05:20:53 +0000
+Message-ID: <307278.c2081334858@nixpkgs.nixlore.dev>
+In-Reply-To: <307278@nixpkgs.nixlore.dev>
+References: <307278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307401/commits/6da08f5f11525e9b116def10cf35d2f533735fca
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307278#issuecomment-2081334858
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.25.6
----
- .../python-modules/anthropic/default.nix      | 27 +++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+> The thought of any of my work contributing to someone's death by drone makes me feel physically ill.
 
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 76b852c71f6d..4d16bc9f8605 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -1,8 +1,11 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, hatch-fancy-pypi-readme
- , hatchling
- , anyio
-+, boto3
-+, botocore
- , distro
- , dirty-equals
- , httpx
-@@ -19,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.19.1";
-+  version = "0.25.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,14 +31,15 @@ buildPythonPackage rec {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-D9asbwZ9puOuIK6w7cWJ2HmC3JYjamUZPOxVKWq+Va4=";
-+    hash = "sha256-83TufOgu6W9UvoCEUgDiw6gXDAdwyIKEALVF0hjj6wk=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-+    hatch-fancy-pypi-readme
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     anyio
-     distro
-     httpx
-@@ -45,8 +49,12 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     vertex = [ google-auth ];
-+    bedrock = [
-+      boto3
-+      botocore
-+    ];
-   };
- 
-   nativeCheckInputs = [
-@@ -56,11 +64,20 @@ buildPythonPackage rec {
-     respx
-   ];
- 
-+  pytestFlagsArray = [
-+    "-W ignore::DeprecationWarning"
-+  ];
-+
-   disabledTestPaths = [
-     # require network access
-     "tests/api_resources"
-   ];
- 
-+  disableTests = [
-+    # require network access
-+    "test_copy_build_request"
-+  ];
-+
-   pythonImportsCheck = [
-     "anthropic"
-   ];
+I'm afraid that with open-source it's fundamentally impossible to control who uses it and for what purposes, especially with such versatile tools like Nix*.  (sure, that property does have down-sides)
+
+_I don't mean to troll.  I'm sad from everything.  Either way, if people don't feel like contributing... there's no need for any kind of argumentation.  But I still couldn't help myself and commented._

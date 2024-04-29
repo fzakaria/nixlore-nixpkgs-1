@@ -1,15 +1,346 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.12.4 -> 2.13.0
-Date: Mon, 29 Apr 2024 19:19:43 +0000
-Message-ID: <307020.merged.1714418383@nixpkgs.nixlore.dev>
-In-Reply-To: <307020@nixpkgs.nixlore.dev>
-References: <307020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kdePackages.accounts-qt: update repo and homepage
+Date: Mon, 29 Apr 2024 19:36:55 +0000
+Message-ID: <306914.c2083518199@nixpkgs.nixlore.dev>
+In-Reply-To: <306914@nixpkgs.nixlore.dev>
+References: <306914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307020
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306914#issuecomment-2083518199
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56cfc87a73f089e68dfe7f73cb67742dd0f34ee3.
+Result of `nixpkgs-review pr 306914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages marked as broken and skipped:
+
+- calligra
+- kdePackages.kamoso
+- kdePackages.kamoso.debug
+- kdePackages.kamoso.dev
+- kdePackages.kamoso.devtools
+- maui-shell
+- trojita
+
+  318 packages built:
+
+- ayatana-indicator-datetime
+- digikam
+- kdePackages.accounts-qt (qt6Packages.accounts-qt)
+- kdePackages.akonadi
+- kdePackages.akonadi-calendar
+- kdePackages.akonadi-calendar-tools
+- kdePackages.akonadi-calendar-tools.debug
+- kdePackages.akonadi-calendar-tools.dev
+- kdePackages.akonadi-calendar-tools.devtools
+- kdePackages.akonadi-calendar.debug
+- kdePackages.akonadi-calendar.dev
+- kdePackages.akonadi-calendar.devtools
+- kdePackages.akonadi-contacts
+- kdePackages.akonadi-contacts.debug
+- kdePackages.akonadi-contacts.dev
+- kdePackages.akonadi-contacts.devtools
+- kdePackages.akonadi-import-wizard
+- kdePackages.akonadi-import-wizard.debug
+- kdePackages.akonadi-import-wizard.dev
+- kdePackages.akonadi-import-wizard.devtools
+- kdePackages.akonadi-mime
+- kdePackages.akonadi-mime.debug
+- kdePackages.akonadi-mime.dev
+- kdePackages.akonadi-mime.devtools
+- kdePackages.akonadi-notes
+- kdePackages.akonadi-notes.debug
+- kdePackages.akonadi-notes.dev
+- kdePackages.akonadi-notes.devtools
+- kdePackages.akonadi-search
+- kdePackages.akonadi-search.debug
+- kdePackages.akonadi-search.dev
+- kdePackages.akonadi-search.devtools
+- kdePackages.akonadi.debug
+- kdePackages.akonadi.dev
+- kdePackages.akonadi.devtools
+- kdePackages.akonadiconsole
+- kdePackages.akonadiconsole.debug
+- kdePackages.akonadiconsole.dev
+- kdePackages.akonadiconsole.devtools
+- kdePackages.akregator
+- kdePackages.akregator.debug
+- kdePackages.akregator.dev
+- kdePackages.akregator.devtools
+- kdePackages.angelfish
+- kdePackages.angelfish.debug
+- kdePackages.angelfish.dev
+- kdePackages.angelfish.devtools
+- kdePackages.audiotube
+- kdePackages.audiotube.debug
+- kdePackages.audiotube.dev
+- kdePackages.audiotube.devtools
+- kdePackages.calendarsupport
+- kdePackages.calendarsupport.debug
+- kdePackages.calendarsupport.dev
+- kdePackages.calendarsupport.devtools
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- kdePackages.eventviews
+- kdePackages.eventviews.debug
+- kdePackages.eventviews.dev
+- kdePackages.eventviews.devtools
+- kdePackages.falkon
+- kdePackages.falkon.debug
+- kdePackages.falkon.dev
+- kdePackages.falkon.devtools
+- kdePackages.grantlee-editor
+- kdePackages.grantlee-editor.debug
+- kdePackages.grantlee-editor.dev
+- kdePackages.grantlee-editor.devtools
+- kdePackages.gwenview
+- kdePackages.gwenview.debug
+- kdePackages.gwenview.dev
+- kdePackages.gwenview.devtools
+- kdePackages.incidenceeditor
+- kdePackages.incidenceeditor.debug
+- kdePackages.incidenceeditor.dev
+- kdePackages.incidenceeditor.devtools
+- kdePackages.kaccounts-integration
+- kdePackages.kaccounts-integration.debug
+- kdePackages.kaccounts-integration.dev
+- kdePackages.kaccounts-integration.devtools
+- kdePackages.kaccounts-providers
+- kdePackages.kaccounts-providers.debug
+- kdePackages.kaccounts-providers.dev
+- kdePackages.kaccounts-providers.devtools
+- kdePackages.kaddressbook
+- kdePackages.kaddressbook.debug
+- kdePackages.kaddressbook.dev
+- kdePackages.kaddressbook.devtools
+- kdePackages.kalarm
+- kdePackages.kalarm.debug
+- kdePackages.kalarm.dev
+- kdePackages.kalarm.devtools
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- kdePackages.kdepim-addons
+- kdePackages.kdepim-addons.debug
+- kdePackages.kdepim-addons.dev
+- kdePackages.kdepim-addons.devtools
+- kdePackages.kdepim-runtime
+- kdePackages.kdepim-runtime.debug
+- kdePackages.kdepim-runtime.dev
+- kdePackages.kdepim-runtime.devtools
+- kdePackages.kgpg
+- kdePackages.kgpg.debug
+- kdePackages.kgpg.dev
+- kdePackages.kgpg.devtools
+- kdePackages.kio-gdrive
+- kdePackages.kio-gdrive.debug
+- kdePackages.kio-gdrive.dev
+- kdePackages.kio-gdrive.devtools
+- kdePackages.kleopatra
+- kdePackages.kleopatra.debug
+- kdePackages.kleopatra.dev
+- kdePackages.kleopatra.devtools
+- kdePackages.kmail
+- kdePackages.kmail-account-wizard
+- kdePackages.kmail-account-wizard.debug
+- kdePackages.kmail-account-wizard.dev
+- kdePackages.kmail-account-wizard.devtools
+- kdePackages.kmail.debug
+- kdePackages.kmail.dev
+- kdePackages.kmail.devtools
+- kdePackages.knotes
+- kdePackages.knotes.debug
+- kdePackages.knotes.dev
+- kdePackages.knotes.devtools
+- kdePackages.koko
+- kdePackages.koko.debug
+- kdePackages.koko.dev
+- kdePackages.koko.devtools
+- kdePackages.kontact
+- kdePackages.kontact.debug
+- kdePackages.kontact.dev
+- kdePackages.kontact.devtools
+- kdePackages.korganizer
+- kdePackages.korganizer.debug
+- kdePackages.korganizer.dev
+- kdePackages.korganizer.devtools
+- kdePackages.libgravatar
+- kdePackages.libgravatar.debug
+- kdePackages.libgravatar.dev
+- kdePackages.libgravatar.devtools
+- kdePackages.libksieve
+- kdePackages.libksieve.debug
+- kdePackages.libksieve.dev
+- kdePackages.libksieve.devtools
+- kdePackages.mailcommon
+- kdePackages.mailcommon.debug
+- kdePackages.mailcommon.dev
+- kdePackages.mailcommon.devtools
+- kdePackages.mailimporter
+- kdePackages.mailimporter.debug
+- kdePackages.mailimporter.dev
+- kdePackages.mailimporter.devtools
+- kdePackages.mbox-importer
+- kdePackages.mbox-importer.debug
+- kdePackages.mbox-importer.dev
+- kdePackages.mbox-importer.devtools
+- kdePackages.merkuro
+- kdePackages.merkuro.debug
+- kdePackages.merkuro.dev
+- kdePackages.merkuro.devtools
+- kdePackages.messagelib
+- kdePackages.messagelib.debug
+- kdePackages.messagelib.dev
+- kdePackages.messagelib.devtools
+- kdePackages.okular
+- kdePackages.okular.debug
+- kdePackages.okular.dev
+- kdePackages.okular.devtools
+- kdePackages.pim-data-exporter
+- kdePackages.pim-data-exporter.debug
+- kdePackages.pim-data-exporter.dev
+- kdePackages.pim-data-exporter.devtools
+- kdePackages.pim-sieve-editor
+- kdePackages.pim-sieve-editor.debug
+- kdePackages.pim-sieve-editor.dev
+- kdePackages.pim-sieve-editor.devtools
+- kdePackages.pimcommon
+- kdePackages.pimcommon.debug
+- kdePackages.pimcommon.dev
+- kdePackages.pimcommon.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasmatube
+- kdePackages.plasmatube.debug
+- kdePackages.plasmatube.dev
+- kdePackages.plasmatube.devtools
+- kdePackages.purpose
+- kdePackages.purpose.debug
+- kdePackages.purpose.dev
+- kdePackages.purpose.devtools
+- kdePackages.skanpage
+- kdePackages.skanpage.debug
+- kdePackages.skanpage.dev
+- kdePackages.skanpage.devtools
+- kdePackages.spectacle
+- kdePackages.spectacle.debug
+- kdePackages.spectacle.dev
+- kdePackages.spectacle.devtools
+- kdePackages.tokodon
+- kdePackages.tokodon.debug
+- kdePackages.tokodon.dev
+- kdePackages.tokodon.devtools
+- kdePackages.zanshin
+- kdePackages.zanshin.debug
+- kdePackages.zanshin.dev
+- kdePackages.zanshin.devtools
+- kile
+- kmymoney
+- kphotoalbum
+- latte-dock
+- libaccounts-glib
+- libaccounts-glib.dev
+- libaccounts-glib.devdoc
+- libaccounts-glib.py
+- libsForQt5.accounts-qml-module (plasma5Packages.accounts-qml-module)
+- libsForQt5.accounts-qt (plasma5Packages.accounts-qt)
+- libsForQt5.akonadi (plasma5Packages.akonadi)
+- libsForQt5.akonadi-calendar (plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-calendar-tools.dev (plasma5Packages.akonadi-calendar-tools.dev)
+- libsForQt5.akonadi-calendar.dev (plasma5Packages.akonadi-calendar.dev)
+- libsForQt5.akonadi-contacts (plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-contacts.dev (plasma5Packages.akonadi-contacts.dev)
+- libsForQt5.akonadi-import-wizard (plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadi-import-wizard.dev (plasma5Packages.akonadi-import-wizard.dev)
+- libsForQt5.akonadi-mime (plasma5Packages.akonadi-mime)
+- libsForQt5.akonadi-mime.dev (plasma5Packages.akonadi-mime.dev)
+- libsForQt5.akonadi-notes (plasma5Packages.akonadi-notes)
+- libsForQt5.akonadi-notes.dev (plasma5Packages.akonadi-notes.dev)
+- libsForQt5.akonadi-search (plasma5Packages.akonadi-search)
+- libsForQt5.akonadi-search.dev (plasma5Packages.akonadi-search.dev)
+- libsForQt5.akonadi.dev (plasma5Packages.akonadi.dev)
+- libsForQt5.akonadiconsole (plasma5Packages.akonadiconsole)
+- libsForQt5.akregator (plasma5Packages.akregator)
+- libsForQt5.akregator.dev (plasma5Packages.akregator.dev)
+- libsForQt5.angelfish (plasma5Packages.angelfish)
+- libsForQt5.audiotube (plasma5Packages.audiotube)
+- libsForQt5.calendarsupport (plasma5Packages.calendarsupport)
+- libsForQt5.calendarsupport.dev (plasma5Packages.calendarsupport.dev)
+- libsForQt5.discover (plasma5Packages.discover)
+- libsForQt5.eventviews (plasma5Packages.eventviews)
+- libsForQt5.eventviews.dev (plasma5Packages.eventviews.dev)
+- libsForQt5.falkon (plasma5Packages.falkon)
+- libsForQt5.gwenview (plasma5Packages.gwenview)
+- libsForQt5.incidenceeditor (plasma5Packages.incidenceeditor)
+- libsForQt5.incidenceeditor.dev (plasma5Packages.incidenceeditor.dev)
+- libsForQt5.kaccounts-integration (plasma5Packages.kaccounts-integration)
+- libsForQt5.kaccounts-providers (plasma5Packages.kaccounts-providers)
+- libsForQt5.kaddressbook (plasma5Packages.kaddressbook)
+- libsForQt5.kalarm (plasma5Packages.kalarm)
+- libsForQt5.kamoso (plasma5Packages.kamoso)
+- libsForQt5.kdenlive (plasma5Packages.kdenlive)
+- libsForQt5.kdepim-addons (plasma5Packages.kdepim-addons)
+- libsForQt5.kdepim-runtime (plasma5Packages.kdepim-runtime)
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (plasma5Packages.kdev-python)
+- libsForQt5.kdevelop (plasma5Packages.kdevelop)
+- libsForQt5.kdevelop-unwrapped (plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.kgpg (plasma5Packages.kgpg)
+- libsForQt5.kio-gdrive (plasma5Packages.kio-gdrive)
+- libsForQt5.kmail (plasma5Packages.kmail)
+- libsForQt5.kmail-account-wizard (plasma5Packages.kmail-account-wizard)
+- libsForQt5.kmail.doc (plasma5Packages.kmail.doc)
+- libsForQt5.kmailtransport (plasma5Packages.kmailtransport)
+- libsForQt5.kmailtransport.dev (plasma5Packages.kmailtransport.dev)
+- libsForQt5.knotes (plasma5Packages.knotes)
+- libsForQt5.koko (plasma5Packages.koko)
+- libsForQt5.kontact (plasma5Packages.kontact)
+- libsForQt5.korganizer (plasma5Packages.korganizer)
+- libsForQt5.kpurpose (plasma5Packages.kpurpose)
+- libsForQt5.kpurpose.bin (plasma5Packages.kpurpose.bin)
+- libsForQt5.kpurpose.dev (plasma5Packages.kpurpose.dev)
+- libsForQt5.libgravatar (plasma5Packages.libgravatar)
+- libsForQt5.libgravatar.dev (plasma5Packages.libgravatar.dev)
+- libsForQt5.libkdepim (plasma5Packages.libkdepim)
+- libsForQt5.libksieve (plasma5Packages.libksieve)
+- libsForQt5.libksieve.dev (plasma5Packages.libksieve.dev)
+- libsForQt5.mailcommon (plasma5Packages.mailcommon)
+- libsForQt5.mailcommon.dev (plasma5Packages.mailcommon.dev)
+- libsForQt5.mailimporter (plasma5Packages.mailimporter)
+- libsForQt5.mauikit-calendar (plasma5Packages.mauikit-calendar)
+- libsForQt5.mbox-importer (plasma5Packages.mbox-importer)
+- libsForQt5.merkuro (plasma5Packages.merkuro)
+- libsForQt5.messagelib (plasma5Packages.messagelib)
+- libsForQt5.messagelib.dev (plasma5Packages.messagelib.dev)
+- libsForQt5.okular (plasma5Packages.okular)
+- libsForQt5.pim-data-exporter (plasma5Packages.pim-data-exporter)
+- libsForQt5.pim-sieve-editor (plasma5Packages.pim-sieve-editor)
+- libsForQt5.pimcommon (plasma5Packages.pimcommon)
+- libsForQt5.pimcommon.dev (plasma5Packages.pimcommon.dev)
+- libsForQt5.plasma-browser-integration (plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-welcome (plasma5Packages.plasma-welcome)
+- libsForQt5.skanpage (plasma5Packages.skanpage)
+- libsForQt5.spectacle (plasma5Packages.spectacle)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- libsForQt5.zanshin (plasma5Packages.zanshin)
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-security-privacy
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- peruse

@@ -1,15 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py3buddy: unstable-2019-09-29 -> 1.0
-Date: Mon, 29 Apr 2024 21:49:54 +0000
-Message-ID: <307823.c2083743649@nixpkgs.nixlore.dev>
-In-Reply-To: <307823@nixpkgs.nixlore.dev>
-References: <307823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: 0.14.1 -> 0.15.0; added feature checks
+Date: Mon, 29 Apr 2024 21:52:32 +0000
+Message-ID: <307726.rc1583824871@nixpkgs.nixlore.dev>
+In-Reply-To: <307726.rc1583236280@nixpkgs.nixlore.dev>
+References: <307726@nixpkgs.nixlore.dev> <307726.rc1583236280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307823#issuecomment-2083743649
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307726#discussion_r1583824871
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this so quickly, @prusnak, much appreciated! 💯
+> diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
+> @@ -44,6 +47,9 @@ rustPlatform.buildRustPackage rec {
+>      gsettings-desktop-schemas
+>      libxkbcommon
+>      openssl
+> +    luajit
+> +    lua51Packages.lgi
+> +    libpulseaudio
+
+I don't think this package even feature checks

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kdoctools: use default outputs
-Date: Mon, 29 Apr 2024 17:00:02 +0000
-Message-ID: <307764.c2083225377@nixpkgs.nixlore.dev>
-In-Reply-To: <307764@nixpkgs.nixlore.dev>
-References: <307764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
+Date: Mon, 29 Apr 2024 17:00:33 +0000
+Message-ID: <307731.c2083226256@nixpkgs.nixlore.dev>
+In-Reply-To: <307731@nixpkgs.nixlore.dev>
+References: <307731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307764#issuecomment-2083225377
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2083226256
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll throw nixpkgs-review at this once it's done with https://github.com/NixOS/nixpkgs/pull/306914
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/would-it-be-feasible-to-make-dbus-broker-the-default-dbus-implementation-implemented/41760/20

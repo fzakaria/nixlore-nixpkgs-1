@@ -1,23 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/faster-whisper: set model download path
-Date: Mon, 29 Apr 2024 08:06:11 +0000
-Message-ID: <307664.rc1582676866@nixpkgs.nixlore.dev>
-In-Reply-To: <307664.patch.b3441df51b4a@nixpkgs.nixlore.dev>
-References: <307664@nixpkgs.nixlore.dev> <307664.patch.b3441df51b4a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_why3:_1.7.1_=E2=86=92_1.7.?= =?utf-8?q?2?=
+Date: Mon, 29 Apr 2024 08:10:02 +0000
+Message-ID: <307682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307664#discussion_r1582676866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307682
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-> @@ -119,6 +119,8 @@ in
->          wantedBy = [
->            "multi-user.target"
->          ];
-> +        # https://github.com/rhasspy/wyoming-faster-whisper/issues/27
-> +        environment."HF_HUB_CACHE" = "/tmp";
+Bot-based backport to `release-23.11`, triggered by a label in #306092.
 
-In that case, please set `serviceConfig.PrivateTemp = true` as well.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307682
+base-commit: f21b7a9cab5a6ea59f676a13594cf70b5526062f

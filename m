@@ -1,24 +1,31 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser segfaults when saving an image on wayland
-Date: Mon, 29 Apr 2024 20:11:19 +0000
-Message-ID: <307095.c2083576159@nixpkgs.nixlore.dev>
-In-Reply-To: <307095@nixpkgs.nixlore.dev>
-References: <307095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.97 -> 0.98.2
+Date: Mon, 29 Apr 2024 20:17:47 +0000
+Message-ID: <307538.rc1583694707@nixpkgs.nixlore.dev>
+In-Reply-To: <307538.rc1582544669@nixpkgs.nixlore.dev>
+References: <307538@nixpkgs.nixlore.dev> <307538.rc1582544669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307095#issuecomment-2083576159
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307538#discussion_r1583694707
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might it be related to https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/41103#note_2828829 ? How does your `Browser/TorBrowser/Data/fontconfig/fonts.conf` look like?
+> diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+> @@ -45,13 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  installCheckPhase = ''
+> -    runHook preInstallCheck
+> -    test "$($out/bin/got --version)" = "got ${finalAttrs.version}"
+> -    runHook postInstallCheck
+> -  '';
+> +  passthru.tests.version = testers.testVersion {
+> +    package = finalAttrs.finalPackage;
+> +  };
 
-Oooh, very well spotted. 13.0.14 did change the `fonts.conf`:
-https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/commit/f834378bd2e23a556c9a0ea289b45fdcff76b0cc
+Yes, it is fine.
 
-And the Tor Browser build script patches the `font.conf` with the following sed command which doesn't match anymore:
-```
-    sed -i "$FONTCONFIG_FILE" \
-      -e "s,<dir>fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
-```
+As I have explained before, `installCheckPhase` is meant to run checks provided by the upstream package developer. The difference between `checkPhase` and `installCheckPhase` is that `installCheckPhase` runs after installation while `checkPhase` runs after build.
+
+Custom scripts are better suited to `passthru.tests`.

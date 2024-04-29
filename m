@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplotask: 1.15.1 -> 1.16.0
-Date: Mon, 29 Apr 2024 15:13:05 +0000
-Message-ID: <307765.merged.1714403585@nixpkgs.nixlore.dev>
-In-Reply-To: <307765@nixpkgs.nixlore.dev>
-References: <307765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.skodaconnect: 1.3.10 -> 1.3.11
+Date: Mon, 29 Apr 2024 15:13:47 +0000
+Message-ID: <307761.r2028799390@nixpkgs.nixlore.dev>
+In-Reply-To: <307761@nixpkgs.nixlore.dev>
+References: <307761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307761#pullrequestreview-2028799390
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140ded5848dd9a736b706468d32f73d2a59e605f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

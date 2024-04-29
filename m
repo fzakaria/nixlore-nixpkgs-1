@@ -1,15 +1,18 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefoxpwa: add fhs wrapper to run downloaded binaries
-Date: Mon, 29 Apr 2024 20:09:10 +0000
-Message-ID: <304039.c2083572476@nixpkgs.nixlore.dev>
-In-Reply-To: <304039@nixpkgs.nixlore.dev>
-References: <304039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: migrate filesets to doc-comment format
+Date: Mon, 29 Apr 2024 20:14:08 +0000
+Message-ID: <303811.c2083580274@nixpkgs.nixlore.dev>
+In-Reply-To: <303811@nixpkgs.nixlore.dev>
+References: <303811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304039#issuecomment-2083572476
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303811#issuecomment-2083580274
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to hear. This avoids quite a bit of unnecessary complexity :)
+@DanielSidhion I'll add the indentation fixes to the tooling. Most of it was done manually anyways. I dont have tooling to automatically migrate structured arguments.
+This is still an open question, so i did it by hand. 
+
+We must manually revise the file now. Migration cannot run twice. Maybe i should add a markdown formatter, but had bad experience in nixdoc with it. I'll think about the formatting issues.

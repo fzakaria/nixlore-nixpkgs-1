@@ -1,15 +1,25 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FurMark
-Date: Mon, 29 Apr 2024 13:35:31 +0000
-Message-ID: <301760.c2082773341@nixpkgs.nixlore.dev>
-In-Reply-To: <301760@nixpkgs.nixlore.dev>
-References: <301760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypseus-singe: init at 2.11.3
+Date: Mon, 29 Apr 2024 20:32:35 +0000
+Message-ID: <301821.c2083612077@nixpkgs.nixlore.dev>
+In-Reply-To: <301821@nixpkgs.nixlore.dev>
+References: <301821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301760#issuecomment-2082773341
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301821#issuecomment-2083612077
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/290458
+> Now you'll just be able to run `singe <gamename>` or `hypseus <gamename>` without manual calls to `hypseus.bin`
+
+Only running with hypseus.bin for me, unless I'm missing something:
+```
+┌───────────────────>
+│keenan in .cache/nixpkgs-review/pr-301821-5 via ❄️  impure (review-shell)
+❄️ bsh ›
+└─>hypseus singe vldp -framefile /home/keenan/.daphne/singe/johnnyrock/johnnyrock.txt -script /home/keenan/.daphne/singe/johnnyrock/johnnyrock.singe -fullscreen -volume_nonvldp 5 -volume_vldp 20 -js_range 5 -manymouse -homedir ~/.daphne/ -datadir ~/.daphne/
+
+Invalid game selected
+```

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kotatsuyaki" <kotatsuyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.drbd: fix file collision
-Date: Mon, 29 Apr 2024 14:44:10 +0000
-Message-ID: <307550.merged.1714401850@nixpkgs.nixlore.dev>
-In-Reply-To: <307550@nixpkgs.nixlore.dev>
-References: <307550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: init at 0.2.1
+Date: Mon, 29 Apr 2024 14:45:17 +0000
+Message-ID: <307393.rc1583211447@nixpkgs.nixlore.dev>
+In-Reply-To: <307393.rc1583160315@nixpkgs.nixlore.dev>
+References: <307393@nixpkgs.nixlore.dev> <307393.rc1583160315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307393#discussion_r1583211447
+X-GitHub-Login: kotatsuyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2c2960d2ad2eeb2aed777bd5a4276618514d9ac.
+> diff --git a/pkgs/desktops/plasma-5/3rdparty/kdotool/default.nix b/pkgs/desktops/plasma-5/3rdparty/kdotool/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "kdotool";
+> +  version = "0.2.1";
+> +in rustPlatform.buildRustPackage {
+> +  inherit pname version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jinliu";
+> +    repo = pname;
+
+Replaced `pname` with a hardcoded string.

@@ -1,49 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] audiness: 0.3.2 -> 0.4.0
-Date: Mon, 29 Apr 2024 10:16:44 +0000
-Message-ID: <307720.patch.9c3e9cb21638@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] hysteria: 2.4.1 -> 2.4.3
+Date: Mon, 29 Apr 2024 10:16:45 +0000
+Message-ID: <307720.patch.cf1daedab639@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/9c3e9cb216382d75bc331356c6a0d8c222e04fea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/cf1daedab639d4743b69daa4c8bb78f0ce0b39e7
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/audiusGmbH/audiness/compare/refs/tags/0.3.2...0.4.0
-
-Changelog: https://github.com/audiusGmbH/audiness/releases/tag/0.4.0
+Diff: https://github.com/apernet/hysteria/compare/app/v2.4.1...app/v2.4.3
 ---
- pkgs/by-name/au/audiness/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/hysteria/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiness/package.nix b/pkgs/by-name/au/audiness/package.nix
-index 06d3e4c49a94..40dafa76288b 100644
---- a/pkgs/by-name/au/audiness/package.nix
-+++ b/pkgs/by-name/au/audiness/package.nix
-@@ -6,17 +6,20 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "audiness";
--  version = "0.3.2";
-+  version = "0.4.0";
-   pyproject = true;
+diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+index 33b0d9d4c152..5443d2c7f957 100644
+--- a/pkgs/tools/networking/hysteria/default.nix
++++ b/pkgs/tools/networking/hysteria/default.nix
+@@ -4,16 +4,16 @@
+ }:
+ buildGoModule rec {
+   pname = "hysteria";
+-  version = "2.4.1";
++  version = "2.4.3";
  
    src = fetchFromGitHub {
-     owner = "audiusGmbH";
-     repo = "audiness";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vc2k3oEMTgzm/C6z6BieRrT3cSP0IkY+D3RXkNGaZTE=";
-+    hash = "sha256-UJe4ZawjAuUoSKEdIgjh8zZu/amYLZ8rpUDahSHokKA=";
+     owner = "apernet";
+     repo = pname;
+     rev = "app/v${version}";
+-    hash = "sha256-ohqWubYR9Z5KtMEOyqVfxnmNO6SoaSsA3SOMDivVA54=";
++    hash = "sha256-4i3bXtg7WCSPDE7fUWVJnOOFNGLAo1F/a2wbuUH785o=";
    };
  
--  pythonRelaxDeps = [ "validators" ];
-+  pythonRelaxDeps = [
-+    "typer"
-+    "validators"
-+  ];
+-  vendorHash = "sha256-DuQwg4vJgwC6IBs+8J5OVdO67OgdhmGTF88zlikHaAQ=";
++  vendorHash = "sha256-dV/bomGPg0Q3OEDuu6vRVsFRveDVzw6Hv0KLla2uZqc=";
+   proxyVendor = true;
  
-   build-system = with python3.pkgs; [ poetry-core ];
- 
+   ldflags =

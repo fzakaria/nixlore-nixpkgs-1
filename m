@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-authenticator: 1.09 -> 1.10
-Date: Mon, 29 Apr 2024 05:07:16 +0000
-Message-ID: <307632.patch.f673a78c48ad@nixpkgs.nixlore.dev>
-In-Reply-To: <307632@nixpkgs.nixlore.dev>
-References: <307632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.4 -> 0.2.13
+Date: Mon, 29 Apr 2024 05:08:59 +0000
+Message-ID: <307630.c2081898893@nixpkgs.nixlore.dev>
+In-Reply-To: <307630@nixpkgs.nixlore.dev>
+References: <307630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307632/commits/f673a78c48ad0d031cea649be34bda9161f1576e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307630#issuecomment-2081898893
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/google-authenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 307630` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/google-authenticator/default.nix b/pkgs/os-specific/linux/google-authenticator/default.nix
-index 02ca3d30d238..11791a664c8b 100644
---- a/pkgs/os-specific/linux/google-authenticator/default.nix
-+++ b/pkgs/os-specific/linux/google-authenticator/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "google-authenticator-libpam";
--  version = "1.09";
-+  version = "1.10";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "google-authenticator-libpam";
-     rev = version;
--    hash = "sha256-DS0h6FWMNKnSSj039bH6iyWrERa5M7LBSkbyig6pyxY=";
-+    hash = "sha256-KEfwQeJIuRF+S3gPn+maDb8Fu0FRXLs2/Nlbjj2d3AE=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+  1 package built:
+
+- spacedrive

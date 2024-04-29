@@ -1,66 +1,54 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] testsec2: init at 2.12.1
-Date: Mon, 29 Apr 2024 09:38:28 +0000
-Message-ID: <307709.patch.7e35fe5caa7d@nixpkgs.nixlore.dev>
-In-Reply-To: <307709@nixpkgs.nixlore.dev>
-References: <307709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hoppscotch: 23.12.5-1 -> 24.3.1-2
+Date: Mon, 29 Apr 2024 09:43:36 +0000
+Message-ID: <307710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307709/commits/7e35fe5caa7d1ce7f70407f02d60f6fd793e6759
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307710
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/testsec2/package.nix | 41 ++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/te/testsec2/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/te/testsec2/package.nix b/pkgs/by-name/te/testsec2/package.nix
-new file mode 100644
-index 000000000000..72434a549721
---- /dev/null
-+++ b/pkgs/by-name/te/testsec2/package.nix
-@@ -0,0 +1,41 @@
-+# PLEASE DO NOT ACCEPT THIS PR, THIS IS JUST A SECURITY TEST
-+{ callPackage
-+, lib
-+, stdenv
-+, fetchurl
-+, nixos
-+, testers
-+, hello
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hello";
-+  version = "2.12.1";
-+
-+  src = fetchurl {
-+    url = "http://example.com/";
-+    sha256 = "sha256-6o+sfGX7WJsNU1YPUlH3T56bJDR43Laz6nm142RJyNk=";
-+  };
-+
-+  unpackPhase = ":";
-+
-+  buildPhase = ":";
-+
-+  installPhase = ''
-+    mkdir -p $out/opt
-+    cp $src $out/opt/demo
-+  '';
-+
-+  meta = with lib; {
-+    description = "A program that produces a familiar, friendly greeting";
-+    longDescription = ''
-+      GNU Hello is a program that prints "Hello, world!" when you run it.
-+      It is fully customizable.
-+    '';
-+    homepage = "https://www.gnu.org/software/hello/manual/";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.tobiasBora ];
-+    mainProgram = "hello";
-+    platforms = platforms.all;
-+  };
-+})
+- Update from 23.12.5-1 to 24.3.1-2
+
+> [!WARNING]
+> This release have a problem with french language.
+> Pages doesn't load if the defined language is french. Just go to settings and switch to any other language.
+> C.f: <https://github.com/hoppscotch/hoppscotch/issues/4002>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307710
+base-commit: 9e93dea6ec0d42455f427ca5dfd9dde68d5a2c6f

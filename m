@@ -1,17 +1,15 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `wineWowPackages`: No printers found
-Date: Mon, 29 Apr 2024 12:12:08 +0000
-Message-ID: <307042.c2082567127@nixpkgs.nixlore.dev>
-In-Reply-To: <307042@nixpkgs.nixlore.dev>
-References: <307042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.4.1 -> 1.4.2
+Date: Mon, 29 Apr 2024 13:26:35 +0000
+Message-ID: <306679.merged.1714397195@nixpkgs.nixlore.dev>
+In-Reply-To: <306679@nixpkgs.nixlore.dev>
+References: <306679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307042#issuecomment-2082567127
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306679
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would also be interesting what your case does in the new WineWOW64 build.
-
-I just tried the same test using `wineWow64Packages`, and I was able to print.
+Merged into master as 542620df177ae9f95cb572cc4b4a9c8af9cc556f.

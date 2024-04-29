@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_alacritty:_0.12.3_?= =?utf-8?q?=E2=86=92_0.13.2?=
-Date: Mon, 29 Apr 2024 07:26:15 +0000
-Message-ID: <307554.c2082049958@nixpkgs.nixlore.dev>
-In-Reply-To: <307554@nixpkgs.nixlore.dev>
-References: <307554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guacamole-client: 1.5.4 -> 1.5.5
+Date: Mon, 29 Apr 2024 07:28:03 +0000
+Message-ID: <307341.merged.1714375683@nixpkgs.nixlore.dev>
+In-Reply-To: <307341@nixpkgs.nixlore.dev>
+References: <307341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554#issuecomment-2082049958
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307341
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What was the reasoning behind the backport? Any breakages?
+Merged into master as e40ae4e4148a313078aa5ed444796dbe855b5482.

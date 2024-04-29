@@ -1,66 +1,73 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] nixos/systemd-boot: avoid expensive mypy builds on configuration changes
-Date: Mon, 29 Apr 2024 10:15:42 +0000
-Message-ID: <307720.patch.a4a18f7b9263@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python311Packages.pytibber: 0.29.0 -> 0.29.1
+Date: Mon, 29 Apr 2024 10:15:43 +0000
+Message-ID: <307720.patch.0d351696b931@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/a4a18f7b9263b56e3b7f7af51efc7a7585058ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/0d351696b9312b463ef7ede76245e363f27ebb44
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Mypy dependencies pull in quite a few packages, which makes it harder to create offline installers.
----
- .../boot/loader/systemd-boot/systemd-boot.nix | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+Diff: https://github.com/Danielhiversen/pyTibber/compare/refs/tags/0.29.0...0.29.1
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-index 8b218cf1a6b2..02540c362d31 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-@@ -7,8 +7,20 @@ let
+Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.29.1
+---
+ .../python-modules/pytibber/default.nix       | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index e0c55bf0e9e9..83b1a73820e8 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -1,37 +1,35 @@
+ { lib
+ , aiohttp
+-, async-timeout
+ , buildPythonPackage
+ , fetchFromGitHub
+ , gql
+-, graphql-subscription-manager
+ , pytest-asyncio
+ , pytestCheckHook
+-, python-dateutil
+ , pythonOlder
+-, pytz
++, setuptools
+ }:
  
-   efi = config.boot.loader.efi;
+ buildPythonPackage rec {
+   pname = "pytibber";
+-  version = "0.29.0";
+-  format = "setuptools";
++  version = "0.29.1";
++  pyproject = true;
  
-+  # We check the source code in a derivation that does not depend on the
-+  # system configuration so that most users don't have to redo the check and require
-+  # the necessary dependencies.
-+  checkedSource = pkgs.runCommand "systemd-boot" { } ''
-+    install -m755 -D ${./systemd-boot-builder.py} $out
-+    ${lib.getExe pkgs.buildPackages.mypy} \
-+      --no-implicit-optional \
-+      --disallow-untyped-calls \
-+      --disallow-untyped-defs \
-+      $out
-+  '';
-+
-   systemdBootBuilder = pkgs.substituteAll rec {
--    src = ./systemd-boot-builder.py;
-+    src = checkedSource;
+-  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.11";
  
-     isExecutable = true;
- 
-@@ -66,19 +78,9 @@ let
-     '';
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-rj/uIgIDjmEGD6muUllTb0PdLkedarMgVq38qqNoMI4=";
++    hash = "sha256-fKeNQifSCxsqR2mhK2w5kG669byYNNLkfxAYTUtfWE0=";
    };
  
--  checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" { } ''
--    mkdir -p $out/bin
--    install -m755 ${systemdBootBuilder} $out/bin/systemd-boot-builder
--    ${lib.getExe pkgs.buildPackages.mypy} \
--      --no-implicit-optional \
--      --disallow-untyped-calls \
--      --disallow-untyped-defs \
--      $out/bin/systemd-boot-builder
--  '';
--
-   finalSystemdBootBuilder = pkgs.writeScript "install-systemd-boot.sh" ''
-     #!${pkgs.runtimeShell}
--    ${checkedSystemdBootBuilder}/bin/systemd-boot-builder "$@"
-+    ${systemdBootBuilder} "$@"
-     ${cfg.extraInstallCommands}
-   '';
- in {
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     aiohttp
+-    async-timeout
+     gql
+-    graphql-subscription-manager
+-    python-dateutil
+   ] ++ gql.optional-dependencies.websockets;
+ 
+   nativeCheckInputs = [

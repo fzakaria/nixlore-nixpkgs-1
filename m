@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytibber: 0.29.0 -> 0.29.1
-Date: Mon, 29 Apr 2024 19:39:13 +0000
-Message-ID: <306432.merged.1714419553@nixpkgs.nixlore.dev>
-In-Reply-To: <306432@nixpkgs.nixlore.dev>
-References: <306432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-04-22
+Date: Mon, 29 Apr 2024 20:32:34 +0000
+Message-ID: <306510.r2029580129@nixpkgs.nixlore.dev>
+In-Reply-To: <306510@nixpkgs.nixlore.dev>
+References: <306510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306432
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306510#pullrequestreview-2029580129
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cfbe14322afea841aad568d99fa8defc0a5df05.
+i guess the writeback change look okay to me, but whats up with the suffix change?
+
+edit: ah okay upstream bumps that when there is a rebuild for the same version.

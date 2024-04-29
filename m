@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2023.8 -> 2024.0
-Date: Mon, 29 Apr 2024 15:24:31 +0000
-Message-ID: <305508.c2083031988@nixpkgs.nixlore.dev>
-In-Reply-To: <305508@nixpkgs.nixlore.dev>
-References: <305508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlpui: init at 1.6.5
+Date: Mon, 29 Apr 2024 16:35:33 +0000
+Message-ID: <305278.c2083183837@nixpkgs.nixlore.dev>
+In-Reply-To: <305278@nixpkgs.nixlore.dev>
+References: <305278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305508#issuecomment-2083031988
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305278#issuecomment-2083183837
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3849
+All good, take your time. These are chaotic and turbulent times and this is not a pressing issue. I can run this PR just fine until we have a better method and a more stable situation overall....

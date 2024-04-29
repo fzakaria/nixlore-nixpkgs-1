@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.132.2 -> 0.132.3
-Date: Mon, 29 Apr 2024 07:15:13 +0000
-Message-ID: <307297.merged.1714374913@nixpkgs.nixlore.dev>
-In-Reply-To: <307297@nixpkgs.nixlore.dev>
-References: <307297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_alacritty:_0.12.3_?= =?utf-8?q?=E2=86=92_0.13.2?=
+Date: Mon, 29 Apr 2024 07:26:15 +0000
+Message-ID: <307554.c2082049958@nixpkgs.nixlore.dev>
+In-Reply-To: <307554@nixpkgs.nixlore.dev>
+References: <307554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307297
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554#issuecomment-2082049958
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f2ee09e3b8fdebafe3d88fb03253db47833c6e1.
+What was the reasoning behind the backport? Any breakages?

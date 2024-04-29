@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dolibarr: php version too high
-Date: Sun, 28 Apr 2024 21:47:07 +0000
-Message-ID: <305977.c2081666617@nixpkgs.nixlore.dev>
-In-Reply-To: <305977@nixpkgs.nixlore.dev>
-References: <305977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clatd: add module and test
+Date: Mon, 29 Apr 2024 00:03:43 +0000
+Message-ID: <305844.rc1582443324@nixpkgs.nixlore.dev>
+In-Reply-To: <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
+References: <305844@nixpkgs.nixlore.dev> <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305977#issuecomment-2081666617
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305844#discussion_r1582443324
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@smyds are you able to make a PR with the fix?
+> diff --git a/nixos/modules/services/networking/clatd.nix b/nixos/modules/services/networking/clatd.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      description = "464XLAT CLAT daemon";
+> +      documentation = [ "man:clatd(8)" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network-online.target" ];
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${cfg.package}/bin/clatd -c ${configFile}";
+> +        StartLimitIntervalSec = 0;
+
+This needs to be under `unitConfig`, or we can use [this](https://search.nixos.org/options?channel=unstable&show=systemd.user.services.%3Cname%3E.startLimitIntervalSec&from=0&size=50&sort=relevance&type=packages&query=startlimit) option

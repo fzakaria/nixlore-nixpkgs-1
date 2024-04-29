@@ -1,71 +1,47 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] py3buddy: unstable-2019-09-29 -> 1.0
-Date: Mon, 29 Apr 2024 19:48:58 +0000
-Message-ID: <307823.patch.4e304c8f161b@nixpkgs.nixlore.dev>
-In-Reply-To: <307823@nixpkgs.nixlore.dev>
-References: <307823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.proto-lens-arbitrary: unmark broken
+Date: Mon, 29 Apr 2024 19:49:26 +0000
+Message-ID: <307824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307823/commits/4e304c8f161bf3933927a1f9ed51aebcfdf273fd
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307824
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/py3buddy/default.nix       | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/py3buddy/default.nix b/pkgs/development/python-modules/py3buddy/default.nix
-index b8a25480799b..2b3f3f48f137 100644
---- a/pkgs/development/python-modules/py3buddy/default.nix
-+++ b/pkgs/development/python-modules/py3buddy/default.nix
-@@ -4,35 +4,38 @@
- , pyusb
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "py3buddy";
--  version = "unstable-2019-09-29";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "armijnhemel";
--    repo = pname;
--    rev = "2b28908454645117368ca56df67548c93f4e0b03";
--    sha256 = "12ar4kbplavndarkrbibxi5i607f5sfia5myscvalqy78lc33798";
-+    repo = "py3buddy";
-+    rev = finalAttrs.version;
-+    hash = "sha256-KJ0xGEXHY6o2074WFZ0u7gATS+wrrjyzanYretckWYk=";
-   };
- 
-   propagatedBuildInputs = [ pyusb ];
- 
-   dontConfigure = true;
-   dontBuild = true;
--  dontCheck = true;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -D py3buddy.py $out/${python.sitePackages}/py3buddy.py
-+
-+    runHook postInstall
-   '';
- 
-   postInstall = ''
-     install -D 99-ibuddy.rules $out/lib/udev/rules.d/99-ibuddy.rules
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Code to work with the iBuddy MSN figurine";
-     homepage = "https://github.com/armijnhemel/py3buddy";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ prusnak ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ prusnak ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307824
+base-commit: 7a13434f2a6c1961e304f70a6f79d484123344cd

@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: init darwin at 7.5.1
-Date: Mon, 29 Apr 2024 07:35:36 +0000
-Message-ID: <286188.rc1582646340@nixpkgs.nixlore.dev>
-In-Reply-To: <286188.patch.0b2c556b0dfd@nixpkgs.nixlore.dev>
-References: <286188@nixpkgs.nixlore.dev> <286188.patch.0b2c556b0dfd@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 07:42:23 +0000
+Message-ID: <286188.rc1582652958@nixpkgs.nixlore.dev>
+In-Reply-To: <286188.rc1582646340@nixpkgs.nixlore.dev>
+References: <286188@nixpkgs.nixlore.dev> <286188.rc1582646340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582646340
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582652958
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +{ targetPlatform, callPackage }: {
 > +  signal-desktop = callPackage ./signal-desktop-${targetPlatform.system}.nix { };
 
-Mhm. This will cause eval errors in case we have a new unsupported platform.
-This needs to be fixed. signal-desktop should always point to some derivation even if this derivation doesn't build on the current platform.
+How do you suggest it to be fixed? Perhaps we could pick a default derivation to fall back onto if one doesn't exist for an unsupported platform.

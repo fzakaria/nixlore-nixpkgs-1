@@ -1,48 +1,90 @@
-From: "Alexis-Lapierre" <Alexis-Lapierre@users.noreply.github.com>
+From: "Alexis Lapierre" <128792625+Alexis-Lapierre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydrus: add desktop file
-Date: Mon, 29 Apr 2024 13:43:03 +0000
-Message-ID: <307759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydrus: add desktop file
+Date: Mon, 29 Apr 2024 13:43:04 +0000
+Message-ID: <307759.patch.4fbe91c73b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <307759@nixpkgs.nixlore.dev>
+References: <307759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307759/commits/4fbe91c73b5b6d7edb03298ab1d1a50b16146f6e
 X-GitHub-Login: Alexis-Lapierre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Generate a .desktop file for Hydrus Network client.
-
-Before using NixOS I used the flatpak version of the Hydrus package,
-which bring a .desktop file with the package.
-
-This pull request bring the Hydrus Network package to what I am used to.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The flatpak package for Hydrus Network install a .desktop file.
+I updated this file so that the Nix package also generate a .desktop file on install.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/307759
-base-commit: 9b7c1fdca4dc5c5a279f2c550f0939ecf4422ccd
+ pkgs/applications/graphics/hydrus/default.nix | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index d546baa98415..0bd29d5aa5ee 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -8,6 +8,8 @@
+ , python3Packages
+ , qtbase
+ , qtcharts
++, makeDesktopItem
++, copyDesktopItems
+ }:
+ 
+ python3Packages.buildPythonPackage rec {
+@@ -25,6 +27,7 @@ python3Packages.buildPythonPackage rec {
+   nativeBuildInputs = [
+     wrapQtAppsHook
+     python3Packages.mkdocs-material
++    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+@@ -32,6 +35,20 @@ python3Packages.buildPythonPackage rec {
+     qtcharts
+   ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "hydrus-client";
++      exec = "hydrus-client";
++      desktopName = "Hydrus Client";
++      icon = "hydrus-client";
++      comment = meta.description;
++      terminal = false;
++      type = "Application";
++      categories = [ "FileTools" "Utility" ];
++    })
++  ];
++
++
+   propagatedBuildInputs = with python3Packages; [
+     beautifulsoup4
+     cbor2
+@@ -104,6 +121,8 @@ python3Packages.buildPythonPackage rec {
+   outputs = [ "out" "doc" ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # Move the hydrus module and related directories
+     mkdir -p $out/${python3Packages.python.sitePackages}
+     mv {hydrus,static,db} $out/${python3Packages.python.sitePackages}
+@@ -118,12 +137,18 @@ python3Packages.buildPythonPackage rec {
+     mkdir -p $out/bin
+     install -m0755 hydrus_server.py $out/bin/hydrus-server
+     install -m0755 hydrus_client.py $out/bin/hydrus-client
++
++    # desktop item
++    mkdir -p "$out/share/icons/hicolor/scalable/apps"
++    ln -s "$doc/share/doc/hydrus/assets/hydrus-white.svg" "$out/share/icons/hicolor/scalable/apps/hydrus-client.svg"
+   '' + lib.optionalString enableSwftools ''
+     mkdir -p $out/${python3Packages.python.sitePackages}/bin
+     # swfrender seems to have to be called sfwrender_linux
+     # not sure if it can be loaded through PATH, but this is simpler
+     # $out/python3Packages.python.sitePackages/bin is correct NOT .../hydrus/bin
+     ln -s ${swftools}/bin/swfrender $out/${python3Packages.python.sitePackages}/bin/swfrender_linux
++  '' + ''
++    runHook postInstall
+   '';
+ 
+   dontWrapQtApps = true;

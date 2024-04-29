@@ -1,36 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.azure-mgmt-containerservice: refactor
-Date: Mon, 29 Apr 2024 07:31:06 +0000
-Message-ID: <307672.patch.e68a97f60acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.azure-mgmt-containerservice: format with nixfmt
+Date: Mon, 29 Apr 2024 07:31:07 +0000
+Message-ID: <307672.patch.103154fe3ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <307672@nixpkgs.nixlore.dev>
 References: <307672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307672/commits/e68a97f60acbb82508ad240f81c5afa0854a71e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307672/commits/103154fe3ec8ba0dede3cb1c17620a4d97513aea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerservice/default.nix   | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index f6dd8f3c1068..2f10987d2aff 100644
+index 2f10987d2aff..c03cf2582452 100644
 --- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -21,11 +21,11 @@ buildPythonPackage rec {
+@@ -1,12 +1,13 @@
+-{ lib
+-, azure-common
+-, azure-mgmt-core
+-, azure-mgmt-nspkg
+-, buildPythonPackage
+-, fetchPypi
+-, isodate
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  azure-common,
++  azure-mgmt-core,
++  azure-mgmt-nspkg,
++  buildPythonPackage,
++  fetchPypi,
++  isodate,
++  pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,9 +22,7 @@ buildPythonPackage rec {
      hash = "sha256-bGLmrFkONP7dc5/iSzGzdQcToBRhZpbqjUTHvMgcBrc=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      azure-common
-     azure-mgmt-core
-     isodate
+@@ -34,9 +33,7 @@ buildPythonPackage rec {
+   # has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "azure.mgmt.containerservice"
+-  ];
++  pythonImportsCheck = [ "azure.mgmt.containerservice" ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Container Service Management Client Library";

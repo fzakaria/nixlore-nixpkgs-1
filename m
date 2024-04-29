@@ -1,51 +1,88 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quartus-prime-lite: implement the SOURCE_DATE_EPOCH specification
-Date: Mon, 29 Apr 2024 19:08:49 +0000
-Message-ID: <307812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quartus-prime-lite: implement the SOURCE_DATE_EPOCH specification
+Date: Mon, 29 Apr 2024 19:08:50 +0000
+Message-ID: <307812.patch.934099e4bf6e@nixpkgs.nixlore.dev>
+In-Reply-To: <307812@nixpkgs.nixlore.dev>
+References: <307812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307812/commits/934099e4bf6e7d160520751303704aa10bd3e24b
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+For reproducible builds: https://reproducible-builds.org/specs/source-date-epoch
 
-For reproducible builds (outputs of quartus).
+Some programs break with fixed/static clock (or just by the fact that
+$LD_PRELOAD is set), so
 
-(This PR had some more commits before, but they were factored out into separate PRs.)
+* make this feature opt-in; activate by setting
+  NIXPKGS_QUARTUS_REPRODUCIBLE_BUILD=1
+* add a blocklist of programs that are known to misbehave, and
+  completely exclude them from the SOURCE_DATE_EPOCH handling
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In the future NIXPKGS_QUARTUS_REPRODUCIBLE_BUILD=1 might be the default,
+but let's start gently, in case the blocklist is incomplete.
 ---
+ .../editors/quartus-prime/default.nix         | 26 ++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307812
-base-commit: 2b82213a270debd0a6a2d500587eae9f9ade2cd6
+diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+index b50d505e2dbb..8358bb7f160c 100644
+--- a/pkgs/applications/editors/quartus-prime/default.nix
++++ b/pkgs/applications/editors/quartus-prime/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildFHSEnv, callPackage, makeDesktopItem, runtimeShell
+-, runCommand, unstick, quartus-prime-lite
++, runCommand, unstick, quartus-prime-lite, libfaketime, pkgsi686Linux
+ , withQuesta ? true
+ , supportedDevices ? [ "Arria II" "Cyclone V" "Cyclone IV" "Cyclone 10 LP" "MAX II/V" "MAX 10 FPGA" ]
+ , unwrapped ? callPackage ./quartus.nix { inherit unstick supportedDevices withQuesta; }
+@@ -85,15 +85,28 @@ in buildFHSEnv rec {
+     progs_wrapped=()
+     for prog in ''${progs_to_wrap[@]}; do
+         relname="''${prog#"${unwrapped}/"}"
++        bname="$(basename "$relname")"
+         wrapped="$out/$relname"
+         progs_wrapped+=("$wrapped")
+         mkdir -p "$(dirname "$wrapped")"
+         echo "#!${runtimeShell}" >> "$wrapped"
++        NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK=1
+         case "$relname" in
+             questa_fse/*)
+                 echo "export NIXPKGS_IS_QUESTA_WRAPPER=1" >> "$wrapped"
++                # Any use of LD_PRELOAD breaks Questa, so disable the
++                # SOURCE_DATE_EPOCH code path.
++                NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK=0
+                 ;;
+         esac
++        # SOURCE_DATE_EPOCH blocklist for programs that are known to hang/break
++        # with fixed/static clock.
++        case "$bname" in
++            jtagd|quartus_pgm|quartus)
++                NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK=0
++                ;;
++        esac
++        echo "export NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK=$NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK" >> "$wrapped"
+         echo "exec $wrapper $prog \"\$@\"" >> "$wrapped"
+     done
+ 
+@@ -116,6 +129,17 @@ in buildFHSEnv rec {
+     if [ "$NIXPKGS_IS_QUESTA_WRAPPER" != 1 ]; then
+         export LD_PRELOAD=''${LD_PRELOAD:+$LD_PRELOAD:}/usr/lib/libudev.so.0
+     fi
++
++    # Implement the SOURCE_DATE_EPOCH specification for reproducible builds
++    # (https://reproducible-builds.org/specs/source-date-epoch).
++    # Require opt-in with NIXPKGS_QUARTUS_REPRODUCIBLE_BUILD=1 for now, in case
++    # the blocklist is incomplete.
++    if [ -n "$SOURCE_DATE_EPOCH" ] && [ "$NIXPKGS_QUARTUS_REPRODUCIBLE_BUILD" = 1 ] && [ "$NIXPKGS_QUARTUS_THIS_PROG_SUPPORTS_FIXED_CLOCK" = 1 ]; then
++        export LD_LIBRARY_PATH="${lib.makeLibraryPath [ libfaketime pkgsi686Linux.libfaketime ]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
++        export LD_PRELOAD=libfaketime.so.1''${LD_PRELOAD:+:$LD_PRELOAD}
++        export FAKETIME_FMT="%s"
++        export FAKETIME="$SOURCE_DATE_EPOCH"
++    fi
+   '' + extraProfile;
+ 
+   # Run the wrappers directly, instead of going via bash.

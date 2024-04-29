@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update ayatana datetime & some OTA-less Lomiri things
-Date: Mon, 29 Apr 2024 10:09:58 +0000
-Message-ID: <304798.merged.1714385398@nixpkgs.nixlore.dev>
-In-Reply-To: <304798@nixpkgs.nixlore.dev>
-References: <304798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: texpresso
+Date: Mon, 29 Apr 2024 10:36:59 +0000
+Message-ID: <304909.c2082389303@nixpkgs.nixlore.dev>
+In-Reply-To: <304909@nixpkgs.nixlore.dev>
+References: <304909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304798
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304909#issuecomment-2082389303
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb54a0c1977614ea64113f587396ecc55d0f0f4a.
+Hi @kothavade do you experience this same issue on current nixpkgs where the version of texpresso is `0-unstable-2024-04-18`?

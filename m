@@ -1,78 +1,143 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python312Packages.langsmith: 0.1.48 -> 0.1.51
-Date: Mon, 29 Apr 2024 08:20:32 +0000
-Message-ID: <307684.patch.b1b82c7b4747@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] shell_gpt: move to pkgs/by-name
+Date: Mon, 29 Apr 2024 08:20:33 +0000
+Message-ID: <307684.patch.63b0fa4b600f@nixpkgs.nixlore.dev>
 In-Reply-To: <307684@nixpkgs.nixlore.dev>
 References: <307684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307684/commits/b1b82c7b4747b8063b38b58ca4f90e7f2aa8767f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307684/commits/63b0fa4b600f97d926167dd0534af6157fcde551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.1.48...v0.1.51
-
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.1.51
 ---
- pkgs/development/python-modules/langsmith/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/sh/shell-gpt/package.nix | 48 +++++++++++++++++++++++++++
+ pkgs/tools/llm/shell_gpt/default.nix  | 48 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/sh/shell-gpt/package.nix
+ delete mode 100644 pkgs/tools/llm/shell_gpt/default.nix
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index d77c61338475..32330e496a6f 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -1,12 +1,14 @@
- {
-   lib,
-   stdenv,
-+  anthropic,
-   attr,
-   buildPythonPackage,
-   fastapi,
-   fetchFromGitHub,
-   freezegun,
-   httpx,
-+  instructor,
-   orjson,
-   poetry-core,
-   pydantic,
-@@ -20,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.1.48";
-+  version = "0.1.51";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -29,7 +31,7 @@ buildPythonPackage rec {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-n24rlulncJHNyHFqszEbALGfnT7+tTGjLjwR7Fw1smI=";
-+    hash = "sha256-31DC5SqI2V7d3iC5LlZgU5xB0Lh6GrBFFF3A+HEbUKg=";
-   };
- 
-   sourceRoot = "${src.name}/python";
-@@ -48,9 +50,11 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    anthropic
-     fastapi
-     freezegun
-     httpx
+diff --git a/pkgs/by-name/sh/shell-gpt/package.nix b/pkgs/by-name/sh/shell-gpt/package.nix
+new file mode 100644
+index 000000000000..4db72ae50586
+--- /dev/null
++++ b/pkgs/by-name/sh/shell-gpt/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, python3
++, fetchPypi
++, nix-update-script
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "shell_gpt";
++  version = "1.4.3";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-zSgWSC60ypOQ1IENcxObBezAfHosQWBD9ft06yh5iV4=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    python3.pkgs.pythonRelaxDepsHook
++    python3
++    pip
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    markdown-it-py
++    rich
++    distro
++    typer
++    requests
++    hatchling
++    openai
 +    instructor
-     pytest-asyncio
-     pytestCheckHook
-     uvicorn
-@@ -81,6 +85,7 @@ buildPythonPackage rec {
-     "tests/unit_tests/test_client.py"
-     # Tests require a Langsmith API key
-     "tests/evaluation/test_evaluation.py"
-+    "tests/external/test_instructor_evals.py"
-   ];
++  ];
++
++  pythonRelaxDeps = [ "requests" "rich" "distro" "typer" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  doCheck = false;
++
++  meta = with lib; {
++    mainProgram = "sgpt";
++    homepage = "https://github.com/TheR1D/shell_gpt";
++    description = "Access ChatGPT from your terminal";
++    platforms = platforms.unix;
++    license = licenses.mit;
++    maintainers = with maintainers; [ mglolenstine ];
++  };
++}
+diff --git a/pkgs/tools/llm/shell_gpt/default.nix b/pkgs/tools/llm/shell_gpt/default.nix
+deleted file mode 100644
+index 4db72ae50586..000000000000
+--- a/pkgs/tools/llm/shell_gpt/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, python3
+-, fetchPypi
+-, nix-update-script
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "shell_gpt";
+-  version = "1.4.3";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-zSgWSC60ypOQ1IENcxObBezAfHosQWBD9ft06yh5iV4=";
+-  };
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    python3.pkgs.pythonRelaxDepsHook
+-    python3
+-    pip
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    markdown-it-py
+-    rich
+-    distro
+-    typer
+-    requests
+-    hatchling
+-    openai
+-    instructor
+-  ];
+-
+-  pythonRelaxDeps = [ "requests" "rich" "distro" "typer" ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    mainProgram = "sgpt";
+-    homepage = "https://github.com/TheR1D/shell_gpt";
+-    description = "Access ChatGPT from your terminal";
+-    platforms = platforms.unix;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mglolenstine ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3eb44f6b418..da904303ad45 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34427,8 +34427,6 @@ with pkgs;
  
-   pythonImportsCheck = [ "langsmith" ];
+   shavee = callPackage ../applications/misc/shavee { };
+ 
+-  shell_gpt = callPackage ../tools/llm/shell_gpt { };
+-
+   shfmt = callPackage ../tools/text/shfmt { };
+ 
+   shipments = callPackage ../applications/misc/shipments { };

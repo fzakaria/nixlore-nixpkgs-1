@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix local dependencies; help needed to add rquickshare
-Date: Mon, 29 Apr 2024 21:05:01 +0000
-Message-ID: <307840.c2083660989@nixpkgs.nixlore.dev>
-In-Reply-To: <307840@nixpkgs.nixlore.dev>
-References: <307840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks-gtk: wrapGAppsHook -> wrapGAppsHook3
+Date: Mon, 29 Apr 2024 21:09:38 +0000
+Message-ID: <307841.c2083667625@nixpkgs.nixlore.dev>
+In-Reply-To: <307841@nixpkgs.nixlore.dev>
+References: <307841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307840#issuecomment-2083660989
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307841#issuecomment-2083667625
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-include-local-dependencies-in-yarn-application/44446/1
+Oh jeez apparently I summoned the squad.

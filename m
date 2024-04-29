@@ -1,37 +1,15 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.jsaddle-dom: remove jailbreak
-Date: Mon, 29 Apr 2024 21:33:59 +0000
-Message-ID: <307853.patch.bf2650045952@nixpkgs.nixlore.dev>
-In-Reply-To: <307853@nixpkgs.nixlore.dev>
-References: <307853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py3buddy: unstable-2019-09-29 -> 1.0
+Date: Mon, 29 Apr 2024 21:35:16 +0000
+Message-ID: <307823.merged.1714426516@nixpkgs.nixlore.dev>
+In-Reply-To: <307823@nixpkgs.nixlore.dev>
+References: <307823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307853/commits/bf2650045952f5f79177d5e47906d61ca6e14ac0
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307823
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5cb23bc38e06..402fe4b56c1e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1577,13 +1577,11 @@ self: super: {
-       doJailbreak
-     ];
- 
--  # 2022-03-16: lens bound can be loosened https://github.com/ghcjs/jsaddle-dom/issues/19
-   jsaddle-dom = overrideCabal (old: {
-     postPatch = old.postPatch or "" + ''
--      sed -i 's/lens.*4.20/lens/' jsaddle-dom.cabal
-       rm Setup.hs
-     '';
--  }) (doJailbreak super.jsaddle-dom);
-+  }) super.jsaddle-dom;
-   jsaddle-hello = doJailbreak super.jsaddle-hello;
-   ghcjs-dom-hello = doJailbreak super.ghcjs-dom-hello;
- 
+Merged into master as c8148ed6f55a5f16ad8b63f7aa6eaf32f8cab88a.

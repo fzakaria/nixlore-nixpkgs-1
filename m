@@ -1,15 +1,19 @@
-From: "YanniPapandreou" <YanniPapandreou@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.pandantic: init at 0.3.0
-Date: Sat, 27 Apr 2024 20:47:21 +0000
-Message-ID: <289147.closed.1714250841@nixpkgs.nixlore.dev>
-In-Reply-To: <289147@nixpkgs.nixlore.dev>
-References: <289147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] missidentify: init at 1.0
+Date: Mon, 29 Apr 2024 14:59:09 +0000
+Message-ID: <289535.c2082972553@nixpkgs.nixlore.dev>
+In-Reply-To: <289535@nixpkgs.nixlore.dev>
+References: <289535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289147
-X-GitHub-Login: YanniPapandreou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289535#issuecomment-2082972553
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 289535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- missidentify

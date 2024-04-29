@@ -1,23 +1,27 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix cross: appstream, wlroots, wlogout
-Date: Mon, 29 Apr 2024 18:19:17 +0000
-Message-ID: <305241.rc1583519658@nixpkgs.nixlore.dev>
-In-Reply-To: <305241.rc1572171094@nixpkgs.nixlore.dev>
-References: <305241@nixpkgs.nixlore.dev> <305241.rc1572171094@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 18:19:51 +0000
+Message-ID: <305241.rc1583520243@nixpkgs.nixlore.dev>
+In-Reply-To: <305241.rc1572060288@nixpkgs.nixlore.dev>
+References: <305241@nixpkgs.nixlore.dev> <305241.rc1572060288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241#discussion_r1583519658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305241#discussion_r1583520243
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -127,9 +127,11 @@ rec {
->    wlroots_0_17 = generic {
->      version = "0.17.2";
->      hash = "sha256-Of9qykyVnBURc5A2pvCMm7sLbnuuG7OPWLxodQLN2Xg=";
-> +    extraNativeBuildInputs = [
-> +      hwdata
+> diff --git a/pkgs/by-name/wl/wlogout/package.nix b/pkgs/by-name/wl/wlogout/package.nix
+> @@ -64,6 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # aarch64-unknown-linux-gnu-gcc ... -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Werror -std=c11 -Wno-unused-parameter -Wno-unused-result -Wno-missing-braces -MD -MQ wlogout.p/main.c.o -MF wlogout.p/main.c.o.d -o wlogout.p/main.c.o -c ../main.c
+> +    # ../main.c: In function 'set_fullscreen':
+> +    # ../main.c:499:17: error: unused variable 'mon' [-Werror=unused-variable]
+> +    # 499 |     GdkMonitor *mon = gdk_display_get_monitor(gdk_display_get_default(), monitor);
+> +    #     |                 ^~~
+> +    # cc1: all warnings being treated as errors
+> +    substituteInPlace meson.build \
+> +      --replace-warn "werror=true" "werror=false"
 
-I agree that this doesn't look right, so I'll hold off on this until I have an idea of why this works.
+Thanks for finding that :)

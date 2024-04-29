@@ -1,61 +1,51 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestsum: 1.10.1 -> 1.11.0
-Date: Mon, 29 Apr 2024 21:13:32 +0000
-Message-ID: <307844.patch.d47c917fb427@nixpkgs.nixlore.dev>
-In-Reply-To: <307844@nixpkgs.nixlore.dev>
-References: <307844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] labwc-tweaks-gtk: wrapGAppsHook -> wrapGAppsHook3
+Date: Mon, 29 Apr 2024 21:14:00 +0000
+Message-ID: <307845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307844/commits/d47c917fb427190dc8d217cc60406ed2970527b2
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307845
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gotestsum/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index f28f3f12970c..5ab4caa621f9 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -3,14 +3,17 @@
-   fetchFromGitHub,
-   buildGoModule,
- }:
--buildGoModule rec {
-+let
-+  version = "1.11.0";
-+in
-+buildGoModule {
-   pname = "gotestsum";
--  version = "1.10.1";
-+  inherit version;
- 
-   src = fetchFromGitHub {
-     owner = "gotestyourself";
-     repo = "gotestsum";
--    rev = "refs/tags/v${version}";
-+    rev = "v${version}";
-     hash = "sha256-Sq0ejnX7AJoPf3deBge8PMOq1NlMbw+Ljn145C5MQ+s=";
-   };
- 
-@@ -26,13 +29,13 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/gotestyourself/gotestsum";
-     changelog = "https://github.com/gotestyourself/gotestsum/releases/tag/v${version}";
-     description = "A human friendly `go test` runner";
-     mainProgram = "gotestsum";
--    platforms = platforms.linux ++ platforms.darwin;
--    license = licenses.asl20;
--    maintainers = with maintainers; [ isabelroses ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ isabelroses ];
-   };
- }
+Second time's the charm. Shouldn't mass-ping this time around.
+
+Supercedes #307841
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307845
+base-commit: 3db313a75d8d9efb421579952cd7e4ee3746e7a1

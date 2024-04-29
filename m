@@ -1,27 +1,23 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clatd: add module and test
-Date: Mon, 29 Apr 2024 00:03:43 +0000
-Message-ID: <305844.rc1582443324@nixpkgs.nixlore.dev>
-In-Reply-To: <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
-References: <305844@nixpkgs.nixlore.dev> <305844.patch.0c42398c9df8@nixpkgs.nixlore.dev>
+Subject: Re: `google-chrome` rendering broken on wayland, version M124 (124.0.6367.60)
+Date: Mon, 29 Apr 2024 05:22:41 +0000
+Message-ID: <306010.c2081909622@nixpkgs.nixlore.dev>
+In-Reply-To: <306010@nixpkgs.nixlore.dev>
+References: <306010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305844#discussion_r1582443324
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306010#issuecomment-2081909622
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/clatd.nix b/nixos/modules/services/networking/clatd.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      description = "464XLAT CLAT daemon";
-> +      documentation = [ "man:clatd(8)" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network-online.target" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/clatd -c ${configFile}";
-> +        StartLimitIntervalSec = 0;
+The ideal scenario would be google-chrome independent of chromium versions.
 
-This needs to be under `unitConfig`, or we can use [this](https://search.nixos.org/options?channel=unstable&show=systemd.user.services.%3Cname%3E.startLimitIntervalSec&from=0&size=50&sort=relevance&type=packages&query=startlimit) option
+It would allow detecting regressions like this, which obviously can't be solved with a patch (this is a prebuilt binary). The release can be pinned to the unaffected version and not be updated until there is a upstream release with the fix.
+
+As a side effect of #305145, the affected google-chrome release have already reached the "stable-23.11" release.
+
+@emilylange IMHO, it should be decoupled before the 24.05 release, else we may see similar situations in the foreseeable future.
+
+Note: this bug has not yet been fixed on stable `124.0.6367.91`. The fix appears to have been landed in beta `125.0.6422.14`.

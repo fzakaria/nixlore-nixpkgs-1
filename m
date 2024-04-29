@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] selene: 0.26.1 -> 0.27.1
-Date: Mon, 29 Apr 2024 10:16:33 +0000
-Message-ID: <307720.patch.16ed583742fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] fcitx5-bamboo: 1.0.4 -> 1.0.5
+Date: Mon, 29 Apr 2024 10:16:34 +0000
+Message-ID: <307720.patch.bf9ec8d79e94@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/16ed583742fbd6ce33c55b49470a6065cc00c0dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/bf9ec8d79e9452a3e3afe47acd5734eb0c6887b5
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/selene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
-index b464bee86e06..0bd600423b31 100644
---- a/pkgs/development/tools/selene/default.nix
-+++ b/pkgs/development/tools/selene/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
+index b8e34332e8ae..b28254ea3c12 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-bamboo.nix
+@@ -10,13 +10,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "selene";
--  version = "0.26.1";
-+  version = "0.27.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-bamboo";
+-  version = "1.0.4";
++  version = "1.0.5";
  
    src = fetchFromGitHub {
-     owner = "kampfkarren";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0imHwZNyhJXFai1J5tHqnQ6Ta10nETQ5TILGH0bHc8Y=";
-+    sha256 = "sha256-NbVSFYv3nyEjSf0bFajcMaoWP2bS0EfJT8tDddjS7jg=";
+     owner = "fcitx";
+     repo = "fcitx5-bamboo";
+     rev = finalAttrs.version;
+-    hash = "sha256-EcpuZN2JU6HSuiQgBPBsoYftdHypiyFlrUxDBlVW6eo=";
++    hash = "sha256-vEc9z7lFqk+LPP5sTzOYgV7u+/mQY2OsaRsTrtcI/EI=";
+     fetchSubmodules = true;
    };
  
--  cargoHash = "sha256-Lm3agCnxDxcj7op17uiokK8Y790oMxwHJStvP/9DsI0=";
-+  cargoHash = "sha256-e3oQUFtgdjqPiB2YpmqnFUG2scmYJhLSpUaw0W6RxIk=";
- 
-   nativeBuildInputs = lib.optionals robloxSupport [
-     pkg-config

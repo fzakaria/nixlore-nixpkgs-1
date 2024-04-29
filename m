@@ -1,17 +1,27 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cue: fix version format
-Date: Mon, 29 Apr 2024 11:23:12 +0000
-Message-ID: <306317.r2028164540@nixpkgs.nixlore.dev>
-In-Reply-To: <306317@nixpkgs.nixlore.dev>
-References: <306317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: 1.5.0 -> 1.6.0
+Date: Mon, 29 Apr 2024 12:13:25 +0000
+Message-ID: <306546.rc1582991351@nixpkgs.nixlore.dev>
+In-Reply-To: <306546.rc1578418144@nixpkgs.nixlore.dev>
+References: <306546@nixpkgs.nixlore.dev> <306546.rc1578418144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306317#pullrequestreview-2028164540
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1582991351
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+> @@ -8,16 +8,16 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-ci/0Ksmi0uNHIvpZlihWvGeNabzmk+k3fUeuMDVpFeE=";
+> +    sha256 = "sha256-UZ6WoUZcnqN9k277ikix91UTnqQsUgZW69vbSNNbyHU=";
+>    };
+>  
+> -  cargoHash = "sha256-IzgVF6SHJjOB48VehQ5taD5iWQXFKLcVBWTEl3ArkGQ=";
+> +  cargoHash = "sha256-DLOQnQJtrR7A/elOTVXEnIdLM/FuWYWAPqpbSAXHDMo=";
 
-Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
+Can you make the hash conditional on platform (e.g., have different ones for Darwin and Linux)?

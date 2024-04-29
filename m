@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.31.0 -> 0.33.0
-Date: Mon, 29 Apr 2024 08:17:50 +0000
-Message-ID: <299982.merged.1714378670@nixpkgs.nixlore.dev>
-In-Reply-To: <299982@nixpkgs.nixlore.dev>
-References: <299982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
+Date: Mon, 29 Apr 2024 10:52:29 +0000
+Message-ID: <299812.c2082414313@nixpkgs.nixlore.dev>
+In-Reply-To: <299812@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299982
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2082414313
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1523dfba1168e028d927148d4fff8042a2e1feaa.
+This should've been run through the systemd team. I'm kind of nervous we made this change  without roping us in. How dbus, systemd and nscd hang together is quite fragile and requires careful testing and review

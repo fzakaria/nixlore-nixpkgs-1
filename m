@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labeler.yml: add `8.has: maintainer-list (update)`
-Date: Mon, 29 Apr 2024 08:14:21 +0000
-Message-ID: <307563.c2082125024@nixpkgs.nixlore.dev>
-In-Reply-To: <307563@nixpkgs.nixlore.dev>
-References: <307563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.2 -> 5.1.3
+Date: Mon, 29 Apr 2024 08:16:48 +0000
+Message-ID: <307659.c2082129120@nixpkgs.nixlore.dev>
+In-Reply-To: <307659@nixpkgs.nixlore.dev>
+References: <307659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307563#issuecomment-2082125024
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307659#issuecomment-2082129120
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Shouldn't it be `maintainers-list change` instead ? (I know the list has been shortened these past days, but still ;) )
-> 
-> The filename is `maintainer-list.nix`
-
-Fair enough!
+@NixOS/nixpkgs-merge-bot merge

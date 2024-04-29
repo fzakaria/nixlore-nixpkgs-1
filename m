@@ -1,35 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] route-graph: refactor
-Date: Mon, 29 Apr 2024 06:58:42 +0000
-Message-ID: <307662.patch.e3d9bdd1c8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] route-graph: 0.2.1 -> 0.2.2
+Date: Mon, 29 Apr 2024 06:58:43 +0000
+Message-ID: <307662.patch.2a5dfa8c7f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <307662@nixpkgs.nixlore.dev>
 References: <307662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307662/commits/e3d9bdd1c8a34851398205e55e636822ab492d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307662/commits/2a5dfa8c7f3c696a726e7475cf8b4d7992cdbb40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/audiusGmbH/route-graph/compare/refs/tags/0.2.1...0.2.2
+
+Changelog: https://github.com/audiusGmbH/route-graph/releases/tag/0.2.2
 ---
- pkgs/by-name/ro/route-graph/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ro/route-graph/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ro/route-graph/package.nix b/pkgs/by-name/ro/route-graph/package.nix
-index 7b5e20451a98..dfefc10faca6 100644
+index dfefc10faca6..36158282f783 100644
 --- a/pkgs/by-name/ro/route-graph/package.nix
 +++ b/pkgs/by-name/ro/route-graph/package.nix
-@@ -20,8 +20,11 @@ python3.pkgs.buildPythonApplication rec {
-     "typing-extensions"
-   ];
+@@ -6,17 +6,18 @@
  
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     poetry-core
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-     pythonRelaxDepsHook
+ python3.pkgs.buildPythonApplication rec {
+   pname = "route-graph";
+-  version = "0.2.1";
++  version = "0.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "audiusGmbH";
+     repo = "route-graph";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-OOXLmHxWre5t4tysDXV23PTkyUG6Zcpanw0fVCOLFTM=";
++    hash = "sha256-HmfmUeT5vt0yWVs7GhIPVt4NZtTfe7HYPLRqfQE/tZM=";
+   };
+ 
+   pythonRelaxDeps = [
++    "typer"
+     "typing-extensions"
    ];
  

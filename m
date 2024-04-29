@@ -1,47 +1,128 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stepcli: cleanup
-Date: Mon, 29 Apr 2024 21:16:25 +0000
-Message-ID: <307846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stepcli: cleanup
+Date: Mon, 29 Apr 2024 21:16:26 +0000
+Message-ID: <307846.patch.60a3a2dada7d@nixpkgs.nixlore.dev>
+In-Reply-To: <307846@nixpkgs.nixlore.dev>
+References: <307846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307846/commits/60a3a2dada7d33d8a2bd718201149c5866527210
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/step-cli/package.nix     | 41 ++++++++++++++++++++++++
+ pkgs/tools/security/step-cli/default.nix | 40 -----------------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 41 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/st/step-cli/package.nix
+ delete mode 100644 pkgs/tools/security/step-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307846
-base-commit: ac5e504283cc1c2a5b61a9b06a541e7ae0fb00d1
+diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
+new file mode 100644
+index 000000000000..65f8959e34e2
+--- /dev/null
++++ b/pkgs/by-name/st/step-cli/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}: let
++  version = "0.26.1";
++in
++  buildGoModule {
++    pname = "step-cli";
++    inherit version;
++
++    src = fetchFromGitHub {
++      owner = "smallstep";
++      repo = "cli";
++      rev = "refs/tags/v${version}";
++      hash = "sha256-BVxdgyQsfCwHw/zjP3AKNib3sRWoBpMlZ7vh71nso94=";
++    };
++
++    ldflags = [
++      "-w"
++      "-s"
++      "-X=main.Version=${version}"
++    ];
++
++    preCheck = ''
++      # Tries to connect to smallstep.com
++      rm command/certificate/remote_test.go
++    '';
++
++    vendorHash = "sha256-Z6wrWkyAGi01gH7+v2+VkyqRNqDwLFVwXm/1FIMzURg=";
++
++    meta = {
++      description = "A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
++      homepage = "https://smallstep.com/cli/";
++      changelog = "https://github.com/smallstep/cli/blob/v${version}/CHANGELOG.md";
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [isabelroses];
++      platforms = lib.platforms.linux ++ lib.platforms.darwin;
++      mainProgram = "step";
++    };
++  }
+diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
+deleted file mode 100644
+index d52a828ca590..000000000000
+--- a/pkgs/tools/security/step-cli/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule rec {
+-  pname = "step-cli";
+-  version = "0.26.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "smallstep";
+-    repo = "cli";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-BVxdgyQsfCwHw/zjP3AKNib3sRWoBpMlZ7vh71nso94=";
+-  };
+-
+-  ldflags = [
+-    "-w"
+-    "-s"
+-    "-X=main.Version=${version}"
+-  ];
+-
+-  preCheck = ''
+-    # Tries to connect to smallstep.com
+-    rm command/certificate/remote_test.go
+-  '';
+-
+-  vendorHash = "sha256-Z6wrWkyAGi01gH7+v2+VkyqRNqDwLFVwXm/1FIMzURg=";
+-
+-  meta = with lib; {
+-    description = "A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
+-    homepage = "https://smallstep.com/cli/";
+-    changelog = "https://github.com/smallstep/cli/blob/v${version}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ isabelroses ];
+-    platforms = platforms.linux ++ platforms.darwin;
+-    mainProgram = "step";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca9d31b36480..bdf4a7591e08 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6274,8 +6274,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) PCSC;
+   };
+ 
+-  step-cli = callPackage ../tools/security/step-cli { };
+-
+   step-kms-plugin = callPackage ../tools/security/step-kms-plugin { };
+ 
+   string-machine = callPackage ../applications/audio/string-machine { };

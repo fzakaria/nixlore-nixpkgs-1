@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {SDL2_mixer,SDL2_net}: adopted by AndersonTorres
-Date: Sun, 28 Apr 2024 23:33:28 +0000
-Message-ID: <307078.c2081698526@nixpkgs.nixlore.dev>
-In-Reply-To: <307078@nixpkgs.nixlore.dev>
-References: <307078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.10.7 -> 2.10.8
+Date: Mon, 29 Apr 2024 00:07:50 +0000
+Message-ID: <307096.r2027417069@nixpkgs.nixlore.dev>
+In-Reply-To: <307096@nixpkgs.nixlore.dev>
+References: <307096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307078#issuecomment-2081698526
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307096#pullrequestreview-2027417069
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3844
+Diff and ofborg LGTM.
+
+Thanks bot!
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.4.3 -> 24.4.4
-Date: Mon, 29 Apr 2024 20:53:46 +0000
-Message-ID: <307767.merged.1714424026@nixpkgs.nixlore.dev>
-In-Reply-To: <307767@nixpkgs.nixlore.dev>
-References: <307767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitprompt-rs: add cafkafk as maintainer
+Date: Mon, 29 Apr 2024 20:55:25 +0000
+Message-ID: <307839.c2083646427@nixpkgs.nixlore.dev>
+In-Reply-To: <307839@nixpkgs.nixlore.dev>
+References: <307839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307767
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307839#issuecomment-2083646427
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5467a90a5d0bdc73bc98f396bda95d20fc7cb6c7.
+@Aleksanaa I've repoened it as requested :3

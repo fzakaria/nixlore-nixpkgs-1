@@ -1,23 +1,28 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.debugpy: init at 2023.3.13121011
-Date: Mon, 29 Apr 2024 20:49:53 +0000
-Message-ID: <307453.c2083638471@nixpkgs.nixlore.dev>
-In-Reply-To: <307453@nixpkgs.nixlore.dev>
-References: <307453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.42crunch.vscode-openapi: 4.25.1 -> 4.25.3
+Date: Mon, 29 Apr 2024 20:51:49 +0000
+Message-ID: <307296.rc1583746839@nixpkgs.nixlore.dev>
+In-Reply-To: <307296.patch.494e5dc391d2@nixpkgs.nixlore.dev>
+References: <307296@nixpkgs.nixlore.dev> <307296.patch.494e5dc391d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307453#issuecomment-2083638471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307296#discussion_r1583746839
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@carlthome Always squash commits after making changes. For this kind of update, per package it's ideal a single commit. Unless you are doing some unusual changes such as extra formatting, which should be separate.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -90,8 +90,8 @@ let
+>          mktplcRef = {
+>            publisher = "42Crunch";
+>            name = "vscode-openapi";
+> -          version = "4.25.1";
+> -          sha256 = "+hKQUJp9c0oyhePFmQEXAqtqKL3fkQ1nhopUPnhRZc4=";
+> +          version = "4.25.3";
+> +          sha256 = "1kz/M2od2gLSFgqW6LsPHgtm+BwXA+0+7z3HyqNmsOg=";
 
-Also, please execute [nixfmt-rfc-style](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nixfmt-rfc-style) from nixos-unstable.
-Then, you are going to realize that at: `version = "0.14.2024032901"; # compatible with vscode 1.88.1`
-There is an extra space that shouldn't be there.
-
-I've opened a PR for fixing the nixfmt issue. It was not caused by you. But I need someone to approve it.
-
-#307848
+```suggestion
+          hash = "sha256-1kz/M2od2gLSFgqW6LsPHgtm+BwXA+0+7z3HyqNmsOg=";
+```
+Please convert to hash / SRI.

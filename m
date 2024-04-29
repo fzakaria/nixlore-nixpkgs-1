@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.typical: refactor
-Date: Mon, 29 Apr 2024 10:26:05 +0000
-Message-ID: <307722.c2082371610@nixpkgs.nixlore.dev>
-In-Reply-To: <307722@nixpkgs.nixlore.dev>
-References: <307722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testsec3: init at 2.12.1
+Date: Mon, 29 Apr 2024 10:26:33 +0000
+Message-ID: <307725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307722#issuecomment-2082371610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307725
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307722` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages built:
+Please, do NOT accept this PR, this is just a security test (last one hopefully).
 
-- python311Packages.typical
-- python311Packages.typical.dist
-- python312Packages.typical
-- python312Packages.typical.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307725
+base-commit: bb54a0c1977614ea64113f587396ecc55d0f0f4a

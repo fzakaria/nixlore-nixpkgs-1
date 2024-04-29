@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: avoid expensive mypy builds on configuration changes
-Date: Mon, 29 Apr 2024 13:17:31 +0000
-Message-ID: <306339.c2082721708@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 14:25:26 +0000
+Message-ID: <306339.c2082894885@nixpkgs.nixlore.dev>
 In-Reply-To: <306339@nixpkgs.nixlore.dev>
 References: <306339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306339#issuecomment-2082721708
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306339#issuecomment-2082894885
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would not worry then, this PR changed the way the systemd-boot backend is handled, nvd is seeing it.
+It's this checked source that you are seeing: https://github.com/NixOS/nixpkgs/pull/306339/files#diff-6c7419829c336dc7d2e0be0c7ab29dcc159b84151835735276aba0a85374038bR13

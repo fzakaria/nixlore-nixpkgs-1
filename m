@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: 4.2.0 -> 4.2.1
-Date: Mon, 29 Apr 2024 09:58:43 +0000
-Message-ID: <307715.patch.037cd2ffb6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <307715@nixpkgs.nixlore.dev>
-References: <307715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 23.12.5-1 -> 24.3.1-2
+Date: Mon, 29 Apr 2024 10:05:28 +0000
+Message-ID: <307710.c2082335114@nixpkgs.nixlore.dev>
+In-Reply-To: <307710@nixpkgs.nixlore.dev>
+References: <307710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307715/commits/037cd2ffb6f9ce04c64449a2c2506f98f01dff9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307710#issuecomment-2082335114
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index db9c727f8e0b..02e587661890 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -20,11 +20,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
- 
- stdenv.mkDerivation  rec {
-   pname = "mpich";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    sha256 = "sha256-pkpmeBueUxKtBS0yaJ4jJS90WyfuiBisKsDIIJvAuQ4=";
-+    sha256 = "sha256-IzMbIpnyh8NBlyftwt+JItfnq7uf0Kx04DuZZvmtQtc=";
-   };
- 
-   outputs = [ "out" "doc" "man" ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3848

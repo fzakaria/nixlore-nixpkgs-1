@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sd-card: enable Raspberry Pi's mini UART console
-Date: Mon, 29 Apr 2024 06:52:46 +0000
-Message-ID: <306814.c2082001918@nixpkgs.nixlore.dev>
-In-Reply-To: <306814@nixpkgs.nixlore.dev>
-References: <306814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-vertical-canvas: 1.4.1 -> 1.4.2
+Date: Mon, 29 Apr 2024 07:11:15 +0000
+Message-ID: <306679.r2027711614@nixpkgs.nixlore.dev>
+In-Reply-To: <306679@nixpkgs.nixlore.dev>
+References: <306679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306814#issuecomment-2082001918
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306679#pullrequestreview-2027711614
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The same parameter is mentioned at https://wiki.nixos.org/wiki/NixOS_on_ARM/Raspberry_Pi#Raspberry_Pi_3_/_3B+ and https://wiki.nixos.org/wiki/NixOS_on_ARM/Raspberry_Pi#Serial_console
+Approved.
 
-Thanks for pointing that out! Actually it's these pages that make me feel to create a PR and 'upstream' the changes. After this PR is merged the wiki should be updated as well.
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

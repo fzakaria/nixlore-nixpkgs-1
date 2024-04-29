@@ -1,19 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tui-journal: 0.8.2 -> 0.8.3
-Date: Mon, 29 Apr 2024 07:44:19 +0000
-Message-ID: <307486.c2082076701@nixpkgs.nixlore.dev>
-In-Reply-To: <307486@nixpkgs.nixlore.dev>
-References: <307486@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_alacritty:_0.12.3_?= =?utf-8?q?=E2=86=92_0.13.2?=
+Date: Mon, 29 Apr 2024 07:47:51 +0000
+Message-ID: <307554.c2082081933@nixpkgs.nixlore.dev>
+In-Reply-To: <307554@nixpkgs.nixlore.dev>
+References: <307554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307486#issuecomment-2082076701
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554#issuecomment-2082081933
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307486` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tui-journal
+Thanks for the work, but I feel like this defeats a bit the point of the stable NixOS release.
+This backport will actually deprecated alacritty configuration options: https://github.com/alacritty/alacritty/releases/tag/v0.13.0
+For those that want the latest and greatest, we have NixOS unstable.
+We do backport some software that for example depends on external platforms or where it's impossible to separate security fixes from feature upgrades i.e. several electron applications.

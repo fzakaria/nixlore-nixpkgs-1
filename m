@@ -1,51 +1,45 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {tor,mullvad}-browser: fix font config patch
-Date: Mon, 29 Apr 2024 20:30:06 +0000
-Message-ID: <307832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {tor,mullvad}-browser: fix font config patch
+Date: Mon, 29 Apr 2024 20:30:07 +0000
+Message-ID: <307832.patch.c69a216eec2f@nixpkgs.nixlore.dev>
+In-Reply-To: <307832@nixpkgs.nixlore.dev>
+References: <307832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307832/commits/c69a216eec2f8f3ae1ddbaf051666d7eff424440
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the `sed` command to patch the fontconfig, which didn't match after upstream changes in 13.0.14.
-
-This in turn fixes #307095 that caused usage of the file picker to crash the browser.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/mullvad-browser/default.nix             | 2 +-
+ pkgs/applications/networking/browsers/tor-browser/default.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307832
-base-commit: dd876cf057c22896669b65899ce479aeeb6ee0b6
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+index 9edb3d882acb..f89299d20a6a 100644
+--- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -209,7 +209,7 @@ stdenv.mkDerivation rec {
+     # indicates the system fonts.conf being used instead.
+     FONTCONFIG_FILE=$MB_IN_STORE/fontconfig/fonts.conf
+     sed -i "$FONTCONFIG_FILE" \
+-      -e "s,<dir>fonts</dir>,<dir>$MB_IN_STORE/fonts</dir>,"
++      -e "s,<dir prefix=\"cwd\">fonts</dir>,<dir>$MB_IN_STORE/fonts</dir>,"
+ 
+     mkdir -p $out/bin
+ 
+diff --git a/pkgs/applications/networking/browsers/tor-browser/default.nix b/pkgs/applications/networking/browsers/tor-browser/default.nix
+index 851f2c49f280..487a6a8e47c6 100644
+--- a/pkgs/applications/networking/browsers/tor-browser/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser/default.nix
+@@ -264,7 +264,7 @@ stdenv.mkDerivation rec {
+     # indicates the system fonts.conf being used instead.
+     FONTCONFIG_FILE=$TBB_IN_STORE/fontconfig/fonts.conf
+     sed -i "$FONTCONFIG_FILE" \
+-      -e "s,<dir>fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
++      -e "s,<dir prefix=\"cwd\">fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
+ 
+     # Hard-code paths to geoip data files.  TBB resolves the geoip files
+     # relative to torrc-defaults_path but if we do not hard-code them

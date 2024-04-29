@@ -1,19 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "vaci" <vaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud29: init at 29.0.0, nextcloud27: 27.1.8 -> 27.1.9, nextcloud28: 28.0.4 -> 28.0.5
-Date: Mon, 29 Apr 2024 19:40:06 +0000
-Message-ID: <306595.r2029434532@nixpkgs.nixlore.dev>
-In-Reply-To: <306595@nixpkgs.nixlore.dev>
-References: <306595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] quill-cpp: init at 3.8.0
+Date: Mon, 29 Apr 2024 19:54:06 +0000
+Message-ID: <306840.rc1583657147@nixpkgs.nixlore.dev>
+In-Reply-To: <306840.rc1583574558@nixpkgs.nixlore.dev>
+References: <306840@nixpkgs.nixlore.dev> <306840.rc1583574558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595#pullrequestreview-2029434532
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306840#discussion_r1583657147
+X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qu/quill-cpp/package.nix b/pkgs/by-name/qu/quill-cpp/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A high-performance, cross-platform logging library";
+> +    homepage = "https://github.com/odygrd/quill";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.vaci ];
+> +    sourceProvenance = [
 
-roughly checked 28.0.5 update and then upgraded that instance to 29. both looked okay on my setup
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Can any/all of these metadata be omitted, then?

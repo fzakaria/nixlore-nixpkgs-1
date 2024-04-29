@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.google-cloud-monitoring: 2.19.3 -> 2.21.0
-Date: Mon, 29 Apr 2024 07:41:57 +0000
-Message-ID: <307673.c2082073272@nixpkgs.nixlore.dev>
-In-Reply-To: <307673@nixpkgs.nixlore.dev>
-References: <307673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: unstable-2024-04-20 -> 0.27.2
+Date: Mon, 29 Apr 2024 07:42:08 +0000
+Message-ID: <307616.merged.1714376528@nixpkgs.nixlore.dev>
+In-Reply-To: <307616@nixpkgs.nixlore.dev>
+References: <307616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307673#issuecomment-2082073272
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307616
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.google-cloud-monitoring
-- python311Packages.google-cloud-monitoring.dist
-- python312Packages.google-cloud-monitoring
-- python312Packages.google-cloud-monitoring.dist
+Merged into master as b64e2c28a7792ef888358c909a357b70502fbdd2.

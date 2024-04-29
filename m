@@ -1,17 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2024.4.5 -> 2024.4.8
-Date: Mon, 29 Apr 2024 14:05:12 +0000
-Message-ID: <307533.r2028623699@nixpkgs.nixlore.dev>
-In-Reply-To: <307533@nixpkgs.nixlore.dev>
-References: <307533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
+Date: Mon, 29 Apr 2024 14:05:52 +0000
+Message-ID: <307431.c2082851815@nixpkgs.nixlore.dev>
+In-Reply-To: <307431@nixpkgs.nixlore.dev>
+References: <307431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307533#pullrequestreview-2028623699
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#issuecomment-2082851815
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thank you for your contributions and insights, it was a pleasure working with you. Cheers!
 
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Thanks you too and likewise. It's been a while now, but I enjoyed working together on the Python packages set and staging.

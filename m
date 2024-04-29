@@ -1,33 +1,22 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hackedbox: fix new clang
-Date: Mon, 29 Apr 2024 01:31:42 +0000
-Message-ID: <307599.patch.23185c1deb08@nixpkgs.nixlore.dev>
-In-Reply-To: <307599@nixpkgs.nixlore.dev>
-References: <307599@nixpkgs.nixlore.dev>
+Subject: Using a custom libc derivation
+Date: Mon, 29 Apr 2024 01:34:33 +0000
+Message-ID: <307600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307599/commits/23185c1deb0862241cead0db4b048ab9a134296f
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307600
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New clang defaults to higher standard version than this code complies
-with. Set the c++98 explicitly to fix compilation.
----
- pkgs/applications/window-managers/hackedbox/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/window-managers/hackedbox/default.nix b/pkgs/applications/window-managers/hackedbox/default.nix
-index f38d0d6beb9b..45f17c0c912e 100644
---- a/pkgs/applications/window-managers/hackedbox/default.nix
-+++ b/pkgs/applications/window-managers/hackedbox/default.nix
-@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ];
- 
-+  CXXFLAGS = "-std=c++98";
-+
-   buildInputs = [
-     freetype
-     fribidi
+I have asked in several places but for some reason no one seems to have a  proper solution to my problem. I want to use a custom libc with nixpkgs (for example, LLVM Libc, bionic or apple's libc built from upstream sources instead of prebuilt nixpkgs packages) and I cannot seem to find a way to override the libc easily by providing a derivation. All I could find is how to override it via a string such as `libc = "musl"` which doesn't help me here.
+
+If this is not supported already, adding support for this could also make #296577 easier. Additionally, this could make porting libc++ or even nix to a new OS simpler. 
+
+If this is already supported I'd at least like for this be documented somewhere.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307600

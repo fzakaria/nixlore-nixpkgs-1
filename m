@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winePackages.{stable,unstable,staging}: cleanups
-Date: Mon, 29 Apr 2024 14:10:53 +0000
-Message-ID: <307450.c2082862659@nixpkgs.nixlore.dev>
-In-Reply-To: <307450@nixpkgs.nixlore.dev>
-References: <307450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: init at 0.2.1
+Date: Mon, 29 Apr 2024 14:11:09 +0000
+Message-ID: <307393.rc1583160315@nixpkgs.nixlore.dev>
+In-Reply-To: <307393.r2028638810@nixpkgs.nixlore.dev>
+References: <307393@nixpkgs.nixlore.dev> <307393.r2028638810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307450#issuecomment-2082862659
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307393#discussion_r1583160315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I don't understand what happens (possibly it's my failure to see some effect — or a preexisting problem). The patch is mentioned once, in `sources.nix`, only for «stable», and I found no logic that would apply it to «unstable». What am I missing?
+> diff --git a/pkgs/desktops/plasma-5/3rdparty/kdotool/default.nix b/pkgs/desktops/plasma-5/3rdparty/kdotool/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "kdotool";
+> +  version = "0.2.1";
+> +in rustPlatform.buildRustPackage {
+> +  inherit pname version;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jinliu";
+> +    repo = pname;
+
+We shouldn't use pname here

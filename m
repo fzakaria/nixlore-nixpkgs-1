@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop: init darwin at 7.5.1
-Date: Mon, 29 Apr 2024 07:49:22 +0000
-Message-ID: <286188.rc1582660276@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 08:09:48 +0000
+Message-ID: <286188.rc1582680459@nixpkgs.nixlore.dev>
 In-Reply-To: <286188.rc1582646340@nixpkgs.nixlore.dev>
 References: <286188@nixpkgs.nixlore.dev> <286188.rc1582646340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582660276
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#discussion_r1582680459
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,27 @@ Content-Transfer-Encoding: 8bit
 > +{ targetPlatform, callPackage }: {
 > +  signal-desktop = callPackage ./signal-desktop-${targetPlatform.system}.nix { };
 
-Maybe builtins.pathExists with a fallback to x86_64-linux? But otherwise the previous if statement was also good enough, easier to read than some other complex logic.
+Perhaps we could do something like this?
+```suggestion
+  signal-desktop =
+    let
+      default = callPackage ./signal-desktop-x86_64-linux.nix { };
+      supportedPlatforms = default.meta.platforms;
+      inherit (targetPlatform) system;
+    in
+    if builtins.elem system supportedPlatforms
+    then callPackage ./signal-desktop-${system}.nix { }
+    else default;
+```
+Or we could use `builtins.pathExists` like this
+```suggestion
+  signal-desktop =
+    let
+      path = ./signal-desktop-${targetPlatform.system}.nix;
+      default = ./signal-desktop-x86_64-linux.nix;
+    in
+    if builtins.pathExists path
+    then callPackage path { }
+    else callPackage default { };
+```
+I think I prefer the latter. Evaluating `meta` in the first one would work but it's harder to follow.

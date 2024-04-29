@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpsprune: 23.2 -> 24
-Date: Mon, 29 Apr 2024 05:34:33 +0000
-Message-ID: <307638.patch.0b0f6d414884@nixpkgs.nixlore.dev>
-In-Reply-To: <307638@nixpkgs.nixlore.dev>
-References: <307638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add a gdb wrapper capable of lazy loading pwndbg's gdbinit.py
+Date: Mon, 29 Apr 2024 05:35:58 +0000
+Message-ID: <307609.c2081921554@nixpkgs.nixlore.dev>
+In-Reply-To: <307609@nixpkgs.nixlore.dev>
+References: <307609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307638/commits/0b0f6d41488431743eb84ea67ffb569382960ecd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307609#issuecomment-2081921554
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpsprune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/gpsprune/default.nix b/pkgs/applications/misc/gpsprune/default.nix
-index 293c3c5691ec..44e96cb9085a 100644
---- a/pkgs/applications/misc/gpsprune/default.nix
-+++ b/pkgs/applications/misc/gpsprune/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpsprune";
--  version = "23.2";
-+  version = "24";
- 
-   src = fetchurl {
-     url = "https://activityworkshop.net/software/gpsprune/gpsprune_${version}.jar";
--    sha256 = "sha256-r2iw1vINWgqxoW0Zc8Sloa+wN/GUbUQfJ0e2BSP9vxM=";
-+    sha256 = "sha256-gMwTdwYjYJt1j5MpHw6UD1wqmF7q3ikzjVSOGakIP30=";
-   };
- 
-   dontUnpack = true;
+maybe better option would be something like `pwndbg --lazy-init`

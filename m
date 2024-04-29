@@ -1,15 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Corretto build fails on macos
-Date: Mon, 29 Apr 2024 06:35:03 +0000
-Message-ID: <290341.c2081980439@nixpkgs.nixlore.dev>
-In-Reply-To: <290341@nixpkgs.nixlore.dev>
-References: <290341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ueviewer: init at 0-unstable-2023-07-07
+Date: Mon, 29 Apr 2024 18:38:01 +0000
+Message-ID: <290497.r2029297064@nixpkgs.nixlore.dev>
+In-Reply-To: <290497@nixpkgs.nixlore.dev>
+References: <290497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290341#issuecomment-2081980439
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290497#pullrequestreview-2029297064
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HealsCodes Thank you for suggestions. I'd love to work on this personally but I do not have any macOS at hand. I am happy to give you write access to my nixpkgs fork so you could work/test on this [PR](https://github.com/NixOS/nixpkgs/pull/290808). Let me _there_ if you want.
+Approved.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

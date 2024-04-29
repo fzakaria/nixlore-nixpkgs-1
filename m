@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.watchdog-gevent: disable tests
-Date: Mon, 29 Apr 2024 09:55:48 +0000
-Message-ID: <307714.c2082317439@nixpkgs.nixlore.dev>
-In-Reply-To: <307714@nixpkgs.nixlore.dev>
-References: <307714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: fix darwin build, format with nixfmt
+Date: Mon, 29 Apr 2024 09:57:23 +0000
+Message-ID: <307691.r2028018208@nixpkgs.nixlore.dev>
+In-Reply-To: <307691@nixpkgs.nixlore.dev>
+References: <307691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307714#issuecomment-2082317439
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307691#pullrequestreview-2028018208
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  4 packages built:
-
-- python311Packages.watchdog-gevent
-- python311Packages.watchdog-gevent.dist
-- python312Packages.watchdog-gevent
-- python312Packages.watchdog-gevent.dist
+nitpick: it would be better if the formatting commit and the fix commit were seperate, so both could be reviewed in isolation.

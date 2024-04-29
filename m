@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hpmyroom: 12.9.0.0601 -> 12.13.0.0749
-Date: Mon, 29 Apr 2024 07:53:17 +0000
-Message-ID: <307677.patch.8a3bc6a8d449@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hpmyroom: mark as broken
+Date: Mon, 29 Apr 2024 07:53:18 +0000
+Message-ID: <307677.patch.be7423e18ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <307677@nixpkgs.nixlore.dev>
 References: <307677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307677/commits/8a3bc6a8d4490aa336c804959c6c37838d7e41b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307677/commits/be7423e18ab99671033265acae7517ff022c1f03
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/hpmyroom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/hpmyroom/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/hpmyroom/default.nix b/pkgs/applications/networking/hpmyroom/default.nix
-index a177256432d3..0527715719ba 100644
+index 0527715719ba..78fdb5077818 100644
 --- a/pkgs/applications/networking/hpmyroom/default.nix
 +++ b/pkgs/applications/networking/hpmyroom/default.nix
-@@ -4,11 +4,11 @@
- }:
- mkDerivation rec {
-   pname = "hpmyroom";
--  version = "12.9.0.0601";
-+  version = "12.13.0.0749";
- 
-   src = fetchurl {
-     url = "https://www.myroom.hpe.com/downloadfiles/${pname}-${version}.x86_64.rpm";
--    sha256 = "sha256-1BC4EjCCLAuCIOV+jJn3pfKKW7UJI5tfC+wg0FUgB64=";
-+    sha256 = "sha256-Ff3j14rC2ZHhNJLPxvKn9Sxyv351HuHbggclwOuFfX4=";
+@@ -56,5 +56,6 @@ mkDerivation rec {
+     # TODO: A Darwin binary is available upstream
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "hpmyroom";
++    broken = true; # requires libpng15
    };
- 
-   nativeBuildInputs = [
+ }

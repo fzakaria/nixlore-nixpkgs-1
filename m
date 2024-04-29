@@ -1,27 +1,25 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xarcan: bump and add update script
-Date: Mon, 29 Apr 2024 20:33:39 +0000
-Message-ID: <307792.rc1583718717@nixpkgs.nixlore.dev>
-In-Reply-To: <307792.rc1583696732@nixpkgs.nixlore.dev>
-References: <307792@nixpkgs.nixlore.dev> <307792.rc1583696732@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 20:34:48 +0000
+Message-ID: <307792.rc1583720571@nixpkgs.nixlore.dev>
+In-Reply-To: <307792.rc1583702606@nixpkgs.nixlore.dev>
+References: <307792@nixpkgs.nixlore.dev> <307792.rc1583702606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#discussion_r1583718717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#discussion_r1583720571
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
-> @@ -55,14 +56,14 @@
-> [...]
-> -      version = "0.6.2.1-unstable-2023-11-18";
-> +      version = "0.6.3";
->        src = fetchFromGitHub {
->          owner = "letoram";
->          repo = "arcan";
-> -        rev = "0950ee236f96a555729498d0fdf91c16901037f5";
-> -        hash = "sha256-TxadRlidy4KRaQ4HunPO6ISJqm6JwnMRM8y6dX6vqJ4=";
-> +        rev = version;
+> diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
+> @@ -85,6 +86,10 @@ stdenv.mkDerivation (finalPackages: {
+>      xtrans
+>    ];
+>  
+> +  patches = [
+> +    ./fix-segfault.patch
 
-nice catch
+1. Not yet
+2. Because it segfaults otherwise because a pointer is not checked. I started this as a test if I can make Xarcan work over arcan_sdl
+3. I'll do it

@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Mon, 29 Apr 2024 23:50:47 +0000
-Message-ID: <306648.rc1583950215@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 23:56:19 +0000
+Message-ID: <306648.rc1583960125@nixpkgs.nixlore.dev>
 In-Reply-To: <306648.rc1581979722@nixpkgs.nixlore.dev>
 References: <306648@nixpkgs.nixlore.dev> <306648.rc1581979722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1583950215
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1583960125
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
 > +  '';
 
-Expose this postfix in passthru like python does, for example, with `pkgs.python3.sitePackages`
-
-Then reference that variable here.
-
-Simpler and will help a lot when someone else will build a module scope for it.
+Can you give me a example please?
+This line is responsible for the plugins for the interpreter, i will release then soon this package is approved.

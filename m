@@ -1,63 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python312Packages.anova-wifi: format with nixfmt
-Date: Mon, 29 Apr 2024 10:16:50 +0000
-Message-ID: <307720.patch.70e0283206f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python312Packages.google-cloud-monitoring: 2.19.3 -> 2.21.0
+Date: Mon, 29 Apr 2024 10:16:51 +0000
+Message-ID: <307720.patch.107058772f60@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/70e0283206f351743a83f0580acd48ad3502475e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/107058772f606faa4d8b6216239b2f8f23c95435
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/googleapis/google-cloud-python/tree/google-cloud-monitoring-v2.21.0/packages/google-cloud-monitoring
 ---
- .../python-modules/anova-wifi/default.nix     | 29 +++++++++----------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
-index bdfc7216b4e0..4f4c00cd7bed 100644
---- a/pkgs/development/python-modules/anova-wifi/default.nix
-+++ b/pkgs/development/python-modules/anova-wifi/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, poetry-core
--, aiohttp
--, sensor-state-data
--, pytestCheckHook
--, pytest-asyncio
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  poetry-core,
-+  aiohttp,
-+  sensor-state-data,
-+  pytestCheckHook,
-+  pytest-asyncio,
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+index f230ac19194b..ddde5156f42f 100644
+--- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
++++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-@@ -24,13 +25,11 @@ buildPythonPackage rec {
+   pname = "google-cloud-monitoring";
+-  version = "2.19.3";
++  version = "2.21.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-N2QeU3mG/SIn+HOLh51gWozfTDFc3GDobhCTR6scodc=";
++    hash = "sha256-57HIdY/DVj/7mjR7xRcuJ4L0TBIbyA/BUoPiic/2db8=";
    };
  
-   postPatch = ''
--      substituteInPlace pyproject.toml \
--        --replace-fail "--cov=anova_wifi --cov-report=term-missing:skip-covered" ""
--    '';
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--cov=anova_wifi --cov-report=term-missing:skip-covered" ""
-+  '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     aiohttp
+   nativeBuildInputs = [

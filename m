@@ -1,82 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.weaviate-client: format with nixmft
-Date: Mon, 29 Apr 2024 10:54:30 +0000
-Message-ID: <307728.patch.892323fac6cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.weaviate-client: 4.5.1 -> 4.5.6
+Date: Mon, 29 Apr 2024 10:54:31 +0000
+Message-ID: <307728.patch.e91977cfc070@nixpkgs.nixlore.dev>
 In-Reply-To: <307728@nixpkgs.nixlore.dev>
 References: <307728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307728/commits/892323fac6cb05d2aad51c34d41157dfb7282a35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307728/commits/e91977cfc07004044b0dc9626347a9bc9b4103ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/weaviate/weaviate-python-client/compare/refs/tags/v4.5.1...v4.5.6
+
+Changelog: https://github.com/weaviate/weaviate-python-client/releases/tag/v4.5.6
 ---
- .../weaviate-client/default.nix               | 41 ++++++++-----------
- 1 file changed, 18 insertions(+), 23 deletions(-)
+ .../python-modules/weaviate-client/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index 6b632cc6682c..817c0d11b631 100644
+index 817c0d11b631..f92ef94177d5 100644
 --- a/pkgs/development/python-modules/weaviate-client/default.nix
 +++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, authlib
--, buildPythonPackage
--, fetchPypi
--, grpcio
--, grpcio-health-checking
--, grpcio-tools
--, httpx
--, pydantic
--, pythonOlder
--, pythonRelaxDepsHook
--, setuptools-scm
--, tqdm
--, validators
-+{
-+  lib,
-+  authlib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  grpcio,
-+  grpcio-health-checking,
-+  grpcio-tools,
-+  httpx,
-+  pydantic,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  setuptools-scm,
-+  tqdm,
-+  validators,
- }:
+@@ -2,7 +2,7 @@
+   lib,
+   authlib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   grpcio,
+   grpcio-health-checking,
+   grpcio-tools,
+@@ -17,14 +17,16 @@
  
  buildPythonPackage rec {
-@@ -31,13 +32,9 @@ buildPythonPackage rec {
-     "validators"
-   ];
+   pname = "weaviate-client";
+-  version = "4.5.1";
++  version = "4.5.6";
+   pyproject = true;
  
--  build-system = [
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
+   disabled = pythonOlder "3.8";
  
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-gElboFIwEMiwN6HhpPPT+tcmh0pMiDjq7R8TG2eMMKI=";
++  src = fetchFromGitHub {
++    owner = "weaviate";
++    repo = "weaviate-python-client";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-P1GiTsRDbJssoLZR//c+b4IJ2Zyb/0PaBLL+wmmI6zc=";
+   };
  
-   dependencies = [
-     authlib
-@@ -52,9 +49,7 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "weaviate"
--  ];
-+  pythonImportsCheck = [ "weaviate" ];
- 
-   meta = with lib; {
-     description = "Python native client for easy interaction with a Weaviate instance";
+   pythonRelaxDeps = [

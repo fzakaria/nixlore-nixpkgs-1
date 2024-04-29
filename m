@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] graphqurl: 1.0.1 -> 1.0.3
-Date: Mon, 29 Apr 2024 10:16:32 +0000
-Message-ID: <307720.patch.fb720e5a3a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] selene: 0.26.1 -> 0.27.1
+Date: Mon, 29 Apr 2024 10:16:33 +0000
+Message-ID: <307720.patch.16ed583742fb@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/fb720e5a3a7f3227a5961ebf24f7fdc1855d8ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/16ed583742fbd6ce33c55b49470a6065cc00c0dd
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/graphqurl/default.nix | 6 +++---
+ pkgs/development/tools/selene/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/graphqurl/default.nix b/pkgs/tools/networking/graphqurl/default.nix
-index e0b6fa9de9c0..3e7d05ce44e1 100644
---- a/pkgs/tools/networking/graphqurl/default.nix
-+++ b/pkgs/tools/networking/graphqurl/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
+index b464bee86e06..0bd600423b31 100644
+--- a/pkgs/development/tools/selene/default.nix
++++ b/pkgs/development/tools/selene/default.nix
+@@ -10,16 +10,16 @@
  
- buildNpmPackage rec {
-   pname = "graphqurl";
--  version = "1.0.1";
-+  version = "1.0.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "selene";
+-  version = "0.26.1";
++  version = "0.27.1";
  
    src = fetchFromGitHub {
-     owner = "hasura";
-     repo = "graphqurl";
-     rev = "v${version}";
--    hash = "sha256-0dR8lLD0yatAvE3kA90cNOzVRTFpQmzN1l13hdFr3TM=";
-+    hash = "sha256-w7t3p7TOBA0nxUlfRfQkiZ26SCDCwv03A1r+pTgUCqc=";
+     owner = "kampfkarren";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-0imHwZNyhJXFai1J5tHqnQ6Ta10nETQ5TILGH0bHc8Y=";
++    sha256 = "sha256-NbVSFYv3nyEjSf0bFajcMaoWP2bS0EfJT8tDddjS7jg=";
    };
  
--  npmDepsHash = "sha256-2kLmhNFO/ySa6S9rBNYCePmsYXWz006IxiOJ7ZUkgPw=";
-+  npmDepsHash = "sha256-17eRYr0vgnq7eFtlYY2CwvluwhbXWClL3onTNBkDF0c=";
+-  cargoHash = "sha256-Lm3agCnxDxcj7op17uiokK8Y790oMxwHJStvP/9DsI0=";
++  cargoHash = "sha256-e3oQUFtgdjqPiB2YpmqnFUG2scmYJhLSpUaw0W6RxIk=";
  
-   dontNpmBuild = true;
- 
+   nativeBuildInputs = lib.optionals robloxSupport [
+     pkg-config

@@ -1,72 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.yamlfix: ignore pytest warning
-Date: Mon, 29 Apr 2024 16:12:25 +0000
-Message-ID: <307791.patch.6db53704c053@nixpkgs.nixlore.dev>
-In-Reply-To: <307791@nixpkgs.nixlore.dev>
-References: <307791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xarcan: bump and add update script
+Date: Mon, 29 Apr 2024 16:16:21 +0000
+Message-ID: <307792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307791/commits/6db53704c053963be9f6daf537746da25d0ad319
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/yamlfix/default.nix        | 36 +++----------------
- 1 file changed, 4 insertions(+), 32 deletions(-)
+## Description of changes
+- Added update script to all modified packages
+- xarcan: updated to latest master
 
-diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-index 1e47d1f1ba36..ee3a15d11bd0 100644
---- a/pkgs/development/python-modules/yamlfix/default.nix
-+++ b/pkgs/development/python-modules/yamlfix/default.nix
-@@ -6,6 +6,7 @@
- , pdm-backend
- , pytest-freezegun
- , pytest-xdist
-+, pytest
- , pytestCheckHook
- , pythonOlder
- , ruyaml
-@@ -51,38 +52,9 @@ buildPythonPackage rec {
-     "yamlfix"
-   ];
- 
--  disabledTests = [
--    # AssertionError: assert ... Fixed <stdin> in...
--    "test_anchors_and_aliases_with_duplicate_merge_keys"
--    "test_check_one_file_no_changes"
--    "test_config_parsing"
--    "test_corrects_code_from_stdin"
--    "test_corrects_one_file"
--    "test_corrects_three_files"
--    "test_empty_list_inline_comment_indentation"
--    "test_enforcing_flow_style_together_with_adjustable_newlines"
--    "test_find_files"
--    "test_fix_code_adds_header"
--    "test_fix_code_converts_non_valid_false_booleans"
--    "test_fix_code_corrects_indentation_on_lists"
--    "test_fix_code_doesnt_change_double_exclamation_marks"
--    "test_fix_code_doesnt_double_the_header"
--    "test_fix_code_functions_emit_debug_logs"
--    "test_fix_code_parses_files_with_multiple_documents"
--    "test_fix_code_preserves_indented_comments"
--    "test_fix_code_respects_apostrophes_for_truthy_substitutions"
--    "test_fix_files_can_process_string_arguments"
--    "test_ignores_correct_files"
--    "test_include_exclude_files"
--    "test_quote_values_config_and_preserve_quotes"
--    "test_read_prefixed_environment_variables"
--    "test_section_whitelines"
--    "test_sequence_block_style_config"
--    "test_sequence_keep_style_config"
--    "test_sequence_block_style_enforcement_for_lists_with_comments"
--    "test_sequence_style_env_enum_parsing"
--    "test_verbose_option"
--    "test_whitelines"
-+  pytestFlagsArray = [
-+    "-W"
-+    "ignore::DeprecationWarning"
-   ];
- 
-   meta = with lib; {
+ZHF #309482 because it solves a bug that makes xarcan crash
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307792
+base-commit: 4297ff52d6f763eacc09d13b4af636c9ebf3f48d

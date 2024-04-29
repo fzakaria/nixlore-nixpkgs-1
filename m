@@ -1,33 +1,17 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Mon, 29 Apr 2024 21:38:56 +0000
-Message-ID: <306648.rc1583812871@nixpkgs.nixlore.dev>
-In-Reply-To: <306648.rc1581979722@nixpkgs.nixlore.dev>
-References: <306648@nixpkgs.nixlore.dev> <306648.rc1581979722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.9.3 -> 2.10.2
+Date: Mon, 29 Apr 2024 21:42:52 +0000
+Message-ID: <306890.r2029706020@nixpkgs.nixlore.dev>
+In-Reply-To: <306890@nixpkgs.nixlore.dev>
+References: <306890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1583812871
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306890#pullrequestreview-2029706020
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-> @@ -90,12 +92,16 @@ stdenv.mkDerivation rec {
->      cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
->      popd
->  
-> -    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
-> +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
-> +  '';
+Approved.
 
-you are talking about the postInstall phase?
-If so, this is ok?
-```
-postInstall = ''
-  wrapProgram $out/bin/emilua \
-    --prefix 'EMILUA_PATH=' \
-    --run '${lib.concatStringsSep ":" (map (profile: "${profile}/lib/emilua-${(with lib; concatStringsSep "." (take 2 (splitVersion version)))}") $NIX_PROFILES)}'
-'';
-
-```
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

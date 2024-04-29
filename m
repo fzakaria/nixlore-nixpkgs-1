@@ -1,21 +1,20 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "guyonvarch" <guyonvarch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma: 3.12.2 -> 3.13.1
-Date: Mon, 29 Apr 2024 09:57:14 +0000
-Message-ID: <307324.c2082319889@nixpkgs.nixlore.dev>
-In-Reply-To: <307324@nixpkgs.nixlore.dev>
-References: <307324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edir: 2.28 -> 2.29
+Date: Mon, 29 Apr 2024 10:19:36 +0000
+Message-ID: <307387.c2082360888@nixpkgs.nixlore.dev>
+In-Reply-To: <307387@nixpkgs.nixlore.dev>
+References: <307387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307324#issuecomment-2082319889
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307387#issuecomment-2082360888
+X-GitHub-Login: guyonvarch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Any particular reason to remove myself from the list of contributors?
 
-  3 packages built:
+I was quite reactive on testing the last automatic upgrades, see:
 
-- akkoma
-- akkoma-frontends.admin-fe
-- akkoma-frontends.akkoma-fe
+- https://github.com/NixOS/nixpkgs/pull/282742
+- https://github.com/NixOS/nixpkgs/pull/304391

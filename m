@@ -1,15 +1,27 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_anydesk_6.3.1_=E2=86=92_6.3.2?=
-Date: Mon, 29 Apr 2024 03:47:33 +0000
-Message-ID: <306631.c2081843833@nixpkgs.nixlore.dev>
-In-Reply-To: <306631@nixpkgs.nixlore.dev>
-References: <306631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] energyplus: init at 24.1.0
+Date: Mon, 29 Apr 2024 04:21:21 +0000
+Message-ID: <306971.rc1582524985@nixpkgs.nixlore.dev>
+In-Reply-To: <306971.rc1581850904@nixpkgs.nixlore.dev>
+References: <306971@nixpkgs.nixlore.dev> <306971.rc1581850904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306631#issuecomment-2081843833
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306971#discussion_r1582524985
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it seems that AnyDesk only keeps the latest version and deletes the older ones from their servers. Thus breaking reproducibility  of derivations. Is making a copy of the sources using the Wayback machine and using that as a fallback link a good idea?
+> diff --git a/pkgs/by-name/en/energyplus/package.nix b/pkgs/by-name/en/energyplus/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    cp $out/lib/"${pname}-${version}" $out/bin/energyplus
+> +  '';
+> +
+> +  # It might be desirable to do the fixup. According to the error message this would probably involve ${removeReferencesTo}/bin/remove-references-to ?
+> +  dontFixup = true;
+> +
+> +  meta = with lib; {
+> +    description = "EnergyPlus™ is a whole building energy simulation program that engineers, architects, and researchers use to model both energy consumption and water use in buildings. ";
+
+Thanks for the review! And sorry for not getting this right earlier 🙈

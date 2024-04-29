@@ -1,79 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.twill: refactor
-Date: Mon, 29 Apr 2024 14:44:13 +0000
-Message-ID: <307768.patch.ad94a1619a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.quixote: init at 3.6
+Date: Mon, 29 Apr 2024 14:44:14 +0000
+Message-ID: <307768.patch.490b52b33972@nixpkgs.nixlore.dev>
 In-Reply-To: <307768@nixpkgs.nixlore.dev>
 References: <307768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307768/commits/ad94a1619a5b673f279b0a81ddf28a2e8d2d14cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307768/commits/490b52b3397239d331e3bc87d80cde5f1a35d808
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/twill/default.nix          | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+A small and flexible Python Web application framework
 
-diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
-index ddea5117a6c0..0a1738ccb8c9 100644
---- a/pkgs/development/python-modules/twill/default.nix
-+++ b/pkgs/development/python-modules/twill/default.nix
-@@ -1,40 +1,48 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, httpx
- , lxml
--, requests
- , pyparsing
-+, pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "twill";
-   version = "3.2.3";
--  format = "setuptools";
+https://pypi.org/project/Quixote/
+---
+ .../python-modules/quixote/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quixote/default.nix
+
+diff --git a/pkgs/development/python-modules/quixote/default.nix b/pkgs/development/python-modules/quixote/default.nix
+new file mode 100644
+index 000000000000..557a59390fb9
+--- /dev/null
++++ b/pkgs/development/python-modules/quixote/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "quixote";
++  version = "3.6";
 +  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
++
 +  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-m4jrxx7udWkRXzYS0Yfd14tKVHt8kGYPn2eTa4unOdc=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
++
++  src = fetchPypi {
++    pname = "Quixote";
++    inherit version;
++    hash = "sha256-78t6tznI3+vIRkWNi0HDPGhR8aGaET3IMXQvmAPdSSY=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "quixote" ];
++
++  disabledTestPaths = [
++    # Test has additional requirements
++    "quixote/ptl/test/test_ptl.py"
 +  ];
 +
-+  dependencies = [
-+    httpx
-     lxml
--    requests
-     pyparsing
-   ];
++  meta = with lib; {
++    description = "A small and flexible Python Web application framework";
++    homepage = "https://pypi.org/project/Quixote/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 092730d89008..8ba934720ea5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12899,6 +12899,8 @@ self: super: with self; {
  
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
+   quil = callPackage ../development/python-modules/quil { };
+ 
++  quixote = callPackage ../development/python-modules/quixote { };
 +
-   pythonImportsCheck = [
-     "twill"
-   ];
+   qutip = callPackage ../development/python-modules/qutip { };
  
--  # pypi package comes without tests, other homepage does not provide all verisons
--  doCheck = false;
--
-   meta = with lib; {
-     description = "A simple scripting language for Web browsing";
-     homepage = "https://twill-tools.github.io/twill/";
-+    changelog = "https://github.com/twill-tools/twill/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ mic92 ];
-   };
+   qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict { };

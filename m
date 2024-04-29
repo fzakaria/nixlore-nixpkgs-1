@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] moon: 1.24.1 -> 1.24.2
-Date: Mon, 29 Apr 2024 10:16:26 +0000
-Message-ID: <307720.patch.67c9e8317d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] shotcut: 24.04.13 -> 24.04.28
+Date: Mon, 29 Apr 2024 10:16:27 +0000
+Message-ID: <307720.patch.502842af540b@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/67c9e8317d0823598a3d9a6d8b24be2d481b047f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/502842af540b039ccff1a31a6f14586164d6f3ac
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/moon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/shotcut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
-index a5c9c8504768..08beabc6f74a 100644
---- a/pkgs/development/tools/build-managers/moon/default.nix
-+++ b/pkgs/development/tools/build-managers/moon/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "moon";
--  version = "1.24.1";
-+  version = "1.24.2";
+diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
+index 25fe296df2da..87732ad75b8c 100644
+--- a/pkgs/applications/video/shotcut/default.nix
++++ b/pkgs/applications/video/shotcut/default.nix
+@@ -21,13 +21,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shotcut";
+-  version = "24.04.13";
++  version = "24.04.28";
  
    src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-r59iW9Bstek1yOZKwBg08jShbinTPXL2RSt6fvhPFCQ=";
-+    hash = "sha256-G1SblnbT0goOsefEy1QbCkp32JKs0usfKMWDsn3k7/M=";
+     owner = "mltframework";
+     repo = "shotcut";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-xEdCsvclZXCJgoOnx5ZyOElCXjGpbrOtC7VOR5Hgvpg=";
++    hash = "sha256-iMg2XrTrLFZXXvnJ7lMdkxf/LTaL9bh9Nc2jsPOS0eo=";
    };
  
--  cargoHash = "sha256-ZM2Ytu8OSeGQGY0+eOx7/5BrS6ANnpGp8TywsrxbJvY=";
-+  cargoHash = "sha256-z2Kgo8i6fk3sfX6bCBmyqIfFSw75v4NhnUFSBKJQwXs=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+   nativeBuildInputs = [ pkg-config cmake wrapQtAppsHook ];

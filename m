@@ -1,12 +1,12 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] znapzend: add --mailErrorSummaryTo
-Date: Mon, 29 Apr 2024 18:56:26 +0000
-Message-ID: <305386.rc1583590100@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 18:56:49 +0000
+Message-ID: <305386.rc1583590863@nixpkgs.nixlore.dev>
 In-Reply-To: <305386.patch.3accf6d393ba@nixpkgs.nixlore.dev>
 References: <305386@nixpkgs.nixlore.dev> <305386.patch.3accf6d393ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305386#discussion_r1583590100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305386#discussion_r1583590863
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,9 @@ Content-Transfer-Encoding: 8bit
 >  
 > +      mailErrorSummaryTo = mkOption {
 > +        type = str;
-> +        default = "";
-> +        description = lib.mdDoc ''
 
 ```suggestion
-        description = ''
+        type = singleLineStr;
 ```
+
+while you're at it ;)

@@ -1,31 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/release-notes: add redis vmOverCommit entry
-Date: Mon, 29 Apr 2024 10:16:16 +0000
-Message-ID: <307720.patch.5b88059fe508@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python311Packages.androidtvremote2: 0.0.14 -> 0.0.15
+Date: Mon, 29 Apr 2024 10:16:17 +0000
+Message-ID: <307720.patch.8a2eba45d85e@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/5b88059fe508c4606d0af7619f0face747a45435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/8a2eba45d85ed95a87fa5be7096d815325cfd57c
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/androidtvremote2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index d83e7c4ff71c..08f1d8cdac75 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -293,6 +293,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+diff --git a/pkgs/development/python-modules/androidtvremote2/default.nix b/pkgs/development/python-modules/androidtvremote2/default.nix
+index 976ba217ce46..a0c066c4d975 100644
+--- a/pkgs/development/python-modules/androidtvremote2/default.nix
++++ b/pkgs/development/python-modules/androidtvremote2/default.nix
+@@ -10,7 +10,7 @@
  
- - `network-interfaces.target` system target was removed as it has been deprecated for a long time. Use `network.target` instead.
+ buildPythonPackage rec {
+   pname = "androidtvremote2";
+-  version = "0.0.14";
++  version = "0.0.15";
+   format = "pyproject";
  
-+- `services.redis.vmOverCommit` now defaults to `true` and no longer enforces Transparent Hugepages (THP) to be disabled. Redis only works with THP configured to `madvise` which is the kernel's default.
-+
- - `azure-cli` now has extension support. For example, to install the `aks-preview` extension, use
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "tronikos";
+     repo = "androidtvremote2";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-m53TlNrrCjA4CqvR02Yph7Gr5Dt17VJFBX6MC3arWOI=";
++    hash = "sha256-aLNmuMuwaMhl/Utv6bVU4fR8zmhj0fUiInL4RHT4dVw=";
+   };
  
-   ```nix
+   nativeBuildInputs = [

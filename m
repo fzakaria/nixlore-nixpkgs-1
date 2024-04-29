@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] cobalt: 0.19.2 -> 0.19.3
-Date: Mon, 29 Apr 2024 10:17:05 +0000
-Message-ID: <307720.patch.60d590b9d15d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] git-codereview: 1.10.0 -> 1.11.0
+Date: Mon, 29 Apr 2024 10:17:06 +0000
+Message-ID: <307720.patch.4d17e40d835d@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/60d590b9d15d9effd291171cd9d8eff6786e8466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/4d17e40d835d7b6811b44b9febf0617d3b27a66f
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cobalt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-codereview/default.nix             | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/cobalt/default.nix b/pkgs/applications/misc/cobalt/default.nix
-index e35939536a61..1fda51767541 100644
---- a/pkgs/applications/misc/cobalt/default.nix
-+++ b/pkgs/applications/misc/cobalt/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/version-management/git-codereview/default.nix b/pkgs/applications/version-management/git-codereview/default.nix
+index 2bbcc10202af..a337443e87ea 100644
+--- a/pkgs/applications/version-management/git-codereview/default.nix
++++ b/pkgs/applications/version-management/git-codereview/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cobalt";
--  version = "0.19.2";
-+  version = "0.19.3";
+ buildGoModule rec {
+   pname = "git-codereview";
+-  version = "1.10.0";
++  version = "1.11.0";
  
    src = fetchFromGitHub {
-     owner = "cobalt-org";
-     repo = "cobalt.rs";
+     owner = "golang";
+     repo = "review";
      rev = "v${version}";
--    sha256 = "sha256-W0XbNZDSeSK6oxOD1JeLNF+c6/6cy/WQrrmQbSKeqk4=";
-+    sha256 = "sha256-aAhceExz5SENL+FhPHyx8HmaNOWjNsynv81Rj2cS5M8=";
+-    hash = "sha256-aLvx9lYQJYUw2XBj+2P+yEJMboUjmHKzxP5QA3N93JA=";
++    hash = "sha256-fIvNaMfgwnMBUNo6kr37zhKiBgKNzT2E0dLLtqaVBvI=";
    };
  
--  cargoHash = "sha256-IM2SKovb8FYwA/c4R3N7M+oVuGfuc5sK+r6FP9YMk+I=";
-+  cargoHash = "sha256-vw7fGsTSEVO8s1LzilKJN5lGzOfQcms1h7rnTOyE4Kw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+   vendorHash = null;

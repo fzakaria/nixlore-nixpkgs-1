@@ -1,25 +1,53 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: adopt some orphaned packages
-Date: Mon, 29 Apr 2024 07:58:41 +0000
-Message-ID: <307560.rc1582669683@nixpkgs.nixlore.dev>
-In-Reply-To: <307560.patch.27262b7d8230@nixpkgs.nixlore.dev>
-References: <307560@nixpkgs.nixlore.dev> <307560.patch.27262b7d8230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: fix for binary dropping version suffix
+Date: Mon, 29 Apr 2024 07:59:11 +0000
+Message-ID: <307681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307560#discussion_r1582669683
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307681
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-> @@ -22,7 +22,7 @@ buildGoModule rec {
->      description = "Simple and flexible tool for managing secrets";
->      changelog = "https://github.com/getsops/sops/blob/v${version}/CHANGELOG.rst";
->      mainProgram = "sops";
-> -    maintainers = [ ];
-> +    maintainers = with maintainers; [ Scrumplex ];
+## Description of changes
 
-```suggestion
-    maintainers = with maintainers; [ Scrumplex Mic92 ];
-```
+looks like the binary started appearing without version suffix in the derivation output. It's now just `rambox` instead of eg `rambox-2.3.1`, therefore symlink startes overriding that binary.
+
+fixes https://github.com/NixOS/nixpkgs/issues/307545
+
+## Things done
+
+skip symlink and use non-deprecated appimageTools attribute
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307681
+base-commit: 9170b4ba9fa05cc46ad9a1fc095db80afc3a1c7b

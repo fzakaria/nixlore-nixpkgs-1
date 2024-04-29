@@ -1,45 +1,49 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] testers.hasPkgConfigModules: add optional version check
-Date: Mon, 29 Apr 2024 15:05:45 +0000
-Message-ID: <307770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] testers.hasPkgConfigModules: Report all errors rather than fail early
+Date: Mon, 29 Apr 2024 15:05:46 +0000
+Message-ID: <307770.patch.5fce6cb3342b@nixpkgs.nixlore.dev>
+In-Reply-To: <307770@nixpkgs.nixlore.dev>
+References: <307770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307770/commits/5fce6cb3342b834018d774355ac64464a0a821c8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `testers`: add `pkgConfigModulesVersions`, which tests that pkgconf modules' version metadata match the package's
-- `miniz`: use the new tester
-- `doc`: mention the new tester in `pkg-config` section
-
-**Not** done: making the new tester run as part of `testMetaPkgConfig`, as the new test fails on some drvs.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`.
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../testers/hasPkgConfigModules/tester.nix           | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307770
-base-commit: a92b3a32a85c195ef789d138bd1d971c28059f6f
+diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+index bbcc4f0c0f71..e2fc8c5bc2e0 100644
+--- a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
++++ b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
+@@ -31,6 +31,7 @@ runCommand testName {
+         package.meta;
+   } ''
+     touch "$out"
++    notFound=0
+     for moduleName in $moduleNames; do
+       echo "checking pkg-config module $moduleName in $buildInputs"
+       set +e
+@@ -41,10 +42,15 @@ runCommand testName {
+         echo "✅ pkg-config module $moduleName exists and has version $version"
+         printf '%s\t%s\n' "$moduleName" "$version" >> "$out"
+       else
+-        echo "These modules were available in the input propagation closure:"
+-        $PKG_CONFIG --list-all
+         echo "❌ pkg-config module $moduleName was not found"
+-        false
++        ((notFound+=1))
+       fi
+     done
++
++    if [[ $notFound -ne 0 ]]; then
++      echo "$notFound modules not found"
++      echo "These modules were available in the input propagation closure:"
++      $PKG_CONFIG --list-all
++      exit 1
++    fi
+   ''

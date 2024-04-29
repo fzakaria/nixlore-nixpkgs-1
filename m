@@ -1,23 +1,17 @@
-From: "OlivierLDff" <OlivierLDff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stduuid: fix cmake version
-Date: Mon, 29 Apr 2024 13:45:47 +0000
-Message-ID: <307320.rc1583122823@nixpkgs.nixlore.dev>
-In-Reply-To: <307320.rc1583028613@nixpkgs.nixlore.dev>
-References: <307320@nixpkgs.nixlore.dev> <307320.rc1583028613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gedit 47.0, libgedit-gtksourceview 299.2.1, libgedit-tepl 6.10.0
+Date: Mon, 29 Apr 2024 13:58:28 +0000
+Message-ID: <307483.c2082832397@nixpkgs.nixlore.dev>
+In-Reply-To: <307483@nixpkgs.nixlore.dev>
+References: <307483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307320#discussion_r1583122823
-X-GitHub-Login: OlivierLDff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307483#issuecomment-2082832397
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/stduuid/default.nix b/pkgs/development/libraries/stduuid/default.nix
-> @@ -1,4 +1,4 @@
-> -{ stdenv, cmake, fetchFromGitHub, lib }: let
-> +{ stdenv, cmake, fetchFromGitHub, fetchpatch, lib }: let
->    version = "1.2.3";
->  in stdenv.mkDerivation {
->    name = "stduuid-${version}";
+https://discourse.gnome.org/t/some-news-for-gedit/17894
 
-Done
+Note that gedit [does not](https://discourse.gnome.org/t/gedit-45-0-is-released/15925) follow GNOME release cycle. and this update [removes l10n support](https://gitlab.gnome.org/GNOME/gedit/-/blob/47.0/NEWS?ref_type=tags#L16).

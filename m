@@ -1,59 +1,49 @@
-From: "Ross Light" <ross@zombiezen.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove zombiezen from maintainers
-Date: Mon, 29 Apr 2024 01:02:05 +0000
-Message-ID: <307594.patch.26403a22a372@nixpkgs.nixlore.dev>
-In-Reply-To: <307594@nixpkgs.nixlore.dev>
-References: <307594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_flood-for-transmission:_2024-02-10T19-10-27_?= =?utf-8?q?=E2=86=92_2024-05-18T08-04-58?=
+Date: Mon, 29 Apr 2024 01:02:44 +0000
+Message-ID: <307595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307594/commits/26403a22a372cb118d4a2a2d5a5ec1db36de43bf
-X-GitHub-Login: zombiezen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307595
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                     | 6 ------
- pkgs/applications/version-management/gg/default.nix | 1 -
- pkgs/tools/networking/ghz/default.nix               | 1 -
- 3 files changed, 8 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 36716ae1f460..65c937138105 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22471,12 +22471,6 @@
-     githubId = 51886259;
-     name = "Zokre Zyl";
-   };
--  zombiezen = {
--    name = "Ross Light";
--    email = "ross@zombiezen.com";
--    github = "zombiezen";
--    githubId = 181535;
--  };
-   zookatron = {
-     email = "tim@zookatron.com";
-     github = "zookatron";
-diff --git a/pkgs/applications/version-management/gg/default.nix b/pkgs/applications/version-management/gg/default.nix
-index 279e6d0075e7..89fd45e45f0d 100644
---- a/pkgs/applications/version-management/gg/default.nix
-+++ b/pkgs/applications/version-management/gg/default.nix
-@@ -59,6 +59,5 @@ in buildGoModule {
-     homepage = "https://gg-scm.io/";
-     changelog = "https://github.com/gg-scm/gg/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ zombiezen ];
-   };
- }
-diff --git a/pkgs/tools/networking/ghz/default.nix b/pkgs/tools/networking/ghz/default.nix
-index 89253f3fe489..eb20a398e419 100644
---- a/pkgs/tools/networking/ghz/default.nix
-+++ b/pkgs/tools/networking/ghz/default.nix
-@@ -35,6 +35,5 @@ buildGoModule rec {
-     description = "Simple gRPC benchmarking and load testing tool";
-     homepage = "https://ghz.sh";
-     license = licenses.asl20;
--    maintainers = [ maintainers.zombiezen ];
-   };
- }
+Changelog: https://github.com/johman10/flood-for-transmission/compare/2024-02-10T19-10-27...2024-05-18T08-04-58
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307595
+base-commit: 4b7ee10423c29ec061a891dc3d90499ebe9d95d6

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
-Date: Sun, 28 Apr 2024 22:55:58 +0000
-Message-ID: <301354.c2081687389@nixpkgs.nixlore.dev>
-In-Reply-To: <301354@nixpkgs.nixlore.dev>
-References: <301354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
+Date: Mon, 29 Apr 2024 02:28:30 +0000
+Message-ID: <301287.rc1582490922@nixpkgs.nixlore.dev>
+In-Reply-To: <301287.patch.80aa9b2146c1@nixpkgs.nixlore.dev>
+References: <301287@nixpkgs.nixlore.dev> <301287.patch.80aa9b2146c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#issuecomment-2081687389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#discussion_r1582490922
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/si/simple64/package.nix b/pkgs/by-name/si/simple64/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    zlib
+> +    libpng
+> +    SDL2
+> +    SDL2_net
+> +    hidapi
+> +    qt6.qtbase
+> +    qt6.qtwebsockets
+> +  ];
 
-https://discourse.nixos.org/t/darwin-updates-news/42249/11
+`qt6.qtwayland` should be added here for Wayland support.

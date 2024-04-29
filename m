@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clamav: 1.3.0 -> 1.3.1
-Date: Mon, 29 Apr 2024 09:51:21 +0000
-Message-ID: <307713.patch.95524a593f28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clamav: fix build on x86_64-darwin
+Date: Mon, 29 Apr 2024 09:51:22 +0000
+Message-ID: <307713.patch.d96a7428c7a1@nixpkgs.nixlore.dev>
 In-Reply-To: <307713@nixpkgs.nixlore.dev>
 References: <307713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307713/commits/95524a593f28e32b5e427a5369d8139c0122c246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307713/commits/d96a7428c7a113de64231e859511f8a4034786f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/clamav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index 1076bc71a278..be40a271cc92 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06deff5221b9..2503aab40ba5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7025,7 +7025,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "clamav";
--  version = "1.3.0";
-+  version = "1.3.1";
+   ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
  
-   src = fetchurl {
-     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
--    hash = "sha256-CoamSWMg2RV2A3szEBEZr2/Y1bkQYM0xajqcIp6WBKo=";
-+    hash = "sha256-EqMDW/JvVfceMQalGl+o17dEVy35imOSCpz/h2p9zOQ=";
+-  clamav = darwin.apple_sdk_11_0.callPackage ../tools/security/clamav {
++  clamav = callPackage ../tools/security/clamav {
++    stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+     inherit (darwin.apple_sdk_11_0.frameworks) Foundation;
    };
  
-   patches = [

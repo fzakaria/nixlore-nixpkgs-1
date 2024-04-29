@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python311Packages.mdformat-mkdocs: 2.0.9 -> 2.0.10
-Date: Mon, 29 Apr 2024 10:16:11 +0000
-Message-ID: <307720.patch.a61c5efd851a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] winbox: Fix download url
+Date: Mon, 29 Apr 2024 10:16:12 +0000
+Message-ID: <307720.patch.d4666be0a4b8@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/a61c5efd851ae9ccc2eed329d1b47283043d0cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/d4666be0a4b8e202a90259909e779aa3ebce0a80
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mdformat-mkdocs/default.nix | 4 ++--
+ pkgs/tools/admin/winbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index f4f421399850..611c5b11dc0c 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
+index f4a39b2cbbc5..874e9b40d6b7 100644
+--- a/pkgs/tools/admin/winbox/default.nix
++++ b/pkgs/tools/admin/winbox/default.nix
+@@ -14,10 +14,10 @@ let
+   name = "${pname}-${version}";
  
- buildPythonPackage rec {
-   pname = "mdformat-mkdocs";
--  version = "2.0.9";
-+  version = "2.0.10";
-   pyproject = true;
+   executable = fetchurl (if (wine.meta.mainProgram == "wine64") then {
+-    url = "https://download.mikrotik.com/winbox/${version}/winbox64.exe";
++    url = "https://download.mikrotik.com/routeros/winbox/${version}/winbox64.exe";
+     sha256 = "1dxny1qmq4pmdn40j9zk461p3qwwjin5d18ajhczrnqrcr2v1xwi";
+   } else {
+-    url = "https://download.mikrotik.com/winbox/${version}/winbox.exe";
++    url = "https://download.mikrotik.com/routeros/winbox/${version}/winbox.exe";
+     sha256 = "11vmdkwi38y7wkdkgsqpfs4l2bdaj9yg6c8wlgfzp91227gjn5li";
+   });
  
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "KyleKing";
-     repo = "mdformat-mkdocs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-50LHGQSR6foL3SqOK/pGQqOcuUgOE9bI1rt/RoIrVsA=";
-+    hash = "sha256-N1VU9bOdVENIX6QsFa0jeVugmXjl3gNkVPS/m8gEB2Q=";
-   };
- 
-   nativeBuildInputs = [

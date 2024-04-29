@@ -1,88 +1,101 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] openimagedenoise: fix darwin build
-Date: Mon, 29 Apr 2024 20:34:52 +0000
-Message-ID: <307833.patch.2a6e74ce5c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] materialx: init at 1.38.10
+Date: Mon, 29 Apr 2024 20:34:53 +0000
+Message-ID: <307833.patch.3aaebbe74354@nixpkgs.nixlore.dev>
 In-Reply-To: <307833@nixpkgs.nixlore.dev>
 References: <307833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833/commits/2a6e74ce5c1dc5866be5957ce0bd099b3700ed2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833/commits/3aaebbe74354300c9079bcc0a5cad91798161ce1
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Alexis Hildebrandt <afh@surryhill.net>
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Co-authored-by: Alexis Hildebrandt <afh@surryhill.net>
 ---
- .../libraries/openimagedenoise/default.nix    | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/materialx/package.nix | 74 +++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/ma/materialx/package.nix
 
-diff --git a/pkgs/development/libraries/openimagedenoise/default.nix b/pkgs/development/libraries/openimagedenoise/default.nix
-index e2d9b66004ed..ad68505ad609 100644
---- a/pkgs/development/libraries/openimagedenoise/default.nix
-+++ b/pkgs/development/libraries/openimagedenoise/default.nix
-@@ -3,34 +3,54 @@
-   config,
-   cudaPackages,
-   cudaSupport ? config.cudaSupport,
+diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+new file mode 100644
+index 000000000000..551e21abfd61
+--- /dev/null
++++ b/pkgs/by-name/ma/materialx/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
 +  darwin,
-   fetchzip,
-   ispc,
-   lib,
-   python3,
-   stdenv,
-   tbb,
-+  xcodebuild,
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  stdenv' = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-+in
-+stdenv'.mkDerivation (finalAttrs: {
-   pname = "openimagedenoise";
-   version = "2.2.2";
- 
-   # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
-   src = fetchzip {
--    url = "https://github.com/OpenImageDenoise/oidn/releases/download/v${version}/oidn-${version}.src.tar.gz";
-+    url = "https://github.com/OpenImageDenoise/oidn/releases/download/v${finalAttrs.version}/oidn-${finalAttrs.version}.src.tar.gz";
-     sha256 = "sha256-ZIrs4oEb+PzdMh2x2BUFXKyu/HBlFb3CJX24ciEHy3Q=";
-   };
- 
-   patches = lib.optional cudaSupport ./cuda.patch;
- 
-+  postPatch =
-+    ''
-+      substituteInPlace devices/metal/CMakeLists.txt \
-+        --replace-fail "AppleClang" "Clang"
-+    '';
++  libX11,
++  libXt,
++  libGL,
++  openimageio,
++  imath,
++  python3Packages,
++  python3
++}:
 +
-   nativeBuildInputs = [
-     cmake
-     python3
-     ispc
--  ] ++ lib.optional cudaSupport cudaPackages.cuda_nvcc;
-+  ] ++ lib.optional cudaSupport cudaPackages.cuda_nvcc
-+    ++ lib.optionals stdenv.isDarwin [ xcodebuild ];
- 
-   buildInputs =
-     [ tbb ]
++python3Packages.buildPythonPackage rec {
++  pname = "materialx";
++  version = "1.38.10";
++
++  src = fetchFromGitHub {
++    owner = "AcademySoftwareFoundation";
++    repo = "MaterialX";
++    rev = "v${version}";
++    sha256 = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
++  };
++
++  format = "other";
++
++  nativeBuildInputs = [
++    cmake
++    python3Packages.setuptools
++  ];
++
++  buildInputs =
++    [
++      openimageio
++      imath
++    ]
 +    ++ lib.optionals stdenv.isDarwin (
-+      with darwin.apple_sdk_11_0.frameworks;
++      with darwin.apple_sdk.frameworks;
 +      [
-+        Accelerate
-+        MetalKit
-+        MetalPerformanceShadersGraph
++        OpenGL
++        Cocoa
 +      ]
 +    )
-     ++ lib.optionals cudaSupport [
-       cudaPackages.cuda_cudart
-       cudaPackages.cuda_cccl
-@@ -50,4 +70,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     changelog = "https://github.com/OpenImageDenoise/oidn/blob/v${version}/CHANGELOG.md";
-   };
--}
-+})
++    ++ lib.optionals (!stdenv.isDarwin) [
++      libX11
++      libXt
++      libGL
++    ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
++    (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
++  ];
++
++  pythonImportsCheck = [ "MaterialX" ];
++
++  postInstall = ''
++    # Make python lib properly accessible
++    target_dir=$out/${python3.sitePackages}
++    mkdir -p $(dirname $target_dir)
++    # required for cmake to find the bindings, when included in other projects
++    ln -s $out/python $target_dir
++  '';
++
++  meta = {
++    description = "Open standard for representing rich material and look-development content in computer graphics";
++    homepage = "https://materialx.org";
++    maintainers = [ lib.maintainers.gador ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.mpl20;
++  };
++}

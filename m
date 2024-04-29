@@ -1,16 +1,27 @@
-From: "hackademix" <hackademix@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser segfaults when saving an image on wayland
-Date: Mon, 29 Apr 2024 16:49:38 +0000
-Message-ID: <307095.c2083208021@nixpkgs.nixlore.dev>
-In-Reply-To: <307095@nixpkgs.nixlore.dev>
-References: <307095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: init at 0.2.1
+Date: Mon, 29 Apr 2024 16:57:35 +0000
+Message-ID: <307393.rc1583416777@nixpkgs.nixlore.dev>
+In-Reply-To: <307393.patch.64cc90ed2fa6@nixpkgs.nixlore.dev>
+References: <307393@nixpkgs.nixlore.dev> <307393.patch.64cc90ed2fa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307095#issuecomment-2083208021
-X-GitHub-Login: hackademix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307393#discussion_r1583416777
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might it be related to https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/41103#note_2828829 ?
-How does your `Browser/TorBrowser/Data/fontconfig/fonts.conf` look like?
+> diff --git a/pkgs/by-name/kd/kdotool/package.nix b/pkgs/by-name/kd/kdotool/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkg-config,
+> +  dbus
+> +}:
+> +
+> +let
+> +  pname = "kdotool";
+
+Can we move this into the package definition? I'm not sure if the Rust builders do `finalAttrs` but preferably that.

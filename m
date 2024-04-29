@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
-Date: Mon, 29 Apr 2024 11:55:21 +0000
-Message-ID: <307731.rc1582971824@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 11:55:50 +0000
+Message-ID: <307731.rc1582972371@nixpkgs.nixlore.dev>
 In-Reply-To: <307731.rc1582932698@nixpkgs.nixlore.dev>
 References: <307731@nixpkgs.nixlore.dev> <307731.rc1582932698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#discussion_r1582971824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#discussion_r1582972371
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          dbus-broker currently has some issues on NixOS, which is why it's
 > +          considered experimental and not the default for now.
 
-I can also entirely drop this line (it wasn't part of the revert per se). We can create a tracking issue to re-enable it past the next branchoff.
+Done.

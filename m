@@ -1,63 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.watchdog-gevent: refactor
-Date: Mon, 29 Apr 2024 09:51:25 +0000
-Message-ID: <307714.patch.41c605d3f27c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.watchdog-gevent: format with nixfmt
+Date: Mon, 29 Apr 2024 09:51:26 +0000
+Message-ID: <307714.patch.ef3f03f77a27@nixpkgs.nixlore.dev>
 In-Reply-To: <307714@nixpkgs.nixlore.dev>
 References: <307714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307714/commits/41c605d3f27c24cea7fd673220dca1b7c4e79195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307714/commits/ef3f03f77a2715e7db16d9a79093aeb07c7c91bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/watchdog-gevent/default.nix    | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../watchdog-gevent/default.nix               | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/watchdog-gevent/default.nix b/pkgs/development/python-modules/watchdog-gevent/default.nix
-index e1b812b9612f..c892c670431a 100644
+index c892c670431a..2db64a84999c 100644
 --- a/pkgs/development/python-modules/watchdog-gevent/default.nix
 +++ b/pkgs/development/python-modules/watchdog-gevent/default.nix
-@@ -3,30 +3,35 @@
- , fetchFromGitHub
- , gevent
- , pytestCheckHook
-+, setuptools
-+, pythonOlder
- , watchdog
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, gevent
+-, pytestCheckHook
+-, setuptools
+-, pythonOlder
+-, watchdog
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gevent,
++  pytestCheckHook,
++  setuptools,
++  pythonOlder,
++  watchdog,
  }:
  
  buildPythonPackage rec {
-   pname = "watchdog-gevent";
-   version = "0.1.1";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
+@@ -30,7 +31,10 @@ buildPythonPackage rec {
  
--  # Need to fetch from github because tests are not present in pypi
-   src = fetchFromGitHub {
-     owner = "Bogdanp";
-     repo = "watchdog_gevent";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-FESm3fNuLmOg2ilI/x8U9LuAimHLnahcTHYzW/nzOVY=";
-   };
+   build-system = [ setuptools ];
  
--  propagatedBuildInputs = [ watchdog gevent ];
--
-   postPatch = ''
-     sed -i setup.cfg \
-       -e 's:--cov watchdog_gevent::' \
-       -e 's:--cov-report html::'
-   '';
+-  dependencies = [ gevent watchdog ];
++  dependencies = [
++    gevent
++    watchdog
++  ];
  
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ gevent watchdog ];
-+
    nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "watchdog_gevent" ];

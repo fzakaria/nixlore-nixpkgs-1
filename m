@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocenaudio: 3.13.4 -> 3.13.5
-Date: Mon, 29 Apr 2024 06:59:57 +0000
-Message-ID: <297589.c2082010992@nixpkgs.nixlore.dev>
-In-Reply-To: <297589@nixpkgs.nixlore.dev>
-References: <297589@nixpkgs.nixlore.dev>
+Subject: Re: DynamicUser services can not access dbus since systemd 255
+Date: Mon, 29 Apr 2024 10:45:15 +0000
+Message-ID: <297756.c2082402329@nixpkgs.nixlore.dev>
+In-Reply-To: <297756@nixpkgs.nixlore.dev>
+References: <297756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297589#issuecomment-2082010992
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297756#issuecomment-2082402329
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Peeking at the dbus NixOS module, `dbus-broker` seems to set  `LD_LIBRARY_PATH = config.system.nssModules.path`, but is configured to never restart, so it also won't be able to make use of newly configured NSS modules.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-297589-to-release-23.11 origin/release-23.11
-cd .worktree/backport-297589-to-release-23.11
-git switch --create backport-297589-to-release-23.11
-git cherry-pick -x 9cf31fa3d38c35fadddb8a0808f43586be386b9e
-```
+It's also still trying to talk to nsncd, in addition of having a (possibly outdated) nssModules path set.
+
+I'm currently working on teaching nsncd socket activation, I think I want to move it to DefaultDependencies=no land and start it alongside dbus-broker, hopefully alleviating some of the issues.

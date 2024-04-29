@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] shotcut: 24.04.13 -> 24.04.28
-Date: Mon, 29 Apr 2024 10:16:27 +0000
-Message-ID: <307720.patch.502842af540b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] mpvScripts.buildLua: `extraScripts` support directories, preserve mode
+Date: Mon, 29 Apr 2024 10:16:28 +0000
+Message-ID: <307720.patch.c6c0062b2c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/502842af540b039ccff1a31a6f14586164d6f3ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/c6c0062b2c9c10a9df3657f0242c2ef7346b7183
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/shotcut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mpv/scripts/buildLua.nix     | 9 ++++++---
+ pkgs/applications/video/mpv/scripts/cutter.nix       | 1 -
+ pkgs/applications/video/mpv/scripts/sponsorblock.nix | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 25fe296df2da..87732ad75b8c 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -21,13 +21,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shotcut";
--  version = "24.04.13";
-+  version = "24.04.28";
+diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
+index e0afa7d932c6..84cf6ec52ef3 100644
+--- a/pkgs/applications/video/mpv/scripts/buildLua.nix
++++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
+@@ -2,7 +2,10 @@
+ , stdenvNoCC }:
  
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-xEdCsvclZXCJgoOnx5ZyOElCXjGpbrOtC7VOR5Hgvpg=";
-+    hash = "sha256-iMg2XrTrLFZXXvnJ7lMdkxf/LTaL9bh9Nc2jsPOS0eo=";
-   };
+ let
+-  escapedList = with lib; concatMapStringsSep " " (s: "'${escape [ "'" ] s}'");
++  # Escape strings for embedding in shell scripts
++  escaped = s: "'${lib.escape [ "'" ] s}'";
++  escapedList = lib.concatMapStringsSep " " escaped;
++
+   fileName = pathStr: lib.last (lib.splitString "/" pathStr);
+   scriptsDir = "$out/share/mpv/scripts";
  
-   nativeBuildInputs = [ pkg-config cmake wrapQtAppsHook ];
+@@ -56,8 +59,8 @@ lib.makeOverridable (args: stdenvNoCC.mkDerivation (extendedBy
+         mkdir -p "${scriptsDir}"
+         cp -a "${scriptPath}" "${scriptsDir}/${scriptName}"
+       else
+-        install -m644 -Dt "${scriptsDir}" \
+-          ${escapedList ([ scriptPath ] ++ extraScripts)}
++        install -m644 -Dt "${scriptsDir}" ${escaped scriptPath}
++        ${lib.optionalString (extraScripts != []) ''cp -at "${scriptsDir}/" ${escapedList extraScripts}''}
+       fi
+ 
+       runHook postInstall
+diff --git a/pkgs/applications/video/mpv/scripts/cutter.nix b/pkgs/applications/video/mpv/scripts/cutter.nix
+index 69eba782cc1d..36bc69bebaf8 100644
+--- a/pkgs/applications/video/mpv/scripts/cutter.nix
++++ b/pkgs/applications/video/mpv/scripts/cutter.nix
+@@ -29,7 +29,6 @@ buildLua {
+   extraScripts = [ "c_concat.sh" ];
+ 
+   postInstall = ''
+-    chmod 0755 $out/share/mpv/scripts/c_concat.sh
+     wrapProgram $out/share/mpv/scripts/c_concat.sh \
+       --run "mkdir -p ~/.config/mpv/cutter/"
+   '';
+diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock.nix b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
+index 077b8f0590b2..56ac2575ecde 100644
+--- a/pkgs/applications/video/mpv/scripts/sponsorblock.nix
++++ b/pkgs/applications/video/mpv/scripts/sponsorblock.nix
+@@ -32,7 +32,7 @@ buildLua {
+       --replace 'mp.find_config_file("scripts")' "\"$out/share/mpv/scripts\""
+   '';
+ 
+-  postInstall = "cp -a sponsorblock_shared $out/share/mpv/scripts/";
++  extraScripts = [ "sponsorblock_shared" ];
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];

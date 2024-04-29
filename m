@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] biscuit-cli: 0.4.1 -> 0.4.2
-Date: Mon, 29 Apr 2024 10:16:21 +0000
-Message-ID: <307720.patch.5a154f801557@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] updatecli: 0.75.0 -> 0.76.0
+Date: Mon, 29 Apr 2024 10:16:22 +0000
+Message-ID: <307720.patch.ab6e6054f4de@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/5a154f80155703b3bf67f8e63722d497876060a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/ab6e6054f4de075a40762c30389b05384e89683e
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/biscuit-cli/default.nix | 6 +++---
+ pkgs/by-name/up/updatecli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/biscuit-cli/default.nix b/pkgs/tools/security/biscuit-cli/default.nix
-index 74dac8b56586..c5ee1da6b52b 100644
---- a/pkgs/tools/security/biscuit-cli/default.nix
-+++ b/pkgs/tools/security/biscuit-cli/default.nix
+diff --git a/pkgs/by-name/up/updatecli/package.nix b/pkgs/by-name/up/updatecli/package.nix
+index 6f0022f127dc..5427471c8229 100644
+--- a/pkgs/by-name/up/updatecli/package.nix
++++ b/pkgs/by-name/up/updatecli/package.nix
 @@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "biscuit-cli";
--  version = "0.4.1";
-+  version = "0.4.2";
+ buildGoModule rec {
+   pname = "updatecli";
+-  version = "0.75.0";
++  version = "0.76.0";
  
    src = fetchFromGitHub {
-     owner = "biscuit-auth";
-     repo = "biscuit-cli";
-     rev = version;
--    sha256 = "sha256-Mvrv3BU0Pw85fs8IbjMKSQLIhtU6SKoLC0cuGdhfAYs=";
-+    sha256 = "sha256-Aj/s5RnkRFZMOJAHY9tdVtq24DgrgMjaYEq7oA9lXFc=";
+     owner = "updatecli";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-8jQCwnc/kj3m/02nrA/na422rrvxxF7D3LzUen3O6ms=";
++    hash = "sha256-UfiwagyE3w+kcPJnDDNTCGrxghnag/RPz6SSdAglyYA=";
    };
  
--  cargoHash = "sha256-tgmM0rswIFrpFyupaASTXYvIyhVu0fXJJN+hg0p+vrQ=";
-+  cargoHash = "sha256-TUu+2i+GJiS7PvzVDwWLa+w+RfbYX+k51WG2LbcqINk=";
+-  vendorHash = "sha256-7LC5gzK54u8zEtDOyeU1kgIycGLxOeMWYrrDTvC3gVQ=";
++  vendorHash = "sha256-STiVtzA78zeo5wywwzvA0dqmBW3REUvcpOXuWjpxReY=";
  
-   passthru = {
-     updateScript = nix-update-script { };
+   # tests require network access
+   doCheck = false;

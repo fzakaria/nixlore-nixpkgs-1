@@ -1,27 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bochs: refactor
-Date: Mon, 29 Apr 2024 20:05:41 +0000
-Message-ID: <307276.rc1583675956@nixpkgs.nixlore.dev>
-In-Reply-To: <307276.rc1582027009@nixpkgs.nixlore.dev>
-References: <307276@nixpkgs.nixlore.dev> <307276.rc1582027009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] sngrep: add patch for CVE-2024-3119 & CVE-2024-3120
+Date: Mon, 29 Apr 2024 20:07:09 +0000
+Message-ID: <307212.r2029494196@nixpkgs.nixlore.dev>
+In-Reply-To: <307212@nixpkgs.nixlore.dev>
+References: <307212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307276#discussion_r1583675956
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307212#pullrequestreview-2029494196
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bochs/package.nix b/pkgs/by-name/bo/bochs/package.nix
-> @@ -143,8 +143,10 @@ stdenv.mkDerivation (finalAttrs: {
->        Intel x86 CPU, common I/O devices, and a custom BIOS.
->      '';
->      license = lib.licenses.lgpl2Plus;
-> +    mainProgram = "bochs";
->      maintainers = with lib.maintainers; [ AndersonTorres ];
->      platforms = lib.platforms.unix;
-> +    broken = stdenv.isDarwin;
+Approved.
 
-Still broken on Darwin ARM
+Tested on aarch64 Linux, I have been able to process a PCAP file with some SIP flows.
 
-https://github.com/NixOS/nixpkgs/pull/307276/checks?check_run_id=24372808455
+Result of `nixpkgs-review pr 307212` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sngrep
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

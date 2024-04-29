@@ -1,60 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] kddockwidgets: 1.7.0 -> 2.0.0
-Date: Mon, 29 Apr 2024 10:15:47 +0000
-Message-ID: <307720.patch.69724e0d1889@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] cue: 0.8.1 -> 0.8.2
+Date: Mon, 29 Apr 2024 10:15:48 +0000
+Message-ID: <307720.patch.0f60ee27458e@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/69724e0d18895a54a84340ad5d49ec2fa7c3064d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/0f60ee27458eb03beb8794d5c832fa3d7d1ad514
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kddockwidgets/default.nix        | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/by-name/cu/cue/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-index 29b7bf992775..a1020fe98679 100644
---- a/pkgs/development/libraries/kddockwidgets/default.nix
-+++ b/pkgs/development/libraries/kddockwidgets/default.nix
-@@ -1,24 +1,32 @@
- { lib
--, mkDerivation
-+, stdenv
- , fetchFromGitHub
- , cmake
- , qtbase
-+, qtdeclarative
-+, qtquickcontrols2
- , qtx11extras
-+, spdlog
-+, fmt
-+, nlohmann_json
- }:
+diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
+index f8185f7c347f..0d5e0ced778e 100644
+--- a/pkgs/by-name/cu/cue/package.nix
++++ b/pkgs/by-name/cu/cue/package.nix
+@@ -9,13 +9,13 @@
  
--mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "KDDockWidgets";
--  version = "1.7.0";
-+  version = "2.0.0";
+ buildGoModule rec {
+   pname = "cue";
+-  version = "0.8.1";
++  version = "0.8.2";
  
    src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = pname;
+     owner = "cue-lang";
+     repo = "cue";
      rev = "v${version}";
--    sha256 = "sha256-k5Hn9kxq1+tH5kV/ZeD4xzQLDgcY4ACC+guP7YJD4C8=";
-+    sha256 = "sha256-V4BMD1kYyaMlqNBo8otpV5yBt/PICzhBTkEMX9N3lbk=";
+-    hash = "sha256-0HNE7NzTdq1bXj9tBZvBQ3m6Q5iuyAMKMOz0kyOJi7w=";
++    hash = "sha256-GU1PG5ciUqbRlAveq2ouqnBYIBEdMSSM0H/1eHL+zlo=";
    };
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ qtbase qtx11extras ];
-+  buildInputs = [ spdlog fmt nlohmann_json ];
-+  propagatedBuildInputs = [ qtbase qtdeclarative qtquickcontrols2 qtx11extras ];
-+
-+  dontWrapQtApps = true;
- 
-   meta = with lib; {
-     description = "KDAB's Dock Widget Framework for Qt";
+   vendorHash = "sha256-0OZtKIDdEnQLnSj109EpGvaZvMIy7gPAZ+weHzYKGSg=";

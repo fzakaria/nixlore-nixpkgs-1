@@ -1,22 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cython is missing executables
-Date: Mon, 29 Apr 2024 01:15:17 +0000
-Message-ID: <307596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove zombiezen from maintainers
+Date: Mon, 29 Apr 2024 01:17:05 +0000
+Message-ID: <307594.r2027450042@nixpkgs.nixlore.dev>
+In-Reply-To: <307594@nixpkgs.nixlore.dev>
+References: <307594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307596
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307594#pullrequestreview-2027450042
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example, these exist in the cython source tree but I cant find them anywhere on my machine or with nix-locate.
-- https://github.com/cython/cython/blob/8d5eb48473db9fda485c215683a6f22d1bb91c08/bin/pcython
-- https://github.com/cython/cython/blob/8d5eb48473db9fda485c215683a6f22d1bb91c08/bin/cythonrun
+Approved.
 
-xref https://github.com/cython/cython/issues/6170
-
-cython packaged at https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/python-modules/cython
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/307596
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

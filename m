@@ -1,19 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vaci" <vaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop(aarch64): 7.3.0 -> 7.5.1
-Date: Mon, 29 Apr 2024 20:16:04 +0000
-Message-ID: <306753.r2029516338@nixpkgs.nixlore.dev>
-In-Reply-To: <306753@nixpkgs.nixlore.dev>
-References: <306753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] quill-cpp: init at 3.8.0
+Date: Mon, 29 Apr 2024 20:51:27 +0000
+Message-ID: <306840.rc1583746305@nixpkgs.nixlore.dev>
+In-Reply-To: <306840.rc1583574558@nixpkgs.nixlore.dev>
+References: <306840@nixpkgs.nixlore.dev> <306840.rc1583574558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306753#pullrequestreview-2029516338
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306840#discussion_r1583746305
+X-GitHub-Login: vaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qu/quill-cpp/package.nix b/pkgs/by-name/qu/quill-cpp/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A high-performance, cross-platform logging library";
+> +    homepage = "https://github.com/odygrd/quill";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.vaci ];
+> +    sourceProvenance = [
 
-LGTM, see https://github.com/NixOS/nixpkgs/pull/301844#issuecomment-2039830937 for the failing test (known issue on 23.11).
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I see, thanks for the explanation!

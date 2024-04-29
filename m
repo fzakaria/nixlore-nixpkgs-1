@@ -1,55 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.watchdog-gevent: format with nixfmt
-Date: Mon, 29 Apr 2024 09:51:26 +0000
-Message-ID: <307714.patch.ef3f03f77a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.watchdog-gevent: add patch for test
+Date: Mon, 29 Apr 2024 09:51:27 +0000
+Message-ID: <307714.patch.12a842cafd77@nixpkgs.nixlore.dev>
 In-Reply-To: <307714@nixpkgs.nixlore.dev>
 References: <307714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307714/commits/ef3f03f77a2715e7db16d9a79093aeb07c7c91bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307714/commits/12a842cafd77064869e81f9a6ba6fbf6a559bbf1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../watchdog-gevent/default.nix               | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../python-modules/watchdog-gevent/default.nix         | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/python-modules/watchdog-gevent/default.nix b/pkgs/development/python-modules/watchdog-gevent/default.nix
-index c892c670431a..2db64a84999c 100644
+index 2db64a84999c..fb5951a38ce4 100644
 --- a/pkgs/development/python-modules/watchdog-gevent/default.nix
 +++ b/pkgs/development/python-modules/watchdog-gevent/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, gevent
--, pytestCheckHook
--, setuptools
--, pythonOlder
--, watchdog
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gevent,
-+  pytestCheckHook,
-+  setuptools,
-+  pythonOlder,
-+  watchdog,
- }:
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   gevent,
+   pytestCheckHook,
+   setuptools,
+@@ -23,6 +24,15 @@ buildPythonPackage rec {
+     hash = "sha256-FESm3fNuLmOg2ilI/x8U9LuAimHLnahcTHYzW/nzOVY=";
+   };
  
- buildPythonPackage rec {
-@@ -30,7 +31,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ gevent watchdog ];
-+  dependencies = [
-+    gevent
-+    watchdog
++  patches = [
++    # Add new event_filter argument to GeventEmitter
++    (fetchpatch {
++      name = "new-event_filter-argument.patch";
++      url = "https://github.com/Bogdanp/watchdog_gevent/commit/a98b6599aefb6f1ea6f9682485ed460c52f6e55f.patch";
++      hash = "sha256-lbUtl8IbnJjlsIpbC+wXLvYB+ZtUuHWqFtf31Bfqc2I=";
++    })
 +  ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
++
+   postPatch = ''
+     sed -i setup.cfg \
+       -e 's:--cov watchdog_gevent::' \

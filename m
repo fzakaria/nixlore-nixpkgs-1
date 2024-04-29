@@ -1,30 +1,56 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain-community: 0.0.33 -> 0.0.34, python312Packages.anthropic: 0.19.1 -> 0.25.6, python312Packages.langsmith: 0.1.48 -> 0.1.51, python312Packages.instructor: 0.6.8 -> 1.2.3
-Date: Mon, 29 Apr 2024 10:28:39 +0000
-Message-ID: <307684.rc1582837431@nixpkgs.nixlore.dev>
-In-Reply-To: <307684.patch.8d2927a9dcf0@nixpkgs.nixlore.dev>
-References: <307684@nixpkgs.nixlore.dev> <307684.patch.8d2927a9dcf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ironbar: 0.14.1 -> 0.15.0; added feature checks
+Date: Mon, 29 Apr 2024 10:31:50 +0000
+Message-ID: <307726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307684#discussion_r1582837431
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307726
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shell-gpt/package.nix b/pkgs/by-name/sh/shell-gpt/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    markdown-it-py
-> +    rich
-> +    distro
-> +    typer
-> +    requests
-> +    hatchling
-> +    openai
-> +    instructor
+## Description of changes
 
-Do we really need `markdown-it-py`, `requests` and `hatchling` at runtime?
-Also, we should add `click` to dependencies.
+closes https://github.com/NixOS/nixpkgs/issues/307687
 
-https://github.com/TheR1D/shell_gpt/blob/6f9d7f6fd3b99c60bcc7965222d837bb3d43c400/pyproject.toml#L31-L37
+https://github.com/JakeStanger/ironbar/releases/tag/v0.15.0
+
+overcame a few build issues using `nix develop .#ironbar` in a cloned version of ironbar, this resulted in me adding the following new inputs to fix the build issues:
+- `libpulseaudio`
+- `luajit`
+- `lua51Packages.lgi`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307726
+base-commit: 68496e4101f2e4c50bb451078bc03f6e18951d54

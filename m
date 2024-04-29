@@ -1,59 +1,44 @@
-From: "nat" <nat@nekopon.pl>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jazz2: drop graphicsLibrary, switch to SDL2 by default
-Date: Mon, 29 Apr 2024 19:57:22 +0000
-Message-ID: <307825.patch.e8255a4f68f7@nixpkgs.nixlore.dev>
-In-Reply-To: <307825@nixpkgs.nixlore.dev>
-References: <307825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-container: avoid top-level `with lib`
+Date: Mon, 29 Apr 2024 20:01:26 +0000
+Message-ID: <307826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307825/commits/e8255a4f68f7679de07b78390787a086ac31291f
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307826
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glfw seems broken and can't find wayland libs
----
- pkgs/by-name/ja/jazz2/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index 8db964b25144..0bd4238bf214 100644
---- a/pkgs/by-name/ja/jazz2/package.nix
-+++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -1,6 +1,5 @@
- { cmake
- , fetchFromGitHub
--, glfw
- , jazz2-content
- , lib
- , libopenmpt
-@@ -10,10 +9,8 @@
- , stdenv
- , testers
- , zlib
--, graphicsLibrary ? "GLFW"
- }:
- 
--assert lib.assertOneOf "graphicsLibrary" graphicsLibrary [ "SDL2" "GLFW" ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
-   version = "2.6.0";
-@@ -28,16 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [ ./nocontent.patch ];
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ libopenmpt libvorbis openal zlib ]
--  ++ lib.optionals (graphicsLibrary == "GLFW") [ glfw ]
--  ++ lib.optionals (graphicsLibrary == "SDL2") [ SDL2 ];
-+  buildInputs = [ libopenmpt libvorbis openal SDL2 zlib ];
- 
-   cmakeFlags = [
-     "-DLIBOPENMPT_INCLUDE_DIR=${lib.getDev libopenmpt}/include/libopenmpt"
-     "-DNCINE_DOWNLOAD_DEPENDENCIES=OFF"
-     "-DNCINE_OVERRIDE_CONTENT_PATH=${jazz2-content}"
--  ] ++ lib.optionals (graphicsLibrary == "GLFW") [
--    "-DGLFW_INCLUDE_DIR=${glfw}/include/GLFW"
-   ];
- 
-   passthru.tests.version = testers.testVersion {
+As part of its operations, `pkgs/tools/virtualization/nixos-container/nixos-container.pl` creates a `.nix` file which contains a top-level `with lib;`; this PR replaces that with the use of `lib.mkDefault`.
+
+- #208242 
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307826
+base-commit: 493add30aa9cb2e199050fa37f286fff175d0881

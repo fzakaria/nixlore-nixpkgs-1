@@ -1,17 +1,33 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "alex-tee" <alex-tee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_galaxy-buds-client_4.5.4_=E2=86=92_5.1.0?=
-Date: Mon, 29 Apr 2024 10:56:42 +0000
-Message-ID: <306670.c2082421368@nixpkgs.nixlore.dev>
-In-Reply-To: <306670@nixpkgs.nixlore.dev>
-References: <306670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-rc.1
+Date: Mon, 29 Apr 2024 10:59:06 +0000
+Message-ID: <306959.rc1582867552@nixpkgs.nixlore.dev>
+In-Reply-To: <306959.rc1582855439@nixpkgs.nixlore.dev>
+References: <306959@nixpkgs.nixlore.dev> <306959.rc1582855439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306670#issuecomment-2082421368
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306959#discussion_r1582867552
+X-GitHub-Login: alex-tee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think the second `substituteInPlace` is a valid change considering how it creates another issue that we were not expecting.
+> diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+> @@ -197,7 +174,6 @@ stdenv.mkDerivation rec {
+>      "-Dmanpage=true"
+>      "-Drtaudio=enabled"
+>      "-Drtmidi=enabled"
+> -    "-Dsdl=enabled"
+>      # "-Duser_manual=true" # needs sphinx-intl
 
-Also, somehow the [flatpak package](https://github.com/flathub/me.timschneeberger.GalaxyBudsClient) is being built with only with the `AvaloniaVersion` patch.
+I don't know what the nix packager way to do is, but, for reference, the python requirements to build the user manual are in `requirements.txt`. This is how you can build the user manual in HTML format in English:
+```
+python3 -m venv venv
+source ./venv/bin/activate
+# Note: sphinx and friends need to be in the PATH before configuring meson so that user manual-related ninja targets are created
+python3 -m pip install -r requirements.txt
+# setup meson (meson setup builddir ...)
+ninja -C builddir html-manual-en
+```
+
+Then the built manual will be available in the builddir under doc/user.

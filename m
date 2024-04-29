@@ -1,27 +1,19 @@
-From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] tex-fmt: init at 0.1.0
-Date: Mon, 29 Apr 2024 03:31:38 +0000
-Message-ID: <307295.rc1582508804@nixpkgs.nixlore.dev>
-In-Reply-To: <307295.rc1582502950@nixpkgs.nixlore.dev>
-References: <307295@nixpkgs.nixlore.dev> <307295.rc1582502950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ax25ms: init at unstable-2024-04-28
+Date: Mon, 29 Apr 2024 03:35:54 +0000
+Message-ID: <307520.c2081836816@nixpkgs.nixlore.dev>
+In-Reply-To: <307520@nixpkgs.nixlore.dev>
+References: <307520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295#discussion_r1582508804
-X-GitHub-Login: WGUNDERWOOD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520#issuecomment-2081836816
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tex-fmt/package.nix b/pkgs/by-name/te/tex-fmt/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A LaTeX formatter written in Rust";
-> +    homepage = "https://github.com/WGUNDERWOOD/tex-fmt";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "tex-fmt";
-> +    maintainers = with lib.maintainers; [ wgunderwood ];
-> +    platforms = lib.platforms.linux;
+Result of `nixpkgs-review pr 307520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, I have fixed this.
+  1 package built:
+
+- ax25ms

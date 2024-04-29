@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdnf: init at 3.5.6
-Date: Mon, 29 Apr 2024 09:21:54 +0000
-Message-ID: <307698.r2027944782@nixpkgs.nixlore.dev>
-In-Reply-To: <307698@nixpkgs.nixlore.dev>
-References: <307698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: fix for binary dropping version suffix
+Date: Mon, 29 Apr 2024 09:22:09 +0000
+Message-ID: <307681.merged.1714382529@nixpkgs.nixlore.dev>
+In-Reply-To: <307681@nixpkgs.nixlore.dev>
+References: <307681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307698#pullrequestreview-2027944782
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307681
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 9e93dea6ec0d42455f427ca5dfd9dde68d5a2c6f.

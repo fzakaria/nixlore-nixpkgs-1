@@ -1,19 +1,19 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] junest: init at 7.4.8
-Date: Mon, 29 Apr 2024 23:02:53 +0000
-Message-ID: <306644.rc1583883298@nixpkgs.nixlore.dev>
-In-Reply-To: <306644.rc1582421264@nixpkgs.nixlore.dev>
-References: <306644@nixpkgs.nixlore.dev> <306644.rc1582421264@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 23:37:31 +0000
+Message-ID: <306644.rc1583917604@nixpkgs.nixlore.dev>
+In-Reply-To: <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
+References: <306644@nixpkgs.nixlore.dev> <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1583883298
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1583917604
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
-> @@ -0,0 +1,35 @@
+> @@ -0,0 +1,36 @@
 > [...]
 > +  ];
 > +
@@ -22,6 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/lib
 > +    cp -r $src/bin/ $out/
 > +    cp -r $src/lib/ $out/
-> +    wrapProgram $out/bin/junest --prefix PATH ${wget}/bin
+> +    substituteInPlace $out/lib/core/common.sh --replace "wget" "${wget}/bin/wget"
 
-Should work now!
+```suggestion
+    substituteInPlace $out/lib/core/common.sh --replace-fail "wget" "${wget}/bin/wget"
+```
+
+replace is deprecated

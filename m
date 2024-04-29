@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "cfergeau" <cfergeau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_why3:_1.7.1_=E2=86=92_1.7.2?=
-Date: Mon, 29 Apr 2024 08:10:03 +0000
-Message-ID: <306092.c2082117724@nixpkgs.nixlore.dev>
-In-Reply-To: <306092@nixpkgs.nixlore.dev>
-References: <306092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfkit: init at 0.5.0
+Date: Mon, 29 Apr 2024 08:15:28 +0000
+Message-ID: <306438.c2082126898@nixpkgs.nixlore.dev>
+In-Reply-To: <306438@nixpkgs.nixlore.dev>
+References: <306438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306092#issuecomment-2082117724
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306438#issuecomment-2082126898
+X-GitHub-Login: cfergeau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #307682
+I don't know, the nix package builds vfkit "manually", and this is a build issue, I'm not familiar with nix so I can't really debug this.

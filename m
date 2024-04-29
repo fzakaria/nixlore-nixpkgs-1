@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] movim: include authentication patch & remove parallel dependency
-Date: Mon, 29 Apr 2024 07:34:08 +0000
-Message-ID: <307130.merged.1714376048@nixpkgs.nixlore.dev>
-In-Reply-To: <307130@nixpkgs.nixlore.dev>
-References: <307130@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_alacritty:_0.12.3_?= =?utf-8?q?=E2=86=92_0.13.2?=
+Date: Mon, 29 Apr 2024 07:35:30 +0000
+Message-ID: <307554.c2082063749@nixpkgs.nixlore.dev>
+In-Reply-To: <307554@nixpkgs.nixlore.dev>
+References: <307554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307130
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307554#issuecomment-2082063749
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 368b2d71b474364c86a67f09b5aeb8e56ebbbeb3.
+Didn't notice any breakage from the built binary. Although the requester did not specify any reason for Backport, this is likely to "get the latest bugfixes and features".

@@ -1,39 +1,40 @@
-From: "nicoo" <nicoo@mur.at>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_049/100]_alacritty-theme:_unstable-2024-03-06_=E2=86=92_?= =?utf-8?q?0-unstable-2024-04-24?=
-Date: Mon, 29 Apr 2024 10:16:19 +0000
-Message-ID: <307720.patch.ee9cbd24678b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python311Packages.anova-wifi: 0.11.7 -> 0.12.0
+Date: Mon, 29 Apr 2024 10:16:20 +0000
+Message-ID: <307720.patch.9f94bd17a49f@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/ee9cbd24678b1dc323d083a9a9002c7c340c6262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/9f94bd17a49f251e211cc800f6f1e89a2959e944
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/alacritty-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/anova-wifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
-index cbc6a4ac7977..4c57f4e90190 100644
---- a/pkgs/data/themes/alacritty-theme/default.nix
-+++ b/pkgs/data/themes/alacritty-theme/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/anova-wifi/default.nix b/pkgs/development/python-modules/anova-wifi/default.nix
+index a7cd85ca8b9e..ea3fb5d94e16 100644
+--- a/pkgs/development/python-modules/anova-wifi/default.nix
++++ b/pkgs/development/python-modules/anova-wifi/default.nix
+@@ -11,7 +11,7 @@
  
- stdenvNoCC.mkDerivation (self: {
-   name = "alacritty-theme";
--  version = "unstable-2024-03-06";
-+  version = "0-unstable-2024-04-24";
+ buildPythonPackage rec {
+   pname = "anova-wifi";
+-  version = "0.11.7";
++  version = "0.12.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "cb786242b6f5e00a57e2f541e7bf1115f3950650";
--    hash = "sha256-fZJ0F4zJy6HOwWtZGm5yN4WfeFNJnW/UJhoQSZ0Bpxk=";
-+    rev = "e866efd4ac4e1b4b05892bf9f9bae0540754bca3";
-+    hash = "sha256-Uv/Nv2aipnMBM7F4IoUiLF4U/27SF9H/EEfnwGfjiIs=";
+   disabled = pythonOlder "3.10";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Lash-L";
+     repo = "anova_wifi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-G87lNPyFnMO0YWKtLv/RgSZ0j0exFro24erwYv87V90=";
++    hash = "sha256-0RRnQBLglPnPin9/gqWDKIsfi5V7ydrdDKwm93WEnvk=";
    };
  
-   dontConfigure = true;
+   postPatch = ''

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-monitor-attached: 0.1.5 -> 0.1.6
-Date: Mon, 29 Apr 2024 15:15:49 +0000
-Message-ID: <307755.merged.1714403749@nixpkgs.nixlore.dev>
-In-Reply-To: <307755@nixpkgs.nixlore.dev>
-References: <307755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 5.12.197 -> 5.12.198
+Date: Mon, 29 Apr 2024 15:16:36 +0000
+Message-ID: <307753.r2028807814@nixpkgs.nixlore.dev>
+In-Reply-To: <307753@nixpkgs.nixlore.dev>
+References: <307753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307753#pullrequestreview-2028807814
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bfd56f0cfc204d725168bfa537406690a841d33.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

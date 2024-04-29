@@ -1,17 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.dulwich: 0.21.7 -> 0.22.1
-Date: Mon, 29 Apr 2024 09:31:26 +0000
-Message-ID: <306291.c2082272202@nixpkgs.nixlore.dev>
-In-Reply-To: <306291@nixpkgs.nixlore.dev>
-References: <306291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: avoid expensive mypy builds on configuration changes
+Date: Mon, 29 Apr 2024 10:44:32 +0000
+Message-ID: <306339.r2028099210@nixpkgs.nixlore.dev>
+In-Reply-To: <306339@nixpkgs.nixlore.dev>
+References: <306339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291#issuecomment-2082272202
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306339#pullrequestreview-2028099210
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, that I merged this and that it caused issues for people for a short period on `master`.
+Approved.
 
-Should I get a slap on the wrist? I guess so and a reminder to wear my glasses all the time.
+LGTM thanks
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

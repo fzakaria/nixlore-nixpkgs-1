@@ -1,27 +1,25 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Mon, 29 Apr 2024 23:46:53 +0000
-Message-ID: <307833.rc1583939516@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.go installation replaced with nixpkgs.texlivePackages.go
+Date: Mon, 29 Apr 2024 23:47:36 +0000
+Message-ID: <307739.c2083881571@nixpkgs.nixlore.dev>
+In-Reply-To: <307739@nixpkgs.nixlore.dev>
+References: <307739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1583939516
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307739#issuecomment-2083881571
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  cmake,
-> +  darwin,
-> +  libX11,
-> +  libXt,
-> +  libGL,
-> +  openimageio,
-> +  imath,
-> +  python3,
+`nix-env` does not use attribute names by default. You'd need to use `-A` to do so.
+This command would work instead:
+```
+nix-env -f '<nixpkgs>' --install -A go
+```
+Though, this sort of confusion is exactly why it's bad practice to use `nix-env`.
+Upgrades are also simply **broken** with `nix-env`.
+See [this writeup](https://web.archive.org/web/20240310235021/https://stop-using-nix-env.privatevoid.net/).
 
-Use `python3Packages` instead, see https://github.com/NixOS/nixpkgs/issues/211340
+It's also bad practice to install development tooling in a profile;
+I _**strongly**_ suggest using dev shells instead, either via [`nix-shell -p`](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments#ad-hoc-envs) or by creating a [`mkShell` expression](https://nix.dev/tutorials/first-steps/declarative-shell.html).

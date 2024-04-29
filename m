@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vms-empire: 1.16 -> 1.17
-Date: Mon, 29 Apr 2024 07:53:40 +0000
-Message-ID: <307679.patch.7a6f9e4101d6@nixpkgs.nixlore.dev>
-In-Reply-To: <307679@nixpkgs.nixlore.dev>
-References: <307679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo: 1.18.3 -> 1.18.4
+Date: Mon, 29 Apr 2024 07:56:25 +0000
+Message-ID: <307660.merged.1714377385@nixpkgs.nixlore.dev>
+In-Reply-To: <307660@nixpkgs.nixlore.dev>
+References: <307660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307679/commits/7a6f9e4101d6b88921cc2d177dd202e5aa01d5c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307660
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/vms-empire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/vms-empire/default.nix b/pkgs/games/vms-empire/default.nix
-index 9da37789f7cd..38433bdd15f2 100644
---- a/pkgs/games/vms-empire/default.nix
-+++ b/pkgs/games/vms-empire/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vms-empire";
--  version = "1.16";
-+  version = "1.17";
- 
-   src = fetchurl{
-     url = "http://www.catb.org/~esr/${pname}/${pname}-${version}.tar.gz";
--    hash = "sha256-XETIbt/qVU+TpamPc2WQynqqUuZqkTUnItBprjg+gPk=";
-+    hash = "sha256-AmHs6ojVcfglvvFvC9JzNWVS2t4Coqg8WwyNCM+sEno=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Merged into master as 2ca68ad345c425af4ad221f92d91c9e5704d1242.

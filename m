@@ -1,29 +1,25 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: 1.5.0 -> 1.6.0
-Date: Mon, 29 Apr 2024 04:58:48 +0000
-Message-ID: <306546.rc1582539275@nixpkgs.nixlore.dev>
-In-Reply-To: <306546.rc1578418144@nixpkgs.nixlore.dev>
-References: <306546@nixpkgs.nixlore.dev> <306546.rc1578418144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: Add extension azure-devops
+Date: Mon, 29 Apr 2024 06:10:46 +0000
+Message-ID: <306408.c2081954628@nixpkgs.nixlore.dev>
+In-Reply-To: <306408@nixpkgs.nixlore.dev>
+References: <306408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1582539275
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306408#issuecomment-2081954628
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
-> @@ -8,16 +8,16 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-ci/0Ksmi0uNHIvpZlihWvGeNabzmk+k3fUeuMDVpFeE=";
-> +    sha256 = "sha256-UZ6WoUZcnqN9k277ikix91UTnqQsUgZW69vbSNNbyHU=";
->    };
->  
-> -  cargoHash = "sha256-IzgVF6SHJjOB48VehQ5taD5iWQXFKLcVBWTEl3ArkGQ=";
-> +  cargoHash = "sha256-DLOQnQJtrR7A/elOTVXEnIdLM/FuWYWAPqpbSAXHDMo=";
+> Ah thank you for pointing that out. I assumed because its dependency was already [specified in the "parent derivation"](https://github.com/NixOS/nixpkgs/blob/f104d62b274da7e5f9296b439fa50a012ecfc3f2/pkgs/tools/admin/azure-cli/default.nix#L188) (without which azure-devops is not usable), it would not count as "actual" external dependency and thus not have to be specified again.
 
-@bmanuel Any updates?
+Well, technically you are right, I guess it would just work with the parent having the dependency. The problem is rather about the semi-automated way of updating that file, which consists of deleting all extensions from the set and inserting the new output from the query-extensions-index.sh mentioned in the header. `azure-devops` isn't contained in that output so it would get lost during extension update.
 
-This hash is correct for linux systems but wrong for darwin systems.  Any ideas from @NixOS/darwin-maintainers ?
+> But I assume removing `distro` form `azurecli` dependencies would unexpectedly break `azure-devops` then, correct?
+
+Yes, that another good reason to add it there.
+
+> Only started getting into `nix` last month, so I'm still a bit fuzzy about best practices…
+
+Happy to have you on board. :)

@@ -1,12 +1,12 @@
 From: "jdev082" <jdev082@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] junest: init at 7.4.8
-Date: Mon, 29 Apr 2024 22:42:42 +0000
-Message-ID: <306644.rc1583861896@nixpkgs.nixlore.dev>
+Date: Mon, 29 Apr 2024 23:02:53 +0000
+Message-ID: <306644.rc1583883298@nixpkgs.nixlore.dev>
 In-Reply-To: <306644.rc1582421264@nixpkgs.nixlore.dev>
 References: <306644@nixpkgs.nixlore.dev> <306644.rc1582421264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1583861896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1583883298
 X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -r $src/lib/ $out/
 > +    wrapProgram $out/bin/junest --prefix PATH ${wget}/bin
 
-After further investigation it is not in fact working. However, I have found a fix.
+Should work now!

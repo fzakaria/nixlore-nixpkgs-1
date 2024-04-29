@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitprompt-rs: adopt orphan package
-Date: Mon, 29 Apr 2024 20:18:44 +0000
-Message-ID: <307494.c2083589794@nixpkgs.nixlore.dev>
-In-Reply-To: <307494@nixpkgs.nixlore.dev>
-References: <307494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.5.1 -> 7.6.0
+Date: Mon, 29 Apr 2024 20:18:56 +0000
+Message-ID: <307327.r2029526918@nixpkgs.nixlore.dev>
+In-Reply-To: <307327@nixpkgs.nixlore.dev>
+References: <307327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307494#issuecomment-2083589794
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307327#pullrequestreview-2029526918
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @isabelroses has taken your chance. Would you close it or still add your name after?
+Approved.
 
-I'm happy for @cafkafk to be a maintainer with me :)
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

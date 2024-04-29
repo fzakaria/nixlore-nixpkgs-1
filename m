@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
-Date: Mon, 29 Apr 2024 08:39:16 +0000
-Message-ID: <306216.c2082166561@nixpkgs.nixlore.dev>
-In-Reply-To: <306216@nixpkgs.nixlore.dev>
-References: <306216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.dulwich: 0.21.7 -> 0.22.1
+Date: Mon, 29 Apr 2024 09:31:26 +0000
+Message-ID: <306291.c2082272202@nixpkgs.nixlore.dev>
+In-Reply-To: <306291@nixpkgs.nixlore.dev>
+References: <306291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#issuecomment-2082166561
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291#issuecomment-2082272202
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm sorry, that I merged this and that it caused issues for people for a short period on `master`.
 
-https://discourse.nixos.org/t/prs-ready-for-review-december/1711/21
+Should I get a slap on the wrist? I guess so and a reminder to wear my glasses all the time.

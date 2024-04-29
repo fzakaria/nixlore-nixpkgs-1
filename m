@@ -1,29 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: init at 1.0.1
-Date: Mon, 29 Apr 2024 23:32:26 +0000
-Message-ID: <307857.rc1583907284@nixpkgs.nixlore.dev>
-In-Reply-To: <307857.patch.defd2784227f@nixpkgs.nixlore.dev>
-References: <307857@nixpkgs.nixlore.dev> <307857.patch.defd2784227f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Blender darwin
+Date: Mon, 29 Apr 2024 23:32:52 +0000
+Message-ID: <307833.rc1583908054@nixpkgs.nixlore.dev>
+In-Reply-To: <307833.patch.8991c1cfbb48@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev> <307833.patch.8991c1cfbb48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307857#discussion_r1583907284
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1583908054
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/hieroglyphic/package.nix b/pkgs/by-name/hi/hieroglyphic/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/ss/sse2neon/package.nix b/pkgs/by-name/ss/sse2neon/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  meta = {
-> +    changelog = "https://github.com/FineFindus/Hieroglyphic/releases/tag/${finalAttrs.src.rev}";
-> +    description = "A tool based on detexify for finding LaTeX symbols from drawings";
-> +    homepage = "https://apps.gnome.org/en/Hieroglyphic/";
-> +    license = lib.licenses.gpl3Only;
-> +    mainProgram = "hieroglyphic";
-> +    maintainers = with lib.maintainers; [ tomasajt ];
-> +    platfomrs = lib.platfomrs.linux ++ lib.platfomrs.darwin;
+> +  };
+> +
+> +  postPatch = ''
+> +    # remove warning about gcc < 10
+> +    substituteInPlace sse2neon.h --replace-fail "#warning \"GCC versions" "// "
+> +  '';
+> +
+> +  outputs = [ "out" ];
 
-```suggestion
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-```
+Why?

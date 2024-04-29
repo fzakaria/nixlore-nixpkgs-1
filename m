@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cbor-tool: Unbroken
-Date: Mon, 29 Apr 2024 21:21:12 +0000
-Message-ID: <307818.merged.1714425672@nixpkgs.nixlore.dev>
-In-Reply-To: <307818@nixpkgs.nixlore.dev>
-References: <307818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
+Date: Mon, 29 Apr 2024 21:27:20 +0000
+Message-ID: <307838.c2083706645@nixpkgs.nixlore.dev>
+In-Reply-To: <307838@nixpkgs.nixlore.dev>
+References: <307838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307818
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#issuecomment-2083706645
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as ce0b19596b3c24c329d4311b103eaec9d9ee08cc.
+In my mind only the `doPhase` should be supported, in order to avoid (more) confusion.
+
+But, in the name of backwards compatibility, your idea of "negating alias" is good.

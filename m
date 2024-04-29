@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mdformat-mkdocs: 2.0.9 -> 2.0.10
-Date: Mon, 29 Apr 2024 14:25:47 +0000
-Message-ID: <307516.merged.1714400747@nixpkgs.nixlore.dev>
-In-Reply-To: <307516@nixpkgs.nixlore.dev>
-References: <307516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.quantiphy: 2.19 -> 2.20
+Date: Mon, 29 Apr 2024 14:27:31 +0000
+Message-ID: <307506.r2028681647@nixpkgs.nixlore.dev>
+In-Reply-To: <307506@nixpkgs.nixlore.dev>
+References: <307506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307506#pullrequestreview-2028681647
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb96a0f92d7aa3875414ad0032fdec02c4cf404.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

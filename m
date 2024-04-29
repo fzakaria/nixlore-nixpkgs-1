@@ -1,48 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usb-modeswitch: fix cross compilation by using the correct pkg-config
-Date: Mon, 29 Apr 2024 20:06:11 +0000
-Message-ID: <307827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usb-modeswitch: fix cross compilation by using the correct pkg-config
+Date: Mon, 29 Apr 2024 20:06:12 +0000
+Message-ID: <307827.patch.799be27c1434@nixpkgs.nixlore.dev>
+In-Reply-To: <307827@nixpkgs.nixlore.dev>
+References: <307827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307827/commits/799be27c1434d75696983f0d79d4ec1ec1450a4a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/283075
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/usb-modeswitch/default.nix          |  5 ++++-
+ .../tools/misc/usb-modeswitch/pkg-config.patch     | 14 ++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/misc/usb-modeswitch/pkg-config.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307827
-base-commit: 493add30aa9cb2e199050fa37f286fff175d0881
+diff --git a/pkgs/development/tools/misc/usb-modeswitch/default.nix b/pkgs/development/tools/misc/usb-modeswitch/default.nix
+index 4f9dbe92d2b7..8451bead269e 100644
+--- a/pkgs/development/tools/misc/usb-modeswitch/default.nix
++++ b/pkgs/development/tools/misc/usb-modeswitch/default.nix
+@@ -10,7 +10,10 @@ stdenv.mkDerivation rec {
+     sha256 = "18wbbxc5cfsmikba0msdvd5qlaga27b32nhrzicyd9mdddp265f2";
+   };
+ 
+-  patches = [ ./configurable-usb-modeswitch.patch ];
++  patches = [
++    ./configurable-usb-modeswitch.patch
++    ./pkg-config.patch
++  ];
+ 
+   # Remove attempts to write to /etc and /var/lib.
+   postPatch = ''
+diff --git a/pkgs/development/tools/misc/usb-modeswitch/pkg-config.patch b/pkgs/development/tools/misc/usb-modeswitch/pkg-config.patch
+new file mode 100644
+index 000000000000..052ab7543eb9
+--- /dev/null
++++ b/pkgs/development/tools/misc/usb-modeswitch/pkg-config.patch
+@@ -0,0 +1,14 @@
++diff --git a/Makefile b/Makefile
++index 9aa7356..c5f2a87 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -2,7 +2,8 @@ PROG        = usb_modeswitch
++ VERS        = 2.6.0
++ CC          ?= gcc
++ CFLAGS      += -Wall -Wno-deprecated-declarations
++-LIBS        = `pkg-config --libs --cflags libusb-1.0`
+++PKG_CONFIG  ?= pkg-config
+++LIBS        = `$(PKG_CONFIG) --libs --cflags libusb-1.0`
++ RM          = /bin/rm -f
++ OBJS        = usb_modeswitch.c
++ PREFIX      = $(DESTDIR)/usr

@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/redis: enable vmOverCommit by defaul; don't disable transparent hugepages
-Date: Mon, 29 Apr 2024 11:27:12 +0000
-Message-ID: <301064.merged.1714390032@nixpkgs.nixlore.dev>
-In-Reply-To: <301064@nixpkgs.nixlore.dev>
-References: <301064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
+Date: Mon, 29 Apr 2024 16:05:57 +0000
+Message-ID: <301273.rc1583345550@nixpkgs.nixlore.dev>
+In-Reply-To: <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
+References: <301273@nixpkgs.nixlore.dev> <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301064
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#discussion_r1583345550
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d77b0cf4f106be4da129c4494d8fe10a66d8217a.
+> diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    qrcode
+> +    pillow
+> +  ];
+> +
+> +  # Can't use pythonImportsCheck since it calls some netbox specific modules
+
+This can be fixed by using something like this.
+
+https://github.com/NixOS/nixpkgs/pull/307786/files#diff-072632e3ed06eb61f815f4a38e9b79d1b9ed364add98c18ac0ccb704f1a104ceR23-R29

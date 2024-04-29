@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] aliyun-cli: 3.0.202 -> 3.0.203
-Date: Mon, 29 Apr 2024 10:16:13 +0000
-Message-ID: <307720.patch.73845d1e2352@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/redis: enable vmOverCommit by default as recommended by redis itself
+Date: Mon, 29 Apr 2024 10:16:14 +0000
+Message-ID: <307720.patch.5071c02bb071@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/73845d1e23527926d9e01e3ecd2bf24e9e50fc4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/5071c02bb071ca7fdd9080248902f43f1817a546
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition.
+> Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328.
+> To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
 ---
- pkgs/tools/admin/aliyun-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/databases/redis.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/aliyun-cli/default.nix b/pkgs/tools/admin/aliyun-cli/default.nix
-index 217724e89dfa..dd8c10bb51cb 100644
---- a/pkgs/tools/admin/aliyun-cli/default.nix
-+++ b/pkgs/tools/admin/aliyun-cli/default.nix
-@@ -2,17 +2,17 @@
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 1da2fa9f1160..76a1c9b7fb66 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -57,9 +57,9 @@ in {
+       package = mkPackageOption pkgs "redis" { };
  
- buildGoModule rec {
-   pname = "aliyun-cli";
--  version = "3.0.202";
-+  version = "3.0.203";
+       vmOverCommit = mkEnableOption ''
+-        setting of vm.overcommit_memory to 1
++        set `vm.overcommit_memory` sysctl to 1
+         (Suggested for Background Saving: <https://redis.io/docs/get-started/faq/>)
+-      '';
++      '' // { default = true; };
  
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "aliyun";
-     repo = pname;
-     fetchSubmodules = true;
--    sha256 = "sha256-tZBAu8LiqsWZE12UQcUdAr+6HkOOb7Au6Mg5lo0DXTQ=";
-+    sha256 = "sha256-S+go4uMUjzZNvzI5e/h7b2YFNdkzmZbVf7pIXOJeUX0=";
-   };
- 
--  vendorHash = "sha256-t9ukiREUEmW6KK7m5Uv5Ce6n/1GsBLom9H35eEyOBys=";
-+  vendorHash = "sha256-AvlDqaJ5w9oDV1slwArr12KA1d3FKVU9H5WK4s3ePtU=";
- 
-   subPackages = [ "main" ];
- 
+       servers = mkOption {
+         type = with types; attrsOf (submodule ({ config, name, ... }: {

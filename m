@@ -1,21 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `wineWowPackages`: No printers found
-Date: Mon, 29 Apr 2024 15:28:35 +0000
-Message-ID: <307042.c2083041021@nixpkgs.nixlore.dev>
-In-Reply-To: <307042@nixpkgs.nixlore.dev>
-References: <307042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsForCross: add a way to create custom cross system package set
+Date: Mon, 29 Apr 2024 15:29:22 +0000
+Message-ID: <306625.r2028849078@nixpkgs.nixlore.dev>
+In-Reply-To: <306625@nixpkgs.nixlore.dev>
+References: <306625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307042#issuecomment-2083041021
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306625#pullrequestreview-2028849078
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to try whether adding `cups` to `pkgconfig64remove` fixes it, I made a branch [here](https://github.com/SuperSamus/nixpkgs/tree/wine-wow-cups).
+Changes requested.
 
-You can test it with:
-```
-nix shell github:SuperSamus/nixpkgs/wine-wow-cups#wineWowPackages.unstableFull
-```
-(I didn't test anything)
+`pkgsCross` is already a mistake. This is doubling down on it. Agree with @Artturin

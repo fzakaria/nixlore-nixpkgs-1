@@ -1,15 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using a custom libc derivation
-Date: Mon, 29 Apr 2024 01:41:32 +0000
-Message-ID: <307600.c2081762107@nixpkgs.nixlore.dev>
-In-Reply-To: <307600@nixpkgs.nixlore.dev>
-References: <307600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackedbox: fix new clang
+Date: Mon, 29 Apr 2024 01:55:22 +0000
+Message-ID: <307599.rc1582481445@nixpkgs.nixlore.dev>
+In-Reply-To: <307599.patch.23185c1deb08@nixpkgs.nixlore.dev>
+References: <307599@nixpkgs.nixlore.dev> <307599.patch.23185c1deb08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307600#issuecomment-2081762107
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307599#discussion_r1582481445
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, if being able to specify a custom libc was as simple as passing over a derivation then that could make the process just so much simpler.
+> diff --git a/pkgs/applications/window-managers/hackedbox/default.nix b/pkgs/applications/window-managers/hackedbox/default.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      pkg-config
+>    ];
+>  
+> +  CXXFLAGS = "-std=c++98";
+
+```suggestion
+  env.CXXFLAGS = "-std=c++98";
+```

@@ -1,37 +1,29 @@
-From: "kilianar" <mail@kilianar.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.68.3 -> 0.68.4
-Date: Mon, 29 Apr 2024 07:39:00 +0000
-Message-ID: <307674.patch.59108ea3a9ed@nixpkgs.nixlore.dev>
-In-Reply-To: <307674@nixpkgs.nixlore.dev>
-References: <307674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-gtk-theme: 2023-06-20 -> 2024-04-28
+Date: Mon, 29 Apr 2024 07:39:14 +0000
+Message-ID: <307603.rc1582649571@nixpkgs.nixlore.dev>
+In-Reply-To: <307603.patch.7a1aa5e1cadd@nixpkgs.nixlore.dev>
+References: <307603@nixpkgs.nixlore.dev> <307603.patch.7a1aa5e1cadd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307674/commits/59108ea3a9ed4e65c53610bcd5a7cbf7ea9a6ff2
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307603#discussion_r1582649571
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/portfolio-performance/portfolio/releases/tag/0.68.4
----
- pkgs/applications/office/portfolio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/themes/fluent-gtk-theme/default.nix b/pkgs/data/themes/fluent-gtk-theme/default.nix
+> @@ -23,13 +23,13 @@ lib.checkListOfEnum "${pname}: tweaks" [ "solid" "float" "round" "blur" "noborde
+> [...]
+>  stdenvNoCC.mkDerivation rec {
+>    inherit pname;
+> -  version = "2023-06-20";
+> +  version = "2024-04-28";
+>  
+>    src = fetchFromGitHub {
+>      owner = "vinceliuice";
+>      repo = pname;
 
-diff --git a/pkgs/applications/office/portfolio/default.nix b/pkgs/applications/office/portfolio/default.nix
-index 281273c21803..a7b583518490 100644
---- a/pkgs/applications/office/portfolio/default.nix
-+++ b/pkgs/applications/office/portfolio/default.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "PortfolioPerformance";
--  version = "0.68.3";
-+  version = "0.68.4";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${version}/PortfolioPerformance-${version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-7EQ/gKFflElga5LDwAkjPcqNl6HNtnAzno1ZGPBybJY=";
-+    hash = "sha256-E4uVI2MJ2tD2wuAxxzCZSmNRbKTTzhi44c4ip7uEhCk=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    repo = "fluent-gtk-theme";
+```

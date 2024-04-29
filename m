@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Patch RPATH for pre-built node modules in vesktop, terra-station, standardnotes, and logseq
-Date: Mon, 29 Apr 2024 13:13:44 +0000
-Message-ID: <306421.c2082711087@nixpkgs.nixlore.dev>
-In-Reply-To: <306421@nixpkgs.nixlore.dev>
-References: <306421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: avoid expensive mypy builds on configuration changes
+Date: Mon, 29 Apr 2024 13:17:31 +0000
+Message-ID: <306339.c2082721708@nixpkgs.nixlore.dev>
+In-Reply-To: <306339@nixpkgs.nixlore.dev>
+References: <306339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306421#issuecomment-2082711087
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306339#issuecomment-2082721708
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1609
+I would not worry then, this PR changed the way the systemd-boot backend is handled, nvd is seeing it.

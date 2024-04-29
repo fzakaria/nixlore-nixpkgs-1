@@ -1,31 +1,31 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] telegram-desktop.passthru.tg_owt: unstable-2023-12-21 -> 0-unstable-2023-12-21
-Date: Mon, 29 Apr 2024 12:38:26 +0000
-Message-ID: <307745.patch.cf1e64f98942@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] libutp_3_4: unstable-2023-11-14 -> 0-unstable-2023-11-14
+Date: Mon, 29 Apr 2024 12:38:27 +0000
+Message-ID: <307745.patch.8dce2ced2376@nixpkgs.nixlore.dev>
 In-Reply-To: <307745@nixpkgs.nixlore.dev>
 References: <307745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307745/commits/cf1e64f98942bcbc97a342b54aa110ab97fb3d09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307745/commits/8dce2ced2376d23ee3482ecd49bdcec01effac6a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/telegram/telegram-desktop/tg_owt.nix     | 2 +-
+ pkgs/applications/networking/p2p/libutp/3.4.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index b9059e17bc26..8bc0f6f93b44 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/p2p/libutp/3.4.nix b/pkgs/applications/networking/p2p/libutp/3.4.nix
+index 6f543789fd61..35a3b0a8f659 100644
+--- a/pkgs/applications/networking/p2p/libutp/3.4.nix
++++ b/pkgs/applications/networking/p2p/libutp/3.4.nix
+@@ -2,7 +2,7 @@
  
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "unstable-2023-12-21";
-+  version = "0-unstable-2023-12-21";
+ stdenv.mkDerivation rec {
+   pname = "libutp";
+-  version = "unstable-2023-11-14";
++  version = "0-unstable-2023-11-14";
  
    src = fetchFromGitHub {
-     owner = "desktop-app";
+     # Use transmission fork from post-3.4-transmission branch

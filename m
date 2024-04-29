@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsBcel: 6.8.1 -> 6.8.2
-Date: Mon, 29 Apr 2024 11:43:00 +0000
-Message-ID: <307734.patch.b0fde6566493@nixpkgs.nixlore.dev>
-In-Reply-To: <307734@nixpkgs.nixlore.dev>
-References: <307734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
+Date: Mon, 29 Apr 2024 11:43:38 +0000
+Message-ID: <307731.rc1582932698@nixpkgs.nixlore.dev>
+In-Reply-To: <307731.patch.b0d99c50c033@nixpkgs.nixlore.dev>
+References: <307731@nixpkgs.nixlore.dev> <307731.patch.b0d99c50c033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307734/commits/b0fde6566493960c9604872ea2d05d9f22c6e2f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#discussion_r1582932698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/commons/bcel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+> @@ -39,12 +39,14 @@ in
+> [...]
+> +        default = "dbus";
+>          description = ''
+>            The implementation to use for the message bus defined by the D-Bus specification.
+>            Can be either the classic dbus daemon or dbus-broker, which aims to provide high
+>            performance and reliability, while keeping compatibility to the D-Bus
+>            reference implementation.
+> +          dbus-broker currently has some issues on NixOS, which is why it's
+> +          considered experimental and not the default for now.
 
-diff --git a/pkgs/development/libraries/java/commons/bcel/default.nix b/pkgs/development/libraries/java/commons/bcel/default.nix
-index f25f4a552b7c..0387b5dd9e30 100644
---- a/pkgs/development/libraries/java/commons/bcel/default.nix
-+++ b/pkgs/development/libraries/java/commons/bcel/default.nix
-@@ -1,12 +1,12 @@
- {lib, stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  version = "6.8.1";
-+  version = "6.8.2";
-   pname = "commons-bcel";
- 
-   src = fetchurl {
-     url    = "mirror://apache/commons/bcel/binaries/bcel-${version}-bin.tar.gz";
--    hash   = "sha256-a7PqcVvS+7tHSU2uXi5gLpl82ZN9hA03VEnCnc5cnRc=";
-+    hash   = "sha256-VRCRxy+P3uPW9gWy9xHfJ35muhWCHtXNimRmTfba+04=";
-   };
- 
-   installPhase = ''
+What issues exactly? This vague comment isn't helpful for the reader.
+
+I've been running this since months without any issues on all my systems, so it cannot be that experimental.

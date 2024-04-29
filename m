@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphqurl: 1.0.1 -> 1.0.3
-Date: Mon, 29 Apr 2024 03:54:41 +0000
-Message-ID: <307618.patch.fb720e5a3a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <307618@nixpkgs.nixlore.dev>
-References: <307618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackedbox: fix new clang
+Date: Mon, 29 Apr 2024 03:54:54 +0000
+Message-ID: <307599.rc1582517046@nixpkgs.nixlore.dev>
+In-Reply-To: <307599.rc1582481445@nixpkgs.nixlore.dev>
+References: <307599@nixpkgs.nixlore.dev> <307599.rc1582481445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307618/commits/fb720e5a3a7f3227a5961ebf24f7fdc1855d8ae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307599#discussion_r1582517046
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/graphqurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/window-managers/hackedbox/default.nix b/pkgs/applications/window-managers/hackedbox/default.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      pkg-config
+>    ];
+>  
+> +  CXXFLAGS = "-std=c++98";
 
-diff --git a/pkgs/tools/networking/graphqurl/default.nix b/pkgs/tools/networking/graphqurl/default.nix
-index e0b6fa9de9c0..3e7d05ce44e1 100644
---- a/pkgs/tools/networking/graphqurl/default.nix
-+++ b/pkgs/tools/networking/graphqurl/default.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "graphqurl";
--  version = "1.0.1";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "hasura";
-     repo = "graphqurl";
-     rev = "v${version}";
--    hash = "sha256-0dR8lLD0yatAvE3kA90cNOzVRTFpQmzN1l13hdFr3TM=";
-+    hash = "sha256-w7t3p7TOBA0nxUlfRfQkiZ26SCDCwv03A1r+pTgUCqc=";
-   };
- 
--  npmDepsHash = "sha256-2kLmhNFO/ySa6S9rBNYCePmsYXWz006IxiOJ7ZUkgPw=";
-+  npmDepsHash = "sha256-17eRYr0vgnq7eFtlYY2CwvluwhbXWClL3onTNBkDF0c=";
- 
-   dontNpmBuild = true;
- 
+Is there a published preferred solution for this? Haven't seen anything in rfcs.

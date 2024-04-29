@@ -1,30 +1,54 @@
-From: "nebunebu" <nebu.nebuchadnezzar@gmail.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] vimPlugins.triptych: init
-Date: Mon, 29 Apr 2024 10:16:00 +0000
-Message-ID: <307720.patch.8626d6e461fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] cargo-clone: fix compilation on Darwin
+Date: Mon, 29 Apr 2024 10:16:01 +0000
+Message-ID: <307720.patch.23bc499189db@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/8626d6e461fb6ddb639dbade563b055737ccd7fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/23bc499189dbfd1e5131182cb768ea067dac836b
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cargo-clone currently fails to link due to a missing framework
+(CoreServices). Fix it by adding CoreServices to buildInputs.
 ---
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/rust/cargo-clone/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 62d8b5a519dd..2776640fdf59 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -937,6 +937,7 @@ https://github.com/xiyaowong/transparent.nvim/,HEAD,
- https://github.com/Wansmer/treesj/,main,
- https://github.com/tremor-rs/tremor-vim/,,
- https://github.com/cappyzawa/trim.nvim/,,
-+https://github.com/simonclean/triptych.nvim/,HEAD,
- https://github.com/folke/trouble.nvim/,,
- https://github.com/Pocco81/true-zen.nvim/,,
- https://github.com/tesaguri/trust.vim/,HEAD,
+diff --git a/pkgs/development/tools/rust/cargo-clone/default.nix b/pkgs/development/tools/rust/cargo-clone/default.nix
+index 4ad07b579347..8ce7e006dce7 100644
+--- a/pkgs/development/tools/rust/cargo-clone/default.nix
++++ b/pkgs/development/tools/rust/cargo-clone/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , openssl
+ , stdenv
++, CoreServices
+ , Security
+ , SystemConfiguration
+ }:
+@@ -24,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
++    CoreServices
+     Security
+     SystemConfiguration
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2f49bd9d1f8..4561001c30b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16683,7 +16683,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
+   cargo-clone = callPackage ../development/tools/rust/cargo-clone {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+   };
+   cargo-codspeed = callPackage ../development/tools/rust/cargo-codspeed {
+     rustPlatform = makeRustPlatform {

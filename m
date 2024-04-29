@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitprompt-rs: add cafkafk as maintainer
-Date: Mon, 29 Apr 2024 21:09:55 +0000
-Message-ID: <307839.r2029646100@nixpkgs.nixlore.dev>
-In-Reply-To: <307839@nixpkgs.nixlore.dev>
-References: <307839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-tweaks-gtk: wrapGAppsHook -> wrapGAppsHook3
+Date: Mon, 29 Apr 2024 21:11:14 +0000
+Message-ID: <307841.c2083670051@nixpkgs.nixlore.dev>
+In-Reply-To: <307841@nixpkgs.nixlore.dev>
+References: <307841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307839#pullrequestreview-2029646100
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307841#issuecomment-2083670051
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Ah, that makes sense!

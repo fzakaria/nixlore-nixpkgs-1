@@ -1,58 +1,36 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] haruna: don't use mkKdeDerivation
-Date: Mon, 29 Apr 2024 10:16:39 +0000
-Message-ID: <307720.patch.96294a1f8fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] boron: 2.0.8 -> 2.1.0
+Date: Mon, 29 Apr 2024 10:16:40 +0000
+Message-ID: <307720.patch.1b6022e26377@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/96294a1f8fca025ebec54ef6aeccda0cb08cde62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/1b6022e26377d1c8a4530ba75ac0ac7f5f9872ae
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't use any of the features anyway, except by accident
 ---
- pkgs/applications/video/haruna/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/interpreters/boron/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
-index 14b0ca9497bc..273b26808af5 100644
---- a/pkgs/applications/video/haruna/default.nix
-+++ b/pkgs/applications/video/haruna/default.nix
-@@ -1,6 +1,6 @@
- { lib
-+, stdenv
- , fetchFromGitLab
--, mkKdeDerivation
- , breeze-icons
- , breeze
- , cmake
-@@ -15,7 +15,7 @@
- , kirigami
- , kxmlgui
- , kdoctools
--, mpv
-+, mpvqt
- , pkg-config
- , wrapQtAppsHook
- , qqc2-desktop-style
-@@ -23,7 +23,7 @@
- , yt-dlp
- }:
+diff --git a/pkgs/development/interpreters/boron/default.nix b/pkgs/development/interpreters/boron/default.nix
+index 541c3525b660..e6570c2e8919 100644
+--- a/pkgs/development/interpreters/boron/default.nix
++++ b/pkgs/development/interpreters/boron/default.nix
+@@ -6,11 +6,11 @@
  
--mkKdeDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "haruna";
-   version = "1.0.2";
+ stdenv.mkDerivation rec {
+   pname = "boron";
+-  version = "2.0.8";
++  version = "2.1.0";
  
-@@ -56,7 +56,7 @@ mkKdeDerivation rec {
-     kirigami
-     kxmlgui
-     kdoctools
--    mpv
-+    mpvqt
-     qtbase
-   ];
+   src = fetchurl {
+     url = "https://sourceforge.net/projects/urlan/files/Boron/boron-${version}.tar.gz";
+-    sha256 = "sha256-Ni/LJgOABC2wXDMsg1ZAuZWSQdFT9/Fa4lH4+V0gy8M=";
++    sha256 = "sha256-50HKcK2hQpe9k9RIoVa/N5krTRKlW9AsGYTmHITx7Nc=";
+   };
  
+   # this is not a standard Autotools-like `configure` script

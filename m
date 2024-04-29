@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uring: add patch for musl 1.2.5
-Date: Mon, 29 Apr 2024 20:31:46 +0000
-Message-ID: <307693.merged.1714422706@nixpkgs.nixlore.dev>
-In-Reply-To: <307693@nixpkgs.nixlore.dev>
-References: <307693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 5.3.0 -> 5.4.1
+Date: Mon, 29 Apr 2024 20:33:15 +0000
+Message-ID: <307636.r2029583395@nixpkgs.nixlore.dev>
+In-Reply-To: <307636@nixpkgs.nixlore.dev>
+References: <307636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307693
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307636#pullrequestreview-2029583395
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7c1fdca4dc5c5a279f2c550f0939ecf4422ccd.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

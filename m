@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python311Packages.pyqt6-webengine: 6.6.0 -> 6.7.0
-Date: Mon, 29 Apr 2024 10:16:10 +0000
-Message-ID: <307720.patch.c0b7c1597d04@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python311Packages.mdformat-mkdocs: 2.0.9 -> 2.0.10
+Date: Mon, 29 Apr 2024 10:16:11 +0000
+Message-ID: <307720.patch.a61c5efd851a@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/c0b7c1597d04ff6c868543475ca0af9289175d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/a61c5efd851ae9ccc2eed329d1b47283043d0cff
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt6-webengine/default.nix | 4 ++--
+ pkgs/development/python-modules/mdformat-mkdocs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt6-webengine/default.nix b/pkgs/development/python-modules/pyqt6-webengine/default.nix
-index 637a686f00cb..f227a1469ab5 100644
---- a/pkgs/development/python-modules/pyqt6-webengine/default.nix
-+++ b/pkgs/development/python-modules/pyqt6-webengine/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+index f4f421399850..611c5b11dc0c 100644
+--- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
++++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pyqt6-webengine";
--  version = "6.6.0";
-+  version = "6.7.0";
-   format = "pyproject";
+   pname = "mdformat-mkdocs";
+-  version = "2.0.9";
++  version = "2.0.10";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyQt6_WebEngine";
-     inherit version;
--    hash = "sha256-1QuYTD+F5AnmkrFWEychUi1OjPm2wl4M+Sfuot+zlIc=";
-+    hash = "sha256-aO3HrbbZ4nX13pVogeecyg1x+tQ5q+qhDYI7/1rFUAE=";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "KyleKing";
+     repo = "mdformat-mkdocs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-50LHGQSR6foL3SqOK/pGQqOcuUgOE9bI1rt/RoIrVsA=";
++    hash = "sha256-N1VU9bOdVENIX6QsFa0jeVugmXjl3gNkVPS/m8gEB2Q=";
    };
  
-   # fix include path and increase verbosity
+   nativeBuildInputs = [

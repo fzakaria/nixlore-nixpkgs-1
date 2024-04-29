@@ -1,46 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.parquet: add patch for deprecated unittest aliases
-Date: Mon, 29 Apr 2024 10:35:42 +0000
-Message-ID: <307727.patch.637b8990b68d@nixpkgs.nixlore.dev>
-In-Reply-To: <307727@nixpkgs.nixlore.dev>
-References: <307727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain-community: 0.0.33 -> 0.0.34, python312Packages.anthropic: 0.19.1 -> 0.25.6, python312Packages.langsmith: 0.1.48 -> 0.1.51, python312Packages.instructor: 0.6.8 -> 1.2.3
+Date: Mon, 29 Apr 2024 10:37:58 +0000
+Message-ID: <307684.rc1582846482@nixpkgs.nixlore.dev>
+In-Reply-To: <307684.patch.8d2927a9dcf0@nixpkgs.nixlore.dev>
+References: <307684@nixpkgs.nixlore.dev> <307684.patch.8d2927a9dcf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307727/commits/637b8990b68de3202e677d40b2459524a43dfd91
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307684#discussion_r1582846482
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parquet/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/by-name/sh/shell-gpt/package.nix b/pkgs/by-name/sh/shell-gpt/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Access ChatGPT from your terminal";
+> +    homepage = "https://github.com/TheR1D/shell_gpt";
+> +    changelog = "https://github.com/TheR1D/shell_gpt/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mglolenstine ];
+> +    mainProgram = "sgpt";
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/development/python-modules/parquet/default.nix b/pkgs/development/python-modules/parquet/default.nix
-index 6c5035e1669e..92e5e7764794 100644
---- a/pkgs/development/python-modules/parquet/default.nix
-+++ b/pkgs/development/python-modules/parquet/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pytestCheckHook,
-   python-snappy,
-   pythonOlder,
-@@ -23,6 +24,15 @@ buildPythonPackage rec {
-     hash = "sha256-WVDffYKGsyepK4w1d4KUUMmxB6a6ylTbJvG79Bt5G6o=";
-   };
- 
-+  patches = [
-+    # Refactor deprecated unittest aliases, https://github.com/jcrobak/parquet-python/pull/83
-+    (fetchpatch {
-+      name = "unittest-aliases.patch";
-+      url = "https://github.com/jcrobak/parquet-python/commit/746bebd1e84d8945a3491e1ae5e44102ff534592.patch";
-+      hash = "sha256-4awxlzman/YMfOz1WYNR+mVn1ixGku9sqlaMJ1QITYs=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+```suggestion
+```
+We don't need to set `platforms = platforms.unix` since it has already been set in `buildPythonPackage`.

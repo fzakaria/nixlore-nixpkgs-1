@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [BUG] buildDotnetModule fails to publish with `-p:PublishAot=true`
-Date: Tue, 23 Apr 2024 02:42:03 +0000
-Message-ID: <280923.c2071305840@nixpkgs.nixlore.dev>
-In-Reply-To: <280923@nixpkgs.nixlore.dev>
-References: <280923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
+Date: Mon, 29 Apr 2024 14:27:08 +0000
+Message-ID: <280940.r2028680747@nixpkgs.nixlore.dev>
+In-Reply-To: <280940@nixpkgs.nixlore.dev>
+References: <280940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280923#issuecomment-2071305840
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#pullrequestreview-2028680747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/306161 standalone to see if we can move this forward without the tests.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

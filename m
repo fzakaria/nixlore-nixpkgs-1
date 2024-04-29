@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jayrovacsek" <jay@rovacsek.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algolia-cli: 1.6.7 -> 1.6.8
-Date: Mon, 29 Apr 2024 12:59:57 +0000
-Message-ID: <307752.patch.7fca3a4be4cb@nixpkgs.nixlore.dev>
-In-Reply-To: <307752@nixpkgs.nixlore.dev>
-References: <307752@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/45] python3Packages.libvsgpt-python: init at 20240228
+Date: Mon, 29 Apr 2024 12:59:58 +0000
+Message-ID: <307751.patch.764ce9df6f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <307751@nixpkgs.nixlore.dev>
+References: <307751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307752/commits/7fca3a4be4cb6daac1bbf6fecd421db62d9d7670
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307751/commits/764ce9df6f7b37ca025924b4ba64d462bb38abd2
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/algolia-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libvsgpt-python/default.nix               | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libvsgpt-python/default.nix
 
-diff --git a/pkgs/development/tools/algolia-cli/default.nix b/pkgs/development/tools/algolia-cli/default.nix
-index 09a2cee47bba..1d02230ec96b 100644
---- a/pkgs/development/tools/algolia-cli/default.nix
-+++ b/pkgs/development/tools/algolia-cli/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/libvsgpt-python/default.nix b/pkgs/development/python-modules/libvsgpt-python/default.nix
+new file mode 100644
+index 000000000000..57d9d694285b
+--- /dev/null
++++ b/pkgs/development/python-modules/libvsgpt-python/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pythonOlder,
++  setuptools,
++  ...
++}:
++buildPythonPackage rec {
++  pname = "libvsgpt-python";
++  version = "20240228";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-6knIN5K0m0s5Wp7++tEuCBhhhu+Ego2OvRv87RAA3lQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  disabled = pythonOlder "3.7";
++
++  pythonImportsCheck = [ "pyvsgpt" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/libyal/libvsgpt/releases/tag/${version}";
++    description = "Python bindings module for libvsgpt";
++    downloadPage = "https://github.com/libyal/libvsgpt/releases";
++    homepage = "https://github.com/libyal/libvsgpt";
++    license = licenses.lgpl3Plus;
++    maintainers = [ maintainers.jayrovacsek ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b0ab4c0b57a..a7e27a64b29d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6816,6 +6816,8 @@ self: super: with self; {
  
- buildGoModule rec {
-   pname = "algolia-cli";
--  version = "1.6.7";
-+  version = "1.6.8";
+   libvsapm-python = callPackage ../development/python-modules/libvsapm-python { };
  
-   src = fetchFromGitHub {
-     owner = "algolia";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-g6UNFE1EEo40pqdTAmidG4/A+cQ89UZNp++B+q6AzeA=";
-+    hash = "sha256-PqiFx1Bzv4cYwnlr1BDPGiumUUneT5sq64eFFcYPmaA=";
-   };
- 
-   vendorHash = "sha256-cNuBTH7L2K4TgD0H9FZ9CjhE5AGXADaniGLD9Lhrtrk=";
++  libvsgpt-python = callPackage ../development/python-modules/libvsgpt-python { };
++
+   libxml2 = (toPythonModule (pkgs.libxml2.override {
+     pythonSupport = true;
+     inherit python;

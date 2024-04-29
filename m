@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 2.9.6 -> 2.9.7
-Date: Mon, 29 Apr 2024 10:55:00 +0000
-Message-ID: <307729.patch.a4e04eb4d063@nixpkgs.nixlore.dev>
-In-Reply-To: <307729@nixpkgs.nixlore.dev>
-References: <307729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.weaviate-client: 4.5.1 -> 4.5.6
+Date: Mon, 29 Apr 2024 10:58:51 +0000
+Message-ID: <307728.c2082424579@nixpkgs.nixlore.dev>
+In-Reply-To: <307728@nixpkgs.nixlore.dev>
+References: <307728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307729/commits/a4e04eb4d06375b347ef9b4a4c02de872b1a4164
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307728#issuecomment-2082424579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 307728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index ae15785a21ff..225c4b1c8cd9 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -29,11 +29,11 @@ let
-   sslPkg = sslPkgs.${sslLibrary};
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "2.9.6";
-+  version = "2.9.7";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-IIrfR8j6g8VJeANLpcARC3RjxHB48Rm9BSNCFxo7mgs=";
-+    hash = "sha256-0aClbwCKjS8Ae8DDffaylSUg0fTd4zuNOAJxDlFYwTE=";
-   };
- 
-   buildInputs = [ sslPkg zlib libxcrypt ]
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  4 packages built:
+
+- python311Packages.weaviate-client
+- python311Packages.weaviate-client.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist

@@ -1,82 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.quixote: init at 3.6
-Date: Mon, 29 Apr 2024 14:44:14 +0000
-Message-ID: <307768.patch.490b52b33972@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.twill: 3.2.3 -> 3.2.4
+Date: Mon, 29 Apr 2024 14:44:15 +0000
+Message-ID: <307768.patch.92f92fab5dba@nixpkgs.nixlore.dev>
 In-Reply-To: <307768@nixpkgs.nixlore.dev>
 References: <307768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307768/commits/490b52b3397239d331e3bc87d80cde5f1a35d808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307768/commits/92f92fab5dba8b69ca634a5130ad4e8ad377822d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small and flexible Python Web application framework
-
-https://pypi.org/project/Quixote/
+Changelog: https://github.com/twill-tools/twill/releases/tag/v3.2.4
 ---
- .../python-modules/quixote/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/quixote/default.nix
+ .../python-modules/twill/default.nix          | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quixote/default.nix b/pkgs/development/python-modules/quixote/default.nix
-new file mode 100644
-index 000000000000..557a59390fb9
---- /dev/null
-+++ b/pkgs/development/python-modules/quixote/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "quixote";
-+  version = "3.6";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    pname = "Quixote";
-+    inherit version;
-+    hash = "sha256-78t6tznI3+vIRkWNi0HDPGhR8aGaET3IMXQvmAPdSSY=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "quixote" ];
-+
-+  disabledTestPaths = [
-+    # Test has additional requirements
-+    "quixote/ptl/test/test_ptl.py"
+diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
+index 0a1738ccb8c9..aa8f2babd137 100644
+--- a/pkgs/development/python-modules/twill/default.nix
++++ b/pkgs/development/python-modules/twill/default.nix
+@@ -6,25 +6,35 @@
+ , pyparsing
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
++, quixote
+ , setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "twill";
+-  version = "3.2.3";
++  version = "3.2.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-m4jrxx7udWkRXzYS0Yfd14tKVHt8kGYPn2eTa4unOdc=";
++    hash = "sha256-YlZKvOGxLWwGh+MqCXf8tfruxLK60H73k1VQhGOSTc8=";
+   };
+ 
++  pythonRelaxDeps = [
++    "lxml"
 +  ];
 +
-+  meta = with lib; {
-+    description = "A small and flexible Python Web application framework";
-+    homepage = "https://pypi.org/project/Quixote/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 092730d89008..8ba934720ea5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12899,6 +12899,8 @@ self: super: with self; {
+   build-system = [
+     setuptools
+   ];
  
-   quil = callPackage ../development/python-modules/quil { };
- 
-+  quixote = callPackage ../development/python-modules/quixote { };
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
 +
-   qutip = callPackage ../development/python-modules/qutip { };
+   dependencies = [
+     httpx
+     lxml
+@@ -33,6 +43,12 @@ buildPythonPackage rec {
  
-   qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict { };
+   nativeCheckInputs = [
+     pytestCheckHook
++    quixote
++  ];
++
++  disabledTestPaths = [
++    # pytidylib is abandoned
++    "tests/test_tidy.py"
+   ];
+ 
+   pythonImportsCheck = [

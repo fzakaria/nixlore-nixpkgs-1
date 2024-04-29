@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-{catppuccin,tokyonight}: init
-Date: Mon, 29 Apr 2024 16:38:53 +0000
-Message-ID: <306787.c2083189509@nixpkgs.nixlore.dev>
-In-Reply-To: <306787@nixpkgs.nixlore.dev>
-References: <306787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] R: 4.3.3 -> 4.4.0
+Date: Mon, 29 Apr 2024 17:03:00 +0000
+Message-ID: <306933.c2083230148@nixpkgs.nixlore.dev>
+In-Reply-To: <306933@nixpkgs.nixlore.dev>
+References: <306933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306787#issuecomment-2083189509
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306933#issuecomment-2083230148
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3851
+Flagging as security related, according to https://hiddenlayer.com/research/r-bitrary-code-execution/ this upgrade should contain the fix for CVE-2024-27322.

@@ -1,77 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python311Packages.manim-slides: 5.1.3 -> 5.1.5
-Date: Mon, 29 Apr 2024 10:16:42 +0000
-Message-ID: <307720.patch.d512dc8c23a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] fcitx5-chewing: 5.1.2 -> 5.1.3
+Date: Mon, 29 Apr 2024 10:16:43 +0000
+Message-ID: <307720.patch.e70f330b1c34@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/d512dc8c23a4be01f3baeccc808e6822904a423f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/e70f330b1c342dda7ab30f32bbd0dd28fb848e6e
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jeertmans/manim-slides/compare/refs/tags/v5.1.3...v5.1.5
-
-Changelog: https://github.com/jeertmans/manim-slides/blob/refs/tags/v5.1.5/CHANGELOG.md
 ---
- .../python-modules/manim-slides/default.nix   | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
-index ec1811d707d7..8f89346b81b8 100644
---- a/pkgs/development/python-modules/manim-slides/default.nix
-+++ b/pkgs/development/python-modules/manim-slides/default.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , pythonOlder
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
+index e186839dbbb2..008ec44955a9 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix
+@@ -10,13 +10,13 @@
  
-+, hatchling
-+, pythonRelaxDepsHook
- , manim
- , ffmpeg
+ stdenv.mkDerivation rec {
+   pname = "fcitx5-chewing";
+-  version = "5.1.2";
++  version = "5.1.3";
  
-@@ -27,17 +29,13 @@
-   # Optional dependencies
- , ipython
- 
--  # Hooks
--, pdm-backend
--, pythonRelaxDepsHook
--
-   # As Module or application?
- , withGui ? false
- }:
- buildPythonPackage rec {
-   pname = "manim-slides";
--  format = "pyproject";
--  version = "5.1.3";
-+  version = "5.1.5";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -45,16 +43,19 @@ buildPythonPackage rec {
-     owner = "jeertmans";
-     repo = "manim-slides";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WZR95swapT2Fbu6mbuHLjMu3Okq/wKFabzN7xpZw0/g=";
-+    hash = "sha256-YOveWGukizXvEUOhId7UDJema64ypbg7w06JzrTsKjw=";
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Zl/YlN5qIB8rjL4lPwRcKRoId0i1ovMOLJKGmTUHuwo=";
++    hash = "sha256-1rbpCniRPP9528qCAohN1o5198vypfWmYgCx8sd+NXU=";
    };
  
--  nativeBuildInputs = [ pdm-backend pythonRelaxDepsHook ];
-+  build-system = [
-+    hatchling
-+    pythonRelaxDepsHook
-+  ];
- 
-   pythonRemoveDeps = [ "opencv-python" ];
- 
-   pythonRelaxDeps = [ "rtoml" "qtpy" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     av
-     click
-     click-default-group
+   nativeBuildInputs = [

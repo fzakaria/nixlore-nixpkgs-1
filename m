@@ -1,16 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.2 -> 5.1.3
-Date: Mon, 29 Apr 2024 08:16:53 +0000
-Message-ID: <307659.c2082129226@nixpkgs.nixlore.dev>
-In-Reply-To: <307659@nixpkgs.nixlore.dev>
-References: <307659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.google-cloud-spanner: 3.44.0 -> 3.45.0
+Date: Mon, 29 Apr 2024 08:19:05 +0000
+Message-ID: <307676.c2082132810@nixpkgs.nixlore.dev>
+In-Reply-To: <307676@nixpkgs.nixlore.dev>
+References: <307676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307659#issuecomment-2082129226
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307676#issuecomment-2082132810
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd merge not permitted (#305350): 
-pkgs/tools/inputmethods/fcitx5/fcitx5-chewing.nix is not in pkgs/by-name/
+Result of `nixpkgs-review pr 307676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.google-cloud-spanner
+- python311Packages.google-cloud-spanner.dist
+- python312Packages.google-cloud-spanner
+- python312Packages.google-cloud-spanner.dist

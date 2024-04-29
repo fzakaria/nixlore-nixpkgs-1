@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] qdrant: add patch for CVE-2024-2221
-Date: Mon, 29 Apr 2024 19:49:39 +0000
-Message-ID: <307482.merged.1714420179@nixpkgs.nixlore.dev>
-In-Reply-To: <307482@nixpkgs.nixlore.dev>
-References: <307482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bochs: refactor
+Date: Mon, 29 Apr 2024 20:05:41 +0000
+Message-ID: <307276.rc1583675956@nixpkgs.nixlore.dev>
+In-Reply-To: <307276.rc1582027009@nixpkgs.nixlore.dev>
+References: <307276@nixpkgs.nixlore.dev> <307276.rc1582027009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307482
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307276#discussion_r1583675956
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f44f5c9f9abe405c18a2d464786a01185a2c90bb.
+> diff --git a/pkgs/by-name/bo/bochs/package.nix b/pkgs/by-name/bo/bochs/package.nix
+> @@ -143,8 +143,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        Intel x86 CPU, common I/O devices, and a custom BIOS.
+>      '';
+>      license = lib.licenses.lgpl2Plus;
+> +    mainProgram = "bochs";
+>      maintainers = with lib.maintainers; [ AndersonTorres ];
+>      platforms = lib.platforms.unix;
+> +    broken = stdenv.isDarwin;
+
+Still broken on Darwin ARM
+
+https://github.com/NixOS/nixpkgs/pull/307276/checks?check_run_id=24372808455

@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Removing FRidh as active maintainer of packages
-Date: Mon, 29 Apr 2024 14:05:52 +0000
-Message-ID: <307431.c2082851815@nixpkgs.nixlore.dev>
-In-Reply-To: <307431@nixpkgs.nixlore.dev>
-References: <307431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winePackages.{stable,unstable,staging}: cleanups
+Date: Mon, 29 Apr 2024 14:10:53 +0000
+Message-ID: <307450.c2082862659@nixpkgs.nixlore.dev>
+In-Reply-To: <307450@nixpkgs.nixlore.dev>
+References: <307450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307431#issuecomment-2082851815
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307450#issuecomment-2082862659
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for your contributions and insights, it was a pleasure working with you. Cheers!
-
-Thanks you too and likewise. It's been a while now, but I enjoyed working together on the Python packages set and staging.
+Then I don't understand what happens (possibly it's my failure to see some effect — or a preexisting problem). The patch is mentioned once, in `sources.nix`, only for «stable», and I found no logic that would apply it to «unstable». What am I missing?

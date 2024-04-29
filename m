@@ -1,26 +1,17 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] python3Packages.plaso: init at 20240308
-Date: Mon, 29 Apr 2024 22:17:18 +0000
-Message-ID: <307751.rc1583845112@nixpkgs.nixlore.dev>
-In-Reply-To: <307751.rc1583070289@nixpkgs.nixlore.dev>
-References: <307751@nixpkgs.nixlore.dev> <307751.rc1583070289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.51 -> 0.0.53
+Date: Mon, 29 Apr 2024 22:18:19 +0000
+Message-ID: <307780.r2029750775@nixpkgs.nixlore.dev>
+In-Reply-To: <307780@nixpkgs.nixlore.dev>
+References: <307780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307751#discussion_r1583845112
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307780#pullrequestreview-2029750775
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/acstore/default.nix b/pkgs/development/python-modules/acstore/default.nix
-> @@ -0,0 +1,36 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  pythonOlder,
-> +  pyyaml,
-> +  setuptools,
-> +  ...
+Approved.
 
-Will resolve across all packages 👍
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

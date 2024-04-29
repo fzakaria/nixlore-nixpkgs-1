@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kotatsuyaki" <kotatsuyaki@mail.kotatsu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] svtplay-dl: 4.72 -> 4.73
-Date: Mon, 29 Apr 2024 10:16:54 +0000
-Message-ID: <307720.patch.7db265ecefe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] polonium: 1.0b1 -> 1.0rc
+Date: Mon, 29 Apr 2024 10:16:55 +0000
+Message-ID: <307720.patch.c94b18774e49@nixpkgs.nixlore.dev>
 In-Reply-To: <307720@nixpkgs.nixlore.dev>
 References: <307720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/7db265ecefe6249e91e9a4c91030d7c52b26d352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720/commits/c94b18774e497b158f99111b3d19594287c9003c
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index b665f42413c3..5abdb5bba60d 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -15,7 +15,7 @@ let
-     python pytest nose3 cryptography pyyaml requests mock requests-mock
-     python-dateutil setuptools;
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix b/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+index 10d4c7c1d98a..60638800fc90 100644
+--- a/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
++++ b/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+@@ -11,13 +11,13 @@
  
--  version = "4.72";
-+  version = "4.73";
+ buildNpmPackage rec {
+   pname = "polonium";
+-  version = "1.0b1";
++  version = "1.0rc";
  
- in
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-kJ+2vedvxZWnKlgALvuwxLSC6Mmk8M1JIArev5m1wx0=";
-+    hash = "sha256-e8ewsx2mx62JTUnpMoSRL44EGDllQuk/k9gRztOkWMc=";
+   src = fetchFromGitHub {
+     owner = "zeroxoneafour";
+     repo = pname;
+     rev = "v" + version;
+-    hash = "sha256-2uthjNhQm+hkRCPXGQm2LZunTj+J0SUuUfZL0PeRd4s=";
++    hash = "sha256-AdMeIUI7ZdctpG/kblGdk1DBy31nDyolPVcTvLEHnNs=";
    };
  
-   pythonPaths = [ cryptography pyyaml requests ];
+   npmDepsHash = "sha256-kaT3Uyq+/JkmebakG9xQuR4Kjo7vk6BzI1/LffOj/eo=";
+@@ -45,7 +45,7 @@ buildNpmPackage rec {
+   meta = with lib; {
+     description = "Auto-tiler that uses KWin 6.0+ tiling functionality";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
++    maintainers = with maintainers; [ peterhoeg kotatsuyaki ];
+     inherit (plasma-framework.meta) platforms;
+   };
+ }

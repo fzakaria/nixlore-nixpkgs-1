@@ -1,15 +1,15 @@
-From: "bobrippling" <bobrippling@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ebusd: permit "none" as a log level
-Date: Mon, 29 Apr 2024 21:28:10 +0000
-Message-ID: <298327.c2083707772@nixpkgs.nixlore.dev>
-In-Reply-To: <298327@nixpkgs.nixlore.dev>
-References: <298327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2023.Q4.2 -> 2024.Q2.1
+Date: Tue, 30 Apr 2024 01:22:58 +0000
+Message-ID: <298096.c2084070416@nixpkgs.nixlore.dev>
+In-Reply-To: <298096@nixpkgs.nixlore.dev>
+References: <298096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298327#issuecomment-2083707772
-X-GitHub-Login: bobrippling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298096#issuecomment-2084070416
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can currently be worked around by running `ebusctl log bus none`
+[2024.Q1.3](https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2024.Q1.3) was released. Can you update this PR?

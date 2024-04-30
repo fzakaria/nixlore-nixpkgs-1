@@ -1,52 +1,131 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "kenshin" <14914796+AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
-Date: Tue, 30 Apr 2024 21:01:59 +0000
-Message-ID: <308093@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ssh-mitm:_3.0.2_=E2=86=92_4.1.1?=
+Date: Tue, 30 Apr 2024 21:02:00 +0000
+Message-ID: <308093.patch.5ae544390a02@nixpkgs.nixlore.dev>
+In-Reply-To: <308093@nixpkgs.nixlore.dev>
+References: <308093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308093/commits/5ae544390a02af94590d807232c68969cdb42980
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Hash wasn't updated, updating the hash to the correct value seems to make the build fail with a very weird error. (EDIT : Hash was finally updated)
-* Paramiko override necessary, (EDIT as last release needs Paramiko <3.4/>=3.3.0).
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@fabaff
-
+* Hash update
+* Add tkinter dependency in propagatedBuildInputs and remove setuptools from
+  propagatedBuildInputs, add to natievBuildInputs
+* Format using nixfmt so nix is parsable by GitHub CI/CD ??
+* Fix python3Packages to python3.pkgs
+* Fix for ssh-mitm askpass
+* Workaround for darwin users
+* Import stdenv missing
+* Fix stdenv.isDarwin
+* Apply fix from fabaff's review (man still missing)
+* Attempt to add man pages
+* Override paramiko, patch test_config for paramiko 3.11 (+), due to deprecated
+  pytest setup method
 ---
+ pkgs/tools/security/ssh-mitm/default.nix | 55 +++++++++++++++++-------
+ 1 file changed, 40 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308093
-base-commit: 1cc90fe92c408670ca9594d60463a1d4da7ff201
+diff --git a/pkgs/tools/security/ssh-mitm/default.nix b/pkgs/tools/security/ssh-mitm/default.nix
+index 9d40f86354b5..745090c8e9a1 100644
+--- a/pkgs/tools/security/ssh-mitm/default.nix
++++ b/pkgs/tools/security/ssh-mitm/default.nix
+@@ -1,18 +1,29 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  installShellFiles,
++  python3,
+ }:
+ 
+ let
+   py = python3.override {
+     packageOverrides = self: super: {
+       paramiko = super.paramiko.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.1.0";
++        version = "3.3.1";
+         src = oldAttrs.src.override {
+           inherit version;
+-          hash = "sha256-aVD6ymgZrNMhnUrmlKI8eofuONCE9wwXJLDA27i3V2k=";
++          hash = "sha256-ajd3qWGshtvvN1xfW41QAUoaltD9fwVKQ7yIATSw/3c=";
+         };
+-        patches = [ ];
++        patches = [
++          (fetchpatch {
++            name = "Use-pytest-s-setup_method-in-pytest-8-the-nose-method-setup-is-deprecated.patch";
++            url = "https://github.com/paramiko/paramiko/pull/2349.diff";
++            hash = "sha256-4CTIZ9BmzRdh+HOwxSzfM9wkUGJOnndctK5swqqsIvU=";
++          })
++
++        ];
+         propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [ python3.pkgs.icecream ];
+       });
+     };
+@@ -20,18 +31,24 @@ let
+ in
+ with py.pkgs;
+ 
++
+ buildPythonApplication rec {
+   pname = "ssh-mitm";
+-  version = "3.0.2";
+-  format = "setuptools";
++  version = "4.1.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "ssh-mitm";
++    repo = "ssh-mitm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-koV7g6ZmrrXk60rrDP8BwrDZk3shiyJigQgNcb4BASE=";
++    hash = "sha256-Uf1B7oEZyNWj4TjrLvEfFdxsvsGeMLXFsSdxGLUV4ZU=";
+   };
+ 
++  build-system = [
++    hatchling
++    hatch-requirements-txt
++  ];
++
+   propagatedBuildInputs = [
+     argcomplete
+     colored
+@@ -39,17 +56,25 @@ buildPythonApplication rec {
+     paramiko
+     pytz
+     pyyaml
++    python-json-logger
+     rich
++    tkinter
+     setuptools
+     sshpubkeys
+-  ];
++    wrapt
++  ] ++ lib.optionals stdenv.isDarwin [ setuptools ];
++  # fix for darwin users
++
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   # Module has no tests
+   doCheck = false;
++  # Install man page
++  postInstall = ''
++    installManPage man1/*
++  '';
+ 
+-  pythonImportsCheck = [
+-    "sshmitm"
+-  ];
++  pythonImportsCheck = [ "sshmitm" ];
+ 
+   meta = with lib; {
+     description = "Tool for SSH security audits";

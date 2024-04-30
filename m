@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-updater: unstable-2023-09-17 -> unstable-2024-18-04
-Date: Tue, 30 Apr 2024 21:37:00 +0000
-Message-ID: <308100.merged.1714513020@nixpkgs.nixlore.dev>
-In-Reply-To: <308100@nixpkgs.nixlore.dev>
-References: <308100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spyder: 5.5.3 -> 5.5.4
+Date: Tue, 30 Apr 2024 21:41:53 +0000
+Message-ID: <308103.c2087433303@nixpkgs.nixlore.dev>
+In-Reply-To: <308103@nixpkgs.nixlore.dev>
+References: <308103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308100
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308103#issuecomment-2087433303
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e273473c249f48dfadbf1318056d57f26aa5bf3.
+Result of `nixpkgs-review pr 308103` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

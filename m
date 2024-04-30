@@ -1,27 +1,220 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] junest: init at 7.4.8
-Date: Tue, 30 Apr 2024 05:14:38 +0000
-Message-ID: <306644.rc1584142863@nixpkgs.nixlore.dev>
-In-Reply-To: <306644.rc1580231913@nixpkgs.nixlore.dev>
-References: <306644@nixpkgs.nixlore.dev> <306644.rc1580231913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.YAMLLibYAML: 0.88 -> 0.89
+Date: Tue, 30 Apr 2024 06:55:29 +0000
+Message-ID: <306947.c2084515496@nixpkgs.nixlore.dev>
+In-Reply-To: <306947@nixpkgs.nixlore.dev>
+References: <306947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1584142863
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306947#issuecomment-2084515496
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-9yrQ721fHUxXEZ0mh27SB8yoUH67ltOktUq3kr4qrBc=";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  buildInputs = [
-> +    wget
+Result of `nixpkgs-review pr 306947` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-wget is not a build input, this is not needed
+  3 packages failed to build:
+
+- public-inbox
+- public-inbox.devdoc
+- public-inbox.sa_config
+
+  196 packages built:
+
+- almanah
+- autotiling
+- autotiling.dist
+- convos
+- convos.devdoc
+- deliantra-arch
+- deliantra-maps
+- deliantra-server
+- dkimproxy
+- evolution
+- evolution-ews
+- flashfocus
+- flashfocus.dist
+- freecell-solver
+- freecell-solver.dev
+- freecell-solver.doc
+- freecell-solver.man
+- i3
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-layout-manager
+- i3-resurrect
+- i3-resurrect.dist
+- i3-rounded
+- i3-rounded.debug
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3.debug
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- ikiwiki
+- ikiwiki-full
+- kdePackages.kpat
+- kdePackages.kpat.debug
+- kdePackages.kpat.dev
+- kdePackages.kpat.devtools
+- kitti3
+- kitti3.dist
+- lanraragi
+- ledger2beancount
+- libsForQt5.kpat (plasma5Packages.kpat)
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- perl536Packages.CPAN
+- perl536Packages.CPAN.devdoc
+- perl536Packages.CatalystControllerHTMLFormFu
+- perl536Packages.CatalystControllerHTMLFormFu.devdoc
+- perl536Packages.Catmandu
+- perl536Packages.Catmandu.devdoc
+- perl536Packages.GraphicsColor
+- perl536Packages.GraphicsColor.devdoc
+- perl536Packages.HTMLFormFu
+- perl536Packages.HTMLFormFu.devdoc
+- perl536Packages.HTMLFormFuMultiForm
+- perl536Packages.HTMLFormFuMultiForm.devdoc
+- perl536Packages.InlineC
+- perl536Packages.InlineC.devdoc
+- perl536Packages.JSONValidator
+- perl536Packages.JSONValidator.devdoc
+- perl536Packages.MailDKIM
+- perl536Packages.MailDKIM.devdoc
+- perl536Packages.Minion
+- perl536Packages.Minion.devdoc
+- perl536Packages.MinionBackendRedis
+- perl536Packages.MinionBackendRedis.devdoc
+- perl536Packages.MinionBackendSQLite
+- perl536Packages.MinionBackendSQLite.devdoc
+- perl536Packages.MinionBackendmysql
+- perl536Packages.MinionBackendmysql.devdoc
+- perl536Packages.MojoliciousPluginOpenAPI
+- perl536Packages.MojoliciousPluginOpenAPI.devdoc
+- perl536Packages.MooseXStorage
+- perl536Packages.MooseXStorage.devdoc
+- perl536Packages.MooseXStorageFormatJSONpm
+- perl536Packages.MooseXStorageFormatJSONpm.devdoc
+- perl536Packages.MustacheSimple
+- perl536Packages.MustacheSimple.devdoc
+- perl536Packages.OpenAPIClient
+- perl536Packages.OpenAPIClient.devdoc
+- perl536Packages.PDL
+- perl536Packages.PDL.devdoc
+- perl536Packages.Swim
+- perl536Packages.Swim.devdoc
+- perl536Packages.TaskCatalystTutorial
+- perl536Packages.TaskCatalystTutorial.devdoc
+- perl536Packages.TaskFreecellSolverTesting
+- perl536Packages.TaskFreecellSolverTesting.devdoc
+- perl536Packages.TaskTestRunAllPlugins
+- perl536Packages.TaskTestRunAllPlugins.devdoc
+- perl536Packages.TestRunCmdLine
+- perl536Packages.TestRunCmdLine.devdoc
+- perl536Packages.TestRunPluginAlternateInterpreters
+- perl536Packages.TestRunPluginAlternateInterpreters.devdoc
+- perl536Packages.TestRunPluginBreakOnFailure
+- perl536Packages.TestRunPluginBreakOnFailure.devdoc
+- perl536Packages.TestRunPluginColorFileVerdicts
+- perl536Packages.TestRunPluginColorFileVerdicts.devdoc
+- perl536Packages.TestRunPluginColorSummary
+- perl536Packages.TestRunPluginColorSummary.devdoc
+- perl536Packages.TestRunPluginTrimDisplayedFilenames
+- perl536Packages.TestRunPluginTrimDisplayedFilenames.devdoc
+- perl536Packages.X11IdleTime
+- perl536Packages.X11IdleTime.devdoc
+- perl536Packages.YAMLLibYAML
+- perl536Packages.YAMLLibYAML.devdoc
+- perl536Packages.Yancy
+- perl536Packages.Yancy.devdoc
+- perl538Packages.CPAN
+- perl538Packages.CPAN.devdoc
+- perl538Packages.CatalystControllerHTMLFormFu
+- perl538Packages.CatalystControllerHTMLFormFu.devdoc
+- perl538Packages.Catmandu
+- perl538Packages.Catmandu.devdoc
+- perl538Packages.GraphicsColor
+- perl538Packages.GraphicsColor.devdoc
+- perl538Packages.HTMLFormFu
+- perl538Packages.HTMLFormFu.devdoc
+- perl538Packages.HTMLFormFuMultiForm
+- perl538Packages.HTMLFormFuMultiForm.devdoc
+- perl538Packages.InlineC
+- perl538Packages.InlineC.devdoc
+- perl538Packages.JSONValidator
+- perl538Packages.JSONValidator.devdoc
+- perl538Packages.MailDKIM
+- perl538Packages.MailDKIM.devdoc
+- perl538Packages.Minion
+- perl538Packages.Minion.devdoc
+- perl538Packages.MinionBackendRedis
+- perl538Packages.MinionBackendRedis.devdoc
+- perl538Packages.MinionBackendSQLite
+- perl538Packages.MinionBackendSQLite.devdoc
+- perl538Packages.MinionBackendmysql
+- perl538Packages.MinionBackendmysql.devdoc
+- perl538Packages.MojoliciousPluginOpenAPI
+- perl538Packages.MojoliciousPluginOpenAPI.devdoc
+- perl538Packages.MooseXStorage
+- perl538Packages.MooseXStorage.devdoc
+- perl538Packages.MooseXStorageFormatJSONpm
+- perl538Packages.MooseXStorageFormatJSONpm.devdoc
+- perl538Packages.MustacheSimple
+- perl538Packages.MustacheSimple.devdoc
+- perl538Packages.OpenAPIClient
+- perl538Packages.OpenAPIClient.devdoc
+- perl538Packages.PDL
+- perl538Packages.PDL.devdoc
+- perl538Packages.Swim
+- perl538Packages.Swim.devdoc
+- perl538Packages.TaskCatalystTutorial
+- perl538Packages.TaskCatalystTutorial.devdoc
+- perl538Packages.TaskFreecellSolverTesting
+- perl538Packages.TaskFreecellSolverTesting.devdoc
+- perl538Packages.TaskTestRunAllPlugins
+- perl538Packages.TaskTestRunAllPlugins.devdoc
+- perl538Packages.TestRunCmdLine
+- perl538Packages.TestRunCmdLine.devdoc
+- perl538Packages.TestRunPluginAlternateInterpreters
+- perl538Packages.TestRunPluginAlternateInterpreters.devdoc
+- perl538Packages.TestRunPluginBreakOnFailure
+- perl538Packages.TestRunPluginBreakOnFailure.devdoc
+- perl538Packages.TestRunPluginColorFileVerdicts
+- perl538Packages.TestRunPluginColorFileVerdicts.devdoc
+- perl538Packages.TestRunPluginColorSummary
+- perl538Packages.TestRunPluginColorSummary.devdoc
+- perl538Packages.TestRunPluginTrimDisplayedFilenames
+- perl538Packages.TestRunPluginTrimDisplayedFilenames.devdoc
+- perl538Packages.X11IdleTime
+- perl538Packages.X11IdleTime.devdoc
+- perl538Packages.YAMLLibYAML
+- perl538Packages.YAMLLibYAML.devdoc
+- perl538Packages.Yancy
+- perl538Packages.Yancy.devdoc
+- polybarFull
+- powerline (python311Packages.powerline)
+- powerline.dist (python311Packages.powerline.dist)
+- pysolfc
+- pysolfc.dist
+- python311Packages.i3ipc
+- python311Packages.i3ipc.dist
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- slimserver
+- spamassassin
+- spamassassin.devdoc
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
+- sympa
+- xkb-switch-i3

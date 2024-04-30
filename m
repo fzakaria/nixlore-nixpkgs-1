@@ -1,40 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.wktutils: 1.1.6 -> 2.0.0
-Date: Tue, 30 Apr 2024 06:47:13 +0000
-Message-ID: <307919.patch.00fc2d271cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.wktutils: refactor
+Date: Tue, 30 Apr 2024 06:47:14 +0000
+Message-ID: <307919.patch.89367b288689@nixpkgs.nixlore.dev>
 In-Reply-To: <307919@nixpkgs.nixlore.dev>
 References: <307919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307919/commits/00fc2d271cfd25b03990c72b20e93c6f96c7f7ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307919/commits/89367b288689bb4da17a43d8fde71441dd919221
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wktutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/wktutils/default.nix       | 31 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wktutils/default.nix b/pkgs/development/python-modules/wktutils/default.nix
-index 549e7f480b08..6b78ba959946 100644
+index 6b78ba959946..1324922e2743 100644
 --- a/pkgs/development/python-modules/wktutils/default.nix
 +++ b/pkgs/development/python-modules/wktutils/default.nix
-@@ -18,7 +18,7 @@
- 
+@@ -3,15 +3,14 @@
+ , dateparser
+ , defusedxml
+ , fetchFromGitHub
+-, fiona
+ , geomet
+ , geopandas
+ , kml2geojson
+ , pyshp
+ , pythonOlder
+ , pyyaml
+-, regex
+ , requests
++, setuptools-scm
+ , shapely
+ , scikit-learn
+ }:
+@@ -19,7 +18,7 @@
  buildPythonPackage rec {
    pname = "wktutils";
--  version = "1.1.6";
-+  version = "2.0.0";
-   format = "setuptools";
+   version = "2.0.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "asfadmin";
-     repo = "Discovery-WKTUtils";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PFeIMIFOff9ztdmIP7jcFzKkmhm01G0QnDm20AafUsg=";
-+    hash = "sha256-mB+joEZq/aFPcRqFAzPgwG26Wi7WiRCeQeFottk+4Ho=";
+ 
+@@ -30,25 +29,32 @@ buildPythonPackage rec {
+     hash = "sha256-mB+joEZq/aFPcRqFAzPgwG26Wi7WiRCeQeFottk+4Ho=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"twine",' ""
++  '';
++
++  build-system = [
++    setuptools-scm
++  ];
++
++  dependencies = [
+     dateparser
+     defusedxml
+-    fiona
+     geomet
+     geopandas
+     kml2geojson
+     pyshp
+     pyyaml
+-    regex
+-    requests
+     shapely
+-    scikit-learn
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "sklearn" "scikit-learn"
+-  '';
++  passthru.optional-dependencies = {
++    extras = [
++      requests
++      scikit-learn
++    ];
++  };
+ 
+   # Module doesn't have tests
+   doCheck = false;
+@@ -60,6 +66,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Collection of tools for handling WKTs";
+     homepage = "https://github.com/asfadmin/Discovery-WKTUtils";
++    changelog = "https://github.com/asfadmin/Discovery-WKTUtils/blob/v${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };

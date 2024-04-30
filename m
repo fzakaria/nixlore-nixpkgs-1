@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.litellm: 1.35.26 -> 1.35.32
-Date: Tue, 30 Apr 2024 16:43:44 +0000
-Message-ID: <308044.patch.86d2bf5e9385@nixpkgs.nixlore.dev>
-In-Reply-To: <308044@nixpkgs.nixlore.dev>
-References: <308044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Blender darwin
+Date: Tue, 30 Apr 2024 16:45:50 +0000
+Message-ID: <307833.rc1585191705@nixpkgs.nixlore.dev>
+In-Reply-To: <307833.rc1585183841@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev> <307833.rc1585183841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308044/commits/86d2bf5e93853776f1b1d706a70db49f0b2da44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1585191705
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litellm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -95,6 +99,8 @@ let
+>      url = "https://developer.download.nvidia.com/redist/optix/v7.3/OptiX-7.3.0-Include.zip";
+>      hash = "sha256-aMrp0Uff4c3ICRn4S6zedf6Q4Mc0/duBhKwKgYgMXVU=";
+>    };
+> +  BLENDER_EXE =
+> +    if stdenv.isDarwin then "Applications/Blender.app/Contents/MacOS/Blender" else "bin/blender";
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index a4cb72860af8..25c8068a199a 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.35.26";
-+  version = "1.35.32";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "BerriAI";
-     repo = "litellm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GJ7Gnt9LyKgiD0VvRP2wKeF3sOzDimVVIz2BRIKuAqg=";
-+    hash = "sha256-vNmhFd1lm1pfni2ZK0DshBC9cDRiSWhXTUHAPh/oGJc=";
-   };
- 
-   postPatch = ''
+thats a neat idea! I'll look into it!

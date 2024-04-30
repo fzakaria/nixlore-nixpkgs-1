@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.32 -> 0.2.34
-Date: Tue, 30 Apr 2024 07:06:31 +0000
-Message-ID: <307925.patch.cca116c1701c@nixpkgs.nixlore.dev>
-In-Reply-To: <307925@nixpkgs.nixlore.dev>
-References: <307925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-gtk-theme: 2023-06-20 -> 2024-04-28
+Date: Tue, 30 Apr 2024 07:07:11 +0000
+Message-ID: <307603.merged.1714460831@nixpkgs.nixlore.dev>
+In-Reply-To: <307603@nixpkgs.nixlore.dev>
+References: <307603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307925/commits/cca116c1701c3dcb0d34973049a08fb29ad872e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307603
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index bd08268d5928..736d546ff2aa 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.32";
-+  version = "0.2.34";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-4pMIL/wru9uE8Uyp/qvmo6IJxFcB0HLUHRSSV6DoI3g=";
-+    hash = "sha256-+EzI17pnqO19A+KW1AsHtBpYZq1aENA03RkK03j31LI=";
-   };
- 
--  cargoHash = "sha256-N1NZONY8y88diAbWn+UaSHGpd4r7naxFWVmCyJkL3tQ=";
-+  cargoHash = "sha256-VIfT7cXrXBE9mfHpDCI3diSD9ToRPH6UUP7ZOWvumbU=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as 9e6946286bf19a9abaf1f1dcf54fad028b88a3ef.

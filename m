@@ -1,34 +1,95 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/gvariant: Fix error message for unsupported primitives
-Date: Tue, 30 Apr 2024 22:13:15 +0000
-Message-ID: <308111.patch.d248f5786017@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/gvariant: Use more specific instructions for int and attrset
+Date: Tue, 30 Apr 2024 22:13:16 +0000
+Message-ID: <308111.patch.0b404daeaf37@nixpkgs.nixlore.dev>
 In-Reply-To: <308111@nixpkgs.nixlore.dev>
 References: <308111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308111/commits/d248f5786017607f828603866ed4cfae03614700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308111/commits/0b404daeaf370eaff501d566b31d3f59e49e05e9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, passing an integer to a setting will fail with a confusing error:
-
-    error: cannot coerce an integer to a string
 ---
- lib/gvariant.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/gvariant.nix | 59 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
 diff --git a/lib/gvariant.nix b/lib/gvariant.nix
-index 708213224d3e..222267f60d8e 100644
+index 222267f60d8e..54aa4ea80571 100644
 --- a/lib/gvariant.nix
 +++ b/lib/gvariant.nix
-@@ -71,7 +71,7 @@ rec {
+@@ -53,6 +53,53 @@ rec {
+ 
+   inherit type isGVariant;
+ 
++  intConstructors = [
++    {
++      name = "mkInt32";
++      type = type.int32;
++      min = -2147483648;
++      max = 2147483647;
++    }
++    {
++      name = "mkUint32";
++      type = type.uint32;
++      min = 0;
++      max = 4294967295;
++    }
++    {
++      name = "mkInt64";
++      type = type.int64;
++      # Nix does not support such large numbers.
++      min = null;
++      max = null;
++    }
++    {
++      name = "mkUint64";
++      type = type.uint64;
++      min = 0;
++      # Nix does not support such large numbers.
++      max = null;
++    }
++    {
++      name = "mkInt16";
++      type = type.int16;
++      min = -32768;
++      max = 32767;
++    }
++    {
++      name = "mkUint16";
++      type = type.uint16;
++      min = 0;
++      max = 65535;
++    }
++    {
++      name = "mkUchar";
++      type = type.uchar;
++      min = 0;
++      max = 255;
++    }
++  ];
++
+   /* Returns the GVariant value that most closely matches the given Nix value.
+      If no GVariant value can be found unambiguously then error is thrown.
+ 
+@@ -70,6 +117,18 @@ rec {
+       mkArray v
      else if isGVariant v then
        v
++    else if builtins.isInt v then
++      let
++        validConstructors = builtins.filter ({ min, max, ... }: (min == null || min <= v) && (max == null || v <= max)) intConstructors;
++      in
++      throw ''
++        The GVariant type for number “${builtins.toString v}” is unclear.
++        Please wrap the value with one of the following, depending on the value type in GSettings schema:
++
++        ${lib.concatMapStringsSep "\n" ({ name, type, ...}: "- `lib.gvariant.${name}` for `${type}`") validConstructors}
++      ''
++    else if builtins.isAttrs v then
++      throw "Cannot construct GVariant value from an attribute set. If you want to construct a dictionary, you will need to create an array containing items constructed with `lib.gvariant.mkDictionaryEntry`."
      else
--      throw "The GVariant type of ${v} can't be inferred.";
-+      throw "The GVariant type of “${builtins.typeOf v}” can't be inferred.";
- 
-   /* Returns the GVariant array from the given type of the elements and a Nix list.
+       throw "The GVariant type of “${builtins.typeOf v}” can't be inferred.";
  

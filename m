@@ -1,49 +1,59 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Use substitute --replace-fail in manuals
-Date: Tue, 30 Apr 2024 17:22:52 +0000
-Message-ID: <308056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Use substitute --replace-fail in manuals
+Date: Tue, 30 Apr 2024 17:22:53 +0000
+Message-ID: <308056.patch.f4331cdeecb6@nixpkgs.nixlore.dev>
+In-Reply-To: <308056@nixpkgs.nixlore.dev>
+References: <308056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308056/commits/f4331cdeecb65a9e3f6560993a3c3a320eb694fb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This fixes a warning about --replace being deprecated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/default.nix              | 2 +-
+ nixos/doc/manual/default.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308056
-base-commit: dd876cf057c22896669b65899ce479aeeb6ee0b6
+diff --git a/doc/default.nix b/doc/default.nix
+index 76aba1a03eaf..ca4091dc222c 100644
+--- a/doc/default.nix
++++ b/doc/default.nix
+@@ -111,7 +111,7 @@ in pkgs.stdenv.mkDerivation {
+       ${lib-docs}/index.md \
+       > ./functions/library.md
+     substitute ./manual.md.in ./manual.md \
+-      --replace '@MANUAL_VERSION@' '${pkgs.lib.version}'
++      --replace-fail '@MANUAL_VERSION@' '${pkgs.lib.version}'
+ 
+     mkdir -p out/media
+ 
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 558fec4cab92..80916e9733c5 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -80,17 +80,17 @@ let
+     cp -r --no-preserve=all $inputs/* .
+ 
+     substituteInPlace ./manual.md \
+-      --replace '@NIXOS_VERSION@' "${version}"
++      --replace-fail '@NIXOS_VERSION@' "${version}"
+     substituteInPlace ./configuration/configuration.md \
+-      --replace \
++      --replace-fail \
+           '@MODULE_CHAPTERS@' \
+           ${escapeShellArg (concatMapStringsSep "\n" (p: "${p.value}") config.meta.doc)}
+     substituteInPlace ./nixos-options.md \
+-      --replace \
++      --replace-fail \
+         '@NIXOS_OPTIONS_JSON@' \
+         ${optionsDoc.optionsJSON}/${common.outputPath}/options.json
+     substituteInPlace ./development/writing-nixos-tests.section.md \
+-      --replace \
++      --replace-fail \
+         '@NIXOS_TEST_OPTIONS_JSON@' \
+         ${testOptionsDoc.optionsJSON}/${common.outputPath}/options.json
+     sed -e '/@PYTHON_MACHINE_METHODS@/ {' -e 'r ${testDriverMachineDocstrings}/machine-methods.md' -e 'd' -e '}' \

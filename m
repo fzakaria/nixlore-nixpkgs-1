@@ -1,17 +1,28 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cloud-sdk: Fix build warnings
-Date: Tue, 30 Apr 2024 21:35:15 +0000
-Message-ID: <307921.c2087411382@nixpkgs.nixlore.dev>
-In-Reply-To: <307921@nixpkgs.nixlore.dev>
-References: <307921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
+Date: Tue, 30 Apr 2024 21:37:51 +0000
+Message-ID: <307838.rc1585551365@nixpkgs.nixlore.dev>
+In-Reply-To: <307838.patch.b4fbf5f8277e@nixpkgs.nixlore.dev>
+References: <307838@nixpkgs.nixlore.dev> <307838.patch.b4fbf5f8277e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307921#issuecomment-2087411382
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#discussion_r1585551365
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer commits title in lowercase. But LGTM.
+> diff --git a/pkgs/development/python-modules/gpt-2-simple/default.nix b/pkgs/development/python-modules/gpt-2-simple/default.nix
+> @@ -15,8 +15,6 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ regex requests tqdm numpy toposort tensorflow ];
+>  
+> -  dontCheck = true; # no tests in upstream
 
-Thanks, I'll keep that in mind for next time :)
+this breaks the build (tested x86_64-linux)
+
+please:
+```suggestion
+
+  doCheck = false; # no tests in upstream
+```

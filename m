@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.mtree: Needs explicit callPackage
-Date: Tue, 30 Apr 2024 14:41:10 +0000
-Message-ID: <308012.c2085532865@nixpkgs.nixlore.dev>
-In-Reply-To: <308012@nixpkgs.nixlore.dev>
-References: <308012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanshi: 1.5.1 -> 1.6.0
+Date: Tue, 30 Apr 2024 14:41:41 +0000
+Message-ID: <307991.c2085534160@nixpkgs.nixlore.dev>
+In-Reply-To: <307991@nixpkgs.nixlore.dev>
+References: <307991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308012#issuecomment-2085532865
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307991#issuecomment-2085534160
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais following https://github.com/NixOS/nixpkgs/pull/305864#issuecomment-2081580848, I confirmed this fixes `evdev-proto`.
+Result of `nixpkgs-review pr 307991` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- kanshi
+- libscfg

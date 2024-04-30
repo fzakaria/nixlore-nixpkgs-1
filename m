@@ -1,54 +1,119 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scotch: use fetchFromGitLab, format and move to pkgs/by-name
-Date: Tue, 30 Apr 2024 14:00:24 +0000
-Message-ID: <308004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scotch: move to pkgs/by-name
+Date: Tue, 30 Apr 2024 14:00:25 +0000
+Message-ID: <308004.patch.5f1a99cdaa51@nixpkgs.nixlore.dev>
+In-Reply-To: <308004@nixpkgs.nixlore.dev>
+References: <308004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308004/commits/5f1a99cdaa5113174815f73741ebb20496c92b7f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After this PR, the sources will be fetched from the GitLab repository of `scotch` instead of  the weird tarball download link
-
-I ran `diff -r` on the before and after results and the binaries seem to be the same.
-
-Not sure why, but using `cd src` instead of `sourceRoot` was needed only for the git repo.
-(It was trying to create a directory outside of `$sourceRoot`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/math/scotch/default.nix           | 36 -------------------
+ pkgs/by-name/sc/scotch/package.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/science/math/scotch/default.nix
+ create mode 100644 pkgs/by-name/sc/scotch/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308004
-base-commit: 785b5ad545e996e8532762805b848c77a2a1bd98
+diff --git a/pkgs/applications/science/math/scotch/default.nix b/pkgs/applications/science/math/scotch/default.nix
+deleted file mode 100644
+index 1eb057cfc7c5..000000000000
+--- a/pkgs/applications/science/math/scotch/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, fetchurl, bison, mpi, flex, zlib}:
+-
+-stdenv.mkDerivation rec {
+-  version = "6.1.1";
+-  pname = "scotch";
+-  src_name = "scotch_${version}";
+-
+-  buildInputs = [ bison mpi flex zlib ];
+-
+-  src = fetchurl {
+-    url = "https://gforge.inria.fr/frs/download.php/file/34618/${src_name}.tar.gz";
+-    sha256 = "sha256-OQUvWf9HSkppzvwlzzyvhClACIneugEO5kA8oYj4sxE=";
+-  };
+-
+-  sourceRoot = "${src_name}/src";
+-
+-  preConfigure = ''
+-    ln -s Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
+-  '';
+-
+-  buildFlags = [ "scotch ptscotch" ];
+-  installFlags = [ "prefix=\${out}" ];
+-
+-  meta = {
+-    description = "Graph and mesh/hypergraph partitioning, graph clustering, and sparse matrix ordering";
+-    longDescription = ''
+-      Scotch is a software package for graph and mesh/hypergraph partitioning, graph clustering,
+-      and sparse matrix ordering.
+-    '';
+-    homepage = "http://www.labri.fr/perso/pelegrin/scotch";
+-    license = lib.licenses.cecill-c;
+-    maintainers = [ lib.maintainers.bzizou ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+-
+diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
+new file mode 100644
+index 000000000000..1eb057cfc7c5
+--- /dev/null
++++ b/pkgs/by-name/sc/scotch/package.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenv, fetchurl, bison, mpi, flex, zlib}:
++
++stdenv.mkDerivation rec {
++  version = "6.1.1";
++  pname = "scotch";
++  src_name = "scotch_${version}";
++
++  buildInputs = [ bison mpi flex zlib ];
++
++  src = fetchurl {
++    url = "https://gforge.inria.fr/frs/download.php/file/34618/${src_name}.tar.gz";
++    sha256 = "sha256-OQUvWf9HSkppzvwlzzyvhClACIneugEO5kA8oYj4sxE=";
++  };
++
++  sourceRoot = "${src_name}/src";
++
++  preConfigure = ''
++    ln -s Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
++  '';
++
++  buildFlags = [ "scotch ptscotch" ];
++  installFlags = [ "prefix=\${out}" ];
++
++  meta = {
++    description = "Graph and mesh/hypergraph partitioning, graph clustering, and sparse matrix ordering";
++    longDescription = ''
++      Scotch is a software package for graph and mesh/hypergraph partitioning, graph clustering,
++      and sparse matrix ordering.
++    '';
++    homepage = "http://www.labri.fr/perso/pelegrin/scotch";
++    license = lib.licenses.cecill-c;
++    maintainers = [ lib.maintainers.bzizou ];
++    platforms = lib.platforms.linux;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eaba80f5715d..db156a5eee06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39056,8 +39056,6 @@ with pkgs;
+ 
+   scilla = callPackage ../tools/security/scilla { };
+ 
+-  scotch = callPackage ../applications/science/math/scotch { };
+-
+   mininet = callPackage ../tools/virtualization/mininet { };
+ 
+   msieve = callPackage ../applications/science/math/msieve { };

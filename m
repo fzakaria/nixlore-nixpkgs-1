@@ -1,27 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stepcli: cleanup
-Date: Tue, 30 Apr 2024 02:47:47 +0000
-Message-ID: <307846.rc1584061713@nixpkgs.nixlore.dev>
-In-Reply-To: <307846.rc1583918128@nixpkgs.nixlore.dev>
-References: <307846@nixpkgs.nixlore.dev> <307846.rc1583918128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: default to version 8.19
+Date: Tue, 30 Apr 2024 02:48:31 +0000
+Message-ID: <307816.r2030101334@nixpkgs.nixlore.dev>
+In-Reply-To: <307816@nixpkgs.nixlore.dev>
+References: <307816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307846#discussion_r1584061713
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307816#pullrequestreview-2030101334
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
-> @@ -3,10 +3,11 @@
-> [...]
-> -
-> -buildGoModule rec {
-> -  pname = "step-cli";
-> +let
->    version = "0.26.1";
-> +in
-> +buildGoModule {
-> +  pname = "step-cli";
+Approved.
 
-Okay. Either way still needs a change to build properly.
+LGTM, I do not see any other breaking packages besides `why3`.
+
+Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>

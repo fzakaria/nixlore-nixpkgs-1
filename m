@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.1.1 -> 11.2.0
-Date: Tue, 30 Apr 2024 12:44:18 +0000
-Message-ID: <307982.patch.08270893ae3f@nixpkgs.nixlore.dev>
-In-Reply-To: <307982@nixpkgs.nixlore.dev>
-References: <307982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgo: 0.5.4 -> 0.5.6c
+Date: Tue, 30 Apr 2024 12:45:27 +0000
+Message-ID: <307774.r2031241684@nixpkgs.nixlore.dev>
+In-Reply-To: <307774@nixpkgs.nixlore.dev>
+References: <307774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307982/commits/08270893ae3faa20b9a5b2a16eb22a13d256dda7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307774#pullrequestreview-2031241684
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 341c6f1d3f1c..1c221457a06e 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.1.1";
-+  version = "11.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oc/3YHTeZbUoqcG39ot3CSa77TvIRLJLKVxJAmlAmjs=";
-+    hash = "sha256-KjF1tVeASK+psbcf/ND+SRCXYJog74O3Qm2yRGLN6LI=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-AYHnNrn5RXmhYObUmR9AbgI0BXlONYlZchUT+6Yh5F0=";
-+  vendorHash = "sha256-HKqUBtr6qidBx4SoiWkCdwri3dCrxXMPMSb/X7h+WBs=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

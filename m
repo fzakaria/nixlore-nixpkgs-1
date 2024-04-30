@@ -1,29 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "samrose" <samrose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos-rebuild: Add missing passed-through options to man page and completion
-Date: Tue, 30 Apr 2024 03:16:36 +0000
-Message-ID: <305639.rc1584075357@nixpkgs.nixlore.dev>
-In-Reply-To: <305639.rc1584074946@nixpkgs.nixlore.dev>
-References: <305639@nixpkgs.nixlore.dev> <305639.rc1584074946@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 03:17:03 +0000
+Message-ID: <305639.r2030121545@nixpkgs.nixlore.dev>
+In-Reply-To: <305639@nixpkgs.nixlore.dev>
+References: <305639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305639#discussion_r1584075357
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305639#pullrequestreview-2030121545
+X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild b/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-> @@ -71,7 +72,14 @@ _nixos-rebuild() {
-> [...]
-> +    --quiet
-> +    --print-build-logs -L
-> +    --no-build-output -Q
-> +    --fallback
-> +    --refresh
-> +    --repair
->      -I # NIX_PATH
-> +    --offline # --no-net not suggested, deprecated
+Github says there is an error in CODEOWNERS related to jonringer being listed there, but being an "unkown owner"
 
-Hm? I don't understand.
-
-`--no-net` is a now deprecated `nix` argument. So I'm not adding it to the bash completion. Does that help?
+I didn't know if that would impact merging this change, but thought I'd mention it

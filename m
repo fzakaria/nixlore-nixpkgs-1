@@ -1,21 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 30 Apr 2024 05:16:01 +0000
-Message-ID: <307833.c2084397646@nixpkgs.nixlore.dev>
-In-Reply-To: <307833@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openasar: unstable-2023-10-24 -> 0-unstable-2024-01-13, move out of discord, adpot, update script
+Date: Tue, 30 Apr 2024 05:16:18 +0000
+Message-ID: <307836.rc1584143835@nixpkgs.nixlore.dev>
+In-Reply-To: <307836.patch.8852469565ce@nixpkgs.nixlore.dev>
+References: <307836@nixpkgs.nixlore.dev> <307836.patch.8852469565ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#issuecomment-2084397646
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307836#discussion_r1584143835
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I stopped commenting the final commit at some point because there were too many seemingly-unrelated unexplained changes. Please make atomic commits.
+> diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
+> @@ -40,11 +40,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    meta = with lib; {
+>      description = "Open-source alternative of Discord desktop's \"app.asar\".";
+>      homepage = "https://openasar.dev";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ ];
+> +    license = licenses.agpl3Only;
+> +    maintainers = with maintainers; [ jopejoe1 ];
 
-First: Thank you for taking your time reviewing!
-
-The changes do concern non-darwin, since (e.g. the inclusion of sse2neon or materialx) can be used in the non-darwin build, too. Ijust  worked on this with both in mind and didn't see any reason to not include it in the non-darwin build, too. 
-
-But of course this should go into a seperate commit. I'll work through your comments and split the blender commit into seperate ones.
+Feel free to add me too :D

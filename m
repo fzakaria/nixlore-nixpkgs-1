@@ -1,83 +1,51 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] hotdoc: 0.15 -> 0.16
-Date: Tue, 30 Apr 2024 10:14:17 +0000
-Message-ID: <307960.patch.7cf0402c9f68@nixpkgs.nixlore.dev>
-In-Reply-To: <307960@nixpkgs.nixlore.dev>
-References: <307960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/restic: Use cat config in pre-start repo initialization check
+Date: Tue, 30 Apr 2024 10:25:39 +0000
+Message-ID: <307962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960/commits/7cf0402c9f680c0f5db65c50dc1326dd108b9826
-X-GitHub-Login: lxsameer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307962
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/hotdoc/default.nix | 25 ++++++++---------------
- 1 file changed, 9 insertions(+), 16 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-index 4f58f961b9f8..fbb4b2017ff4 100644
---- a/pkgs/development/tools/hotdoc/default.nix
-+++ b/pkgs/development/tools/hotdoc/default.nix
-@@ -1,9 +1,9 @@
- { lib
- , stdenv
- , buildPythonApplication
--, fetchpatch
- , fetchPypi
- , pytestCheckHook
-+, python
- , pkg-config
- , cmake
- , flex
-@@ -28,22 +28,14 @@
- 
- buildPythonApplication rec {
-   pname = "hotdoc";
--  version = "0.15";
-+  version = "0.16";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sfQ/iBd1Z+YqnaOg8j32rC2iucdiiK3Tff9NfYFnQyc=";
-+    hash = "sha256-rxhW1U+d0j4FOKfcRCO2nSndf1Sk/m40hEYGq1Gj6rM=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-test-hotdoc.patch";
--      url = "https://github.com/hotdoc/hotdoc/commit/d2415a520e960a7b540742a0695b699be9189540.patch";
--      hash = "sha256-9ORZ91c+/oRqEp2EKXjKkz7u8mLnWCq3uPsc3G4NB9E=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     cmake
-@@ -86,7 +78,7 @@ buildPythonApplication rec {
-   ];
- 
-   # Run the tests by package instead of current dir
--  pytestFlagsArray = [ "--pyargs" "hotdoc" ];
-+  pytestFlagsArray = [ "${builtins.placeholder "out"}/${python.sitePackages}" "--pyargs" "hotdoc" ];
- 
-   disabledTests = [
-     # Test does not correctly handle path normalization for test comparison
-@@ -99,10 +91,11 @@ buildPythonApplication rec {
-   # Hardcode libclang paths
-   postPatch = ''
-     substituteInPlace hotdoc/extensions/c/c_extension.py \
--      --replace "shutil.which('llvm-config')" 'True' \
--      --replace "subprocess.check_output(['llvm-config', '--version']).strip().decode()" '"${lib.versions.major llvmPackages.libclang.version}"' \
--      --replace "subprocess.check_output(['llvm-config', '--prefix']).strip().decode()" '"${llvmPackages.libclang.lib}"' \
--      --replace "subprocess.check_output(['llvm-config', '--libdir']).strip().decode()" '"${llvmPackages.libclang.lib}/lib"'
-+      --replace-fail "shutil.which('llvm-config')" 'True' \
-+      --replace-fail "$(echo -e "subprocess.check_output(\n            ['clang', '--print-resource-dir']).strip().decode()")" '""' \
-+      --replace-fail "$(echo -e "subprocess.check_output(\n        ['llvm-config', '--version']).strip().decode()")" '"${lib.versions.major llvmPackages.libclang.version}"' \
-+      --replace-fail "$(echo -e "subprocess.check_output(\n        ['llvm-config', '--prefix']).strip().decode()")" '"${llvmPackages.libclang.lib}"' \
-+      --replace-fail "subprocess.check_output(['llvm-config', '--libdir']).strip().decode()" '"${llvmPackages.libclang.lib}/lib"'
-   '';
- 
-   # Make pytest run from a temp dir to have it pick up installed package for cmark
+Use cat config command in pre-start command for repo initialization check, per upstream recommendation in https://github.com/restic/restic/issues/1690
+
+This is to prevent logs from becoming unwieldy with large repo listings.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/307962
+base-commit: 8a23e9931979fe31b76de903816b018da575f6e4

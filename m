@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zef: 0.21.4 -> 0.22.0
-Date: Tue, 30 Apr 2024 12:40:54 +0000
-Message-ID: <307778.merged.1714480854@nixpkgs.nixlore.dev>
-In-Reply-To: <307778@nixpkgs.nixlore.dev>
-References: <307778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zimfw: 1.13.0 -> 1.13.1
+Date: Tue, 30 Apr 2024 12:41:30 +0000
+Message-ID: <307777.r2031228981@nixpkgs.nixlore.dev>
+In-Reply-To: <307777@nixpkgs.nixlore.dev>
+References: <307777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307777#pullrequestreview-2031228981
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ea9292b7292eb0285594db678f14fd5076ca92.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

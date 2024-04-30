@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/parsedmarc: Fix default of smtp.to
-Date: Mon, 29 Apr 2024 14:28:42 +0000
-Message-ID: <279068.closed.1714400922@nixpkgs.nixlore.dev>
-In-Reply-To: <279068@nixpkgs.nixlore.dev>
-References: <279068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove `multiArch=false` and wrong usage of `extraPkgs`
+Date: Tue, 30 Apr 2024 15:42:40 +0000
+Message-ID: <279260.c2085720518@nixpkgs.nixlore.dev>
+In-Reply-To: <279260@nixpkgs.nixlore.dev>
+References: <279260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279260#issuecomment-2085720518
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm waiting for comments before proceeding further.

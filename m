@@ -1,51 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.spyder: 5.5.3 -> 5.5.4
-Date: Tue, 30 Apr 2024 21:36:32 +0000
-Message-ID: <308103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.spyder: 5.5.3 -> 5.5.4
+Date: Tue, 30 Apr 2024 21:36:33 +0000
+Message-ID: <308103.patch.780ac74e4a8a@nixpkgs.nixlore.dev>
+In-Reply-To: <308103@nixpkgs.nixlore.dev>
+References: <308103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308103/commits/780ac74e4a8af8ff01139e5c213b75028e4cfac0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md
-
-cc @gebner
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/spyder/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308103
-base-commit: 1207d1b4ac411eda37b97d91b2d535e20a6cd6fd
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index fb28f0bf6207..edefde907e2c 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -15,6 +15,7 @@
+ , nbconvert
+ , numpy
+ , numpydoc
++, pickleshare
+ , psutil
+ , pygments
+ , pylint-venv
+@@ -33,6 +34,7 @@
+ , rope
+ , rtree
+ , scipy
++, setuptools
+ , spyder-kernels
+ , textdistance
+ , three-merge
+@@ -41,25 +43,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "spyder";
+-  version = "5.5.3";
+-  format = "setuptools";
++  version = "5.5.4";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-i3OEKbiELfEmgff3EQfr6xGc74f1kMx1e+PbbXprkis=";
++    hash = "sha256-UiIyoFREfd3gV0uhSgZ8TVFQiP3yprrBZDOm3+8Dge0=";
+   };
+ 
+   patches = [
+     ./dont-clear-pythonpath.patch
+   ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     pyqtwebengine.wrapQtAppsHook
++    setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     atomicwrites
+     chardet
+     cloudpickle
+@@ -73,6 +76,7 @@ buildPythonPackage rec {
+     nbconvert
+     numpy
+     numpydoc
++    pickleshare
+     psutil
+     pygments
+     pylint-venv

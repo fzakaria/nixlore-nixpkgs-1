@@ -1,27 +1,21 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanshi: 1.5.1 -> 1.6.0
-Date: Tue, 30 Apr 2024 13:54:07 +0000
-Message-ID: <307991.rc1584874256@nixpkgs.nixlore.dev>
-In-Reply-To: <307991.patch.7d80dc714277@nixpkgs.nixlore.dev>
-References: <307991@nixpkgs.nixlore.dev> <307991.patch.7d80dc714277@nixpkgs.nixlore.dev>
+Subject: Re: gdm: nixos /var/lib/AccountsService/users/$username file is patched by services.displayManager.preStart
+Date: Tue, 30 Apr 2024 13:58:19 +0000
+Message-ID: <307993.c2085412821@nixpkgs.nixlore.dev>
+In-Reply-To: <307993@nixpkgs.nixlore.dev>
+References: <307993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307991#discussion_r1584874256
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307993#issuecomment-2085412821
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/kanshi/default.nix b/pkgs/tools/wayland/kanshi/default.nix
-> @@ -8,25 +8,30 @@
-> [...]
->    depsBuildBuild = [
->      pkg-config
->    ];
->    nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-scanner ];
-> -  buildInputs = [ wayland libvarlink ];
-> +  buildInputs = [ wayland libvarlink libscfg ];
-> +
-> +  env.NIX_CFLAGS_COMPILE = toString [
+That is working as expected. The purpose of `services.displayManager.defaultSession` is to set all users’ default session to the one specified. (And there is really no other way to do that.)
 
-There is probably a more standard way to do this, but it's fine
+To allow setting different sessions for each user, the following options exist:
+
+- Add support for declarative and immutable AccountsService per-user configs. But since AccountsService is designed with being able to edit those files in mind and the API [discards errors](https://gitlab.freedesktop.org/accountsservice/accountsservice/-/issues/7), it is probably not a good idea to promote that.
+
+- Change `set-session.py` to support different sessions for different users.

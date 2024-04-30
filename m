@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kanata: 1.5.0 -> 1.6.0
-Date: Tue, 30 Apr 2024 08:45:46 +0000
-Message-ID: <306546.rc1584378508@nixpkgs.nixlore.dev>
-In-Reply-To: <306546.rc1578418144@nixpkgs.nixlore.dev>
-References: <306546@nixpkgs.nixlore.dev> <306546.rc1578418144@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 08:52:40 +0000
+Message-ID: <306546.c2084750607@nixpkgs.nixlore.dev>
+In-Reply-To: <306546@nixpkgs.nixlore.dev>
+References: <306546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1584378508
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546#issuecomment-2084750607
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
-> @@ -8,16 +8,16 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-ci/0Ksmi0uNHIvpZlihWvGeNabzmk+k3fUeuMDVpFeE=";
-> +    sha256 = "sha256-UZ6WoUZcnqN9k277ikix91UTnqQsUgZW69vbSNNbyHU=";
->    };
->  
-> -  cargoHash = "sha256-IzgVF6SHJjOB48VehQ5taD5iWQXFKLcVBWTEl3ArkGQ=";
-> +  cargoHash = "sha256-DLOQnQJtrR7A/elOTVXEnIdLM/FuWYWAPqpbSAXHDMo=";
+To get this update into NixOS 24.05, this PR needs to be merged before 2024-05-01.
 
-If the Rust team approves the pattern, we could unblock some PRs made by r-ryantm, for example #276488.
+@bmanuel Does the updated PR work on darwin systems?

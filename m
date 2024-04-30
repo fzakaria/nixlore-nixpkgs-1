@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.4.3 -> 2.4.4
-Date: Tue, 30 Apr 2024 22:31:35 +0000
-Message-ID: <307988.c2087602434@nixpkgs.nixlore.dev>
-In-Reply-To: <307988@nixpkgs.nixlore.dev>
-References: <307988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] scenefx: init at 0.1; swayfx-unwrapped: 0.3.2 -> 0.4, decouple from sway-unwrapped and other cleanup
+Date: Tue, 30 Apr 2024 22:36:42 +0000
+Message-ID: <307813.merged.1714516602@nixpkgs.nixlore.dev>
+In-Reply-To: <307813@nixpkgs.nixlore.dev>
+References: <307813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307988#issuecomment-2087602434
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307813
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sbcl.pkgs.iolib
+Merged into master as afdaffb28ac0586eb2291baf3054cd79aed3ed78.

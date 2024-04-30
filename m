@@ -1,17 +1,17 @@
-From: "gotjoshua" <gotjoshua@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm: nixos /var/lib/AccountsService/users/$username file is patched by services.displayManager.preStart
-Date: Tue, 30 Apr 2024 14:32:19 +0000
-Message-ID: <307993.c2085497222@nixpkgs.nixlore.dev>
-In-Reply-To: <307993@nixpkgs.nixlore.dev>
-References: <307993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] live555: fix cross compilation
+Date: Tue, 30 Apr 2024 14:33:22 +0000
+Message-ID: <307834.r2031562546@nixpkgs.nixlore.dev>
+In-Reply-To: <307834@nixpkgs.nixlore.dev>
+References: <307834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307993#issuecomment-2085497222
-X-GitHub-Login: gotjoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307834#pullrequestreview-2031562546
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks...
+Approved.
 
-So perhaps my hack to avoid the call to set-session.py is not that terribly ugly after all?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

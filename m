@@ -1,74 +1,60 @@
-From: "thrix" <thrix@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: hatch
-Date: Tue, 30 Apr 2024 23:00:10 +0000
-Message-ID: <308121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] root: 6.30.04 -> 6.30.06
+Date: Tue, 30 Apr 2024 23:05:54 +0000
+Message-ID: <308122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308121
-X-GitHub-Login: thrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308122
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#hatch`
+Hello! My name is Jonas, and I am one of the core maintainers of ROOT.
 
-### Build log
-```
-error: builder for '/nix/store/ka07hfapranqwyn75jmnxvw7vn6l3p49-hatch-1.9.0.drv' failed with exit code 1;
-       last 25 log lines:
-       > E       assert {} is {}
-       > E        +  where {} = <tests.backend.builders.utils.MockBuilder object at 0x7ffff516af10>.project_config
-       >
-       > /build/hatch-1.9.0/tests/backend/builders/plugin/test_interface.py:65: AssertionError
-       > ___________________________ TestDynamic.test_correct ___________________________
-       > [gw15] linux -- Python 3.11.9 /nix/store/glfr70gi7hfaj50mwj2431p8bg60fhqw-python3-3.11.9/bin/python3.11
-       >
-       > self = <tests.backend.metadata.test_core.TestDynamic object at 0x7ffff4ec4710>
-       > isolation = Path('/build/tmpnis8_81d')
-       >
-       >     def test_correct(self, isolation):
-       >         dynamic = ['version']
-       >         metadata = ProjectMetadata(str(isolation), None, {'project': {'dynamic': dynamic}})
-       >     
-       > >       assert metadata.core.dynamic is dynamic
-       > E       AssertionError: assert ['version'] is ['version']
-       > E        +  where ['version'] = <hatchling.metadata.core.CoreMetadata object at 0x7ffff55602d0>.dynamic
-       > E        +    where <hatchling.metadata.core.CoreMetadata object at 0x7ffff55602d0> = <hatchling.metadata.core.ProjectMetadata object at 0x7ffff5740850>.core
-       >
-       > /build/hatch-1.9.0/tests/backend/metadata/test_core.py:87: AssertionError
-       > =========================== short test summary info ============================
-       > FAILED tests/backend/builders/plugin/test_interface.py::TestMetadata::test_core - assert {} is {}
-       > FAILED tests/backend/metadata/test_core.py::TestDynamic::test_correct - AssertionError: assert ['version'] is ['version']
-       > ================== 2 failed, 1603 passed, 99 skipped in 7.67s ==================
-       > /nix/store/9wnvhjyxjykwn5y06xc9a2h8rs5fbfia-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/ka07hfapranqwyn75jmnxvw7vn6l3p49-hatch-1.9.0.drv'.
-```
-### Additional context
+I recently took an interest in nix, because I started to use NixOS on my laptop and I'm planning to deploy some ROOT-based products using nix.
 
-I run into this problem recently after updating to latest unstable packages.
+Some improvement suggestions to the ROOT package in nix:
 
-### Notify maintainers
+1. Don't define anything specific to Python 2, as Python 2 support is deprecated in ROOT 6.30 and will be removed from 6.32 (due to release in May) (https://github.com/root-project/root/pull/13948)
+  2. Remove several other deprecated and ineffective build options
+  3. Remove the explicit `-Droot7=ON`: this is the default, and since we are approaching ROOT 7 this option will never set to off by default anymore. No need to expliclity enable it in the derivation.
+  4. Remove some explicit disabling of compiler warnings on clang. There is no need for that: we saw the warnings on our own CI and made sure to either fix or disable them.
+  5. Remove the hack that disables the splash screen by default, as this has already been done in ROOT itself some time ago: https://github.com/root-project/root/pull/4187
+  6. Finally, update to the latest 6.30.06 patch release.
 
-@stuebinm @onny @mweinelt
+## Things done
 
-### Metadata
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/mh3dkpww5py0fnrihk45pw7hvkj5fxxc-nix-info
-copying path '/nix/store/mh3dkpww5py0fnrihk45pw7hvkj5fxxc-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.4-200.fc39.x86_64, Fedora Linux, 39 (Container Image), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.1`
- - nixpkgs: `/var/home/user/.nix-defexpr/channels/nixpkgs`
-```
-## Links
-I think this might be related to https://github.com/NixOS/nixpkgs/pull/297084
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/308121
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308122
+base-commit: 48c3c03eaa29dcd1f4e63503bcdb59fe251b65c7

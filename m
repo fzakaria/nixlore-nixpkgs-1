@@ -1,32 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/restic: Use cat config command in pre-start command for repo initialization check, per upstream recommendation in https://github.com/restic/restic/issues/1690
-Date: Tue, 30 Apr 2024 10:25:40 +0000
-Message-ID: <307962.patch.046691a4997a@nixpkgs.nixlore.dev>
-In-Reply-To: <307962@nixpkgs.nixlore.dev>
-References: <307962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] scenefx: init at 0.1; swayfx-unwrapped: 0.3.2 -> 0.4, decouple from sway-unwrapped and other cleanup
+Date: Tue, 30 Apr 2024 10:36:20 +0000
+Message-ID: <307813.rc1584551820@nixpkgs.nixlore.dev>
+In-Reply-To: <307813.rc1584273858@nixpkgs.nixlore.dev>
+References: <307813@nixpkgs.nixlore.dev> <307813.rc1584273858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307962/commits/046691a4997a9302ccf582c3bbcdf1dc0ce4ae80
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307813#discussion_r1584551820
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to prevent logs from becoming unwieldy with large repo listings.
----
- nixos/modules/services/backup/restic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/sw/sway/package.nix b/pkgs/by-name/sw/sway/package.nix
+> @@ -13,9 +13,12 @@
+>  
+>  assert extraSessionCommands != "" -> withBaseWrapper;
+>  
+> -with lib;
+> -
+>  let
+> +  inherit (builtins) replaceStrings;
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 8b56636c7969..a00d865f06e4 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -346,7 +346,7 @@ in
-                 ${pkgs.writeScript "backupPrepareCommand" backup.backupPrepareCommand}
-               ''}
-               ${optionalString (backup.initialize) ''
--                ${resticCmd} snapshots || ${resticCmd} init
-+                ${resticCmd} cat config > /dev/null || ${resticCmd} init
-               ''}
-               ${optionalString (backup.paths != null && backup.paths != []) ''
-                 cat ${pkgs.writeText "staticPaths" (concatStringsSep "\n" backup.paths)} >> ${filesFromTmpFile}
+Does it matter?
+
+https://github.com/NixOS/nixpkgs/blob/7cc549772d12d0e3aceafa2eef2fd6b44fd1eafe/lib/strings.nix#L15-L31

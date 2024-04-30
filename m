@@ -1,15 +1,29 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 30 Apr 2024 19:22:35 +0000
-Message-ID: <307833.c2086765593@nixpkgs.nixlore.dev>
-In-Reply-To: <307833@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: freebsd13 -> freebsd
+Date: Tue, 30 Apr 2024 19:25:06 +0000
+Message-ID: <308032.rc1585415014@nixpkgs.nixlore.dev>
+In-Reply-To: <308032.patch.266cdd7d3795@nixpkgs.nixlore.dev>
+References: <308032@nixpkgs.nixlore.dev> <308032.patch.266cdd7d3795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#issuecomment-2086765593
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308032#discussion_r1585415014
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh ah ok. I don't think apple sdk 14 will bring much improvement for this PR, but if you have something, I'll test it against blender 👍
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -326,11 +326,7 @@ rec {
+> [...]
+>      macos    = { execFormat = macho;   families = { inherit darwin; }; name = "darwin"; };
+>      ios      = { execFormat = macho;   families = { inherit darwin; }; };
+> -    # A tricky thing about FreeBSD is that there is no stable ABI across
+> -    # versions. That means that putting in the version as part of the
+> -    # config string is paramount.
+> -    freebsd12 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 12; };
+> -    freebsd13 = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; version = 13; };
+> +    freebsd = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; };
+
+```suggestion
+    freebsd  = { execFormat = elf;     families = { inherit bsd; }; name = "freebsd"; };
+```

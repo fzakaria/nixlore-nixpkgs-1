@@ -1,27 +1,20 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autosuspend: 6.1.1 -> 7.0.0
-Date: Tue, 30 Apr 2024 17:08:21 +0000
-Message-ID: <307804.rc1585218399@nixpkgs.nixlore.dev>
-In-Reply-To: <307804.patch.3b7eb42bff75@nixpkgs.nixlore.dev>
-References: <307804@nixpkgs.nixlore.dev> <307804.patch.3b7eb42bff75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Blender darwin
+Date: Tue, 30 Apr 2024 17:09:08 +0000
+Message-ID: <307833.c2086033936@nixpkgs.nixlore.dev>
+In-Reply-To: <307833@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307804#discussion_r1585218399
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#issuecomment-2086033936
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
-> @@ -7,15 +7,15 @@
->  
->  python3.pkgs.buildPythonApplication rec {
->    pname = "autosuspend";
-> -  version = "6.1.1";
-> +  version = "7.0.0";
->  
->    disabled = python3.pythonOlder "3.8";
+Update:
+Blender relies on "metal" support, which the current apple sdk doesn't provide for x86_64-darwin.
+Updating to `11_0` yields even different errors and `metal` support should officially start at `11_2`. My guess is, the sdk is just too old for the current blender.
 
-```suggestion
-  disabled = python3.pythonOlder "3.10";
-```
+I suggest revisting blender x86_64-darwin, after #229210 has been merged. 
+aarch64-darwin works (but without metal render support)

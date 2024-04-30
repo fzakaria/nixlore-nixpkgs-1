@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: input-remapper - ERROR: Request to autoload ... before a user told the service about their session using set_config_dir
-Date: Tue, 30 Apr 2024 04:39:19 +0000
-Message-ID: <304006.c2084365872@nixpkgs.nixlore.dev>
-In-Reply-To: <304006@nixpkgs.nixlore.dev>
-References: <304006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
+Date: Tue, 30 Apr 2024 09:19:27 +0000
+Message-ID: <303764.c2084803591@nixpkgs.nixlore.dev>
+In-Reply-To: <303764@nixpkgs.nixlore.dev>
+References: <303764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304006#issuecomment-2084365872
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#issuecomment-2084803591
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/input-remapper-not-working-as-expected/44459/2
+Bump. Is this ready for merging?

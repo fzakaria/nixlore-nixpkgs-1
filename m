@@ -1,49 +1,83 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlab-container-registry, codeberg-pages: delete files in postPatch rather than with patch file
-Date: Tue, 30 Apr 2024 23:54:02 +0000
-Message-ID: <308126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab-container-registry: delete test in postPatch rather than with patch file
+Date: Tue, 30 Apr 2024 23:54:03 +0000
+Message-ID: <308126.patch.20fb06022456@nixpkgs.nixlore.dev>
+In-Reply-To: <308126@nixpkgs.nixlore.dev>
+References: <308126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308126/commits/20fb060224568e91bc3efb3ff5a10609f58730a8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Less data in nixpkgs, and the derivation is less sensitive to changes in the deleted files come the next version bump.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...Disable-inmemory-storage-driver-test.patch | 38 -------------------
+ .../gitlab-container-registry/default.nix     |  7 ++--
+ 2 files changed, 3 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308126
-base-commit: 097de5af21721e8e36a2e0d015dc3a5917de3fa0
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch b/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
+deleted file mode 100644
+index 16f47fb3ae18..000000000000
+--- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From bc359e8f51a17ba759121339e87e90eed16e98fe Mon Sep 17 00:00:00 2001
+-From: Yaya <mak@nyantec.com>
+-Date: Tue, 20 Jun 2023 10:01:23 +0000
+-Subject: [PATCH] Disable inmemory storage driver test
+-
+----
+- .../storage/driver/inmemory/driver_test.go    | 19 -------------------
+- 1 file changed, 19 deletions(-)
+- delete mode 100644 registry/storage/driver/inmemory/driver_test.go
+-
+-diff --git a/registry/storage/driver/inmemory/driver_test.go b/registry/storage/driver/inmemory/driver_test.go
+-deleted file mode 100644
+-index dbc1916f..00000000
+---- a/registry/storage/driver/inmemory/driver_test.go
+-+++ /dev/null
+-@@ -1,19 +0,0 @@
+--package inmemory
+--
+--import (
+--	"testing"
+--
+--	storagedriver "github.com/docker/distribution/registry/storage/driver"
+--	"github.com/docker/distribution/registry/storage/driver/testsuites"
+--	"gopkg.in/check.v1"
+--)
+--
+--// Hook up gocheck into the "go test" runner.
+--func Test(t *testing.T) { check.TestingT(t) }
+--
+--func init() {
+--	inmemoryDriverConstructor := func() (storagedriver.StorageDriver, error) {
+--		return New(), nil
+--	}
+--	testsuites.RegisterSuite(inmemoryDriverConstructor, testsuites.NeverSkip)
+--}
+--- 
+-2.40.1
+-
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
+index c7f241aa0f42..a1c641b090a6 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
+@@ -15,11 +15,10 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-KZWdM8Q8ipsgm7OoLyOuHo+4Vg2Nve+yZtTSUDgjOW4=";
+ 
+-  patches = [
+-    ./Disable-inmemory-storage-driver-test.patch
+-  ];
+-
+   postPatch = ''
++    # Disable flaky inmemory storage driver test
++    rm registry/storage/driver/inmemory/driver_test.go
++
+     substituteInPlace health/checks/checks_test.go \
+       --replace \
+         'func TestHTTPChecker(t *testing.T) {' \

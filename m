@@ -1,38 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprcursor: 0.1.7 -> 0.1.8
-Date: Tue, 30 Apr 2024 23:41:25 +0000
-Message-ID: <308124.patch.62bdc46f3aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <308124@nixpkgs.nixlore.dev>
-References: <308124@nixpkgs.nixlore.dev>
+Subject: Package request: python*Packages.tensorflow-bin for aarch64-darwin
+Date: Tue, 30 Apr 2024 23:46:59 +0000
+Message-ID: <308125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308124/commits/62bdc46f3aa7486f1b6efa04a9fa791002c0b1ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308125
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprcursor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/hy/hyprcursor/package.nix b/pkgs/by-name/hy/hyprcursor/package.nix
-index 144c2d71df14..eade6e69456b 100644
---- a/pkgs/by-name/hy/hyprcursor/package.nix
-+++ b/pkgs/by-name/hy/hyprcursor/package.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprcursor";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprcursor";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-T0lV+xA07RzroRLwZsGbF9bWZNHInXS+oB0RJ6YdvWg=";
-+    hash = "sha256-zJboXgWNpNhKyNF8H/3UYzWkx7w00TOCGKi3cwi+tsw=";
-   };
- 
-   patches = [
+I've been able to get this to build. Here's a sample override for cfd6b5fc90b15709b780a5a1619695a88505a176
+
+```nix
+{ lib
+, fetchurl
+, hostPlatform
+, python3
+}:
+
+# Python packages
+let
+
+  tensorflow-aarch64-sources = {
+    "2.15.0" = {
+      "3.10" = {
+        prefix = "98/35/844093df99983773f2c33be2f332047e1a531998f67da712358250cbf5e8";
+        hash = "sha256-zftM2A3f3xiSEvTjdHpEBHAtWMxqNGq4iHvVZ8oyhPg=";
+      };
+    };
+  };
+
+  tensorflow-bin = python3.pkgs.tensorflow-bin.overridePythonAttrs (old:
+    {
+      meta = old.meta or { } // {
+        platforms = old.meta.platforms or [ ] ++ [
+          "aarch64-darwin"
+        ];
+      };
+    } // lib.optionalAttrs (hostPlatform.isDarwin && hostPlatform.isAarch64) {
+      src =
+        let
+          inherit (python3) pythonVersion;
+          pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] pythonVersion;
+          name = "tensorflow_macos-${old.version}-cp${pyVerNoDot}-cp${pyVerNoDot}-macosx_12_0_arm64.whl";
+          details = tensorflow-aarch64-sources.${old.version}.${pythonVersion};
+        in
+        fetchurl {
+          inherit name;
+          url = "https://files.pythonhosted.org/packages/${details.prefix}/${name}";
+          hash = details.hash or lib.fakeHash;
+        };
+      preConfigure = lib.replaceStrings
+        [ "mv *.whl $orig_name" ]
+        [ "[[ -f $orig_name ]] || mv *.whl $orig_name" ]
+        old.preConfigure;
+    });
+
+in
+tensorflow-bin
+```
+
+I'm happy to make the PR, if maintainers are willing to review? @jyp @abbradar
+
+(I was unable to access old wheels from the googleapis URLs, hence using pypi.)
+
+**Metadata**
+
+* homepage URL: http://tensorflow.org
+* source URL: (binary: see above)
+* license: asl20
+* platforms: this issue is for darwin
+
+This is already supported for x86_64 (linux and darwin) in https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/tensorflow/bin.nix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308125

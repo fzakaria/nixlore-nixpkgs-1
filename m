@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-synapse-unwrapped: 1.105.1 -> 1.106.0
-Date: Tue, 30 Apr 2024 21:41:58 +0000
-Message-ID: <308076.merged.1714513318@nixpkgs.nixlore.dev>
-In-Reply-To: <308076@nixpkgs.nixlore.dev>
-References: <308076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spyder: 5.5.3 -> 5.5.4
+Date: Tue, 30 Apr 2024 21:42:08 +0000
+Message-ID: <308103.c2087434033@nixpkgs.nixlore.dev>
+In-Reply-To: <308103@nixpkgs.nixlore.dev>
+References: <308103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308076
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308103#issuecomment-2087434033
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f7ae1084c6f544e2541371807246bd06f31c1984.
+Result of `nixpkgs-review pr 308103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)

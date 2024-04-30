@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "delta1" <delta1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Mon, 29 Apr 2024 17:07:50 +0000
-Message-ID: <292472.c2083238164@nixpkgs.nixlore.dev>
-In-Reply-To: <292472@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lwk: init at 0.3.0
+Date: Tue, 30 Apr 2024 05:38:31 +0000
+Message-ID: <292522.c2084420022@nixpkgs.nixlore.dev>
+In-Reply-To: <292522@nixpkgs.nixlore.dev>
+References: <292522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#issuecomment-2083238164
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292522#issuecomment-2084420022
+X-GitHub-Login: delta1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-gnome-supposed-to-detect-captive-portals/44417/7
+what does it take to get this merged?

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "weitzj" <weitzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pkgs/applications: Fix some unstableGitUpdater users
-Date: Tue, 30 Apr 2024 11:25:40 +0000
-Message-ID: <307745.merged.1714476340@nixpkgs.nixlore.dev>
-In-Reply-To: <307745@nixpkgs.nixlore.dev>
-References: <307745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerpipe: init at 0.2.0
+Date: Tue, 30 Apr 2024 11:28:06 +0000
+Message-ID: <307971.c2085043578@nixpkgs.nixlore.dev>
+In-Reply-To: <307971@nixpkgs.nixlore.dev>
+References: <307971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307745
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307971#issuecomment-2085043578
+X-GitHub-Login: weitzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0696dc350a5fd4fba08edcb8857d3750d99fa9d5.
+@hardselius , @anthonyroussel  maybe you are interested in looking into this PR

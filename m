@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xarcan: bump and add update script
-Date: Tue, 30 Apr 2024 13:39:29 +0000
-Message-ID: <307792.c2085361795@nixpkgs.nixlore.dev>
-In-Reply-To: <307792@nixpkgs.nixlore.dev>
-References: <307792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: default to version 8.19
+Date: Tue, 30 Apr 2024 13:40:41 +0000
+Message-ID: <307816.c2085364186@nixpkgs.nixlore.dev>
+In-Reply-To: <307816@nixpkgs.nixlore.dev>
+References: <307816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307792#issuecomment-2085361795
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307816#issuecomment-2085364186
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suggest you do not mix upgrade of a package and adding an update script. It is better to just add the update script and then, see if the update script is going to properly upgrade the package.
-
-I did add the update script, staged it, ran it, realized that the hash didn't update because the rev was hardcoded, reset back to the staged step, changed the rev,  ran the update script again and the hash did change.
-
-This for all three packages.
+Do we want NixOS 24.05 to ship Coq 8.19 by default? (And also, if there's any release blocker (#303286) for Coq or OCaml)

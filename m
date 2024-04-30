@@ -1,15 +1,15 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groestlcoin: 26.0 -> 27.0
-Date: Tue, 30 Apr 2024 07:01:34 +0000
-Message-ID: <307817.merged.1714460494@nixpkgs.nixlore.dev>
-In-Reply-To: <307817@nixpkgs.nixlore.dev>
-References: <307817@nixpkgs.nixlore.dev>
+Subject: Re: Occasional Mesa error that breaks graphical acceleration
+Date: Tue, 30 Apr 2024 07:05:46 +0000
+Message-ID: <307807.c2084530695@nixpkgs.nixlore.dev>
+In-Reply-To: <307807@nixpkgs.nixlore.dev>
+References: <307807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307817
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307807#issuecomment-2084530695
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe14bc9cd23eeca21626815e4afbc24c0df8db03.
+There are lots of open discussion threads around similar problems.  You can also run e.g. into glibc mismatch between your SW and mesa drivers.  So far the only reliable recommendation I know is not to combine different versions for these graphical apps (i.e. match nixpkgs commit for your booted NixOS and the app, or at least not too far like stable+unstable).

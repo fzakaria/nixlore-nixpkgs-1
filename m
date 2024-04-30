@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disko: 1.5.0 -> 1.6.0
-Date: Tue, 30 Apr 2024 07:29:40 +0000
-Message-ID: <307863.merged.1714462180@nixpkgs.nixlore.dev>
-In-Reply-To: <307863@nixpkgs.nixlore.dev>
-References: <307863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roomeqwizard: 5.30.9 -> 5.31.1
+Date: Tue, 30 Apr 2024 07:29:53 +0000
+Message-ID: <307878.r2030433087@nixpkgs.nixlore.dev>
+In-Reply-To: <307878@nixpkgs.nixlore.dev>
+References: <307878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307863
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307878#pullrequestreview-2030433087
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64d146807459d28dd6af45ead370f3d4c473e167.
+Approved.
+
+Runs on macOS aarch64
+
+Reviewed-by: zaninime <zaninime@users.noreply.github.com>

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zimfw: 1.13.0 -> 1.13.1
-Date: Tue, 30 Apr 2024 12:41:35 +0000
-Message-ID: <307777.merged.1714480895@nixpkgs.nixlore.dev>
-In-Reply-To: <307777@nixpkgs.nixlore.dev>
-References: <307777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlrc: 1.9.1 -> 1.9.2
+Date: Tue, 30 Apr 2024 12:42:09 +0000
+Message-ID: <307776.r2031232575@nixpkgs.nixlore.dev>
+In-Reply-To: <307776@nixpkgs.nixlore.dev>
+References: <307776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307776#pullrequestreview-2031232575
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6979d88f497a0278714a357e07efeb04731dcd51.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

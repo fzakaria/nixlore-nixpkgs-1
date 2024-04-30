@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Tue, 30 Apr 2024 12:20:22 +0000
-Message-ID: <302759.c2085180866@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 566 -> 572
+Date: Tue, 30 Apr 2024 15:48:36 +0000
+Message-ID: <302904.c2085732058@nixpkgs.nixlore.dev>
+In-Reply-To: <302904@nixpkgs.nixlore.dev>
+References: <302904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2085180866
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302904#issuecomment-2085732058
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you split the unrelated changes with each their own commit (for instance replacing the top level `playwright` attribute should be its own commit) ? it makes reviewing easier, as well as the possibility to revert a subset of changes in case of issue
+> > Last time I checked the mpv integration is broken since #295469
+> 
+> Sounds like it's not a regression of this PR?
+
+correct, I normally just fix things like this whenever I update the package
+
+No real reason to block now that the reason is identified though

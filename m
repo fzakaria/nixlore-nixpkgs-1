@@ -1,31 +1,30 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stm32cubemx: Pass version to buildFHSEnv
-Date: Tue, 30 Apr 2024 11:15:18 +0000
-Message-ID: <307969.patch.54583134a5a5@nixpkgs.nixlore.dev>
-In-Reply-To: <307969@nixpkgs.nixlore.dev>
-References: <307969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.18 -> 0.19, update dependencies
+Date: Tue, 30 Apr 2024 11:19:14 +0000
+Message-ID: <307968.c2085028412@nixpkgs.nixlore.dev>
+In-Reply-To: <307968@nixpkgs.nixlore.dev>
+References: <307968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307969/commits/54583134a5a59f6862732752bb1f24cc6abc72e9
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307968#issuecomment-2085028412
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/stm32/stm32cubemx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 307968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
-index 4bcad690bbbd..429eeb1011e8 100644
---- a/pkgs/development/embedded/stm32/stm32cubemx/default.nix
-+++ b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
-@@ -84,7 +84,7 @@ let
-   };
-   in
-   buildFHSEnv {
--    inherit (package) pname meta;
-+    inherit (package) pname version meta;
-     runScript = "${package.outPath}/bin/stm32cubemx";
-     targetPkgs = pkgs:
-       with pkgs; [
+  12 packages built:
+
+- python311Packages.schemdraw
+- python311Packages.schemdraw.dist
+- python311Packages.ziafont
+- python311Packages.ziafont.dist
+- python311Packages.ziamath
+- python311Packages.ziamath.dist
+- python312Packages.schemdraw
+- python312Packages.schemdraw.dist
+- python312Packages.ziafont
+- python312Packages.ziafont.dist
+- python312Packages.ziamath
+- python312Packages.ziamath.dist

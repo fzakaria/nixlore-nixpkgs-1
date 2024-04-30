@@ -1,49 +1,68 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] llvm,mlir: Fix the incorrect MLIR_INSTALL_PACKAGE_DIR config
-Date: Tue, 30 Apr 2024 10:12:37 +0000
-Message-ID: <307960@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_gst=5Fall=5F1.gstreamer:_1.22.9_=E2=86=92_1.24.?= =?utf-8?q?1?=
+Date: Tue, 30 Apr 2024 10:12:38 +0000
+Message-ID: <307960.patch.4c214a73c3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <307960@nixpkgs.nixlore.dev>
+References: <307960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960/commits/4c214a73c3a45c6935fe3a36e9011cbd483ddf8e
 X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This patch will fix https://github.com/NixOS/nixpkgs/issues/291408
-
-## Things done
-Just changed the cmake configuration of mlir to fix an incorrect flag.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gstreamer.freedesktop.org/releases/1.24/
+https://gitlab.freedesktop.org/gstreamer/gstreamer/-/compare/1.22.9...1.24.1
 ---
+ pkgs/development/libraries/gstreamer/core/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307960
-base-commit: 785b5ad545e996e8532762805b848c77a2a1bd98
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index be56527ec47b..3e05467ecdf9 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -17,6 +17,7 @@
+ , Cocoa
+ , CoreServices
+ , gobject-introspection
++, rustc
+ , testers
+ # Checks meson.is_cross_build(), so even canExecute isn't enough.
+ , enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform, hotdoc
+@@ -24,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gstreamer";
+-  version = "1.22.9";
++  version = "1.24.1";
+ 
+   outputs = [
+     "bin"
+@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-HnEk00fozcgPCOwdNwwgG+UTACrxECuyDoPFJ5y0jr0=";
++    hash = "sha256-iPw2KajKz3lV2GcbKuhn1KUqB7aUjaoltn/u0i+AVe8=";
+   };
+ 
+   depsBuildBuild = [
+@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     bash-completion
+     gobject-introspection
++    rustc
+   ] ++ lib.optionals stdenv.isLinux [
+     libcap # for setcap binary
+   ] ++ lib.optionals enableDocumentation [
+@@ -94,7 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+       gst/parse/gen_grammar.py.in \
+       gst/parse/gen_lex.py.in \
+       libs/gst/helpers/ptp_helper_post_install.sh \
+-      scripts/extract-release-date-from-doap-file.py
++      scripts/extract-release-date-from-doap-file.py \
++      docs/gst-plugins-doc-cache-generator.py
+   '';
+ 
+   postInstall = ''

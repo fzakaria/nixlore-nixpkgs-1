@@ -1,31 +1,21 @@
 From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] overwitch, nixos/overwitch: init at 1.0
-Date: Mon, 29 Apr 2024 23:57:24 +0000
-Message-ID: <269278.rc1583960582@nixpkgs.nixlore.dev>
-In-Reply-To: <269278.patch.3598ec3b65dd@nixpkgs.nixlore.dev>
-References: <269278@nixpkgs.nixlore.dev> <269278.patch.3598ec3b65dd@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 00:03:25 +0000
+Message-ID: <269278.r2029912850@nixpkgs.nixlore.dev>
+In-Reply-To: <269278@nixpkgs.nixlore.dev>
+References: <269278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269278#discussion_r1583960582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269278#pullrequestreview-2029912850
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/overwitch/default.nix b/pkgs/applications/audio/overwitch/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +, gtk3
-> +, wrapGAppsHook
-> +, pkg-config
-> +, autoreconfHook
-> +, withGui ? true
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Approved.
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
+Mostly LGTM. Package seems to build + run fine, too, to the extent that I can test it.
 
-Related to other comments: I recommend removing `rec` and possibly adopting the `finalAttrs` pattern in accordance with recent changes in NixOS.
+Note that since this PR was created, there is a new formatting style and autoformatter that can be used for nixpkgs. See the `nixfmt-rfc-style` package. To my knowledge, it is not necessary to adhere to this style right now, but it wouldn't hurt either.
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

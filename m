@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Occasional Mesa error that breaks graphical acceleration
-Date: Tue, 30 Apr 2024 07:05:46 +0000
-Message-ID: <307807.c2084530695@nixpkgs.nixlore.dev>
-In-Reply-To: <307807@nixpkgs.nixlore.dev>
-References: <307807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for jsaddle libs
+Date: Tue, 30 Apr 2024 07:06:12 +0000
+Message-ID: <307853.rc1584238908@nixpkgs.nixlore.dev>
+In-Reply-To: <307853.patch.dace374b2513@nixpkgs.nixlore.dev>
+References: <307853@nixpkgs.nixlore.dev> <307853.patch.dace374b2513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307807#issuecomment-2084530695
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307853#discussion_r1584238908
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are lots of open discussion threads around similar problems.  You can also run e.g. into glibc mismatch between your SW and mesa drivers.  So far the only reliable recommendation I know is not to combine different versions for these graphical apps (i.e. match nixpkgs commit for your booted NixOS and the app, or at least not too far like stable+unstable).
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -177257,8 +177255,7 @@ self: {
+>         sha256 = "0r8payj72akz951jmv7frllj8cxpwgjyci7gad7250s7nmnd9f1s";
+>         description = "Interface for JavaScript that works with GHCJS and GHC";
+>         license = lib.licenses.mit;
+> -       hydraPlatforms = lib.platforms.none;
+> -       broken = true;
+> +       badPlatforms = lib.platforms.linux;
+
+Looks, like you didn’t rerun the script?

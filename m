@@ -1,133 +1,49 @@
-From: "Jakob Beckmann" <f4z3r-github@pm.me>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chore: add luajitPackages.sofa
-Date: Tue, 30 Apr 2024 19:11:16 +0000
-Message-ID: <308073.patch.5e3384c60833@nixpkgs.nixlore.dev>
-In-Reply-To: <308073@nixpkgs.nixlore.dev>
-References: <308073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 1.17.3 -> 1.20.2
+Date: Tue, 30 Apr 2024 19:17:04 +0000
+Message-ID: <308074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073/commits/5e3384c6083343d9b651e064aa8ca32d67579b1f
-X-GitHub-Login: f4z3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308074
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               | 11 +++++
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 44 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    | 12 +++++
- 4 files changed, 68 insertions(+)
+## Description of changes
+- Update vscode-extensions.ms-vscode.cpptools: 1.17.3 -> 1.20.2
+- Closes #307259
+## Things done
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a9861ea1666a..c6903c1f7b54 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7769,6 +7769,17 @@
-     githubId = 11909469;
-     name = "Fabian Geiselhart";
-   };
-+  f4z3r = {
-+    email = "f4z3r-github@pm.me";
-+    name = "Jakob Beckmann";
-+    github = "f4z3r";
-+    githubId = 32326425;
-+    keys = [
-+      {
-+        fingerprint = "358A 6251 E2ED EDC1 9717  14A7 96A8 BA6E C871 2183";
-+      }
-+    ];
-+  };
-   fab = {
-     email = "mail@fabian-affolter.ch";
-     matrix = "@fabaff:matrix.org";
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index d6295bc93bee..616d3a2dcb4d 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -144,6 +144,7 @@ rtp.nvim,,,,,,mrcjkb
- rustaceanvim,,,,,,mrcjkb
- say,,,,,,
- serpent,,,,,,lockejan
-+sofa,,,,,,f4z3r
- sqlite,,,,,,
- std._debug,,,,,,
- std.normalize,,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index b6b58f4ee92a..77566d81dcc4 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4737,6 +4737,50 @@ final: prev: {
-     }
-   ) { };
- 
-+  sofa = callPackage (
-+    {
-+      buildLuarocksPackage,
-+      fetchFromGitHub,
-+      fetchurl,
-+      luaAtLeast,
-+      luaOlder,
-+      argparse,
-+      compat53,
-+      luatext,
-+      lyaml,
-+    }:
-+    buildLuarocksPackage {
-+      pname = "sofa";
-+      version = "0.7.0-0";
-+      knownRockspec =
-+        (fetchurl {
-+          url = "mirror://luarocks/sofa-0.7.0-0.rockspec";
-+          sha256 = "0hkdm4h8yjh5zw9116cclff8q6br4yyhb7f7y7lv4ydrkxfl1lzq";
-+        }).outPath;
-+      src = fetchFromGitHub {
-+        owner = "f4z3r";
-+        repo = "sofa";
-+        rev = "v0.7.0";
-+        hash = "sha256-aoFmzhzWuBTbDnSWDGLbkhORlrtvVOtfIV7oq2xc0pQ=";
-+      };
-+
-+      disabled = luaOlder "5.1" || luaAtLeast "5.5";
-+      propagatedBuildInputs = [
-+        argparse
-+        compat53
-+        luatext
-+        lyaml
-+      ];
-+
-+      meta = {
-+        homepage = "https://github.com/f4z3r/sofa";
-+        description = "A command execution engine powered by rofi.";
-+        maintainers = with lib.maintainers; [ f4z3r ];
-+        license.fullName = "MIT <http://opensource.org/licenses/MIT>";
-+      };
-+    }
-+  ) { };
-+
-   sqlite = callPackage (
-     {
-       buildLuarocksPackage,
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index d4f2bad4a867..8f244ea710b2 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -1025,6 +1025,18 @@ in
-     '';
-   });
- 
-+  sofa = prev.sofa.overrideAttrs (oa: {
-+    nativeBuildInputs = oa.nativeBuildInputs ++ [
-+      installShellFiles
-+    ];
-+    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd sofa \
-+        --bash <($out/bin/sofa --completion bash) \
-+        --fish <($out/bin/sofa --completion fish) \
-+        --zsh <($out/bin/sofa --completion zsh)
-+    '';
-+  });
-+
-   sqlite = prev.sqlite.overrideAttrs (drv: {
-     doCheck = stdenv.hostPlatform.isLinux;
-     nativeCheckInputs = [
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308074
+base-commit: 3b6f808dc92d20687c315f4d443098960301b2c0

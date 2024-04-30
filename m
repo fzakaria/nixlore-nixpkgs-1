@@ -1,19 +1,25 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: suyu
-Date: Tue, 30 Apr 2024 16:54:10 +0000
-Message-ID: <293811.c2085981803@nixpkgs.nixlore.dev>
-In-Reply-To: <293811@nixpkgs.nixlore.dev>
-References: <293811@nixpkgs.nixlore.dev>
+Subject: Re: Build failure:build missing python3.11-pycairo-1.24.0
+Date: Tue, 30 Apr 2024 21:59:53 +0000
+Message-ID: <293946.c2087498580@nixpkgs.nixlore.dev>
+In-Reply-To: <293946@nixpkgs.nixlore.dev>
+References: <293946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293811#issuecomment-2085981803
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293946#issuecomment-2087498580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The repository and bug tracker looks very much alive: https://git.suyu.dev/suyu/suyu/activity/monthly
+nope
 
-Great 👍
-Last time I checked, I remember their gitlab account and discord server were taken down. They made an statement that they decided to stop the development. They probably changed their mind.
-Hope it survives   ✌️
+ ➜ hydra-check python311Packages.pycairo
+Build Status for python311Packages.pycairo.x86_64-linux on master
+✔ python3.11-pycairo-1.26.0 from 2024-04-20 - https://hydra.nixos.org/build/257044029
+Build Status for python311Packages.pycairo.aarch64-linux on master
+✔ python3.11-pycairo-1.26.0 from 2024-04-20 - https://hydra.nixos.org/build/256885297
+Build Status for python311Packages.pycairo.x86_64-darwin on master
+✔ python3.11-pycairo-1.26.0 from 2024-04-20 - https://hydra.nixos.org/build/256982600
+Build Status for python311Packages.pycairo.aarch64-darwin on master
+✔ python3.11-pycairo-1.26.0 from 2024-04-20 - https://hydra.nixos.org/build/256874396

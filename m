@@ -1,32 +1,27 @@
-From: "automaticit-anthonyyen1" <automaticit-anthonyyen1@users.noreply.github.com>
+From: "Sail0rd" <Sail0rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: makepasswd
-Date: Tue, 30 Apr 2024 15:45:41 +0000
-Message-ID: <308030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt: init at v0.4.2
+Date: Tue, 30 Apr 2024 15:45:55 +0000
+Message-ID: <308015.rc1585085698@nixpkgs.nixlore.dev>
+In-Reply-To: <308015.rc1585068444@nixpkgs.nixlore.dev>
+References: <308015@nixpkgs.nixlore.dev> <308015.rc1585068444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308030
-X-GitHub-Login: automaticit-anthonyyen1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015#discussion_r1585085698
+X-GitHub-Login: Sail0rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**makepasswd(1)**
+> diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Typing test in the terminal written in Go";
+> +    homepage = "https://github.com/lemnos/tt";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ vinetos ];
+> +    platforms = platforms.linux;
 
-Makepasswd generates (pseudo-)random passwords of a desired length 
-
-**Metadata**
-
-* homepage URL: https://github.com/khorben/makepasswd/
-* source URL: https://github.com/khorben/makepasswd/
-* license: GPL-3.0 license
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308030
+yes but as I cannot test it I thought to let only linux 😅

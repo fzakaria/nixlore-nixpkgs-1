@@ -1,15 +1,15 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] llvm,mlir: Fix the incorrect MLIR_INSTALL_PACKAGE_DIR config
-Date: Tue, 30 Apr 2024 15:00:28 +0000
-Message-ID: <307960.c2085575684@nixpkgs.nixlore.dev>
-In-Reply-To: <307960@nixpkgs.nixlore.dev>
-References: <307960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pkgs/applications: Fix some unstableGitUpdater users
+Date: Tue, 30 Apr 2024 15:02:09 +0000
+Message-ID: <307745.c2085579175@nixpkgs.nixlore.dev>
+In-Reply-To: <307745@nixpkgs.nixlore.dev>
+References: <307745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960#issuecomment-2085575684
-X-GitHub-Login: lxsameer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307745#issuecomment-2085579175
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank Here you are https://github.com/NixOS/nixpkgs/pull/308016
+(Are you interested in being pinged on subsequent PRs like this @eclairevoyant? Checking so I don't needlessly shower your inbox. :sweat_smile:)

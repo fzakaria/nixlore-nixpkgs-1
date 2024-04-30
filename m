@@ -1,64 +1,16 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Tue, 30 Apr 2024 18:34:01 +0000
-Message-ID: <291705.c2086481605@nixpkgs.nixlore.dev>
-In-Reply-To: <291705@nixpkgs.nixlore.dev>
-References: <291705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calamares: 3.2.62 -> 3.3.3
+Date: Tue, 30 Apr 2024 19:02:31 +0000
+Message-ID: <291610.c2086637909@nixpkgs.nixlore.dev>
+In-Reply-To: <291610@nixpkgs.nixlore.dev>
+References: <291610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2086481605
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291610#issuecomment-2086637909
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `python312Packages.jaxlib` fails on `aarch64-darwin`
-> 
-> ```
-> =========================== short test summary info ============================
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_cholesky_lapack_potrf_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_cholesky_lapack_potrf_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_eig_lapack_geev_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_eig_lapack_geev_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_eigh_lapack_syevd_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_eigh_lapack_syevd_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_lu_lapack_getrf_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_lu_lapack_getrf_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_qr_lapack_geqrf_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_qr_lapack_geqrf_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_schur_lapack_gees - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_svd_lapack_gesdd_dtype=c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_svd_lapack_gesdd_dtype=f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_triangular_solve_blas_trsm_dtype_c64 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_cpu_triangular_solve_blas_trsm_dtype_f32 - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_detect_different_custom_calls - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_detect_different_output - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_ducc_fft - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_dummy - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_stablehlo_dynamic_rbg_bit_generator - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> FAILED tests/export_back_compat_test.py::CompatTest::test_stablehlo_dynamic_top_k - PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/t...
-> ========= 21 failed, 23225 passed, 7334 skipped in 2479.60s (0:41:19) ==========
-> ```
-
-These tests fail, and disabling them results in a successful aarch64-darwin build (though I built for python310Packages).
-
-```nix
-"test_cpu_cholesky_lapack_potrf_dtype"
-"test_cpu_eig_lapack_geev_dtype"
-"test_cpu_eigh_lapack_syevd_dtype"
-"test_cpu_lu_lapack_getrf_dtype"
-"test_cpu_qr_lapack_geqrf_dtype"
-"test_cpu_schur_lapack_gees"
-"test_cpu_svd_lapack_gesdd_dtype"
-"test_cpu_triangular_solve_blas_trsm_dtype_c64"
-"test_cpu_triangular_solve_blas_trsm_dtype_f32"
-"test_detect_different_custom_calls"
-"test_detect_different_output"
-"test_ducc_fft"
-"test_dummy"
-"test_stablehlo_dynamic_rbg_bit_generator"
-"test_stablehlo_dynamic_top_k"
-```
-
-I think if the `test_dummy` is fixed, the rest should work?
-I haven't investigated why they try to write to `/tmp`.
+Successfully created backport PR for `release-23.11`:
+- #308072

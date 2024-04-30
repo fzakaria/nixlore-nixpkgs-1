@@ -1,27 +1,22 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmfr: fix build failure for B7-rc1
-Date: Tue, 30 Apr 2024 17:09:36 +0000
-Message-ID: <305018.c2086036323@nixpkgs.nixlore.dev>
-In-Reply-To: <305018@nixpkgs.nixlore.dev>
-References: <305018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Tue, 30 Apr 2024 17:52:40 +0000
+Message-ID: <305047.c2086262380@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305018#issuecomment-2086036323
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2086262380
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 305018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 305047` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
+  4 packages failed to build:
 
-- linuxPackages.kvmfr (linuxKernel.packages.linux_6_6.kvmfr)
-- linuxPackages_hardened.kvmfr (linuxPackages_6_6_hardened.kvmfr)
-- linuxPackages_latest.kvmfr (linuxKernel.packages.linux_6_8.kvmfr)
-- linuxPackages_latest-libre.kvmfr (linuxKernel.packages.linux_latest_libre.kvmfr)
-- linuxPackages-libre.kvmfr (linuxKernel.packages.linux_libre.kvmfr)
-- linuxPackages_lqx.kvmfr (linuxKernel.packages.linux_lqx.kvmfr)
-- linuxPackages_xanmod.kvmfr (linuxKernel.packages.linux_xanmod.kvmfr)
-- linuxPackages_xanmod_latest.kvmfr (linuxKernel.packages.linux_xanmod_latest.kvmfr ,linuxPackages_xanmod_stable.kvmfr)
-- linuxPackages_zen.kvmfr (linuxKernel.packages.linux_zen.kvmfr)
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

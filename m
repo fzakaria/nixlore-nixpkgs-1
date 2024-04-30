@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] coder: add kylecarbs to maintainers
-Date: Tue, 30 Apr 2024 01:54:03 +0000
-Message-ID: <307867.rc1584027235@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 01:54:46 +0000
+Message-ID: <307867.rc1584027561@nixpkgs.nixlore.dev>
 In-Reply-To: <307867.rc1584026254@nixpkgs.nixlore.dev>
 References: <307867@nixpkgs.nixlore.dev> <307867.rc1584026254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#discussion_r1584027235
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#discussion_r1584027561
+X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ ghuntley kylecarbs shyim ];
 >    };
 
-Commit message should be:
-
-> nixos/tests/coder: sync maintainers with coder package
+Done!

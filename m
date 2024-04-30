@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/ssh: Make `~/.ssh/authorized_keys` optional in AuthorizedKeysFiles
-Date: Tue, 30 Apr 2024 21:33:15 +0000
-Message-ID: <279894.rc1585548152@nixpkgs.nixlore.dev>
-In-Reply-To: <279894.patch.d745d837dccf@nixpkgs.nixlore.dev>
-References: <279894@nixpkgs.nixlore.dev> <279894.patch.d745d837dccf@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 21:36:41 +0000
+Message-ID: <279894.rc1585550552@nixpkgs.nixlore.dev>
+In-Reply-To: <279894.rc1585548152@nixpkgs.nixlore.dev>
+References: <279894@nixpkgs.nixlore.dev> <279894.rc1585548152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279894#discussion_r1585548152
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279894#discussion_r1585550552
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        *i.e.* SSH keys from [](#opt-users.users._name_.openssh.authorizedKeys.keys)
 > +      '' // { default = lib.versionAtLeast "23.11" config.system.stateVersion; };
 
-```suggestion
-      '' // { default = lib.versionAtLeast "24.11" config.system.stateVersion; };
-```
-(this might break setups on 24.05 since people may already use that, so i suggest 24.11)
+Then it should be `24.05`

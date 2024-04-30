@@ -1,13 +1,13 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Mon, 29 Apr 2024 23:56:19 +0000
-Message-ID: <306648.rc1583960125@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 00:05:55 +0000
+Message-ID: <306648.rc1583965840@nixpkgs.nixlore.dev>
 In-Reply-To: <306648.rc1581979722@nixpkgs.nixlore.dev>
 References: <306648@nixpkgs.nixlore.dev> <306648.rc1581979722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1583960125
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1583965840
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,22 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
 > +  '';
 
-Can you give me a example please?
-This line is responsible for the plugins for the interpreter, i will release then soon this package is approved.
+Something like
+
+```nix
+stdenv.mkDerivation (finalAttrs: {
+
+...
+
+    passthru.sitePackages = "/lib/emilua-${(with lib; concatStringsSep "." (take 2 (splitVersion version)))";
+
+...
+
+    --run '${lib.concatStringsSep ":" (map (profile: "${profile}${finalAttrs.passthru.sitePackages))}") $NIX_PROFILES)}'
+
+....
+})
+
+```
+
+This approach will not work because NIX_PROFILES is a bash variable, you can't pull that into Nix, but I think you understand the idea.

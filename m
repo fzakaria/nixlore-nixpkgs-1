@@ -1,63 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.http-sf: format with nixfmt
-Date: Tue, 30 Apr 2024 07:31:30 +0000
-Message-ID: <307932.patch.5e8c2e9b344c@nixpkgs.nixlore.dev>
-In-Reply-To: <307932@nixpkgs.nixlore.dev>
-References: <307932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] scenefx: init at 0.1; swayfx-unwrapped: 0.3.2 -> 0.4, decouple from sway-unwrapped and other cleanup
+Date: Tue, 30 Apr 2024 07:31:45 +0000
+Message-ID: <307813.rc1584273858@nixpkgs.nixlore.dev>
+In-Reply-To: <307813.patch.3513704e137d@nixpkgs.nixlore.dev>
+References: <307813@nixpkgs.nixlore.dev> <307813.patch.3513704e137d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307932/commits/5e8c2e9b344c50515df443c0e15bc09c8d6939f5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307813#discussion_r1584273858
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/http-sf/default.nix        | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/by-name/sw/sway/package.nix b/pkgs/by-name/sw/sway/package.nix
+> @@ -13,9 +13,12 @@
+>  
+>  assert extraSessionCommands != "" -> withBaseWrapper;
+>  
+> -with lib;
+> -
+>  let
+> +  inherit (builtins) replaceStrings;
 
-diff --git a/pkgs/development/python-modules/http-sf/default.nix b/pkgs/development/python-modules/http-sf/default.nix
-index a41c83296172..d5695b9699f5 100644
---- a/pkgs/development/python-modules/http-sf/default.nix
-+++ b/pkgs/development/python-modules/http-sf/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, setuptools
--, typing-extensions
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-@@ -20,20 +21,14 @@ buildPythonPackage rec {
-     hash = "sha256-p2GTCvuRhQVchFiLzoDYop9TUz/DT7eVY6Zioh+/rE8=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  dependencies = [
--    typing-extensions
--  ];
-+  dependencies = [ typing-extensions ];
- 
-   # Tests require external data (https://github.com/httpwg/structured-field-tests)
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "http_sf"
--  ];
-+  pythonImportsCheck = [ "http_sf" ];
- 
-   meta = with lib; {
-     description = "Module to parse and serialise HTTP structured field values";
+Why not from lib?

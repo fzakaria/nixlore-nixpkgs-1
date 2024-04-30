@@ -1,37 +1,31 @@
 From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] picoc: add missing phase hooks
-Date: Tue, 30 Apr 2024 11:01:31 +0000
-Message-ID: <307966.patch.f25b436961eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] picoc: update homepage
+Date: Tue, 30 Apr 2024 11:01:32 +0000
+Message-ID: <307966.patch.5ed0f58083bb@nixpkgs.nixlore.dev>
 In-Reply-To: <307966@nixpkgs.nixlore.dev>
 References: <307966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307966/commits/f25b436961eb8f8f0afc0eb947764a024621c29d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307966/commits/5ed0f58083bb8e22d4e4b05c911ffb1428f35ee1
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/picoc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/interpreters/picoc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/picoc/default.nix b/pkgs/development/interpreters/picoc/default.nix
-index 21bb2902e013..ce0f2ce0e949 100644
+index ce0f2ce0e949..ab59c0f4dd23 100644
 --- a/pkgs/development/interpreters/picoc/default.nix
 +++ b/pkgs/development/interpreters/picoc/default.nix
-@@ -23,10 +23,14 @@ stdenv.mkDerivation {
-   checkTarget = "test";
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -Dm755 picoc $out/bin/picoc
- 
-     mkdir -p $out/include
-     install -m644 *.h $out/include
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+       very sparing of data space. This means it can work well in small embedded
+       devices.
+     '';
+-    homepage = "https://github.com/zsaleeba/picoc";
++    homepage = "https://gitlab.com/zsaleeba/picoc";
+     downloadPage = "https://code.google.com/p/picoc/downloads/list";
+     license = licenses.bsd3;
+     platforms = platforms.unix;

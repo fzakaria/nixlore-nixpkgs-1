@@ -1,27 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 30 Apr 2024 01:03:07 +0000
-Message-ID: <307833.rc1584003890@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coder: add kylecarbs to maintainers
+Date: Tue, 30 Apr 2024 01:04:00 +0000
+Message-ID: <307867.c2084028330@nixpkgs.nixlore.dev>
+In-Reply-To: <307867@nixpkgs.nixlore.dev>
+References: <307867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1584003890
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#issuecomment-2084028330
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -114,15 +121,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -            --replace '${"$"}{PYTHON_LIBPATH}/site-packages/numpy' \
-> -                      '${python3Packages.numpy}/${python3.sitePackages}/numpy'
-> +            --replace-fail '${"$"}{LIBDIR}/materialx/' '${materialx}/'
-> +          substituteInPlace build_files/cmake/platform/platform_apple.cmake \
-> +            --replace-fail '${"$"}{LIBDIR}/brotli/lib/libbrotlicommon-static.a' \
-> +                      '${lib.getLib brotli}/lib/libbrotlicommon.dylib' \
-> +            --replace-fail '${"$"}{LIBDIR}/brotli/lib/libbrotlidec-static.a' \
-> +                      '${lib.getLib brotli}/lib/libbrotlidec.dylib'
-
-Consider doing the refactoring in a separate commit; diff is hard to parse as-is—took me a few passes to find the “real” differences.
+Please make the commits separate.
+The commit that adds you as maintainer should be a separate commit.
+The commit that syncs meta.maintainers of nixos module to package should be a separate commit too.
+Notice, if we tie these things together, we can't do a revert, just like we just did with the failed upgraded.
+Also, when you decide to no longer be a maintainer, the improvements to the nixos module shouldn't be reverted. etc

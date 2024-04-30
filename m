@@ -1,19 +1,19 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: freebsd13 -> freebsd
-Date: Tue, 30 Apr 2024 16:34:47 +0000
-Message-ID: <308032.c2085907651@nixpkgs.nixlore.dev>
-In-Reply-To: <308032@nixpkgs.nixlore.dev>
-References: <308032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: Fix build warnings
+Date: Tue, 30 Apr 2024 16:38:10 +0000
+Message-ID: <307921.r2031983063@nixpkgs.nixlore.dev>
+In-Reply-To: <307921@nixpkgs.nixlore.dev>
+References: <307921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308032#issuecomment-2085907651
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307921#pullrequestreview-2031983063
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The decision to use FreeBSD and to remove the version number were very practical.
+Approved.
 
-Removing the version number removes a lot of manual work adding new platforms, and it's not even that useful: if you're worried about forward compatibility than a binary built for 13.2-RELEASE isn't guaranteed to run on 13.0-RELEASE.
+I'd prefer commits title in lowercase. But LGTM.
 
-NetBSD can't easily support sandboxed builders, so if we wanted pure native builds we'd have to figure out how to do something weird (maybe boot a vm for each derivation off virtio-9p of that's possible?). FreeBSD makes this relatively easy with jails.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

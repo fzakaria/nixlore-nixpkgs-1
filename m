@@ -1,19 +1,19 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Mon, 29 Apr 2024 13:16:19 +0000
-Message-ID: <302759.c2082718914@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: dbus-broker fails to start
+Date: Tue, 30 Apr 2024 07:38:43 +0000
+Message-ID: <302771.c2084602639@nixpkgs.nixlore.dev>
+In-Reply-To: <302771@nixpkgs.nixlore.dev>
+References: <302771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2082718914
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302771#issuecomment-2084602639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Exactly where I am pointing at... when will this happen? The update procedure then has a requirement to update chromium also (or vice versa)
+> The notice and old timestamps are probably related to my "Erase Your Darlings" setup somehow?
 
-Agreed, version mismatch is possible. Anyway this discussion should take place in https://github.com/NixOS/nixpkgs/pull/298944. This pr just switches playwright package from binary download to source build.
+If that is really the case, I wouldn't put the burdem to fix this onto NixOS. That setup is highly experimental and known to be easily broken.
 
-browsers.json path is fixed
+Do we have some logs? A minimal reproducer? So far no one could reproduce your issue.

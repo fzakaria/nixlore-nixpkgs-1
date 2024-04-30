@@ -1,15 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] coder: add kylecarbs to maintainers
-Date: Tue, 30 Apr 2024 08:47:16 +0000
-Message-ID: <307867.merged.1714466836@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 08:48:52 +0000
+Message-ID: <307867.c2084743352@nixpkgs.nixlore.dev>
 In-Reply-To: <307867@nixpkgs.nixlore.dev>
 References: <307867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#issuecomment-2084743352
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bc228bd92e8e1e503f5f6ee873a7c4348af27ba.
+@kylecarbs Welcome to nixpkgs (as a maintainer)!

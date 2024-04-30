@@ -1,15 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "kylecarbs" <kylecarbs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] coder: add kylecarbs to maintainers
-Date: Tue, 30 Apr 2024 02:38:48 +0000
-Message-ID: <307867.r2030083120@nixpkgs.nixlore.dev>
-In-Reply-To: <307867@nixpkgs.nixlore.dev>
-References: <307867@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 02:39:50 +0000
+Message-ID: <307867.rc1584054593@nixpkgs.nixlore.dev>
+In-Reply-To: <307867.rc1584053729@nixpkgs.nixlore.dev>
+References: <307867@nixpkgs.nixlore.dev> <307867.rc1584053729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#pullrequestreview-2030083120
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307867#discussion_r1584054593
+X-GitHub-Login: kylecarbs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/coder.nix b/nixos/tests/coder.nix
+> @@ -1,8 +1,6 @@
+>  import ./make-test-python.nix ({ pkgs, ... }: {
+>    name = "coder";
+> -  meta = with pkgs.lib.maintainers; {
+> -    maintainers = [ shyim ghuntley ];
+> -  };
+> +  meta = pkgs.coder.meta.maintainers;
+
+Oops, fixed!

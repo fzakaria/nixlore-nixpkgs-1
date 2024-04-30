@@ -1,17 +1,15 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: add `meta.mainProgram` to new-package checklist template
-Date: Tue, 30 Apr 2024 10:50:14 +0000
-Message-ID: <307587.r2030940687@nixpkgs.nixlore.dev>
-In-Reply-To: <307587@nixpkgs.nixlore.dev>
-References: <307587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
+Date: Tue, 30 Apr 2024 10:50:55 +0000
+Message-ID: <307731.c2084980713@nixpkgs.nixlore.dev>
+In-Reply-To: <307731@nixpkgs.nixlore.dev>
+References: <307731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307587#pullrequestreview-2030940687
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2084980713
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mibmo <mibmo@users.noreply.github.com>
+So if I want to repropose the change, I would need to take a look into nixos-rebuild and exclude dbus-broker like it is already done for dbus? Maybe I find time going that.

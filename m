@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2024-04-18T19-09-19Z -> 2024-04-28T17-53-50Z
+Subject: [PATCH 1/1] sendme: 0.5.0 -> 0.6.0
 Date: Tue, 30 Apr 2024 04:54:42 +0000
-Message-ID: <307904.patch.04ba04750d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <307904@nixpkgs.nixlore.dev>
-References: <307904@nixpkgs.nixlore.dev>
+Message-ID: <307905.patch.966343a0c57f@nixpkgs.nixlore.dev>
+In-Reply-To: <307905@nixpkgs.nixlore.dev>
+References: <307905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307904/commits/04ba04750d2f2c8cc96d31dd6127d3715c3a9991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307905/commits/966343a0c57ff437e67f42c4566bb81e7c819838
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/minio/default.nix | 6 +++---
+ pkgs/by-name/se/sendme/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 411c609369b9..d0a776af0870 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -21,16 +21,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2024-04-18T19-09-19Z";
-+  version = "2024-04-28T17-53-50Z";
+diff --git a/pkgs/by-name/se/sendme/package.nix b/pkgs/by-name/se/sendme/package.nix
+index 21091bfec211..e73983bb0078 100644
+--- a/pkgs/by-name/se/sendme/package.nix
++++ b/pkgs/by-name/se/sendme/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sendme";
+-  version = "0.5.0";
++  version = "0.6.0";
  
    src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    hash = "sha256-yfVB9CTNg/Vv2j3q3vMU2rwtT6R1laA9MNhcpUKSg2U=";
-+    hash = "sha256-PjZYi1JiXQDaQw6z2OCblzCvvT3cOLa80sgFUTHofVY=";
+     owner = "n0-computer";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-y34x4XLIWsxS5+R+6rAejz0z6TCTxoQYPosXmpt9234=";
++    hash = "sha256-zUI9o3UWufl8NadwMeWsnoSuW8++tFw8NvzA6OdlkMI=";
    };
  
--  vendorHash = "sha256-FMLxXwB1lSzV8C+tJZYhZHJbaKQ3xDhtHfc68ZIJFyw=";
-+  vendorHash = "sha256-pPIcH2I/0792iXLMveZIRSBFKCnvraCyBUutREwTig0=";
+-  cargoHash = "sha256-q4U4w4STs+34gJNyIibitf6RMvH6P/kBDZlOcwFrOxw=";
++  cargoHash = "sha256-NuPBoMSB4Dr26O9IspFLPBzoUJljDjGZCXRyUIxa3IU=";
  
-   doCheck = false;
- 
+   buildInputs = lib.optionals stdenv.isDarwin (
+     with darwin.apple_sdk.frameworks; [

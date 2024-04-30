@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.modernx: 0.6.0 -> 0.6.1
-Date: Mon, 29 Apr 2024 16:38:52 +0000
-Message-ID: <302531.c2083189467@nixpkgs.nixlore.dev>
-In-Reply-To: <302531@nixpkgs.nixlore.dev>
-References: <302531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gophish: init at 0.12.1
+Date: Tue, 30 Apr 2024 10:40:24 +0000
+Message-ID: <302110.rc1584557293@nixpkgs.nixlore.dev>
+In-Reply-To: <302110.rc1581843199@nixpkgs.nixlore.dev>
+References: <302110@nixpkgs.nixlore.dev> <302110.rc1581843199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302531#issuecomment-2083189467
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302110#discussion_r1584557293
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/go/gophish/package.nix b/pkgs/by-name/go/gophish/package.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +}: buildGoModule rec {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3851
+fixed, thank you for the review! :) if there's absolutely anything else then please lmk

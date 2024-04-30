@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "selfisekai" <selfisekai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.10.2 -> 0.10.5
-Date: Tue, 30 Apr 2024 21:40:46 +0000
-Message-ID: <305845.merged.1714513246@nixpkgs.nixlore.dev>
-In-Reply-To: <305845@nixpkgs.nixlore.dev>
-References: <305845@nixpkgs.nixlore.dev>
+Subject: Re: `google-chrome` rendering broken on wayland, version M124 (124.0.6367.60)
+Date: Tue, 30 Apr 2024 21:49:10 +0000
+Message-ID: <306010.c2087457600@nixpkgs.nixlore.dev>
+In-Reply-To: <306010@nixpkgs.nixlore.dev>
+References: <306010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305845
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306010#issuecomment-2087457600
+X-GitHub-Login: selfisekai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c83afadf293bdf2af3b6734dcb2acbca064d5cfd.
+here it is https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_30.html

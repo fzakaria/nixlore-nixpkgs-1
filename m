@@ -1,27 +1,23 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 30 Apr 2024 16:46:06 +0000
-Message-ID: <307833.rc1585191962@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.rc1584885853@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.rc1584885853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Move away from wiki.gnome.org (part 1)
+Date: Tue, 30 Apr 2024 16:46:29 +0000
+Message-ID: <308019.rc1585192386@nixpkgs.nixlore.dev>
+In-Reply-To: <308019.rc1585101884@nixpkgs.nixlore.dev>
+References: <308019@nixpkgs.nixlore.dev> <308019.rc1585101884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1585191962
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308019#discussion_r1585192386
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sse2neon/package.nix b/pkgs/by-name/ss/sse2neon/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  # use postBuild instead of installPhase, because the build
-> +  # in itself doesn't produce any ($out) output
-> +  postBuild = ''
-> +    mkdir -p $out/lib
-> +    install -m444 sse2neon.h $out/lib/
-> +  '';
-> +
-> +  meta = with lib; {
+> diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+> @@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = with lib; {
+> -    homepage = "https://wiki.gnome.org/Projects/Tracker";
+> +    homepage = "https://gitlab.gnome.org/GNOME/tracker";
 
-sure, I'll remove it 👍
+IIRC, there is a separate meta attribute for Git repo. So if a homepage exists, it should probably be preferred.

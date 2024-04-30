@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone: 2.22.0 -> 2.23.0
-Date: Tue, 30 Apr 2024 01:17:35 +0000
-Message-ID: <307869.patch.3c27adda77f7@nixpkgs.nixlore.dev>
-In-Reply-To: <307869@nixpkgs.nixlore.dev>
-References: <307869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
+Date: Tue, 30 Apr 2024 01:17:42 +0000
+Message-ID: <307838.c2084057887@nixpkgs.nixlore.dev>
+In-Reply-To: <307838@nixpkgs.nixlore.dev>
+References: <307838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307869/commits/3c27adda77f7bde27097b6db3dc499ff96b135df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#issuecomment-2084057887
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/drone/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If `doCheck` and `dontCheck` are both supported and `dontCheck` is a "negating alias" of `doCheck`, should `doCheck` take precedence over `dontCheck` if both are present in a derivation?
 
-diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
-index 1c85e501e6b0..e6f6b8bf4c45 100644
---- a/pkgs/development/tools/continuous-integration/drone/default.nix
-+++ b/pkgs/development/tools/continuous-integration/drone/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
--  version = "2.22.0";
-+  version = "2.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "harness";
-     repo = "drone";
-     rev = "v${version}";
--    sha256 = "sha256-haxxILbM3REdSK4h4LN+HhRvl3VK9Ozf2NfnLTL5T3A=";
-+    sha256 = "sha256-HkyR2h7dgbEhqexJXyGebP3zkoTLlzuY+1O2pidAveQ=";
-   };
- 
-   vendorHash = "sha256-n4KbKkqAnHDIsXs8A/FE+rCkSKQKr5fv7npJ/X6t0mk=";
+The most typical variant is `dontPhase`. So, we should have something like
+
+- `dontCheck` to control if checkPhase will be executed 
+  - default `true`, since checks are not enabled by default
+- if `doCheck` is set either as `true` or `false`, emit a warning and set `dontCheck  = (!doCheck)`
+
+The same for all the other `doPhase` variables.

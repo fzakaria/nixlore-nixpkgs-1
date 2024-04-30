@@ -1,17 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radiance: init at 5.4
-Date: Tue, 30 Apr 2024 20:53:33 +0000
-Message-ID: <307683.r2032484890@nixpkgs.nixlore.dev>
-In-Reply-To: <307683@nixpkgs.nixlore.dev>
-References: <307683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kumactl: 2.7.1 -> 2.7.2
+Date: Tue, 30 Apr 2024 21:04:38 +0000
+Message-ID: <308038.r2032520856@nixpkgs.nixlore.dev>
+In-Reply-To: <308038@nixpkgs.nixlore.dev>
+References: <308038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683#pullrequestreview-2032484890
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308038#pullrequestreview-2032520856
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thank you @RobWalt for this contribution :+1: I've left a few questions, suggestions, ideas below.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

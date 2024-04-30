@@ -1,31 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotestsum: 1.10.1 -> 1.11.0
-Date: Tue, 30 Apr 2024 22:16:09 +0000
-Message-ID: <307844.rc1585602790@nixpkgs.nixlore.dev>
-In-Reply-To: <307844.patch.d47c917fb427@nixpkgs.nixlore.dev>
-References: <307844@nixpkgs.nixlore.dev> <307844.patch.d47c917fb427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] scenefx: init at 0.1; swayfx-unwrapped: 0.3.2 -> 0.4, decouple from sway-unwrapped and other cleanup
+Date: Tue, 30 Apr 2024 22:17:06 +0000
+Message-ID: <307813.r2032661716@nixpkgs.nixlore.dev>
+In-Reply-To: <307813@nixpkgs.nixlore.dev>
+References: <307813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307844#discussion_r1585602790
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307813#pullrequestreview-2032661716
+X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-> @@ -2,37 +2,39 @@
->    lib,
->    fetchFromGitHub,
->    buildGoModule,
-> -}:
-> -buildGoModule rec {
-> -  pname = "gotestsum";
-> -  version = "1.10.1";
-> +}: let
+Approved.
 
-is the file-wide reformat from the rfc formatter?
-If we do this, will we get rid of the file-wide indent?
-```suggestion
-}: 
-let
-```
+Reviewed-by: ozwaldorf <ozwaldorf@users.noreply.github.com>

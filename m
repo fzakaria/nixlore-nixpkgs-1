@@ -1,51 +1,40 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "Astavie" <astavie@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sphinx-intl: 2.1.0 -> 2.2.0
-Date: Tue, 30 Apr 2024 10:45:54 +0000
-Message-ID: <307964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sphinx-intl: 2.1.0 -> 2.2.0
+Date: Tue, 30 Apr 2024 10:45:55 +0000
+Message-ID: <307964.patch.4694d42a7d66@nixpkgs.nixlore.dev>
+In-Reply-To: <307964@nixpkgs.nixlore.dev>
+References: <307964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307964/commits/4694d42a7d66a2869b88eacb37dea2809343b14b
 X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-updates sphinx-intl to [2.2.0](https://github.com/sphinx-doc/sphinx-intl/releases/tag/2.2.0)
-
-the 2.1.0 version appears to be broken, updating to 2.2.0 fixed it for me
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sphinx-intl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307964
-base-commit: 7cc549772d12d0e3aceafa2eef2fd6b44fd1eafe
+diff --git a/pkgs/development/python-modules/sphinx-intl/default.nix b/pkgs/development/python-modules/sphinx-intl/default.nix
+index 1fdf937ae650..0e719aaa6e73 100644
+--- a/pkgs/development/python-modules/sphinx-intl/default.nix
++++ b/pkgs/development/python-modules/sphinx-intl/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "sphinx-intl";
+-  version = "2.1.0";
+-  format = "setuptools";
++  version = "2.2.0";
++  format = "pyproject";
+ 
+  src = fetchFromGitHub {
+     owner = "sphinx-doc";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-U/YCviGrsZNruVzfP0P2dGcB0K0Afh+XUZtp71OeP6c=";
++    hash = "sha256-4sFKrUSk8DqPbEM+Q3cRijXyxRSIdkIEAI/mAmB0wB0=";
+   };
+ 
+   propagatedBuildInputs = [

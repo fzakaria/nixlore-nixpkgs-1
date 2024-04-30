@@ -1,60 +1,27 @@
-From: "mathis" <mathis.guilbaud@avisto.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt: init at v0.4.2
-Date: Tue, 30 Apr 2024 14:44:41 +0000
-Message-ID: <308015.patch.5a92bab5eb8a@nixpkgs.nixlore.dev>
-In-Reply-To: <308015@nixpkgs.nixlore.dev>
-References: <308015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain-community: 0.0.33 -> 0.0.34, python312Packages.anthropic: 0.19.1 -> 0.25.6, python312Packages.langsmith: 0.1.48 -> 0.1.51, python312Packages.instructor: 0.6.8 -> 1.2.3
+Date: Tue, 30 Apr 2024 14:45:46 +0000
+Message-ID: <307684.rc1584957555@nixpkgs.nixlore.dev>
+In-Reply-To: <307684.rc1582846482@nixpkgs.nixlore.dev>
+References: <307684@nixpkgs.nixlore.dev> <307684.rc1582846482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015/commits/5a92bab5eb8a0a32a870c35173a4769f92ff4f56
-X-GitHub-Login: Sail0rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307684#discussion_r1584957555
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt/package.nix | 35 ++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/tt/tt/package.nix
+> diff --git a/pkgs/by-name/sh/shell-gpt/package.nix b/pkgs/by-name/sh/shell-gpt/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Access ChatGPT from your terminal";
+> +    homepage = "https://github.com/TheR1D/shell_gpt";
+> +    changelog = "https://github.com/TheR1D/shell_gpt/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mglolenstine ];
+> +    mainProgram = "sgpt";
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
-new file mode 100644
-index 000000000000..f45376aa4caa
---- /dev/null
-+++ b/pkgs/by-name/tt/tt/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  installShellFiles,
-+}:
-+
-+buildGoModule rec {
-+  pname = "tt";
-+  version = "0.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "lemnos";
-+    repo = "tt";
-+    rev = "v${version}";
-+    hash = "sha256-vKh19xYBeNqvVFilvA7NeQ34RM5VnwDs+Hu/pe3J0y4=";
-+  };
-+
-+  vendorHash = "sha256-edY2CcZXOIed0+7IA8kr4lAfuSJx/nHtmc734XzT4z4=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+      mv $out/bin/src $out/bin/tt
-+      installManPage tt.1.gz
-+  '';
-+
-+  meta = {
-+    description = "Typing test in the terminal written in Go";
-+    homepage = "https://github.com/lemnos/tt";
-+    license = lib.licenses.mit;
-+    mainProgram = "tt";
-+    maintainers = with lib.maintainers; [ vinetos ];
-+  };
-+}
+Thanks, removed.

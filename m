@@ -1,27 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironbar: 0.14.1 -> 0.15.0; added feature checks
-Date: Tue, 30 Apr 2024 11:42:20 +0000
-Message-ID: <307726.rc1584652098@nixpkgs.nixlore.dev>
-In-Reply-To: <307726.rc1584629466@nixpkgs.nixlore.dev>
-References: <307726@nixpkgs.nixlore.dev> <307726.rc1584629466@nixpkgs.nixlore.dev>
+Subject: Re: ITD (InfiniTime Daemon) tries reading config from `/etc` rather than nix store
+Date: Tue, 30 Apr 2024 11:46:34 +0000
+Message-ID: <307920.c2085109723@nixpkgs.nixlore.dev>
+In-Reply-To: <307920@nixpkgs.nixlore.dev>
+References: <307920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307726#discussion_r1584652098
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307920#issuecomment-2085109723
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
-> @@ -56,16 +64,31 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-> +          --prefix XDG_DATA_DIRS : "${gdk-pixbuf}/share"
-> +          --prefix XDG_DATA_DIRS : "${librsvg}/share"
-> +          --prefix XDG_DATA_DIRS : "${webp-pixbuf-loader}/share"
-> +          --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-> +
-> +          # gtk-launch
-> +          --suffix PATH : "${lib.makeBinPath [ gtk3 ]}"
-
-I've run nixfmt over the file and it's corrected this, thanks for your suggestion.
+Currently you have to create the configuration file manually:
+```sh
+$ mkdir -p ~/.config/itd
+$ cp $(nix-build '<nixpkgs>' -A itd)/etc/itd.toml ~/.config/itd/
+```
+And then `itd` should start properly.

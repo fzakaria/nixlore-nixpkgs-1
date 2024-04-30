@@ -1,15 +1,29 @@
-From: "tcmal" <tcmal@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma: 3.12.2 -> 3.13.1
-Date: Tue, 30 Apr 2024 18:53:16 +0000
-Message-ID: <307324.c2086584226@nixpkgs.nixlore.dev>
-In-Reply-To: <307324@nixpkgs.nixlore.dev>
-References: <307324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.19.1 -> 0.25.6
+Date: Tue, 30 Apr 2024 19:39:41 +0000
+Message-ID: <307401.rc1585441015@nixpkgs.nixlore.dev>
+In-Reply-To: <307401.patch.6da08f5f1152@nixpkgs.nixlore.dev>
+References: <307401@nixpkgs.nixlore.dev> <307401.patch.6da08f5f1152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307324#issuecomment-2086584226
-X-GitHub-Login: tcmal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307401#discussion_r1585441015
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, codespaces did something weird - sorry for the ping everyone.
+> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
+> @@ -56,11 +64,20 @@ buildPythonPackage rec {
+> [...]
+> +  ];
+> +
+>    disabledTestPaths = [
+>      # require network access
+>      "tests/api_resources"
+>    ];
+>  
+> +  disableTests = [
+
+```suggestion
+  disabledTests = [
+```

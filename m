@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud29: init at 29.0.0, nextcloud27: 27.1.8 -> 27.1.9, nextcloud28: 28.0.4 -> 28.0.5
-Date: Tue, 30 Apr 2024 22:12:08 +0000
-Message-ID: <306595.rc1585599860@nixpkgs.nixlore.dev>
-In-Reply-To: <306595.patch.4e964de927ea@nixpkgs.nixlore.dev>
-References: <306595@nixpkgs.nixlore.dev> <306595.patch.4e964de927ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.3 -> 3.2.4
+Date: Tue, 30 Apr 2024 22:16:47 +0000
+Message-ID: <306826.c2087559958@nixpkgs.nixlore.dev>
+In-Reply-To: <306826@nixpkgs.nixlore.dev>
+References: <306826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595#discussion_r1585599860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306826#issuecomment-2087559958
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
-> @@ -22,4 +22,4 @@ foldl
->      };
->    })
->  { }
-> -  [ 26 27 28 ]
-> +  [ 26 27 28 29 ]
+> Note this was handled on staging by #306286
 
-```suggestion
-  [ 27 28 29 ]
-```
+Thanks for pointing out.
+I think this should have gone to master still. Because it's a small build (I had it built quickly in a small machine) and it's a security issue.
+It did not cross my mind to look up at staging for this.
+I know the trouble rework generates, so it's unfortunate.
+Thanks for following up with corrections for the problems I caused.
+Root issue, I still think, is to push for staging what can/should be handled on master. On the other hand, I should have noticed, somehow.

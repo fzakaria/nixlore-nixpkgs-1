@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanata: 1.5.0 -> 1.6.0
-Date: Tue, 30 Apr 2024 20:46:24 +0000
-Message-ID: <306546.merged.1714509984@nixpkgs.nixlore.dev>
-In-Reply-To: <306546@nixpkgs.nixlore.dev>
-References: <306546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] license-go: init at 5.0.4
+Date: Tue, 30 Apr 2024 21:39:45 +0000
+Message-ID: <306090.r2032567506@nixpkgs.nixlore.dev>
+In-Reply-To: <306090@nixpkgs.nixlore.dev>
+References: <306090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306546
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306090#pullrequestreview-2032567506
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f4eb816d2f7d9f3319f2bf12a6bd89d35ca90e5.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qovery-cli: 0.90.4 -> 0.91.1
-Date: Tue, 30 Apr 2024 16:14:37 +0000
-Message-ID: <308036.c2085828461@nixpkgs.nixlore.dev>
-In-Reply-To: <308036@nixpkgs.nixlore.dev>
-References: <308036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: freebsd13 -> freebsd
+Date: Tue, 30 Apr 2024 16:15:29 +0000
+Message-ID: <308032.c2085832346@nixpkgs.nixlore.dev>
+In-Reply-To: <308032@nixpkgs.nixlore.dev>
+References: <308032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308036#issuecomment-2085828461
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308032#issuecomment-2085832346
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> tl;dr FreeBSD provides syscall abi backwards compatibility. We can convert that to forwards compatibility by running our buildbots on the oldest supported (wrt nixpkgs) version of FreeBSD. This can be further converted to forwards compatibility for everyone once the https://github.com/NixOS/nix/pull/9968 is merged, nix can simply be configured to build in a jail claiming to be the lowest supported version.
 
-  1 package built:
-
-- qovery-cli
+Thanks for pointing it out! When NixBSD chose to use freebsd (instead of netbsd), and removed the version number from the code (similar to this PR), I once doubted the correctness of what they did.

@@ -1,16 +1,17 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "samlich" <samlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feishin: fix darwin builds
-Date: Mon, 29 Apr 2024 22:28:40 +0000
-Message-ID: <305344.c2083795609@nixpkgs.nixlore.dev>
-In-Reply-To: <305344@nixpkgs.nixlore.dev>
-References: <305344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pymol: 2.5.0 -> 3.0.0
+Date: Tue, 30 Apr 2024 00:22:02 +0000
+Message-ID: <305464.r2029959109@nixpkgs.nixlore.dev>
+In-Reply-To: <305464@nixpkgs.nixlore.dev>
+References: <305464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305344#issuecomment-2083795609
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305464#pullrequestreview-2029959109
+X-GitHub-Login: samlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny would you mind reviewing this PR? I've addressed @wegank's concerns (but rather not ping again given they're now RM for `24.05`), and would like to get the `darwin` build fixed. (Otherwise, I'd prefer to at least mark it as broken.)
-And thank you :)
+Approved.
+
+Reviewed-by: samlich <samlich@users.noreply.github.com>

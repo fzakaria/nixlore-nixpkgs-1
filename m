@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.21.0 -> 0.21.1
-Date: Tue, 30 Apr 2024 07:22:45 +0000
-Message-ID: <307929.patch.320950375725@nixpkgs.nixlore.dev>
-In-Reply-To: <307929@nixpkgs.nixlore.dev>
-References: <307929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.51.0 -> 0.52.0
+Date: Tue, 30 Apr 2024 07:26:10 +0000
+Message-ID: <307874.merged.1714461970@nixpkgs.nixlore.dev>
+In-Reply-To: <307874@nixpkgs.nixlore.dev>
+References: <307874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307929/commits/320950375725ab00bce363e450de3e9ceabad8af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307874
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index a44b03245c43..153c14462963 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     rev = version;
--    hash = "sha256-GEfS5ujOYcHfMTxNqiArtookULgyJIR7oR8fULyILWY=";
-+    hash = "sha256-hR6DPkApHDlg91O040s+3FL2mEM3FH61pnyCBwwE6tw=";
-   };
- 
--  cargoHash = "sha256-mTyvyyfpzaDmNrpT/nTfEhVKGtqowOUSF56ld6eqj3k=";
-+  cargoHash = "sha256-Iqq7F8PCrNhFGvrfbYQn3mdOwiokCmTKCaXjOHvD8V0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Merged into master as fe9551d602b97994377a2205073278ef5912edd2.

@@ -1,23 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Bump all* JDK packages
-Date: Tue, 30 Apr 2024 14:59:52 +0000
-Message-ID: <286267.c2085574433@nixpkgs.nixlore.dev>
+Date: Tue, 30 Apr 2024 17:25:19 +0000
+Message-ID: <286267.c2086118907@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#issuecomment-2085574433
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#issuecomment-2086118907
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I want to start a longer discussion about pruning old OpenJDK packages overall (Including AdoptOpenJDK and OpenJDK 12/13/14/15/16), however for the sake of not letting this PR rot any longer, those will be taken to another separate PR for discussion.
-> 
-> Considering nothing within Nixpkgs itself uses any of those, and they have all long been marked insecure, broken, or both, it is unlikely that it would be an issue. However it still warrants discussion.
-> 
-> For now, AdoptOpenJDK will remain as it is.
+I also think we need a longer discussion about the status of the JDK in nixpkgs. It's a quite large and important ecosystem, but it feels like a second-class citizen in nixpkgs. This PR solves the most urgent issues, which is to at least have recent versions. In my opinion, the next step would be to start adding scripts to automatically update the versions (see #306616).
 
-I think definitely we need to stop adding more OpenJDK packages if we don't have enough resources to keep them up-to-date. For me maybe we can keep just OpenJDK LTS releases, and drop everything else, unless something needs it (e.g.: Jetbrains JDK since this is used for Idea).
+In the long run, we should try to simplify the JDK infrastructure. For example, if we are able to compile OpenJDK for macOS, we could probably remove the JDK Zulu builds.
 
-But yes, this should be done in another discussion. I think if there is no other blocker here we should merge this PR and maybe fix the breakage once it hits `master`. WDYT @Infinidoge?
+Some food for thought: maybe we should consider creating a JDK team on nixpkgs, similar to the CUDA team.

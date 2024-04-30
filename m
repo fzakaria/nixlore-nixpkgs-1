@@ -1,69 +1,90 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.ldfparser: format with nixfmt
-Date: Tue, 30 Apr 2024 15:02:34 +0000
-Message-ID: <308017.patch.24a885603192@nixpkgs.nixlore.dev>
-In-Reply-To: <308017@nixpkgs.nixlore.dev>
-References: <308017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: default to version 8.19
+Date: Tue, 30 Apr 2024 15:05:48 +0000
+Message-ID: <307816.c2085586871@nixpkgs.nixlore.dev>
+In-Reply-To: <307816@nixpkgs.nixlore.dev>
+References: <307816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308017/commits/24a885603192ceb43da08e09f60abbfb81bbb408
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307816#issuecomment-2085586871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ldfparser/default.nix      | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Result of `nixpkgs-review pr 307816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ldfparser/default.nix b/pkgs/development/python-modules/ldfparser/default.nix
-index c73db1ff30e3..c6c83aa64ba6 100644
---- a/pkgs/development/python-modules/ldfparser/default.nix
-+++ b/pkgs/development/python-modules/ldfparser/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, bitstruct
--, buildPythonPackage
--, fetchFromGitHub
--, jinja2
--, jsonschema
--, lark
--, pytestCheckHook
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  bitstruct,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  jinja2,
-+  jsonschema,
-+  lark,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -24,9 +25,7 @@ buildPythonPackage rec {
-     hash = "sha256-SZ9mWV5PjkQ2OiScPSMrunkKQWmuYW2lB2JvpTGNbY4=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     bitstruct
-@@ -39,9 +38,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [
--    "ldfparser"
--  ];
-+  pythonImportsCheck = [ "ldfparser" ];
- 
-   disabledTestPaths = [
-     # We don't care about benchmarks
+  72 packages built:
+
+- compcert (coqPackages.compcert)
+- compcert.doc (coqPackages.compcert.doc)
+- compcert.lib (coqPackages.compcert.lib)
+- compcert.man (coqPackages.compcert.man)
+- coq (coqPackages.coq)
+- coqPackages.Cheerios
+- coqPackages.CoLoR
+- coqPackages.HoTT
+- coqPackages.ITree
+- coqPackages.InfSeqExt
+- coqPackages.LibHyps
+- coqPackages.QuickChick
+- coqPackages.StructTact
+- coqPackages.VST
+- coqPackages.aac-tactics
+- coqPackages.bignums
+- coqPackages.ceres
+- coqPackages.coq-elpi
+- coqPackages.coq-ext-lib
+- coqPackages.coq-lsp
+- coqPackages.coq-record-update
+- coqPackages.coqide
+- coqPackages.coqprime
+- coqPackages.coquelicot
+- coqPackages.corn
+- coqPackages.deriving
+- coqPackages.dpdgraph
+- coqPackages.equations
+- coqPackages.extructures
+- coqPackages.flocq
+- coqPackages.fourcolor
+- coqPackages.gappalib
+- coqPackages.hierarchy-builder
+- coqPackages.interval
+- coqPackages.iris
+- coqPackages.iris-named-props
+- coqPackages.itauto
+- coqPackages.math-classes
+- coqPackages.mathcomp
+- coqPackages.mathcomp-algebra
+- coqPackages.mathcomp-algebra-tactics
+- coqPackages.mathcomp-analysis
+- coqPackages.mathcomp-bigenough
+- coqPackages.mathcomp-character
+- coqPackages.mathcomp-classical
+- coqPackages.mathcomp-field
+- coqPackages.mathcomp-fingroup
+- coqPackages.mathcomp-finmap
+- coqPackages.mathcomp-infotheo
+- coqPackages.mathcomp-real-closed
+- coqPackages.mathcomp-solvable
+- coqPackages.ssreflect (coqPackages.mathcomp-ssreflect)
+- coqPackages.mathcomp-word
+- coqPackages.mathcomp-zify
+- coqPackages.metacoq
+- coqPackages.metacoq-erasure
+- coqPackages.metacoq-pcuic
+- coqPackages.metacoq-safechecker
+- coqPackages.metacoq-template-coq
+- coqPackages.multinomials
+- coqPackages.paco
+- coqPackages.paramcoq
+- coqPackages.parsec
+- coqPackages.reglang
+- coqPackages.serapi
+- coqPackages.simple-io
+- coqPackages.stdpp
+- coqPackages.vcfloat
+- coqPackages.vscoq-language-server
+- coqPackages.zorns-lemma
+- framac
+- satallax

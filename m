@@ -1,43 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.rich-click: 1.8.0 -> 1.8.2
-Date: Tue, 30 Apr 2024 08:19:33 +0000
-Message-ID: <307946.patch.edb996ab3e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] robotframework-tidy: 4.11.0 -> 4.13.0
+Date: Tue, 30 Apr 2024 08:19:34 +0000
+Message-ID: <307946.patch.7317c5779e3f@nixpkgs.nixlore.dev>
 In-Reply-To: <307946@nixpkgs.nixlore.dev>
 References: <307946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307946/commits/edb996ab3e7e1588cc56e04781973134cd671666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307946/commits/7317c5779e3fdc2b7eac9e0e10530fbe46ffeaa1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ewels/rich-click/compare/refs/tags/v1.8.0...v1.8.2
+Diff: https://github.com/MarketSquare/robotframework-tidy/compare/4.11.0...4.13.0
 
-Changelog: https://github.com/ewels/rich-click/blob/v1.8.2/CHANGELOG.md
+Changelog: https://github.com/MarketSquare/robotframework-tidy/blob/main/docs/releasenotes/4.13.0.rst
 ---
- pkgs/development/python-modules/rich-click/default.nix | 4 ++--
+ pkgs/by-name/ro/robotframework-tidy/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich-click/default.nix b/pkgs/development/python-modules/rich-click/default.nix
-index ce2c5e58a643..728be4b0ce0a 100644
---- a/pkgs/development/python-modules/rich-click/default.nix
-+++ b/pkgs/development/python-modules/rich-click/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/ro/robotframework-tidy/package.nix b/pkgs/by-name/ro/robotframework-tidy/package.nix
+index 7acac862a50f..8296dcaa3313 100644
+--- a/pkgs/by-name/ro/robotframework-tidy/package.nix
++++ b/pkgs/by-name/ro/robotframework-tidy/package.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "rich-click";
--  version = "1.8.0";
-+  version = "1.8.2";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "robotframework-tidy";
+-  version = "4.11.0";
++  version = "4.13.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "ewels";
-     repo = "rich-click";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jrtGq+iOGpSm/aQM7aaY9mmH2j7IfncEN2EtgT3rG3k=";
-+    hash = "sha256-O7ZV6+p0nvWmKHUy/aK+qcED/KT4hZojoQRKr9Eg848=";
+   src = fetchFromGitHub {
+     owner = "MarketSquare";
+     repo = "robotframework-tidy";
+     rev = version;
+-    hash = "sha256-pWW7Ex184WgnPfqHg5qQjfE+9UPvCmE5pwkY8jrp9bI=";
++    hash = "sha256-MCx0J+uZ2LI0K1TrIwJbLVTUTJnLxTvYXUJNtIMsnQU=";
    };
  
-   build-system = [ setuptools ];
+   build-system = with python3.pkgs; [ setuptools ];

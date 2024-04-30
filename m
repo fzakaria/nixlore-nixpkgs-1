@@ -1,59 +1,34 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geist-font: 1.1.0 -> 1.3.0
-Date: Tue, 30 Apr 2024 10:13:43 +0000
-Message-ID: <307961.patch.022798394e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <307961@nixpkgs.nixlore.dev>
-References: <307961@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] ayatana-indicator-messages: Don't reset GI_TYPELIB_PATH
+Date: Tue, 30 Apr 2024 10:13:44 +0000
+Message-ID: <307960.patch.620991b7effd@nixpkgs.nixlore.dev>
+In-Reply-To: <307960@nixpkgs.nixlore.dev>
+References: <307960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307961/commits/022798394e5ca0bbfed068c269fce7651778a234
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960/commits/620991b7effdec4e3982c561ab22d273de609941
+X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ref: https://gitlab.gnome.org/GNOME/libsecret/-/merge_requests/141
 ---
- pkgs/by-name/ge/geist-font/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/ay/ayatana-indicator-messages/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
-index 34dd5dae26b8..9038398b5347 100644
---- a/pkgs/by-name/ge/geist-font/package.nix
-+++ b/pkgs/by-name/ge/geist-font/package.nix
-@@ -5,20 +5,20 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "geist-font";
--  version = "1.1.0";
-+  version = "1.3.0";
- 
-   srcs = [
-     (fetchzip {
-       name = "geist-mono";
--      url = "https://github.com/vercel/geist-font/releases/download/${version}/Geist.Mono.zip";
-+      url = "https://github.com/vercel/geist-font/releases/download/${version}/GeistMono-${version}.zip";
-       stripRoot = false;
--      hash = "sha256-8I4O2+bJAlUiDIhbyXzAcwXP5qpmHoh4IfrFio7IZN8=";
-+      hash = "sha256-w3gMtYt5pGrPco19yH4Z6Uo0ntzRc6WqPW4RYa2E0Fw=";
-     })
-     (fetchzip {
-       name = "geist-sans";
--      url = "https://github.com/vercel/geist-font/releases/download/${version}/Geist.zip";
-+      url = "https://github.com/vercel/geist-font/releases/download/${version}/Geist-${version}.zip";
-       stripRoot = false;
--      hash = "sha256-nSN+Ql5hTd230w/u6VZyAZaPtFSaHGmMc6T1fgGTCME=";
-+      hash = "sha256-DWLaVNKTzLWszy5fJUw7cOzSa27hilEucXV3snIk+0Q=";
-     })
-   ];
- 
-@@ -27,7 +27,9 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm444 geist-{mono,sans}/*/*.otf -t $out/share/fonts/opentype
-+    install -Dm444 geist-{mono,sans}/*/*/*.otf -t $out/share/fonts/opentype
-+    install -Dm444 geist-{mono,sans}/*/*/*.ttf -t $out/share/fonts/truetype
-+    install -Dm444 geist-sans/Geist-${version}/LICENSE.TXT -t $out/share/doc/${pname}-${version}
- 
-     runHook postInstall
-   '';
+diff --git a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
+index c630b1b4e4ad..007e7982272a 100644
+--- a/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
++++ b/pkgs/by-name/ay/ayatana-indicator-messages/package.nix
+@@ -50,6 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace libmessaging-menu/messaging-menu.pc.in \
+       --replace "\''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@" '@CMAKE_INSTALL_FULL_LIBDIR@' \
+       --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++
++    # Fix tests with gobject-introspection 1.80 not installing GLib introspection data
++    substituteInPlace tests/CMakeLists.txt \
++      --replace-fail 'GI_TYPELIB_PATH=\"' 'GI_TYPELIB_PATH=\"$GI_TYPELIB_PATH$\{GI_TYPELIB_PATH\:+\:\}'
+   '' + lib.optionalString (!withDocumentation) ''
+     sed -i CMakeLists.txt \
+       '/add_subdirectory(doc)/d'

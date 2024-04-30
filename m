@@ -1,22 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.fzf-tmux-url unstable-2021-12-27 -> unstable-2024-04-14
-Date: Tue, 30 Apr 2024 06:35:45 +0000
-Message-ID: <307895.c2084483900@nixpkgs.nixlore.dev>
-In-Reply-To: <307895@nixpkgs.nixlore.dev>
-References: <307895@nixpkgs.nixlore.dev>
+Subject: Automate approval badges update through GitHub action
+Date: Tue, 30 Apr 2024 06:36:04 +0000
+Message-ID: <307917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307895#issuecomment-2084483900
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307917
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I attempted to run `nix-review` but was getting the following error:
-> 
-> ```
-> Failed to list packages: nix-env failed with exit code -9
-> ```
+## Issue description
 
-Looks like nix-env went out of memory. I need to switch over to use nix-eval-jobs internally...
-Until than you can open a PR and wait until ofborg is finished evaluating. Than you will be able to build without having to evaluate nixpkgs.
+When reviewing new packages or updates, people tend to approve the changes proposed without adding the appropriate labels.
+Nixpkgs has `approvals: 1`,  `approvals: 2`,  `approvals: 3+` and `approved-by: package-maintainer`  but they are still updated, manually by kind volunteers.
+
+I think this process could be entirely automated through a small GitHub action, and I am surprised that it hasn't been yet.
+In the action doc, [there is an example](https://docs.github.com/en/enterprise-server@3.2/actions/using-workflows/events-that-trigger-workflows#running-a-workflow-when-a-pull-request-is-approved) about running a workflow when a pr review is submitted.
+
+I also found [this action](https://github.com/dayone-jp/approvals/blob/main/index.js) that counts the number of PR approvals and [this post](https://github.com/orgs/community/discussions/25374) featuring manual scripts.
+
+This would save time and help filter the pull requests to merge them more quickly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307917

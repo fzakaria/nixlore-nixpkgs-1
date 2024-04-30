@@ -1,24 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Tue, 30 Apr 2024 02:29:07 +0000
-Message-ID: <306648.rc1584047747@nixpkgs.nixlore.dev>
-In-Reply-To: <306648.rc1581979722@nixpkgs.nixlore.dev>
-References: <306648@nixpkgs.nixlore.dev> <306648.rc1581979722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qtile: add finalPackage option
+Date: Tue, 30 Apr 2024 04:35:09 +0000
+Message-ID: <307011.c2084361703@nixpkgs.nixlore.dev>
+In-Reply-To: <307011@nixpkgs.nixlore.dev>
+References: <307011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1584047747
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307011#issuecomment-2084361703
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-> @@ -90,12 +92,16 @@ stdenv.mkDerivation rec {
->      cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
->      popd
->  
-> -    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
-> +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
-> +  '';
-
-It works but it's a style thing
+@ofborg build qtile-unwrapped.passthru.tests

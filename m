@@ -1,20 +1,17 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] shiori: 1.5.5 -> 1.7.0
-Date: Tue, 30 Apr 2024 15:45:46 +0000
-Message-ID: <307123.c2085726711@nixpkgs.nixlore.dev>
-In-Reply-To: <307123@nixpkgs.nixlore.dev>
-References: <307123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.19.1 -> 0.25.6
+Date: Tue, 30 Apr 2024 18:33:03 +0000
+Message-ID: <307401.c2086476410@nixpkgs.nixlore.dev>
+In-Reply-To: <307401@nixpkgs.nixlore.dev>
+References: <307401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307123#issuecomment-2085726711
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307401#issuecomment-2086476410
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is also #296657 which mentions some breakage with the module (I haven't investigated it myself).
+0.25.7 is now out.
 
-all the things mentioned there are fixed here
-- serve changed to server
-- SHIORI_HTTP_SECRET_KEY added as an option in the module
-- And the database support, which is the main change.
+Also it looks like we need to disable `test_copy_build_request` because it flags a memory leak. There may be actually be a memory leak, but we likely aren't going to be the ones to solve it, and they are releasing the version anyhow.

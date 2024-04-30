@@ -1,16 +1,28 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
-Date: Tue, 30 Apr 2024 15:39:42 +0000
-Message-ID: <307838.c2085710995@nixpkgs.nixlore.dev>
-In-Reply-To: <307838@nixpkgs.nixlore.dev>
-References: <307838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt: init at v0.4.2
+Date: Tue, 30 Apr 2024 15:40:04 +0000
+Message-ID: <308015.rc1585073646@nixpkgs.nixlore.dev>
+In-Reply-To: <308015.patch.5a92bab5eb8a@nixpkgs.nixlore.dev>
+References: <308015@nixpkgs.nixlore.dev> <308015.patch.5a92bab5eb8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#issuecomment-2085710995
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015#discussion_r1585073646
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kindly requesting official review from @ckiee and @TomaSajt for the changes in the packages they maintain.
-Unfortunately `kaitastruct` is unmaintained; if any of you would be willing to review the changes too, that would be very much appreciated 🙏
+> diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    hash = "sha256-oe0gegMINVmbw1UPvSy9G67D4amQTumlrgvb8H+Y4IM=";
+> +  };
+> +
+> +  vendorHash = "sha256-iny0OKInHqoXzYcEtd4f0T/yty5/z3k3yFbDo5yazes=";
+> +
+> +  postInstall = ''
+> +    mv $out/bin/src $out/bin/tt
+> +  '';
+
+How about installing a man page with `installManPage`?
+https://nixos.org/manual/nixpkgs/unstable/#installshellfiles

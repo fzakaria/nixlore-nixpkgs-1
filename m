@@ -1,37 +1,37 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_086/100]_gnome.gnome-calendar:_46.0_=E2=86=92_46.1?=
-Date: Tue, 30 Apr 2024 10:14:03 +0000
-Message-ID: <307960.patch.43f7d581d5f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_087/100]_gnome.polari:_45.0_=E2=86=92_46.0?=
+Date: Tue, 30 Apr 2024 10:14:04 +0000
+Message-ID: <307960.patch.1eb54d4fc621@nixpkgs.nixlore.dev>
 In-Reply-To: <307960@nixpkgs.nixlore.dev>
 References: <307960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960/commits/43f7d581d5f54cf13a239d9839ad58fcdb80aed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307960/commits/1eb54d4fc62199ea588a604e707e6c44324dbf0f
 X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/46.0...46.1
+https://gitlab.gnome.org/GNOME/polari/-/compare/45.0...46.0
 ---
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/polari/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index a9cbd5355dc6..4312fb0b0db0 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/desktops/gnome/apps/polari/default.nix b/pkgs/desktops/gnome/apps/polari/default.nix
+index 31ad6c94a6a9..22fa929eedd8 100644
+--- a/pkgs/desktops/gnome/apps/polari/default.nix
++++ b/pkgs/desktops/gnome/apps/polari/default.nix
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "46.0";
-+  version = "46.1";
+   pname = "polari";
+-  version = "45.0";
++  version = "46.0";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-XiGWDBdL2GBtkIm/eccPMQcKtIN5GYeLANsvFK+f5xg=";
-+    hash = "sha256-mGH/e4q9W3sgaQulXrdULH7FNLVmJp4ptbHoWMFhCJc=";
+-    sha256 = "nbfdwJSqhVfxkXfhZMQti+Fn9UckuScTC3YhyCnB1KE=";
++    hash = "sha256-0rFwnjeRiSlPU9TvFfA/i8u76MUvD0FeYvfV8Aw2CjE=";
    };
  
-   nativeBuildInputs = [
+   patches = [

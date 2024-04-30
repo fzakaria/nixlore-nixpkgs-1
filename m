@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_perl538Packages.MusicBrainzDiscID:_fix_cross_co?= =?utf-8?q?mpilation,_drop_outdat=E2=80=A6?=
-Date: Tue, 30 Apr 2024 12:54:30 +0000
-Message-ID: <307821.merged.1714481670@nixpkgs.nixlore.dev>
-In-Reply-To: <307821@nixpkgs.nixlore.dev>
-References: <307821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.2.4 -> 3.2.6
+Date: Tue, 30 Apr 2024 12:55:17 +0000
+Message-ID: <307871.c2085254231@nixpkgs.nixlore.dev>
+In-Reply-To: <307871@nixpkgs.nixlore.dev>
+References: <307871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307821
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307871#issuecomment-2085254231
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ec87a1e563218752be6f075ab31cf7696f9eb58.
+oh wow, nix-update can do appimagewrap properly now?

@@ -1,49 +1,101 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/switch-to-configuration: fix dbus implementation used for test
-Date: Tue, 30 Apr 2024 04:42:47 +0000
-Message-ID: <307902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/switch-to-configuration: fix dbus implementation used for test
+Date: Tue, 30 Apr 2024 04:42:48 +0000
+Message-ID: <307902.patch.3cdbad2ef1b2@nixpkgs.nixlore.dev>
+In-Reply-To: <307902@nixpkgs.nixlore.dev>
+References: <307902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307902/commits/3cdbad2ef1b2b0bc580880b3752da8d4f67b4ed6
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Makes the switch-test work with both dbus server implementations. Related to https://github.com/NixOS/nixpkgs/pull/307731
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Makes the switch-test work with both dbus server implementations.
 ---
+ nixos/tests/switch-test.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/307902
-base-commit: 0e684774056d9e9f2a6e2017276796bcde89a632
+diff --git a/nixos/tests/switch-test.nix b/nixos/tests/switch-test.nix
+index a57d66f82eac..4a7bcd5a8226 100644
+--- a/nixos/tests/switch-test.nix
++++ b/nixos/tests/switch-test.nix
+@@ -610,6 +610,11 @@ in {
+     # Returns a comma separated representation of the given list in sorted
+     # order, that matches the output format of switch-to-configuration.pl
+     sortedUnits = xs: lib.concatStringsSep ", " (builtins.sort builtins.lessThan xs);
++
++    dbusService = {
++      "dbus" = "dbus.service";
++      "broker" = "dbus-broker.service";
++    }.${nodes.machine.services.dbus.implementation};
+   in /* python */ ''
+     def switch_to_specialisation(system, name, action="test", fail=False):
+         if name == "":
+@@ -691,9 +696,9 @@ in {
+     with subtest("continuing from an aborted switch"):
+         # An aborted switch will write into a file what it tried to start
+         # and a second switch should continue from this
+-        machine.succeed("echo dbus-broker.service > /run/nixos/start-list")
++        machine.succeed("echo ${dbusService} > /run/nixos/start-list")
+         out = switch_to_specialisation("${machine}", "modifiedSystemConf")
+-        assert_contains(out, "starting the following units: dbus-broker.service\n")
++        assert_contains(out, "starting the following units: ${dbusService}\n")
+ 
+     with subtest("fstab mounts"):
+         switch_to_specialisation("${machine}", "")
+@@ -732,7 +737,7 @@ in {
+         out = switch_to_specialisation("${machine}", "")
+         assert_contains(out, "stopping the following units: test.mount\n")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")
++        assert_contains(out, "reloading the following units: ${dbusService}\n")
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_lacks(out, "the following new units were started:")
+@@ -740,7 +745,7 @@ in {
+         out = switch_to_specialisation("${machine}", "storeMountModified")
+         assert_lacks(out, "stopping the following units:")
+         assert_contains(out, "NOT restarting the following changed units: -.mount")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")
++        assert_contains(out, "reloading the following units: ${dbusService}\n")
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_lacks(out, "the following new units were started:")
+@@ -751,7 +756,7 @@ in {
+         out = switch_to_specialisation("${machine}", "swap")
+         assert_lacks(out, "stopping the following units:")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")
++        assert_contains(out, "reloading the following units: ${dbusService}\n")
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_contains(out, "the following new units were started: swapfile.swap")
+@@ -760,7 +765,7 @@ in {
+         assert_contains(out, "stopping swap device: /swapfile")
+         assert_lacks(out, "stopping the following units:")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")
++        assert_contains(out, "reloading the following units: ${dbusService}\n")
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_lacks(out, "the following new units were started:")
+@@ -781,7 +786,7 @@ in {
+         assert_lacks(out, "installing dummy bootloader")  # test does not install a bootloader
+         assert_lacks(out, "stopping the following units:")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")  # huh
++        assert_contains(out, "reloading the following units: ${dbusService}\n")  # huh
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_contains(out, "the following new units were started: test.service\n")
+@@ -858,7 +863,7 @@ in {
+         assert_lacks(out, "installing dummy bootloader")  # test does not install a bootloader
+         assert_lacks(out, "stopping the following units:")
+         assert_lacks(out, "NOT restarting the following changed units:")
+-        assert_contains(out, "reloading the following units: dbus-broker.service\n")  # huh
++        assert_contains(out, "reloading the following units: ${dbusService}\n")  # huh
+         assert_lacks(out, "\nrestarting the following units:")
+         assert_lacks(out, "\nstarting the following units:")
+         assert_contains(out, "the following new units were started: test.service\n")

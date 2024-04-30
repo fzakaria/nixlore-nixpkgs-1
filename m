@@ -1,15 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "furioncycle" <furioncycle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.minio: 7.2.5 -> 7.2.6
-Date: Tue, 30 Apr 2024 13:06:49 +0000
-Message-ID: <307956.merged.1714482409@nixpkgs.nixlore.dev>
-In-Reply-To: <307956@nixpkgs.nixlore.dev>
-References: <307956@nixpkgs.nixlore.dev>
+Subject: Package request: Forge-fm
+Date: Tue, 30 Apr 2024 13:08:09 +0000
+Message-ID: <307992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307956
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307992
+X-GitHub-Login: furioncycle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9726b21488d724678089af65290e36aeb63baea4.
+**Project description**
+
+Forge: A Tool and Language for Teaching Formal Methods 
+
+This is similar to alloy but geared towards students to learn formal methods. 
+
+I noticed that there are packages already named forge and is the reason I named the package request Forge-fm. 
+
+**Metadata**
+
+* homepage URL: https://forge-fm.org/
+* source URL: https://github.com/tnelson/Forge/tree/main
+* license: no license
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/307992

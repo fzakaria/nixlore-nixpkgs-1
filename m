@@ -1,17 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "j-brn" <j-brn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] perlPackages.FinanceQuote: 1.59 -> 1.60
-Date: Tue, 30 Apr 2024 07:22:43 +0000
-Message-ID: <305020.r2030418617@nixpkgs.nixlore.dev>
-In-Reply-To: <305020@nixpkgs.nixlore.dev>
-References: <305020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvmfr: fix build failure for B7-rc1
+Date: Tue, 30 Apr 2024 07:43:45 +0000
+Message-ID: <305018.c2084610744@nixpkgs.nixlore.dev>
+In-Reply-To: <305018@nixpkgs.nixlore.dev>
+References: <305018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305020#pullrequestreview-2030418617
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305018#issuecomment-2084610744
+X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zakame <zakame@users.noreply.github.com>
+Is there anything that blocks this from being merged?

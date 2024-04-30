@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydrus: 566 -> 572
-Date: Tue, 30 Apr 2024 12:11:31 +0000
-Message-ID: <302904.c2085164321@nixpkgs.nixlore.dev>
-In-Reply-To: <302904@nixpkgs.nixlore.dev>
-References: <302904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
+Date: Tue, 30 Apr 2024 12:13:06 +0000
+Message-ID: <302759.rc1584695575@nixpkgs.nixlore.dev>
+In-Reply-To: <302759.patch.4519015fd06f@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev> <302759.patch.4519015fd06f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302904#issuecomment-2085164321
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#discussion_r1584695575
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Last time I checked the mpv integration is broken since #295469
+> diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+> @@ -1,76 +1,149 @@
+> [...]
+> +      license = "Apache-2.0";
+> +      mainProgram = "playwright";
+> +      maintainers = with lib.maintainers; [ kalekseev ];
+> +      platforms = nodejs.meta.platforms;
+> +    };
+> +  };
+> +
+> +  driver = stdenv.mkDerivation {
 
-Sounds like it's not a regression of this PR?
+please use the `finalAttrs` pattern to help user override the version/src.

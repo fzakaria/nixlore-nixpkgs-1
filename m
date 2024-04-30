@@ -1,12 +1,12 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgs/gnome: Move away from wiki.gnome.org/Projects
-Date: Tue, 30 Apr 2024 15:18:49 +0000
-Message-ID: <308019.patch.d9d9312265c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pkgs/development: Move away from wiki.gnome.org/Projects
+Date: Tue, 30 Apr 2024 15:18:50 +0000
+Message-ID: <308019.patch.215fa1e09aad@nixpkgs.nixlore.dev>
 In-Reply-To: <308019@nixpkgs.nixlore.dev>
 References: <308019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308019/commits/d9d9312265c1c63323b14700d330d22534442bc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308019/commits/215fa1e09aad4ed5ae7bb48a587184fa1e256fba
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,260 +14,663 @@ Content-Transfer-Encoding: 8bit
 
 The wiki.gnome.org site is planned for retirement.
 ---
- pkgs/desktops/gnome/core/caribou/default.nix                  | 2 +-
- pkgs/desktops/gnome/core/gdm/default.nix                      | 2 +-
- pkgs/desktops/gnome/core/gnome-keyring/default.nix            | 2 +-
- pkgs/desktops/gnome/core/gnome-online-miners/default.nix      | 2 +-
- pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix     | 2 +-
- pkgs/desktops/gnome/core/gnome-session/default.nix            | 2 +-
- pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix   | 2 +-
- pkgs/desktops/gnome/core/gnome-shell/default.nix              | 2 +-
- pkgs/desktops/gnome/core/libgnome-keyring/default.nix         | 2 +-
- pkgs/desktops/gnome/core/rygel/default.nix                    | 2 +-
- pkgs/desktops/gnome/core/zenity/default.nix                   | 2 +-
- pkgs/desktops/gnome/extensions/buildGnomeExtension.nix        | 2 +-
- .../gnome/extensions/gnome-browser-connector/default.nix      | 4 ++--
- pkgs/desktops/gnome/misc/gnome-applets/default.nix            | 2 +-
- pkgs/desktops/gnome/misc/gnome-flashback/default.nix          | 2 +-
- pkgs/desktops/gnome/misc/gnome-panel/default.nix              | 2 +-
- pkgs/desktops/gnome/misc/metacity/default.nix                 | 2 +-
- pkgs/desktops/gnome/misc/nautilus-python/default.nix          | 2 +-
- 18 files changed, 19 insertions(+), 19 deletions(-)
+ pkgs/development/compilers/vala/default.nix                  | 2 +-
+ pkgs/development/libraries/dconf/default.nix                 | 2 +-
+ pkgs/development/libraries/folks/default.nix                 | 2 +-
+ pkgs/development/libraries/gexiv2/default.nix                | 2 +-
+ pkgs/development/libraries/gfbgraph/default.nix              | 2 +-
+ pkgs/development/libraries/glib/default.nix                  | 2 +-
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 2 +-
+ pkgs/development/libraries/gnome-video-effects/default.nix   | 2 +-
+ pkgs/development/libraries/gom/default.nix                   | 2 +-
+ pkgs/development/libraries/goocanvas/2.x.nix                 | 2 +-
+ pkgs/development/libraries/goocanvas/3.x.nix                 | 2 +-
+ pkgs/development/libraries/goocanvas/default.nix             | 2 +-
+ pkgs/development/libraries/goocanvasmm/default.nix           | 2 +-
+ pkgs/development/libraries/grilo-plugins/default.nix         | 2 +-
+ pkgs/development/libraries/grilo/default.nix                 | 2 +-
+ pkgs/development/libraries/gsound/default.nix                | 2 +-
+ pkgs/development/libraries/gspell/default.nix                | 2 +-
+ pkgs/development/libraries/gtk-mac-integration/default.nix   | 2 +-
+ pkgs/development/libraries/gtkimageview/default.nix          | 2 +-
+ pkgs/development/libraries/gtksourceview/3.x.nix             | 2 +-
+ pkgs/development/libraries/gtksourceview/4.x.nix             | 2 +-
+ pkgs/development/libraries/gtksourceview/5.x.nix             | 2 +-
+ pkgs/development/libraries/gupnp-dlna/default.nix            | 2 +-
+ pkgs/development/libraries/json-glib/default.nix             | 2 +-
+ pkgs/development/libraries/lasem/default.nix                 | 2 +-
+ pkgs/development/libraries/libchamplain/default.nix          | 2 +-
+ pkgs/development/libraries/libepc/default.nix                | 2 +-
+ pkgs/development/libraries/libgdata/default.nix              | 2 +-
+ pkgs/development/libraries/libgee/default.nix                | 2 +-
+ pkgs/development/libraries/libgit2-glib/default.nix          | 2 +-
+ pkgs/development/libraries/libgnome-keyring/default.nix      | 2 +-
+ pkgs/development/libraries/libgrss/default.nix               | 2 +-
+ pkgs/development/libraries/libgudev/default.nix              | 2 +-
+ pkgs/development/libraries/libgweather/default.nix           | 2 +-
+ pkgs/development/libraries/libgxps/default.nix               | 2 +-
+ pkgs/development/libraries/libpeas/2.x.nix                   | 2 +-
+ pkgs/development/libraries/libpeas/default.nix               | 2 +-
+ pkgs/development/libraries/librest/1.0.nix                   | 2 +-
+ pkgs/development/libraries/librest/default.nix               | 2 +-
+ pkgs/development/libraries/librsvg/default.nix               | 2 +-
+ pkgs/development/libraries/libsecret/default.nix             | 2 +-
+ pkgs/development/libraries/libsoup/3.x.nix                   | 2 +-
+ pkgs/development/libraries/libsoup/default.nix               | 2 +-
+ pkgs/development/libraries/libzapojit/default.nix            | 2 +-
+ pkgs/development/libraries/tracker-miners/default.nix        | 2 +-
+ pkgs/development/libraries/tracker/default.nix               | 2 +-
+ pkgs/development/tools/gtk-mac-bundler/default.nix           | 2 +-
+ 47 files changed, 47 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/caribou/default.nix b/pkgs/desktops/gnome/core/caribou/default.nix
-index a0d6623b597e..69afefbc94ca 100644
---- a/pkgs/desktops/gnome/core/caribou/default.nix
-+++ b/pkgs/desktops/gnome/core/caribou/default.nix
-@@ -62,7 +62,7 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "An input assistive technology intended for switch and pointer users";
-     mainProgram = "caribou-preferences";
--    homepage = "https://wiki.gnome.org/Projects/Caribou";
-+    homepage = "https://gitlab.gnome.org/Archive/caribou";
-     license = licenses.lgpl21;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
-index 25f9fe8c6340..b136fa75a039 100644
---- a/pkgs/desktops/gnome/core/gdm/default.nix
-+++ b/pkgs/desktops/gnome/core/gdm/default.nix
-@@ -187,7 +187,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index b2bbbdd7bf3c..86caf243a559 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -77,7 +77,7 @@ let
  
-   meta = with lib; {
-     description = "A program that manages graphical display servers and handles graphical user logins";
--    homepage = "https://wiki.gnome.org/Projects/GDM";
-+    homepage = "https://gitlab.gnome.org/GNOME/gdm";
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-index 6a160f6cf77d..61247a1dc75c 100644
---- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Collection of components in GNOME that store secrets, passwords, keys, certificates and make them available to applications";
--    homepage = "https://wiki.gnome.org/Projects/GnomeKeyring";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-keyring";
-     license = licenses.gpl2;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-index a45cd7a1ed21..219d32284b82 100644
---- a/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-online-miners/default.nix
-@@ -107,7 +107,7 @@ stdenv.mkDerivation rec {
+     meta = with lib; {
+       description = "Compiler for GObject type system";
+-      homepage = "https://wiki.gnome.org/Projects/Vala";
++      homepage = "https://vala.dev";
+       license = licenses.lgpl21Plus;
+       platforms = platforms.unix;
+       maintainers = with maintainers; [ antono jtojnar ] ++ teams.pantheon.members;
+diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
+index 2f8ea0e685e8..ab3804dfcf3b 100644
+--- a/pkgs/development/libraries/dconf/default.nix
++++ b/pkgs/development/libraries/dconf/default.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
    };
  
    meta = with lib; {
--    homepage = "https://wiki.gnome.org/Projects/GnomeOnlineMiners";
-+    homepage = "https://gitlab.gnome.org/Archive/gnome-online-miners";
-     description = "A set of crawlers that go through your online content and index them locally in Tracker";
+-    homepage = "https://wiki.gnome.org/Projects/dconf";
++    homepage = "https://gitlab.gnome.org/GNOME/dconf";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
      maintainers = teams.gnome.members;
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-index 58fbbc0cfc1f..4a46eab35761 100644
---- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
+index c100a8862d5c..8df1c9585450 100644
+--- a/pkgs/development/libraries/folks/default.nix
++++ b/pkgs/development/libraries/folks/default.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "A library that aggregates people from multiple sources to create metacontacts";
+-    homepage = "https://wiki.gnome.org/Projects/Folks";
++    homepage = "https://gitlab.gnome.org/GNOME/folks";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/gexiv2/default.nix b/pkgs/development/libraries/gexiv2/default.nix
+index 4a346fdcffcd..9753f78ec83e 100644
+--- a/pkgs/development/libraries/gexiv2/default.nix
++++ b/pkgs/development/libraries/gexiv2/default.nix
 @@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
    };
  
    meta = with lib; {
--    homepage = "https://wiki.gnome.org/Projects/Mutter/RemoteDesktop";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-remote-desktop";
-     description = "GNOME Remote Desktop server";
-     mainProgram = "grdctl";
-     maintainers = teams.gnome.members;
-diff --git a/pkgs/desktops/gnome/core/gnome-session/default.nix b/pkgs/desktops/gnome/core/gnome-session/default.nix
-index 710829a5068e..967fbc9478a6 100644
---- a/pkgs/desktops/gnome/core/gnome-session/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-session/default.nix
-@@ -132,7 +132,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "GNOME session manager";
--    homepage = "https://wiki.gnome.org/Projects/SessionManagement";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-session";
+-    homepage = "https://wiki.gnome.org/Projects/gexiv2";
++    homepage = "https://gitlab.gnome.org/GNOME/gexiv2";
+     description = "GObject wrapper around the Exiv2 photo metadata library";
      license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-index 5c17a3eb5906..6f4fdc8f77ea 100644
---- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/gfbgraph/default.nix b/pkgs/development/libraries/gfbgraph/default.nix
+index d84dd96ce2f4..c3c41d971beb 100644
+--- a/pkgs/development/libraries/gfbgraph/default.nix
++++ b/pkgs/development/libraries/gfbgraph/default.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
    };
  
    meta = with lib; {
--    homepage = "https://wiki.gnome.org/Projects/GnomeShell/Extensions";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-shell-extensions";
-     description = "Modify and extend GNOME Shell functionality and behavior";
+-    homepage = "https://wiki.gnome.org/Projects/GFBGraph";
++    homepage = "https://gitlab.gnome.org/GNOME/libgfbgraph";
+     description = "GLib/GObject wrapper for the Facebook Graph API";
      maintainers = teams.gnome.members;
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 3a7da1173977..d00c97a06b57 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -227,7 +227,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = with lib; {
-     description = "Core user interface for the GNOME 3 desktop";
--    homepage = "https://wiki.gnome.org/Projects/GnomeShell";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-shell";
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome/core/libgnome-keyring/default.nix
-index f6d2eb4bf63a..912953dfb33f 100644
---- a/pkgs/desktops/gnome/core/libgnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome/core/libgnome-keyring/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Framework for managing passwords and other secrets";
--    homepage = "https://wiki.gnome.org/Projects/GnomeKeyring";
-+    homepage = "https://gitlab.gnome.org/Archive/libgnome-keyring";
-     license = with lib.licenses; [ gpl2Plus lgpl2Plus ];
-     pkgConfigModules = [ "gnome-keyring-1" ];
-     platforms = lib.platforms.unix;
-diff --git a/pkgs/desktops/gnome/core/rygel/default.nix b/pkgs/desktops/gnome/core/rygel/default.nix
-index dd890ab17f9c..c7d59d76525d 100644
---- a/pkgs/desktops/gnome/core/rygel/default.nix
-+++ b/pkgs/desktops/gnome/core/rygel/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A home media solution (UPnP AV MediaServer) that allows you to easily share audio, video and pictures to other devices";
--    homepage = "https://wiki.gnome.org/Projects/Rygel";
-+    homepage = "https://gitlab.gnome.org/GNOME/rygel";
      license = licenses.lgpl21Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/core/zenity/default.nix b/pkgs/desktops/gnome/core/zenity/default.nix
-index a203e540555e..aa98b8c83320 100644
---- a/pkgs/desktops/gnome/core/zenity/default.nix
-+++ b/pkgs/desktops/gnome/core/zenity/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 7c14141554fb..c52a23672e6d 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -282,7 +282,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    meta = with lib; {
-     mainProgram = "zenity";
-     description = "Tool to display dialogs from the commandline and shell scripts";
--    homepage = "https://wiki.gnome.org/Projects/Zenity";
-+    homepage = "https://gitlab.gnome.org/GNOME/zenity";
+     description = "C library of programming buildings blocks";
+-    homepage    = "https://wiki.gnome.org/Projects/GLib";
++    homepage    = "https://gitlab.gnome.org/GNOME/glib";
+     license     = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members ++ (with maintainers; [ lovek323 raskin ]);
+     pkgConfigModules = [
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index aee2056a8563..c06e45356ac8 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/GnomeOnlineAccounts";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-online-accounts";
+     description = "Single sign-on framework for GNOME";
+     platforms = platforms.unix;
+     license = licenses.lgpl2Plus;
+diff --git a/pkgs/development/libraries/gnome-video-effects/default.nix b/pkgs/development/libraries/gnome-video-effects/default.nix
+index 0db1aa27e778..fcf955fbc173 100644
+--- a/pkgs/development/libraries/gnome-video-effects/default.nix
++++ b/pkgs/development/libraries/gnome-video-effects/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A collection of GStreamer effects to be used in different GNOME Modules";
+-    homepage = "https://wiki.gnome.org/Projects/GnomeVideoEffects";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-video-effects";
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+     license = licenses.gpl2;
+diff --git a/pkgs/development/libraries/gom/default.nix b/pkgs/development/libraries/gom/default.nix
+index 3cb7e9bd6fcb..4d48e0c22740 100644
+--- a/pkgs/development/libraries/gom/default.nix
++++ b/pkgs/development/libraries/gom/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A GObject to SQLite object mapper";
+-    homepage = "https://wiki.gnome.org/Projects/Gom";
++    homepage = "https://gitlab.gnome.org/GNOME/gom";
      license = licenses.lgpl21Plus;
      platforms = platforms.unix;
      maintainers = teams.gnome.members;
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-index 88d492cfcee0..48a42fb3a040 100644
---- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-+++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-@@ -54,7 +54,7 @@ let
-       description = builtins.head (lib.splitString "\n" description);
-       longDescription = description;
-       homepage = link;
--      license = lib.licenses.gpl2Plus; # https://wiki.gnome.org/Projects/GnomeShell/Extensions/Review#Licensing
-+      license = lib.licenses.gpl2Plus; # https://gjs.guide/extensions/review-guidelines/review-guidelines.html#licensing
-       platforms = lib.platforms.linux;
-       maintainers = with lib.maintainers; [ ];
-     };
-diff --git a/pkgs/desktops/gnome/extensions/gnome-browser-connector/default.nix b/pkgs/desktops/gnome/extensions/gnome-browser-connector/default.nix
-index 1b09d4da0ef1..37e4d249d234 100644
---- a/pkgs/desktops/gnome/extensions/gnome-browser-connector/default.nix
-+++ b/pkgs/desktops/gnome/extensions/gnome-browser-connector/default.nix
-@@ -57,9 +57,9 @@ buildPythonApplication rec {
+diff --git a/pkgs/development/libraries/goocanvas/2.x.nix b/pkgs/development/libraries/goocanvas/2.x.nix
+index 9067ef71ca05..46c7b188c907 100644
+--- a/pkgs/development/libraries/goocanvas/2.x.nix
++++ b/pkgs/development/libraries/goocanvas/2.x.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Native host connector for the GNOME Shell browser extension";
--    homepage = "https://wiki.gnome.org/Projects/GnomeShellIntegration";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-browser-connector";
-     longDescription = ''
--      To use the integration, install the <link xlink:href="https://wiki.gnome.org/Projects/GnomeShellIntegration/Installation">browser extension</link>, and then set <option>services.gnome.gnome-browser-connector.enable</option> to <literal>true</literal>.
-+      To use the integration, install the [browser extension](https://gitlab.gnome.org/GNOME/gnome-browser-extension), and then set `services.gnome.gnome-browser-connector.enable` to `true`.
-     '';
-     license = licenses.gpl3Plus;
-     maintainers = teams.gnome.members;
-diff --git a/pkgs/desktops/gnome/misc/gnome-applets/default.nix b/pkgs/desktops/gnome/misc/gnome-applets/default.nix
-index 194ad991c5b3..06afbfe13795 100644
---- a/pkgs/desktops/gnome/misc/gnome-applets/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-applets/default.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Applets for use with the GNOME panel";
-     mainProgram = "cpufreq-selector";
--    homepage = "https://wiki.gnome.org/Projects/GnomeApplets";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-applets";
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-index baf25a27b948..3c090282bdb4 100644
---- a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-@@ -185,7 +185,7 @@ let
-     meta = with lib; {
-       description = "GNOME 2.x-like session for GNOME 3";
-       mainProgram = "gnome-flashback";
--      homepage = "https://wiki.gnome.org/Projects/GnomeFlashback";
-+      homepage = "https://gitlab.gnome.org/GNOME/gnome-flashback";
-       license = licenses.gpl2;
-       maintainers = teams.gnome.members;
-       platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-index 4d988de173a2..56305d8e72db 100644
---- a/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Component of Gnome Flashback that provides panels and default applets for the desktop";
-     mainProgram = "gnome-panel";
--    homepage = "https://wiki.gnome.org/Projects/GnomePanel";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-panel";
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/misc/metacity/default.nix b/pkgs/desktops/gnome/misc/metacity/default.nix
-index baaaff2f2106..b303c6698daf 100644
---- a/pkgs/desktops/gnome/misc/metacity/default.nix
-+++ b/pkgs/desktops/gnome/misc/metacity/default.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
+-    homepage = "https://wiki.gnome.org/Projects/GooCanvas";
++    homepage = "https://gitlab.gnome.org/Archive/goocanvas";
+     license = licenses.lgpl2;
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/goocanvas/3.x.nix b/pkgs/development/libraries/goocanvas/3.x.nix
+index 8a07f31b818d..4058412d8305 100644
+--- a/pkgs/development/libraries/goocanvas/3.x.nix
++++ b/pkgs/development/libraries/goocanvas/3.x.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Window manager used in Gnome Flashback";
--    homepage = "https://wiki.gnome.org/Projects/Metacity";
-+    homepage = "https://gitlab.gnome.org/GNOME/metacity";
-     license = licenses.gpl2;
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
+-    homepage = "https://wiki.gnome.org/Projects/GooCanvas";
++    homepage = "https://gitlab.gnome.org/Archive/goocanvas";
+     license = licenses.lgpl2; # https://gitlab.gnome.org/GNOME/goocanvas/-/issues/12
+     maintainers = with maintainers; [ bobby285271 ];
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/goocanvas/default.nix b/pkgs/development/libraries/goocanvas/default.nix
+index 03268fb024c6..47ff343ffb63 100644
+--- a/pkgs/development/libraries/goocanvas/default.nix
++++ b/pkgs/development/libraries/goocanvas/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
+-    homepage = "https://wiki.gnome.org/Projects/GooCanvas";
++    homepage = "https://gitlab.gnome.org/Archive/goocanvas";
+     license = licenses.lgpl2;
+     platforms = lib.platforms.unix;
+   };
+diff --git a/pkgs/development/libraries/goocanvasmm/default.nix b/pkgs/development/libraries/goocanvasmm/default.nix
+index 764208008656..ccee4831dc7f 100644
+--- a/pkgs/development/libraries/goocanvasmm/default.nix
++++ b/pkgs/development/libraries/goocanvasmm/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "C++ bindings for GooCanvas";
+-    homepage = "https://wiki.gnome.org/Projects/GooCanvas";
++    homepage = "https://gitlab.gnome.org/Archive/goocanvasmm";
+     license = licenses.lgpl2;
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
+index 88b83a32918f..4113ee2f5d7c 100644
+--- a/pkgs/development/libraries/grilo-plugins/default.nix
++++ b/pkgs/development/libraries/grilo-plugins/default.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/Grilo";
++    homepage = "https://gitlab.gnome.org/GNOME/grilo-plugins";
+     description = "A collection of plugins for the Grilo framework";
+     maintainers = teams.gnome.members;
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/development/libraries/grilo/default.nix b/pkgs/development/libraries/grilo/default.nix
+index 49c957cec5dc..06b524579ac4 100644
+--- a/pkgs/development/libraries/grilo/default.nix
++++ b/pkgs/development/libraries/grilo/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/Grilo";
++    homepage = "https://gitlab.gnome.org/GNOME/grilo";
+     description = "Framework that provides access to various sources of multimedia content, using a pluggable system";
+     maintainers = teams.gnome.members;
+     license = licenses.lgpl2Plus;
+diff --git a/pkgs/development/libraries/gsound/default.nix b/pkgs/development/libraries/gsound/default.nix
+index 3c7049e92efe..e588a7adca62 100644
+--- a/pkgs/development/libraries/gsound/default.nix
++++ b/pkgs/development/libraries/gsound/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/GSound";
++    homepage = "https://gitlab.gnome.org/GNOME/gsound";
+     description = "Small library for playing system sounds";
+     mainProgram = "gsound-play";
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
+index f1b8733cf84b..13a9e4be04b5 100644
+--- a/pkgs/development/libraries/gspell/default.nix
++++ b/pkgs/development/libraries/gspell/default.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A spell-checking library for GTK applications";
+     mainProgram = "gspell-app1";
+-    homepage = "https://wiki.gnome.org/Projects/gspell";
++    homepage = "https://gitlab.gnome.org/GNOME/gspell";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/gtk-mac-integration/default.nix b/pkgs/development/libraries/gtk-mac-integration/default.nix
+index f9d41916ecd6..7dd08878bce1 100644
+--- a/pkgs/development/libraries/gtk-mac-integration/default.nix
++++ b/pkgs/development/libraries/gtk-mac-integration/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Provides integration for GTK applications into the Mac desktop";
+     license = licenses.lgpl21;
+-    homepage = "https://wiki.gnome.org/Projects/GTK/OSX/Integration";
++    homepage = "https://gitlab.gnome.org/GNOME/gtk-mac-integration";
+     maintainers = with maintainers; [ matthewbauer ];
+     platforms = platforms.darwin;
+   };
+diff --git a/pkgs/development/libraries/gtkimageview/default.nix b/pkgs/development/libraries/gtkimageview/default.nix
+index fb63d4f00c1d..19bcb4ad99c3 100644
+--- a/pkgs/development/libraries/gtkimageview/default.nix
++++ b/pkgs/development/libraries/gtkimageview/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = {
+-    homepage = "https://wiki.gnome.org/Projects/GTK/GtkImageView";
++    homepage = "https://gitlab.gnome.org/Archive/gtkimageview";
+ 
+     description = "Image viewer widget for GTK";
+ 
+diff --git a/pkgs/development/libraries/gtksourceview/3.x.nix b/pkgs/development/libraries/gtksourceview/3.x.nix
+index 704a7c3e9c54..fb5c72e8b34d 100644
+--- a/pkgs/development/libraries/gtksourceview/3.x.nix
++++ b/pkgs/development/libraries/gtksourceview/3.x.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/GtkSourceView";
++    homepage = "https://gitlab.gnome.org/GNOME/gtksourceview";
+     pkgConfigModules = [ "gtksourceview-3.0" ];
+     platforms = with platforms; linux ++ darwin;
+     license = licenses.lgpl21;
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index df66d4b9eb72..1b427957c811 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Source code editing widget for GTK";
+-    homepage = "https://wiki.gnome.org/Projects/GtkSourceView";
++    homepage = "https://gitlab.gnome.org/GNOME/gtksourceview";
+     pkgConfigModules = [ "gtksourceview-4" ];
+     platforms = platforms.unix;
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index ee2d694c18ff..c54017312e1e 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Source code editing widget for GTK";
+-    homepage = "https://wiki.gnome.org/Projects/GtkSourceView";
++    homepage = "https://gitlab.gnome.org/GNOME/gtksourceview";
+     pkgConfigModules = [ "gtksourceview-5" ];
+     platforms = platforms.unix;
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/development/libraries/gupnp-dlna/default.nix b/pkgs/development/libraries/gupnp-dlna/default.nix
+index 7761e3cbd880..44e7c5b5f47c 100644
+--- a/pkgs/development/libraries/gupnp-dlna/default.nix
++++ b/pkgs/development/libraries/gupnp-dlna/default.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/GUPnP/";
++    homepage = "https://gitlab.gnome.org/GNOME/gupnp-dlna";
+     description = "Library to ease DLNA-related bits for applications using GUPnP";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
+index 79075929c651..1f36ccdc051d 100644
+--- a/pkgs/development/libraries/json-glib/default.nix
++++ b/pkgs/development/libraries/json-glib/default.nix
+@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A library providing (de)serialization support for the JavaScript Object Notation (JSON) format";
+-    homepage = "https://wiki.gnome.org/Projects/JsonGlib";
++    homepage = "https://gitlab.gnome.org/GNOME/json-glib";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = with platforms; unix;
+diff --git a/pkgs/development/libraries/lasem/default.nix b/pkgs/development/libraries/lasem/default.nix
+index 80a5fc0e24d0..c76a69556250 100644
+--- a/pkgs/development/libraries/lasem/default.nix
++++ b/pkgs/development/libraries/lasem/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     description = "SVG and MathML rendering library";
+     mainProgram = "lasem-render-0.4";
+ 
+-    homepage = "https://wiki.gnome.org/Projects/Lasem";
++    homepage = "https://github.com/LasemProject/lasem";
+     license = lib.licenses.gpl2Plus;
+ 
+     platforms = lib.platforms.unix;
+diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
+index 065d412c91e1..f49d12e639db 100644
+--- a/pkgs/development/libraries/libchamplain/default.nix
++++ b/pkgs/development/libraries/libchamplain/default.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/libchamplain";
++    homepage = "https://gitlab.gnome.org/GNOME/libchamplain";
+     license = licenses.lgpl2Plus;
+ 
+     description = "C library providing a ClutterActor to display maps";
+diff --git a/pkgs/development/libraries/libepc/default.nix b/pkgs/development/libraries/libepc/default.nix
+index a2822eae8d54..c9a1d09172a9 100644
+--- a/pkgs/development/libraries/libepc/default.nix
++++ b/pkgs/development/libraries/libepc/default.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Easy Publish and Consume Library";
+-    homepage = "https://wiki.gnome.org/Projects/libepc";
++    homepage = "https://gitlab.gnome.org/Archive/libepc";
+     license = licenses.lgpl21Plus;
      maintainers = teams.gnome.members;
      platforms = platforms.linux;
-diff --git a/pkgs/desktops/gnome/misc/nautilus-python/default.nix b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-index b99d939bc12c..22ea314d4381 100644
---- a/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-+++ b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
+diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
+index e0d3a7318a85..3f7242aedd33 100644
+--- a/pkgs/development/libraries/libgdata/default.nix
++++ b/pkgs/development/libraries/libgdata/default.nix
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "GData API library";
+-    homepage = "https://wiki.gnome.org/Projects/libgdata";
++    homepage = "https://gitlab.gnome.org/GNOME/libgdata";
+     maintainers = with maintainers; [ raskin ] ++ teams.gnome.members;
+     platforms = platforms.linux;
+     license = licenses.lgpl21Plus;
+diff --git a/pkgs/development/libraries/libgee/default.nix b/pkgs/development/libraries/libgee/default.nix
+index 7863235e0211..0ae1886ebb62 100644
+--- a/pkgs/development/libraries/libgee/default.nix
++++ b/pkgs/development/libraries/libgee/default.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Utility library providing GObject-based interfaces and classes for commonly used data structures";
+-    homepage = "https://wiki.gnome.org/Projects/Libgee";
++    homepage = "https://gitlab.gnome.org/GNOME/libgee";
+     license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
+index 9d16775f626b..26b0a9907d11 100644
+--- a/pkgs/development/libraries/libgit2-glib/default.nix
++++ b/pkgs/development/libraries/libgit2-glib/default.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A glib wrapper library around the libgit2 git access library";
+-    homepage = "https://wiki.gnome.org/Projects/Libgit2-glib";
++    homepage = "https://gitlab.gnome.org/GNOME/libgit2-glib";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+diff --git a/pkgs/development/libraries/libgnome-keyring/default.nix b/pkgs/development/libraries/libgnome-keyring/default.nix
+index f360e29ec2f2..f31f26539a55 100644
+--- a/pkgs/development/libraries/libgnome-keyring/default.nix
++++ b/pkgs/development/libraries/libgnome-keyring/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     pkgConfigModules = [ "gnome-keyring-1" ];
+     inherit (glib.meta) platforms maintainers;
+-    homepage = "https://wiki.gnome.org/Projects/GnomeKeyring";
++    homepage = "https://gitlab.gnome.org/Archive/libgnome-keyring";
+     license = with lib.licenses; [ gpl2 lgpl2 ];
+   };
+ })
+diff --git a/pkgs/development/libraries/libgrss/default.nix b/pkgs/development/libraries/libgrss/default.nix
+index 8cb978042e71..ce0c6e14edc2 100644
+--- a/pkgs/development/libraries/libgrss/default.nix
++++ b/pkgs/development/libraries/libgrss/default.nix
 @@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
-     description = "Python bindings for the Nautilus Extension API";
--    homepage = "https://wiki.gnome.org/Projects/NautilusPython";
-+    homepage = "https://gitlab.gnome.org/GNOME/nautilus-python";
+     description = "Glib abstaction to handle feeds in RSS, Atom and other formats";
+-    homepage = "https://wiki.gnome.org/Projects/Libgrss";
++    homepage = "https://gitlab.gnome.org/GNOME/libgrss";
+     license = licenses.lgpl3Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+index 68e3e42476e7..99ca086792fb 100644
+--- a/pkgs/development/libraries/libgudev/default.nix
++++ b/pkgs/development/libraries/libgudev/default.nix
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "A library that provides GObject bindings for libudev";
+-    homepage = "https://wiki.gnome.org/Projects/libgudev";
++    homepage = "https://gitlab.gnome.org/GNOME/libgudev";
+     maintainers = [ maintainers.eelco ] ++ teams.gnome.members;
+     platforms = platforms.linux;
+     license = licenses.lgpl2Plus;
+diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
+index 53c4b5f259b7..58fb14167bd3 100644
+--- a/pkgs/development/libraries/libgweather/default.nix
++++ b/pkgs/development/libraries/libgweather/default.nix
+@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A library to access weather information from online services for numerous locations";
+-    homepage = "https://wiki.gnome.org/Projects/LibGWeather";
++    homepage = "https://gitlab.gnome.org/GNOME/libgweather";
      license = licenses.gpl2Plus;
      maintainers = teams.gnome.members;
      platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/libgxps/default.nix b/pkgs/development/libraries/libgxps/default.nix
+index 397939103400..041431651c3e 100644
+--- a/pkgs/development/libraries/libgxps/default.nix
++++ b/pkgs/development/libraries/libgxps/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A GObject based library for handling and rendering XPS documents";
+-    homepage = "https://wiki.gnome.org/Projects/libgxps";
++    homepage = "https://gitlab.gnome.org/GNOME/libgxps";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.unix;
+diff --git a/pkgs/development/libraries/libpeas/2.x.nix b/pkgs/development/libraries/libpeas/2.x.nix
+index 38e4fe055085..61fe424e2c22 100644
+--- a/pkgs/development/libraries/libpeas/2.x.nix
++++ b/pkgs/development/libraries/libpeas/2.x.nix
+@@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A GObject-based plugins engine";
+-    homepage = "https://wiki.gnome.org/Projects/Libpeas";
++    homepage = "https://gitlab.gnome.org/GNOME/libpeas";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
+index f9d8be93c66c..922bfba9ad23 100644
+--- a/pkgs/development/libraries/libpeas/default.nix
++++ b/pkgs/development/libraries/libpeas/default.nix
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A GObject-based plugins engine";
+     mainProgram = "peas-demo";
+-    homepage = "https://wiki.gnome.org/Projects/Libpeas";
++    homepage = "https://gitlab.gnome.org/GNOME/libpeas";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/librest/1.0.nix b/pkgs/development/libraries/librest/1.0.nix
+index 1e134f62bad7..eff390cb2031 100644
+--- a/pkgs/development/libraries/librest/1.0.nix
++++ b/pkgs/development/libraries/librest/1.0.nix
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Helper library for RESTful services";
+-    homepage = "https://wiki.gnome.org/Projects/Librest";
++    homepage = "https://gitlab.gnome.org/GNOME/librest";
+     license = licenses.lgpl21Only;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/librest/default.nix b/pkgs/development/libraries/librest/default.nix
+index 19f7ced5986f..de0ff52f1e1b 100644
+--- a/pkgs/development/libraries/librest/default.nix
++++ b/pkgs/development/libraries/librest/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Helper library for RESTful services";
+-    homepage = "https://wiki.gnome.org/Projects/Librest";
++    homepage = "https://gitlab.gnome.org/GNOME/librest";
+     license = licenses.lgpl21Only;
+     platforms = platforms.unix;
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index c5788e690344..ee840b8e7f39 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -217,7 +217,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "A small library to render SVG images to Cairo surfaces";
+-    homepage = "https://wiki.gnome.org/Projects/LibRsvg";
++    homepage = "hhttps://gitlab.gnome.org/GNOME/librsvg";
+     license = licenses.lgpl2Plus;
+     maintainers = teams.gnome.members;
+     mainProgram = "rsvg-convert";
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 514b8c05177b..040722ea406e 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -121,7 +121,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "A library for storing and retrieving passwords and other secrets";
+-    homepage = "https://wiki.gnome.org/Projects/Libsecret";
++    homepage = "https://gitlab.gnome.org/GNOME/libsecret";
+     license = lib.licenses.lgpl21Plus;
+     mainProgram = "secret-tool";
+     inherit (glib.meta) platforms maintainers;
+diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+index 6d1545af4079..4d5f30cf0b6e 100644
+--- a/pkgs/development/libraries/libsoup/3.x.nix
++++ b/pkgs/development/libraries/libsoup/3.x.nix
+@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "HTTP client/server library for GNOME";
+-    homepage = "https://wiki.gnome.org/Projects/libsoup";
++    homepage = "https://gitlab.gnome.org/GNOME/libsoup";
+     license = lib.licenses.lgpl2Plus;
+     inherit (glib.meta) maintainers platforms;
+   };
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 11e1a5a40f1e..e92c59bc2f2c 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "HTTP client/server library for GNOME";
+-    homepage = "https://wiki.gnome.org/Projects/libsoup";
++    homepage = "https://gitlab.gnome.org/GNOME/libsoup";
+     license = lib.licenses.lgpl2Plus;
+     inherit (glib.meta) maintainers platforms;
+     pkgConfigModules = [
+diff --git a/pkgs/development/libraries/libzapojit/default.nix b/pkgs/development/libraries/libzapojit/default.nix
+index 8acb5e858df8..43f9065dfa61 100644
+--- a/pkgs/development/libraries/libzapojit/default.nix
++++ b/pkgs/development/libraries/libzapojit/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "GObject wrapper for the SkyDrive and Hotmail REST APIs";
+-    homepage = "https://wiki.gnome.org/Projects/Zapojit";
++    homepage = "https://gitlab.gnome.org/Archive/libzapojit";
+     license = licenses.lgpl21Plus;
+     maintainers = teams.gnome.members;
+     platforms = platforms.linux;
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 3abd9bd24ba4..6d9d1628e4e7 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -135,7 +135,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/Tracker";
++    homepage = "https://gitlab.gnome.org/GNOME/tracker-miners";
+     description = "Desktop-neutral user information store, search tool and indexer";
+     maintainers = teams.gnome.members;
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 45c5eb10152c..48fc561ddd13 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -171,7 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://wiki.gnome.org/Projects/Tracker";
++    homepage = "https://tracker.gnome.org/";
+     description = "Desktop-neutral user information store, search tool and indexer";
+     mainProgram = "tracker3";
+     maintainers = teams.gnome.members;
+diff --git a/pkgs/development/tools/gtk-mac-bundler/default.nix b/pkgs/development/tools/gtk-mac-bundler/default.nix
+index c4ac76f46123..3a6c2619d6e8 100644
+--- a/pkgs/development/tools/gtk-mac-bundler/default.nix
++++ b/pkgs/development/tools/gtk-mac-bundler/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+     description = "a helper script that creates application bundles form GTK executables for macOS";
+     maintainers = [ maintainers.matthewbauer ];
+     platforms = platforms.darwin;
+-    homepage = "https://wiki.gnome.org/Projects/GTK/OSX/Bundling";
++    homepage = "https://gitlab.gnome.org/GNOME/gtk-mac-bundler";
+     license = licenses.gpl2;
+   };
+ }

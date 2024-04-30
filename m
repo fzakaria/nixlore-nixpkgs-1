@@ -1,18 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frr: 9.1 -> 10.0
-Date: Mon, 29 Apr 2024 17:23:53 +0000
-Message-ID: <304232.c2083264937@nixpkgs.nixlore.dev>
-In-Reply-To: <304232@nixpkgs.nixlore.dev>
-References: <304232@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rnnoise_2021-01-22_=E2=86=92_0.2?=
+Date: Tue, 30 Apr 2024 05:08:34 +0000
+Message-ID: <304433.closed.1714453714@nixpkgs.nixlore.dev>
+In-Reply-To: <304433@nixpkgs.nixlore.dev>
+References: <304433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304232#issuecomment-2083264937
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304433
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, @thillux .
-Changes from https://github.com/NixOS/nixpkgs/pull/274425 (still pending) and this frr-10 PR apply cleanly, test (OSPF) succeeds. The new wip https://github.com/NixOS/nixpkgs/pull/193981 test fails (BGP), but it fails in frr-9, too.
-Maybe someone wants to test a bit more or wants to review the upstream changes.
-IMO this looks good so far.
+Closed.

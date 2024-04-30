@@ -1,83 +1,100 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitlab-container-registry: delete test in postPatch rather than with patch file
-Date: Tue, 30 Apr 2024 23:54:03 +0000
-Message-ID: <308126.patch.20fb06022456@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] codeberg-pages: delete test in postPatch rather than with patch file
+Date: Tue, 30 Apr 2024 23:54:04 +0000
+Message-ID: <308126.patch.d7d415e796f4@nixpkgs.nixlore.dev>
 In-Reply-To: <308126@nixpkgs.nixlore.dev>
 References: <308126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308126/commits/20fb060224568e91bc3efb3ff5a10609f58730a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308126/commits/d7d415e796f4be5b7ec0a1219b869e64eeeecaae
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...Disable-inmemory-storage-driver-test.patch | 38 -------------------
- .../gitlab-container-registry/default.nix     |  7 ++--
- 2 files changed, 3 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
+ .../codeberg-pages/default.nix                |  5 +-
+ .../codeberg-pages/disable_httptest.patch     | 58 -------------------
+ 2 files changed, 4 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch b/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
+diff --git a/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix b/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
+index c9ec0cc84ad4..63324531f8e2 100644
+--- a/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
++++ b/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
+@@ -14,7 +14,10 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-vTYB3ka34VooN2Wh/Rcj+2S1qAsA2a/VtXlILn1W7oU=";
+ 
+-  patches = [ ./disable_httptest.patch ];
++  postPatch = ''
++    # disable httptest
++    rm server/handler/handler_test.go
++  '';
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+diff --git a/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch b/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
 deleted file mode 100644
-index 16f47fb3ae18..000000000000
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/Disable-inmemory-storage-driver-test.patch
+index 90c815712d38..000000000000
+--- a/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
 +++ /dev/null
-@@ -1,38 +0,0 @@
--From bc359e8f51a17ba759121339e87e90eed16e98fe Mon Sep 17 00:00:00 2001
--From: Yaya <mak@nyantec.com>
--Date: Tue, 20 Jun 2023 10:01:23 +0000
--Subject: [PATCH] Disable inmemory storage driver test
--
-----
-- .../storage/driver/inmemory/driver_test.go    | 19 -------------------
-- 1 file changed, 19 deletions(-)
-- delete mode 100644 registry/storage/driver/inmemory/driver_test.go
--
--diff --git a/registry/storage/driver/inmemory/driver_test.go b/registry/storage/driver/inmemory/driver_test.go
+@@ -1,58 +0,0 @@
+-diff --git a/server/handler/handler_test.go b/server/handler/handler_test.go
 -deleted file mode 100644
--index dbc1916f..00000000
----- a/registry/storage/driver/inmemory/driver_test.go
+-index 6521633..0000000
+---- a/server/handler/handler_test.go
 -+++ /dev/null
--@@ -1,19 +0,0 @@
---package inmemory
+-@@ -1,52 +0,0 @@
+--package handler
 --
 --import (
+--	"net/http"
+--	"net/http/httptest"
 --	"testing"
+--	"time"
 --
---	storagedriver "github.com/docker/distribution/registry/storage/driver"
---	"github.com/docker/distribution/registry/storage/driver/testsuites"
---	"gopkg.in/check.v1"
+--	"codeberg.org/codeberg/pages/server/cache"
+--	"codeberg.org/codeberg/pages/server/gitea"
+--	"github.com/rs/zerolog/log"
 --)
 --
---// Hook up gocheck into the "go test" runner.
---func Test(t *testing.T) { check.TestingT(t) }
+--func TestHandlerPerformance(t *testing.T) {
+--	giteaClient, _ := gitea.NewClient("https://codeberg.org", "", cache.NewKeyValueCache(), false, false)
+--	testHandler := Handler(
+--		"codeberg.page", "raw.codeberg.org",
+--		giteaClient,
+--		"https://docs.codeberg.org/pages/raw-content/",
+--		[]string{"/.well-known/acme-challenge/"},
+--		[]string{"raw.codeberg.org", "fonts.codeberg.org", "design.codeberg.org"},
+--		[]string{"pages"},
+--		cache.NewKeyValueCache(),
+--		cache.NewKeyValueCache(),
+--		cache.NewKeyValueCache(),
+--	)
 --
---func init() {
---	inmemoryDriverConstructor := func() (storagedriver.StorageDriver, error) {
---		return New(), nil
+--	testCase := func(uri string, status int) {
+--		t.Run(uri, func(t *testing.T) {
+--			req := httptest.NewRequest("GET", uri, http.NoBody)
+--			w := httptest.NewRecorder()
+--
+--			log.Printf("Start: %v\n", time.Now())
+--			start := time.Now()
+--			testHandler(w, req)
+--			end := time.Now()
+--			log.Printf("Done: %v\n", time.Now())
+--
+--			resp := w.Result()
+--
+--			if resp.StatusCode != status {
+--				t.Errorf("request failed with status code %d", resp.StatusCode)
+--			} else {
+--				t.Logf("request took %d milliseconds", end.Sub(start).Milliseconds())
+--			}
+--		})
 --	}
---	testsuites.RegisterSuite(inmemoryDriverConstructor, testsuites.NeverSkip)
+--
+--	testCase("https://mondstern.codeberg.page/", 404) // TODO: expect 200
+--	testCase("https://codeberg.page/", 404)           // TODO: expect 200
+--	testCase("https://example.momar.xyz/", 424)
 --}
---- 
--2.40.1
--
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index c7f241aa0f42..a1c641b090a6 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -15,11 +15,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-KZWdM8Q8ipsgm7OoLyOuHo+4Vg2Nve+yZtTSUDgjOW4=";
- 
--  patches = [
--    ./Disable-inmemory-storage-driver-test.patch
--  ];
--
-   postPatch = ''
-+    # Disable flaky inmemory storage driver test
-+    rm registry/storage/driver/inmemory/driver_test.go
-+
-     substituteInPlace health/checks/checks_test.go \
-       --replace \
-         'func TestHTTPChecker(t *testing.T) {' \

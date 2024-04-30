@@ -1,17 +1,23 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `wineWowPackages`: No printers found
-Date: Tue, 30 Apr 2024 13:18:57 +0000
-Message-ID: <307042.c2085317501@nixpkgs.nixlore.dev>
-In-Reply-To: <307042@nixpkgs.nixlore.dev>
-References: <307042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] junest: init at 7.4.8
+Date: Tue, 30 Apr 2024 13:23:53 +0000
+Message-ID: <306644.rc1584817156@nixpkgs.nixlore.dev>
+In-Reply-To: <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
+References: <306644@nixpkgs.nixlore.dev> <306644.patch.5b10517e438a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307042#issuecomment-2085317501
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306644#discussion_r1584817156
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you want to try whether adding `cups` to `pkgconfig64remove` fixes it, I made a branch [here](https://github.com/SuperSamus/nixpkgs/tree/wine-wow-cups).
+> diff --git a/pkgs/by-name/ju/junest/package.nix b/pkgs/by-name/ju/junest/package.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, stdenv, fetchFromGitHub, makeWrapper, wget }:
+> +
+> +stdenv.mkDerivation rec {
 
-I just tried that branch, and unfortunately, I still get the same error when I try to print.
+```suggestion
+stdenvNoCC.mkDerivation rec {
+```

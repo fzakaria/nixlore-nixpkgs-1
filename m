@@ -1,19 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
-Date: Tue, 30 Apr 2024 15:41:20 +0000
-Message-ID: <307838.r2031816719@nixpkgs.nixlore.dev>
-In-Reply-To: <307838@nixpkgs.nixlore.dev>
-References: <307838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt: init at v0.4.2
+Date: Tue, 30 Apr 2024 15:41:47 +0000
+Message-ID: <308015.rc1585078227@nixpkgs.nixlore.dev>
+In-Reply-To: <308015.rc1585068444@nixpkgs.nixlore.dev>
+References: <308015@nixpkgs.nixlore.dev> <308015.rc1585068444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#pullrequestreview-2031816719
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015#discussion_r1585078227
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Typing test in the terminal written in Go";
+> +    homepage = "https://github.com/lemnos/tt";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ vinetos ];
+> +    platforms = platforms.linux;
 
-LGTM
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Excellent suggestion, happy to help test on `aarch64-darwin` 🍎

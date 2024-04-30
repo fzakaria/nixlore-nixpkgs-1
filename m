@@ -1,15 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.ms-vscode.cpptools_1.17.3?= =?utf-8?q?_=E2=86=92_1.20.2?=
-Date: Tue, 30 Apr 2024 19:57:10 +0000
-Message-ID: <307259.closed.1714507030@nixpkgs.nixlore.dev>
-In-Reply-To: <307259@nixpkgs.nixlore.dev>
-References: <307259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ax25ms: init at unstable-2024-04-28
+Date: Tue, 30 Apr 2024 21:00:16 +0000
+Message-ID: <307520.rc1585520797@nixpkgs.nixlore.dev>
+In-Reply-To: <307520.patch.822db70e70ef@nixpkgs.nixlore.dev>
+References: <307520@nixpkgs.nixlore.dev> <307520.patch.822db70e70ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307259
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520#discussion_r1585520797
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ax/ax25ms/package.nix b/pkgs/by-name/ax/ax25ms/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +, which
+> +, automake
+> +, libax25
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "ax25ms";
+> +  version = "unstable-2024-04-28";
+
+❗ Unstable versions should be prefixed with the last available version or `0` if no version is available from the package.
+```suggestion
+  version = "0-unstable-2024-04-28";
+```

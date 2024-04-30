@@ -1,17 +1,17 @@
-From: "gotjoshua" <gotjoshua@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm: nixos /var/lib/AccountsService/users/$username file is patched by services.displayManager.preStart
-Date: Tue, 30 Apr 2024 18:01:07 +0000
-Message-ID: <307993.c2086307437@nixpkgs.nixlore.dev>
-In-Reply-To: <307993@nixpkgs.nixlore.dev>
-References: <307993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
+Date: Tue, 30 Apr 2024 18:01:21 +0000
+Message-ID: <308055.r2032144431@nixpkgs.nixlore.dev>
+In-Reply-To: <308055@nixpkgs.nixlore.dev>
+References: <308055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307993#issuecomment-2086307437
-X-GitHub-Login: gotjoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#pullrequestreview-2032144431
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> just stop setting `defaultSession`
+Approved.
 
-ah. but i did stop setting that, it seems that plasma sets it, but i didn't check when where how yet.
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>

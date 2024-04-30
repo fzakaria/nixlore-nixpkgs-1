@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.32 -> 0.2.34
-Date: Tue, 30 Apr 2024 07:33:58 +0000
-Message-ID: <307925.c2084595013@nixpkgs.nixlore.dev>
-In-Reply-To: <307925@nixpkgs.nixlore.dev>
-References: <307925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.14.0 -> 1.16.0
+Date: Tue, 30 Apr 2024 07:35:09 +0000
+Message-ID: <307852.merged.1714462509@nixpkgs.nixlore.dev>
+In-Reply-To: <307852@nixpkgs.nixlore.dev>
+References: <307852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307925#issuecomment-2084595013
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307852
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Merged into master as fa46c0471256c293ccd4e631682cee0c1f668371.

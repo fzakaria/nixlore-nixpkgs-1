@@ -1,17 +1,22 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 30 Apr 2024 07:42:24 +0000
-Message-ID: <307833.c2084608609@nixpkgs.nixlore.dev>
-In-Reply-To: <307833@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1137 -> 3.0.1139
+Date: Tue, 30 Apr 2024 07:42:26 +0000
+Message-ID: <307933.c2084608649@nixpkgs.nixlore.dev>
+In-Reply-To: <307933@nixpkgs.nixlore.dev>
+References: <307933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#issuecomment-2084608609
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307933#issuecomment-2084608649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShaddyDC thanks!
+Result of `nixpkgs-review pr 307933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I work on refactoring and splitting the unbreak-darwin and add-other-dependencies now. Unfortunatly testing and building takes quite some time.
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

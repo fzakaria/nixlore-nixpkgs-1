@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.dulwich: 0.21.7 -> 0.22.1
-Date: Tue, 30 Apr 2024 08:31:53 +0000
-Message-ID: <306291.c2084706078@nixpkgs.nixlore.dev>
-In-Reply-To: <306291@nixpkgs.nixlore.dev>
-References: <306291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mmengine: 0.10.3 -> 0.10.4
+Date: Tue, 30 Apr 2024 08:40:00 +0000
+Message-ID: <306192.c2084727083@nixpkgs.nixlore.dev>
+In-Reply-To: <306192@nixpkgs.nixlore.dev>
+References: <306192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306291#issuecomment-2084706078
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306192#issuecomment-2084727083
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_(repost, hidden above)_ In the staging-next branch (https://github.com/NixOS/nixpkgs/pull/306080) the 0.21.7 version is [failing a test](https://hydra.nixos.org/build/257960612/nixlog/1/tail), probably due to some other python3Packages.* updates. So some change will be needed there soon, perhaps an update. (I hoped to merge staging-next into master within a couple days.)
+> Python312 is failures are due to wasmer. Marking as broken in #307913.
+
+Thank you for this information !

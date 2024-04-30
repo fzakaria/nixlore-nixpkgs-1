@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlights: 2024.09 -> 2024.10
-Date: Tue, 30 Apr 2024 21:58:33 +0000
-Message-ID: <308066.c2087493810@nixpkgs.nixlore.dev>
-In-Reply-To: <308066@nixpkgs.nixlore.dev>
-References: <308066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajitPackages.sofa: init at 2024-04-30
+Date: Tue, 30 Apr 2024 21:59:35 +0000
+Message-ID: <308073.c2087497580@nixpkgs.nixlore.dev>
+In-Reply-To: <308073@nixpkgs.nixlore.dev>
+References: <308073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308066#issuecomment-2087493810
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2087497580
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Looks good but I am doing a big lua update that I want to have in staging first. Will merge this afterwards.

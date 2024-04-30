@@ -1,277 +1,298 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] treewide: `--replace` -> `--replace-fail`
-Date: Tue, 30 Apr 2024 16:57:26 +0000
-Message-ID: <308047.patch.7151eeec4819@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] treewide: propagatedBuildInputs -> dependencies
+Date: Tue, 30 Apr 2024 16:57:27 +0000
+Message-ID: <308047.patch.66c0b7efe308@nixpkgs.nixlore.dev>
 In-Reply-To: <308047@nixpkgs.nixlore.dev>
 References: <308047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308047/commits/7151eeec4819222c181df80696f1bf43547bca51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308047/commits/66c0b7efe3084a24d48e4eff3e3061bfc305fd02
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hardening the packages I maintain.
-We use `--replace-fail` in every case except for `python3Packages.remi`, which does a glob `--replace-quiet` to reduce warnings
+Migrating the packages I maintain.
 ---
- pkgs/by-name/no/normcap/package.nix                |  2 +-
- pkgs/development/compilers/gnu-cim/default.nix     |  2 +-
- .../development/libraries/librealsense/default.nix |  2 +-
- pkgs/development/python-modules/birch/default.nix  |  4 ++--
- .../development/python-modules/cachier/default.nix |  2 +-
- pkgs/development/python-modules/ffmpy/default.nix  |  2 +-
- .../python-modules/pymongo-inmemory/default.nix    |  4 ++--
- .../python-modules/pyrender/default.nix            |  2 +-
- .../python-modules/pyunpack/default.nix            |  2 +-
- pkgs/development/python-modules/remi/default.nix   |  8 ++++----
- pkgs/development/python-modules/strct/default.nix  |  4 ++--
- pkgs/tools/misc/pokemonsay/default.nix             | 14 +++++++-------
- pkgs/tools/misc/remote-exec/default.nix            |  2 +-
- pkgs/tools/misc/rmate-sh/default.nix               |  2 +-
- 14 files changed, 26 insertions(+), 26 deletions(-)
+ pkgs/by-name/no/normcap/package.nix                          | 2 +-
+ pkgs/development/python-modules/amaranth-boards/default.nix  | 2 +-
+ pkgs/development/python-modules/amaranth-soc/default.nix     | 2 +-
+ pkgs/development/python-modules/amaranth/default.nix         | 2 +-
+ pkgs/development/python-modules/birch/default.nix            | 2 +-
+ pkgs/development/python-modules/cachier/default.nix          | 2 +-
+ pkgs/development/python-modules/domeneshop/default.nix       | 2 +-
+ pkgs/development/python-modules/gradio-pdf/default.nix       | 2 +-
+ pkgs/development/python-modules/gradio/client.nix            | 2 +-
+ pkgs/development/python-modules/gradio/default.nix           | 2 +-
+ pkgs/development/python-modules/hdf5plugin/default.nix       | 2 +-
+ pkgs/development/python-modules/pdoc/default.nix             | 2 +-
+ pkgs/development/python-modules/pymongo-inmemory/default.nix | 2 +-
+ pkgs/development/python-modules/pyrender/default.nix         | 2 +-
+ pkgs/development/python-modules/pytikz-allefeld/default.nix  | 2 +-
+ pkgs/development/python-modules/pyunpack/default.nix         | 2 +-
+ pkgs/development/python-modules/pyvis/default.nix            | 2 +-
+ pkgs/development/python-modules/snaptime/default.nix         | 2 +-
+ pkgs/development/python-modules/trimesh/default.nix          | 2 +-
+ pkgs/tools/misc/remote-exec/default.nix                      | 2 +-
+ 20 files changed, 20 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
-index 7018cc565780..b9276d0abf8b 100644
+index b9276d0abf8b..3e99e1af560c 100644
 --- a/pkgs/by-name/no/normcap/package.nix
 +++ b/pkgs/by-name/no/normcap/package.nix
-@@ -40,7 +40,7 @@ ps.buildPythonApplication rec {
-   postPatch = ''
-     # disable coverage testing
-     substituteInPlace pyproject.toml \
--      --replace "addopts = [" "addopts_ = ["
-+      --replace-fail "addopts = [" "addopts_ = ["
-   '';
+@@ -57,7 +57,7 @@ ps.buildPythonApplication rec {
+     ps.babel
+   ];
  
-   pythonRemoveDeps = [
-diff --git a/pkgs/development/compilers/gnu-cim/default.nix b/pkgs/development/compilers/gnu-cim/default.nix
-index b1cb9f08597e..54ba6cffff13 100644
---- a/pkgs/development/compilers/gnu-cim/default.nix
-+++ b/pkgs/development/compilers/gnu-cim/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     for fname in lib/{simulation,simset}.c; do
-       substituteInPlace "$fname" \
--        --replace \
-+        --replace-fail \
-           '#include "../../lib/cim.h"' \
-           '#include "../lib/cim.h"'
-     done
-diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-index fe35759da63a..cb69770f054a 100644
---- a/pkgs/development/libraries/librealsense/default.nix
-+++ b/pkgs/development/libraries/librealsense/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
-   # ( https://github.com/IntelRealSense/meta-intel-realsense/issues/20 )
-   postInstall = ''
-     substituteInPlace $out/lib/cmake/realsense2/realsense2Targets.cmake \
--    --replace "\''${_IMPORT_PREFIX}/include" "$dev/include"
-+    --replace-fail "\''${_IMPORT_PREFIX}/include" "$dev/include"
-   '' + lib.optionalString enablePython  ''
-     cp ../wrappers/python/pyrealsense2/__init__.py $out/${pythonPackages.python.sitePackages}/pyrealsense2
-   '';
+-  propagatedBuildInputs = [
++  dependencies = [
+     ps.pyside6
+     ps.jeepney
+   ];
+diff --git a/pkgs/development/python-modules/amaranth-boards/default.nix b/pkgs/development/python-modules/amaranth-boards/default.nix
+index 01f5dde3b562..a5ebd6ea735f 100644
+--- a/pkgs/development/python-modules/amaranth-boards/default.nix
++++ b/pkgs/development/python-modules/amaranth-boards/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ setuptools amaranth ];
++  dependencies = [ setuptools amaranth ];
+ 
+   preBuild = ''
+     export SETUPTOOLS_SCM_PRETEND_VERSION="${realVersion}"
+diff --git a/pkgs/development/python-modules/amaranth-soc/default.nix b/pkgs/development/python-modules/amaranth-soc/default.nix
+index b509ec551cf8..0742055e9cf2 100644
+--- a/pkgs/development/python-modules/amaranth-soc/default.nix
++++ b/pkgs/development/python-modules/amaranth-soc/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [ pdm-backend ];
+-  propagatedBuildInputs = [ amaranth ];
++  dependencies = [ amaranth ];
+ 
+   preBuild = ''
+     export PDM_BUILD_SCM_VERSION="${realVersion}"
+diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
+index a0e2675a0099..5f2f072558df 100644
+--- a/pkgs/development/python-modules/amaranth/default.nix
++++ b/pkgs/development/python-modules/amaranth/default.nix
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     pdm-backend
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     jinja2
+     pyvcd
+   ] ++
 diff --git a/pkgs/development/python-modules/birch/default.nix b/pkgs/development/python-modules/birch/default.nix
-index 1dd4848427e5..4c6c85599345 100644
+index 4c6c85599345..56c95e415c31 100644
 --- a/pkgs/development/python-modules/birch/default.nix
 +++ b/pkgs/development/python-modules/birch/default.nix
-@@ -31,13 +31,13 @@ buildPythonPackage rec {
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace  \
-+      --replace-fail  \
-         "--cov" \
-         "#--cov"
+-  propagatedBuildInputs = [
++  dependencies = [
+     strct
+   ];
  
-     # configure correct version, which fails due to missing .git
-     substituteInPlace versioneer.py birch/_version.py \
--      --replace '"0+unknown"' '"${version}"'
-+      --replace-fail '"0+unknown"' '"${version}"'
-   '';
- 
-   nativeBuildInputs = [
 diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
-index 037f02b4d3ee..572cda49eaab 100644
+index 572cda49eaab..e8fe51d4ded7 100644
 --- a/pkgs/development/python-modules/cachier/default.nix
 +++ b/pkgs/development/python-modules/cachier/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-   preCheck = ''
-     substituteInPlace pyproject.toml \
--      --replace  \
-+      --replace-fail  \
-         '"--cov' \
-         '#"--cov'
-   '';
-diff --git a/pkgs/development/python-modules/ffmpy/default.nix b/pkgs/development/python-modules/ffmpy/default.nix
-index 8e00a4678ebf..974e2bcd8fda 100644
---- a/pkgs/development/python-modules/ffmpy/default.nix
-+++ b/pkgs/development/python-modules/ffmpy/default.nix
+-  propagatedBuildInputs = [
++  dependencies = [
+     watchdog
+     portalocker
+   ];
+diff --git a/pkgs/development/python-modules/domeneshop/default.nix b/pkgs/development/python-modules/domeneshop/default.nix
+index b266412219b4..a642154e12b6 100644
+--- a/pkgs/development/python-modules/domeneshop/default.nix
++++ b/pkgs/development/python-modules/domeneshop/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     hash = "sha256-kL0X1mEsmVWqnq5NgsMBxeAu48zjmi3muhZYryTCOMo=";
+   };
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     certifi
+     urllib3
+   ];
+diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
+index caa3ddbaa6b8..4a5128455e6d 100644
+--- a/pkgs/development/python-modules/gradio-pdf/default.nix
++++ b/pkgs/development/python-modules/gradio-pdf/default.nix
 @@ -25,7 +25,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     # default to store ffmpeg
-     substituteInPlace ffmpy.py \
--      --replace 'executable="ffmpeg",' 'executable="${ffmpeg-headless}/bin/ffmpeg",'
-+      --replace-fail 'executable="ffmpeg",' 'executable="${ffmpeg-headless}/bin/ffmpeg",'
+     hatchling
+   ];
  
-     #  The tests test a mock that does not behave like ffmpeg. If we default to the nix-store ffmpeg they fail.
-     for fname in tests/*.py; do
+-  propagatedBuildInputs = [
++  dependencies = [
+     gradio-client
+   ];
+ 
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index 2c3abd4c0e78..96c293d399c5 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -59,7 +59,7 @@ buildPythonPackage rec {
+     pythonRelaxDepsHook
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     setuptools # needed for 'pkg_resources'
+     fsspec
+     httpx
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 69e57b821a69..6c735123aca1 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -99,7 +99,7 @@ buildPythonPackage rec {
+     hatch-fancy-pypi-readme
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     setuptools # needed for 'pkg_resources'
+     aiofiles
+     altair
+diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
+index c2cfe5843c42..7d4019d28ce2 100644
+--- a/pkgs/development/python-modules/hdf5plugin/default.nix
++++ b/pkgs/development/python-modules/hdf5plugin/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     hash = "sha256-MnqY1PyGzo31H696J9CekiA2rJrUYzUMDC3UJMZaFLA=";
+   };
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     h5py
+   ];
+ 
+diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+index d1356c9a9940..c6ebbc72f5ce 100644
+--- a/pkgs/development/python-modules/pdoc/default.nix
++++ b/pkgs/development/python-modules/pdoc/default.nix
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     jinja2
+     pygments
+     markupsafe
 diff --git a/pkgs/development/python-modules/pymongo-inmemory/default.nix b/pkgs/development/python-modules/pymongo-inmemory/default.nix
-index 604f0c1c3cd3..28b52dd9a3ee 100644
+index 28b52dd9a3ee..6447b0a7ffe9 100644
 --- a/pkgs/development/python-modules/pymongo-inmemory/default.nix
 +++ b/pkgs/development/python-modules/pymongo-inmemory/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   postPatch = ''
-     # move cache location from nix store to home
-     substituteInPlace pymongo_inmemory/context.py \
--      --replace \
-+      --replace-fail \
-         'CACHE_FOLDER = path.join(path.dirname(__file__), "..", ".cache")' \
-         'CACHE_FOLDER = os.environ.get("XDG_CACHE_HOME", os.environ["HOME"] + "/.cache") + "/pymongo-inmemory"'
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     poetry-core
+   ];
  
-     # fix a broken assumption arising from the above fix
-     substituteInPlace pymongo_inmemory/_utils.py \
--      --replace \
-+      --replace-fail \
-         'os.mkdir(current_path)' \
-         'os.makedirs(current_path)'
-   '';
+-  propagatedBuildInputs = [
++  dependencies = [
+     pymongo
+   ];
+ 
 diff --git a/pkgs/development/python-modules/pyrender/default.nix b/pkgs/development/python-modules/pyrender/default.nix
-index eb1d5d17ee47..0916608b8ac0 100644
+index 0916608b8ac0..8863aefe3225 100644
 --- a/pkgs/development/python-modules/pyrender/default.nix
 +++ b/pkgs/development/python-modules/pyrender/default.nix
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-   # the commit does not apply as a patch when cherry picked, hence the substituteInPlace
-   postPatch = ''
-     substituteInPlace tests/unit/test_meshes.py \
--      --replace \
-+      --replace-fail \
-         "bm = trimesh.load('tests/data/WaterBottle.glb').dump()[0]" \
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
          'bm = trimesh.load("tests/data/WaterBottle.glb").geometry["WaterBottle"]'
    '';
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     freetype-py
+     imageio
+     networkx
+diff --git a/pkgs/development/python-modules/pytikz-allefeld/default.nix b/pkgs/development/python-modules/pytikz-allefeld/default.nix
+index fe59dc0a5208..47981ef0cb5c 100644
+--- a/pkgs/development/python-modules/pytikz-allefeld/default.nix
++++ b/pkgs/development/python-modules/pytikz-allefeld/default.nix
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     hash = "sha256-G59UUkpjttJKNBN0MB/A9CftO8tO3nv8qlTxt3/fKHk=";
+   };
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pymupdf
+     numpy
+     ipython
 diff --git a/pkgs/development/python-modules/pyunpack/default.nix b/pkgs/development/python-modules/pyunpack/default.nix
-index ea7ad7d416a3..cc529f86032c 100644
+index cc529f86032c..631c9706f0df 100644
 --- a/pkgs/development/python-modules/pyunpack/default.nix
 +++ b/pkgs/development/python-modules/pyunpack/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
  
-   postPatch = ''
-     substituteInPlace pyunpack/__init__.py \
--      --replace \
-+      --replace-fail \
-        '_exepath("patool")' \
-        '"${lib.getBin patool}/bin/.patool-wrapped"'
-   '';
-diff --git a/pkgs/development/python-modules/remi/default.nix b/pkgs/development/python-modules/remi/default.nix
-index b1f28e269099..490a7361613e 100644
---- a/pkgs/development/python-modules/remi/default.nix
-+++ b/pkgs/development/python-modules/remi/default.nix
-@@ -23,19 +23,19 @@ buildPythonPackage rec {
-   preCheck = ''
-     # for some reason, REMI already deal with these using try blocks, but they fail
-     substituteInPlace test/test_widget.py \
--      --replace \
-+      --replace-fail \
-         "from html_validator import " \
-         "from .html_validator import "
-     substituteInPlace test/test_examples_app.py \
--      --replace \
-+      --replace-fail \
-         "from mock_server_and_request import " \
-         "from .mock_server_and_request import " \
--      --replace \
-+      --replace-fail \
-         "from html_validator import " \
-         "from .html_validator import "
-     # Halves number of warnings
-     substituteInPlace test/test_*.py \
--      --replace \
-+      --replace-quiet \
-         "self.assertEquals(" \
-         "self.assertEqual("
-   '';
-diff --git a/pkgs/development/python-modules/strct/default.nix b/pkgs/development/python-modules/strct/default.nix
-index 061e2a90c07c..c5f9bc2f994b 100644
---- a/pkgs/development/python-modules/strct/default.nix
-+++ b/pkgs/development/python-modules/strct/default.nix
-@@ -30,13 +30,13 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ setuptools ];
  
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace  \
-+      --replace-fail  \
-         "--cov" \
-         "#--cov"
+-  propagatedBuildInputs = [
++  dependencies = [
+     easyprocess
+     entrypoint2
+   ];
+diff --git a/pkgs/development/python-modules/pyvis/default.nix b/pkgs/development/python-modules/pyvis/default.nix
+index a9fea2dc6830..5c375374d51d 100644
+--- a/pkgs/development/python-modules/pyvis/default.nix
++++ b/pkgs/development/python-modules/pyvis/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     hash = "sha256-eo9Mk2c0hrBarCrzwmkXha3Qt4Bl1qR7Lhl9EkUx96E=";
+   };
  
-     # configure correct version, which fails due to missing .git
-     substituteInPlace versioneer.py strct/_version.py \
--      --replace '"0+unknown"' '"${version}"'
-+      --replace-fail '"0+unknown"' '"${version}"'
-   '';
+-  propagatedBuildInputs = [
++  dependencies = [
+     jinja2
+     networkx
+     ipython
+diff --git a/pkgs/development/python-modules/snaptime/default.nix b/pkgs/development/python-modules/snaptime/default.nix
+index 8555e3640d55..51e51db76183 100644
+--- a/pkgs/development/python-modules/snaptime/default.nix
++++ b/pkgs/development/python-modules/snaptime/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     hash = "sha256-4/HriQQ9WNMHIauYy2UCPxpMJ0DjsZdwQpixY8ktUIs=";
+   };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/tools/misc/pokemonsay/default.nix b/pkgs/tools/misc/pokemonsay/default.nix
-index 7053e4ba8073..669fa6a49413 100644
---- a/pkgs/tools/misc/pokemonsay/default.nix
-+++ b/pkgs/tools/misc/pokemonsay/default.nix
-@@ -28,27 +28,27 @@ stdenvNoCC.mkDerivation rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     python-dateutil
+     pytz
+   ];
+diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
+index abcc25faafdb..330a0b3ca5d7 100644
+--- a/pkgs/development/python-modules/trimesh/default.nix
++++ b/pkgs/development/python-modules/trimesh/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
  
-   postPatch = ''
-     substituteInPlace pokemonsay.sh \
--      --replace \
-+      --replace-fail \
-         'INSTALL_PATH=''${HOME}/.bin/pokemonsay' \
-         "" \
--      --replace \
-+      --replace-fail \
-         'POKEMON_PATH=''${INSTALL_PATH}/pokemons' \
-         'POKEMON_PATH=${placeholder "out"}/share/pokemonsay' \
--      --replace \
-+      --replace-fail \
-         '$(find ' \
-         '$(${findutils}/bin/find ' \
--      --replace \
-+      --replace-fail \
-         '$(basename ' \
-         '$(${coreutils}/bin/basename ' \
--      --replace \
-+      --replace-fail \
-         'cowsay -f ' \
-         '${cowsay}/bin/cowsay -f ' \
--      --replace \
-+      --replace-fail \
-         'cowthink -f ' \
-         '${cowsay}/bin/cowthink -f '
+   nativeBuildInputs = [ setuptools ];
  
-     substituteInPlace pokemonthink.sh \
--      --replace \
-+      --replace-fail \
-         './pokemonsay.sh' \
-         "${placeholder "out"}/bin/pokemonsay"
-   '';
+-  propagatedBuildInputs = [ numpy ];
++  dependencies = [ numpy ];
+ 
+   nativeCheckInputs = [ lxml pytestCheckHook ];
+ 
 diff --git a/pkgs/tools/misc/remote-exec/default.nix b/pkgs/tools/misc/remote-exec/default.nix
-index 979f0f53bae0..ec5ad043272b 100644
+index ec5ad043272b..84b8026c0a07 100644
 --- a/pkgs/tools/misc/remote-exec/default.nix
 +++ b/pkgs/tools/misc/remote-exec/default.nix
-@@ -34,7 +34,7 @@ buildPythonApplication rec {
-   # remove legacy endpoints, we use --multi now
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace '"mremote' '#"mremote'
-+      --replace-fail '"mremote' '#"mremote'
+@@ -37,7 +37,7 @@ buildPythonApplication rec {
+       --replace-fail '"mremote' '#"mremote'
    '';
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/tools/misc/rmate-sh/default.nix b/pkgs/tools/misc/rmate-sh/default.nix
-index bc93c6e437fe..81189a1cd6c7 100644
---- a/pkgs/tools/misc/rmate-sh/default.nix
-+++ b/pkgs/tools/misc/rmate-sh/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     runHook preBuild
- 
-     substituteInPlace rmate \
--      --replace \
-+      --replace-fail \
-         'echo "hostname"' \
-         'echo "${hostname}/bin/hostname"'
-     patsh -f rmate -s ${builtins.storeDir}
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     pydantic
+     toml

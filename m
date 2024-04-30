@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma: 2.7.1 -> 2.7.2
-Date: Tue, 30 Apr 2024 15:21:04 +0000
-Message-ID: <308023.patch.dea7f821d4e5@nixpkgs.nixlore.dev>
-In-Reply-To: <308023@nixpkgs.nixlore.dev>
-References: <308023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Blender darwin
+Date: Tue, 30 Apr 2024 15:21:18 +0000
+Message-ID: <307833.c2085647912@nixpkgs.nixlore.dev>
+In-Reply-To: <307833@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308023/commits/dea7f821d4e5d4391d5f068825f32c84a02ffb14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#issuecomment-2085647912
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 307833` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 9a1acd4809fb..cde60aa4f9a7 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,14 +15,14 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.7.1";
-+  version = "2.7.2";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-jTKGJe498eEI0re6gEAKW81IjAJ4VmqjetoKp8A7Cz0=";
-+    hash = "sha256-Y9JejIKENIyn2EyRHXLm6CZqlP4MwvPSMRlciYl+a30=";
-   };
- 
-   vendorHash = "sha256-ne62twZXac5GfQ8JcWElIMqc+Vpvn0Y9XSNgAtF62q0=";
+  1 package marked as broken and skipped:
+
+- blender-hip
+
+  10 packages built:
+
+- blender
+- materialx
+- openimagedenoise
+- openpgl
+- openusd
+- openvdb
+- openvdb.dev
+- prusa-slicer
+- python311Packages.openusd
+- sse2neon

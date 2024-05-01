@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 3.3.5 -> 3.3.6
-Date: Wed, 01 May 2024 18:15:12 +0000
-Message-ID: <308334.c2088870384@nixpkgs.nixlore.dev>
-In-Reply-To: <308334@nixpkgs.nixlore.dev>
-References: <308334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 04.03.04 -> 04.03.07
+Date: Wed, 01 May 2024 18:18:45 +0000
+Message-ID: <308282.merged.1714587525@nixpkgs.nixlore.dev>
+In-Reply-To: <308282@nixpkgs.nixlore.dev>
+References: <308282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308334#issuecomment-2088870384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308282
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build youtube-music
+Merged into master as 19322b7ac45fc6d12d747ed666d07a32ac9f4254.

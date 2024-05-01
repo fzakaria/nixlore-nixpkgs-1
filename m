@@ -1,53 +1,41 @@
-From: "V" <v@anomalous.eu>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] vscode-utils: allow `hash` to be used in mktplcRef
-Date: Wed, 01 May 2024 16:10:08 +0000
-Message-ID: <308318.patch.ed2930aa8529@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libreswan: 4.12 -> 4.15
+Date: Wed, 01 May 2024 16:10:09 +0000
+Message-ID: <308318.patch.254afa681c68@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/ed2930aa85293d8729e7c4fe1682fa6a6408c226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/254afa681c68a56edbf9b30ab04915d7675f3aee
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SRI hashes are the new standard throughout Nixpkgs. Although `sha256`
-can be set to an SRI hash, it would be better to start using the generic
-attribute everywhere instead.
+https://download.libreswan.org/CHANGES
 
-Change-Id: Ie4fdd1e8bf7082d2d73802253c9aec45f99b1b96
+fixes CVE-2024-2357, CVE-2024-3652
+
+(cherry picked from commit eee733a88de54288798d59e05c198edc77120924)
 ---
- .../editors/vscode/extensions/mktplcExtRefToFetchArgs.nix     | 4 ++--
- pkgs/applications/editors/vscode/extensions/vscode-utils.nix  | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/libreswan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix b/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
-index e871baa608ef..6c7ba096f6c5 100644
---- a/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
-+++ b/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
-@@ -1,10 +1,10 @@
--{ publisher, name, version, arch ? "", sha256 ? "" }:
-+{ publisher, name, version, arch ? "", sha256 ? "", hash ? "" }:
- let
-   archurl = (if arch == "" then "" else "?targetPlatform=${arch}");
- in
- {
-   url = "https://${publisher}.gallery.vsassets.io/_apis/public/gallery/publisher/${publisher}/extension/${name}/${version}/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage${archurl}";
--  sha256 = sha256;
-+  inherit sha256 hash;
-   # The `*.vsix` file is in the end a simple zip file. Change the extension
-   # so that existing `unzip` hooks takes care of the unpacking.
-   name = "${publisher}-${name}.zip";
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index 053d11b71eff..4c7fae48fbe0 100644
---- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-@@ -78,6 +78,7 @@ let
-     "publisher"
-     "version"
-     "sha256"
-+    "hash"
-     "arch"
-   ];
+diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
+index 368189abe15d..52834de39db9 100644
+--- a/pkgs/tools/networking/libreswan/default.nix
++++ b/pkgs/tools/networking/libreswan/default.nix
+@@ -45,11 +45,11 @@ in
  
+ stdenv.mkDerivation rec {
+   pname = "libreswan";
+-  version = "4.12";
++  version = "4.15";
+ 
+   src = fetchurl {
+     url = "https://download.libreswan.org/${pname}-${version}.tar.gz";
+-    hash = "sha256-roWr5BX3vs9LaiuYl+FxLyflqsnDXfvd28zgrX39mfc=";
++    hash = "sha256-/mDX2zmMjuIlBV2zZeyWiiSuvLxcNQYRMfz/2tG+BK8=";
+   };
+ 
+   strictDeps = true;

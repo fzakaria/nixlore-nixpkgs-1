@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-migrate: Add support for the pgx5 driver
-Date: Wed, 01 May 2024 09:21:04 +0000
-Message-ID: <306015.merged.1714555264@nixpkgs.nixlore.dev>
-In-Reply-To: <306015@nixpkgs.nixlore.dev>
-References: <306015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.unstable: build from master, re-init at 2.22.0.pre20240321_6fd2f42c
+Date: Wed, 01 May 2024 09:29:46 +0000
+Message-ID: <305951.c2088206966@nixpkgs.nixlore.dev>
+In-Reply-To: <305951@nixpkgs.nixlore.dev>
+References: <305951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306015
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305951#issuecomment-2088206966
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f1c8f6479aea35fb839e8bb65d280f5a8309a41.
+Library tests are fine and tested perl-bindings for all nix versions we've packaged. I'd go for it now.

@@ -1,49 +1,49 @@
-From: "mobsenpai" <mobsenpai@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [wofi-emoji] `line 5: wtype: command not found`
-Date: Wed, 01 May 2024 20:19:34 +0000
-Message-ID: <308357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chromium: 124.0.6367.91 -> 124.0.6367.118, lower version range of `--ozone-platform-hint` patch
+Date: Wed, 01 May 2024 20:19:48 +0000
+Message-ID: <308358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308357
-X-GitHub-Login: mobsenpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308358
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-wofi emoji gives error: `line 5: wtype: command not found`. 
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Installed wofi-emoji using nix shell nixpkgs#wofi-emoji
-2. Ran wofi-emoji by typing wofi-emoji followed by pressing enter
-3. Chose any option (emoji)
-4. The immediate error is given `line 5: wtype: command not found`
+https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_30.html
 
-### Expected behavior
-It should not give this error and it should print the emoji in the terminal also copy it to paste it somewhere else.
+This update includes 2 security fixes.
 
-### Additional context
-I know that it wants `wtype` to be installed but as you can see it's a crucial part of `wofi-emoji` for it to even work properly, without it, it doesn't even copy the emoji or prints it, so basically I am saying that it should be made a dependency of `wofi-emoji` package and installed alongside it?
+CVEs:
+CVE-2024-4331 CVE-2024-4368
 
-If I am saying something wrong or stupid. Please do correct me.
+Ref #306010
 
-### Notify maintainers
-@ymarkus 
+## Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.86, NixOS, 23.11 (Tapir), 23.11.20240417.e402c3e`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `not found`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-#301907 I am sorry, I made one in the wrong format. I can't delete that now.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308357
+GitHub: https://github.com/NixOS/nixpkgs/pull/308358
+base-commit: e32981ab32c921f0506a3a560512e3a34726eafe

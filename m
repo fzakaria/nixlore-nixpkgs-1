@@ -1,74 +1,40 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] lbd: init at 0-unstable-2024-02-17
-Date: Wed, 01 May 2024 16:10:46 +0000
-Message-ID: <308318.patch.106d74cccb2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] slack: fix screen sharing on wayland
+Date: Wed, 01 May 2024 16:10:47 +0000
+Message-ID: <308318.patch.a5e4bbcb4780@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/106d74cccb2c9520488ea2406165d593db180d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/a5e4bbcb4780c63c79c87d29ea409abf097de3f7
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f38e4136c2c779732f570c2a94da19f1cd14faa)
----
- pkgs/by-name/lb/lbd/package.nix | 48 +++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/lb/lbd/package.nix
+Slack blacklists the electron feature to allow screen capture via
+Pipewire for unknown reasons. This change applies the same workaround
+as the unofficial slack flatpack to get it working again.
 
-diff --git a/pkgs/by-name/lb/lbd/package.nix b/pkgs/by-name/lb/lbd/package.nix
-new file mode 100644
-index 000000000000..f84ed553ad25
---- /dev/null
-+++ b/pkgs/by-name/lb/lbd/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, makeWrapper
-+, bash
-+, coreutils
-+, diffutils
-+, gawk
-+, gnugrep
-+, gnused
-+, host
-+, netcat-openbsd
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "lbd";
-+  version = "0-unstable-2024-02-17";
-+
-+  src = fetchFromGitHub {
-+    owner = "D3vil0p3r";
-+    repo = "lbd";
-+    rev = "73baaaecddcd834d43d79f50f0808b779c9a97c3";
-+    hash = "sha256-NHY3NoPigsmfRjOx9Lt3/fGsyeq1/bzKHIXMDBJiI6c=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,share/lbd}
-+    cp lbd $out/share/lbd/
-+    makeWrapper ${lib.getExe bash} $out/bin/lbd \
-+      --prefix PATH : "${lib.makeBinPath [ coreutils diffutils gawk gnugrep gnused host netcat-openbsd ]}" \
-+      --add-flags "$out/share/lbd/lbd"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Detect if a domain uses DNS and/or HTTP Load-Balancing";
-+    mainProgram = "lbd";
-+    homepage = "https://github.com/D3vil0p3r/lbd";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+(cherry picked from commit 5f6b9d7b7dc6d3631688f3aa071d0a893f4fbfa6)
+---
+ .../networking/instant-messengers/slack/default.nix         | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 5debcce0245f..e0ce9027551c 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -181,7 +181,11 @@ let
+         --replace /usr/bin/ $out/bin/ \
+         --replace /usr/share/pixmaps/slack.png slack \
+         --replace bin/slack "bin/slack -s"
+-
++    '' + lib.optionalString stdenv.hostPlatform.isLinux ''
++      # Prevent Un-blacklist pipewire integration to enable screen sharing on wayland.
++      # https://github.com/flathub/com.slack.Slack/issues/101#issuecomment-1807073763
++      sed -i -e 's/,"WebRTCPipeWireCapturer"/,"LebRTCPipeWireCapturer"/' $out/lib/slack/resources/app.asar
++    '' + ''
+       runHook postInstall
+     '';
+   };

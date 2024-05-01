@@ -1,61 +1,82 @@
-From: "Owen Shepherd" <owen@owen.cafe>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libiff: init at 0-unstable-2024-03-02
-Date: Wed, 01 May 2024 13:14:54 +0000
-Message-ID: <308273.patch.71d8b8957344@nixpkgs.nixlore.dev>
-In-Reply-To: <308273@nixpkgs.nixlore.dev>
-References: <308273@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] hyprlandPlugins.hyprspace: init at 0-unstable-2024-06-17
+Date: Wed, 01 May 2024 13:14:55 +0000
+Message-ID: <308272.patch.e1b59993f1d0@nixpkgs.nixlore.dev>
+In-Reply-To: <308272@nixpkgs.nixlore.dev>
+References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308273/commits/71d8b8957344dc94ebd091ff19bf333c752d1ba4
-X-GitHub-Login: 414owen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/e1b59993f1d007e346ca3795fe843d44ba2eb518
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a parser and renderer for the IFF (Interchange File Format).
-It is used by the gimp 2.99 release candidate.
 ---
- pkgs/by-name/li/libiff/package.nix | 34 ++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/li/libiff/package.nix
+ .../hyprwm/hyprland-plugins/default.nix       |  1 +
+ .../hyprwm/hyprland-plugins/hyprspace.nix     | 44 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
 
-diff --git a/pkgs/by-name/li/libiff/package.nix b/pkgs/by-name/li/libiff/package.nix
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+index 6c1d8a48ed47..38999d7984ee 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+@@ -27,6 +27,7 @@ let
+   plugins = lib.mergeAttrsList [
+     { hy3 = import ./hy3.nix; }
+     { hyprfocus = import ./hyprfocus.nix; }
++    { hyprspace = import ./hyprspace.nix; }
+     (import ./hyprland-plugins.nix)
+   ];
+ in
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
 new file mode 100644
-index 000000000000..40138dc2d661
+index 000000000000..66d6fcd7506e
 --- /dev/null
-+++ b/pkgs/by-name/li/libiff/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+@@ -0,0 +1,44 @@
 +{
-+  stdenv,
-+  fetchFromGitHub,
 +  lib,
-+  autoreconfHook,
-+  help2man,
++  fetchFromGitHub,
++  fetchpatch,
++  hyprland,
++  mkHyprlandPlugin,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "libiff";
-+  version = "0-unstable-2024-03-02";
++mkHyprlandPlugin hyprland {
++  pluginName = "hyprspace";
++  version = "0-unstable-2024-06-17";
++
 +  src = fetchFromGitHub {
-+    owner = "svanderburg";
-+    repo = "libiff";
-+    rev = "b5f542a83c824f26e0816770c9a17c22bd388606";
-+    sha256 = "sha256-Arh3Ihd5TWg5tdemodrxz2EDxh/hwz9b2/AvrTONFy8=";
++    owner = "KZDKM";
++    repo = "hyprspace";
++    rev = "2f3edb68f47a8f5d99d10b322e9a85a285f53cc7";
++    hash = "sha256-iyj4D6c77uROAH9QdZjPd9SKnS/DuACMESqaEKnBgI8=";
 +  };
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    help2man
-+  ];
-+  meta = with lib; {
-+    description = "Parser for the Interchange File Format (IFF)";
-+    longDescription = ''
-+      libiff is a portable, extensible parser library implemented in
-+      ANSI C, for EA-IFF 85: Electronic Arts' Interchange File Format
-+      (IFF).
-+    '';
-+    homepage = "https://github.com/svanderburg/libiff";
-+    maintainers = with maintainers; [ _414owen ];
-+    platforms = platforms.all;
-+    license = licenses.mit;
++
++  # Fix build for Hyprland v0.41.2+
++  patches = fetchpatch {
++    url = "https://github.com/KZDKM/Hyprspace/commit/edad6cf735097b7cb4406d3fc8daddd09dfa458a.patch";
++    hash = "sha256-EVabjPymGAMPtC3Uf6lMJOInvccJhu4t09NXhXhq4RY=";
++  };
++
++  dontUseCmakeConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    mv Hyprspace.so $out/lib/libhyprspace.so
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/KZDKM/Hyprspace";
++    description = "Workspace overview plugin for Hyprland";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ donovanglover ];
 +  };
 +}

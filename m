@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatch: 1.9.0 -> 1.9.7
-Date: Wed, 01 May 2024 21:55:56 +0000
-Message-ID: <308354.r2034520300@nixpkgs.nixlore.dev>
-In-Reply-To: <308354@nixpkgs.nixlore.dev>
-References: <308354@nixpkgs.nixlore.dev>
+Subject: Re: Replace opencflite with CoreFoundation from Swift
+Date: Wed, 01 May 2024 21:57:17 +0000
+Message-ID: <308342.c2089198460@nixpkgs.nixlore.dev>
+In-Reply-To: <308342@nixpkgs.nixlore.dev>
+References: <308342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308354#pullrequestreview-2034520300
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308342#issuecomment-2089198460
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+opencflite was updated to 635.21.8 in https://github.com/NixOS/nixpkgs/pull/296780. The source was changed to https://github.com/gerickson/opencflite/.

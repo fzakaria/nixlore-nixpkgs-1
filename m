@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gema: init at 2.0
-Date: Wed, 01 May 2024 22:00:00 +0000
-Message-ID: <308152.merged.1714600800@nixpkgs.nixlore.dev>
-In-Reply-To: <308152@nixpkgs.nixlore.dev>
-References: <308152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.132.4 -> 0.133.5
+Date: Wed, 01 May 2024 22:01:17 +0000
+Message-ID: <308321.r2034525945@nixpkgs.nixlore.dev>
+In-Reply-To: <308321@nixpkgs.nixlore.dev>
+References: <308321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308321#pullrequestreview-2034525945
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 523bb9dbdc3f1015a3650b3bef8af557ce0cf07f.
+Approved.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

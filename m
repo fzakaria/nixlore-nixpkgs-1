@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astyle: 3.4.13 -> 3.4.14
-Date: Wed, 01 May 2024 06:04:33 +0000
-Message-ID: <308171.patch.0442a3e25ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <308171@nixpkgs.nixlore.dev>
-References: <308171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gema: init at 2.0
+Date: Wed, 01 May 2024 06:06:07 +0000
+Message-ID: <308152.r2033094394@nixpkgs.nixlore.dev>
+In-Reply-To: <308152@nixpkgs.nixlore.dev>
+References: <308152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308171/commits/0442a3e25ce550bd36548ddf4bd838348f2f5508
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152#pullrequestreview-2033094394
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/astyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/astyle/default.nix b/pkgs/development/tools/misc/astyle/default.nix
-index 6620207ae752..f7c7a1f09cdb 100644
---- a/pkgs/development/tools/misc/astyle/default.nix
-+++ b/pkgs/development/tools/misc/astyle/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "astyle";
--  version = "3.4.13";
-+  version = "3.4.14";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    hash = "sha256-eKYQq9OelOD5E+nuXNoehbtizWM1U97LngDT2SAQGc4=";
-+    hash = "sha256-YGqD85FGczGF9nYwWdKSQzxA85Prb1IELhY/jfThaj4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Excellent, thank you for your patience and putting in all the work to get this polished up, @quag, very much appreciated! :pray:
+
+This is looking splendid from my end. Let's get this merged by someone with a commit bit—unless, of course, other nix-savvy folks have objections…
+
+Reviewed-by: afh <afh@users.noreply.github.com>

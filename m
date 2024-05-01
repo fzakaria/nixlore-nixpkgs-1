@@ -1,42 +1,69 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] typesense: add darwin support
-Date: Wed, 01 May 2024 18:49:56 +0000
-Message-ID: <308343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] typesense: add darwin support
+Date: Wed, 01 May 2024 18:49:57 +0000
+Message-ID: <308343.patch.eaa057d26874@nixpkgs.nixlore.dev>
+In-Reply-To: <308343@nixpkgs.nixlore.dev>
+References: <308343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308343/commits/eaa057d26874f84a92fa5df99e4815a9fac705ee
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Typesense now builds too on darwin
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/308343
-base-commit: 19322b7ac45fc6d12d747ed666d07a32ac9f4254
+ pkgs/servers/search/typesense/default.nix  | 4 ++--
+ pkgs/servers/search/typesense/sources.json | 4 ++++
+ pkgs/servers/search/typesense/update.sh    | 1 +
+ 3 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/search/typesense/default.nix b/pkgs/servers/search/typesense/default.nix
+index 30e09db055f2..cfcb7749b074 100644
+--- a/pkgs/servers/search/typesense/default.nix
++++ b/pkgs/servers/search/typesense/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation {
+     inherit hash;
+   };
+ 
+-  nativeBuildInputs = [
++  nativeBuildInputs = lib.optionals stdenv.isLinux [
+     autoPatchelfHook
+   ];
+ 
+@@ -59,7 +59,7 @@ stdenv.mkDerivation {
+     #     This is where I stopped trying for now.
+     # XXX: retry once typesense has officially released their bazel based build.
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     maintainers = with maintainers; [ oddlama ];
+   };
+ }
+diff --git a/pkgs/servers/search/typesense/sources.json b/pkgs/servers/search/typesense/sources.json
+index 0f7f43b7015a..854c0cfc4f9d 100644
+--- a/pkgs/servers/search/typesense/sources.json
++++ b/pkgs/servers/search/typesense/sources.json
+@@ -12,6 +12,10 @@
+     "x86_64-darwin": {
+       "arch": "darwin-amd64",
+       "hash": "sha256-FkWie6DgIhgojrn48rt9/GT0Lmu7jt74q2rzw1MI2Ws="
++    },
++    "aarch64-darwin": {
++      "arch": "darwin-arm64",
++      "hash": "sha256-ejw8B+DmCQs6cUSiLueY9tSdWnrFSFvLMS36U4+v8N4="
+     }
+   }
+ }
+diff --git a/pkgs/servers/search/typesense/update.sh b/pkgs/servers/search/typesense/update.sh
+index c6d733181cd3..3dec74232f46 100755
+--- a/pkgs/servers/search/typesense/update.sh
++++ b/pkgs/servers/search/typesense/update.sh
+@@ -15,6 +15,7 @@ fi
+ 
+ declare -A platforms=(
+     [aarch64-linux]="linux-arm64"
++    [aarch64-darwin]="darwin-arm64"
+     [x86_64-darwin]="darwin-amd64"
+     [x86_64-linux]="linux-amd64"
+ )

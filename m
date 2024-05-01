@@ -1,27 +1,55 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] termsonic: init at 0-unstable-2024-02-02
-Date: Wed, 01 May 2024 12:25:25 +0000
-Message-ID: <306114.rc1586245133@nixpkgs.nixlore.dev>
-In-Reply-To: <306114.patch.d88ebb821300@nixpkgs.nixlore.dev>
-References: <306114@nixpkgs.nixlore.dev> <306114.patch.d88ebb821300@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 12:26:58 +0000
+Message-ID: <306114.r2033528873@nixpkgs.nixlore.dev>
+In-Reply-To: <306114@nixpkgs.nixlore.dev>
+References: <306114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306114#discussion_r1586245133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306114#pullrequestreview-2033528873
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  fetchzip,
-> +  pkg-config,
-> +  alsa-lib
-> +}:
-> +buildGoModule rec {
-> +  name = "termsonic";
-> +  version = "7a3aabee59e1a427aff755fc69759265ad9d0adc";
-> +  vendorHash = "sha256-wCtQD9f1mbN/0qUZnamPoVn9p4Ra5dQ34vlT+XjPF3k=";
+It is recommended to add appropriate blank lines to increase readability:
 
-Better to put under `src`
+```nix
+{
+  lib,
+  buildGoModule,
+  fetchzip,
+  pkg-config,
+  alsa-lib
+}:
+
+buildGoModule rec {
+  name = "termsonic";
+  version = "7a3aabee59e1a427aff755fc69759265ad9d0adc";
+
+  src = fetchzip {
+    url = "https://git.sixfoisneuf.fr/termsonic/snapshot/termsonic-${version}.zip";
+    hash = "sha256-C5/4679qw4CAdUt9lXpPIR3yejrPdddvmjgbpLF3SvA=";
+  };
+
+  vendorHash = "sha256-wCtQD9f1mbN/0qUZnamPoVn9p4Ra5dQ34vlT+XjPF3k=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ alsa-lib ];
+
+  strictDeps = true;
+
+  meta = with lib; {
+    homepage = "https://git.sixfoisneuf.fr/termsonic";
+    description = "A Subsonic client running in your terminal";
+    license = licenses.gpl3Plus;
+    platforms = with platforms; [
+      linux
+      openbsd
+    ];
+    mainProgram = "termsonic";
+    maintainers = with maintainers; [ mksafavi ];
+  };
+}
+```

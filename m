@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: add mailutils support
-Date: Wed, 01 May 2024 17:18:59 +0000
-Message-ID: <307372.rc1586532023@nixpkgs.nixlore.dev>
-In-Reply-To: <307372.rc1586341194@nixpkgs.nixlore.dev>
-References: <307372@nixpkgs.nixlore.dev> <307372.rc1586341194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] duckdb, python311Packages.duckdb: 0.10.1 -> 0.10.2
+Date: Wed, 01 May 2024 17:41:41 +0000
+Message-ID: <307241.merged.1714585301@nixpkgs.nixlore.dev>
+In-Reply-To: <307241@nixpkgs.nixlore.dev>
+References: <307241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307372#discussion_r1586532023
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307241
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -221,52 +230,75 @@ mkDerivation (finalAttrs: {
-> [...]
-> +  ]
-> +  ++ lib.optionals withImageMagick [
->      imagemagick
-> -  ] ++ lib.optionals withPgtk [
-> +  ]
-> +  ++ lib.optionals withMailutils [
-> +    mailutils
-> +  ]
-
-What should be done?
+Merged into master as f30177387a18ed3ccaf5aa081ecd3434056b5f4f.

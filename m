@@ -1,17 +1,19 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/system: fix the systemd-network-wait-online@ template.
-Date: Wed, 01 May 2024 17:47:28 +0000
-Message-ID: <308323.r2034097109@nixpkgs.nixlore.dev>
-In-Reply-To: <308323@nixpkgs.nixlore.dev>
-References: <308323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.132.4 -> 0.133.5
+Date: Wed, 01 May 2024 17:47:30 +0000
+Message-ID: <308321.c2088833207@nixpkgs.nixlore.dev>
+In-Reply-To: <308321@nixpkgs.nixlore.dev>
+References: <308321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308323#pullrequestreview-2034097109
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308321#issuecomment-2088833207
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>
+  1 package built:
+
+- zed-editor

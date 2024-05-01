@@ -1,75 +1,61 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "Owen Shepherd" <owen@owen.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] hyprlandPlugins.hypr-dynamic-cursors: init at 0-unstable-2024-07-06
+Subject: [PATCH 1/2] libiff: init at 0-unstable-2024-03-02
 Date: Wed, 01 May 2024 13:14:54 +0000
-Message-ID: <308272.patch.a2dc867e4dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <308272@nixpkgs.nixlore.dev>
-References: <308272@nixpkgs.nixlore.dev>
+Message-ID: <308273.patch.71d8b8957344@nixpkgs.nixlore.dev>
+In-Reply-To: <308273@nixpkgs.nixlore.dev>
+References: <308273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/a2dc867e4dcfd9414143d3ff991b823a7f797369
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308273/commits/71d8b8957344dc94ebd091ff19bf333c752d1ba4
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a parser and renderer for the IFF (Interchange File Format).
+It is used by the gimp 2.99 release candidate.
 ---
- .../hyprwm/hyprland-plugins/default.nix       |  1 +
- .../hyprland-plugins/hypr-dynamic-cursors.nix | 37 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+ pkgs/by-name/li/libiff/package.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/li/libiff/package.nix
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-index 6c1d8a48ed47..d284dbc48116 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -26,6 +26,7 @@ let
- 
-   plugins = lib.mergeAttrsList [
-     { hy3 = import ./hy3.nix; }
-+    { hypr-dynamic-cursors = import ./hypr-dynamic-cursors.nix; }
-     { hyprfocus = import ./hyprfocus.nix; }
-     (import ./hyprland-plugins.nix)
-   ];
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+diff --git a/pkgs/by-name/li/libiff/package.nix b/pkgs/by-name/li/libiff/package.nix
 new file mode 100644
-index 000000000000..a13cd43c58a7
+index 000000000000..40138dc2d661
 --- /dev/null
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/li/libiff/package.nix
+@@ -0,0 +1,34 @@
 +{
-+  lib,
-+  mkHyprlandPlugin,
++  stdenv,
 +  fetchFromGitHub,
-+  hyprland,
++  lib,
++  autoreconfHook,
++  help2man,
 +}:
 +
-+mkHyprlandPlugin hyprland {
-+  pluginName = "hypr-dynamic-cursors";
-+  version = "0-unstable-2024-07-06";
-+
++stdenv.mkDerivation {
++  pname = "libiff";
++  version = "0-unstable-2024-03-02";
 +  src = fetchFromGitHub {
-+    owner = "VirtCode";
-+    repo = "hypr-dynamic-cursors";
-+    rev = "85423b074e112f28e84f6276d31d1548906a625e";
-+    hash = "sha256-lCAZ/7xtOE6P7uPIX2uQgC0nDOBZefWYO3O3izRx19E=";
++    owner = "svanderburg";
++    repo = "libiff";
++    rev = "b5f542a83c824f26e0816770c9a17c22bd388606";
++    sha256 = "sha256-Arh3Ihd5TWg5tdemodrxz2EDxh/hwz9b2/AvrTONFy8=";
 +  };
-+
-+  dontUseCmakeConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib
-+    mv out/dynamic-cursors.so $out/lib/libdynamic-cursors.so
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Plugin to make your Hyprland cursor more realistic";
-+    homepage = "https://github.com/VirtCode/hypr-dynamic-cursors";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ donovanglover ];
-+    platforms = lib.platforms.linux;
++  nativeBuildInputs = [
++    autoreconfHook
++    help2man
++  ];
++  meta = with lib; {
++    description = "Parser for the Interchange File Format (IFF)";
++    longDescription = ''
++      libiff is a portable, extensible parser library implemented in
++      ANSI C, for EA-IFF 85: Electronic Arts' Interchange File Format
++      (IFF).
++    '';
++    homepage = "https://github.com/svanderburg/libiff";
++    maintainers = with maintainers; [ _414owen ];
++    platforms = platforms.all;
++    license = licenses.mit;
 +  };
 +}

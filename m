@@ -1,42 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pip-audit: 2.7.2 -> 2.7.3
-Date: Wed, 01 May 2024 06:48:43 +0000
-Message-ID: <308184.patch.3533c05bac7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pip-audit: refactor
+Date: Wed, 01 May 2024 06:48:44 +0000
+Message-ID: <308184.patch.501cb1c73ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <308184@nixpkgs.nixlore.dev>
 References: <308184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308184/commits/3533c05bac7e4d0188077a6b201d16372a3a897e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308184/commits/501cb1c73ef0588376e4637ee0b0a83b886e1e59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trailofbits/pip-audit/compare/refs/tags/v2.7.2...v2.7.3
-
-Changelog: https://github.com/pypa/pip-audit/releases/tag/v2.7.3
 ---
- pkgs/development/tools/pip-audit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/pip-audit/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/pip-audit/default.nix b/pkgs/development/tools/pip-audit/default.nix
-index 6adcf5529e56..72127236efd6 100644
+index 72127236efd6..31e7fd968f8f 100644
 --- a/pkgs/development/tools/pip-audit/default.nix
 +++ b/pkgs/development/tools/pip-audit/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pip-audit";
--  version = "2.7.2";
-+  version = "2.7.3";
-   format = "pyproject";
+@@ -10,16 +10,16 @@ python3.pkgs.buildPythonApplication rec {
  
    src = fetchFromGitHub {
      owner = "trailofbits";
-     repo = pname;
+-    repo = pname;
++    repo = "pip-audit";
      rev = "refs/tags/v${version}";
--    hash = "sha256-IlIPLuHGmnmt6FgX+Psw+f6XpkuhP+BZ+e4k4DV8e/U=";
-+    hash = "sha256-MRFfF5OygUCIdUnPvxhYk4IcLSWGgmlw2qgzPoZDniw=";
+     hash = "sha256-MRFfF5OygUCIdUnPvxhYk4IcLSWGgmlw2qgzPoZDniw=";
    };
  
-   nativeBuildInputs = with python3.pkgs; [
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     flit-core
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     cachecontrol
+     cyclonedx-python-lib
+     html5lib
+@@ -60,10 +60,10 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "Tool for scanning Python environments for known vulnerabilities";
+-    mainProgram = "pip-audit";
+     homepage = "https://github.com/trailofbits/pip-audit";
+     changelog = "https://github.com/pypa/pip-audit/releases/tag/v${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "pip-audit";
+   };
+ }

@@ -1,65 +1,48 @@
-From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] icu: Make static linking possible
-Date: Wed, 01 May 2024 04:52:39 +0000
-Message-ID: <308159.patch.f3dee8a2e201@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] tracker: pull upstream fix for sqlite-3.45.3 compatibility
+Date: Wed, 01 May 2024 04:52:40 +0000
+Message-ID: <308159.patch.1a2e7b5dbbc3@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/f3dee8a2e201ee0672d4268a062c3ec6f8f855c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/1a2e7b5dbbc3dd51da696985eed48063c95372f9
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/icu/make-icu.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/tracker/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
-index 836a7e3c73a6..1bfb0c97fd60 100644
---- a/pkgs/development/libraries/icu/make-icu.nix
-+++ b/pkgs/development/libraries/icu/make-icu.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, buildPackages, fetchurl, fixDarwinDylibNames, testers }:
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 45c5eb10152c..407fe5891c5c 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , gettext
+ , meson
+ , mesonEmulatorHook
+@@ -42,6 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "Ulks/hm6/9FtvkdHW+fadQ29C2Mz/XrLYPqp2lvEDfI=";
+   };
  
--{ version, hash, patches ? [], patchFlags ? [] }:
-+{ version, hash, patches ? [], patchFlags ? [], withStatic ? stdenv.hostPlatform.isStatic }:
- 
- let
-   # Cross-compiled icu4c requires a build-root of a native compile
-@@ -36,9 +36,12 @@ let
-       sed -e 's/LDFLAGSICUDT=-nodefaultlibs -nostdlib/LDFLAGSICUDT=/' -i config/mh-linux
-     '';
- 
-+    dontDisableStatic = withStatic;
++  patches = [
++    # sqlite-3.45.3 compatibility upstream fix:
++    #   https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/665
++    # TODO: remove with a next release
++    (fetchpatch {
++      name = "sqlite-3.45.3.patch";
++      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/0c576af6df5af2f1b8df9841fbb566fa52a4e382.patch";
++      hash = "sha256-NYZ6xPbmkO283eboRl205OQ0C7NpL/zd2RcWGsMZfrc=";
++    })
++  ];
 +
-     configureFlags = [ "--disable-debug" ]
-       ++ lib.optional (stdenv.isFreeBSD || stdenv.isDarwin) "--enable-rpath"
--      ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-cross-build=${nativeBuildRoot}";
-+      ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-cross-build=${nativeBuildRoot}"
-+      ++ lib.optional withStatic "--enable-static";
+   strictDeps = true;
  
-     enableParallelBuilding = true;
- 
-@@ -58,7 +61,7 @@ let
-   realAttrs = baseAttrs // {
-     name = pname + "-" + version;
- 
--    outputs = [ "out" "dev" ];
-+    outputs = [ "out" "dev" ] ++ lib.optional withStatic "static";
-     outputBin = "dev";
- 
-     # FIXME: This fixes dylib references in the dylibs themselves, but
-@@ -66,7 +69,10 @@ let
-     nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
- 
-     # remove dependency on bootstrap-tools in early stdenv build
--    postInstall = lib.optionalString stdenv.isDarwin ''
-+    postInstall = lib.optionalString withStatic ''
-+      mkdir -p $static/lib
-+      mv -v lib/*.a $static/lib
-+    '' + lib.optionalString stdenv.isDarwin ''
-       sed -i 's/INSTALL_CMD=.*install/INSTALL_CMD=install/' $out/lib/icu/${version}/pkgdata.inc
-     '' + (let
-       replacements = [
+   depsBuildBuild = [

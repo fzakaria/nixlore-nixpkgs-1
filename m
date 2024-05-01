@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zabbix-agent2-plugin-postgresql: 6.4.12 -> 6.4.14
-Date: Wed, 01 May 2024 17:20:13 +0000
-Message-ID: <308326.patch.2c0d991d9ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <308326@nixpkgs.nixlore.dev>
-References: <308326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
+Date: Wed, 01 May 2024 17:23:52 +0000
+Message-ID: <308276.rc1586536716@nixpkgs.nixlore.dev>
+In-Reply-To: <308276.patch.146620937748@nixpkgs.nixlore.dev>
+References: <308276@nixpkgs.nixlore.dev> <308276.patch.146620937748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308326/commits/2c0d991d9ed26ea78cb70a13c0de762177af1fbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586536716
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zabbix-agent2-plugin-postgresql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  GHC_VERSIONS = haskellPackages.ghc.version;
+> +
+> +  nativeBuildInputs = with haskellPackages; [
+> +    ghc
+> +    cabal-install
+> +    hpack
+> +  ];
 
-diff --git a/pkgs/by-name/za/zabbix-agent2-plugin-postgresql/package.nix b/pkgs/by-name/za/zabbix-agent2-plugin-postgresql/package.nix
-index 951d26fa9642..8f76f2620283 100644
---- a/pkgs/by-name/za/zabbix-agent2-plugin-postgresql/package.nix
-+++ b/pkgs/by-name/za/zabbix-agent2-plugin-postgresql/package.nix
-@@ -2,11 +2,11 @@
- 
- buildGoModule rec {
-   pname = "zabbix-agent2-plugin-postgresql";
--  version = "6.4.12";
-+  version = "6.4.14";
- 
-   src = fetchurl {
-     url = "https://cdn.zabbix.com/zabbix-agent2-plugins/sources/postgresql/zabbix-agent2-plugin-postgresql-${version}.tar.gz";
--    hash = "sha256-fsWjgTUygO6P5bCJYa8i8IlJYs+KdFtKkEeEPjnd4R0=";
-+    hash = "sha256-5+1RCJOAcnDg+aHWjzeI+5QImJQinkz7KKQ9vM55uzQ=";
-   };
- 
-   vendorHash = null;
+```suggestion
+  doCheck = false;
+```
+
+The integration test suite here is _really_ heavy -- it launches something like 200 `ghciwatch`+`ghci` sessions, and it works by waiting for log messages so it can be a little bit flaky (e.g. https://github.com/MercuryTechnologies/ghciwatch/pull/219 upstream). As a result, it adds a lot of time and compute to the build (on my machine, 3.3 minutes with tests, 0.3 minutes without tests).
+
+If you want to run the tests here, that's OK, but it may cause you problems in the future (e.g. in upstream CI we run each test up to 3 times via `cargo-nextest`) and I wouldn't recommend it.

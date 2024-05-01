@@ -1,49 +1,48 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpt4all: 2.7.3 -> 2.7.4
-Date: Wed, 01 May 2024 10:38:00 +0000
-Message-ID: <308236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpt4all: 2.7.3 -> 2.7.4
+Date: Wed, 01 May 2024 10:38:01 +0000
+Message-ID: <308236.patch.bebd9af58e29@nixpkgs.nixlore.dev>
+In-Reply-To: <308236@nixpkgs.nixlore.dev>
+References: <308236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308236/commits/bebd9af58e29ea54e54d8c33fa461fea77982b50
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/308234
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gp/gpt4all/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308236
-base-commit: 7e244f728153478e89d6ba5660aeff1e46d9eb53
+diff --git a/pkgs/by-name/gp/gpt4all/package.nix b/pkgs/by-name/gp/gpt4all/package.nix
+index 83705d390637..0d3d41a55182 100644
+--- a/pkgs/by-name/gp/gpt4all/package.nix
++++ b/pkgs/by-name/gp/gpt4all/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpt4all";
+-  version = "2.7.3";
++  version = "2.7.4";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+-    hash = "sha256-hIfeADP3tiooGZr/OMVFIkOAniMWXj9AsVzMPlVbucE=";
++    hash = "sha256-G22d2Q6z7DmPHM/DEE7iyJ8SWRZdoVdSWw+gnPVHdEg=";
+     owner = "nomic-ai";
+     repo = "gpt4all";
+     rev = "v${finalAttrs.version}";
+@@ -23,11 +23,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = "${finalAttrs.src.name}/gpt4all-chat";
+ 
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail 'set(CMAKE_INSTALL_PREFIX ''${CMAKE_BINARY_DIR}/install)' ""
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     qt6.wrapQtAppsHook

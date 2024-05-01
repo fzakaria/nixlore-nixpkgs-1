@@ -1,15 +1,40 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge pull request #295442 from OPNA2608/ppc64/pcre
-Date: Wed, 01 May 2024 04:54:00 +0000
-Message-ID: <308159.patch.3db313a75d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] labwc-tweaks-gtk: wrapGAppsHook -> wrapGAppsHook3
+Date: Wed, 01 May 2024 04:54:01 +0000
+Message-ID: <308159.patch.8dd36b86bc52@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/3db313a75d8d9efb421579952cd7e4ee3746e7a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/8dd36b86bc524633aca590dee2e2b3cf75a0b8f1
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3db313a75d8d9efb421579952cd7e4ee3746e7a1 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/la/labwc-tweaks-gtk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
+index 84c71665ea9c..c8f6fdca999d 100644
+--- a/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
++++ b/pkgs/by-name/la/labwc-tweaks-gtk/package.nix
+@@ -7,7 +7,7 @@
+ , gtk3
+ , libxml2
+ , xkeyboard_config
+-, wrapGAppsHook
++, wrapGAppsHook3
+ , unstableGitUpdater
+ }:
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    wrapGAppsHook
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [

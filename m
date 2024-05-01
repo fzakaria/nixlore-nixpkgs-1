@@ -1,82 +1,65 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "Owen Shepherd" <owen@owen.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] hyprlandPlugins.hyprspace: init at 0-unstable-2024-06-17
+Subject: [PATCH 2/2] libilbm: init at 0-unstable-2024-03-02
 Date: Wed, 01 May 2024 13:14:55 +0000
-Message-ID: <308272.patch.e1b59993f1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <308272@nixpkgs.nixlore.dev>
-References: <308272@nixpkgs.nixlore.dev>
+Message-ID: <308273.patch.87b8cd749447@nixpkgs.nixlore.dev>
+In-Reply-To: <308273@nixpkgs.nixlore.dev>
+References: <308273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/e1b59993f1d007e346ca3795fe843d44ba2eb518
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308273/commits/87b8cd74944714ea57a9cf96fd71656fc16e9153
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a parser and renderer for ILBM (IFF Interleaved BitMap format).
+It is used by the gimp 2.99 release candidate.
 ---
- .../hyprwm/hyprland-plugins/default.nix       |  1 +
- .../hyprwm/hyprland-plugins/hyprspace.nix     | 44 +++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+ pkgs/by-name/li/libilbm/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/li/libilbm/package.nix
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-index 6c1d8a48ed47..38999d7984ee 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -27,6 +27,7 @@ let
-   plugins = lib.mergeAttrsList [
-     { hy3 = import ./hy3.nix; }
-     { hyprfocus = import ./hyprfocus.nix; }
-+    { hyprspace = import ./hyprspace.nix; }
-     (import ./hyprland-plugins.nix)
-   ];
- in
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
+diff --git a/pkgs/by-name/li/libilbm/package.nix b/pkgs/by-name/li/libilbm/package.nix
 new file mode 100644
-index 000000000000..66d6fcd7506e
+index 000000000000..4d145a00021c
 --- /dev/null
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprspace.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/li/libilbm/package.nix
+@@ -0,0 +1,38 @@
 +{
-+  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  hyprland,
-+  mkHyprlandPlugin,
++  lib,
++  libiff,
++  autoreconfHook,
++  pkg-config,
++  help2man,
 +}:
 +
-+mkHyprlandPlugin hyprland {
-+  pluginName = "hyprspace";
-+  version = "0-unstable-2024-06-17";
-+
++stdenv.mkDerivation {
++  pname = "libilbm";
++  version = "0-unstable-2024-03-02";
 +  src = fetchFromGitHub {
-+    owner = "KZDKM";
-+    repo = "hyprspace";
-+    rev = "2f3edb68f47a8f5d99d10b322e9a85a285f53cc7";
-+    hash = "sha256-iyj4D6c77uROAH9QdZjPd9SKnS/DuACMESqaEKnBgI8=";
++    owner = "svanderburg";
++    repo = "libilbm";
++    rev = "586f5822275ef5780509a851cb90c7407b2633d9";
++    sha256 = "sha256-EcsrspL/N40yFE15UFWGienpJHhoq1zd8zZe6x4nK6o=";
 +  };
-+
-+  # Fix build for Hyprland v0.41.2+
-+  patches = fetchpatch {
-+    url = "https://github.com/KZDKM/Hyprspace/commit/edad6cf735097b7cb4406d3fc8daddd09dfa458a.patch";
-+    hash = "sha256-EVabjPymGAMPtC3Uf6lMJOInvccJhu4t09NXhXhq4RY=";
-+  };
-+
-+  dontUseCmakeConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib
-+    mv Hyprspace.so $out/lib/libhyprspace.so
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/KZDKM/Hyprspace";
-+    description = "Workspace overview plugin for Hyprland";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ donovanglover ];
++  buildInputs = [ libiff ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    help2man
++  ];
++  meta = with lib; {
++    description = "Parser for the ILBM: IFF Interleaved BitMap format";
++    longDescription = ''
++      libilbm is a portable parser library built on top of libiff,
++      for ILBM: IFF Interleaved BitMap format, which is used by programs
++      such as Deluxe Paint and Graphicraft to read and write images.
++    '';
++    homepage = "https://github.com/svanderburg/libilbm";
++    maintainers = with maintainers; [ _414owen ];
++    platforms = platforms.all;
++    license = licenses.mit;
 +  };
 +}

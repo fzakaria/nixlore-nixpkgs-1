@@ -1,43 +1,41 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpvScripts: add missing `updateScript`s
-Date: Wed, 01 May 2024 14:19:47 +0000
-Message-ID: <308294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpvScripts.mpv-cheatsheet: add `updateScript`
+Date: Wed, 01 May 2024 14:19:48 +0000
+Message-ID: <308294.patch.4b5878033b85@nixpkgs.nixlore.dev>
+In-Reply-To: <308294@nixpkgs.nixlore.dev>
+References: <308294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308294/commits/4b5878033b857ac9528e37af9059ef3babd973d8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`mpvScripts.mpv-{cheatsheet, slicing}`: add `updateScript`
-
-## Rationale
-
-The update bot won't automatically deal with drvs that do not have an `updateScript` and aren't in Repology.
-Mpv scripts typically aren't tracked by repology.
-
-## Things done
-
-- [x] Tested `updateScript` with `maintainers/scripts/update.nix`
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308294
-base-commit: ccc55641352aa0a58ee42cb32de3a55ea02deff8
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix b/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
+index 56013b1fceeb..a15f54d01ef2 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
+@@ -1,4 +1,9 @@
+-{ lib, fetchFromGitHub, nodePackages, stdenvNoCC }:
++{ lib
++, fetchFromGitHub
++, gitUpdater
++, nodePackages
++, stdenvNoCC
++}:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "mpv-cheatsheet";
+   version = "0.30.0.2";
+@@ -9,6 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     rev = "v${finalAttrs.version}";
+     hash = "sha256-MWK0CYto3zgn3fivmL43tvgZn6XrjPxKLp0lgTFdplM=";
+   };
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
+   nativeBuildInputs = [
+     nodePackages.browserify

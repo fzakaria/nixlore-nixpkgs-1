@@ -1,15 +1,16 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skimpdf: init at 1.7.2
-Date: Sun, 28 Apr 2024 00:30:48 +0000
-Message-ID: <277052.c2081264655@nixpkgs.nixlore.dev>
-In-Reply-To: <277052@nixpkgs.nixlore.dev>
-References: <277052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-hound: 1.4 -> 1.7.2 unbreak
+Date: Wed, 01 May 2024 10:38:22 +0000
+Message-ID: <276803.c2088272582@nixpkgs.nixlore.dev>
+In-Reply-To: <276803@nixpkgs.nixlore.dev>
+References: <276803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277052#issuecomment-2081264655
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276803#issuecomment-2088272582
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thank you so much for approving and merging 🙏, skimpdf is the only pdf reader after zathura (not well supported on mac) that supports synctex
+Successfully created backport PR for `release-23.11`:
+- #308237

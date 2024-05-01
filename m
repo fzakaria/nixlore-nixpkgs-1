@@ -1,65 +1,44 @@
-From: "mangoiv" <contact@mangoiv.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghciwatch: init at 0.5.10
-Date: Wed, 01 May 2024 13:19:09 +0000
-Message-ID: <308276.patch.146620937748@nixpkgs.nixlore.dev>
-In-Reply-To: <308276@nixpkgs.nixlore.dev>
-References: <308276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: Move away from wiki.gnome.org (part 2)
+Date: Wed, 01 May 2024 13:20:18 +0000
+Message-ID: <308277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276/commits/146620937748f5a7bf75c2678a5e4b50842d56f6
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308277
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghciwatch/package.nix | 40 +++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/gh/ghciwatch/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
-new file mode 100644
-index 000000000000..62b11f975f7a
---- /dev/null
-+++ b/pkgs/by-name/gh/ghciwatch/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, nix-update-script
-+, stdenv
-+, darwin
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "ghciwatch";
-+  version = "0.5.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "MercuryTechnologies";
-+    repo = "ghciwatch";
-+    rev = "v${version}";
-+    hash = "sha256-6afUHLPrSWhgN5LA346tAZ1+gROr+i/ZyCNVnyCd5Tc=";
-+  };
-+
-+  cargoHash = "sha256-og7S3W+DCBlFIvKLZghLT+msBLnS1o7Rea7v2VPsDYA=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreFoundation
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
-+
-+  # integration tests are not run but the macros need this variable to be set
-+  GHC_VERSIONS = "";
-+  checkFlags = "--test \"unit\"";
-+
-+  meta = with lib; {
-+    description = "Ghci-based file watching recompiler for Haskell development";
-+    homepage = "https://github.com/MercuryTechnologies/ghciwatch";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mangoiv _9999years ];
-+    mainProgram = "ghciwatch";
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+}
+https://github.com/NixOS/nixpkgs/pull/308019
+
+This also gives me ideas which packages can be removed when I am motivated :joy:
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308277
+base-commit: 408a43cf9c40a6212b45b3c5eb68bda7ece01ac4

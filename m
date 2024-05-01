@@ -1,24 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Wed, 01 May 2024 06:44:02 +0000
-Message-ID: <307833.rc1585943147@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.patch.442860880f7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sqlmodel: 0.0.16 -> 0.0.18
+Date: Wed, 01 May 2024 06:50:22 +0000
+Message-ID: <307948.merged.1714546222@nixpkgs.nixlore.dev>
+In-Reply-To: <307948@nixpkgs.nixlore.dev>
+References: <307948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1585943147
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -385,7 +385,8 @@ stdenv.mkDerivation (finalAttrs: {
->      license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport unfree;
->      platforms = [
->        "aarch64-linux"
-> -      "x86_64-darwin"
-> +      # the current apple sdk is too old (currently 11_0) and fails to build "metal" on x86_64-darwin
-> +      # "x86_64-darwin"
-
-❓ Would adding `meta.broken = "x86_64-darwin";` provide additional benefit?
+Merged into master as b5ad7a05ae7cd0c7f2edd2540a07021a5eceeb78.

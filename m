@@ -1,77 +1,49 @@
-From: "Ryan Gibb" <ryan@freumh.org>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] notmuch: vim ruby bindings and gems
-Date: Wed, 01 May 2024 19:33:15 +0000
-Message-ID: <308348.patch.590bccee5de1@nixpkgs.nixlore.dev>
-In-Reply-To: <308348@nixpkgs.nixlore.dev>
-References: <308348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] castero: propagate requests[socks]
+Date: Wed, 01 May 2024 19:34:07 +0000
+Message-ID: <308349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348/commits/590bccee5de135fba2a5504df771d899ce7e895a
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308349
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We removed the ruby output so we will be able to reference the ruby files from
-the vim plugin, which is in $out. If we try to reference $ruby from $out we get
-a cyclic dependency.
----
- .../mailreaders/notmuch/default.nix           | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 9722d70f2d69..588cd4326a61 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, lib, stdenv, makeWrapper
-+{ fetchurl, lib, stdenv, makeWrapper, buildEnv
- , pkg-config, gnupg
- , xapian, gmime3, sfsexp, talloc, zlib
- , doxygen, perl, texinfo
-@@ -77,8 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   outputs = [ "out" "man" "info" "bindingconfig" ]
--    ++ lib.optional withEmacs "emacs"
--    ++ lib.optional withRuby "ruby";
-+    ++ lib.optional withEmacs "emacs";
- 
-   # if notmuch is built with s-expression support, the testsuite (T-850.sh) only
-   # passes if notmuch-git can be executed, so we need to patch its shebang.
-@@ -124,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput bin/notmuch-emacs-mua $emacs
-   '' + lib.optionalString withRuby ''
-     make -C bindings/ruby install \
--      vendordir=$ruby/lib/ruby \
-+      vendordir=$out/lib/ruby \
-       SHELL=$SHELL \
-       $makeFlags "''${makeFlagsArray[@]}" \
-       $installFlags "''${installFlagsArray[@]}"
-@@ -138,10 +137,26 @@ stdenv.mkDerivation (finalAttrs: {
-     make -C vim DESTDIR="$out/share/vim-plugins/notmuch" prefix="" install
-     mkdir -p $out/share/nvim
-     ln -s $out/share/vim-plugins/notmuch $out/share/nvim/site
-+  '' + lib.optionalString (withVim && withRuby) ''
-+    PLUG=$out/share/vim-plugins/notmuch/plugin/notmuch.vim
-+    cat >> $PLUG << EOF
-+      let \$GEM_PATH=\$GEM_PATH . ":${finalAttrs.passthru.gemEnv}/${ruby.gemPath}"
-+      let \$RUBYLIB=\$RUBYLIB . ":$out/${ruby.libPath}/${ruby.system}"
-+      if has('nvim')
-+    EOF
-+    for gem in ${finalAttrs.passthru.gemEnv}/${ruby.gemPath}/gems/*/lib; do
-+      echo "ruby \$LOAD_PATH.unshift('$gem')" >> $PLUG
-+    done
-+    echo 'endif' >> $PLUG
-   '';
- 
-   passthru = {
-     pythonSourceRoot = "notmuch-${finalAttrs.version}/bindings/python";
-+    gemEnv = buildEnv {
-+      name = "notmuch-vim-gems";
-+      paths = with ruby.gems; [ mail ];
-+      pathsToLink = [ "/lib" "/nix-support" ];
-+    };
-     tests.version = testers.testVersion { package = notmuch; };
- 
-     updateScript = gitUpdater {
+Propagate `requests[socks]` to meet dependency requirements in `castero`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308349
+base-commit: dcee79f8e4259cba0adcd45f1d5fe5865375e04d

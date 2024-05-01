@@ -1,45 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pygame-gui: switch to pygame-ce
-Date: Wed, 01 May 2024 22:08:11 +0000
-Message-ID: <308381.patch.1eeb94a4e3f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.pygame-gui: 069 -> 0610
+Date: Wed, 01 May 2024 22:08:12 +0000
+Message-ID: <308381.patch.16211e812efb@nixpkgs.nixlore.dev>
 In-Reply-To: <308381@nixpkgs.nixlore.dev>
 References: <308381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308381/commits/1eeb94a4e3f75b4760d540d7e2ef3fcfe24feb93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308381/commits/16211e812efb922e8c80ece46c4c5e0a8bcd5db2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-happened upstream a year ago: https://github.com/MyreMylar/pygame_gui/commit/aa67f1e30a2e3d0e5414277bf54c437cf77195b7
-became required as of https://github.com/MyreMylar/pygame_gui/pull/522
 ---
- pkgs/development/python-modules/pygame-gui/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygame-gui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
-index e2314f9c6e92..0b96a4ec9c9b 100644
+index 0b96a4ec9c9b..fd82fed8995e 100644
 --- a/pkgs/development/python-modules/pygame-gui/default.nix
 +++ b/pkgs/development/python-modules/pygame-gui/default.nix
-@@ -2,7 +2,7 @@
- , pkgs
- , buildPythonPackage
- , fetchFromGitHub
--, pygame
-+, pygame-ce
- , python-i18n
- , pytestCheckHook
- }:
-@@ -20,7 +20,10 @@ buildPythonPackage rec {
-     hash = "sha256-IXU00Us1odbfS7jLPMYuCPv2l/5TUZdYKES7xHs+EWg=";
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygame-gui";
+-  version = "069";
++  version = "0610";
+   format = "setuptools";
+   # nixpkgs-update: no auto update
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "MyreMylar";
+     repo = "pygame_gui";
+     rev = "refs/tags/v_${version}";
+-    hash = "sha256-IXU00Us1odbfS7jLPMYuCPv2l/5TUZdYKES7xHs+EWg=";
++    hash = "sha256-PVNi/I174AyEEjc+N2UGtgOYSGAgVQbqrKkWZnjOxFY=";
    };
  
--  propagatedBuildInputs = [ pygame python-i18n ];
-+  propagatedBuildInputs = [
-+    pygame-ce
-+    python-i18n
-+  ];
- 
-   postPatch = ''
-     substituteInPlace pygame_gui/core/utility.py \
+   propagatedBuildInputs = [
+@@ -58,6 +58,6 @@ buildPythonPackage rec {
+     description = "A GUI system for pygame";
+     homepage = "https://github.com/MyreMylar/pygame_gui";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ emilytrau ];
++    maintainers = with maintainers; [ emilytrau pbsds ];
+   };
+ }

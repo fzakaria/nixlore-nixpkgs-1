@@ -1,65 +1,44 @@
-From: "Owen Shepherd" <owen@owen.cafe>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libilbm: init at 0-unstable-2024-03-02
-Date: Wed, 01 May 2024 13:14:55 +0000
-Message-ID: <308273.patch.87b8cd749447@nixpkgs.nixlore.dev>
-In-Reply-To: <308273@nixpkgs.nixlore.dev>
-References: <308273@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] openfga: 1.5.4 -> 1.5.5
+Date: Wed, 01 May 2024 13:14:56 +0000
+Message-ID: <308272.patch.f2bc0c9f908e@nixpkgs.nixlore.dev>
+In-Reply-To: <308272@nixpkgs.nixlore.dev>
+References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308273/commits/87b8cd74944714ea57a9cf96fd71656fc16e9153
-X-GitHub-Login: 414owen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/f2bc0c9f908e39c0a0b4846d99e9809e1fb586fb
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a parser and renderer for ILBM (IFF Interleaved BitMap format).
-It is used by the gimp 2.99 release candidate.
 ---
- pkgs/by-name/li/libilbm/package.nix | 38 +++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/li/libilbm/package.nix
+ pkgs/by-name/op/openfga/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libilbm/package.nix b/pkgs/by-name/li/libilbm/package.nix
-new file mode 100644
-index 000000000000..4d145a00021c
---- /dev/null
-+++ b/pkgs/by-name/li/libilbm/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  lib,
-+  libiff,
-+  autoreconfHook,
-+  pkg-config,
-+  help2man,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libilbm";
-+  version = "0-unstable-2024-03-02";
-+  src = fetchFromGitHub {
-+    owner = "svanderburg";
-+    repo = "libilbm";
-+    rev = "586f5822275ef5780509a851cb90c7407b2633d9";
-+    sha256 = "sha256-EcsrspL/N40yFE15UFWGienpJHhoq1zd8zZe6x4nK6o=";
-+  };
-+  buildInputs = [ libiff ];
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    help2man
-+  ];
-+  meta = with lib; {
-+    description = "Parser for the ILBM: IFF Interleaved BitMap format";
-+    longDescription = ''
-+      libilbm is a portable parser library built on top of libiff,
-+      for ILBM: IFF Interleaved BitMap format, which is used by programs
-+      such as Deluxe Paint and Graphicraft to read and write images.
-+    '';
-+    homepage = "https://github.com/svanderburg/libilbm";
-+    maintainers = with maintainers; [ _414owen ];
-+    platforms = platforms.all;
-+    license = licenses.mit;
-+  };
-+}
+diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
+index e4421c334df0..bcbf1a8faec9 100644
+--- a/pkgs/by-name/op/openfga/package.nix
++++ b/pkgs/by-name/op/openfga/package.nix
+@@ -7,7 +7,7 @@
+ 
+ let
+   pname = "openfga";
+-  version = "1.5.4";
++  version = "1.5.5";
+ in
+ 
+ buildGoModule {
+@@ -17,10 +17,10 @@ buildGoModule {
+     owner = "openfga";
+     repo = "openfga";
+     rev = "v${version}";
+-    hash = "sha256-0K4z5CPNx+MVJ1PeB8rmO8+6hDGZ3ZALTFBWwR2Xl1k=";
++    hash = "sha256-g6cAN+OhpcBkaVVvHes7ETgKuY7aEhlyvdH7bxiTANA=";
+   };
+ 
+-  vendorHash = "sha256-sihNWuxwptBrVO9sXD2YNP20mgwYU2y4NSb8wqVWmCk=";
++  vendorHash = "sha256-NwEGElYT6dmx5+U166E3XJoP1z3oUjp+jb5WHhVtNrs=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

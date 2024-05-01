@@ -1,49 +1,46 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] matrix-synapse-unwrapped: 1.104.0 -> 1.105.0
-Date: Wed, 01 May 2024 16:09:44 +0000
-Message-ID: <308318.patch.151713fc87be@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] mautrix-whatsapp: 0.10.6 -> 0.10.7
+Date: Wed, 01 May 2024 16:09:45 +0000
+Message-ID: <308318.patch.e210fcedd71b@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/151713fc87bec3d6b70f5737fb492a4745685b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/e210fcedd71b3c65471241a5483103678fdae81e
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.105.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit 98bea03ec70e70a94cc39da14a5a42f8b0b7c0c4)
+https://github.com/mautrix/whatsapp/releases/tag/v0.10.7
+(cherry picked from commit 446602df9e66e4a72f6d5ce5fb71773c7be36f4a)
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 32fa351d7bbc..dcdf028e1740 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.104.0";
-+  version = "1.105.0";
-   format = "pyproject";
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index 76ac8bfd5712..f7108c69a535 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.10.6";
++  version = "0.10.7";
  
    src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
+     owner = "mautrix";
+     repo = "whatsapp";
      rev = "v${version}";
--    hash = "sha256-/P7EBtXSYygUrqKQ4niI8J5zkBPZDgHCW/j2rFxRlsY=";
-+    hash = "sha256-MydtP7jtTx9phmnoAajWvDI0sSqw+TScj+9n485L5qc=";
+-    hash = "sha256-foYmHJk25SOCv+o6eiJTeD2VP8vi6PpeeDm845Lq43Y=";
++    hash = "sha256-GpeMzcWckh8q/Sh9YYV+qAdEvQ1XolhBw6+vgpACU20=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-0lCbIlEM4wIG7W5BXWIZWkS6c/BkEG13xtcnPm3LjgY=";
-+    hash = "sha256-yj3biat5znDqsen0mc8MNkXKhUftpb26VT7utWdpxvc=";
-   };
+   buildInputs = [ olm ];
  
-   postPatch = ''
+-  vendorHash = "sha256-2xHgGBVFzEnOFiZrg1ClgjUrzKVD3CLxPsvRO2iQBC4=";
++  vendorHash = "sha256-XhqrgRCW9HTPaTO9gMqDzEW22h53oprOYPAvMSGbcS4=";
+ 
+   doCheck = false;
+ 

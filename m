@@ -1,24 +1,83 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sky1e" <sky1e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Wed, 01 May 2024 17:55:55 +0000
-Message-ID: <307833.rc1586572530@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.rc1585943147@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.rc1585943147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
+Date: Wed, 01 May 2024 18:16:46 +0000
+Message-ID: <308055.rc1586598623@nixpkgs.nixlore.dev>
+In-Reply-To: <308055.rc1586298973@nixpkgs.nixlore.dev>
+References: <308055@nixpkgs.nixlore.dev> <308055.rc1586298973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1586572530
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#discussion_r1586598623
+X-GitHub-Login: sky1e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -385,7 +385,8 @@ stdenv.mkDerivation (finalAttrs: {
->      license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport unfree;
->      platforms = [
->        "aarch64-linux"
-> -      "x86_64-darwin"
-> +      # the current apple sdk is too old (currently 11_0) and fails to build "metal" on x86_64-darwin
-> +      # "x86_64-darwin"
+> diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
+> @@ -22,4 +22,11 @@ rustPlatform.buildRustPackage rec {
+>      maintainers = with maintainers; [ bddvlpr ];
+>      mainProgram = "vrc-get";
+>    };
+> +
+> +  postInstall = ''
 
-It still should be in platforms, because upstream supports it there. We could have it marked as broken `meta.broken = stdenv.hostPlatform.system == "x86_64-darwin"`.
+Good point on cross-compilation compatibility, although perhaps it could emulate to still be able to generate completions most of the time.
+```diff
+@@ -1,4 +1,4 @@
+-{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration }:
++{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration, buildPackages }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vrc-get";
+@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "vrc-get";
+   };
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+     installShellCompletion --cmd vrc-get \
+-      --bash <($out/bin/vrc-get completion bash) \
+-      --fish <($out/bin/vrc-get completion fish) \
+-      --zsh <($out/bin/vrc-get completion zsh)
++      --bash <(${stdenv.hostPlatform.emulator buildPackages} $out/bin/vrc-get completion bash) \
++      --fish <(${stdenv.hostPlatform.emulator buildPackages} $out/bin/vrc-get completion fish) \
++      --zsh <(${stdenv.hostPlatform.emulator buildPackages} $out/bin/vrc-get completion zsh)
+   '';
+ }
+```
+The other idea I'm thinking is that when cross-compiling it could depend on the native version of itself for completions. That should always work.
+```diff
+@@ -1,4 +1,4 @@
+-{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration }:
++{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration, buildPackages }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vrc-get";
+@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-+xbHw1DpFmapjsFoUvxUqTok8TKMebMw3gYjO/rx/iU=";
+   };
+ 
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
++  nativeBuildInputs = [ installShellFiles pkg-config ] ++ lib.optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) buildPackages.vrc-get;
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 
+@@ -23,10 +23,12 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "vrc-get";
+   };
+ 
+-  postInstall = ''
+-    installShellCompletion --cmd vrc-get \
+-      --bash <($out/bin/vrc-get completion bash) \
+-      --fish <($out/bin/vrc-get completion fish) \
+-      --zsh <($out/bin/vrc-get completion zsh)
+-  '';
++  postInstall =
++    let bin = if (stdenv.buildPlatform.canExecute stdenv.hostPlatform) then "$out/bin/vrc-get" else "${buildPackages.vrc-get}/bin/vrc-get";
++    in ''
++      installShellCompletion --cmd vrc-get \
++        --bash <(${bin} completion bash) \
++        --fish <(${bin} completion fish) \
++        --zsh <(${bin} completion zsh)
++    '';
+ }
+```

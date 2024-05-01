@@ -1,19 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "systemofapwne" <systemofapwne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.2.2 -> 8.2.3
-Date: Wed, 01 May 2024 14:58:32 +0000
-Message-ID: <307250.c2088589895@nixpkgs.nixlore.dev>
-In-Reply-To: <307250@nixpkgs.nixlore.dev>
-References: <307250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] uhd: fix python api feature
+Date: Wed, 01 May 2024 15:25:01 +0000
+Message-ID: <307435.c2088629550@nixpkgs.nixlore.dev>
+In-Reply-To: <307435@nixpkgs.nixlore.dev>
+References: <307435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307250#issuecomment-2088589895
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307435#issuecomment-2088629550
+X-GitHub-Login: systemofapwne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update makes QEMU segfault when hibernating a VM, at least in a NixOS test :( 
+I was able to build the package with the flake I provided earlier. Importing the UHD python module now works properly. However I did not test for functionality yet, since I lack the hardware at home. I will plan to test this tomorrow, when I am back in the lab.
 
-I filed an issue upstream: https://gitlab.com/qemu-project/qemu/-/issues/2321
-
-But we might want to back out for now?
+Thank you for the great job!

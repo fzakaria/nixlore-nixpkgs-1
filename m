@@ -1,24 +1,43 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add nextcloud-update-db.service, nextcloud-cron isn't oneshot
-Date: Wed, 01 May 2024 14:17:28 +0000
-Message-ID: <308291.rc1586346549@nixpkgs.nixlore.dev>
-In-Reply-To: <308291.patch.5ef467d6f5f4@nixpkgs.nixlore.dev>
-References: <308291@nixpkgs.nixlore.dev> <308291.patch.5ef467d6f5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpvScripts: add missing `updateScript`s
+Date: Wed, 01 May 2024 14:19:47 +0000
+Message-ID: <308294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308291#discussion_r1586346549
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308294
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -997,7 +998,6 @@ in {
->            after = [ "nextcloud-setup.service" ];
->            environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
->            serviceConfig = {
-> -            Type = "oneshot";
+## Description of changes
 
-Shouldn't the type be set to `exec` instead of `simple` ?
+`mpvScripts.mpv-{cheatsheet, slicing}`: add `updateScript`
 
->The exec type is similar to simple, but the service manager will consider the unit started immediately after the main service binary has been executed. The service manager will delay starting of follow-up units until that point. (Or in other words: simple proceeds with further jobs right after fork() returns, while exec will not proceed before both fork() and execve() in the service process succeeded.) Note that this means systemctl start command lines for exec services will report failure when the service's binary cannot be invoked successfully (for example because the selected User= doesn't exist, or the service binary is missing).
+## Rationale
+
+The update bot won't automatically deal with drvs that do not have an `updateScript` and aren't in Repology.
+Mpv scripts typically aren't tracked by repology.
+
+## Things done
+
+- [x] Tested `updateScript` with `maintainers/scripts/update.nix`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308294
+base-commit: ccc55641352aa0a58ee42cb32de3a55ea02deff8

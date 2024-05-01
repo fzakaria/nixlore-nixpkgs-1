@@ -1,54 +1,15 @@
-From: "nyadiia" <nyadiia@pm.me>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] solitaire-tui: init at 0-unstable-2023-04-20
-Date: Wed, 01 May 2024 16:10:00 +0000
-Message-ID: <308318.patch.c75c47b8c4e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Merge pull request #305156 from emilylange/release-23.11-forgejo
+Date: Wed, 01 May 2024 16:10:01 +0000
+Message-ID: <308318.patch.e8aa3cfa6432@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/c75c47b8c4e44f97059e1abbd8761a859a63beb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/e8aa3cfa64324c2e9c13086a556ab428829b7b1b
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a54f2b13d12debb61a380873b958247085690a2)
----
- pkgs/by-name/so/solitaire-tui/package.nix | 28 +++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/so/solitaire-tui/package.nix
-
-diff --git a/pkgs/by-name/so/solitaire-tui/package.nix b/pkgs/by-name/so/solitaire-tui/package.nix
-new file mode 100644
-index 000000000000..feba37c1d929
---- /dev/null
-+++ b/pkgs/by-name/so/solitaire-tui/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+}:
-+
-+buildGoModule {
-+  pname = "solitaire-tui";
-+  version = "0-unstable-2023-04-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "brianstrauch";
-+    repo = "solitaire-tui";
-+    rev = "45fffc4b13dbf1056f25a01c612dd835ddab5501";
-+    hash = "sha256-xbqKtqFVvL+1x/SDoMEJ1LgnTy31LmZ/Je8K/bhP2bI=";
-+  };
-+
-+  vendorHash = "sha256-jFbxT0ekimBNjIHGgMmCUrwZTS3Sdop/MFQMVdBF/38=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/brianstrauch/solitaire-tui";
-+    description = "Klondike solitaire for the terminal";
-+    mainProgram = "solitaire-tui";
-+    maintainers = with maintainers; [ nyadiia ];
-+    license = licenses.asl20;
-+  };
-+}
+[nixlore: commit e8aa3cfa64324c2e9c13086a556ab428829b7b1b is a merge and has no patch of its own.]

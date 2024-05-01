@@ -1,15 +1,250 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ad-miner: 1.1.0 -> 1.2.0
-Date: Wed, 01 May 2024 10:40:22 +0000
-Message-ID: <295586.c2088274231@nixpkgs.nixlore.dev>
-In-Reply-To: <295586@nixpkgs.nixlore.dev>
-References: <295586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxGTK32: repro build and disable rpath
+Date: Wed, 01 May 2024 14:29:03 +0000
+Message-ID: <295734.c2088547211@nixpkgs.nixlore.dev>
+In-Reply-To: <295734@nixpkgs.nixlore.dev>
+References: <295734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295586#issuecomment-2088274231
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295734#issuecomment-2088547211
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff is it possible to backport it to stable 23.11? ad-miner does not exist at all in stable.
+Result of `nixpkgs-review pr 295734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages marked as broken and skipped:
+
+- python311Packages.pcbnew-transition
+- python312Packages.pcbnew-transition
+- slade
+- sladeUnstable
+- springLobby
+
+  10 packages failed to build:
+
+- kicad-unstable
+- kicad-unstable-small
+- klipper-firmware
+- klipper-flash
+- python312Packages.humblewx
+- python312Packages.humblewx.dist
+- python312Packages.kicad
+- python312Packages.soapysdr-with-plugins
+- python312Packages.wxpython
+- ut1999
+
+  207 packages built:
+
+- abracadabra
+- aegisub
+- akkoma
+- amule
+- amule-daemon
+- amule-gui
+- amule-web
+- asc
+- asn1editor
+- asn1editor.dist
+- audacity
+- bochs
+- boinc
+- bossa
+- bossa-arduino
+- cemu
+- chirp
+- chirp.dist
+- cl
+- codeblocks
+- codeblocksFull
+- comical
+- couchdb3
+- cqrlog
+- cubicsdr
+- diff-pdf
+- digikam
+- displaycal
+- displaycal.dist
+- dump1090
+- dvdstyler
+- easyabc
+- ejabberd
+- electricsheep
+- elixir (elixir_1_16)
+- elixir-ls
+- elixir_1_10
+- elixir_1_11
+- elixir_1_12
+- elixir_1_13
+- elixir_1_14
+- elixir_1_15
+- elvis-erlang
+- erlang (erlang_25)
+- erlang-ls
+- erlang_24
+- erlang_26
+- erlang_javac
+- erlang_odbc
+- erlang_odbc_javac
+- erlfmt
+- espanso
+- espanso-wayland
+- espeakedit
+- far2l
+- filezilla
+- fityk
+- flamerobin
+- freedv
+- freefilesync
+- freqtweak
+- fsg
+- gnudatalanguage
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.limesdr
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.osmosdr.dev
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- golly
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- grandorgue
+- grass
+- hugin
+- indi-full
+- inkscape-extensions.silhouette
+- inkscape-extensions.silhouette.dist
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- kstars
+- lenmus
+- lfe (lfe_2_1)
+- limesuite
+- livebook
+- loxodo
+- loxodo.dist
+- mavproxy
+- mavproxy.dist
+- mediainfo-gui
+- meerk40t
+- meerk40t.dist
+- megaglest
+- mercury
+- metamorphose2
+- mix2nix
+- mmex
+- mobilizon
+- mymcplus
+- mymcplus.dist
+- notmuch-bower
+- odamex
+- opencpn
+- openwebrx
+- openwebrx.dist
+- pcem
+- perl536Packages.AlienWxWidgets
+- perl536Packages.AlienWxWidgets.devdoc
+- perl536Packages.AppMusicChordPro
+- perl536Packages.AppMusicChordPro.devdoc
+- perl536Packages.Wx
+- perl536Packages.Wx.devdoc
+- perl536Packages.WxGLCanvas
+- perl536Packages.WxGLCanvas.devdoc
+- perl538Packages.AlienWxWidgets
+- perl538Packages.AlienWxWidgets.devdoc
+- perl538Packages.AppMusicChordPro
+- perl538Packages.AppMusicChordPro.devdoc
+- perl538Packages.Wx
+- perl538Packages.Wx.devdoc
+- perl538Packages.WxGLCanvas
+- perl538Packages.WxGLCanvas.devdoc
+- phd2
+- plausible
+- playonlinux
+- pleroma
+- poedit
+- pothos
+- printrun
+- printrun.dist
+- prusa-slicer
+- prusa-slicer.debug
+- pterm
+- pwsafe
+- python311Packages.humblewx
+- python311Packages.humblewx.dist
+- python311Packages.kicad
+- python311Packages.soapysdr-with-plugins
+- python311Packages.wxpython
+- qgis
+- qgis-ltr
+- qradiolink
+- quisk
+- quisk.dist
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- radiotray-ng
+- rapidsvn
+- rebar
+- rebar3
+- rehex
+- rtl_433
+- saga
+- scorched3d
+- sdrangel
+- sdrpp
+- sigdigger
+- slic3r
+- soapysdr-with-plugins
+- sonic-pi
+- sooperlooper
+- sound-of-sorting
+- spatialite_gui
+- spek
+- srsran
+- survex
+- suscan
+- tenacity
+- therion
+- timeline
+- tqsl (trustedqsl)
+- treesheets
+- tsung
+- tunnelx
+- urbackup-client
+- urh
+- urh.dist
+- vbam
+- veracrypt
+- welle-io
+- wings
+- woeusb-ng
+- woeusb-ng.dist
+- wxGTK32
+- wxSVG
+- wxformbuilder
+- wxhexeditor
+- wxmacmolplt
+- wxmaxima
+- wxsqlite3
+- wxsqliteplus
+- xchm
+- xmlcopyeditor
+- xylib
+- yaws
+- zeroadPackages.zeroad-unwrapped
+- zod
+
+i retried kicad-unstable-small and it was a false negative, the rest fail on hydra
+
+LGTM

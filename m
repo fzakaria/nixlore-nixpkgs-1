@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mate.engrampa: 1.26.1 -> 1.26.2
-Date: Wed, 01 May 2024 11:08:08 +0000
-Message-ID: <308239.c2088298389@nixpkgs.nixlore.dev>
-In-Reply-To: <308239@nixpkgs.nixlore.dev>
-References: <308239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.forgit: 24.04.0 -> 24.05.0
+Date: Wed, 01 May 2024 11:09:28 +0000
+Message-ID: <308142.merged.1714561768@nixpkgs.nixlore.dev>
+In-Reply-To: <308142@nixpkgs.nixlore.dev>
+References: <308142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308239#issuecomment-2088298389
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308142
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-52138
+Merged into master as 7603765655b9869ade19c58d68f0a65b09bc09ba.

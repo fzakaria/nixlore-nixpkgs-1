@@ -1,90 +1,94 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] darwin.stdenv: propagate atf and kyua
-Date: Wed, 01 May 2024 04:53:40 +0000
-Message-ID: <308159.patch.89c9b73ce7e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] libiconv: use libiconv-darwin
+Date: Wed, 01 May 2024 04:53:41 +0000
+Message-ID: <308159.patch.c88b49062a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/89c9b73ce7e1e542e21c78a0918d22b80c961fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/c88b49062a8beda372c0a3ab35667881f828bdb9
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid building these packages more than once. Even though they require
-linking to dylibs, they’re only used for running tests.
 ---
- pkgs/stdenv/darwin/default.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/stdenv/darwin/default.nix  | 12 ++++++------
+ pkgs/top-level/all-packages.nix |  6 +++---
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 5a2e32f3c742..9259fc89f775 100644
+index 9259fc89f775..45cc6742c720 100644
 --- a/pkgs/stdenv/darwin/default.nix
 +++ b/pkgs/stdenv/darwin/default.nix
-@@ -617,8 +617,8 @@ in
-     assert lib.all isFromBootstrapFiles (with prevStage; [ coreutils gnugrep ]);
+@@ -873,7 +873,7 @@ in
+       llvmPackages = super.llvmPackages // (
+         let
+           tools = super.llvmPackages.tools.extend (_: _: {
+-            inherit (prevStage.llvmPackages) clang-unwrapped clangNoCompilerRtWithLibc libclang libllvm llvm;
++            inherit (prevStage.llvmPackages) clang-unwrapped clangNoCompilerRtWithLibc libclang lld libllvm llvm;
+             clang = prevStage.stdenv.cc;
+           });
  
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      autoconf automake bash binutils-unwrapped bison brotli cmake cpio cyrus_sasl db
--      ed expat flex gettext gmp groff icu libedit libffi libiconv libidn2 libkrb5 libssh2
-+      atf autoconf automake bash binutils-unwrapped bison brotli cmake cpio cyrus_sasl db
-+      ed expat flex gettext gmp groff icu kyua libedit libffi libiconv libidn2 libkrb5 libssh2
-       libtool libunistring libxml2 m4 ncurses nghttp2 ninja openldap openssh openssl
-       patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf sqlite
-       subversion sysctl.provider texinfo unzip which xz zlib zstd
-@@ -644,8 +644,8 @@ in
+@@ -972,7 +972,7 @@ in
+         sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zstd
  
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        autoconf automake bash binutils binutils-unwrapped bison brotli cmake cmakeMinimal
--        cpio cyrus_sasl db ed expat flex gettext gmp groff icu libedit libffi libiconv
-+        atf autoconf automake bash binutils binutils-unwrapped bison brotli cmake cmakeMinimal
-+        cpio cyrus_sasl db ed expat flex gettext gmp groff icu kyua libedit libffi libiconv
-         libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4 ncurses nghttp2 ninja
-         openldap openssh openssl patchutils pbzx perl pkg-config python3 python3Minimal
-         scons sed serf sharutils sqlite subversion sysctl texinfo unzip which xz zlib zstd;
-@@ -706,8 +706,8 @@ in
-   (prevStage:
-     # previous stage-xclang stdenv:
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      autoconf automake bash binutils-unwrapped bison cmake cmakeMinimal coreutils cpio
--      cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu libedit libtool m4 ninja
-+      atf autoconf automake bash binutils-unwrapped bison cmake cmakeMinimal coreutils cpio
-+      cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libtool m4 ninja
-       openbsm openldap openpam openssh patchutils pbzx perl pkg-config.pkg-config python3
-       python3Minimal scons serf sqlite subversion sysctl.provider texinfo unzip which xz
-     ]);
-@@ -740,8 +740,8 @@ in
+         # CF dependencies - don’t rebuild them.
+-        icu libiconv libxml2 zlib;
++        icu libiconv libiconv-darwin libxml2 zlib;
  
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
--        cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu libedit libffi
-+        atf autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
-+        cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libffi
-         libiconv libidn2 libkrb5 libssh2 libtool libunistring libxml2 m4 ncurses nghttp2
-         ninja openbsm openldap openpam openssh openssl patchutils pbzx perl pkg-config
-         python3 python3Minimal scons serf sqlite subversion sysctl texinfo unzip which xz
-@@ -807,8 +807,8 @@ in
-   (prevStage:
-     # previous stage2-Libsystem stdenv:
-     assert lib.all isBuiltByBootstrapFilesCompiler (with prevStage; [
--      autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
--      cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu libedit libidn2
-+      atf autoconf automake binutils-unwrapped bison brotli cmake cmakeMinimal coreutils
-+      cpio cyrus_sasl db ed expat flex gettext gmp gnugrep groff icu kyua libedit libidn2
-       libkrb5 libssh2 libtool libunistring m4 nghttp2 ninja openbsm openldap openpam openssh
-       openssl patchutils pbzx perl pkg-config.pkg-config python3 python3Minimal scons serf
-       sqlite subversion sysctl.provider texinfo unzip which xz zstd
-@@ -844,8 +844,8 @@ in
+       # Disable tests because they use dejagnu, which fails to run.
+       libffi = super.libffi.override { doCheck = false; };
+@@ -1057,7 +1057,7 @@ in
+         icu
  
-     overrides = self: super: {
-       inherit (prevStage) ccWrapperStdenv
--        autoconf automake bash bison brotli cmake cmakeMinimal coreutils cpio
--        cyrus_sasl db ed expat flex gettext gmp gnugrep groff libedit libidn2 libkrb5
-+        atf autoconf automake bash bison brotli cmake cmakeMinimal coreutils cpio
-+        cyrus_sasl db ed expat flex gettext gmp gnugrep groff kyua libedit libidn2 libkrb5
-         libssh2 libtool libunistring m4 ncurses nghttp2 ninja openbsm openldap openpam
-         openssh openssl patchutils pbzx perl pkg-config python3 python3Minimal scons serf
-         sqlite subversion sysctl texinfo unzip which xz zstd;
+         # LLVM dependencies - don’t rebuild them.
+-        libffi libiconv libxml2 ncurses zlib;
++        libffi libiconv libiconv-darwin libxml2 ncurses zlib;
+ 
+       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
+         inherit (prevStage.darwin) dyld CF Libsystem darwin-stubs
+@@ -1328,9 +1328,9 @@ in
+       overrides = self: super: {
+         inherit (prevStage)
+           bash binutils brotli bzip2 coreutils cpio diffutils ed file findutils gawk
+-          gettext gmp gnugrep gnumake gnused gnutar gzip icu libffi libiconv libidn2 libssh2
+-          libunistring libxml2 libyaml ncurses nghttp2 openbsm openpam openssl patch pbzx
+-          pcre python3Minimal xar xz zlib zstd;
++          gettext gmp gnugrep gnumake gnused gnutar gzip icu libffi libiconv libiconv-darwin
++          libidn2 libssh2 libunistring libxml2 libyaml ncurses nghttp2 openbsm openpam
++          openssl patch pbzx pcre python3Minimal xar xz zlib zstd;
+ 
+         darwin = super.darwin.overrideScope (_: superDarwin: {
+           inherit (prevStage.darwin)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 615672345693..2c83089ddf1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22607,7 +22607,7 @@ with pkgs;
+ 
+   # GNU libc provides libiconv so systems with glibc don't need to
+   # build libiconv separately. Additionally, Apple forked/repackaged
+-  # libiconv so we use that instead of the vanilla version on that OS,
++  # libiconv, so build and use the upstream one with a compatible ABI,
+   # and BSDs include libiconv in libc.
+   #
+   # We also provide `libiconvReal`, which will always be a standalone libiconv,
+@@ -22618,7 +22618,7 @@ with pkgs;
+         then libcCross
+         else stdenv.cc.libc)
+     else if stdenv.hostPlatform.isDarwin
+-      then darwin.libiconv
++      then libiconv-darwin
+     else libiconvReal;
+ 
+   libcIconv = libc: let
+@@ -22635,7 +22635,7 @@ with pkgs;
+     if lib.elem stdenv.hostPlatform.libc [ "glibc" "musl" ] then
+       lib.getBin stdenv.cc.libc
+     else if stdenv.hostPlatform.isDarwin then
+-      lib.getBin darwin.libiconv
++      lib.getBin libiconv
+     else
+       lib.getBin libiconvReal;
+ 

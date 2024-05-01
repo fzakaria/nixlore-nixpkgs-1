@@ -1,54 +1,61 @@
-From: "quag" <quag@users.noreply.github.com>
+From: "Quag" <quaggy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gema: init at 2.0
-Date: Wed, 01 May 2024 03:08:36 +0000
-Message-ID: <308152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gema: init at 2.0
+Date: Wed, 01 May 2024 03:08:37 +0000
+Message-ID: <308152.patch.8c89358d530a@nixpkgs.nixlore.dev>
+In-Reply-To: <308152@nixpkgs.nixlore.dev>
+References: <308152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152/commits/8c89358d530a778fa092bf2c522e3054cb6367b3
 X-GitHub-Login: quag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-gema is a general purpose text processing utility based on the concept of pattern matching. It reads an input file and copies it to an output file transforming the data as specified by the patterns defined by the user.
-
-First made in 1995, v2.0 was released on 2024-03-31.
-
-https://gema.sourceforge.net/new/index.shtml
-https://sourceforge.net/projects/gema/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/gema/package.nix | 36 ++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gema/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308152
-base-commit: c54c9679cee2b8776efae89ed378ba1f0b59752f
+diff --git a/pkgs/by-name/ge/gema/package.nix b/pkgs/by-name/ge/gema/package.nix
+new file mode 100644
+index 000000000000..564941444dd7
+--- /dev/null
++++ b/pkgs/by-name/ge/gema/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, stdenv
++, fetchurl
++, installShellFiles
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gema";
++  version = "2.0";
++
++  src = fetchurl {
++    url = "https://sourceforge.net/projects/gema/files/gema/gema-${finalAttrs.version}/gema-${finalAttrs.version}-source.tar.gz";
++    hash = "sha256-c7qxgZYk/QaqocjRXVlgJxUWCgf3T1JBY7v9Fg9YfIU=";
++  };
++
++  makeFlags = [ "--directory=src" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 src/gema -t $out/bin
++    installManPage doc/gema.1
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "General purpose text processing utility based on the concept of pattern matching.";
++    longDescription = "Reads an input file and copies it to an output file transforming the data as specified by the patterns defined by the user.";
++    homepage = "https://gema.sourceforge.net/";
++    license = lib.licenses.mit;
++    mainProgram = "gema";
++    maintainers = with lib.maintainers; [ quag ];
++    platforms = lib.platforms.unix;
++  };
++})

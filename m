@@ -1,19 +1,15 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Collabora
-Date: Wed, 01 May 2024 19:56:54 +0000
-Message-ID: <308151.c2089021889@nixpkgs.nixlore.dev>
-In-Reply-To: <308151@nixpkgs.nixlore.dev>
-References: <308151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxterm: 3.14.3 -> 3.15.2
+Date: Wed, 01 May 2024 20:01:08 +0000
+Message-ID: <308256.c2089033564@nixpkgs.nixlore.dev>
+In-Reply-To: <308256@nixpkgs.nixlore.dev>
+References: <308256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151#issuecomment-2089021889
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308256#issuecomment-2089033564
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping @drupol, I certainly am!
-
-I've worked on getting Collabora packaged outside buildFHSEnv, but not quite got to the state where it worked enough for me to upstream it.
-
-@EricTheMagician please let me know if I can help in any way, I am employed by Collabora as a developer so have some experience in compiling it, knowledge of the architecture, etc.
+In light of the problems solved at https://github.com/NixOS/nixpkgs/pull/296778, please someone with enough power put this on draft.

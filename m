@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neo4j: 5.18.1 -> 5.19.0
-Date: Wed, 01 May 2024 23:14:22 +0000
-Message-ID: <308389.patch.2a19a6d842d7@nixpkgs.nixlore.dev>
-In-Reply-To: <308389@nixpkgs.nixlore.dev>
-References: <308389@nixpkgs.nixlore.dev>
+Subject: Re: Replace opencflite with CoreFoundation from Swift
+Date: Wed, 01 May 2024 23:14:23 +0000
+Message-ID: <308342.c2089274369@nixpkgs.nixlore.dev>
+In-Reply-To: <308342@nixpkgs.nixlore.dev>
+References: <308342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308389/commits/2a19a6d842d7be2007b98dcd2e2bbc7e0cdc88d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308342#issuecomment-2089274369
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/neo4j/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-index b43a4d17ff3a..24fd222b0a91 100644
---- a/pkgs/servers/nosql/neo4j/default.nix
-+++ b/pkgs/servers/nosql/neo4j/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "neo4j";
--  version = "5.18.1";
-+  version = "5.19.0";
- 
-   src = fetchurl {
-     url = "https://neo4j.com/artifact.php?name=neo4j-community-${version}-unix.tar.gz";
--    hash = "sha256-jNi8SK1Z8k6ZSc9aa+L+PhAKyes0Tv6mFuoKspZBEIk=";
-+    hash = "sha256-MPTrMVbr3XkFzid1FGyAK5sRBMCMMxsdbKEmqv9aANk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Oh, my bad, I missed that. Looks like there is even a release of [1153.18](https://opensource.apple.com/source/CF/CF-1153.18/) on the Apple open source page, which would be newer -- but still, that's a release from 2015 if the license header is to be believed, and I read a comment somewhere saying that up to date releases of CoreFoundation are now in that Swift repo.

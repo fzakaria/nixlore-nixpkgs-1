@@ -1,58 +1,81 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ibis-framework: 8.0.0 -> 9.0.0
-Date: Wed, 01 May 2024 18:07:03 +0000
-Message-ID: <308332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ibis-framework: 8.0.0 -> 9.0.0
+Date: Wed, 01 May 2024 18:07:04 +0000
+Message-ID: <308332.patch.f20852945a27@nixpkgs.nixlore.dev>
+In-Reply-To: <308332@nixpkgs.nixlore.dev>
+References: <308332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308332/commits/f20852945a27b809249b435b91f072343a9decae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ibis-project/ibis/releases/tag/9.0.0
-
-fixes ibis-framework as it is currently broken on master: https://hydra.nixos.org/build/258075502
-
-Result of `nixpkgs-review pr 308332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ibis-framework/default.nix   | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308332
-base-commit: 4a2f53b67a7f5e4dfd435a23b2483a4802c10f00
+diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+index c6d68d83dbff..4021eeceb565 100644
+--- a/pkgs/development/python-modules/ibis-framework/default.nix
++++ b/pkgs/development/python-modules/ibis-framework/default.nix
+@@ -42,6 +42,7 @@
+ , pytest-mock
+ , pytest-randomly
+ , pytest-snapshot
++, pytest-timeout
+ , pytest-xdist
+ , python-dateutil
+ , pytz
+@@ -65,15 +66,15 @@ let
+     name = "ibis-testing-data";
+     owner = "ibis-project";
+     repo = "testing-data";
+-    # https://github.com/ibis-project/ibis/blob/8.0.0/nix/overlay.nix#L20-L26
+-    rev = "2c6a4bb5d5d525058d8d5b2312a9fee5dafc5476";
+-    hash = "sha256-Lq503bqh9ESZJSk6yVq/uZwkAubzmSmoTBZSsqMm0DY=";
++    # https://github.com/ibis-project/ibis/blob/9.0.0/nix/overlay.nix#L20-L26
++    rev = "1922bd4617546b877e66e78bb2b87abeb510cf8e";
++    hash = "sha256-l5d7r/6Voy6N2pXq3IivLX3N0tNfKKwsbZXRexzc8Z8=";
+   };
+ in
+ 
+ buildPythonPackage rec {
+   pname = "ibis-framework";
+-  version = "8.0.0";
++  version = "9.0.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -83,7 +84,7 @@ buildPythonPackage rec {
+     repo = "ibis";
+     owner = "ibis-project";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-KcNZslqmSbu8uPYKpkyvd7d8Fsf0nQt80y0auXsI8fs=";
++    hash = "sha256-ebTYCBL1zm2Rmwg998x2kYvKhyQDk8Di1pcx5lR37xo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -120,6 +121,7 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-randomly
+     pytest-snapshot
++    pytest-timeout
+     pytest-xdist
+   ] ++ lib.concatMap (name: passthru.optional-dependencies.${name}) testBackends;
+ 
+@@ -133,8 +135,11 @@ buildPythonPackage rec {
+     # breakage from sqlalchemy2 truediv changes
+     "test_tpc_h17"
+     # tries to download duckdb extensions
+-    "test_register_sqlite"
++    "test_attach_sqlite"
++    "test_connect_extensions"
++    "test_load_extension"
+     "test_read_sqlite"
++    "test_register_sqlite"
+     # duckdb does not respect sample_size=2 (reads 3 lines of csv).
+     "test_csv_reregister_schema"
+     # duckdb fails with:

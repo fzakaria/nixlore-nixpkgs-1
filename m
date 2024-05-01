@@ -1,56 +1,32 @@
-From: "John Lago" <750845+Lagoja@users.noreply.github.com>
+From: "TZProgrammer" <TZProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeclarity: fix Darwin build
-Date: Wed, 01 May 2024 03:33:51 +0000
-Message-ID: <308153.patch.043b2eb6ef63@nixpkgs.nixlore.dev>
-In-Reply-To: <308153@nixpkgs.nixlore.dev>
-References: <308153@nixpkgs.nixlore.dev>
+Subject: Package request: Ultralytics (Python Library)
+Date: Wed, 01 May 2024 03:45:02 +0000
+Message-ID: <308154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308153/commits/043b2eb6ef633e2b6a283b97d13d99803c2c03a9
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308154
+X-GitHub-Login: TZProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubeclarity/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/security/kubeclarity/default.nix b/pkgs/tools/security/kubeclarity/default.nix
-index 38de010dd931..5a9692af7924 100644
---- a/pkgs/tools/security/kubeclarity/default.nix
-+++ b/pkgs/tools/security/kubeclarity/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , lvm2
- , pkg-config
-+, stdenv
- }:
- 
- buildGoModule rec {
-@@ -17,19 +18,23 @@ buildGoModule rec {
-     hash = "sha256-buEahr6lr+C/99ANAgYdexPX76ECW6yGMes8u2GZKh4=";
-   };
- 
--  vendorHash = "sha256-eAqF0ohZGryRh4u+j/30BObYP23yyrTecPrt+xmn9Sg=";
-+  vendorHash = "sha256-JY64fqzNBpo9Jwo8sWsWTVVAO5zzwxwXy0A2bgqJHuU=";
-+
-+  proxyVendor = true;
- 
-   nativeBuildInputs = [
-     pkg-config
-   ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals stdenv.isLinux [
-     btrfs-progs
-     lvm2
-   ];
- 
-   sourceRoot = "${src.name}/cli";
- 
-+  CGO_ENABLED = "0";
-+
-   ldflags = [
-     "-s"
-     "-w"
+Ultralytics is a package for Python used for deep learning object detection and segmentation.
+
+**Metadata**
+
+* homepage URL: https://www.ultralytics.com/
+* source URL: https://github.com/ultralytics/ultralytics
+* license: AGPL-3.0 License, Enterprise License
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308154

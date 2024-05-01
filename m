@@ -1,50 +1,57 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] xorg.xorgserver: 21.1.12 -> 21.1.13
-Date: Wed, 01 May 2024 16:10:43 +0000
-Message-ID: <308318.patch.fea965f49d10@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] brscan5: 1.3.0-0 -> 1.3.1-0
+Date: Wed, 01 May 2024 16:10:44 +0000
+Message-ID: <308318.patch.7d440c78e2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/fea965f49d103517b3b48f32bc9998f1e41cd4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/7d440c78e2bb8c3ef0dd3f06a6be42ba4dfe6805
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2024-April/003504.html
-(cherry picked from commit f875d413f190509ea8233f464216eb9e2b08879c)
+(cherry picked from commit a9cc39ca759de1030909ffe24b99fa3638cbda40)
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../graphics/sane/backends/brscan5/default.nix      | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 4bd79eb6ef71..fd2ed2d1ee58 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -4159,11 +4159,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xorgserver = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, openssl, libX11, libXau, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xorg-server";
--    version = "21.1.12";
-+    version = "21.1.13";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/xserver/xorg-server-21.1.12.tar.xz";
--      sha256 = "03x954bygi6sdynk5yy3yvsfhg6i9gjhisn3x9jxvk5mw4mnw08y";
-+      url = "mirror://xorg/individual/xserver/xorg-server-21.1.13.tar.xz";
-+      sha256 = "033lvjihidc68v08izrr63va8jhkfmzcjg0d6rm26wizjkah4nml";
+diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
+index 7bce5301f938..c15599ec66bb 100644
+--- a/pkgs/applications/graphics/sane/backends/brscan5/default.nix
++++ b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
+@@ -10,15 +10,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "brscan5";
+-  version = "1.3.0-0";
++  version = "1.3.1-0";
+   src = {
+     "i686-linux" = fetchurl {
+       url = "https://download.brother.com/welcome/dlf104034/${pname}-${version}.i386.deb";
+-      sha256 = "sha256-LpbPUo8iD5CcwUoIOa1UYHQXMrZZJ7PjZpcuyXhXjzk=";
++      hash = "sha256-BgS64vwsKESJBDz9H2MDwcGiresROSNFP1b+7+zlE5c=";
      };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index c20d75c2fb39..9cd48103be09 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -218,4 +218,4 @@ mirror://xorg/individual/util/lndir-1.0.4.tar.xz
- mirror://xorg/individual/util/makedepend-1.0.8.tar.xz
- mirror://xorg/individual/util/util-macros-1.20.0.tar.xz
- mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz
--mirror://xorg/individual/xserver/xorg-server-21.1.12.tar.xz
-+mirror://xorg/individual/xserver/xorg-server-21.1.13.tar.xz
+     "x86_64-linux" = fetchurl {
+       url = "https://download.brother.com/welcome/dlf104033/${pname}-${version}.amd64.deb";
+-      sha256 = "sha256-ntVe/e6/cdz3+LSpGilMFZecxfv74pd7ksh85SzEdKc=";
++      hash = "sha256-0UMbXMBlyiZI90WG5FWEP2mIZEBsxXd11dtgtyuSDnY=";
+     };
+   }."${system}" or (throw "Unsupported system: ${system}");
+ 
+@@ -33,9 +33,12 @@ stdenv.mkDerivation rec {
+ 
+   postPatch =
+     let
++      # Download .deb for both amd64 and i386, then unpack like unpackPhase
++      # to get the offset, run:
++      # strings -n 10 --radix=d opt/brother/scanner/brscan5/libsane-brother5.so.1.0.7 | grep "/opt/brother/scanner/brscan5/models"
+       patchOffsetBytes =
+-        if system == "x86_64-linux" then 86528
+-        else if system == "i686-linux" then 79140
++        if system == "x86_64-linux" then 86592
++        else if system == "i686-linux" then 79236
+         else throw "Unsupported system: ${system}";
+     in
+     ''

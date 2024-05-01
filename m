@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qovery-cli: 0.90.4 -> 0.91.1
-Date: Wed, 01 May 2024 06:51:01 +0000
-Message-ID: <308036.merged.1714546261@nixpkgs.nixlore.dev>
-In-Reply-To: <308036@nixpkgs.nixlore.dev>
-References: <308036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
+Date: Wed, 01 May 2024 06:55:04 +0000
+Message-ID: <308055.r2033130996@nixpkgs.nixlore.dev>
+In-Reply-To: <308055@nixpkgs.nixlore.dev>
+References: <308055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#pullrequestreview-2033130996
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53a5de9e42056e535dd6048e2ae68c5e8fde5a72.
+Approved.
+
+Result of `nixpkgs-review pr 308055` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vrc-get
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

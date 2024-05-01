@@ -1,15 +1,15 @@
 From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] Merge pull request #304906 from NixOS/backport-304848-to-release-23.11
-Date: Wed, 01 May 2024 16:09:46 +0000
-Message-ID: <308318.patch.425e5a1439bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Merge pull request #303227 from LeSuisse/envoy-1.27.4-23.11
+Date: Wed, 01 May 2024 16:09:47 +0000
+Message-ID: <308318.patch.392320f29b07@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/425e5a1439bc361955ab2c6b18f4f8a1861c5743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/392320f29b07e74131d4e4a7b435e8e9b9b85adf
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 425e5a1439bc361955ab2c6b18f4f8a1861c5743 is a merge and has no patch of its own.]
+[nixlore: commit 392320f29b07e74131d4e4a7b435e8e9b9b85adf is a merge and has no patch of its own.]

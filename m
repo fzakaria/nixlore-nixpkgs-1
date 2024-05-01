@@ -1,34 +1,72 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] more work in progress
-Date: Wed, 01 May 2024 02:56:59 +0000
-Message-ID: <308151.patch.db6d64849fd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] fix typos and mistakes to the module
+Date: Wed, 01 May 2024 02:57:00 +0000
+Message-ID: <308151.patch.f36b4ae9e72b@nixpkgs.nixlore.dev>
 In-Reply-To: <308151@nixpkgs.nixlore.dev>
 References: <308151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/db6d64849fd0a2eda4e7ccb5030cce1a2350d3ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/f36b4ae9e72bcd65df1b3085719222721d4f35b8
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/collabora.nix |   123 +
- .../applications/office/collabora/default.nix |   104 +
- .../patches/0002.package-lock-update.diff     | 10147 ++++++++++++++++
- .../office/libreoffice/default.nix            |     8 +-
- pkgs/top-level/all-packages.nix               |     2 +-
- 5 files changed, 10382 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/web-apps/collabora.nix
- create mode 100644 pkgs/applications/office/collabora/default.nix
- create mode 100644 pkgs/applications/office/collabora/patches/0002.package-lock-update.diff
-
-[nixlore: this patch is 435467 bytes, so its hunks are left out. The file headers below are complete.]
+ nixos/modules/services/web-apps/collabora.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/collabora.nix b/nixos/modules/services/web-apps/collabora.nix
-diff --git a/pkgs/applications/office/collabora/default.nix b/pkgs/applications/office/collabora/default.nix
-diff --git a/pkgs/applications/office/collabora/patches/0002.package-lock-update.diff b/pkgs/applications/office/collabora/patches/0002.package-lock-update.diff
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/db6d64849fd0a2eda4e7ccb5030cce1a2350d3ff.patch
+index aaebdb70f55a..f7ad3a3a0c5a 100644
+--- a/nixos/modules/services/web-apps/collabora.nix
++++ b/nixos/modules/services/web-apps/collabora.nix
+@@ -43,7 +43,7 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-    services.nginx = mkIf cfg.nginx.enable {
++    services.nginx.virtualHosts = mkIf cfg.nginx.enable {
+       "${cfg.hostName}" = {
+         locations = {
+           # WOPI discovery URL
+@@ -54,13 +54,13 @@ in {
+ 
+           # Capabilities
+           "^~ /hosting/capabilities" = {
+-            proxxyPass = url;
++            proxyPass = url;
+             recommendedProxySettings = true;
+           };
+ 
+           # main websocket
+           "~ ^/cool/(.*)/ws$" = {
+-            proxxyPass = url;
++            proxyPass = url;
+             proxyWebsockets = true;
+             recommendedProxySettings = true;
+             extraConfig = ''
+@@ -71,13 +71,13 @@ in {
+           # download, presentation and image upload
+           # we accept 'lool' to be backward compatible
+           "~ ^/(c|l)ool" = {
+-            proxxyPass = url;
++            proxyPass = url;
+             recommendedProxySettings = true;
+           };
+ 
+           # Admin Console websocket
+           "^~ /cool/adminws" = {
+-            proxxyPass = url;
++            proxyPass = url;
+             proxyWebsockets = true;
+             recommendedProxySettings = true;
+             extraConfig = ''
+@@ -107,7 +107,7 @@ in {
+         fi
+ 
+         ${cfg.package}/bin/coolwsd --unattended \
+-          --port=${cfg.port} \
++          --port=${builtins.toString cfg.port} \
+           "--config-file=path=${config_file}" \
+           "--o:file_server_root_path=${cfg.package}/share/coolwsd" \
+           "--o:sys_template_path=${cfg.dataDir}/template" \

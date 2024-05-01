@@ -1,100 +1,53 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codeberg-pages: delete test in postPatch rather than with patch file
-Date: Tue, 30 Apr 2024 23:54:04 +0000
-Message-ID: <308126.patch.d7d415e796f4@nixpkgs.nixlore.dev>
-In-Reply-To: <308126@nixpkgs.nixlore.dev>
-References: <308126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove unreferenced patch files
+Date: Wed, 01 May 2024 00:02:37 +0000
+Message-ID: <308127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308126/commits/d7d415e796f4be5b7ec0a1219b869e64eeeecaae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308127
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../codeberg-pages/default.nix                |  5 +-
- .../codeberg-pages/disable_httptest.patch     | 58 -------------------
- 2 files changed, 4 insertions(+), 59 deletions(-)
- delete mode 100644 pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
+## Description of changes
 
-diff --git a/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix b/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
-index c9ec0cc84ad4..63324531f8e2 100644
---- a/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
-+++ b/pkgs/development/tools/continuous-integration/codeberg-pages/default.nix
-@@ -14,7 +14,10 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-vTYB3ka34VooN2Wh/Rcj+2S1qAsA2a/VtXlILn1W7oU=";
- 
--  patches = [ ./disable_httptest.patch ];
-+  postPatch = ''
-+    # disable httptest
-+    rm server/handler/handler_test.go
-+  '';
- 
-   ldflags = [ "-s" "-w" ];
- 
-diff --git a/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch b/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
-deleted file mode 100644
-index 90c815712d38..000000000000
---- a/pkgs/development/tools/continuous-integration/codeberg-pages/disable_httptest.patch
-+++ /dev/null
-@@ -1,58 +0,0 @@
--diff --git a/server/handler/handler_test.go b/server/handler/handler_test.go
--deleted file mode 100644
--index 6521633..0000000
----- a/server/handler/handler_test.go
--+++ /dev/null
--@@ -1,52 +0,0 @@
---package handler
---
---import (
---	"net/http"
---	"net/http/httptest"
---	"testing"
---	"time"
---
---	"codeberg.org/codeberg/pages/server/cache"
---	"codeberg.org/codeberg/pages/server/gitea"
---	"github.com/rs/zerolog/log"
---)
---
---func TestHandlerPerformance(t *testing.T) {
---	giteaClient, _ := gitea.NewClient("https://codeberg.org", "", cache.NewKeyValueCache(), false, false)
---	testHandler := Handler(
---		"codeberg.page", "raw.codeberg.org",
---		giteaClient,
---		"https://docs.codeberg.org/pages/raw-content/",
---		[]string{"/.well-known/acme-challenge/"},
---		[]string{"raw.codeberg.org", "fonts.codeberg.org", "design.codeberg.org"},
---		[]string{"pages"},
---		cache.NewKeyValueCache(),
---		cache.NewKeyValueCache(),
---		cache.NewKeyValueCache(),
---	)
---
---	testCase := func(uri string, status int) {
---		t.Run(uri, func(t *testing.T) {
---			req := httptest.NewRequest("GET", uri, http.NoBody)
---			w := httptest.NewRecorder()
---
---			log.Printf("Start: %v\n", time.Now())
---			start := time.Now()
---			testHandler(w, req)
---			end := time.Now()
---			log.Printf("Done: %v\n", time.Now())
---
---			resp := w.Result()
---
---			if resp.StatusCode != status {
---				t.Errorf("request failed with status code %d", resp.StatusCode)
---			} else {
---				t.Logf("request took %d milliseconds", end.Sub(start).Milliseconds())
---			}
---		})
---	}
---
---	testCase("https://mondstern.codeberg.page/", 404) // TODO: expect 200
---	testCase("https://codeberg.page/", 404)           // TODO: expect 200
---	testCase("https://example.momar.xyz/", 424)
---}
+repeat of https://github.com/NixOS/nixpkgs/pull/271362
+
+Found with `fd \\.patch$ pkgs/ -x bash -c 'rg -F "{/}" pkgs/ -q || echo {}'`
+
+Should cause 0 rebuilds.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308127
+base-commit: 097de5af21721e8e36a2e0d015dc3a5917de3fa0

@@ -1,42 +1,81 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] emilua: 0.6.0 -> 0.7.2
-Date: Wed, 01 May 2024 03:47:07 +0000
-Message-ID: <308155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] emilua: 0.6.0 -> 0.7.2
+Date: Wed, 01 May 2024 03:47:08 +0000
+Message-ID: <308155.patch.0935811952be@nixpkgs.nixlore.dev>
+In-Reply-To: <308155@nixpkgs.nixlore.dev>
+References: <308155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308155/commits/0935811952be5ecd2db881c3d99b82434bfb6332
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-version update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/308155
-base-commit: 124c828155bb9f5417155166933891186e31a999
+ .../interpreters/emilua/default.nix           | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+index 03ba8d81cfcd..fb465c9979f0 100644
+--- a/pkgs/development/interpreters/emilua/default.nix
++++ b/pkgs/development/interpreters/emilua/default.nix
+@@ -20,6 +20,7 @@
+ , cereal
+ , cmake
+ , asciidoctor
++, makeWrapper
+ }:
+ 
+ let
+@@ -33,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "emilua";
+-  version = "0.6.0";
++  version = "0.7.2";
+ 
+   src = fetchFromGitLab {
+       owner = "emilua";
+       repo = "emilua";
+       rev = "v${version}";
+-      hash = "sha256-cW2b+jUQT60hCCirBzxZltzA7KvBihnzWNPkKDID6kU=";
++      hash = "sha256-gt+THEr3nilweDEDmEMwIsU4i9own4ICJlZD+z8XWRQ=";
+   };
+ 
+   buildInputs = [
+@@ -64,6 +65,7 @@ stdenv.mkDerivation rec {
+     meson
+     cmake
+     ninja
++    makeWrapper
+   ];
+ 
+   dontUseCmakeConfigure = true;
+@@ -81,6 +83,7 @@ stdenv.mkDerivation rec {
+     (lib.mesonBool "enable_tests" true)
+     (lib.mesonBool "enable_manpages" true)
+     (lib.mesonOption "version_suffix" "-nixpkgs1")
++    (lib.mesonOption "ipc_actor_msg_max_members_number" "40")
+   ];
+ 
+   postPatch = ''
+@@ -90,7 +93,17 @@ stdenv.mkDerivation rec {
+     cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
+     popd
+ 
+-    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
++    patchShebangs src/emilua_gperf.awk --interpreter '${lib.getExe gawk} -f'
++  '';
++
++  doCheck = true;
++
++  # Skipped test: libpsx
++  # Known issue with no-new-privs disabled in the Nix build environment.
++  checkPhase = ''
++  runHook preTest
++    meson test --print-errorlogs --no-suite libpsx
++  runHook postTest
+   '';
+ 
+   meta = with lib; {

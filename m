@@ -1,34 +1,26 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod: 6.8.7-xanmod2 -> 6.8.8-xanmod1
-Date: Wed, 01 May 2024 14:22:30 +0000
-Message-ID: <308297.patch.228e5f2da32d@nixpkgs.nixlore.dev>
-In-Reply-To: <308297@nixpkgs.nixlore.dev>
-References: <308297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.spyder: 5.5.3 -> 5.5.4
+Date: Wed, 01 May 2024 14:23:29 +0000
+Message-ID: <308103.rc1586352719@nixpkgs.nixlore.dev>
+In-Reply-To: <308103.patch.780ac74e4a8a@nixpkgs.nixlore.dev>
+References: <308103@nixpkgs.nixlore.dev> <308103.patch.780ac74e4a8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308297/commits/228e5f2da32d11eeef40bf16bb3caa314e8327e5
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308103#discussion_r1586352719
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+> @@ -41,14 +42,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "spyder";
+> -  version = "5.5.3";
+> -  format = "setuptools";
+> +  version = "5.5.4";
+> +  pyproject = true;
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 69d282783f1a..b7840b554bee 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,9 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.8.7";
--    suffix = "xanmod2";
--    hash = "sha256-/RhtRASEedYI4Zf9pUiiyDD3SgOL46cutTXo68gjBg8=";
-+    version = "6.8.8";
-+    hash = "sha256-6fT9vRjHw775m4ySUAUWU9R0dz/cWYYdZsPCwZjGiXM=";
-     variant = "main";
-   };
- 
+Who in the world propagates setuptools?🤔
+Could you add `setuptools` to `build-system`?

@@ -1,46 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] mautrix-whatsapp: 0.10.6 -> 0.10.7
-Date: Wed, 01 May 2024 16:09:45 +0000
-Message-ID: <308318.patch.e210fcedd71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge pull request #304906 from NixOS/backport-304848-to-release-23.11
+Date: Wed, 01 May 2024 16:09:46 +0000
+Message-ID: <308318.patch.425e5a1439bc@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/e210fcedd71b3c65471241a5483103678fdae81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/425e5a1439bc361955ab2c6b18f4f8a1861c5743
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.10.7
-(cherry picked from commit 446602df9e66e4a72f6d5ce5fb71773c7be36f4a)
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 76ac8bfd5712..f7108c69a535 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.10.6";
-+  version = "0.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-foYmHJk25SOCv+o6eiJTeD2VP8vi6PpeeDm845Lq43Y=";
-+    hash = "sha256-GpeMzcWckh8q/Sh9YYV+qAdEvQ1XolhBw6+vgpACU20=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-2xHgGBVFzEnOFiZrg1ClgjUrzKVD3CLxPsvRO2iQBC4=";
-+  vendorHash = "sha256-XhqrgRCW9HTPaTO9gMqDzEW22h53oprOYPAvMSGbcS4=";
- 
-   doCheck = false;
- 
+[nixlore: commit 425e5a1439bc361955ab2c6b18f4f8a1861c5743 is a merge and has no patch of its own.]

@@ -1,19 +1,19 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: fix font config patch
-Date: Wed, 01 May 2024 17:03:01 +0000
-Message-ID: <308226.r2033981554@nixpkgs.nixlore.dev>
-In-Reply-To: <308226@nixpkgs.nixlore.dev>
-References: <308226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.132.4 -> 0.133.5
+Date: Wed, 01 May 2024 17:08:34 +0000
+Message-ID: <308321.c2088780629@nixpkgs.nixlore.dev>
+In-Reply-To: <308321@nixpkgs.nixlore.dev>
+References: <308321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308226#pullrequestreview-2033981554
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308321#issuecomment-2088780629
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308321` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Works for me.
+  1 package built:
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+- zed-editor

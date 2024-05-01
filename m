@@ -1,41 +1,38 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpvScripts.mpv-cheatsheet: add `updateScript`
-Date: Wed, 01 May 2024 14:19:48 +0000
-Message-ID: <308294.patch.4b5878033b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpvScripts.mpv-slicing: add `updateScript`
+Date: Wed, 01 May 2024 14:19:49 +0000
+Message-ID: <308294.patch.3d2e953979a8@nixpkgs.nixlore.dev>
 In-Reply-To: <308294@nixpkgs.nixlore.dev>
 References: <308294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308294/commits/4b5878033b857ac9528e37af9059ef3babd973d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308294/commits/3d2e953979a83c933b0dc538fbca8db2737db7a3
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/applications/video/mpv/scripts/mpv-slicing.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix b/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
-index 56013b1fceeb..a15f54d01ef2 100644
---- a/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv-cheatsheet.nix
-@@ -1,4 +1,9 @@
--{ lib, fetchFromGitHub, nodePackages, stdenvNoCC }:
-+{ lib
-+, fetchFromGitHub
-+, gitUpdater
-+, nodePackages
-+, stdenvNoCC
-+}:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mpv-cheatsheet";
-   version = "0.30.0.2";
-@@ -9,6 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     rev = "v${finalAttrs.version}";
-     hash = "sha256-MWK0CYto3zgn3fivmL43tvgZn6XrjPxKLp0lgTFdplM=";
-   };
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-slicing.nix b/pkgs/applications/video/mpv/scripts/mpv-slicing.nix
+index 2266c8321cb8..cf66a6c78a29 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-slicing.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-slicing.nix
+@@ -3,6 +3,7 @@
+   buildLua,
+   fetchFromGitHub,
+   ffmpeg,
++  unstableGitUpdater,
+ }:
  
-   nativeBuildInputs = [
-     nodePackages.browserify
+ buildLua {
+@@ -15,6 +16,7 @@ buildLua {
+     rev = "d09c11227704c8d5bdaa2c799ef64dce881c63a7";
+     hash = "sha256-MKoM0f74/XoctiHQVOB3LzFWtJXpsREfQh5icaebCJo=";
+   };
++  passthru.updateScript = unstableGitUpdater { };
+ 
+   postPatch = ''
+     substituteInPlace slicing.lua \

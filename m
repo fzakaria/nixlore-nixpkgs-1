@@ -1,48 +1,59 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.pygame-gui: 069 -> 0610
-Date: Wed, 01 May 2024 22:08:12 +0000
-Message-ID: <308381.patch.16211e812efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.pygame-gui: harden, migrate to pyproject=true
+Date: Wed, 01 May 2024 22:08:13 +0000
+Message-ID: <308381.patch.6bbf0a7e1f48@nixpkgs.nixlore.dev>
 In-Reply-To: <308381@nixpkgs.nixlore.dev>
 References: <308381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308381/commits/16211e812efb922e8c80ece46c4c5e0a8bcd5db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308381/commits/6bbf0a7e1f48c483d4ffbaaf72ce94765281e5e7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygame-gui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygame-gui/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
-index 0b96a4ec9c9b..fd82fed8995e 100644
+index fd82fed8995e..e74448a30768 100644
 --- a/pkgs/development/python-modules/pygame-gui/default.nix
 +++ b/pkgs/development/python-modules/pygame-gui/default.nix
-@@ -9,7 +9,7 @@
- 
+@@ -2,6 +2,7 @@
+ , pkgs
+ , buildPythonPackage
+ , fetchFromGitHub
++, setuptools
+ , pygame-ce
+ , python-i18n
+ , pytestCheckHook
+@@ -10,7 +11,7 @@
  buildPythonPackage rec {
    pname = "pygame-gui";
--  version = "069";
-+  version = "0610";
-   format = "setuptools";
+   version = "0610";
+-  format = "setuptools";
++  pyproject = true;
    # nixpkgs-update: no auto update
  
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "MyreMylar";
-     repo = "pygame_gui";
-     rev = "refs/tags/v_${version}";
--    hash = "sha256-IXU00Us1odbfS7jLPMYuCPv2l/5TUZdYKES7xHs+EWg=";
-+    hash = "sha256-PVNi/I174AyEEjc+N2UGtgOYSGAgVQbqrKkWZnjOxFY=";
+   src = fetchFromGitHub {
+@@ -20,6 +21,10 @@ buildPythonPackage rec {
+     hash = "sha256-PVNi/I174AyEEjc+N2UGtgOYSGAgVQbqrKkWZnjOxFY=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
-@@ -58,6 +58,6 @@ buildPythonPackage rec {
-     description = "A GUI system for pygame";
-     homepage = "https://github.com/MyreMylar/pygame_gui";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ emilytrau ];
-+    maintainers = with maintainers; [ emilytrau pbsds ];
-   };
- }
+     pygame-ce
+     python-i18n
+@@ -27,7 +32,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pygame_gui/core/utility.py \
+-      --replace "xsel" "${pkgs.xsel}/bin/xsel"
++      --replace-fail "xsel" "${lib.getExe pkgs.xsel}"
+   '';
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

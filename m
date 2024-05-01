@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: move Kerberos support into a dedicated package
-Date: Wed, 01 May 2024 13:24:03 +0000
-Message-ID: <302688.c2088457957@nixpkgs.nixlore.dev>
-In-Reply-To: <302688@nixpkgs.nixlore.dev>
-References: <302688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] archi: 5.2.0 -> 5.3.0
+Date: Wed, 01 May 2024 14:05:15 +0000
+Message-ID: <302814.c2088513723@nixpkgs.nixlore.dev>
+In-Reply-To: <302814@nixpkgs.nixlore.dev>
+References: <302814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302688#issuecomment-2088457957
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302814#issuecomment-2088513723
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting this to draft for now, I will rebase and re-open after branch-off.
+- I squashed the commits as requested
+- I rebased this PR on the current master branch

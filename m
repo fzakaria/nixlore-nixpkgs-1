@@ -1,25 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: fixes to packages i maintain
-Date: Wed, 01 May 2024 15:01:05 +0000
-Message-ID: <308047.rc1586396691@nixpkgs.nixlore.dev>
-In-Reply-To: <308047.rc1586230120@nixpkgs.nixlore.dev>
-References: <308047@nixpkgs.nixlore.dev> <308047.rc1586230120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: 5.13.1 -> 5.14.0
+Date: Wed, 01 May 2024 15:20:53 +0000
+Message-ID: <308024.r2033818509@nixpkgs.nixlore.dev>
+In-Reply-To: <308024@nixpkgs.nixlore.dev>
+References: <308024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308047#discussion_r1586396691
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308024#pullrequestreview-2033818509
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/amaranth-boards/default.nix b/pkgs/development/python-modules/amaranth-boards/default.nix
-> @@ -20,8 +20,8 @@ buildPythonPackage rec {
->      hash = "sha256-dwZCKMJnEY9RjzkcJ9r3TEC7W+Wfi/P7Hjl4/d60/qo=";
->    };
->  
-> -  nativeBuildInputs = [ setuptools-scm ];
-> -  propagatedBuildInputs = [ setuptools amaranth ];
-> +  nativeBuildInputs = [ setuptools setuptools-scm ];
-> +  dependencies = [ setuptools amaranth ];
+Approved.
 
-Thanks for the clarification.  Should I go ahead and merge?
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

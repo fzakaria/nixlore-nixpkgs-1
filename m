@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "brettmc" <brettmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puppet-bolt: fix pname
-Date: Wed, 01 May 2024 12:54:47 +0000
-Message-ID: <304886.merged.1714568087@nixpkgs.nixlore.dev>
-In-Reply-To: <304886@nixpkgs.nixlore.dev>
-References: <304886@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
+Date: Wed, 01 May 2024 13:09:45 +0000
+Message-ID: <304809.c2088440443@nixpkgs.nixlore.dev>
+In-Reply-To: <304809@nixpkgs.nixlore.dev>
+References: <304809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304886
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809#issuecomment-2088440443
+X-GitHub-Login: brettmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 096991a00ef2145338c5ba03b65ee85ee6e61c90.
+I've just now published [opentelemetry 1.0.3beta1](https://pecl.php.net/package/opentelemetry/1.0.3beta1) to pecl. Could somebody verify that it works on macos, please?

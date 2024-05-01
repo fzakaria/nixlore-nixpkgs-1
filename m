@@ -1,32 +1,25 @@
-From: "OliverOffing" <OliverOffing@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: udp-reverse-tunnel
-Date: Wed, 01 May 2024 15:11:48 +0000
-Message-ID: <308306@nixpkgs.nixlore.dev>
+Subject: Re: Ollama fails to detect amd gpu
+Date: Wed, 01 May 2024 15:13:48 +0000
+Message-ID: <308206.c2088613659@nixpkgs.nixlore.dev>
+In-Reply-To: <308206@nixpkgs.nixlore.dev>
+References: <308206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308306
-X-GitHub-Login: OliverOffing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308206#issuecomment-2088613659
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+@surfaceflinger It appears that the 7800xt isn't yet officially supported by rocm, so support may be inconsistent between rocm versions. According to [this comment](https://github.com/ROCm/ROCm/discussions/2599#discussioncomment-8005159), setting `HSA_OVERRIDE_GFX_VERSION=11.0.0` worked, so it might be worth trying.
 
-Create an UDP-over-UDP reverse tunnel to make a VPN server behind (CG-)NAT accessible from the outside 
-
-**Metadata**
-
-* homepage URL: https://github.com/prof7bit/udp-reverse-tunnel
-* source URL: https://github.com/prof7bit/udp-reverse-tunnel
-* license: 
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308306
+``` diff
+   services.ollama = {
+     enable = true;
+     acceleration = "rocm";
++    environmentVariables = {
++      HSA_OVERRIDE_GFX_VERSION = "11.0.0";
++    };
+   };
+```

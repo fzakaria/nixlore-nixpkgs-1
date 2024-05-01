@@ -1,30 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.dbus-python: fix cross build
-Date: Wed, 01 May 2024 07:26:23 +0000
-Message-ID: <308196.patch.8df62b078d46@nixpkgs.nixlore.dev>
-In-Reply-To: <308196@nixpkgs.nixlore.dev>
-References: <308196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgpd: 3.25.0 -> 3.26.0
+Date: Wed, 01 May 2024 07:26:44 +0000
+Message-ID: <308148.r2033162007@nixpkgs.nixlore.dev>
+In-Reply-To: <308148@nixpkgs.nixlore.dev>
+References: <308148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196/commits/8df62b078d46adec7da4daf8ab6b4132082283a1
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308148#pullrequestreview-2033162007
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbus-python/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index 4e6f67f0a8ec..9b7656993c59 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -52,6 +52,7 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [
-+    dbus # build systems checks for `dbus-run-session` in PATH
-     meson
-     meson-python
-     pkg-config
+Reviewed-by: higebu <higebu@users.noreply.github.com>

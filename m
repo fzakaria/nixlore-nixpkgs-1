@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutagen-compose: 0.17.5 -> 0.17.6
-Date: Wed, 01 May 2024 02:17:08 +0000
-Message-ID: <308145.patch.4af50ff88999@nixpkgs.nixlore.dev>
-In-Reply-To: <308145@nixpkgs.nixlore.dev>
-References: <308145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_blanket_0.6.0_=E2=86=92_0.7.0?=
+Date: Wed, 01 May 2024 02:23:50 +0000
+Message-ID: <308146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308145/commits/4af50ff88999f456f2468e2e693bf1a38b243951
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308146
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mutagen-compose/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: blanket
+- Latest released version: 0.7.0
 
-diff --git a/pkgs/tools/misc/mutagen-compose/default.nix b/pkgs/tools/misc/mutagen-compose/default.nix
-index fe8f2b06505d..33358017f24a 100644
---- a/pkgs/tools/misc/mutagen-compose/default.nix
-+++ b/pkgs/tools/misc/mutagen-compose/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mutagen-compose";
--  version = "0.17.5";
-+  version = "0.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "mutagen-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-EkUaxk+zCm1ta1/vjClZHki/MghLvUkCeiW7hST7WEc=";
-+    hash = "sha256-ZcfwpEfdoSMCGtw5Icj1hXbk5CRYS4LBtdaiX62E4I0=";
-   };
- 
--  vendorHash = "sha256-siLS53YVQfCwqyuvXXvHFtlpr3RQy2GP2/ZV+Tv/Lqc=";
-+  vendorHash = "sha256-XyWi06siSHOKZca0w4WLIFGM63wnF//2rRP4aH5rFAo=";
- 
-   doCheck = false;
- 
+- Current version on the unstable channel: 0.6.0
+- Current version on the stable/release channel: 0.6.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@jsierles onny
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308146

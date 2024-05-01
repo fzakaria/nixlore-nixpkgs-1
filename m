@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 2.1.6 -> 2.1.7
-Date: Wed, 01 May 2024 09:12:07 +0000
-Message-ID: <308168.merged.1714554727@nixpkgs.nixlore.dev>
-In-Reply-To: <308168@nixpkgs.nixlore.dev>
-References: <308168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.44.0 -> 2.45.0
+Date: Wed, 01 May 2024 09:14:19 +0000
+Message-ID: <308186.r2033300630@nixpkgs.nixlore.dev>
+In-Reply-To: <308186@nixpkgs.nixlore.dev>
+References: <308186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308168
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308186#pullrequestreview-2033300630
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4247ddf1495872d3c1ca07f6f1300647c4a7a07.
+Approved.
+
+Reviewed-by: wmertens <wmertens@users.noreply.github.com>

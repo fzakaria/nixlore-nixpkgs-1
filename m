@@ -1,46 +1,45 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] cuda-modules: fixed output derivations and new modules
-Date: Wed, 01 May 2024 02:33:10 +0000
-Message-ID: <306172.c2087888274@nixpkgs.nixlore.dev>
-In-Reply-To: <306172@nixpkgs.nixlore.dev>
-References: <306172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mockoon: 6.1.0 -> 8.1.1
+Date: Wed, 01 May 2024 04:17:08 +0000
+Message-ID: <306091.c2087951416@nixpkgs.nixlore.dev>
+In-Reply-To: <306091@nixpkgs.nixlore.dev>
+References: <306091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306172#issuecomment-2087888274
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091#issuecomment-2087951416
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting to firm up!
-```console
-$ nix run -L --override-input nixpkgs "path:///home/connorbaker/Packages/nixpkgs" --show-trace .#nix-cuda-test
-warning: not writing modified lock file of flake 'git+file:///home/connorbaker/Packages/nix-cuda-test':
-• Updated input 'nixpkgs':
-    'github:NixOS/nixpkgs/3b7dfff0e6eea9e17167a3d1870642da4f416c5f?narHash=sha256-NSMHm0DmnH6Ax6QDLdhKNq7PHK28f/8VfjylJlDg2g4%3D' (2024-04-30)
-  → 'path:/home/connorbaker/Packages/nixpkgs?lastModified=1714527095&narHash=sha256-ycXJuyvZhbdd7J5TZV7Y%2B0h6RJbVjokusdKAPs7D9Nk%3D' (2024-05-01)
-trace: warning: cudaPackages.autoAddDriverRunpath is deprecated, use pkgs.autoAddDriverRunpath instead
-trace: warning: cudaPackages.autoAddDriverRunpath is deprecated, use pkgs.autoAddDriverRunpath instead
-trace: warning: cudaPackages.cudaFlags is deprecated, use cudaPackages.flags instead
-Seed set to 42
-Using bfloat16 Automatic Mixed Precision (AMP)
-GPU available: True (cuda), used: True
-TPU available: False, using: 0 TPU cores
-IPU available: False, using: 0 IPUs
-HPU available: False, using: 0 HPUs
-Files already downloaded and verified
-Files already downloaded and verified
-LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+https://github.com/NixOS/nixpkgs/blob/38c01297e7ec11f7b9e3f2cae7d6fcec6cc767ec/doc/stdenv/stdenv.chapter.md?plain=1#L516-L523
 
-  | Name      | Type             | Params
------------------------------------------------
-0 | criterion | CrossEntropyLoss | 0     
-1 | model     | ViT              | 86.3 M
------------------------------------------------
-86.3 M    Trainable params
-0         Non-trainable params
-86.3 M    Total params
-345.317   Total estimated model params size (MB)
-Epoch 9: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 781/781 [01:29<00:00,  8.70it/s, v_num=10, train_loss=2.340, val_loss=2.320]`Trainer.fit` stopped: `max_epochs=10` reached.                                                                                                                                                                     
-Epoch 9: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 781/781 [01:31<00:00,  8.49it/s, v_num=10, train_loss=2.340, val_loss=2.320]
+So here, we can see that nix-update-script is just a wrapper for [nix-update](https://github.com/Mic92/nix-update). There, we can see that it detects a host of different sources,  including github. So why doesn't it work?
+
 ```
+  src = fetchurl {
+    url = "https://github.com/mockoon/mockoon/releases/download/v${version}/mockoon-${version}.x86_64.AppImage";
+    hash = "sha256-mhUjV8yFXS76kJDj28VeIv4/PlnKos/Ugo9k3RHnRaM=";
+  };
+```
+Here, you're passing in the raw URL, and nix has no idea that it's getting a github link -- this could be from google.com as far as it's concerned. So `update-script` doesn't affect it. The way that we make nix that it's getting a github source is by using `fetchFromGithub`.
+
+
+```
+  src = fetchFromGitHub {
+    owner = "mockoon";
+    repo = "mockoon";
+    rev = "8.0.0";
+    hash = "sha256-whatever";
+  };
+```
+
+Here's the issue though, it can't get the prebuilt binary this way, only the source. So how do we get around this?
+
+We could either 
+  - make our own script, and pass that to `passthru.updateScript`
+  - build from source
+ 
+The easier approach is to create a custom script, something that takes the JSON of the github tags and replaces the string, like here https://github.com/NixOS/nixpkgs/blob/38c01297e7ec11f7b9e3f2cae7d6fcec6cc767ec/pkgs/applications/finance/denaro/update.sh#L8. 
+
+The better approach is to build from source, something that I'd have to look into later. It doesn't seem that mockoon gives build instructions, so this might be a challenge. That said, as for the `.deb`, `amd64` is `x86_64`, so you could just use that one. But since it's open source, we should build from source wherever we can, for security reasons. (I know `xzutils` but it's still good advice)

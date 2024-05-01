@@ -1,15 +1,75 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge pull request #301354 from reckenrode/libiconv-switch-mk2
-Date: Wed, 01 May 2024 04:53:56 +0000
-Message-ID: <308159.patch.84df02abdbca@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_081/100]_libproxy:_0.5.3_=E2=86=92_0.5.6?=
+Date: Wed, 01 May 2024 04:53:57 +0000
+Message-ID: <308159.patch.dcf2a734a3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/84df02abdbcaa5c5a6e702a4704806fb49061020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/dcf2a734a3ad26434a23fd9a8341db7091695b26
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 84df02abdbcaa5c5a6e702a4704806fb49061020 is a merge and has no patch of its own.]
+https://github.com/libproxy/libproxy/releases/tag/0.5.4
+https://github.com/libproxy/libproxy/releases/tag/0.5.5
+https://github.com/libproxy/libproxy/releases/tag/0.5.6
+---
+ .../libraries/libproxy/default.nix            | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+index 340cfafee327..28b4ac66004d 100644
+--- a/pkgs/development/libraries/libproxy/default.nix
++++ b/pkgs/development/libraries/libproxy/default.nix
+@@ -4,7 +4,6 @@
+ , darwin
+ , duktape
+ , fetchFromGitHub
+-, fetchpatch
+ , gi-docgen
+ , gitUpdater
+ , glib
+@@ -21,7 +20,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libproxy";
+-  version = "0.5.3";
++  version = "0.5.6";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+@@ -29,18 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libproxy";
+     repo = "libproxy";
+     rev = finalAttrs.version;
+-    hash = "sha256-qdYB6HJkgboS8kkTvTqLy6Z3JYY5SOJsRl6nZM0iuvw=";
++    hash = "sha256-2uDlKjxzrKlyZKV0BSUDzmLSo2voJKDerbZZkamgNYk=";
+   };
+ 
+   patches = [
+-    # Minor refactoring. Allows the following patches to apply without rebasing.
+-    (fetchpatch {
+-      url = "https://github.com/libproxy/libproxy/commit/397f4dc72607cc1bb3b584ffd3de49f8ba80491a.patch";
+-      hash = "sha256-iUMBMpcVOLG+NxEj8Nd7JtKZFmoGXn0t6A2r2ayiteg=";
+-      includes = [
+-        "src/backend/plugins/config-gnome/config-gnome.c"
+-      ];
+-    })
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     # Disable schema presence detection, it would fail because it cannot be autopatched,
+@@ -87,7 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
+     gsettings-desktop-schemas
+   ]);
+ 
+-  mesonFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++  mesonFlags = [
++    # Prevent installing commit hook.
++    "-Drelease=true"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-Dconfig-gnome=false"
+   ];
+ 

@@ -1,15 +1,15 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "eownerdead" <eownerdead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to launch Setzer in foreign distro
-Date: Sun, 28 Apr 2024 12:23:07 +0000
-Message-ID: <285474.closed.1714306987@nixpkgs.nixlore.dev>
-In-Reply-To: <285474@nixpkgs.nixlore.dev>
-References: <285474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: init at 16.2.0
+Date: Wed, 01 May 2024 17:29:55 +0000
+Message-ID: <285348.c2088808986@nixpkgs.nixlore.dev>
+In-Reply-To: <285348@nixpkgs.nixlore.dev>
+References: <285348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285474
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285348#issuecomment-2088808986
+X-GitHub-Login: eownerdead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Already, seems like there was a [commit](https://github.com/NixOS/nixpkgs/commit/db661a558ae858e64b2b6c3638ac1e7b2f343edd) similar to this one!

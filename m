@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `programs.hyprland.envVars.enable` breaks SDDM and X11 sessions
-Date: Wed, 01 May 2024 20:53:58 +0000
-Message-ID: <308287.c2089124795@nixpkgs.nixlore.dev>
-In-Reply-To: <308287@nixpkgs.nixlore.dev>
-References: <308287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: 3.29.4.1 -> 3.29.6.2
+Date: Wed, 01 May 2024 20:54:24 +0000
+Message-ID: <308254.merged.1714596864@nixpkgs.nixlore.dev>
+In-Reply-To: <308254@nixpkgs.nixlore.dev>
+References: <308254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308287#issuecomment-2089124795
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308254
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you enable wayland support for SDDM? (`services.displayManager.sddm.wayland.enable`)
+Merged into master as 5d8050ccfccd89a16ddda97ff25bba3fd36c7b87.

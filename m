@@ -1,54 +1,34 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/49] SDL2_mixer: refactor
-Date: Wed, 01 May 2024 22:01:57 +0000
-Message-ID: <308379.patch.7cd59482fa33@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/49] SDL2_net: refactor
+Date: Wed, 01 May 2024 22:01:58 +0000
+Message-ID: <308379.patch.aa4a99c7d668@nixpkgs.nixlore.dev>
 In-Reply-To: <308379@nixpkgs.nixlore.dev>
 References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/7cd59482fa339f91017a78ca1bdc253c8c70e891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/aa4a99c7d668f686c8ef9fa57b095bf96e9bd32d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - add lib.teams.sdl.members
+- remove @AndersonTorres (since theey will be in the team)
 ---
- pkgs/by-name/sd/SDL2_mixer/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/sd/SDL2_net/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_mixer/package.nix b/pkgs/by-name/sd/SDL2_mixer/package.nix
-index c271614d8f5f..976dc2f5fa92 100644
---- a/pkgs/by-name/sd/SDL2_mixer/package.nix
-+++ b/pkgs/by-name/sd/SDL2_mixer/package.nix
-@@ -14,6 +14,9 @@
-   smpeg2,
-   stdenv,
-   timidity,
-+  # Boolean flags
-+  enableSdltest ? (!stdenv.isDarwin),
-+  enableSmpegtest ? (!stdenv.isDarwin),
- }:
- 
- let
-@@ -66,8 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
-    (lib.enableFeature false "music-mp3-mpg123-shared")
-    (lib.enableFeature false "music-opus-shared")
-    (lib.enableFeature false "music-midi-fluidsynth-shared")
--   (lib.enableFeature (!stdenv.isDarwin) "sdltest")
--   (lib.enableFeature (!stdenv.isDarwin) "smpegtest")
-+   (lib.enableFeature enableSdltest "sdltest")
-+   (lib.enableFeature enableSmpegtest "smpegtest")
-    # override default path to allow MIDI files to be played
-    (lib.withFeatureAs true "timidity-cfg" "${timidity}/share/timidity/timidity.cfg")
-   ];
-@@ -76,7 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/libsdl-org/SDL_mixer";
-     description = "SDL multi-channel audio mixer library";
+diff --git a/pkgs/by-name/sd/SDL2_net/package.nix b/pkgs/by-name/sd/SDL2_net/package.nix
+index 79e0e0098623..0214e2cd5b4b 100644
+--- a/pkgs/by-name/sd/SDL2_net/package.nix
++++ b/pkgs/by-name/sd/SDL2_net/package.nix
+@@ -44,7 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/libsdl-org/SDL_net";
+     description = "SDL multiplatform networking library";
      license = lib.licenses.zlib;
 -    maintainers = with lib.maintainers; [ AndersonTorres ];
 +    maintainers = lib.teams.sdl.members
-+                  ++ (with lib.maintainers; [ AndersonTorres ]);
-     platforms = lib.platforms.unix;
++                  ++ (with lib.maintainers; [ ]);
+     inherit (SDL2.meta) platforms;
    };
  })

@@ -1,19 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.132.4 -> 0.133.5
-Date: Wed, 01 May 2024 16:47:09 +0000
-Message-ID: <308321.c2088751809@nixpkgs.nixlore.dev>
-In-Reply-To: <308321@nixpkgs.nixlore.dev>
-References: <308321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2024-02-26 -> 2024-05-01
+Date: Wed, 01 May 2024 16:58:03 +0000
+Message-ID: <308240.c2088765562@nixpkgs.nixlore.dev>
+In-Reply-To: <308240@nixpkgs.nixlore.dev>
+References: <308240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308321#issuecomment-2088751809
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308240#issuecomment-2088765562
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> By the way, is there any release blocker for LXQt or Lumina?
 
-  1 package built:
+There are two bug reports for pcmanfm-qt, running outside of LXQt:
+- https://github.com/NixOS/nixpkgs/issues/306366
+- https://github.com/NixOS/nixpkgs/issues/306741
 
-- zed-editor
+The first is not exclusive to pcmanfm-qt, as there are other Qt applications suffering from the same problem. It seems to be a Qt packaging problem in nixpkgs.
+
+Lumina is not updated in upstream for some time, but it still works.
+
+So, there is no release blocker for LXQt or Lumina.

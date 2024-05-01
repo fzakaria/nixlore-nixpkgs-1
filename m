@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
-Date: Wed, 01 May 2024 07:18:01 +0000
-Message-ID: <304761.c2088081728@nixpkgs.nixlore.dev>
-In-Reply-To: <304761@nixpkgs.nixlore.dev>
-References: <304761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gitea: backport CSP patch in markdown renderer
+Date: Wed, 01 May 2024 08:14:53 +0000
+Message-ID: <304820.c2088136021@nixpkgs.nixlore.dev>
+In-Reply-To: <304820@nixpkgs.nixlore.dev>
+References: <304820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#issuecomment-2088081728
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304820#issuecomment-2088136021
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @alyssais do I need to make any other changes or is this ready to be merged?
+A review from the upstream devs would've been cool, but given that it got double-checked, I'll merge now.

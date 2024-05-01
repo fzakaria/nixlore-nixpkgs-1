@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] justStaticExecutables: Forbid references to GHC
-Date: Wed, 01 May 2024 20:03:11 +0000
-Message-ID: <304352.c2089040455@nixpkgs.nixlore.dev>
-In-Reply-To: <304352@nixpkgs.nixlore.dev>
-References: <304352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygame-ce: init at 2.4.1
+Date: Wed, 01 May 2024 21:52:46 +0000
+Message-ID: <304472.merged.1714600366@nixpkgs.nixlore.dev>
+In-Reply-To: <304472@nixpkgs.nixlore.dev>
+References: <304472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304352#issuecomment-2089040455
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304472
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann Still looking for a review on this!
+Merged into master as 0224fcf295cd3803e1ee1f66e27c6e94cd9eb703.

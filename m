@@ -1,15 +1,45 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] Merge staging-next into staging
-Date: Wed, 01 May 2024 04:52:55 +0000
-Message-ID: <308159.patch.1b9bd5d1e001@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] yara: backport LFS64 removal
+Date: Wed, 01 May 2024 04:52:56 +0000
+Message-ID: <308159.patch.581f35008312@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/1b9bd5d1e0013b77dffa92c6b44e39aaad4e637e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/581f350083124603679025034c0c9409f9a7f623
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1b9bd5d1e0013b77dffa92c6b44e39aaad4e637e is a merge and has no patch of its own.]
+These functions have been removed in musl 1.2.4.
+---
+ pkgs/tools/security/yara/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
+index 36a77102eb43..26eea76f016b 100644
+--- a/pkgs/tools/security/yara/default.nix
++++ b/pkgs/tools/security/yara/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoreconfHook
+ , pcre
+ , pkg-config
+@@ -24,6 +25,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-AecHsUBtBleUkWuYMQ4Tx/PY8cs9j7JwqncBziJD0hA=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "LFS64.patch";
++      url = "https://github.com/VirusTotal/yara/commit/833a580430abe0fbc9bc17a21fb95bf36dacf367.patch";
++      hash = "sha256-EmwyDsxaNd9zfpAOu6ZB9kzg04qB7LAD7UJB3eAuKd8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

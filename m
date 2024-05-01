@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
-Date: Wed, 01 May 2024 19:04:55 +0000
-Message-ID: <302570.c2088936513@nixpkgs.nixlore.dev>
-In-Reply-To: <302570@nixpkgs.nixlore.dev>
-References: <302570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kakoune-lsp: 16.0.0 -> 17.1.1
+Date: Wed, 01 May 2024 20:20:00 +0000
+Message-ID: <302761.c2089070929@nixpkgs.nixlore.dev>
+In-Reply-To: <302761@nixpkgs.nixlore.dev>
+References: <302761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#issuecomment-2088936513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302761#issuecomment-2089070929
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This (and also the current version of this package) needs a newer Kakoune version, it broke my configuration:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1613
+> Error: 2:9: 'add-highlighter': wrong parameter count (NOTE: lsp-inlay-diagnostics-enable requires Kakoune >= 2024)

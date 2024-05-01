@@ -1,72 +1,34 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] fix typos and mistakes to the module
-Date: Wed, 01 May 2024 02:57:00 +0000
-Message-ID: <308151.patch.f36b4ae9e72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] update collabora
+Date: Wed, 01 May 2024 02:57:01 +0000
+Message-ID: <308151.patch.ae5d463980f6@nixpkgs.nixlore.dev>
 In-Reply-To: <308151@nixpkgs.nixlore.dev>
 References: <308151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/f36b4ae9e72bcd65df1b3085719222721d4f35b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/ae5d463980f6055351296641e2a1547d3af83a6c
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/collabora.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/office/libreoffice/src-collabora/main.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/collabora.nix b/nixos/modules/services/web-apps/collabora.nix
-index aaebdb70f55a..f7ad3a3a0c5a 100644
---- a/nixos/modules/services/web-apps/collabora.nix
-+++ b/nixos/modules/services/web-apps/collabora.nix
-@@ -43,7 +43,7 @@ in {
-   };
- 
-   config = mkIf cfg.enable {
--    services.nginx = mkIf cfg.nginx.enable {
-+    services.nginx.virtualHosts = mkIf cfg.nginx.enable {
-       "${cfg.hostName}" = {
-         locations = {
-           # WOPI discovery URL
-@@ -54,13 +54,13 @@ in {
- 
-           # Capabilities
-           "^~ /hosting/capabilities" = {
--            proxxyPass = url;
-+            proxyPass = url;
-             recommendedProxySettings = true;
-           };
- 
-           # main websocket
-           "~ ^/cool/(.*)/ws$" = {
--            proxxyPass = url;
-+            proxyPass = url;
-             proxyWebsockets = true;
-             recommendedProxySettings = true;
-             extraConfig = ''
-@@ -71,13 +71,13 @@ in {
-           # download, presentation and image upload
-           # we accept 'lool' to be backward compatible
-           "~ ^/(c|l)ool" = {
--            proxxyPass = url;
-+            proxyPass = url;
-             recommendedProxySettings = true;
-           };
- 
-           # Admin Console websocket
-           "^~ /cool/adminws" = {
--            proxxyPass = url;
-+            proxyPass = url;
-             proxyWebsockets = true;
-             recommendedProxySettings = true;
-             extraConfig = ''
-@@ -107,7 +107,7 @@ in {
-         fi
- 
-         ${cfg.package}/bin/coolwsd --unattended \
--          --port=${cfg.port} \
-+          --port=${builtins.toString cfg.port} \
-           "--config-file=path=${config_file}" \
-           "--o:file_server_root_path=${cfg.package}/share/coolwsd" \
-           "--o:sys_template_path=${cfg.dataDir}/template" \
+diff --git a/pkgs/applications/office/libreoffice/src-collabora/main.nix b/pkgs/applications/office/libreoffice/src-collabora/main.nix
+index 11989940790b..e0228d7148c2 100644
+--- a/pkgs/applications/office/libreoffice/src-collabora/main.nix
++++ b/pkgs/applications/office/libreoffice/src-collabora/main.nix
+@@ -1,8 +1,9 @@
+ {fetchFromGitHub, ...}:
+ fetchFromGitHub {
+-  hash = "sha256-W+sYXH8cxiFoEHCyg4yTK78JrPoVPsPXi88WtcUuovs=";
++  hash = "sha256-UdQVUICPjHuz+dUvQoKuPZFy8NZ1AaZOOiV8/Rn21Fw=";
+   owner = "LibreOffice";
+   repo = "core";
+-  rev = "058f614e11f900235be7419e98030535979436de";
++  rev = "refs/tags/cp-23.05.7-2"; #23.05.7.2
+   fetchSubmodules = true;
++
+ }

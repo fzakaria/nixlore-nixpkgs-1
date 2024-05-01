@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biodiff: 1.1.0 -> 1.2.1
-Date: Wed, 01 May 2024 01:22:26 +0000
-Message-ID: <305603.merged.1714526546@nixpkgs.nixlore.dev>
-In-Reply-To: <305603@nixpkgs.nixlore.dev>
-References: <305603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcast: 0.27.0 -> 0.28.0; removed patch
+Date: Wed, 01 May 2024 08:10:38 +0000
+Message-ID: <305661.r2033203382@nixpkgs.nixlore.dev>
+In-Reply-To: <305661@nixpkgs.nixlore.dev>
+References: <305661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305603
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305661#pullrequestreview-2033203382
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc8795ffcbdc4b33d30fb4e0cce6a8d3f89750c.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

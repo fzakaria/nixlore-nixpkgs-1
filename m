@@ -1,87 +1,47 @@
-From: "nicoo" <nicoo@mur.at>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdg-utils: add test for `xdg-mime`
-Date: Wed, 01 May 2024 18:12:42 +0000
-Message-ID: <308333.patch.218d74f794da@nixpkgs.nixlore.dev>
-In-Reply-To: <308333@nixpkgs.nixlore.dev>
-References: <308333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-music: 3.3.5 -> 3.3.6
+Date: Wed, 01 May 2024 18:12:46 +0000
+Message-ID: <308334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308333/commits/218d74f794da2e28e6d2e5a2e7629a88c3068df9
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xdg-utils/default.nix | 36 ++++++++++++++++++++++++----
- 1 file changed, 32 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index f7cdf5e8cc95..d2b47cdc91e1 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab, fetchFromGitHub, writeText
-+{ lib, stdenv, fetchurl, fetchFromGitLab, fetchFromGitHub, runCommand, writeText
- # docs deps
- , libxslt, docbook_xml_dtd_412, docbook_xml_dtd_43, docbook_xsl, xmlto
- # runtime deps
-@@ -239,7 +239,7 @@ let
-   ];
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (self: {
-   pname = "xdg-utils";
-   version = "1.2.1";
- 
-@@ -247,7 +247,7 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.freedesktop.org";
-     owner = "xdg";
-     repo = "xdg-utils";
--    rev = "v${version}";
-+    rev = "v${self.version}";
-     hash = "sha256-58ElbrVlk+13DUODSEHBPcDDt9H+Kuee8Rz9CIcoy0I=";
-   };
- 
-@@ -271,6 +271,34 @@ stdenv.mkDerivation rec {
- 
-   preFixup = lib.concatStringsSep "\n" (map (resholve.phraseSolution "xdg-utils-resholved") solutions);
- 
-+  passthru.tests.xdg-mime = runCommand "xdg-mime-test" {
-+    nativeBuildInputs = [ self.finalPackage ];
-+    preferLocalBuild = true;
-+    xenias = lib.mapAttrsToList (hash: urls: fetchurl { inherit hash urls; }) {
-+      "sha256-SL95tM1AjOi7vDnCyT10s0tvQvc+ZSZBbkNOYXfbOy0=" = [
-+        "https://staging.cohostcdn.org/attachment/0f5d9832-0cda-4d07-b35f-832b287feb6c/kernelkisser.png"
-+        "https://static1.e621.net/data/0e/76/0e7672980d48e48c2d1373eb2505db5a.png"
-+      ];
-+      "sha256-Si9AtB7J9o6rK/oftv+saST77CNaeWomWU5ECfbRioM=" = [
-+        "https://static1.e621.net/data/25/3d/253dc77fbc60d7214bc60e4a647d1c32.jpg"
-+      ];
-+      "sha256-Z+onQRY5zlDWPp5/y4E6crLz3TaMCNipcxEEMSHuLkM=" = [
-+        "https://d.furaffinity.net/art/neotheta/1691409857/1691409857.neotheta_quickmakeanentry_by_neotheta-sig.png"
-+        "https://static1.e621.net/data/bf/e4/bfe43ba264ad68e5d8a101ecef69c03e.png"
-+      ];
-+    };
-+  } ''
-+    for x in $xenias; do
-+      ext=''${x##*.}
-+      type="$(xdg-mime query filetype $x)"
-+      [ $? -eq 0 ] && [ "$type" = "image/''${ext/jpg/jpeg}" ] || {
-+        echo "Incorrect MIME type '$type' for '$x'" >&2
-+        exit 1
-+      }
-+    done
-+    touch $out
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://www.freedesktop.org/wiki/Software/xdg-utils/";
-     description = "A set of command line tools that assist applications with a variety of desktop integration tasks";
-@@ -278,4 +306,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.eelco ];
-     platforms = platforms.all;
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308334
+base-commit: 608e9ceca3513911c5f9641ebe7b516b54af8a77

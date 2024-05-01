@@ -1,35 +1,33 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add b-rodrigues
-Date: Wed, 01 May 2024 21:15:41 +0000
-Message-ID: <308367.patch.b76810f25b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add b-rodrigues and kupac to R team
+Date: Wed, 01 May 2024 21:15:42 +0000
+Message-ID: <308367.patch.8a5c5280ef56@nixpkgs.nixlore.dev>
 In-Reply-To: <308367@nixpkgs.nixlore.dev>
 References: <308367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308367/commits/b76810f25b12bc9a0e33da2935d77c854d9a154d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308367/commits/8a5c5280ef567c5c19865889f56d9be7d2084d38
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ maintainers/team-list.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 103b15e37926..d38f5f31e38e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2937,6 +2937,12 @@
-       fingerprint = "BF4FCB85C69989B4ED95BF938AE74787A4B7C07E";
-     }];
-   };
-+  b-rodrigues = {
-+    email = "bruno@brodrigues.co";
-+    github = "b-rodrigues";
-+    githubId = 2998834;
-+    name = "Bruno Rodrigues";
-+  };
-   broke = {
-     email = "broke@in-fucking.space";
-     github = "broke";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index ff096943d76b..b669ea888f39 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -855,8 +855,10 @@ with lib.maintainers; {
+ 
+   r = {
+     members = [
++      b-rodrigues
+       bcdarwin
+       jbedo
++      kupac
+     ];
+     scope = "Maintain the R programming language and related packages.";
+     shortName = "R";

@@ -1,29 +1,28 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
-Date: Mon, 29 Apr 2024 16:05:57 +0000
-Message-ID: <301273.rc1583345550@nixpkgs.nixlore.dev>
-In-Reply-To: <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
-References: <301273@nixpkgs.nixlore.dev> <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
+Date: Wed, 01 May 2024 10:28:23 +0000
+Message-ID: <301287.rc1586147345@nixpkgs.nixlore.dev>
+In-Reply-To: <301287.rc1582490922@nixpkgs.nixlore.dev>
+References: <301287@nixpkgs.nixlore.dev> <301287.rc1582490922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#discussion_r1583345550
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#discussion_r1586147345
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/si/simple64/package.nix b/pkgs/by-name/si/simple64/package.nix
+> @@ -0,0 +1,99 @@
 > [...]
+> +    zlib
+> +    libpng
+> +    SDL2
+> +    SDL2_net
+> +    hidapi
+> +    qt6.qtbase
+> +    qt6.qtwebsockets
 > +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    qrcode
-> +    pillow
-> +  ];
-> +
-> +  # Can't use pythonImportsCheck since it calls some netbox specific modules
 
-This can be fixed by using something like this.
-
-https://github.com/NixOS/nixpkgs/pull/307786/files#diff-072632e3ed06eb61f815f4a38e9b79d1b9ed364add98c18ac0ccb704f1a104ceR23-R29
+Looks like this is not mentioned anywhere upstream.
+Is this just so that it gets added to `QT_PLUGIN_PATH` and `NIXPKGS_QT6_QML_IMPORT_PATH`, and that makes it work on wayland?

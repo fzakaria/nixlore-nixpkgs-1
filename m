@@ -1,49 +1,61 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename ayes-web -> BatteredBunny
-Date: Wed, 01 May 2024 12:03:58 +0000
-Message-ID: <308257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename ayes-web -> BatteredBunny
+Date: Wed, 01 May 2024 12:03:59 +0000
+Message-ID: <308257.patch.bd91a0d4ddd7@nixpkgs.nixlore.dev>
+In-Reply-To: <308257@nixpkgs.nixlore.dev>
+References: <308257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308257/commits/bd91a0d4ddd7c60d788275364c49e2bc3e86bc8e
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Renamed my github account
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                   | 12 ++++++------
+ pkgs/development/python-modules/gekko/default.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308257
-base-commit: e3cd6c03dbfbd9975dd720195b5b87a1fb29fe6e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b854584c8518..2644dd41bec7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2071,12 +2071,6 @@
+     githubId = 135230;
+     name = "Aycan iRiCAN";
+   };
+-  ayes-web = {
+-    email = "ayes2022@protonmail.com";
+-    github = "ayes-web";
+-    githubId = 52951851;
+-    name = "ayes-web";
+-  };
+   aynish = {
+     github = "Chickensoupwithrice";
+     githubId = 22575913;
+@@ -2264,6 +2258,12 @@
+     githubId = 576355;
+     name = "Bas van Dijk";
+   };
++  BatteredBunny = {
++    email = "ayes2022@protonmail.com";
++    github = "BatteredBunny";
++    githubId = 52951851;
++    name = "BatteredBunny";
++  };
+   BattleCh1cken = {
+     email = "BattleCh1cken@larkov.de";
+     github = "BattleCh1cken";
+diff --git a/pkgs/development/python-modules/gekko/default.nix b/pkgs/development/python-modules/gekko/default.nix
+index 24fd7423b8c3..d62c1f3dbfd1 100644
+--- a/pkgs/development/python-modules/gekko/default.nix
++++ b/pkgs/development/python-modules/gekko/default.nix
+@@ -33,6 +33,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/BYU-PRISM/GEKKO";
+     changelog = "https://github.com/BYU-PRISM/GEKKO/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ayes-web ];
++    maintainers = with maintainers; [ BatteredBunny ];
+   };
+ }

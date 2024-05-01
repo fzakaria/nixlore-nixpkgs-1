@@ -1,99 +1,123 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/49] SDL_gpu: 2019-01-24 -> 0-unstable-2022-06-24
-Date: Wed, 01 May 2024 22:02:04 +0000
-Message-ID: <308379.patch.232ab4014bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/49] SDL_image: migrate to by-name
+Date: Wed, 01 May 2024 22:02:05 +0000
+Message-ID: <308379.patch.d5bfe1b673f4@nixpkgs.nixlore.dev>
 In-Reply-To: <308379@nixpkgs.nixlore.dev>
 References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/232ab4014bf43a510da96c0567b3c75a5e652332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/d5bfe1b673f43fa57579e0dbe3c003b13e23e0bf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs design pattern
-- remove @piddend (inactive, https://github.com/NixOS/nixpkgs/issues/290642)
 ---
- pkgs/by-name/sd/SDL_gpu/package.nix | 60 ++++++++++++++++++-----------
- 1 file changed, 38 insertions(+), 22 deletions(-)
+ pkgs/by-name/sd/SDL_image/package.nix         | 38 +++++++++++++++++++
+ .../libraries/SDL_image/default.nix           | 38 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 38 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_image/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL_image/default.nix
 
-diff --git a/pkgs/by-name/sd/SDL_gpu/package.nix b/pkgs/by-name/sd/SDL_gpu/package.nix
-index dc52e6afeea7..d2fb9d98d26e 100644
---- a/pkgs/by-name/sd/SDL_gpu/package.nix
-+++ b/pkgs/by-name/sd/SDL_gpu/package.nix
-@@ -1,36 +1,52 @@
--{ lib, stdenv, fetchFromGitHub, cmake, SDL2, libGLU }:
-+{
-+  lib,
-+  SDL2,
-+  cmake,
-+  fetchFromGitHub,
-+  libGLU,
-+  pkg-config,
-+  stdenv,
-+}:
- 
--stdenv.mkDerivation {
--  pname = "SDL_gpu-unstable";
--  version = "2019-01-24";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "SDL_gpu";
-+  version = "0-unstable-2022-06-24";
- 
-   src = fetchFromGitHub {
-     owner = "grimfang4";
-     repo = "sdl-gpu";
--    rev = "e3d350b325a0e0d0b3007f69ede62313df46c6ef";
--    sha256 = "0kibcaim01inb6xxn4mr6affn4hm50vz9kahb5k9iz8dmdsrhxy1";
-+    rev = "e8ee3522ba0dbe72ca387d978e5f49a9f31e7ba0";
-+    hash = "sha256-z1ZuHh9hvno2h+kCKfe+uWa/S6/OLZWWgLZ0zs9HetQ=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ SDL2 libGLU ];
-+  nativeBuildInputs = [
-+    SDL2
-+    cmake
-+    pkg-config
+diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
+new file mode 100644
+index 000000000000..30f71bd3e520
+--- /dev/null
++++ b/pkgs/by-name/sd/SDL_image/package.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchurl, fetchpatch, SDL, libpng, libjpeg, libtiff, giflib, libXpm, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "SDL_image";
++  version = "1.2.12";
++
++  src = fetchurl {
++    url    = "https://www.libsdl.org/projects/SDL_image/release/${pname}-${version}.tar.gz";
++    sha256 = "16an9slbb8ci7d89wakkmyfvp7c0cval8xw4hkg0842nhhlp540b";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "CVE-2017-2887";
++      url = "https://github.com/libsdl-org/SDL_image/commit/e7723676825cd2b2ffef3316ec1879d7726618f2.patch";
++      includes = [ "IMG_xcf.c" ];
++      sha256 = "174ka2r95i29nlshzgp6x5vc68v7pi8lhzf33and2b1ms49g4jb7";
++    })
 +  ];
 +
-+  buildInputs = [
-+    SDL2
-+    libGLU
-+  ];
- 
-   cmakeFlags = [
--    "-DSDL_gpu_BUILD_DEMOS=OFF"
--    "-DSDL_gpu_BUILD_TOOLS=OFF"
--    "-DSDL_gpu_BUILD_VIDEO_TEST=OFF"
--    "-DSDL_gpu_BUILD_TESTS=OFF"
-+    (lib.cmakeBool "SDL_gpu_BUILD_DEMOS" false)
-+    (lib.cmakeBool "SDL_gpu_BUILD_TOOLS" false)
-+    (lib.cmakeBool "SDL_gpu_BUILD_VIDEO_TEST" false)
-+    (lib.cmakeBool "SDL_gpu_BUILD_TESTS" false)
-   ];
- 
--  patchPhase = ''
--    sed -ie '210s#''${OUTPUT_DIR}/lib#''${CMAKE_INSTALL_LIBDIR}#' src/CMakeLists.txt
--    sed -ie '213s#''${OUTPUT_DIR}/lib#''${CMAKE_INSTALL_LIBDIR}#' src/CMakeLists.txt
--  '';
-+  outputs = [ "out" "dev" ];
++  configureFlags = [
++    # Disable its dynamic loading or dlopen will fail because of no proper rpath
++    "--disable-jpg-shared"
++    "--disable-png-shared"
++    "--disable-tif-shared"
++  ] ++ lib.optional stdenv.isDarwin "--disable-sdltest";
 +
-+  strictDeps = true;
- 
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ SDL libpng libjpeg libtiff giflib libXpm ];
++
++  meta = with lib; {
++    description = "SDL image library";
++    homepage    = "http://www.libsdl.org/projects/SDL_image/";
++    maintainers = with maintainers; [ lovek323 ];
++    platforms   = platforms.unix;
++    license     = licenses.zlib;
++  };
++}
+diff --git a/pkgs/development/libraries/SDL_image/default.nix b/pkgs/development/libraries/SDL_image/default.nix
+deleted file mode 100644
+index 30f71bd3e520..000000000000
+--- a/pkgs/development/libraries/SDL_image/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch, SDL, libpng, libjpeg, libtiff, giflib, libXpm, pkg-config }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "SDL_image";
+-  version = "1.2.12";
+-
+-  src = fetchurl {
+-    url    = "https://www.libsdl.org/projects/SDL_image/release/${pname}-${version}.tar.gz";
+-    sha256 = "16an9slbb8ci7d89wakkmyfvp7c0cval8xw4hkg0842nhhlp540b";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2017-2887";
+-      url = "https://github.com/libsdl-org/SDL_image/commit/e7723676825cd2b2ffef3316ec1879d7726618f2.patch";
+-      includes = [ "IMG_xcf.c" ];
+-      sha256 = "174ka2r95i29nlshzgp6x5vc68v7pi8lhzf33and2b1ms49g4jb7";
+-    })
+-  ];
+-
+-  configureFlags = [
+-    # Disable its dynamic loading or dlopen will fail because of no proper rpath
+-    "--disable-jpg-shared"
+-    "--disable-png-shared"
+-    "--disable-tif-shared"
+-  ] ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ SDL libpng libjpeg libtiff giflib libXpm ];
+-
 -  meta = with lib; {
-+  meta = {
-     description = "A library for high-performance, modern 2D graphics with SDL written in C";
--    homepage = "https://github.com/grimfang4/sdl-gpu";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pmiddend ];
--    platforms = platforms.linux;
-+    homepage = "https://grimfang4.github.io/sdl-gpu";
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.sdl.members
-+                  ++ (with lib.maintainers; [ ]);
-+    inherit (SDL2.meta) platforms;
-   };
+-    description = "SDL image library";
+-    homepage    = "http://www.libsdl.org/projects/SDL_image/";
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms   = platforms.unix;
+-    license     = licenses.zlib;
+-  };
 -}
-+})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f8b1140e823..4ab03cf9e62f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24186,8 +24186,6 @@ with pkgs;
+ 
+   SDL_sixel = callPackage ../development/libraries/SDL_sixel { };
+ 
+-  SDL_image = callPackage ../development/libraries/SDL_image { };
+-
+   SDL_mixer = callPackage ../development/libraries/SDL_mixer { };
+ 
+   SDL_net = callPackage ../development/libraries/SDL_net { };

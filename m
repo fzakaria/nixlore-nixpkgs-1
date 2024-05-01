@@ -1,25 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: don't set ExecReload if enableReload is disabled
-Date: Wed, 01 May 2024 20:08:27 +0000
-Message-ID: <307076.rc1586770320@nixpkgs.nixlore.dev>
-In-Reply-To: <307076.patch.0244a8d5d771@nixpkgs.nixlore.dev>
-References: <307076@nixpkgs.nixlore.dev> <307076.patch.0244a8d5d771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] treewide: pin zig package in top-level instead of the function
+Date: Wed, 01 May 2024 20:28:37 +0000
+Message-ID: <307268.r2034400407@nixpkgs.nixlore.dev>
+In-Reply-To: <307268@nixpkgs.nixlore.dev>
+References: <307268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307076#discussion_r1586770320
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307268#pullrequestreview-2034400407
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -364,7 +364,7 @@ in
->          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
->          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
->          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
-> -        ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
-> +        ExecReload = [ "" ] ++ lib.optional cfg.enableReload ''${cfg.package}/bin/caddy reload ${runOptions} --force'';
+Approved.
 
-```suggestion
-        ExecReload = lib.optionals cfg.enableReload [ ''${lib.getExe cfg.package} reload ${runOptions} --force'' ];
-```
+I agree with this change. It makes the packages fit the [`by-name` guidelines specific mention of this case](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults). As I understand, these were part of the RFC introducing by-name, so I don't think this is the place for re-negotiating that.
+
+
+I also ran nixpkgs-review on this PR for both x86_64-linux and aarch64-darwin, and no packages were built, proving that no inputs were changed.
+
+Additionally, this blocks https://github.com/NixOS/nixpkgs/pull/308248, which is part of the 24.05 milestone.
+
+Reviewed-by: iFreilicht <iFreilicht@users.noreply.github.com>

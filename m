@@ -1,25 +1,27 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Blender darwin
-Date: Wed, 01 May 2024 15:50:37 +0000
-Message-ID: <307833.rc1586445912@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.rc1585951109@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.rc1585951109@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 16:01:18 +0000
+Message-ID: <307833.rc1586456082@nixpkgs.nixlore.dev>
+In-Reply-To: <307833.rc1585951915@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev> <307833.rc1585951915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1586445912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1586456082
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -164,19 +168,22 @@ stdenv.mkDerivation (finalAttrs: {
->  
->        # Blender supplies its own FindAlembic.cmake (incompatible with the Alembic-supplied config file)
->        "-DALEMBIC_INCLUDE_DIR=${lib.getDev alembic}/include"
-> -      "-DALEMBIC_LIBRARY=${lib.getLib alembic}/lib/libAlembic.so"
-> +      "-DALEMBIC_LIBRARY=${lib.getLib alembic}/lib/libAlembic.${
-> +        if stdenv.isDarwin then "dylib" else "so"
-> +      }"
+> diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  darwin,
+> +  libX11,
+> +  libXt,
+> +  libGL,
+> +  openimageio,
+> +  imath,
+> +  python3Packages,
+> +  python3
 
-ah! Thats what I had been looking for when I stumbled over this! Perfect
+actually this is just formated using the `nixfmt` formatter. Do you have a source/RFC/PR which suggest one formatter over the other?

@@ -1,34 +1,33 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/49] SDL_Pango: migrate to by-name
-Date: Wed, 01 May 2024 22:01:59 +0000
-Message-ID: <308379.patch.c2b8d53a357b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/49] SDL_Pango: refactor
+Date: Wed, 01 May 2024 22:02:00 +0000
+Message-ID: <308379.patch.0ae60219f1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <308379@nixpkgs.nixlore.dev>
 References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/c2b8d53a357bdc6fd8523259da89a128f54a674c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/0ae60219f1f2676f3e1a72511b49ce77ac6f2837
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- finalAttrs
+- no nested with
+- sdl team
 ---
- pkgs/by-name/sd/SDL_Pango/fixes.patch         | 148 ++++++++++++++++++
- pkgs/by-name/sd/SDL_Pango/package.nix         |  33 ++++
- .../libraries/SDL_Pango/default.nix           |  33 ----
- .../libraries/SDL_Pango/fixes.patch           | 148 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 181 insertions(+), 183 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL_Pango/fixes.patch
- create mode 100644 pkgs/by-name/sd/SDL_Pango/package.nix
- delete mode 100644 pkgs/development/libraries/SDL_Pango/default.nix
- delete mode 100644 pkgs/development/libraries/SDL_Pango/fixes.patch
+ pkgs/by-name/sd/SDL_Pango/0001-fixes.patch | 148 +++++++++++++++++++++
+ pkgs/by-name/sd/SDL_Pango/fixes.patch      | 148 ---------------------
+ pkgs/by-name/sd/SDL_Pango/package.nix      |  56 +++++---
+ 3 files changed, 188 insertions(+), 164 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_Pango/0001-fixes.patch
+ delete mode 100644 pkgs/by-name/sd/SDL_Pango/fixes.patch
 
-diff --git a/pkgs/by-name/sd/SDL_Pango/fixes.patch b/pkgs/by-name/sd/SDL_Pango/fixes.patch
+diff --git a/pkgs/by-name/sd/SDL_Pango/0001-fixes.patch b/pkgs/by-name/sd/SDL_Pango/0001-fixes.patch
 new file mode 100644
 index 000000000000..9703c0d4918f
 --- /dev/null
-+++ b/pkgs/by-name/sd/SDL_Pango/fixes.patch
++++ b/pkgs/by-name/sd/SDL_Pango/0001-fixes.patch
 @@ -0,0 +1,148 @@
 +diff --git a/SDL_Pango.pc.in b/SDL_Pango.pc.in
 +index 750d091..3af38ff 100644
@@ -178,88 +177,10 @@ index 000000000000..9703c0d4918f
 + extern DECLSPEC PangoFontMap* SDLCALL SDLPango_GetPangoFontMap(
 +     SDLPango_Context *context);
 + 
-diff --git a/pkgs/by-name/sd/SDL_Pango/package.nix b/pkgs/by-name/sd/SDL_Pango/package.nix
-new file mode 100644
-index 000000000000..e24af838c65e
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL_Pango/package.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchpatch, fetchurl, SDL, autoreconfHook, pango, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "SDL_Pango";
-+  version = "0.1.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/sdlpango/${pname}-${version}.tar.gz";
-+    sha256 = "197baw1dsg0p4pljs5k0fshbyki00r4l49m1drlpqw6ggawx6xbz";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://sources.debian.org/data/main/s/sdlpango/0.1.2-6/debian/patches/api_additions.patch";
-+      sha256 = "00p5ry5gd3ixm257p9i2c4jg0qj8ipk8nf56l7c9fma8id3zxyld";
-+    })
-+    ./fixes.patch
-+  ];
-+
-+  preConfigure = "autoreconf -i -f";
-+  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  buildInputs = [ SDL pango ];
-+
-+  meta = with lib; {
-+    description = "Connects the Pango rendering engine to SDL";
-+    license = licenses.lgpl21Plus;
-+    platforms = platforms.all;
-+    homepage = "https://sdlpango.sourceforge.net/";
-+    maintainers = with maintainers; [ puckipedia ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/SDL_Pango/default.nix b/pkgs/development/libraries/SDL_Pango/default.nix
-deleted file mode 100644
-index e24af838c65e..000000000000
---- a/pkgs/development/libraries/SDL_Pango/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, stdenv, fetchpatch, fetchurl, SDL, autoreconfHook, pango, pkg-config }:
--
--stdenv.mkDerivation rec {
--  pname = "SDL_Pango";
--  version = "0.1.2";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/sdlpango/${pname}-${version}.tar.gz";
--    sha256 = "197baw1dsg0p4pljs5k0fshbyki00r4l49m1drlpqw6ggawx6xbz";
--  };
--
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/s/sdlpango/0.1.2-6/debian/patches/api_additions.patch";
--      sha256 = "00p5ry5gd3ixm257p9i2c4jg0qj8ipk8nf56l7c9fma8id3zxyld";
--    })
--    ./fixes.patch
--  ];
--
--  preConfigure = "autoreconf -i -f";
--  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
--
--  nativeBuildInputs = [ pkg-config autoreconfHook ];
--  buildInputs = [ SDL pango ];
--
--  meta = with lib; {
--    description = "Connects the Pango rendering engine to SDL";
--    license = licenses.lgpl21Plus;
--    platforms = platforms.all;
--    homepage = "https://sdlpango.sourceforge.net/";
--    maintainers = with maintainers; [ puckipedia ];
--  };
--}
-diff --git a/pkgs/development/libraries/SDL_Pango/fixes.patch b/pkgs/development/libraries/SDL_Pango/fixes.patch
+diff --git a/pkgs/by-name/sd/SDL_Pango/fixes.patch b/pkgs/by-name/sd/SDL_Pango/fixes.patch
 deleted file mode 100644
 index 9703c0d4918f..000000000000
---- a/pkgs/development/libraries/SDL_Pango/fixes.patch
+--- a/pkgs/by-name/sd/SDL_Pango/fixes.patch
 +++ /dev/null
 @@ -1,148 +0,0 @@
 -diff --git a/SDL_Pango.pc.in b/SDL_Pango.pc.in
@@ -410,16 +331,81 @@ index 9703c0d4918f..000000000000
 - extern DECLSPEC PangoFontMap* SDLCALL SDLPango_GetPangoFontMap(
 -     SDLPango_Context *context);
 - 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9f0fb9cc21a..efa0a00fb51f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24196,8 +24196,6 @@ with pkgs;
+diff --git a/pkgs/by-name/sd/SDL_Pango/package.nix b/pkgs/by-name/sd/SDL_Pango/package.nix
+index e24af838c65e..8c4160d98684 100644
+--- a/pkgs/by-name/sd/SDL_Pango/package.nix
++++ b/pkgs/by-name/sd/SDL_Pango/package.nix
+@@ -1,33 +1,57 @@
+-{ lib, stdenv, fetchpatch, fetchurl, SDL, autoreconfHook, pango, pkg-config }:
++{
++  lib,
++  SDL,
++  autoreconfHook,
++  fetchpatch,
++  fetchurl,
++  pango,
++  pkg-config,
++  stdenv,
++  # Boolean flags
++  enableSdltest ? (!stdenv.isDarwin),
++}:
  
-   SDL_net = callPackage ../development/libraries/SDL_net { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL_Pango";
+   version = "0.1.2";
  
--  SDL_Pango = callPackage ../development/libraries/SDL_Pango { };
--
-   SDL_sound = callPackage ../development/libraries/SDL_sound { };
+   src = fetchurl {
+-    url = "mirror://sourceforge/sdlpango/${pname}-${version}.tar.gz";
+-    sha256 = "197baw1dsg0p4pljs5k0fshbyki00r4l49m1drlpqw6ggawx6xbz";
++    url = "mirror://sourceforge/sdlpango/SDL_Pango-${finalAttrs.version}.tar.gz";
++    hash = "sha256-f3XTuXrPcHxpbqEmQkkGIE6/oHZgFi3pJRc83QJX66Q=";
+   };
  
-   SDL_stretch= callPackage ../development/libraries/SDL_stretch { };
+   patches = [
+     (fetchpatch {
++      name = "0000-api_additions.patch";
+       url = "https://sources.debian.org/data/main/s/sdlpango/0.1.2-6/debian/patches/api_additions.patch";
+-      sha256 = "00p5ry5gd3ixm257p9i2c4jg0qj8ipk8nf56l7c9fma8id3zxyld";
++      hash = "sha256-jfr+R4tIVZfYoaY4i+aNSGLwJGEipnuKqD2O9orP5QI=";
+     })
+-    ./fixes.patch
++    ./0001-fixes.patch
+   ];
+ 
+-  preConfigure = "autoreconf -i -f";
+-  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++  nativeBuildInputs = [
++    SDL
++    autoreconfHook
++    pkg-config
++  ];
+ 
+-  nativeBuildInputs = [ pkg-config autoreconfHook ];
+-  buildInputs = [ SDL pango ];
++  buildInputs = [
++    SDL
++    pango
++  ];
+ 
+-  meta = with lib; {
+-    description = "Connects the Pango rendering engine to SDL";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.all;
++  configureFlags = [
++    (lib.enableFeature enableSdltest "sdltest")
++  ];
++
++  strictDeps = true;
++
++  meta = {
+     homepage = "https://sdlpango.sourceforge.net/";
+-    maintainers = with maintainers; [ puckipedia ];
++    description = "Connects the Pango rendering engine to SDL";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = lib.teams.sdl.members
++                  ++ (with lib.maintainers; [ puckipedia ]);
++    inherit (SDL.meta) platforms;
+   };
+-}
++})

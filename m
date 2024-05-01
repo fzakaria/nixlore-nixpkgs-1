@@ -1,57 +1,85 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] google-chrome: move independently of `chromium`, add jnsgruk as maintainer, remove leftover `google-chrome-{beta,dev}` code paths
-Date: Wed, 01 May 2024 22:28:32 +0000
-Message-ID: <308383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] google-chrome: remove leftover `google-chrome-{beta,dev}` code paths
+Date: Wed, 01 May 2024 22:28:33 +0000
+Message-ID: <308383.patch.dfd28b0c05d5@nixpkgs.nixlore.dev>
+In-Reply-To: <308383@nixpkgs.nixlore.dev>
+References: <308383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308383/commits/dfd28b0c05d52782f821dbdf5e710a0a5c80d355
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Please see the commit message bodies for details.
-
-Security label, because this also contains the security fixes from #308358 (version 124.0.6367.118).
-
-Thanks a lot @jnsgruk! :)
-Feel free to ping me from time to time if you need help. I can't promise I'll respond (something something already at capacity) but don't feel like you are completely on your own.
-
-I believe this will be extremely low maintenance (e.g. build fixes), besides the very frequent version bumps.
-
-And @r-ryantm will likely help you as well :)
-
-Though please keep in mind, that you need to add the backport label to all update PRs.
-
-Ref #306010
-
-cc @jnsgruk @primeos
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) 
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Those are leftovers from when `google-chrome-{beta,dev}` were removed
+due to lack of maintenance in 59719f787e94f39e64e9086d08eaedd8a9e61b22.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/308383
-base-commit: 8937b370727c9f8030a66449ab3ad0f9b5309069
+ .../browsers/google-chrome/default.nix        | 24 ++++---------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 17b7e288f0a6..55506187c78a 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -28,9 +28,6 @@
+ ## Gentoo
+ , bzip2, libcap
+ 
+-# Which distribution channel to use.
+-, channel ? "stable"
+-
+ # Necessary for USB audio devices.
+ , pulseSupport ? true, libpulseaudio
+ 
+@@ -70,16 +67,10 @@ let
+     ++ lib.optional libvaSupport libva
+     ++ [ gtk3 gtk4 ];
+ 
+-  suffix = lib.optionalString (channel != "stable") "-${channel}";
+-
+-  crashpadHandlerBinary = if lib.versionAtLeast version "94"
+-    then "chrome_crashpad_handler"
+-    else "crashpad_handler";
+-
+ in stdenv.mkDerivation {
+   inherit version;
+ 
+-  name = "google-chrome${suffix}-${version}";
++  pname = "google-chrome";
+ 
+   src = chromium.chromeSrc;
+ 
+@@ -103,11 +94,8 @@ in stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    case ${channel} in
+-      beta) appname=chrome-beta      dist=beta     ;;
+-      dev)  appname=chrome-unstable  dist=unstable ;;
+-      *)    appname=chrome           dist=stable   ;;
+-    esac
++    appname=chrome
++    dist=stable
+ 
+     exe=$out/bin/google-chrome-$dist
+ 
+@@ -149,7 +137,7 @@ in stdenv.mkDerivation {
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+       --add-flags ${lib.escapeShellArg commandLineArgs}
+ 
+-    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,${crashpadHandlerBinary}}; do
++    for elf in $out/share/google/$appname/{chrome,chrome-sandbox,chrome_crashpad_handler}; do
+       patchelf --set-rpath $rpath $elf
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $elf
+     done
+@@ -167,8 +155,6 @@ in stdenv.mkDerivation {
+     # will try to merge PRs and respond to issues but I'm not actually using
+     # Google Chrome.
+     platforms = [ "x86_64-linux" ];
+-    mainProgram =
+-      if (channel == "dev") then "google-chrome-unstable"
+-      else "google-chrome-${channel}";
++    mainProgram = "google-chrome-stable";
+   };
+ }

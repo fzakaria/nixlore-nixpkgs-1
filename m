@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] aws-c-sdkutils: 0.1.15 -> 0.1.16
-Date: Wed, 01 May 2024 01:58:50 +0000
-Message-ID: <308140.patch.c11f7488c768@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] aws-c-cal: 0.6.10 -> 0.6.12
+Date: Wed, 01 May 2024 01:58:51 +0000
+Message-ID: <308140.patch.39c439c0d720@nixpkgs.nixlore.dev>
 In-Reply-To: <308140@nixpkgs.nixlore.dev>
 References: <308140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308140/commits/c11f7488c768f40dbdc7f3a215ddd6e9220d6b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308140/commits/39c439c0d7207233d1257e834b67147b1dbd399c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-sdkutils/compare/v0.1.15...v0.1.16
+Diff: https://github.com/awslabs/aws-c-cal/compare/v0.6.10...v0.6.12
 ---
- pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-cal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-index 7ced8b5a415d..dc5dc02f6242 100644
---- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
-+++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/libraries/aws-c-cal/default.nix b/pkgs/development/libraries/aws-c-cal/default.nix
+index 0188c8937c90..5f4c303265d9 100644
+--- a/pkgs/development/libraries/aws-c-cal/default.nix
++++ b/pkgs/development/libraries/aws-c-cal/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "aws-c-sdkutils";
--  version = "0.1.15";
-+  version = "0.1.16";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-c-cal";
+-  version = "0.6.10";
++  version = "0.6.12";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-sdkutils";
-     rev = "v${version}";
--    hash = "sha256-RTRDbdv+QmRG0Sk/R9qhl45WYEVyl+M0EceLFsoONTI=";
-+    hash = "sha256-ih7U2uP5FrBx6or1Rp/k+HWDE6evEZyNM//wsPxH9Qo=";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-rzJypIf0DrKI/2Wt5vFop34dL+KYTeCfWC0RflZpiMo=";
++    hash = "sha256-aegK01wYdOc6RGNVf/dZKn1HkqQr+yEblcu6hnlMZE4=";
    };
  
-   nativeBuildInputs = [
+   patches = [

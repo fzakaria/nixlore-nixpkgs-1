@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.11.2.1446 -> 1.11.3.1456
-Date: Wed, 01 May 2024 11:18:02 +0000
-Message-ID: <307800.closed.1714562282@nixpkgs.nixlore.dev>
-In-Reply-To: <307800@nixpkgs.nixlore.dev>
-References: <307800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] testers.hasPkgConfigModules: add optional version check
+Date: Wed, 01 May 2024 11:19:39 +0000
+Message-ID: <307770.c2088307916@nixpkgs.nixlore.dev>
+In-Reply-To: <307770@nixpkgs.nixlore.dev>
+References: <307770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307800
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307770#issuecomment-2088307916
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@roberth Could you confirm this is OK to merge for you, now there are tests?

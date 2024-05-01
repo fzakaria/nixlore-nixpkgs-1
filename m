@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nextcloud29: init at 29.0.0, nextcloud27: 27.1.8 -> 27.1.9, nextcloud28: 28.0.4 -> 28.0.5
-Date: Wed, 01 May 2024 12:09:18 +0000
-Message-ID: <306595.c2088377605@nixpkgs.nixlore.dev>
-In-Reply-To: <306595@nixpkgs.nixlore.dev>
-References: <306595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.12.4 -> 2.13.0
+Date: Wed, 01 May 2024 16:10:10 +0000
+Message-ID: <307020.c2088694350@nixpkgs.nixlore.dev>
+In-Reply-To: <307020@nixpkgs.nixlore.dev>
+References: <307020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306595#issuecomment-2088377605
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307020#issuecomment-2088694350
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport: https://github.com/NixOS/nixpkgs/pull/308261
+I enabled local-ai locally via
+```
+  imports = [
+    "${modulesPath}/../../pkgs/by-name/lo/local-ai/module.nix"
+  ];
+
+  services.local-ai.enable = true;
+```
+is this a conscious decision not to expose the module for now ? dont want to deal with the process or are you waiting for it to be better ? It could benefit from a freeformat `settings` now that localai config can live in a file.

@@ -1,41 +1,60 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] libxmlb: 0.3.18 -> 0.3.19
-Date: Wed, 01 May 2024 04:53:10 +0000
-Message-ID: <308159.patch.30e655fe86c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] tracker: 3.7.1 -> 3.7.2
+Date: Wed, 01 May 2024 04:53:11 +0000
+Message-ID: <308159.patch.bec370d3065e@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/30e655fe86c04ac058b84ed6a3230919b515af22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/bec370d3065eba3599f5c3143374eae287664df8
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/hughsie/libxmlb/releases/tag/0.3.19
+Changes: https://gitlab.gnome.org/GNOME/tracker/-/blob/3.7.2/NEWS
 ---
- pkgs/development/libraries/libxmlb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tracker/default.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxmlb/default.nix b/pkgs/development/libraries/libxmlb/default.nix
-index cb790f52acb7..c26807a67952 100644
---- a/pkgs/development/libraries/libxmlb/default.nix
-+++ b/pkgs/development/libraries/libxmlb/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index e10e94b713a6..9306675876c9 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , gettext
+ , meson
+ , mesonEmulatorHook
+@@ -35,26 +34,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "libxmlb";
--  version = "0.3.18";
-+  version = "0.3.19";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tracker";
+-  version = "3.7.1";
++  version = "3.7.2";
  
-   outputs = [ "out" "lib" "dev" "devdoc" "installedTests" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "hughsie";
-     repo = "libxmlb";
-     rev = version;
--    hash = "sha256-usVisj05BVLGD2b48Xpcu0xPOix13pO8FrKVHCYvlb8=";
-+    hash = "sha256-gXLWHkT+h/wvmmi7PyIx16gbeYznVOT7CwuBgF3bjOY=";
+   src = fetchurl {
+     url = with finalAttrs; "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-zZG4he6YOc3lOH+OBe0kpxCNFidinLaxsqpRqWA+Ewo=";
++    hash = "sha256-3ryqKR5Gr63Bz2olHxfvsCRAqki/9kPXjGESOAfc4A8=";
    };
  
-   patches = [
+-  patches = [
+-    # sqlite-3.45.3 compatibility upstream fix:
+-    #   https://gitlab.gnome.org/GNOME/tracker/-/merge_requests/665
+-    # TODO: remove with a next release
+-    (fetchpatch {
+-      name = "sqlite-3.45.3.patch";
+-      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/0c576af6df5af2f1b8df9841fbb566fa52a4e382.patch";
+-      hash = "sha256-NYZ6xPbmkO283eboRl205OQ0C7NpL/zd2RcWGsMZfrc=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   depsBuildBuild = [

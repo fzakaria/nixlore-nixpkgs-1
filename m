@@ -1,52 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Runtime failure: tracy
-Date: Wed, 01 May 2024 09:11:49 +0000
-Message-ID: <308220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmmp: 2.1.6 -> 2.1.7
+Date: Wed, 01 May 2024 09:11:54 +0000
+Message-ID: <308168.r2033295105@nixpkgs.nixlore.dev>
+In-Reply-To: <308168@nixpkgs.nixlore.dev>
+References: <308168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308220
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308168#pullrequestreview-2033295105
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-```
-Error 65544: Wayland: Failed to load libwayland-client
-terminate called without an active exception
-zsh: abort (core dumped)  result/bin/tracy
-```
-
-### Steps To Reproduce
-1. Run `tracy`
-
-### Expected behavior
-No crash
-
-### Screenshots
-n/a
-
-### Additional context
-n/a
-
-### Notify maintainers
-@mpickering @nagisa @paveloom
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308220
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

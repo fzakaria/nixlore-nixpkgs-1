@@ -1,58 +1,35 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kanidm: 1.1.0-rc.16 -> 1.2.0
-Date: Wed, 01 May 2024 13:50:49 +0000
-Message-ID: <308286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kanidm: move to by-name
+Date: Wed, 01 May 2024 13:50:50 +0000
+Message-ID: <308286.patch.9e0290f49acb@nixpkgs.nixlore.dev>
+In-Reply-To: <308286@nixpkgs.nixlore.dev>
+References: <308286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308286/commits/9e0290f49acb2b91b0c7509a837cd4f4d4a21963
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/kanidm/kanidm/releases/tag/v1.2.0
-
-Added updatescript, and removed Cargo.lock as no more git deps.
-
-New release process documented here:
-
-https://github.com/kanidm/kanidm/blob/a67d1f51607d92338dd17f62c2b29cabeed18953/book/src/support.md
-
-Re-ordered test and removed anonymous login as logout no longer works:
-[info]: Ignoring request to logout session - these sessions are not recorded
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kanidm/Cargo.lock  | 6893 ++++++++++++++++++++++++++++
+ pkgs/by-name/ka/kanidm/package.nix |  100 +
+ pkgs/servers/kanidm/Cargo.lock     | 6893 ----------------------------
+ pkgs/servers/kanidm/default.nix    |  100 -
+ pkgs/top-level/all-packages.nix    |    2 -
+ 5 files changed, 6993 insertions(+), 6995 deletions(-)
+ create mode 100644 pkgs/by-name/ka/kanidm/Cargo.lock
+ create mode 100644 pkgs/by-name/ka/kanidm/package.nix
+ delete mode 100644 pkgs/servers/kanidm/Cargo.lock
+ delete mode 100644 pkgs/servers/kanidm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 345078 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/by-name/ka/kanidm/Cargo.lock b/pkgs/by-name/ka/kanidm/Cargo.lock
+diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
+diff --git a/pkgs/servers/kanidm/Cargo.lock b/pkgs/servers/kanidm/Cargo.lock
+diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308286
-base-commit: 3e8b4684bc586e5bcdc15223b840234e2424ce2d
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9e0290f49acb2b91b0c7509a837cd4f4d4a21963.patch

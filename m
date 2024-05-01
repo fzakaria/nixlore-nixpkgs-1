@@ -1,15 +1,34 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #306557 from wineee/wayland-protocols-1.35
-Date: Wed, 01 May 2024 04:53:02 +0000
-Message-ID: <308159.patch.1c2f95a56035@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] cargo,clippy,rustc,rustfmt: 1.77.1 -> 1.77.2
+Date: Wed, 01 May 2024 04:53:03 +0000
+Message-ID: <308159.patch.b0a2a754fee6@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/1c2f95a5603554dd67065e219e3782d971adbb61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/b0a2a754fee66bbc5f5075510ec8efbad0baf187
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1c2f95a5603554dd67065e219e3782d971adbb61 is a merge and has no patch of its own.]
+Fixes: CVE-2024-24576
+---
+ pkgs/development/compilers/rust/1_77.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/1_77.nix b/pkgs/development/compilers/rust/1_77.nix
+index 24c1b7bcb534..ab501aba8ffb 100644
+--- a/pkgs/development/compilers/rust/1_77.nix
++++ b/pkgs/development/compilers/rust/1_77.nix
+@@ -19,8 +19,8 @@
+ } @ args:
+ 
+ import ./default.nix {
+-  rustcVersion = "1.77.1";
+-  rustcSha256 = "7hBuTFafUtujtbKCsQWCD4a9j2s9CcBrjc6C+xuzpKE=";
++  rustcVersion = "1.77.2";
++  rustcSha256 = "xhRX749ZZjj928dxZ3iy9rmf8SUTo7DxOZTDvFIWOMM=";
+ 
+   llvmSharedForBuild = pkgsBuildBuild.llvmPackages_17.libllvm.override { enableSharedLibraries = true; };
+   llvmSharedForHost = pkgsBuildHost.llvmPackages_17.libllvm.override { enableSharedLibraries = true; };

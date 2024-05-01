@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ml-dtypes: 0.3.2 -> 0.4.0
-Date: Tue, 30 Apr 2024 14:41:32 +0000
-Message-ID: <300752.merged.1714488092@nixpkgs.nixlore.dev>
-In-Reply-To: <300752@nixpkgs.nixlore.dev>
-References: <300752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-pages: 6.05.01 -> 6.7
+Date: Wed, 01 May 2024 19:15:52 +0000
+Message-ID: <300797.c2088956037@nixpkgs.nixlore.dev>
+In-Reply-To: <300797@nixpkgs.nixlore.dev>
+References: <300797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300752
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300797#issuecomment-2088956037
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80f0095806791c7d47c2b0a839b9db091ec2d5ab.
+@trofi @marsam Why does this remove the manpath fix?
+https://github.com/NixOS/nixpkgs/pull/300797/files#diff-3ba2ce83a72b6085a66e9971f4b5187c53b36fece5a7720ac968219d1b4657b2L21
+
+I don't know if I'm dong something (else) wrong, but this breaks using `nix-shell -p man-pages`.
+
+Please fix.
+
+If it's appropriate to fix, it would be good to add the same fix to man-pages-posix and linux-manual as well.

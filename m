@@ -1,257 +1,342 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] freebsd: Include more version info and update
-Date: Wed, 01 May 2024 01:47:47 +0000
-Message-ID: <308138.patch.8bbf167e3ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] freebsdBranches{,Cross}: Init
+Date: Wed, 01 May 2024 01:47:48 +0000
+Message-ID: <308138.patch.b64a9bb1a9b7@nixpkgs.nixlore.dev>
 In-Reply-To: <308138@nixpkgs.nixlore.dev>
 References: <308138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308138/commits/8bbf167e3ba74e7c98178be14f7397e281d78801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308138/commits/b64a9bb1a9b70726a5ee9fe1cd5daba0eef8cadf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want to know the minor versions.
+This creates multiple package sets for different versions. The other
+versions don't yet work, but that will be fixed in subsequent PRs.
 
-We want to know the patch versions too, where possible. We get those
-either from the branch when it is the form `RELEASE-p<patch>`, or from
-the tag when its in the form `release/<major>.<minor>.<patch>`.
+Push versionData into package set so that it can be overridden
+
+Co-Authored-By: Audrey Dutcher <audrey@rhelmot.io>
+Co-Authored-By: Artemis Tosini <me@artem.ist>
 ---
- pkgs/os-specific/bsd/freebsd/update.py     | 22 +++++++-
- pkgs/os-specific/bsd/freebsd/versions.json | 59 +++++++++++++++-------
- 2 files changed, 61 insertions(+), 20 deletions(-)
+ .../bsd/freebsd/default-branch.nix            | 39 ++++++++++
+ pkgs/os-specific/bsd/freebsd/default.nix      | 72 -------------------
+ pkgs/os-specific/bsd/freebsd/package-set.nix  | 71 ++++++++++++++++++
+ pkgs/os-specific/bsd/freebsd/versions.nix     | 45 ++++++++++++
+ pkgs/top-level/all-packages.nix               | 14 ++--
+ pkgs/top-level/config.nix                     |  8 +++
+ pkgs/top-level/release-attrpaths-superset.nix |  1 +
+ 7 files changed, 174 insertions(+), 76 deletions(-)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/default-branch.nix
+ delete mode 100644 pkgs/os-specific/bsd/freebsd/default.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/package-set.nix
+ create mode 100644 pkgs/os-specific/bsd/freebsd/versions.nix
 
-diff --git a/pkgs/os-specific/bsd/freebsd/update.py b/pkgs/os-specific/bsd/freebsd/update.py
-index cd20f67148fa..533a871a4b04 100755
---- a/pkgs/os-specific/bsd/freebsd/update.py
-+++ b/pkgs/os-specific/bsd/freebsd/update.py
-@@ -16,6 +16,7 @@ import typing
- import urllib.request
- 
- _QUERY_VERSION_PATTERN = re.compile('^([A-Z]+)="(.+)"$')
-+_RELEASE_PATCH_PATTERN = re.compile('^RELEASE-p([0-9]+)$')
- BASE_DIR = os.path.dirname(os.path.abspath(__file__))
- MIN_VERSION = packaging.version.Version("13.0.0")
- MAIN_BRANCH = "main"
-@@ -60,7 +61,16 @@ def query_version(repo: git.Repo) -> dict[str, typing.Any]:
-             continue
-         fields[m[1].lower()] = m[2]
- 
--    fields["major"] = packaging.version.parse(fields["revision"]).major
-+    parsed = packaging.version.parse(fields["revision"])
-+    fields["major"] = parsed.major
-+    fields["minor"] = parsed.minor
+diff --git a/pkgs/os-specific/bsd/freebsd/default-branch.nix b/pkgs/os-specific/bsd/freebsd/default-branch.nix
+new file mode 100644
+index 000000000000..df13357aca41
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/default-branch.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  config,
++  freebsdBranches,
++  freebsdBranchesCross,
++}:
 +
-+    # Extract the patch number from `RELAESE-p<patch>`, which is used
-+    # e.g. in the "releng" branches.
-+    m = _RELEASE_PATCH_PATTERN.match(fields["branch"])
-+    if m is not None:
-+        fields["patch"] = m[1]
++let
++  branch =
++    let
++      fallbackBranch = "release/13.1.0";
++      envBranch = builtins.getEnv "NIXPKGS_FREEBSD_BRANCH";
++      selectedBranch =
++        if config.freebsdBranch != null then
++          config.freebsdBranch
++        else if envBranch != "" then
++          envBranch
++        else
++          null;
++      chosenBranch = if selectedBranch != null then selectedBranch else fallbackBranch;
++    in
++    if freebsdBranches ? ${chosenBranch} then
++      chosenBranch
++    else
++      throw ''
++        Unknown FreeBSD branch ${chosenBranch}!
++        FreeBSD branches normally look like one of:
++        * `release/<major>.<minor>.0` for tagged releases without security updates
++        * `releng/<major>.<minor>` for release update branches with security updates
++        * `stable/<major>` for stable versions working towards the next minor release
++        * `main` for the latest development version
 +
-     return fields
- 
- 
-@@ -95,7 +105,7 @@ def handle_commit(
-         "ref": ref_name,
-         "refType": ref_type,
-         "supported": ref_name in supported_refs,
--        "version": query_version(repo),
-+        "version": version,
-     }
- 
- 
-@@ -151,6 +161,14 @@ def main() -> None:
-         result = handle_commit(
-             repo, tag.commit, tag.name, "tag", supported_refs, old_versions
-         )
++        Set one with the NIXPKGS_FREEBSD_BRANCH environment variable or by setting `nixpkgs.config.freebsdBranch`.
++      '';
++in
++{
++  freebsd = freebsdBranches.${branch};
++  freebsdCross = freebsdBranchesCross.${branch};
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
+deleted file mode 100644
+index b7cf5484c9e9..000000000000
+--- a/pkgs/os-specific/bsd/freebsd/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{ stdenv, lib, stdenvNoCC
+-, makeScopeWithSplicing', generateSplicesForMkScope
+-, buildPackages
+-, fetchgit, fetchzip
+-}:
+-
+-let
+-  inherit (buildPackages.buildPackages) rsync;
+-
+-  versions = builtins.fromJSON (builtins.readFile ./versions.json);
+-
+-  version = "13.1.0";
+-  branch = "release/${version}";
+-
+-in makeScopeWithSplicing' {
+-  otherSplices = generateSplicesForMkScope "freebsd";
+-  f = (self: lib.packagesFromDirectoryRecursive {
+-    callPackage = self.callPackage;
+-    directory = ./pkgs;
+-  } // {
+-    sourceData = versions.${branch};
+-
+-    ports = fetchzip {
+-      url = "https://cgit.freebsd.org/ports/snapshot/ports-dde3b2b456c3a4bdd217d0bf3684231cc3724a0a.tar.gz";
+-      sha256 = "BpHqJfnGOeTE7tkFJBx0Wk8ryalmf4KNTit/Coh026E=";
+-    };
+-
+-    compatIfNeeded = lib.optional (!stdenvNoCC.hostPlatform.isFreeBSD) self.compat;
+-    freebsd-lib = import ./lib { inherit version; };
+-
+-    # The manual callPackages below should in principle be unnecessary, but are
+-    # necessary. See note in ../netbsd/default.nix
+-
+-    compat = self.callPackage ./pkgs/compat/package.nix {
+-      inherit stdenv;
+-      inherit (buildPackages.freebsd) makeMinimal boot-install;
+-    };
+-
+-    csu = self.callPackage ./pkgs/csu.nix {
+-      inherit (buildPackages.freebsd) makeMinimal install gencat;
+-      inherit (self) include;
+-    };
+-
+-    include = self.callPackage ./pkgs/include/package.nix {
+-      inherit (buildPackages.freebsd) makeMinimal install rpcgen;
+-    };
+-
+-    install = self.callPackage ./pkgs/install.nix {
+-      inherit (buildPackages.freebsd) makeMinimal;
+-      inherit (self) mtree libnetbsd;
+-    };
+-
+-    libc = self.callPackage ./pkgs/libc/package.nix {
+-      inherit (buildPackages.freebsd) makeMinimal install gencat rpcgen;
+-      inherit (self) csu include;
+-    };
+-
+-    libnetbsd = self.callPackage ./pkgs/libnetbsd/package.nix {
+-      inherit (buildPackages.freebsd) makeMinimal;
+-    };
+-
+-    mkDerivation = self.callPackage ./pkgs/mkDerivation.nix {
+-      inherit stdenv;
+-      inherit (buildPackages.freebsd) makeMinimal install tsort;
+-    };
+-
+-    makeMinimal = self.callPackage ./pkgs/makeMinimal.nix {
+-      inherit (self) make;
+-    };
+-
+-  });
+-}
+diff --git a/pkgs/os-specific/bsd/freebsd/package-set.nix b/pkgs/os-specific/bsd/freebsd/package-set.nix
+new file mode 100644
+index 000000000000..363e6693b93e
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/package-set.nix
+@@ -0,0 +1,71 @@
++{ stdenv, lib, stdenvNoCC
++, fetchzip
++, sourceData, versionData, buildFreebsd
++}:
 +
-+        # Hack in the patch version from parsing the tag, if we didn't
-+        # get one from the "branch" field (from newvers). This is
-+        # probably 0.
-+        versionObj = result["version"]
-+        if "patch" not in versionObj:
-+            versionObj["patch"] = version.micro
++self:
 +
-         versions[tag.name] = result
++lib.packagesFromDirectoryRecursive {
++  callPackage = self.callPackage;
++  directory = ./pkgs;
++} // {
++  inherit sourceData versionData;
++
++  # Keep the crawled portion of Nixpkgs finite.
++  buildFreebsd = lib.dontRecurseIntoAttrs buildFreebsd;
++
++  ports = fetchzip {
++    url = "https://cgit.freebsd.org/ports/snapshot/ports-dde3b2b456c3a4bdd217d0bf3684231cc3724a0a.tar.gz";
++    sha256 = "BpHqJfnGOeTE7tkFJBx0Wk8ryalmf4KNTit/Coh026E=";
++  };
++
++  compatIfNeeded = lib.optional (!stdenvNoCC.hostPlatform.isFreeBSD) self.compat;
++  freebsd-lib = import ./lib {
++    version = lib.concatStringsSep "." (map toString (lib.filter (x: x != null) [
++      self.versionData.major
++      self.versionData.minor
++      self.versionData.patch or null
++    ]));
++  };
++
++  # The manual callPackages below should in principle be unnecessary, but are
++  # necessary. See note in ../netbsd/default.nix
++
++  compat = self.callPackage ./pkgs/compat/package.nix {
++    inherit stdenv;
++    inherit (buildFreebsd) makeMinimal boot-install;
++  };
++
++  csu = self.callPackage ./pkgs/csu.nix {
++    inherit (buildFreebsd) makeMinimal install gencat;
++    inherit (self) include;
++  };
++
++  include = self.callPackage ./pkgs/include/package.nix {
++    inherit (buildFreebsd) makeMinimal install rpcgen;
++  };
++
++  install = self.callPackage ./pkgs/install.nix {
++    inherit (buildFreebsd) makeMinimal;
++    inherit (self) mtree libnetbsd;
++  };
++
++  libc = self.callPackage ./pkgs/libc/package.nix {
++    inherit (buildFreebsd) makeMinimal install gencat rpcgen;
++    inherit (self) csu include;
++  };
++
++  libnetbsd = self.callPackage ./pkgs/libnetbsd/package.nix {
++    inherit (buildFreebsd) makeMinimal;
++  };
++
++  mkDerivation = self.callPackage ./pkgs/mkDerivation.nix {
++    inherit stdenv;
++    inherit (buildFreebsd) makeMinimal install tsort;
++  };
++
++  makeMinimal = self.callPackage ./pkgs/makeMinimal.nix {
++    inherit (self) make;
++  };
++
++}
+diff --git a/pkgs/os-specific/bsd/freebsd/versions.nix b/pkgs/os-specific/bsd/freebsd/versions.nix
+new file mode 100644
+index 000000000000..4acfd5b6198b
+--- /dev/null
++++ b/pkgs/os-specific/bsd/freebsd/versions.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  config,
++  makeScopeWithSplicing',
++  generateSplicesForMkScope,
++  callPackage,
++  crossLibcStdenv,
++}:
++
++let
++  versions = builtins.fromJSON (builtins.readFile ./versions.json);
++
++  # `./package-set.nix` should never know the name of the package set we
++  # are constructing; just this function is allowed to know that. This
++  # is why we:
++  #
++  #  - do the splicing for cross compilation here
++  #
++  #  - construct the *anonymized* `buildFreebsd` attribute to be passed
++  #    to `./package-set.nix`.
++  callFreeBSDWithAttrs =
++    extraArgs: branch: sourceData:
++    let
++      otherSplices = generateSplicesForMkScope [
++        "freebsdBranches"
++        branch
++      ];
++    in
++    makeScopeWithSplicing' {
++      inherit otherSplices;
++      f = callPackage ./package-set.nix (
++        {
++          buildFreebsd = otherSplices.selfBuildHost;
++          inherit sourceData;
++          versionData = sourceData.version;
++        }
++        // extraArgs
++      );
++    };
++in
++{
++  freebsdBranches = lib.mapAttrs (callFreeBSDWithAttrs { }) versions;
++
++  freebsdBranchesCross = lib.mapAttrs (callFreeBSDWithAttrs { stdenv = crossLibcStdenv; }) versions;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c97ea86188b..8ded19f002d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40910,10 +40910,16 @@ with pkgs;
+     name = "bsd-setup-hook";
+   } ../os-specific/bsd/setup-hook.sh;
  
-     for branch in repo.remote("origin").refs:
-diff --git a/pkgs/os-specific/bsd/freebsd/versions.json b/pkgs/os-specific/bsd/freebsd/versions.json
-index 736c4c3a3e3c..3f781b4eeaf2 100644
---- a/pkgs/os-specific/bsd/freebsd/versions.json
-+++ b/pkgs/os-specific/bsd/freebsd/versions.json
-@@ -1,14 +1,15 @@
- {
-   "main": {
--    "hash": "sha256-C5ucT9BK/eK8a9HNSDDi8S1uhpPmiqV22XEooxAqbPw=",
-+    "hash": "sha256-3aUsD2yRqVvb12z2XPmhE5/u4d9bqyD2ZHH3xNmwYwU=",
-     "ref": "main",
-     "refType": "branch",
--    "rev": "125c4560bc70971b950d035cfcd2255b89984011",
-+    "rev": "aa34b1d20e44141749ffdecf16908fc1e5db4db6",
-     "supported": false,
-     "version": {
-       "branch": "CURRENT",
-       "major": 15,
--      "reldate": "1500017",
-+      "minor": 0,
-+      "reldate": "1500018",
-       "release": "15.0-CURRENT",
-       "revision": "15.0",
-       "type": "FreeBSD",
-@@ -24,6 +25,8 @@
-     "version": {
-       "branch": "RELEASE",
-       "major": 13,
-+      "minor": 0,
-+      "patch": 0,
-       "reldate": "1300139",
-       "release": "13.0-RELEASE",
-       "revision": "13.0",
-@@ -40,6 +43,8 @@
-     "version": {
-       "branch": "RELEASE",
-       "major": 13,
-+      "minor": 1,
-+      "patch": 0,
-       "reldate": "1301000",
-       "release": "13.1-RELEASE",
-       "revision": "13.1",
-@@ -56,6 +61,8 @@
-     "version": {
-       "branch": "RELEASE",
-       "major": 13,
-+      "minor": 2,
-+      "patch": 0,
-       "reldate": "1302001",
-       "release": "13.2-RELEASE",
-       "revision": "13.2",
-@@ -72,6 +79,8 @@
-     "version": {
-       "branch": "RELEASE",
-       "major": 13,
-+      "minor": 3,
-+      "patch": 0,
-       "reldate": "1303001",
-       "release": "13.3-RELEASE",
-       "revision": "13.3",
-@@ -88,6 +97,8 @@
-     "version": {
-       "branch": "RELEASE",
-       "major": 14,
-+      "minor": 0,
-+      "patch": 0,
-       "reldate": "1400097",
-       "release": "14.0-RELEASE",
-       "revision": "14.0",
-@@ -104,6 +115,8 @@
-     "version": {
-       "branch": "RELEASE-p13",
-       "major": 13,
-+      "minor": 0,
-+      "patch": "13",
-       "reldate": "1300139",
-       "release": "13.0-RELEASE-p13",
-       "revision": "13.0",
-@@ -120,6 +133,8 @@
-     "version": {
-       "branch": "RELEASE-p9",
-       "major": 13,
-+      "minor": 1,
-+      "patch": "9",
-       "reldate": "1301000",
-       "release": "13.1-RELEASE-p9",
-       "revision": "13.1",
-@@ -136,6 +151,8 @@
-     "version": {
-       "branch": "RELEASE-p11",
-       "major": 13,
-+      "minor": 2,
-+      "patch": "11",
-       "reldate": "1302001",
-       "release": "13.2-RELEASE-p11",
-       "revision": "13.2",
-@@ -144,19 +161,21 @@
-     }
-   },
-   "releng/13.3": {
--    "hash": "sha256-huzUiMZHfyK/mgLD3hW+DaSGgAaTUIuM51xDp+IE3qE=",
-+    "hash": "sha256-g3i9q9XihesdfQxGy3oC7IMGtbWaLNwFlNzbdvS/4ng=",
-     "ref": "releng/13.3",
-     "refType": "branch",
--    "rev": "7a0d63c9093222938f26cd63ff742e555168de77",
-+    "rev": "be4f1894ef399f421bab451e8cf8557e27e5a948",
-     "supported": true,
-     "version": {
--      "branch": "RELEASE-p1",
-+      "branch": "RELEASE-p2",
-       "major": 13,
-+      "minor": 3,
-+      "patch": "2",
-       "reldate": "1303001",
--      "release": "13.3-RELEASE-p1",
-+      "release": "13.3-RELEASE-p2",
-       "revision": "13.3",
-       "type": "FreeBSD",
--      "version": "FreeBSD 13.3-RELEASE-p1"
-+      "version": "FreeBSD 13.3-RELEASE-p2"
-     }
-   },
-   "releng/14.0": {
-@@ -168,6 +187,8 @@
-     "version": {
-       "branch": "RELEASE-p6",
-       "major": 14,
-+      "minor": 0,
-+      "patch": "6",
-       "reldate": "1400097",
-       "release": "14.0-RELEASE-p6",
-       "revision": "14.0",
-@@ -176,15 +197,16 @@
-     }
-   },
-   "stable/13": {
--    "hash": "sha256-XateLKKs2A/HCP9Lx/nBm1cybB3otrbeXQvyCL40S0M=",
-+    "hash": "sha256-ItC8haDdxMSZt1thpCrn8p0xxvs7Uqh/uNo1OwMalj8=",
-     "ref": "stable/13",
-     "refType": "branch",
--    "rev": "e0a58ef24a3baf5ed4cc09a798b9fe2d85408052",
-+    "rev": "825cb4c850f2b97cfd1b24ed421d7938bf37eee7",
-     "supported": true,
-     "version": {
-       "branch": "STABLE",
-       "major": 13,
--      "reldate": "1303502",
-+      "minor": 3,
-+      "reldate": "1303503",
-       "release": "13.3-STABLE",
-       "revision": "13.3",
-       "type": "FreeBSD",
-@@ -192,19 +214,20 @@
-     }
-   },
-   "stable/14": {
--    "hash": "sha256-tIKnK/SYBDk9UnE5AfhjeDpqHnzspYbor0678ye/mrs=",
-+    "hash": "sha256-iAj75IXJi4Oium6BqFvsyQipDP2crBZIGg0Dac8Zf1g=",
-     "ref": "stable/14",
-     "refType": "branch",
--    "rev": "ab872ab0bf195e872ed8d955aab3b2a537a230cd",
-+    "rev": "a3b8266f5420601e231bc08c5402d9a4929fbdc0",
-     "supported": true,
-     "version": {
--      "branch": "STABLE",
-+      "branch": "PRERELEASE",
-       "major": 14,
--      "reldate": "1400510",
--      "release": "14.0-STABLE",
--      "revision": "14.0",
-+      "minor": 1,
-+      "reldate": "1400511",
-+      "release": "14.1-PRERELEASE",
-+      "revision": "14.1",
-       "type": "FreeBSD",
--      "version": "FreeBSD 14.0-STABLE"
-+      "version": "FreeBSD 14.1-PRERELEASE"
-     }
-   }
- }
+-  freebsd = callPackage ../os-specific/bsd/freebsd { };
+-  freebsdCross = callPackage ../os-specific/bsd/freebsd {
+-    stdenv = crossLibcStdenv;
+-  };
++  inherit (callPackage ../os-specific/bsd/freebsd/versions.nix {}) freebsdBranches freebsdBranchesCross;
++
++  freebsd13 = freebsdBranches."release/13.2.0";
++  freebsd14 = freebsdBranches."release/14.0.0";
++  freebsdGit = freebsdBranches.main;
++  freebsd13Cross = freebsdBranchesCross."release/13.0.0";
++  freebsd14Cross = freebsdBranchesCross."release/14.0.0";
++  freebsdGitCross = freebsdBranchesCross.main;
++
++  inherit (callPackage ../os-specific/bsd/freebsd/default-branch.nix {}) freebsd freebsdCross;
+ 
+   netbsd = callPackage ../os-specific/bsd/netbsd { };
+   netbsdCross = callPackage ../os-specific/bsd/netbsd {
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 67a9a60dbaea..4a5b12ed70db 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -74,6 +74,14 @@ let
+       feature = "set `__contentAddressed` to true by default";
+     };
+ 
++    freebsdBranch = mkMassRebuild {
++      type = types.nullOr types.str;
++      default = null;
++      description = ''
++        Default FreeBSD release to use for FreeBSD packages
++      '';
++    };
++
+     allowAliases = mkOption {
+       type = types.bool;
+       default = true;
+diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
+index cd48453fa0ee..a80b40d36060 100644
+--- a/pkgs/top-level/release-attrpaths-superset.nix
++++ b/pkgs/top-level/release-attrpaths-superset.nix
+@@ -76,6 +76,7 @@ let
+ 
+     buildHaskellPackages = true;
+     buildPackages = true;
++    buildFreebsd = true;
+     generateOptparseApplicativeCompletions = true;
+ 
+     callPackage = true;

@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.17.3 -> 2.17.4
-Date: Wed, 01 May 2024 12:06:22 +0000
-Message-ID: <308259.patch.ecfbb79ecd52@nixpkgs.nixlore.dev>
-In-Reply-To: <308259@nixpkgs.nixlore.dev>
-References: <308259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.8.12 -> 0.8.13
+Date: Wed, 01 May 2024 12:08:19 +0000
+Message-ID: <308246.c2088376325@nixpkgs.nixlore.dev>
+In-Reply-To: <308246@nixpkgs.nixlore.dev>
+References: <308246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308259/commits/ecfbb79ecd5243b703973770065a91f49613ea3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308246#issuecomment-2088376325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/igv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 308246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index 0d8d87ac4109..ba0114c7b563 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "igv";
--  version = "2.17.3";
-+  version = "2.17.4";
-   src = fetchzip {
-     url = "https://data.broadinstitute.org/igv/projects/downloads/${lib.versions.majorMinor version}/IGV_${version}.zip";
--    sha256 = "sha256-SGqkWBv4nol0+lnGN7wBHJvndcIqZ5+Wt1wAcXA42cU=";
-+    sha256 = "sha256-LF/rwm/XlLHAJjiAlQVTmx5l+5Np2b5rPjoCdN/qERU=";
-   };
- 
-   installPhase = ''
+  4 packages built:
+
+- python311Packages.aiortm
+- python311Packages.aiortm.dist
+- python312Packages.aiortm
+- python312Packages.aiortm.dist

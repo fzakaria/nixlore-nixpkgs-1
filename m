@@ -1,17 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "jacg" <jacg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: poetry
-Date: Wed, 01 May 2024 13:31:09 +0000
-Message-ID: <308213.c2088468455@nixpkgs.nixlore.dev>
-In-Reply-To: <308213@nixpkgs.nixlore.dev>
-References: <308213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/release-notes: next batch of release note cleanups
+Date: Wed, 01 May 2024 13:31:49 +0000
+Message-ID: <308279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308213#issuecomment-2088468455
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308279
+X-GitHub-Login: jacg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/307505 that looks related to me. 
-The 24.04 channel currently has 0.22.1 and the PR is reverting that back to 0.21.7, as the merge was not intended. 
-It should hopefully work again after the next channel bump, if i am correct.
+Continuing to chip away at the release notes in small batches, to avoid big merge conflicts.
+
+@wegank
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308279
+base-commit: 9f84a634600901698925b7deae0955ec745cf41b

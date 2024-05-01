@@ -1,15 +1,15 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mesa 24.1
-Date: Wed, 01 May 2024 18:10:26 +0000
-Message-ID: <306791.c2088864115@nixpkgs.nixlore.dev>
-In-Reply-To: <306791@nixpkgs.nixlore.dev>
-References: <306791@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cups-idprt
+Date: Wed, 01 May 2024 18:33:17 +0000
+Message-ID: <306560.c2088894403@nixpkgs.nixlore.dev>
+In-Reply-To: <306560@nixpkgs.nixlore.dev>
+References: <306560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2088864115
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306560#issuecomment-2088894403
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rc2 is out, if you want to update the draft
+No problem.

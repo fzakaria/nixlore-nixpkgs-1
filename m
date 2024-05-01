@@ -1,15 +1,43 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge pull request #304317 from NixOS/backport-302797-to-release-23.11
-Date: Wed, 01 May 2024 16:09:24 +0000
-Message-ID: <308318.patch.8bc628c7d96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] telegram-desktop: 4.16.7 -> 4.16.8
+Date: Wed, 01 May 2024 16:09:25 +0000
+Message-ID: <308318.patch.dd64adef3906@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/8bc628c7d96aa5cf767bad443091f39aed0cbad0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/dd64adef39062de7b62ce46b58b5fa451c4cfaa0
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8bc628c7d96aa5cf767bad443091f39aed0cbad0 is a merge and has no patch of its own.]
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.16.7...v4.16.8
+
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.16.8
+(cherry picked from commit 3616548db50e293fe742d92a321fffc5b3ad73ac)
+---
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 8fb440031531..19bc5ec5ae82 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -63,14 +63,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.16.7";
++  version = "4.16.8";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+BXuFHXGOgpmAX7wsGLxZxfzvNsntFLtd+Obhb339Yc=";
++    hash = "sha256-M8wFhuTTEJippgvS93LNRqREV2TGF04ccps5oOmSr+0=";
+   };
+ 
+   patches = [

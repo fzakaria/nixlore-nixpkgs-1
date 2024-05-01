@@ -1,21 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
-Date: Wed, 01 May 2024 17:28:05 +0000
-Message-ID: <308276.r2034015243@nixpkgs.nixlore.dev>
-In-Reply-To: <308276@nixpkgs.nixlore.dev>
-References: <308276@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: remove Exec=<absolute path> in desktop entries
+Date: Wed, 01 May 2024 17:28:16 +0000
+Message-ID: <308324.c2088806808@nixpkgs.nixlore.dev>
+In-Reply-To: <308324@nixpkgs.nixlore.dev>
+References: <308324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#pullrequestreview-2034015243
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308324#issuecomment-2088806808
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, we generally do not want absolute paths in application launcher desktop files precisely for that reason. All methods that install a package so that the launcher is `XDG_DATA_DIRS` will also put the programs on `PATH` so having to do a `PATH` lookup is not an issue.
 
-@MangoIV Thanks for packaging this! I was planning on adding it myself when it hit 1.0 but if there's interest in having it now we can certainly add it.
-
-I think the integration tests should probably not be run here (I view them as a development tool, not a check for other packagers), but if maintainers here feel strongly otherwise I won't stop them.
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+The only potentially problematic case I can imagine is a GUI app package with a `bin` output. In that case installing `<package>` will only link the `bin` output but the launcher in `out` would not be installed but that is really the opposite issue. We could fix that by moving `share/applications` to `${!outputBin}`  in `multiple-outputs.sh` hook but it is probably extremely rare anyway.

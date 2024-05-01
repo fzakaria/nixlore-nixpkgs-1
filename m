@@ -1,43 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiortm: 0.8.12 -> 0.8.13
-Date: Wed, 01 May 2024 11:34:37 +0000
-Message-ID: <308246.patch.e7a4b848861f@nixpkgs.nixlore.dev>
-In-Reply-To: <308246@nixpkgs.nixlore.dev>
-References: <308246@nixpkgs.nixlore.dev>
+Subject: Openssh password reset broken
+Date: Wed, 01 May 2024 11:34:47 +0000
+Message-ID: <308247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308246/commits/e7a4b848861fedc8229e54c4ac2f034ca1b1a51f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308247
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiortm/compare/refs/tags/v0.8.12...v0.8.13
+### Describe the bug
+When logging in over ssh using key-based auth to a user account with an expired passwd, openssh cannot access `/usr/bin/passwd` (because it doesn't exist - nixos keeps it at `/run/wrappers/bin/passwd`) to allow the user to change their password, and the session terminates.
+Presumably this would be the same for password-based authentication too!
 
-Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.8.13/CHANGELOG.md
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Expire a user's password `# passwd -e someuser`
+2. try to login via SSH with an existing key `ssh someuser@nixos`
+3. observe the error:
+```WARNING: Your password has expired.
+You must change your password now and login again!
+passwd: No such file or directory
+Connection to nixos closed.
+```
+### Expected behavior
+Opensshd should be able to get at `passwd` and allow the user to change their password.
+
+### Additional context
+You can verify that this is the issue by symlinking `/run/wrappers/bin/passwd` to `/usr/bin/passwd` and retrying the above, which will now work.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.20240421.a5e4bbc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
 ---
- pkgs/development/python-modules/aiortm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
-index cbd44aa17016..9e1384acc679 100644
---- a/pkgs/development/python-modules/aiortm/default.nix
-+++ b/pkgs/development/python-modules/aiortm/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiortm";
--  version = "0.8.12";
-+  version = "0.8.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiortm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-X7MqBDmVfLy5ajqhFcvA8oCaoxy3zLusXkB659qWR5E=";
-+    hash = "sha256-JoolmxZFN0UG8wAMxMAYL8APFjpEcMECirCKUA/UBlY=";
-   };
- 
-   postPatch = ''
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308247

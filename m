@@ -1,20 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.27.3 -> 0.27.4
-Date: Wed, 01 May 2024 11:47:06 +0000
-Message-ID: <308042.c2088335320@nixpkgs.nixlore.dev>
-In-Reply-To: <308042@nixpkgs.nixlore.dev>
-References: <308042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamsket: remove unneeded symlink
+Date: Wed, 01 May 2024 11:49:01 +0000
+Message-ID: <307705.rc1586224666@nixpkgs.nixlore.dev>
+In-Reply-To: <307705.rc1586057185@nixpkgs.nixlore.dev>
+References: <307705@nixpkgs.nixlore.dev> <307705.rc1586057185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308042#issuecomment-2088335320
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307705#discussion_r1586224666
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308042` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/hamsket/default.nix b/pkgs/applications/networking/instant-messengers/hamsket/default.nix
+> @@ -21,7 +21,7 @@ let
+>      categories = [ "Network" ];
+>    });
+>  
+> -  appimageContents = appimageTools.extractType2 {
+> +  appimageContents = appimageTools.extract {
 
-  2 packages built:
-
-- netbird
-- netbird-ui
+Hm, I thought you could do it via `src` but perhaps not.

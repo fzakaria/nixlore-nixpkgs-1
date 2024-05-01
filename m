@@ -1,52 +1,42 @@
-From: "matteo bob" <matteo4375@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] rpcs3: add gapps hook for gtk file picker support
-Date: Wed, 01 May 2024 13:14:25 +0000
-Message-ID: <308272.patch.8d3dcbe3915b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pm2: 5.4.1 -> 5.4.2
+Date: Wed, 01 May 2024 13:14:26 +0000
+Message-ID: <308272.patch.c4fefcef6d57@nixpkgs.nixlore.dev>
 In-Reply-To: <308272@nixpkgs.nixlore.dev>
 References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/8d3dcbe3915ba4f1418f8f862293260cd38195c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/c4fefcef6d572b46918cdec375d5c66f9b156999
 X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rp/rpcs3/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/pm/pm2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 8a88b4b202f7..1a204f34d870 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -28,6 +28,7 @@
- , SDL2
- , waylandSupport ? true
- , wayland
-+, wrapGAppsHook3
- }:
+diff --git a/pkgs/by-name/pm/pm2/package.nix b/pkgs/by-name/pm/pm2/package.nix
+index 20ad72df7853..271c4eec105c 100644
+--- a/pkgs/by-name/pm/pm2/package.nix
++++ b/pkgs/by-name/pm/pm2/package.nix
+@@ -5,16 +5,16 @@
  
- let
-@@ -81,7 +82,9 @@ stdenv.mkDerivation {
-     (lib.cmakeBool "USE_FAUDIO" faudioSupport)
-   ];
+ buildNpmPackage rec {
+   pname = "pm2";
+-  version = "5.4.1";
++  version = "5.4.2";
  
--  nativeBuildInputs = [ cmake pkg-config git wrapQtAppsHook ];
-+  dontWrapGApps = true;
-+
-+  nativeBuildInputs = [ cmake pkg-config git wrapQtAppsHook wrapGAppsHook3 ];
+   src = fetchFromGitHub {
+     owner = "Unitech";
+     repo = "pm2";
+     rev = "v${version}";
+-    hash = "sha256-LMBQ1+VyGjq76Qs5HtELSvEuml3XfzLBbvcuAFuJzw4=";
++    hash = "sha256-8Fsh7rld7rtT55qVgj3/XbujNpZx0BfzTRcLjdPLFSA=";
+   };
  
-   buildInputs = [
-     qtbase qtmultimedia openal glew vulkan-headers vulkan-loader libpng ffmpeg
-@@ -90,6 +93,10 @@ stdenv.mkDerivation {
-     ++ lib.optional faudioSupport faudio
-     ++ lib.optionals waylandSupport [ wayland qtwayland ];
+-  npmDepsHash = "sha256-hXP+rXXn0Ds81D2iLWVkgfFiFA3dDD5wrAoVivHaRHA=";
++  npmDepsHash = "sha256-Rp3euhURkZgVyszyAwrIftL7lY4aoP+Q4kSQBFxwTcs=";
  
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   postInstall = ''
-     # Taken from https://wiki.rpcs3.net/index.php?title=Help:Controller_Configuration
-     install -D ${./99-ds3-controllers.rules} $out/etc/udev/rules.d/99-ds3-controllers.rules
+   dontNpmBuild = true;
+ 

@@ -1,17 +1,22 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.5.1 -> 1.5.2
-Date: Wed, 01 May 2024 21:25:42 +0000
-Message-ID: <308368.r2034487185@nixpkgs.nixlore.dev>
-In-Reply-To: <308368@nixpkgs.nixlore.dev>
-References: <308368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch: install the vim plugin
+Date: Wed, 01 May 2024 21:31:02 +0000
+Message-ID: <308348.rc1586851380@nixpkgs.nixlore.dev>
+In-Reply-To: <308348.patch.590bccee5de1@nixpkgs.nixlore.dev>
+References: <308348@nixpkgs.nixlore.dev> <308348.patch.590bccee5de1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308368#pullrequestreview-2034487185
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348#discussion_r1586851380
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -6,12 +6,14 @@
+>  , pythonPackages
+>  , emacs
+>  , ruby
+> +, rubyPackages
 
-Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>
+You can use `ruby.gems` instead, which would be a bit niter.

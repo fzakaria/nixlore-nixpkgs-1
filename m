@@ -1,27 +1,15 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
-Date: Wed, 01 May 2024 18:01:38 +0000
-Message-ID: <308276.rc1586579222@nixpkgs.nixlore.dev>
-In-Reply-To: <308276.rc1586536716@nixpkgs.nixlore.dev>
-References: <308276@nixpkgs.nixlore.dev> <308276.rc1586536716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aws updates
+Date: Wed, 01 May 2024 18:03:17 +0000
+Message-ID: <308140.merged.1714586597@nixpkgs.nixlore.dev>
+In-Reply-To: <308140@nixpkgs.nixlore.dev>
+References: <308140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586579222
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308140
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  GHC_VERSIONS = haskellPackages.ghc.version;
-> +
-> +  nativeBuildInputs = with haskellPackages; [
-> +    ghc
-> +    cabal-install
-> +    hpack
-> +  ];
-
-maybe what I have now is fine as well? :eyes:
+Merged into staging as cbe7c76d9952ec125edece3aeb9757156c4c9b94.

@@ -1,86 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flynt: 0.66 -> 1.0.1
-Date: Wed, 01 May 2024 16:03:16 +0000
-Message-ID: <308316.patch.8dbcc044ac7e@nixpkgs.nixlore.dev>
-In-Reply-To: <308316@nixpkgs.nixlore.dev>
-References: <308316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
+Date: Wed, 01 May 2024 16:05:14 +0000
+Message-ID: <308317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308316/commits/8dbcc044ac7e0a1f5329b1db923c93a783271867
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ikamensh/flynt/blob/master/CHANGELOG.md
----
- .../python-modules/flynt/default.nix          | 42 ++++++++++++-------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flynt/default.nix b/pkgs/development/python-modules/flynt/default.nix
-index 0e0b73d20f4e..24112171ffe7 100644
---- a/pkgs/development/python-modules/flynt/default.nix
-+++ b/pkgs/development/python-modules/flynt/default.nix
-@@ -1,34 +1,48 @@
--{ lib
--, buildPythonPackage
--, pythonOlder
--, fetchFromGitHub
--, astor
--, pytestCheckHook
-+{
-+  astor,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  lib,
-+  pytestCheckHook,
-+  pythonOlder,
-+  tomli,
- }:
- 
- buildPythonPackage rec {
-   pname = "flynt";
--  version = "0.66";
--  format = "setuptools";
-+  version = "1.0.1";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ikamensh";
-     repo = "flynt";
--    rev = version;
--    hash = "sha256-DV433wqLjF5k4g8J7rj5gZfaw+Y4/TDOoFKo3eKDjZ4=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-UHY4UDBHcP3ARikktIehSUD3Dx8A0xpOnfKWWrLCsOY=";
-   };
- 
--  propagatedBuildInputs = [ astor ];
-+  build-system = [ hatchling ];
-+
-+  propagatedBuildInputs = [ astor ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "flynt" ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_fstringify"
-+    "test_mixed_quote_types_unsafe"
-+  ];
-+
-   meta = with lib; {
--    description = "command line tool to automatically convert a project's Python code from old format style strings into Python 3.6+'s f-strings";
--    mainProgram = "flynt";
-+    description = "Tool to automatically convert old string literal formatting to f-strings";
-     homepage = "https://github.com/ikamensh/flynt";
-+    changelog = "https://github.com/ikamensh/flynt/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ cpcloud ];
-+    mainProgram = "flynt";
-   };
- }
+Closes https://github.com/NixOS/nixpkgs/issues/306560
+
+Adds printer drivers for many iDPRT printers.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308317
+base-commit: 7bae0943064987c775f857b698522ff2db2df292

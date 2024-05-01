@@ -1,15 +1,34 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Merge pull request #305687 from NixOS/backport-305647-to-release-23.11
-Date: Wed, 01 May 2024 16:10:34 +0000
-Message-ID: <308318.patch.674372ad22e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] cargo-modules: Build with rustPackages_1_76
+Date: Wed, 01 May 2024 16:10:35 +0000
+Message-ID: <308318.patch.7d288582580f@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/674372ad22e06419dce33515d693700cf32d4d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/7d288582580f27b121c338d449163f0bbe780ee5
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 674372ad22e06419dce33515d693700cf32d4d05 is a merge and has no patch of its own.]
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e41b0871b99..e3c508a5a2be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17134,7 +17134,9 @@ with pkgs;
+   };
+   cargo-limit = callPackage ../development/tools/rust/cargo-limit { };
+   cargo-make = callPackage ../development/tools/rust/cargo-make { };
+-  cargo-modules = callPackage ../development/tools/rust/cargo-modules { };
++  cargo-modules = callPackage ../development/tools/rust/cargo-modules {
++    inherit (rustPackages_1_76) rustPlatform;
++  };
+   cargo-mommy = callPackage ../development/tools/rust/cargo-mommy { };
+   cargo-msrv = callPackage ../development/tools/rust/cargo-msrv {
+     inherit (darwin.apple_sdk.frameworks) Security;

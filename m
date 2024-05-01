@@ -1,23 +1,47 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "Jules Aguillon" <juloo.dsi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] notmuch: install the vim plugin
-Date: Wed, 01 May 2024 19:33:12 +0000
-Message-ID: <308348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] notmuch: install the vim plugin
+Date: Wed, 01 May 2024 19:33:13 +0000
+Message-ID: <308348.patch.39b74baeb3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <308348@nixpkgs.nixlore.dev>
+References: <308348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348/commits/39b74baeb3ee893b887d3d866bb423b89845e992
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems I messed up squashing https://github.com/NixOS/nixpkgs/pull/308318
+Install the vim plugin to $out/share/vim-plugins/notmuch and
+$out/share/nvim/site/plugin/notmuch.vim. It is only static files and
+doesn't add any dependency so it is enabled by default. Add `withVim`
+argument to override this.
 
-> Changes look good, but I haven't tested them. In any case, could you squash the commits please into 1 notmuch: install the vim plugin?
-
-That's fixed now @doronbehar.
-
-I'm still thinking about how to pick up the Ruby bindings. It would make it easier if they were in the same output. It doesn't look like there were any strong reasons against this https://github.com/NixOS/nixpkgs/pull/155056.
-
+Co-authored-by: Jules Aguillon <juloo.dsi@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/308348
-base-commit: 32c351874a4f01e2e8ad12b160ab53ff2068c7ed
+ pkgs/applications/networking/mailreaders/notmuch/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index ba2f75669847..ed1cf3b622ee 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,6 +12,7 @@
+ , withEmacs ? true
+ , withRuby ? true
+ , withSfsexp ? true # also installs notmuch-git, which requires sexp-support
++, withVim ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -133,6 +134,10 @@ stdenv.mkDerivation rec {
+   + lib.optionalString withSfsexp ''
+     cp notmuch-git $out/bin/notmuch-git
+     wrapProgram $out/bin/notmuch-git --prefix PATH : $out/bin:${lib.getBin git}/bin
++  '' + lib.optionalString withVim ''
++    make -C vim DESTDIR="$out/share/vim-plugins/notmuch" prefix="" install
++    mkdir -p $out/share/nvim
++    ln -s $out/share/vim-plugins/notmuch $out/share/nvim/site
+   '';
+ 
+   passthru = {

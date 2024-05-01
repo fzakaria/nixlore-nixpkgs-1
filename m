@@ -1,15 +1,17 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ebusd: permit "none" as a log level
-Date: Wed, 01 May 2024 17:47:56 +0000
-Message-ID: <298327.c2088833779@nixpkgs.nixlore.dev>
-In-Reply-To: <298327@nixpkgs.nixlore.dev>
-References: <298327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espanso: from 2.1.8 -> 2.2.1
+Date: Wed, 01 May 2024 21:11:15 +0000
+Message-ID: <298530.c2089146529@nixpkgs.nixlore.dev>
+In-Reply-To: <298530@nixpkgs.nixlore.dev>
+References: <298530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298327#issuecomment-2088833779
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298530#issuecomment-2089146529
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada can you merge these changes?
+Duplicate PR: https://github.com/NixOS/nixpkgs/pull/291484
+
+EDIT: wrong PR

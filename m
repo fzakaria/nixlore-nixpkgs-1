@@ -1,23 +1,18 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi8: 8.1.113 -> 8.1.127
-Date: Wed, 01 May 2024 03:02:16 +0000
-Message-ID: <308098.r2032955643@nixpkgs.nixlore.dev>
-In-Reply-To: <308098@nixpkgs.nixlore.dev>
-References: <308098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Collabora
+Date: Wed, 01 May 2024 03:02:27 +0000
+Message-ID: <308151.c2087905792@nixpkgs.nixlore.dev>
+In-Reply-To: <308151@nixpkgs.nixlore.dev>
+References: <308151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308098#pullrequestreview-2032955643
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151#issuecomment-2087905792
+X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think I just need to build a `chroot` environment with `buildFHSEnv` but I didn't know about `buildFHSEnv` at the time. What I'm not sure about is that it may need to build a minimal environment from the cool executables, but I haven't gotten that far.
 
-Result of `nixpkgs-review pr 308098` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- unifi8
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Also, I don't fully understand what I was doing, so part of it was just getting it to ocmpile.
+I don't know if I missed any flags that I was supposed to add, but I followed the instructions as closely as possible.

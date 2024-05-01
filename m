@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/no-x-libs: disable more GUIs for gst_all_1.gst-plugins-good
-Date: Wed, 01 May 2024 18:08:13 +0000
-Message-ID: <307553.merged.1714586893@nixpkgs.nixlore.dev>
-In-Reply-To: <307553@nixpkgs.nixlore.dev>
-References: <307553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant: 1.7.4 -> 1.9.0
+Date: Wed, 01 May 2024 19:37:58 +0000
+Message-ID: <307322.r2034318161@nixpkgs.nixlore.dev>
+In-Reply-To: <307322@nixpkgs.nixlore.dev>
+References: <307322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307322#pullrequestreview-2034318161
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a534c335e0159807d67e217c4ad695dd9e6544fc.
+Approved.
+
+Reviewed-by: xzfc <xzfc@users.noreply.github.com>

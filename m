@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.smart-meter-texas: 0.5.3 -> 0.5.5
-Date: Wed, 01 May 2024 02:02:22 +0000
-Message-ID: <308117.rc1585794150@nixpkgs.nixlore.dev>
-In-Reply-To: <308117.patch.58477cf06dc7@nixpkgs.nixlore.dev>
-References: <308117@nixpkgs.nixlore.dev> <308117.patch.58477cf06dc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: apply patches for CVE-2024-2494 and CVE-2024-1441
+Date: Wed, 01 May 2024 02:07:59 +0000
+Message-ID: <308087.merged.1714529279@nixpkgs.nixlore.dev>
+In-Reply-To: <308087@nixpkgs.nixlore.dev>
+References: <308087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308117#discussion_r1585794150
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308087
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/smart-meter-texas/default.nix b/pkgs/development/python-modules/smart-meter-texas/default.nix
-> @@ -10,7 +10,7 @@
->  
->  buildPythonPackage rec {
->    pname = "smart-meter-texas";
-> -  version = "0.5.3";
-> +  version = "0.5.5";
->    format = "setuptools";
-
-```suggestion
-  pyproject = true;
-```
+Merged into master as 11f06f0d582f9082cf3db156b85e5d2064d977a9.

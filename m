@@ -1,53 +1,53 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] chromium: fix M124+ build by using the vendored libwebp
-Date: Wed, 01 May 2024 16:09:56 +0000
-Message-ID: <308318.patch.a558d88706bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] chromium: fix `--ozone-platform-hint` flag on wayland
+Date: Wed, 01 May 2024 16:09:57 +0000
+Message-ID: <308318.patch.26af1c0a34cd@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/a558d88706bc9ba366963a0134a30990ac9961bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/26af1c0a34cd1671d86cf38e272f5bc90e582715
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-at least until we figure out how to use our libwebp again.
+M124 shipped with broken `--ozone-platform-hint` flag handling, which we
+rely on NIXOS_OZONE_WL (wayland) environment variable.
 
-Works around the following error in the configure phase (pretty quick to
-reproduce):
+This resulted in chromium M124 opening as blank/transparent window under
+wayland.
 
-~~~
-Running phase: configurePhase
-ERROR Unresolved dependencies.
-//third_party/libavif:libavif_enc(//build/toolchain/linux/unbundle:default)
-  needs //third_party/libwebp:libwebp_sharpyuv(//build/toolchain/linux/unbundle:default)
-~~~
+X11 continued to work fine, which is why our X11-only chromium VM test
+did not catch this.
 
-The lib.optionals saves us from rebuilding < M124 (ungoogled-chromium at
-this HEAD and all of electron-source).
+See https://issues.chromium.org/issues/329678163 for details.
 
-(cherry picked from commit d93b17c0d4f3dffd0c3b68d618a453a5f94c3209)
+Fortunately, the fix for that which landed in M125, applies cleanly on
+M124, so we do just that and essentially backport that fix to M124.
+
+(cherry picked from commit fb10ea41b2a080cb4ecac34aa12cf056d8d3f90e)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../applications/networking/browsers/chromium/common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 45fc2054c103..c4133c8d169e 100644
+index c4133c8d169e..ad2e1620e70d 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -102,7 +102,14 @@ let
-     "flac"
-     "libjpeg"
-     "libpng"
-+  ] ++ lib.optionals (!chromiumVersionAtLeast "124") [
-+    # Use the vendored libwebp for M124+ until we figure out how to solve:
-+    # Running phase: configurePhase
-+    # ERROR Unresolved dependencies.
-+    # //third_party/libavif:libavif_enc(//build/toolchain/linux/unbundle:default)
-+    #   needs //third_party/libwebp:libwebp_sharpyuv(//build/toolchain/linux/unbundle:default)
-     "libwebp"
-+  ] ++ [
-     "libxslt"
-     # "opus"
-   ];
+@@ -248,6 +248,15 @@ let
+       # Partial revert of https://github.com/chromium/chromium/commit/3687976b0c6d36cf4157419a24a39f6770098d61
+       # allowing us to use our rustc and our clang.
+       ./patches/chromium-121-rust.patch
++    ] ++ lib.optionals (chromiumVersionAtLeast "124" && !chromiumVersionAtLeast "125") [
++      # M124 shipped with broken --ozone-platform-hint flag handling, which we rely on
++      # for our NIXOS_OZONE_WL (wayland) environment variable.
++      # See <https://issues.chromium.org/issues/329678163>.
++      # This is the commit for the fix that landed in M125, which applies clean on M124.
++      (githubPatch {
++        commit = "c7f4c58f896a651eba80ad805ebdb49d19ebdbd4";
++        hash = "sha256-6nYWT2zN+j73xAIXLdGYT2eC71vGnGfiLCB0OwT0CAI=";
++      })
+     ];
+ 
+     postPatch = ''

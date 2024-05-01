@@ -1,42 +1,19 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Earlyoom doesn't work
-Date: Wed, 01 May 2024 14:28:12 +0000
-Message-ID: <307170.c2088546072@nixpkgs.nixlore.dev>
-In-Reply-To: <307170@nixpkgs.nixlore.dev>
-References: <307170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.2.2 -> 8.2.3
+Date: Wed, 01 May 2024 14:58:32 +0000
+Message-ID: <307250.c2088589895@nixpkgs.nixlore.dev>
+In-Reply-To: <307250@nixpkgs.nixlore.dev>
+References: <307250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307170#issuecomment-2088546072
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307250#issuecomment-2088589895
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this issue is related to xanmod kernel. Switched to the default kernel and the issue is gone.
+This update makes QEMU segfault when hibernating a VM, at least in a NixOS test :( 
 
-However, the following test doesn't reproduce the issue :confused:
-```nix
-{ nixpkgs ? <nixpkgs> }:
+I filed an issue upstream: https://gitlab.com/qemu-project/qemu/-/issues/2321
 
-let
-  pkgs = import nixpkgs {};
-in
-pkgs.testers.runNixOSTest {
-  name = "earlyoom";
-
-  nodes.machine = {
-    boot.kernelPackages = pkgs.linuxPackages_xanmod;
-    services.earlyoom = {
-      enable = true;
-    };
-    zramSwap.enable = true;
-  };
-
-  testScript = ''
-    cmd = "tail /dev/zero"
-    machine.wait_for_unit("earlyoom.service")
-    machine.execute(cmd, timeout = 30)
-    machine.succeed(f"journalctl -u earlyoom.service | grep '{cmd}'")
-  '';
-}
-```
+But we might want to back out for now?

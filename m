@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dk: 2.1 -> 2.2
-Date: Wed, 01 May 2024 07:15:16 +0000
-Message-ID: <308194.patch.073b6290fb20@nixpkgs.nixlore.dev>
-In-Reply-To: <308194@nixpkgs.nixlore.dev>
-References: <308194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] blanket: 0.6.0 -> 0.7.0
+Date: Wed, 01 May 2024 07:16:20 +0000
+Message-ID: <308159.rc1585964349@nixpkgs.nixlore.dev>
+In-Reply-To: <308159@nixpkgs.nixlore.dev>
+References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308194/commits/073b6290fb206705db8fa0c6c7346fbf5ebd4473
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159#discussion_r1585964349
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/dk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bl/blanket/package.nix b/pkgs/by-name/bl/blanket/package.nix
+> @@ -35,6 +36,7 @@ python3Packages.buildPythonApplication rec {
+>    ];
+>  
+>    buildInputs = [
+> +    blueprint-compiler
 
-diff --git a/pkgs/applications/window-managers/dk/default.nix b/pkgs/applications/window-managers/dk/default.nix
-index 25fcad2ba0b6..631e7b85d18e 100644
---- a/pkgs/applications/window-managers/dk/default.nix
-+++ b/pkgs/applications/window-managers/dk/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dk";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchFromBitbucket {
-     owner = "natemaia";
-     repo = "dk";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bUt4Se4Gu7CZEdv1/VpU92ncq2MBKXG7T4Wpa/2rocI=";
-+    hash = "sha256-u1fZTcfGLwKFeRADU55MFYDvtSOaOg5qtWB90xYpVuY=";
-   };
- 
-   buildInputs = [
+Should be fine in the nativeBuildInputs, its just a compiler not a runtime dependency.

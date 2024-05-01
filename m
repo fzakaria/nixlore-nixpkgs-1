@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vale-ls: init at 0.3.7-unstable-2024-03-13
-Date: Wed, 01 May 2024 18:17:49 +0000
-Message-ID: <304375.c2088873839@nixpkgs.nixlore.dev>
-In-Reply-To: <304375@nixpkgs.nixlore.dev>
-References: <304375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] justStaticExecutables: Forbid references to GHC
+Date: Wed, 01 May 2024 20:03:11 +0000
+Message-ID: <304352.c2089040455@nixpkgs.nixlore.dev>
+In-Reply-To: <304352@nixpkgs.nixlore.dev>
+References: <304352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304375#issuecomment-2088873839
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304352#issuecomment-2089040455
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nvm looks like the hash change was indeed caused by addressing the review comments (which I'd forgot to pull into my local branch). Now they match up as expected.
+@sternenseemann Still looking for a review on this!

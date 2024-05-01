@@ -1,100 +1,32 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/49] SDL2_Pango: refactor
+Subject: [PATCH 4/4] haskellPackages.reflex: fix build on 9.8
 Date: Wed, 01 May 2024 22:02:25 +0000
-Message-ID: <308379.patch.7248ce50bb7e@nixpkgs.nixlore.dev>
-In-Reply-To: <308379@nixpkgs.nixlore.dev>
-References: <308379@nixpkgs.nixlore.dev>
+Message-ID: <308380.patch.f514937e7e4d@nixpkgs.nixlore.dev>
+In-Reply-To: <308380@nixpkgs.nixlore.dev>
+References: <308380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/7248ce50bb7e0a49727b3d2b67a5c460ddf53b84
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308380/commits/f514937e7e4d24ff24e0bd1ddc14df6f6a1f7abb
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
-- strictDeps
-- splitting
-- sdl team
 ---
- pkgs/by-name/sd/SDL2_Pango/package.nix | 48 ++++++++++++++------------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/sd/SDL2_Pango/package.nix b/pkgs/by-name/sd/SDL2_Pango/package.nix
-index e81d392ca6d6..de418804851e 100644
---- a/pkgs/by-name/sd/SDL2_Pango/package.nix
-+++ b/pkgs/by-name/sd/SDL2_Pango/package.nix
-@@ -1,48 +1,50 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, autoreconfHook
--, pkg-config
--, freetype
--, pango
--, SDL2
--, darwin
-+{
-+  lib,
-+  SDL2,
-+  autoreconfHook,
-+  darwin,
-+  fetchFromGitHub,
-+  freetype,
-+  pango,
-+  pkg-config,
-+  stdenv,
- }:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index f1435b4ff827..e71246299ba5 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -136,5 +136,9 @@ self: super: {
+     url = "https://github.com/reflex-frp/patch/commit/91fed138483a7bf2b098d45b9e5cc36191776320.patch";
+     sha256 = "sha256-/KLfIshia88lU5G/hA7ild7+a2mqc7qgSa9AEBqEqkQ=";
+   }) super.patch;
++  reflex = appendPatch (pkgs.fetchpatch {
++    url = "https://github.com/reflex-frp/reflex/commit/0ac53ca3eab2649dd3f3edc585e10af8d13b28cd.patch";
++    sha256 = "sha256-umjwgdSKebJdRrXjwHhsi8HBqotx1vFibY9ttLkyT/0=";
++  }) super.reflex;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl2-pango";
-   version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "markuskimius";
-     repo = "SDL2_Pango";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-8SL5ylxi87TuKreC8m2kxlLr8rcmwYYvwkp4vQZ9dkc=";
-   };
- 
--  outputs = [ "out" "dev" ];
--
--  strictDeps = true;
--
-   nativeBuildInputs = [
-+    SDL2
-     autoreconfHook
-     pkg-config
--    SDL2
-   ];
- 
-   buildInputs = [
-+    SDL2
-     freetype
-     pango
--    SDL2
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.libobjc
-   ];
- 
--  meta = with lib; {
--    description = "A library for graphically rendering internationalized and tagged text in SDL2 using TrueType fonts";
-+  outputs = [ "out" "dev" ];
-+
-+  strictDeps = true;
-+
-+  meta = {
-     homepage = "https://github.com/markuskimius/SDL2_Pango";
--    license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ rardiol ];
--    platforms = platforms.all;
-+    description = "A library for graphically rendering internationalized and tagged text in SDL2 using TrueType fonts";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = lib.teams.sdl.members
-+                  ++ (with lib.maintainers; [ rardiol ]);
-+    inherit (SDL2.meta) platforms;
-   };
--}
-+})
+ }

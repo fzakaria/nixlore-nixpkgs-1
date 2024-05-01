@@ -1,15 +1,15 @@
-From: "Chwiggy" <Chwiggy@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gdal 3.8.4
-Date: Wed, 01 May 2024 15:59:06 +0000
-Message-ID: <302137.c2088678496@nixpkgs.nixlore.dev>
-In-Reply-To: <302137@nixpkgs.nixlore.dev>
-References: <302137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-youtube: add extraPkgs
+Date: Wed, 01 May 2024 15:59:56 +0000
+Message-ID: <302501.c2088679759@nixpkgs.nixlore.dev>
+In-Reply-To: <302501@nixpkgs.nixlore.dev>
+References: <302501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302137#issuecomment-2088678496
-X-GitHub-Login: Chwiggy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302501#issuecomment-2088679759
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like i ran into this issue once again with the update to gdal 3.8.5 :eyes:
+Is it possible to merge this for 24.05? I'm not sure what the process is to get attention on approved PRs.

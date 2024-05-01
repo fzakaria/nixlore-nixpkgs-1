@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.hangul: 1.5.4 -> 1.5.5
-Date: Wed, 01 May 2024 19:41:28 +0000
-Message-ID: <306461.merged.1714592488@nixpkgs.nixlore.dev>
-In-Reply-To: <306461@nixpkgs.nixlore.dev>
-References: <306461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
+Date: Wed, 01 May 2024 22:08:55 +0000
+Message-ID: <306216.rc1586876460@nixpkgs.nixlore.dev>
+In-Reply-To: <306216.r2034544314@nixpkgs.nixlore.dev>
+References: <306216@nixpkgs.nixlore.dev> <306216.r2034544314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306461
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1586876460
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41096fa12edb2e2515c71fef708efc13664d09ef.
+> diff --git a/pkgs/os-specific/linux/mcontrolcenter/default.nix b/pkgs/os-specific/linux/mcontrolcenter/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    copyDesktopItems
+> +    cmake
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "dmitry-s93";
+> +    repo = "MControlCenter";
+> +    rev = "f04ca9878f0ccfa5ea849a3bd17bcb79a5f52a0a";
+
+```suggestion
+    rev = finalAttrs.version;
+```

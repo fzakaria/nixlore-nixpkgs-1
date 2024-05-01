@@ -1,27 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horcrux: init at unstable-2023-09-19
-Date: Wed, 01 May 2024 10:47:53 +0000
-Message-ID: <307856.rc1586166359@nixpkgs.nixlore.dev>
-In-Reply-To: <307856.rc1585892166@nixpkgs.nixlore.dev>
-References: <307856@nixpkgs.nixlore.dev> <307856.rc1585892166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
+Date: Wed, 01 May 2024 11:09:37 +0000
+Message-ID: <307838.rc1586186879@nixpkgs.nixlore.dev>
+In-Reply-To: <307838.rc1585551365@nixpkgs.nixlore.dev>
+References: <307838@nixpkgs.nixlore.dev> <307838.rc1585551365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307856#discussion_r1586166359
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#discussion_r1586186879
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/horcrux/package.nix b/pkgs/by-name/ho/horcrux/package.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "horcrux";
-> +  version = "0-unstable-2023-09-19";
+> diff --git a/pkgs/development/python-modules/gpt-2-simple/default.nix b/pkgs/development/python-modules/gpt-2-simple/default.nix
+> @@ -15,8 +15,6 @@ buildPythonPackage rec {
+>  
+>    propagatedBuildInputs = [ regex requests tqdm numpy toposort tensorflow ];
+>  
+> -  dontCheck = true; # no tests in upstream
 
-There's seemingly also [0.3](https://github.com/jesseduffield/horcrux/releases/tag/v0.3), so:
+> `doCheck` should be false in [`pkgs/development/interpreters/python/mk-python-derivation.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L147) as [`doCheckByDefault`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/config.nix#L53) uses [`mkMassRebuild`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/config.nix#L22), which defaults to `false`.
 
-```suggestion
-  version = "0.3-unstable-2023-09-19";
-```
+The way `mk-python-derivation.nix` handles this build helper argument is confusing. It seems to default it `false`, but effectively [default it to `true`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L312) when specifying the `doInstallCheck` derivation attribute.

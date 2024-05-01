@@ -1,62 +1,76 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nvidia-gpu-exporter: initial version 1.2.1
-Date: Wed, 01 May 2024 10:20:10 +0000
-Message-ID: <308231.patch.51e21c8bca77@nixpkgs.nixlore.dev>
-In-Reply-To: <308231@nixpkgs.nixlore.dev>
-References: <308231@nixpkgs.nixlore.dev>
+Subject: Build failure: python312packages.bsddb3
+Date: Wed, 01 May 2024 10:20:46 +0000
+Message-ID: <308232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308231/commits/51e21c8bca77fcd1763cca5d8a0fb2bf37ae47ea
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308232
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
-new file mode 100644
-index 000000000000..2e105b519f6b
---- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "prometheus-nvidia-gpu-exporter";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "utkuozdemir";
-+    repo = "nvidia_gpu_exporter";
-+    rev = "v${version}";
-+    hash = "sha256-+YmZ25OhOeIulkOH/Apqh3jGQ4Vanv0GIuc/EjBiZ+w=";
-+  };
-+
-+  vendorHash = "sha256-Dsp98EWRiRaawYmdr3KR2YTteeD9cmHUHQoq5CnH9gA=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/prometheus/common/version.Version=${version}"
-+    "-X=github.com/prometheus/common/version.Revision=${src.rev}"
-+    "-X=github.com/prometheus/common/version.Branch=${src.rev}"
-+    "-X=github.com/prometheus/common/version.BuildUser=goreleaser"
-+    "-X=github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z"
-+  ];
-+
-+  meta = {
-+    description = "Nvidia GPU exporter for prometheus using nvidia-smi binary";
-+    homepage = "https://github.com/utkuozdemir/nvidia_gpu_exporter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ck3d ];
-+    mainProgram = "nvidia_gpu_exporter";
-+  };
-+}
+Steps to reproduce the behavior:
+1. build bsddb3 Python312packages
+
+### Build log
+```
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+Traceback (most recent call last):
+  File "/build/bsddb3-6.2.9/test.py", line 42, in <module>
+    import test3 as test
+  File "/build/bsddb3-6.2.9/test3.py", line 138, in <module>
+    from distutils.util import get_platform
+ModuleNotFoundError: No module named 'distutils'
+error: builder for '/nix/store/lwi0kygzgr0azj1hahcl57hzry3i5cw2-python3.12-bsddb3-6.2.9.drv' failed with exit code 1;
+       last 10 log lines:
+       > patching script interpreter paths in /nix/store/fidk6hgvsza9gl562y3vcpv2zrvcxhfs-python3.12-bsddb3-6.2.9-dist
+       > Executing pythonRemoveTestsDir
+       > Finished executing pythonRemoveTestsDir
+       > Running phase: installCheckPhase
+       > Traceback (most recent call last):
+       >   File "/build/bsddb3-6.2.9/test.py", line 42, in <module>
+       >     import test3 as test
+       >   File "/build/bsddb3-6.2.9/test3.py", line 138, in <module>
+       >     from distutils.util import get_platform
+       > ModuleNotFoundError: No module named 'distutils'
+       For full logs, run 'nix log /nix/store/lwi0kygzgr0azj1hahcl57hzry3i5cw2-python3.12-bsddb3-6.2.9.drv'.
+```
+### Additional context
+
+Python 3.12 seems to have removed distutils package but it should be inside setuptools module according https://github.com/NixOS/nixpkgs/issues/253751
+
+Sadly this package is a dependency of several Python packages.
+
+### Notify maintainers
+
+@jonringer @tjni @mweinelt
+
+PS: the package has not maintainers.
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.28, NixOS, 24.05 (Uakari), 24.05pre615148.6143fc5eeb9c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos, nixpkgs"`
+ - nixpkgs: `/home/athena/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308232

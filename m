@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2023.7.2 -> 2023.10.2.5
-Date: Sat, 27 Apr 2024 02:47:47 +0000
-Message-ID: <266272.closed.1714186067@nixpkgs.nixlore.dev>
-In-Reply-To: <266272@nixpkgs.nixlore.dev>
-References: <266272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: run --check-config before merging
+Date: Wed, 01 May 2024 15:40:32 +0000
+Message-ID: <266450.r2033849388@nixpkgs.nixlore.dev>
+In-Reply-To: <266450@nixpkgs.nixlore.dev>
+References: <266450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266272
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266450#pullrequestreview-2033849388
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cascadia-code: 2111.01 -> 2404.23
-Date: Wed, 01 May 2024 01:08:49 +0000
-Message-ID: <308135.c2087798606@nixpkgs.nixlore.dev>
-In-Reply-To: <308135@nixpkgs.nixlore.dev>
-References: <308135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nickel: 1.5.0 -> 1.6.0
+Date: Wed, 01 May 2024 01:16:35 +0000
+Message-ID: <308108.r2032884792@nixpkgs.nixlore.dev>
+In-Reply-To: <308108@nixpkgs.nixlore.dev>
+References: <308108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308135#issuecomment-2087798606
-X-GitHub-Login: ryanccn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308108#pullrequestreview-2032884792
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308135` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cascadia-code
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

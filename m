@@ -1,84 +1,100 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.universe-some: remove broken flag
-Date: Wed, 01 May 2024 22:01:54 +0000
-Message-ID: <308378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.universe-some: remove broken flag
+Date: Wed, 01 May 2024 22:01:55 +0000
+Message-ID: <308378.patch.7b580f9758c2@nixpkgs.nixlore.dev>
+In-Reply-To: <308378@nixpkgs.nixlore.dev>
+References: <308378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308378/commits/7b580f9758c2e5ef59ba641bf31628f293061ed2
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm not sure why the test suite fails - in my code I do callCabal2nix on current master, which at first glance is the same as the latest revision on hackage. Looking at the logs for both builds I see the same deps being used with 9.4.8 so no idea why this one is failing.
-```
-test/Test.hs:37:1: error: [GHC-39999]
-    • Ambiguous type variable ‘m0’ arising from a use of ‘deriveUniverseSome’
-      prevents the constraint ‘(DeriveUniverseSome
-                                  (m0 Language.Haskell.TH.Lib.Internal.Decs))’ from being solved.
-      Probable fix: use a type annotation to specify what ‘m0’ should be.
-      Potentially matching instance:
-        instance [safe] DeriveUniverseSome a => DeriveUniverseSome [a]
-          -- Defined in ‘Data.Universe.Some.TH’
-        ...plus one instance involving out-of-scope types
-        (use -fprint-potential-instances to see them all)
-    • In the expression:
-        deriveUniverseSome
-          [d| instance Universe b => UniverseSome (Tag2 b) |]
-   |
-37 | deriveUniverseSome [d| instance Universe b => UniverseSome (Tag2 b) |]
-   | ^^^^^^^^^^^^^^^^^^
-
-test/Test.hs:37:20: error: [GHC-39999]
-    • Ambiguous type variable ‘m0’ arising from a quotation bracket
-      prevents the constraint ‘(Language.Haskell.TH.Syntax.Quote
-                                  m0)’ from being solved.
-      Probable fix: use a type annotation to specify what ‘m0’ should be.
-      Potentially matching instance:
-        instance Language.Haskell.TH.Syntax.Quote IO
-          -- Defined in ‘Language.Haskell.TH.Syntax’
-        ...plus one instance involving out-of-scope types
-        (use -fprint-potential-instances to see them all)
-    • In the first argument of ‘deriveUniverseSome’, namely
-        ‘[d| instance Universe b => UniverseSome (Tag2 b) |]’
-      In the expression:
-        deriveUniverseSome
-          [d| instance Universe b => UniverseSome (Tag2 b) |]
-   |
-37 | deriveUniverseSome [d| instance Universe b => UniverseSome (Tag2 b) |]
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix     | 1 +
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix  | 1 +
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml          | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix         | 4 ----
+ 5 files changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308378
-base-commit: a48f3268c7b745ffe9a057b3c5e5a2b97ef68c7a
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 402fe4b56c1e..48b833a10b2e 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -752,6 +752,7 @@ self: super: {
+   translatable-intset = dontCheck super.translatable-intset;
+   ua-parser = dontCheck super.ua-parser;
+   unagi-chan = dontCheck super.unagi-chan;
++  universe-some = dontCheck super.universe-some;
+   wai-logger = dontCheck super.wai-logger;
+   WebBits = dontCheck super.WebBits;                    # http://hydra.cryp.to/build/499604/log/raw
+   webdriver = dontCheck super.webdriver;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index 624b767f47c9..cbda98a04796 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -106,6 +106,7 @@ self: super: {
+   stripe-signature = doJailbreak super.stripe-signature; # text >=1.2.5 && <1.3 || >=2.0 && <2.1
+   string-random = doJailbreak super.string-random; # text >=1.2.2.1 && <2.1
+   inflections = doJailbreak super.inflections; # text >=0.2 && <2.1
++  universe-some = doJailbreak super.universe-some; # th-abstraction < 0.7
+ 
+   #
+   # Test suite issues
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 2c1c9578a5b7..222a12dde7d9 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6287,7 +6287,6 @@ broken-packages:
+   - universal-binary # failure in job https://hydra.nixos.org/build/233240583 at 2023-09-02
+   - universe-instances-base # failure in job https://hydra.nixos.org/build/233197845 at 2023-09-02
+   - universe-instances-trans # failure in job https://hydra.nixos.org/build/233235623 at 2023-09-02
+-  - universe-some # failure in job https://hydra.nixos.org/build/233254356 at 2023-09-02
+   - unix-handle # failure in job https://hydra.nixos.org/build/233233273 at 2023-09-02
+   - unix-memory # failure in job https://hydra.nixos.org/build/252735802 at 2024-03-16
+   - unix-process-conduit # failure in job https://hydra.nixos.org/build/233191509 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index b58da3ac10b6..b1f3384b91ff 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -4100,8 +4100,6 @@ dont-distribute-packages:
+  - unitym-servant
+  - unitym-yesod
+  - universal
+- - universe
+- - universe-dependent-sum
+  - universe-th
+  - unix-fcntl
+  - unpacked-these
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 238ba5f804ff..eebe41c65eb9 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -314608,7 +314608,6 @@ self: {
+        ];
+        description = "A class for finite and recursively enumerable types";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "universe-base" = callPackage
+@@ -314637,7 +314636,6 @@ self: {
+        libraryHaskellDepends = [ base universe-some ];
+        description = "Universe instances for types from dependent-sum";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "universe-instances-base" = callPackage
+@@ -314717,8 +314715,6 @@ self: {
+        testHaskellDepends = [ base some template-haskell universe-base ];
+        description = "Universe instances for Some from some";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "universe-th" = callPackage

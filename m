@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gema: init at 2.0
-Date: Wed, 01 May 2024 04:22:53 +0000
-Message-ID: <308152.rc1585864010@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 04:23:51 +0000
+Message-ID: <308152.rc1585864310@nixpkgs.nixlore.dev>
 In-Reply-To: <308152.patch.8c89358d530a@nixpkgs.nixlore.dev>
 References: <308152@nixpkgs.nixlore.dev> <308152.patch.8c89358d530a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152#discussion_r1585864010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152#discussion_r1585864310
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,12 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv,
 > +  fetchgit,
 > +  installShellFiles,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-A preference seems to exist to format the package attributes with leading comma: 
+Nixpkgs is moving away from use of `rec` towards `finalAttrs` for `mkDerivation`:
 
 ```suggestion
-{ lib
-, stdenv
-, fetchgit
-, installShellFiles
+stdenv.mkDerivation (finalAttrs: {
 ```

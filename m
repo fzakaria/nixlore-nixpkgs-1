@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpwgraph: 0.6.3 -> 0.7.1
-Date: Wed, 01 May 2024 17:47:14 +0000
-Message-ID: <308330.patch.c326dd2aa8b2@nixpkgs.nixlore.dev>
-In-Reply-To: <308330@nixpkgs.nixlore.dev>
-References: <308330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/system: fix the systemd-network-wait-online@ template.
+Date: Wed, 01 May 2024 17:47:17 +0000
+Message-ID: <308323.c2088832946@nixpkgs.nixlore.dev>
+In-Reply-To: <308323@nixpkgs.nixlore.dev>
+References: <308323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308330/commits/c326dd2aa8b230c988861b3978a134104d5d5e5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308323#issuecomment-2088832946
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qpwgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks good. [Upstream](https://github.com/systemd/systemd/blob/main/units/systemd-networkd-wait-online%40.service.in) uses `%i` to template the interface name as well.
 
-diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
-index 0867919ab47e..60ac9cb81b79 100644
---- a/pkgs/applications/audio/qpwgraph/default.nix
-+++ b/pkgs/applications/audio/qpwgraph/default.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpwgraph";
--  version = "0.6.3";
-+  version = "0.7.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-mTWmXHC9KkXgUIO5CIcGOoYYLx+5si/LETSmHFhmrRE=";
-+    sha256 = "sha256-mtW+dbjdp7as0N5+iacMSNrJ4jm8HWYqJP6G+lutucc=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+Comparing to upstream we still have a few differences that I'm not sure are correct:
+We have `Requisite` instead of `BindsTo` so if `systemd-networkd` is stopped or skipped, we still still start `systemd-network-wait-online@`?
+We are also missing `DefaultDependencies=no`. Not sure what net effect that will have.

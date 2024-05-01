@@ -1,32 +1,32 @@
-From: "Lynn" <code@lynn.is>
+From: "yoyoyonono" <yoyoyonono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: don't add .well-known locations for acme when using DNS-01 challenge
-Date: Wed, 01 May 2024 14:58:09 +0000
-Message-ID: <308303.patch.a586e82ef6c9@nixpkgs.nixlore.dev>
-In-Reply-To: <308303@nixpkgs.nixlore.dev>
-References: <308303@nixpkgs.nixlore.dev>
+Subject: Package request: Tickr
+Date: Wed, 01 May 2024 15:00:16 +0000
+Message-ID: <308304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308303/commits/a586e82ef6c96b1425810550a43cfa4c1c947307
-X-GitHub-Login: Lynnaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308304
+X-GitHub-Login: yoyoyonono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 337d53e869ef..08fab09e1e55 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -352,7 +352,8 @@ let
- 
-         # The acme-challenge location doesn't need to be added if we are not using any automated
-         # certificate provisioning and can also be omitted when we use a certificate obtained via a DNS-01 challenge
--        acmeLocation = optionalString (vhost.enableACME || (vhost.useACMEHost != null && config.security.acme.certs.${vhost.useACMEHost}.dnsProvider == null))
-+        acmeName = if vhost.useACMEHost != null then vhost.useACMEHost else vhostName;
-+        acmeLocation = optionalString ((vhost.enableACME || vhost.useACMEHost != null) && config.security.acme.certs.${acmeName}.dnsProvider == null)
-           # Rule for legitimate ACME Challenge requests (like /.well-known/acme-challenge/xxxxxxxxx)
-           # We use ^~ here, so that we don't check any regexes (which could
-           # otherwise easily override this intended match accidentally).
+GTK-based highly graphically-customizable Feed Ticker
+
+**Metadata**
+
+* homepage URL: http://www.open-tickr.net/
+* source URL: http://www.open-tickr.net/src/tickr-0.7.1.tar.gz
+* license: GPLv3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308304

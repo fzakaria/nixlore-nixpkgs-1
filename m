@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_rtaudio_5.2.0_=E2=86=92_6.0.1?=
-Date: Tue, 30 Apr 2024 16:35:22 +0000
-Message-ID: <274031.closed.1714494922@nixpkgs.nixlore.dev>
-In-Reply-To: <274031@nixpkgs.nixlore.dev>
-References: <274031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/openrazer: add additional battery notifier options
+Date: Wed, 01 May 2024 12:31:16 +0000
+Message-ID: <273761.r2033534798@nixpkgs.nixlore.dev>
+In-Reply-To: <273761@nixpkgs.nixlore.dev>
+References: <273761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274031
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273761#pullrequestreview-2033534798
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

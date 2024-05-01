@@ -1,41 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-sso-cli: 1.15.0 -> 1.15.1
-Date: Wed, 01 May 2024 00:36:07 +0000
-Message-ID: <308131.patch.b6fc3bf186bd@nixpkgs.nixlore.dev>
-In-Reply-To: <308131@nixpkgs.nixlore.dev>
-References: <308131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] root: 6.30.04 -> 6.30.06
+Date: Wed, 01 May 2024 00:44:22 +0000
+Message-ID: <308122.c2087779297@nixpkgs.nixlore.dev>
+In-Reply-To: <308122@nixpkgs.nixlore.dev>
+References: <308122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308131/commits/b6fc3bf186bd299797b7b47f6464b797d5d37c8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308122#issuecomment-2087779297
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aws-sso-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 308122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/aws-sso-cli/default.nix b/pkgs/tools/admin/aws-sso-cli/default.nix
-index efe07ba5e96c..dc2dd143c570 100644
---- a/pkgs/tools/admin/aws-sso-cli/default.nix
-+++ b/pkgs/tools/admin/aws-sso-cli/default.nix
-@@ -6,15 +6,15 @@
- }:
- buildGoModule rec {
-   pname = "aws-sso-cli";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "synfinatic";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-FbJ9l1C6mOgB7I5+jIQVKI3xJAJI3GuDFCjmIP8Qf10=";
-+    hash = "sha256-MwmSGI3yRIlafRLx9hZzMLBg09mXGBeMaZJLpk+Fy5Y=";
-   };
--  vendorHash = "sha256-TU5kJ0LIqHcfEQEkk69xWJZk30VD9XwlJ5b83w1mHKk=";
-+  vendorHash = "sha256-3jW/8WvZHm66Hf9KLhj/LycCnJupF/zEU/2OcQKt1yg=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+  8 packages built:
+
+- hepmc3
+- ns-3
+- python311Packages.hepmc3
+- python312Packages.hepmc3
+- root
+- root.debug
+- xfitter
+- yoda-with-root

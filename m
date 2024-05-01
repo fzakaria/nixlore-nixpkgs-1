@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sish: 2.14.0 -> 2.15.0
-Date: Wed, 01 May 2024 06:59:26 +0000
-Message-ID: <308189.patch.5f044a56254b@nixpkgs.nixlore.dev>
-In-Reply-To: <308189@nixpkgs.nixlore.dev>
-References: <308189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] blanket: 0.6.0 -> 0.7.0
+Date: Wed, 01 May 2024 07:00:00 +0000
+Message-ID: <308159.c2088065591@nixpkgs.nixlore.dev>
+In-Reply-To: <308159@nixpkgs.nixlore.dev>
+References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308189/commits/5f044a56254bb02afdd79c5c5e8893e341a172eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159#issuecomment-2088065591
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sish/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Also this version update requires `libadwaita` 1.5.0 which is not yet available on nixpkgs. It is expected to be updated as part of GNOME-46 PR https://github.com/NixOS/nixpkgs/pull/291339 
 
-diff --git a/pkgs/tools/networking/sish/default.nix b/pkgs/tools/networking/sish/default.nix
-index 3cf5b6a509ab..e85e6c80f4d8 100644
---- a/pkgs/tools/networking/sish/default.nix
-+++ b/pkgs/tools/networking/sish/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "sish";
--  version = "2.14.0";
-+  version = "2.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "antoniomika";
-     repo = "sish";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nDmmq8Yv+iCZPor7sLdJWqWudb3yxrllZgPH4d9mP38=";
-+    hash = "sha256-70FKq36q/wNMEmaFOXY9gt24gXXbdpQJB1F7wQwYigE=";
-   };
- 
--  vendorHash = "sha256-4HcWD/u7aCEzQ3tYRmFwvdjPuv5eyHlCVHtxA6cBiW0=";
-+  vendorHash = "sha256-hlwJE31osz9MgZ0vCx4L6vo4PuGh0NgiPJgDq65fZ4U=";
- 
-   ldflags = [
-     "-s"
+Please hold off until the PR is merged (or you can target the gnome-46 branch I think?)

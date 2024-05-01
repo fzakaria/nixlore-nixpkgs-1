@@ -1,27 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
-Date: Wed, 01 May 2024 13:31:37 +0000
-Message-ID: <308055.rc1586298973@nixpkgs.nixlore.dev>
-In-Reply-To: <308055.patch.3003affd6380@nixpkgs.nixlore.dev>
-References: <308055@nixpkgs.nixlore.dev> <308055.patch.3003affd6380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geopandas: 0.14.3 -> 0.14.4
+Date: Wed, 01 May 2024 13:36:26 +0000
+Message-ID: <307743.r2033625851@nixpkgs.nixlore.dev>
+In-Reply-To: <307743@nixpkgs.nixlore.dev>
+References: <307743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#discussion_r1586298973
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307743#pullrequestreview-2033625851
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
-> @@ -22,4 +22,11 @@ rustPlatform.buildRustPackage rec {
->      maintainers = with maintainers; [ bddvlpr ];
->      mainProgram = "vrc-get";
->    };
-> +
-> +  postInstall = ''
+Approved.
 
-```suggestion
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-```
+The failures seen here cannot be reproduced.
+https://github.com/NixOS/nixpkgs/pull/307743#issuecomment-2088448986
 
-We seem to missing tons of this...
+It looks fine to me.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

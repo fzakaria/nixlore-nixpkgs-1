@@ -1,26 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.reditorsupport.r: init 2.8.2
-Date: Wed, 01 May 2024 15:56:51 +0000
-Message-ID: <308311.rc1586451799@nixpkgs.nixlore.dev>
-In-Reply-To: <308311.patch.86814057f1fc@nixpkgs.nixlore.dev>
-References: <308311@nixpkgs.nixlore.dev> <308311.patch.86814057f1fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
+Date: Wed, 01 May 2024 15:57:00 +0000
+Message-ID: <308276.rc1586451922@nixpkgs.nixlore.dev>
+In-Reply-To: <308276.rc1586449096@nixpkgs.nixlore.dev>
+References: <308276@nixpkgs.nixlore.dev> <308276.rc1586449096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308311#discussion_r1586451799
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586451922
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15190,6 +15190,12 @@
->      githubId = 1788628;
->      name = "pandaman";
->    };
-> +  pandapip1 = {
-> +    email = "gavinnjohn@gmail.com";
-> +    github = "Pandpaip1";
+> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    hpack
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Ghci-based file watching recompiler for Haskell development";
+> +    homepage = "https://github.com/MercuryTechnologies/ghciwatch";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ mangoiv ];
 
-```suggestion
-    github = "Pandapip1";
-```
+done

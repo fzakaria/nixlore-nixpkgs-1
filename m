@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Mesa 24.1
-Date: Wed, 01 May 2024 18:51:17 +0000
-Message-ID: <306791.rc1586648261@nixpkgs.nixlore.dev>
-In-Reply-To: <306791.patch.1e443beb3058@nixpkgs.nixlore.dev>
-References: <306791@nixpkgs.nixlore.dev> <306791.patch.1e443beb3058@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 19:19:40 +0000
+Message-ID: <306791.rc1586703251@nixpkgs.nixlore.dev>
+In-Reply-To: <306791.rc1586648261@nixpkgs.nixlore.dev>
+References: <306791@nixpkgs.nixlore.dev> <306791.rc1586648261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#discussion_r1586648261
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#discussion_r1586703251
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,11 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , lm_sensors
 > +, mesa
 
-> It's not bootstrapped, I'm using a native (for the build machine) build of Mesa to provide the intel-clc tool that is needed for cross builds.
-
-How about adding the executable path into [`disallowedReferences`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-disallowedRequisites) to make sure that the `outPath`s are free from such references?
-
-To avoid explicitly using the `.__spliced` attribute for such purpose, consider using `mesaNative` instead of `mesa` as a `<pkg>.override` argument, and specify `{ mesaNative = buildPackages.mesa; }` inside `all-packages.nix`.
-```suggestion
-, mesaNative
-```
+I realized we already have `buildPackages` so we don't actually need any of that - we can just get `buildPackages.mesa` everywhere.

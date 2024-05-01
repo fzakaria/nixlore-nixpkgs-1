@@ -1,57 +1,37 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] brscan5: 1.3.0-0 -> 1.3.1-0
-Date: Wed, 01 May 2024 16:10:44 +0000
-Message-ID: <308318.patch.7d440c78e2bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] suricata: 7.0.3 -> 7.0.4
+Date: Wed, 01 May 2024 16:10:45 +0000
+Message-ID: <308318.patch.20dbe8bbd519@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/7d440c78e2bb8c3ef0dd3f06a6be42ba4dfe6805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/20dbe8bbd51977d7dd2b29b355b3fb536263ff93
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9cc39ca759de1030909ffe24b99fa3638cbda40)
+(cherry picked from commit 3bcb55122ffbd8504326610e5b72b9f0cf07dec4)
 ---
- .../graphics/sane/backends/brscan5/default.nix      | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
-index 7bce5301f938..c15599ec66bb 100644
---- a/pkgs/applications/graphics/sane/backends/brscan5/default.nix
-+++ b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
-@@ -10,15 +10,15 @@ let
+diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+index 1ea754149554..efa946606c3e 100644
+--- a/pkgs/applications/networking/ids/suricata/default.nix
++++ b/pkgs/applications/networking/ids/suricata/default.nix
+@@ -33,11 +33,11 @@
  in
  stdenv.mkDerivation rec {
-   pname = "brscan5";
--  version = "1.3.0-0";
-+  version = "1.3.1-0";
-   src = {
-     "i686-linux" = fetchurl {
-       url = "https://download.brother.com/welcome/dlf104034/${pname}-${version}.i386.deb";
--      sha256 = "sha256-LpbPUo8iD5CcwUoIOa1UYHQXMrZZJ7PjZpcuyXhXjzk=";
-+      hash = "sha256-BgS64vwsKESJBDz9H2MDwcGiresROSNFP1b+7+zlE5c=";
-     };
-     "x86_64-linux" = fetchurl {
-       url = "https://download.brother.com/welcome/dlf104033/${pname}-${version}.amd64.deb";
--      sha256 = "sha256-ntVe/e6/cdz3+LSpGilMFZecxfv74pd7ksh85SzEdKc=";
-+      hash = "sha256-0UMbXMBlyiZI90WG5FWEP2mIZEBsxXd11dtgtyuSDnY=";
-     };
-   }."${system}" or (throw "Unsupported system: ${system}");
+   pname = "suricata";
+-  version = "7.0.3";
++  version = "7.0.4";
  
-@@ -33,9 +33,12 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
+-    hash = "sha256-6gdC16mHg/GvSldmGvYGi8LYUKw+ygSzIE0ozhZeNf8=";
++    hash = "sha256-ZABgEgAkvnDb6B9uxu/HLkYlD8s2IZ3/Z+ZBciD/Ibc=";
+   };
  
-   postPatch =
-     let
-+      # Download .deb for both amd64 and i386, then unpack like unpackPhase
-+      # to get the offset, run:
-+      # strings -n 10 --radix=d opt/brother/scanner/brscan5/libsane-brother5.so.1.0.7 | grep "/opt/brother/scanner/brscan5/models"
-       patchOffsetBytes =
--        if system == "x86_64-linux" then 86528
--        else if system == "i686-linux" then 79140
-+        if system == "x86_64-linux" then 86592
-+        else if system == "i686-linux" then 79236
-         else throw "Unsupported system: ${system}";
-     in
-     ''
+   nativeBuildInputs = [

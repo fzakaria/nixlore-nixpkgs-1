@@ -1,123 +1,93 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/49] SDL_mixer: refactor
-Date: Wed, 01 May 2024 22:02:18 +0000
-Message-ID: <308379.patch.3682b4386b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/49] SDL_net: migrate to by-name
+Date: Wed, 01 May 2024 22:02:19 +0000
+Message-ID: <308379.patch.41724a307380@nixpkgs.nixlore.dev>
 In-Reply-To: <308379@nixpkgs.nixlore.dev>
 References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/3682b4386b1e60a60f75836435380eef3bdbc77c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379/commits/41724a307380a35642fdd67e3e39ad3938a61798
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- finalAttrs
-- strictDeps
-- sdl team
-- split outputs
 ---
- pkgs/by-name/sd/SDL_mixer/package.nix | 73 +++++++++++++++++++--------
- 1 file changed, 53 insertions(+), 20 deletions(-)
+ pkgs/by-name/sd/SDL_net/package.nix           | 23 +++++++++++++++++++
+ .../development/libraries/SDL_net/default.nix | 23 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 23 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_net/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL_net/default.nix
 
-diff --git a/pkgs/by-name/sd/SDL_mixer/package.nix b/pkgs/by-name/sd/SDL_mixer/package.nix
-index 12b50cd476ba..4469afcf62f2 100644
---- a/pkgs/by-name/sd/SDL_mixer/package.nix
-+++ b/pkgs/by-name/sd/SDL_mixer/package.nix
-@@ -1,16 +1,28 @@
--{ stdenv, lib, fetchurl, fetchpatch
--, SDL, libogg, libvorbis, smpeg, libmikmod
--, fluidsynth, pkg-config
--, enableNativeMidi ? false
-+{
-+  lib,
-+  SDL,
-+  fetchpatch,
-+  fetchurl,
-+  fluidsynth,
-+  libmikmod,
-+  libogg,
-+  libvorbis,
-+  pkg-config,
-+  smpeg,
-+  stdenv,
-+  # Boolean flags
-+  enableNativeMidi ? false,
-+  enableSdltest ? (!stdenv.isDarwin),
-+  enableSmpegtest ? (!stdenv.isDarwin),
- }:
- 
+diff --git a/pkgs/by-name/sd/SDL_net/package.nix b/pkgs/by-name/sd/SDL_net/package.nix
+new file mode 100644
+index 000000000000..e902213c9710
+--- /dev/null
++++ b/pkgs/by-name/sd/SDL_net/package.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchurl, SDL, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "SDL_net";
++  version = "1.2.8";
++
++  src = fetchurl {
++    url = "http://www.libsdl.org/projects/SDL_net/release/${pname}-${version}.tar.gz";
++    sha256 = "1d5c9xqlf4s1c01gzv6cxmg0r621pq9kfgxcg3197xw4p25pljjz";
++  };
++
++  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++
++  nativeBuildInputs = [ pkg-config ];
++  propagatedBuildInputs = [ SDL ];
++
++  meta = with lib; {
++    description = "SDL networking library";
++    platforms = platforms.unix;
++    license = licenses.zlib;
++    homepage = "https://www.libsdl.org/projects/SDL_net/release-1.2.html";
++  };
++}
+diff --git a/pkgs/development/libraries/SDL_net/default.nix b/pkgs/development/libraries/SDL_net/default.nix
+deleted file mode 100644
+index e902213c9710..000000000000
+--- a/pkgs/development/libraries/SDL_net/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, stdenv, fetchurl, SDL, pkg-config }:
+-
 -stdenv.mkDerivation rec {
--  pname   = "SDL_mixer";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "SDL_mixer";
-   version = "1.2.12";
- 
-   src = fetchurl {
--    url    = "http://www.libsdl.org/projects/${pname}/release/${pname}-${version}.tar.gz";
--    sha256 = "0alrhqgm40p4c92s26mimg9cm1y7rzr6m0p49687jxd9g6130i0n";
-+    url = "http://www.libsdl.org/projects/SDL_mixer/release/SDL_mixer-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-FkQwgnmpdXmQSeSCavLPx4fK0quxGqFFYuQCUh+GmSo=";
-   };
- 
-   patches = [
-@@ -31,7 +43,7 @@ stdenv.mkDerivation rec {
-     (fetchpatch {
-       name = "mikmod-fixes.patch";
-       url = "https://github.com/libsdl-org/SDL_mixer/commit/a3e5ff8142cf3530cddcb27b58f871f387796ab6.patch";
--      hash = "sha256-dqD8hxx6U2HaelUx0WsGPiWuso++LjwasaAeTTGqdbk";
-+      hash = "sha256-dqD8hxx6U2HaelUx0WsGPiWuso++LjwasaAeTTGqdbk=";
-     })
-     # More incompatible function pointer conversion fixes (this time in Vorbis-decoding code).
-     (fetchpatch {
-@@ -51,18 +63,39 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
+-  pname = "SDL_net";
+-  version = "1.2.8";
+-
+-  src = fetchurl {
+-    url = "http://www.libsdl.org/projects/SDL_net/release/${pname}-${version}.tar.gz";
+-    sha256 = "1d5c9xqlf4s1c01gzv6cxmg0r621pq9kfgxcg3197xw4p25pljjz";
+-  };
+-
+-  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
+-
 -  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ SDL libogg libvorbis fluidsynth smpeg libmikmod ];
-+  nativeBuildInputs = [
-+    SDL
-+    pkg-config
-+    smpeg
-+  ];
-+
-+  buildInputs = [
-+    SDL
-+    fluidsynth
-+    libmikmod
-+    libogg
-+    libvorbis
-+    smpeg
-+  ];
-+
-+  configureFlags = [
-+    (lib.enableFeature false "music-ogg-shared")
-+    (lib.enableFeature false "music-mod-shared")
-+    (lib.enableFeature enableNativeMidi "music-native-midi-gpl")
-+    (lib.enableFeature enableSdltest "sdltest")
-+    (lib.enableFeature enableSmpegtest "smpegtest")
-+  ];
-+
-+  outputs = [ "out" "dev" ];
- 
--  configureFlags = [ "--disable-music-ogg-shared" "--disable-music-mod-shared" ]
--    ++ lib.optional enableNativeMidi " --enable-music-native-midi-gpl"
--    ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" "--disable-smpegtest" ];
-+  strictDeps = true;
- 
+-  propagatedBuildInputs = [ SDL ];
+-
 -  meta = with lib; {
-+  meta = {
-     description = "SDL multi-channel audio mixer library";
--    homepage    = "http://www.libsdl.org/projects/SDL_mixer/";
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
--    license     = licenses.zlib;
-+    homepage = "http://www.libsdl.org/projects/SDL_mixer/";
-+    maintainers = lib.teams.sdl.members
-+                  ++ (with lib.maintainers; [ lovek323 ]);
-+    license = lib.licenses.zlib;
-+    inherit (SDL.meta) platforms;
-   };
+-    description = "SDL networking library";
+-    platforms = platforms.unix;
+-    license = licenses.zlib;
+-    homepage = "https://www.libsdl.org/projects/SDL_net/release-1.2.html";
+-  };
 -}
-+})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 890cfeda33ba..cd52ba07e1c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24182,8 +24182,6 @@ with pkgs;
+ 
+   SDL = SDL_classic;
+ 
+-  SDL_net = callPackage ../development/libraries/SDL_net { };
+-
+   SDL2 = callPackage ../development/libraries/SDL2 {
+     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+   };

@@ -1,35 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 23.11.5.1 -> 23.11.6.1
-Date: Wed, 01 May 2024 08:04:41 +0000
-Message-ID: <307973.r2033198126@nixpkgs.nixlore.dev>
-In-Reply-To: <307973@nixpkgs.nixlore.dev>
-References: <307973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt: init at v0.4.2
+Date: Wed, 01 May 2024 08:05:19 +0000
+Message-ID: <308015.rc1586000217@nixpkgs.nixlore.dev>
+In-Reply-To: <308015.rc1585068444@nixpkgs.nixlore.dev>
+References: <308015@nixpkgs.nixlore.dev> <308015.rc1585068444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307973#pullrequestreview-2033198126
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015#discussion_r1586000217
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Typing test in the terminal written in Go";
+> +    homepage = "https://github.com/lemnos/tt";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ vinetos ];
+> +    platforms = platforms.linux;
 
-Result of `nixpkgs-review pr 307973` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Happy to report that I was able to build and run `tt` locally on `aarch64-darwin`, so please update the platforms to include `darwin` 🙂 
 
-  4 packages failed to build:
-
-- python311Packages.pyslurm
-- python311Packages.pyslurm.dist
-- python312Packages.pyslurm
-- python312Packages.pyslurm.dist
-
-  4 packages built:
-
-- slurm
-- slurm-spank-stunnel
-- slurm-spank-x11
-- slurm.dev
-
-Builds for `pyslurm` were already failing as of e664e09707577c9a19c2220c33db55a45cc7c895, so this is not the cause
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Please also consider removing `with lib;` from `meta =` as there is a preference to avoid it (for details see #208242).

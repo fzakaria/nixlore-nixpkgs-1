@@ -1,49 +1,107 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] SDL2_net: adopt and refactor
-Date: Wed, 01 May 2024 20:49:23 +0000
-Message-ID: <308360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] SDL2_net: migrate to by-name
+Date: Wed, 01 May 2024 20:49:24 +0000
+Message-ID: <308360.patch.738d25b85829@nixpkgs.nixlore.dev>
+In-Reply-To: <308360@nixpkgs.nixlore.dev>
+References: <308360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308360/commits/738d25b858291bb64f73c43d5c9379cfb7e11f47
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Splitted from https://github.com/NixOS/nixpkgs/pull/307078
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sd/SDL2_net/package.nix          | 30 +++++++++++++++++++
+ .../libraries/SDL2_net/default.nix            | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 30 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL2_net/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL2_net/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308360
-base-commit: 42c40d11806db2e24df77f6de29e4f2549a0dc8f
+diff --git a/pkgs/by-name/sd/SDL2_net/package.nix b/pkgs/by-name/sd/SDL2_net/package.nix
+new file mode 100644
+index 000000000000..1640c5e3b86b
+--- /dev/null
++++ b/pkgs/by-name/sd/SDL2_net/package.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2 }:
++
++stdenv.mkDerivation rec {
++  pname = "SDL2_net";
++  version = "2.2.0";
++
++  src = fetchurl {
++    url = "https://www.libsdl.org/projects/SDL_net/release/${pname}-${version}.tar.gz";
++    sha256 = "sha256-TkqJGYgxYnGXT/TpWF7R73KaEj0iwIvUcxKRedyFf+s=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = lib.optional stdenv.isDarwin darwin.libobjc;
++
++  configureFlags = [ "--disable-examples" ]
++  ++ lib.optional stdenv.isDarwin "--disable-sdltest";
++
++  propagatedBuildInputs = [ SDL2 ];
++
++  meta = with lib; {
++    description = "SDL multiplatform networking library";
++    homepage = "https://www.libsdl.org/projects/SDL_net";
++    license = licenses.zlib;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/SDL2_net/default.nix b/pkgs/development/libraries/SDL2_net/default.nix
+deleted file mode 100644
+index 1640c5e3b86b..000000000000
+--- a/pkgs/development/libraries/SDL2_net/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "SDL2_net";
+-  version = "2.2.0";
+-
+-  src = fetchurl {
+-    url = "https://www.libsdl.org/projects/SDL_net/release/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-TkqJGYgxYnGXT/TpWF7R73KaEj0iwIvUcxKRedyFf+s=";
+-  };
+-
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = lib.optional stdenv.isDarwin darwin.libobjc;
+-
+-  configureFlags = [ "--disable-examples" ]
+-  ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+-
+-  propagatedBuildInputs = [ SDL2 ];
+-
+-  meta = with lib; {
+-    description = "SDL multiplatform networking library";
+-    homepage = "https://www.libsdl.org/projects/SDL_net";
+-    license = licenses.zlib;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0054b6f0a94..925ad531af7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24337,8 +24337,6 @@ with pkgs;
+   # SDL2_mixer_2_0 pinned for lzwolf
+   SDL2_mixer_2_0 = callPackage ../development/libraries/SDL2_mixer/2_0.nix { };
+ 
+-  SDL2_net = callPackage ../development/libraries/SDL2_net { };
+-
+   SDL2_gfx = callPackage ../development/libraries/SDL2_gfx { };
+ 
+   SDL2_sound = callPackage ../development/libraries/SDL2_sound {

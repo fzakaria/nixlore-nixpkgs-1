@@ -1,15 +1,52 @@
-From: "hlad" <hlad@users.noreply.github.com>
+From: "matteo bob" <matteo4375@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Merge pull request #324786 from onny/awscli2
-Date: Wed, 01 May 2024 13:14:24 +0000
-Message-ID: <308272.patch.fcc86b5ad995@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] rpcs3: add gapps hook for gtk file picker support
+Date: Wed, 01 May 2024 13:14:25 +0000
+Message-ID: <308272.patch.8d3dcbe3915b@nixpkgs.nixlore.dev>
 In-Reply-To: <308272@nixpkgs.nixlore.dev>
 References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/fcc86b5ad99598d836fd92f005a0b7b7aaaab5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/8d3dcbe3915ba4f1418f8f862293260cd38195c0
 X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fcc86b5ad99598d836fd92f005a0b7b7aaaab5e4 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/rp/rpcs3/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
+index 8a88b4b202f7..1a204f34d870 100644
+--- a/pkgs/by-name/rp/rpcs3/package.nix
++++ b/pkgs/by-name/rp/rpcs3/package.nix
+@@ -28,6 +28,7 @@
+ , SDL2
+ , waylandSupport ? true
+ , wayland
++, wrapGAppsHook3
+ }:
+ 
+ let
+@@ -81,7 +82,9 @@ stdenv.mkDerivation {
+     (lib.cmakeBool "USE_FAUDIO" faudioSupport)
+   ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config git wrapQtAppsHook ];
++  dontWrapGApps = true;
++
++  nativeBuildInputs = [ cmake pkg-config git wrapQtAppsHook wrapGAppsHook3 ];
+ 
+   buildInputs = [
+     qtbase qtmultimedia openal glew vulkan-headers vulkan-loader libpng ffmpeg
+@@ -90,6 +93,10 @@ stdenv.mkDerivation {
+     ++ lib.optional faudioSupport faudio
+     ++ lib.optionals waylandSupport [ wayland qtwayland ];
+ 
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   postInstall = ''
+     # Taken from https://wiki.rpcs3.net/index.php?title=Help:Controller_Configuration
+     install -D ${./99-ds3-controllers.rules} $out/etc/udev/rules.d/99-ds3-controllers.rules

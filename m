@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubernetes-helm-mapkubeapis: init at 0.4.1
-Date: Wed, 01 May 2024 21:57:47 +0000
-Message-ID: <301933.rc1586869617@nixpkgs.nixlore.dev>
-In-Reply-To: <301933.patch.b26ccee60e3c@nixpkgs.nixlore.dev>
-References: <301933@nixpkgs.nixlore.dev> <301933.patch.b26ccee60e3c@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 23:19:50 +0000
+Message-ID: <301933.rc1586914954@nixpkgs.nixlore.dev>
+In-Reply-To: <301933.rc1586869617@nixpkgs.nixlore.dev>
+References: <301933@nixpkgs.nixlore.dev> <301933.rc1586869617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301933#discussion_r1586869617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301933#discussion_r1586914954
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description =
 > +      "A Helm plugin which maps deprecated or removed Kubernetes APIs in a release to supported APIs";
 
-```suggestion
-    description = "Helm plugin which maps deprecated or removed Kubernetes APIs in a release to supported APIs";
-```
+I ran it through `nixpkgs-fmt` and this is what it spit out, but I presume that's not standard :-) I'll commit your suggestion. Thank you

@@ -1,39 +1,34 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] Revert "remove collabora from top-level"
-Date: Wed, 01 May 2024 02:56:58 +0000
-Message-ID: <308151.patch.8846343c2e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] more work in progress
+Date: Wed, 01 May 2024 02:56:59 +0000
+Message-ID: <308151.patch.db6d64849fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <308151@nixpkgs.nixlore.dev>
 References: <308151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/8846343c2e6c929d99a9fb537ac0c876c19784d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151/commits/db6d64849fd0a2eda4e7ccb5030cce1a2350d3ff
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit be094f34b3b0399ea04a40af1367d2275eb8d35e.
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/services/web-apps/collabora.nix |   123 +
+ .../applications/office/collabora/default.nix |   104 +
+ .../patches/0002.package-lock-update.diff     | 10147 ++++++++++++++++
+ .../office/libreoffice/default.nix            |     8 +-
+ pkgs/top-level/all-packages.nix               |     2 +-
+ 5 files changed, 10382 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/collabora.nix
+ create mode 100644 pkgs/applications/office/collabora/default.nix
+ create mode 100644 pkgs/applications/office/collabora/patches/0002.package-lock-update.diff
 
+[nixlore: this patch is 435467 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/modules/services/web-apps/collabora.nix b/nixos/modules/services/web-apps/collabora.nix
+diff --git a/pkgs/applications/office/collabora/default.nix b/pkgs/applications/office/collabora/default.nix
+diff --git a/pkgs/applications/office/collabora/patches/0002.package-lock-update.diff b/pkgs/applications/office/collabora/patches/0002.package-lock-update.diff
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4eeaacd39489..4abacdbddff4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33321,6 +33321,15 @@ with pkgs;
-     };
-     boost = boost179;
-   };
-+  libreoffice-collabora = lowPrio (callPackage ../applications/office/libreoffice/wrapper.nix {
-+    unwrapped = callPackage ../applications/office/libreoffice
-+      (libreoffice-args // {
-+        variant = "collabora";
-+        withHelp = false;
-+      });
-+  });
-+  libreoffice-collabora-unwrapped = libreoffice-collabora.unwrapped;
-+
- 
-   libreoffice-qt = lowPrio (callPackage ../applications/office/libreoffice/wrapper.nix {
-     unwrapped = libsForQt5.callPackage ../applications/office/libreoffice
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/db6d64849fd0a2eda4e7ccb5030cce1a2350d3ff.patch

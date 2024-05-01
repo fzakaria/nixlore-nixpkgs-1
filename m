@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icoutils: fix build with newer ld64
-Date: Wed, 01 May 2024 17:46:44 +0000
-Message-ID: <306695.merged.1714585604@nixpkgs.nixlore.dev>
-In-Reply-To: <306695@nixpkgs.nixlore.dev>
-References: <306695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mesa 24.1
+Date: Wed, 01 May 2024 18:10:26 +0000
+Message-ID: <306791.c2088864115@nixpkgs.nixlore.dev>
+In-Reply-To: <306791@nixpkgs.nixlore.dev>
+References: <306791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306695
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2088864115
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b39739b77c4ab3f39ee3276677ce94af3e2b39c.
+rc2 is out, if you want to update the draft

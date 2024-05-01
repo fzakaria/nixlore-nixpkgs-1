@@ -1,27 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbimager: fix usbimager.desktop
-Date: Wed, 01 May 2024 16:14:59 +0000
-Message-ID: <308113.rc1586469317@nixpkgs.nixlore.dev>
-In-Reply-To: <308113.rc1585819842@nixpkgs.nixlore.dev>
-References: <308113@nixpkgs.nixlore.dev> <308113.rc1585819842@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser - Failed to load module "canberra-gtk-module"
+Date: Wed, 01 May 2024 16:15:16 +0000
+Message-ID: <308290.c2088701496@nixpkgs.nixlore.dev>
+In-Reply-To: <308290@nixpkgs.nixlore.dev>
+References: <308290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308113#discussion_r1586469317
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308290#issuecomment-2088701496
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/usbimager/default.nix b/pkgs/tools/misc/usbimager/default.nix
-> @@ -29,6 +29,11 @@ stdenv.mkDerivation rec {
->        -e 's|install -m 2755 -g $(GRP)|install |g' Makefile
->    '';
->  
-> +  postInstall = ''
-> +    substituteInPlace $out/share/applications/usbimager.desktop \
-> +      --replace-fail "Exec=/usr/bin/usbimager" "Exec=usbimager"
-> +  '';
+> Tried with [nixGL](https://github.com/nix-community/nixGL) and it works fine.
 
-~~Could you give a reason on this?~~
+With or without `nix-shell --pure`?
 
-Please revert this. See #308324
+On a non-NixOS system I'm afraid you need to use nixGL, unless you disable hardware acceleration entirely.
+The canberrak-gtk-module error, though, is probably due to an impurity in your environment, given it disappears when running in `nix-shell --pure`.

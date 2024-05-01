@@ -1,17 +1,36 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espanso: 2.1.8 -> 2.2.1
-Date: Wed, 01 May 2024 21:18:07 +0000
-Message-ID: <291484.rc1586841527@nixpkgs.nixlore.dev>
-In-Reply-To: <291484.rc1586840028@nixpkgs.nixlore.dev>
-References: <291484@nixpkgs.nixlore.dev> <291484.rc1586840028@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 21:26:08 +0000
+Message-ID: <291484.c2089165067@nixpkgs.nixlore.dev>
+In-Reply-To: <291484@nixpkgs.nixlore.dev>
+References: <291484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291484#discussion_r1586841527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291484#issuecomment-2089165067
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+I don't know if this is kosher by nixpkgs guidelines, but [this commit](https://github.com/espanso/espanso/commit/471c2841977aa650a08a786679adf2697706c69b) is subsequent to the most recent tagged version (2.2.1, targeted by this commit), but it has a (very small) fix that resolves a runtime crash on aarch64-darwin and would be tremendously helpful to have packaged.
 
-Please replace the deprecated `--replace` calls with `--replace-fail` -- you'll find that multiple of them are not doing anything at all and should be removed. You can compare with my final version at https://github.com/n8henrie/nixpkgs/blob/5e07a2f2a33c273b0da38e1d812080fbb5ac6ec6/pkgs/applications/office/espanso/default.nix#L110
+Unfortunately there is no definite timeframe for the next release (https://github.com/espanso/espanso/pull/1946#issuecomment-2054211453, https://github.com/espanso/espanso/issues/1928), so it's unclear when a new named version with this fix would appear.
+
+Alternatively, sticking with 2.2.1 but including this patch should work:
+
+```diff
+diff --git a/espanso-detect/src/mac/native.mm b/espanso-detect/src/mac/native.mm
+index b96d7ac..aa7bcaa 100644
+--- a/espanso-detect/src/mac/native.mm
++++ b/espanso-detect/src/mac/native.mm
+@@ -137,6 +137,7 @@
+         }
+     }];
+   });
++  return nullptr;
+ }
+ 
+ OSStatus hotkey_event_handler(EventHandlerCallRef _next, EventRef evt, void *userData)
+```
+
+Could this be considered? Either of the above should close https://github.com/NixOS/nixpkgs/issues/247162

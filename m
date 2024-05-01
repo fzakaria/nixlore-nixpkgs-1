@@ -1,49 +1,66 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] element-desktop,electron: fix cross build
-Date: Wed, 01 May 2024 07:26:20 +0000
-Message-ID: <308196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] element-desktop: fix cross build
+Date: Wed, 01 May 2024 07:26:21 +0000
+Message-ID: <308196.patch.e1b9b3e251e6@nixpkgs.nixlore.dev>
+In-Reply-To: <308196@nixpkgs.nixlore.dev>
+References: <308196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196/commits/e1b9b3e251e61e8c0bb7e2da6b55257b42a34757
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#309482 because it fixes an python-dbus cross build, which is quite important
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross from x86_64-linux)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/element/keytar/default.nix   | 13 ++++++++++++-
+ .../instant-messengers/element/seshat/default.nix   |  4 ++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308196
-base-commit: 3c03811683fecb816d2b8eb01e918f83956c7220
+diff --git a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+index 84196371be3a..d43894e08239 100644
+--- a/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
++++ b/pkgs/applications/networking/instant-messengers/element/keytar/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, nodejs, python3, callPackage, removeReferencesTo
++{ lib, stdenv, fetchFromGitHub, nodejs, python3, removeReferencesTo
+ , pkg-config, libsecret, xcbuild, Security, AppKit, fetchNpmDeps, npmHooks }:
+ 
+ let
+@@ -31,6 +31,17 @@ in stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    pkg-config() { "''${PKG_CONFIG}" "$@"; }
++    export -f pkg-config
++  '';
++
++  # https://nodejs.org/api/os.html#osarch
++  npmFlagsArray = [ "--arch=${if stdenv.hostPlatform.parsed.cpu.name == "i686" then "ia32"
++                             else if stdenv.hostPlatform.parsed.cpu.name == "x86_64" then "x64"
++                             else if stdenv.hostPlatform.parsed.cpu.name == "aarch64" then "arm64"
++                             else stdenv.hostPlatform.parsed.cpu.name}" ];
++
+   installPhase = ''
+     runHook preInstall
+     shopt -s extglob
+diff --git a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+index ed6b5ebe72a6..c1c9a57d4356 100644
+--- a/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/element/seshat/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, callPackage, sqlcipher, nodejs, python3, yarn, fixup-yarn-lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, rust, sqlcipher, nodejs, python3, yarn, fixup-yarn-lock, CoreServices, fetchYarnDeps, removeReferencesTo }:
+ 
+ let
+   pinData = lib.importJSON ./pin.json;
+@@ -36,7 +36,7 @@ in rustPlatform.buildRustPackage rec {
+     fixup-yarn-lock yarn.lock
+     yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+     patchShebangs node_modules/
+-    node_modules/.bin/neon build --release
++    node_modules/.bin/neon build --release -- --target ${rust.toRustTargetSpec stdenv.hostPlatform} -Z unstable-options --out-dir target/release
+     runHook postBuild
+   '';
+ 

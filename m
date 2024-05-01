@@ -1,26 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] update lua package set + several small fixes
-Date: Tue, 30 Apr 2024 22:26:04 +0000
-Message-ID: <305799.c2087586750@nixpkgs.nixlore.dev>
-In-Reply-To: <305799@nixpkgs.nixlore.dev>
-References: <305799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: set build_number/build_commit for version info
+Date: Wed, 01 May 2024 00:16:50 +0000
+Message-ID: <305890.r2032845313@nixpkgs.nixlore.dev>
+In-Reply-To: <305890@nixpkgs.nixlore.dev>
+References: <305890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305799#issuecomment-2087586750
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305890#pullrequestreview-2032845313
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the full nixpkgs review was too much so I've limited my testing to:
-- built neovim and knot-resolver
-- run lua-tests
-- nixpkgs-review on vimPlugins and luaPackages
-- build my config with it
+Approved.
 
-Bottom line is the resty packages are broken (because they need the submodules I think) but:
-- some of them are already broken
-- they have no maintainer
-- I am not sure yet how to decide how to tell `luarocks-nix` to generate the src with the submodules (short term a whitelist probably, later a smart mode for submodule autodetection in nurl ?).
+Result of `nixpkgs-review pr 305890` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The latter issues can be solved easily during ZHF. I would like to get this into staging-next first because it will unblock some fixes for neovim plugin dependencies, which I would like to have in the 24.05 release.
+  3 packages built:
+
+- llama-cpp
+- local-ai
+- tabby
+```
+$ results/llama-cpp/bin/llama --version
+version: 2746 (e2764cd)
+built with gcc (GCC) 13.2.0 for x86_64-unknown-linux-gnu
+```
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

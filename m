@@ -1,48 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.geopandas: 0.14.3 -> 0.14.4
-Date: Wed, 01 May 2024 13:17:21 +0000
-Message-ID: <307743.c2088448986@nixpkgs.nixlore.dev>
-In-Reply-To: <307743@nixpkgs.nixlore.dev>
-References: <307743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scotch: use fetchFromGitLab, format and move to pkgs/by-name
+Date: Wed, 01 May 2024 13:17:43 +0000
+Message-ID: <308004.r2033587287@nixpkgs.nixlore.dev>
+In-Reply-To: <308004@nixpkgs.nixlore.dev>
+References: <308004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307743#issuecomment-2088448986
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308004#pullrequestreview-2033587287
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307743` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/0823cf1e-b959-48d0-a40e-4b37ed99eefb)
 
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-
-  4 packages failed to build:
-
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-
-  16 packages built:
-
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

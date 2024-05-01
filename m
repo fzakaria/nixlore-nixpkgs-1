@@ -1,17 +1,15 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: 0.6.3 -> 0.7.1
-Date: Wed, 01 May 2024 20:23:48 +0000
-Message-ID: <308330.r2034393962@nixpkgs.nixlore.dev>
-In-Reply-To: <308330@nixpkgs.nixlore.dev>
-References: <308330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-utils: Ensure xdg-mime can find the mimeinfo DB
+Date: Wed, 01 May 2024 20:26:44 +0000
+Message-ID: <308333.c2089079535@nixpkgs.nixlore.dev>
+In-Reply-To: <308333@nixpkgs.nixlore.dev>
+References: <308333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308330#pullrequestreview-2034393962
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308333#issuecomment-2089079535
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: exi <exi@users.noreply.github.com>
+@chewblacka thanks for the reminder, and done  :)

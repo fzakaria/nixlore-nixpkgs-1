@@ -1,45 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.total-connect-client: refactor
-Date: Wed, 01 May 2024 07:33:27 +0000
-Message-ID: <308198.patch.dad24c1f986a@nixpkgs.nixlore.dev>
-In-Reply-To: <308198@nixpkgs.nixlore.dev>
-References: <308198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lnd: 0.17.4-beta -> 0.17.5-beta
+Date: Wed, 01 May 2024 07:43:05 +0000
+Message-ID: <308199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308198/commits/dad24c1f986a6b4cb792d6258d6f7e0c3ad8f84a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308199
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/total-connect-client/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/lightningnetwork/lnd/releases/tag/v0.17.5-beta
 
-diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
-index 1ba04749f1f3..e7b85cf199b6 100644
---- a/pkgs/development/python-modules/total-connect-client/default.nix
-+++ b/pkgs/development/python-modules/total-connect-client/default.nix
-@@ -10,7 +10,7 @@
- buildPythonPackage rec {
-   pname = "total-connect-client";
-   version = "2024.4";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -21,11 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-LuPyhidbAzt/AU5WuXyxggGxjm9yArHsbn6iAaccMEc=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     zeep
-   ];
- 
+- [x] Built and run on `x86_64-linux`
+
+cc @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308199
+base-commit: 7917d334bb42d5e76245d0202a84c26427aa72fe

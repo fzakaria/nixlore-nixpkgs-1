@@ -1,27 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termsonic: init at 0-unstable-2024-02-02
-Date: Wed, 01 May 2024 12:30:44 +0000
-Message-ID: <306114.rc1586248270@nixpkgs.nixlore.dev>
-In-Reply-To: <306114.patch.d88ebb821300@nixpkgs.nixlore.dev>
-References: <306114@nixpkgs.nixlore.dev> <306114.patch.d88ebb821300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpaperd: 0.3.0 -> 1.0.1 & mv to by-name
+Date: Wed, 01 May 2024 12:58:21 +0000
+Message-ID: <306417.rc1586266910@nixpkgs.nixlore.dev>
+In-Reply-To: <306417.rc1580513220@nixpkgs.nixlore.dev>
+References: <306417@nixpkgs.nixlore.dev> <306417.rc1580513220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306114#discussion_r1586248270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306417#discussion_r1586266910
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/wp/wpaperd/package.nix b/pkgs/by-name/wp/wpaperd/package.nix
+> @@ -1,35 +1,27 @@
 > [...]
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ alsa-lib ];
-> +  strictDeps = true;
-> +  meta = with lib; {
-> +    homepage = "https://git.sixfoisneuf.fr/termsonic";
-> +    description = "A Subsonic client running in your terminal";
-> +    license = licenses.gpl3Plus;
-> +    platforms = with platforms; [
+>  rustPlatform.buildRustPackage rec {
+>    pname = "wpaperd";
+> -  version = "0.3.0";
+> +  version = "1.0.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "danyspin97";
+>      repo = pname;
 
-This is a list of list! Use `platforms.unix` instead.
+See https://github.com/NixOS/nixpkgs/issues/277994

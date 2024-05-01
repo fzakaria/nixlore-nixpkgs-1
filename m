@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] show-midi: 0.9.0 -> 1.0.0
-Date: Wed, 01 May 2024 13:14:39 +0000
-Message-ID: <308272.patch.1a26438c95d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] sngrep: 1.8.1 -> 1.8.2
+Date: Wed, 01 May 2024 13:14:40 +0000
+Message-ID: <308272.patch.46642aaba263@nixpkgs.nixlore.dev>
 In-Reply-To: <308272@nixpkgs.nixlore.dev>
 References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/1a26438c95d6b5afc4ed73f89e9cff1967972d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/46642aaba2634c1b34182da97c9053f33f1ec877
 X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/show-midi/package.nix | 4 ++--
+ pkgs/applications/networking/sniffers/sngrep/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sh/show-midi/package.nix b/pkgs/by-name/sh/show-midi/package.nix
-index f3f64967e627..86380c40dbe1 100644
---- a/pkgs/by-name/sh/show-midi/package.nix
-+++ b/pkgs/by-name/sh/show-midi/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
+index 2c2c47e92efb..f1661582549e 100644
+--- a/pkgs/applications/networking/sniffers/sngrep/default.nix
++++ b/pkgs/applications/networking/sniffers/sngrep/default.nix
+@@ -11,13 +11,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "show-midi";
--  version = "0.9.0";
-+  version = "1.0.0";
+ stdenv.mkDerivation rec {
+   pname = "sngrep";
+-  version = "1.8.1";
++  version = "1.8.2";
  
    src = fetchFromGitHub {
-     owner = "gbevin";
-     repo = "ShowMIDI";
-     rev = finalAttrs.version;
--    hash = "sha256-xt2LpoiaOWAeWM/YzaKM0WGi8aHs4T7pvMw1s/P4Oj0=";
-+    hash = "sha256-ezX2W3qCnbJORfBqZqiDuxuDyfuxDMyaWjF9AfoPAS8=";
-     fetchSubmodules = true;
+     owner = "irontec";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-EbB5Ok/8RUoNzkgoWIhHTRvlq9Vv2KVx6Hu8ejrLkMc=";
++    sha256 = "sha256-nvuT//FWJAa6DzmjBsBW9s2p1M+6Zs4cVmpK4dVemnE=";
    };
  
+   nativeBuildInputs = [

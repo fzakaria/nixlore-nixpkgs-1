@@ -1,20 +1,27 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.guix does not exist
-Date: Wed, 01 May 2024 17:26:15 +0000
-Message-ID: <308327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
+Date: Wed, 01 May 2024 17:26:23 +0000
+Message-ID: <308276.rc1586539138@nixpkgs.nixlore.dev>
+In-Reply-To: <308276.rc1586536716@nixpkgs.nixlore.dev>
+References: <308276@nixpkgs.nixlore.dev> <308276.rc1586536716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308327
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586539138
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/576ecd43d3b864966b4423a853412d6177775e8b/nixos/modules/services/misc/guix/default.nix#L53
+> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  GHC_VERSIONS = haskellPackages.ghc.version;
+> +
+> +  nativeBuildInputs = with haskellPackages; [
+> +    ghc
+> +    cabal-install
+> +    hpack
+> +  ];
 
-I am trying to add `services.guix.enable = true;` to my nixos config, but it doesn't find the option (23.11). I believe the line above should be `cfg = with lib; ...`  as later on the module checks `lib.mkIf cfg.enable` but defines the `enable` option on `options.services.guix` instead of `config.services.guix`. 
-
-Will report back if if I get around to testing this fix.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308327
+You could also skip the integration test suite (and these dependencies) by adding `checkFlags = "--lib";` instead.

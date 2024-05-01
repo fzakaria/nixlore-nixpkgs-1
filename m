@@ -1,47 +1,65 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
-Date: Wed, 01 May 2024 18:32:41 +0000
-Message-ID: <308337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] keet: 1.2.1 -> 2.2.0
+Date: Wed, 01 May 2024 18:32:42 +0000
+Message-ID: <308337.patch.b3e1df9104f8@nixpkgs.nixlore.dev>
+In-Reply-To: <308337@nixpkgs.nixlore.dev>
+References: <308337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337/commits/b3e1df9104f8bce27074ead2294d985c8a963e02
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/keet/default.nix       | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308337
-base-commit: 915188a3ba8fec6c73970aeacea707c82964fb96
+diff --git a/pkgs/applications/networking/instant-messengers/keet/default.nix b/pkgs/applications/networking/instant-messengers/keet/default.nix
+index c49442e38370..ee315c50be59 100644
+--- a/pkgs/applications/networking/instant-messengers/keet/default.nix
++++ b/pkgs/applications/networking/instant-messengers/keet/default.nix
+@@ -1,23 +1,31 @@
+-{ lib, appimageTools, fetchurl }:
++{ lib, appimageTools, fetchzip }:
+ 
+ let
+   pname = "keet";
+-  version = "1.2.1";
++  version = "2.2.0";
+ 
+-  src = fetchurl {
+-    url = "https://keet.io/downloads/${version}/Keet.AppImage";
+-    sha256 = "1f76ccfa16719a24f6d84b88e5ca49fab1c372de309ce74393461903c5c49d98";
++  src = fetchzip {
++    url = "https://keet.io/downloads/${version}/Keet-x64.tar.gz";
++    hash = "sha256-Sd2aCUvgxdbCb8MtWMcznX2efmL1h9wLT29GG7t3Gzc=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
++  appimageContents = appimageTools.extract {
++    name = "${pname}-${version}";
++    inherit pname version;
++    src = "${src}/Keet.AppImage";
++  };
+ in appimageTools.wrapType2 {
+-  inherit src pname version;
++  inherit pname version;
++
++  src = "${src}/Keet.AppImage";
++
++  extraPkgs = pkgs: with pkgs; [
++    gtk4
++  ];
+ 
+   extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++    install -m 444 -D ${appimageContents}/Keet.desktop -t $out/share/applications
++    cp -r ${appimageContents}/*.png $out/share
+   '';
+ 
+   meta = with lib; {

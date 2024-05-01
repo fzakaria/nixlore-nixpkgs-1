@@ -1,15 +1,112 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Merge pull request #307057 from trofi/libarchive-update
-Date: Wed, 01 May 2024 04:53:34 +0000
-Message-ID: <308159.patch.6302c771a5d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] lutok: init at 0.4
+Date: Wed, 01 May 2024 04:53:35 +0000
+Message-ID: <308159.patch.7709e10c5f70@nixpkgs.nixlore.dev>
 In-Reply-To: <308159@nixpkgs.nixlore.dev>
 References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/6302c771a5d681387447086563d18ad725f1a5a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159/commits/7709e10c5f70d45cb4929aec92c0755470418738
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6302c771a5d681387447086563d18ad725f1a5a9 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/lu/lutok/package.nix | 87 +++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lutok/package.nix
+
+diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
+new file mode 100644
+index 000000000000..a09724b5348f
+--- /dev/null
++++ b/pkgs/by-name/lu/lutok/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  atf,
++  autoreconfHook,
++  kyua,
++  lua,
++  pkg-config,
++  gitUpdater,
++}:
++
++lib.fix (
++  drv:
++  let
++    # Avoid infinite recursions:
++    # - Lutok depends on ATF and Kyua for testing; but
++    # - ATF depends on Kyua for testing, and Kyua depends on Lutok as a build input.
++    # To break the cycle (ATF -> Kyua -> Lutok -> ATF and Kyua):
++    # - Build ATF without testing (avoiding the Kyua dependency); and
++    # - Build Kyua against a version of Lutok without testing (also avoiding the ATF and Kyua dependencies).
++    atf' = atf.overrideAttrs (_: {
++      doInstallCheck = false;
++    });
++    kyua' =
++      (kyua.override {
++        lutok = drv.overrideAttrs (_: {
++          doCheck = false;
++        });
++      }).overrideAttrs
++        (_: {
++          # Assume Kyua’s install check phase will run when Kyua is built. Don’t run it again
++          # while building Lutok because it can take four to five minutes to run.
++          doInstallCheck = false;
++        });
++  in
++  stdenv.mkDerivation (finalAttrs: {
++    pname = "lutok";
++    version = "0.4";
++
++    outputs = [
++      "out"
++      "dev"
++    ];
++
++    src = fetchFromGitHub {
++      owner = "freebsd";
++      repo = "lutok";
++      rev = "lutok-${finalAttrs.version}";
++      hash = "sha256-awAFxx9q8dZ6JO1/mShjhJnOPTLn1wCT4VrB4rlgWyg=";
++    };
++
++    strictDeps = true;
++
++    propagatedBuildInputs = [ lua ];
++
++    nativeBuildInputs = [
++      atf'
++      autoreconfHook
++      pkg-config
++    ];
++
++    enableParallelBuilding = true;
++
++    makeFlags = [
++      # Lutok isn’t compatible with C++17, which is the default on current clang and GCC.
++      "CXXFLAGS=-std=c++11"
++    ];
++
++    doCheck = true;
++
++    checkInputs = [ atf' ];
++    nativeCheckInputs = [ kyua' ];
++
++    passthru.updateScript = gitUpdater { rev-prefix = "lutok-"; };
++
++    __structuredAttrs = true;
++
++    meta = {
++      description = "Libraries to write tests in C, C++, and shell";
++      homepage = "https://github.com/freebsd/lutok/";
++      license = lib.licenses.bsd3;
++      maintainers = with lib.maintainers; [ reckenrode ];
++      platforms = lib.platforms.unix;
++    };
++  })
++)

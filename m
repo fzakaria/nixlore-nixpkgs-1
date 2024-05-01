@@ -1,26 +1,18 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "giggio" <giggio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tomcat10: 10.1.20 -> 10.1.23, tomcat9: 9.0.87 -> 9.0.88
-Date: Wed, 01 May 2024 03:09:17 +0000
-Message-ID: <308094.r2032959002@nixpkgs.nixlore.dev>
-In-Reply-To: <308094@nixpkgs.nixlore.dev>
-References: <308094@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian fails to start with `The SUID sandbox helper binary was found, but is not configured correctly`
+Date: Wed, 01 May 2024 03:12:05 +0000
+Message-ID: <308128.c2087912597@nixpkgs.nixlore.dev>
+In-Reply-To: <308128@nixpkgs.nixlore.dev>
+References: <308128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308094#pullrequestreview-2032959002
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308128#issuecomment-2087912597
+X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> same as #121694?
 
-Result of `nixpkgs-review pr 308094` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- tomcat10
-- tomcat10.webapps
-- tomcat9
-- tomcat9.webapps
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+@eclairevoyant It could be. I just got an error related to the same problem, when using `ping`: `Lacking privilege for icmp socket`, which was fixed by setting the same bit on the binary. It seems like the same root, but I can't say for sure.
+BTW: `/usr/bin/ping` can ping without the bit set.

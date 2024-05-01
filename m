@@ -1,49 +1,42 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.quack: fix info
-Date: Wed, 01 May 2024 09:16:24 +0000
-Message-ID: <308221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.quack: fix info
+Date: Wed, 01 May 2024 09:16:25 +0000
+Message-ID: <308221.patch.e7fe9d6f937a@nixpkgs.nixlore.dev>
+In-Reply-To: <308221@nixpkgs.nixlore.dev>
+References: <308221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308221/commits/e7fe9d6f937a5067b961b95a2b491b4d2b3494dd
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix license, homepage, repo name, ~~and run nixfmt on it~~
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/scripts/quack.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308221
-base-commit: c10b1bb002e7414ecf7c9d9e5f7ebaeaeae32c92
+diff --git a/pkgs/applications/video/mpv/scripts/quack.nix b/pkgs/applications/video/mpv/scripts/quack.nix
+index 1f0546d31dc0..646a7a524d18 100644
+--- a/pkgs/applications/video/mpv/scripts/quack.nix
++++ b/pkgs/applications/video/mpv/scripts/quack.nix
+@@ -9,7 +9,7 @@ buildLua rec {
+   version = "0-unstable-2020-05-27";
+   src = fetchFromGitHub {
+     owner = "CounterPillow";
+-    repo  = pname;
++    repo  = "mpv-quack";
+     rev   = "1c87f36f9726d462dd112188c04be54d85692cf3";
+     hash  = "sha256-dEnJbS8RJoAxpKINdoMHN4l7vpEdf7+C5JVWpK0VXMw=";
+   };
+@@ -24,8 +24,8 @@ buildLua rec {
+       The volume is linearly increased back up to its original level.
+       Repeated seeks before the transition is done work as well.
+     '';
+-    homepage = "https://github.com/CounterPillow/quack";
+-    license = lib.licenses.gpl3;
++    homepage = "https://github.com/CounterPillow/mpv-quack";
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ nicoo ];
+   };
+ }

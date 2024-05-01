@@ -1,21 +1,42 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: add mailutils support
-Date: Wed, 01 May 2024 14:16:07 +0000
-Message-ID: <307372.r2033701498@nixpkgs.nixlore.dev>
-In-Reply-To: <307372@nixpkgs.nixlore.dev>
-References: <307372@nixpkgs.nixlore.dev>
+Subject: Re: Earlyoom doesn't work
+Date: Wed, 01 May 2024 14:28:12 +0000
+Message-ID: <307170.c2088546072@nixpkgs.nixlore.dev>
+In-Reply-To: <307170@nixpkgs.nixlore.dev>
+References: <307170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307372#pullrequestreview-2033701498
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307170#issuecomment-2088546072
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It seems this issue is related to xanmod kernel. Switched to the default kernel and the issue is gone.
 
-Note that I have cherry-picked the elisp packages update to https://github.com/NixOS/nixpkgs/pull/308258 so that it does not miss the breaking change deadline for NixOS 24.05.
+However, the following test doesn't reproduce the issue :confused:
+```nix
+{ nixpkgs ? <nixpkgs> }:
 
-Also note that the elisp packages update introduces [broken source hashes][1].
+let
+  pkgs = import nixpkgs {};
+in
+pkgs.testers.runNixOSTest {
+  name = "earlyoom";
 
-[1]: https://github.com/NixOS/nixpkgs/pull/308258#issuecomment-2088393891
+  nodes.machine = {
+    boot.kernelPackages = pkgs.linuxPackages_xanmod;
+    services.earlyoom = {
+      enable = true;
+    };
+    zramSwap.enable = true;
+  };
+
+  testScript = ''
+    cmd = "tail /dev/zero"
+    machine.wait_for_unit("earlyoom.service")
+    machine.execute(cmd, timeout = 30)
+    machine.succeed(f"journalctl -u earlyoom.service | grep '{cmd}'")
+  '';
+}
+```

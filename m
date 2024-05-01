@@ -1,17 +1,15 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceship-prompt: 4.15.1 -> 4.15.2
-Date: Wed, 01 May 2024 19:24:07 +0000
-Message-ID: <308331.r2034300646@nixpkgs.nixlore.dev>
-In-Reply-To: <308331@nixpkgs.nixlore.dev>
-References: <308331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libiff,libilbm: init at 0-unstable-2024-03-02
+Date: Wed, 01 May 2024 19:25:09 +0000
+Message-ID: <308273.merged.1714591509@nixpkgs.nixlore.dev>
+In-Reply-To: <308273@nixpkgs.nixlore.dev>
+References: <308273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308331#pullrequestreview-2034300646
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308273
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: KyleOndy <KyleOndy@users.noreply.github.com>
+Merged into master as dcee79f8e4259cba0adcd45f1d5fe5865375e04d.

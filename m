@@ -1,37 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] suricata: 7.0.3 -> 7.0.4
-Date: Wed, 01 May 2024 16:10:45 +0000
-Message-ID: <308318.patch.20dbe8bbd519@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] lbd: init at 0-unstable-2024-02-17
+Date: Wed, 01 May 2024 16:10:46 +0000
+Message-ID: <308318.patch.106d74cccb2c@nixpkgs.nixlore.dev>
 In-Reply-To: <308318@nixpkgs.nixlore.dev>
 References: <308318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/20dbe8bbd51977d7dd2b29b355b3fb536263ff93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308318/commits/106d74cccb2c9520488ea2406165d593db180d25
 X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bcb55122ffbd8504326610e5b72b9f0cf07dec4)
+(cherry picked from commit 4f38e4136c2c779732f570c2a94da19f1cd14faa)
 ---
- pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lb/lbd/package.nix | 48 +++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/lb/lbd/package.nix
 
-diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-index 1ea754149554..efa946606c3e 100644
---- a/pkgs/applications/networking/ids/suricata/default.nix
-+++ b/pkgs/applications/networking/ids/suricata/default.nix
-@@ -33,11 +33,11 @@
- in
- stdenv.mkDerivation rec {
-   pname = "suricata";
--  version = "7.0.3";
-+  version = "7.0.4";
- 
-   src = fetchurl {
-     url = "https://www.openinfosecfoundation.org/download/${pname}-${version}.tar.gz";
--    hash = "sha256-6gdC16mHg/GvSldmGvYGi8LYUKw+ygSzIE0ozhZeNf8=";
-+    hash = "sha256-ZABgEgAkvnDb6B9uxu/HLkYlD8s2IZ3/Z+ZBciD/Ibc=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/lb/lbd/package.nix b/pkgs/by-name/lb/lbd/package.nix
+new file mode 100644
+index 000000000000..f84ed553ad25
+--- /dev/null
++++ b/pkgs/by-name/lb/lbd/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, makeWrapper
++, bash
++, coreutils
++, diffutils
++, gawk
++, gnugrep
++, gnused
++, host
++, netcat-openbsd
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "lbd";
++  version = "0-unstable-2024-02-17";
++
++  src = fetchFromGitHub {
++    owner = "D3vil0p3r";
++    repo = "lbd";
++    rev = "73baaaecddcd834d43d79f50f0808b779c9a97c3";
++    hash = "sha256-NHY3NoPigsmfRjOx9Lt3/fGsyeq1/bzKHIXMDBJiI6c=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{bin,share/lbd}
++    cp lbd $out/share/lbd/
++    makeWrapper ${lib.getExe bash} $out/bin/lbd \
++      --prefix PATH : "${lib.makeBinPath [ coreutils diffutils gawk gnugrep gnused host netcat-openbsd ]}" \
++      --add-flags "$out/share/lbd/lbd"
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Detect if a domain uses DNS and/or HTTP Load-Balancing";
++    mainProgram = "lbd";
++    homepage = "https://github.com/D3vil0p3r/lbd";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.gpl2Plus;
++  };
++}

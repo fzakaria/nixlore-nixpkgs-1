@@ -1,24 +1,23 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emilua: 0.6.0 -> 0.7.2
-Date: Wed, 01 May 2024 03:38:36 +0000
-Message-ID: <306648.rc1585844823@nixpkgs.nixlore.dev>
-In-Reply-To: <306648.rc1581979722@nixpkgs.nixlore.dev>
-References: <306648@nixpkgs.nixlore.dev> <306648.rc1581979722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.6.0 -> 0.7.0
+Date: Wed, 01 May 2024 05:31:29 +0000
+Message-ID: <306801.c2088002617@nixpkgs.nixlore.dev>
+In-Reply-To: <306801@nixpkgs.nixlore.dev>
+References: <306801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306648#discussion_r1585844823
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306801#issuecomment-2088002617
+X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-> @@ -90,12 +92,16 @@ stdenv.mkDerivation rec {
->      cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
->      popd
->  
-> -    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
-> +    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
-> +  '';
+I got this compile error when building your branch locally:
 
-I will work on this later.
+```
+   Compiling rust-rocksdb v0.24.0
+error[E0425]: cannot find function `rocksdb_wait_for_compact` in crate `ffi`
+    --> /build/cargo-vendor-dir/rust-rocksdb-0.24.0/src/db.rs:1759:27
+```
+
+Is this just me?

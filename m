@@ -1,15 +1,27 @@
-From: "FlyingWombat" <FlyingWombat@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus: add missing packages to path
-Date: Wed, 01 May 2024 04:34:01 +0000
-Message-ID: <307218.c2087963547@nixpkgs.nixlore.dev>
-In-Reply-To: <307218@nixpkgs.nixlore.dev>
-References: <307218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ax25ms: init at unstable-2024-04-28
+Date: Wed, 01 May 2024 05:07:05 +0000
+Message-ID: <307520.rc1585895502@nixpkgs.nixlore.dev>
+In-Reply-To: <307520.rc1585520836@nixpkgs.nixlore.dev>
+References: <307520@nixpkgs.nixlore.dev> <307520.rc1585520836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307218#issuecomment-2087963547
-X-GitHub-Login: FlyingWombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520#discussion_r1585895502
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes worked to fix the issues I had with Incus id mapping.
+> diff --git a/pkgs/by-name/ax/ax25ms/package.nix b/pkgs/by-name/ax/ax25ms/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A set of AX.25 microservices, designed to be pluggable for any implementation";
+> +    homepage = "https://github.com/ThomasHabets/ax25ms";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ matthewcroughan sarcasticadmin pkharvey ];
+> +    platforms = platforms.all;
+
+Would #208242 be acceptable for you as a link to a policy, @MatthewCroughan?

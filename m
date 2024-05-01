@@ -1,31 +1,64 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nuget-to-nix: fix hash generation when resolving multiple sources
-Date: Wed, 01 May 2024 13:14:31 +0000
-Message-ID: <308272.patch.691bec7b0e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] vulkan-memory-allocator: init at 3.1.0
+Date: Wed, 01 May 2024 13:14:32 +0000
+Message-ID: <308272.patch.37b4e1608531@nixpkgs.nixlore.dev>
 In-Reply-To: <308272@nixpkgs.nixlore.dev>
 References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/691bec7b0e62f881cba1494e984db25b32e70bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/37b4e160853126511ddd7b47b228c870db68715c
 X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 2280d5c467ff7d95ce4e1233408eae8fe98ddff1
 ---
- pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 1 +
- 1 file changed, 1 insertion(+)
+ .../vu/vulkan-memory-allocator/package.nix    | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/vu/vulkan-memory-allocator/package.nix
 
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 8cfbf649ad96..92b0200ec034 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -70,6 +70,7 @@ for package in *; do
-         break
-       else
-         if hash=$(nix-prefetch-url "$url" 2>"$tmp"/error); then
-+          hash="$(nix-hash --to-sri --type sha256 "$hash")"
-           # If multiple remote sources are enabled, nuget will try them all
-           # concurrently and use the one that responds first. We always use the
-           # first source that has the package.
+diff --git a/pkgs/by-name/vu/vulkan-memory-allocator/package.nix b/pkgs/by-name/vu/vulkan-memory-allocator/package.nix
+new file mode 100644
+index 000000000000..4ed32516210f
+--- /dev/null
++++ b/pkgs/by-name/vu/vulkan-memory-allocator/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, cmake
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "vulkan-memory-allocator";
++  version = "3.1.0";
++
++  src = fetchFromGitHub {
++    owner = "GPUOpen-LibrariesAndSDKs";
++    repo = "VulkanMemoryAllocator";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-j0Z9OEwQx3RB2cni9eK3gYfwkhOc2ST213b6VseaVzg=";
++  };
++
++  # A compiler is only required for the samples. This lets us use stdenvNoCC.
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-warn 'LANGUAGES CXX' 'LANGUAGES NONE'
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  strictDeps = true;
++
++  meta = {
++    description = "Easy to integrate Vulkan memory allocation library";
++    homepage = "https://gpuopen.com/vulkan-memory-allocator/";
++    changelog = "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fgaz ];
++    mainProgram = "vulkan-memory-allocator";
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
++  };
++})

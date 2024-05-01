@@ -1,18 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aws updates
-Date: Wed, 01 May 2024 17:59:20 +0000
-Message-ID: <308140.c2088848788@nixpkgs.nixlore.dev>
-In-Reply-To: <308140@nixpkgs.nixlore.dev>
-References: <308140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
+Date: Wed, 01 May 2024 18:01:38 +0000
+Message-ID: <308276.rc1586579222@nixpkgs.nixlore.dev>
+In-Reply-To: <308276.rc1586536716@nixpkgs.nixlore.dev>
+References: <308276@nixpkgs.nixlore.dev> <308276.rc1586536716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308140#issuecomment-2088848788
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586579222
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `aws-sdk-cpp.passthru.tests`
+> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  GHC_VERSIONS = haskellPackages.ghc.version;
+> +
+> +  nativeBuildInputs = with haskellPackages; [
+> +    ghc
+> +    cabal-install
+> +    hpack
+> +  ];
 
-darwin arrow build fails because of a failed dependency hypothesis
-`FileNotFoundError: [Errno 2] No such file or directory: '/build/source/hypothesis-python/.hypothesis/unicode_data/14.0.0/charmap.json.gz'`
+maybe what I have now is fine as well? :eyes:

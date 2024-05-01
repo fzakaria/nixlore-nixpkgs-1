@@ -1,47 +1,78 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libredirect: add chmod, chown and rename
-Date: Wed, 01 May 2024 09:55:58 +0000
-Message-ID: <308227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: add chmod, chown and rename
+Date: Wed, 01 May 2024 09:55:59 +0000
+Message-ID: <308227.patch.4afb3b373d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <308227@nixpkgs.nixlore.dev>
+References: <308227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308227/commits/4afb3b373d6ed504c6f2fb99c9e9781205cf56e4
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/libredirect/libredirect.c | 49 ++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308227
-base-commit: e546978f14e66015f285402b0323657de0fdd8b1
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index fdbdcb6ebb86..2f7f4e702729 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -439,6 +439,55 @@ WRAPPER(int, rmdir)(const char *path)
+ }
+ WRAPPER_DEF(rmdir)
+ 
++WRAPPER(int, chmod)(const char *path, mode_t mode)
++{
++    int (*chmod_real) (const char *path, mode_t mode) = LOOKUP_REAL(chmod);
++    char buf[PATH_MAX];
++    return chmod_real(rewrite(path, buf), mode);
++}
++WRAPPER_DEF(chmod)
++
++WRAPPER(int, fchmodat)(int dirfd, const char *path, mode_t mode, int flags)
++{
++    int (*fchmodat_real) (int dirfd, const char *path, mode_t mode, int flags) = LOOKUP_REAL(fchmodat);
++    char buf[PATH_MAX];
++    return fchmodat_real(dirfd, rewrite(path, buf), mode, flags);
++}
++WRAPPER_DEF(fchmodat)
++
++WRAPPER(int, chown)(const char *path, uid_t owner, gid_t group)
++{
++    int (*chown_real) (const char *path, uid_t owner, gid_t group) = LOOKUP_REAL(chown);
++    char buf[PATH_MAX];
++    return chown_real(rewrite(path, buf), owner, group);
++}
++WRAPPER_DEF(chown)
++
++WRAPPER(int, lchown)(const char *path, uid_t owner, gid_t group)
++{
++    int (*lchown_real) (const char *path, uid_t owner, gid_t group) = LOOKUP_REAL(lchown);
++    char buf[PATH_MAX];
++    return lchown_real(rewrite(path, buf), owner, group);
++}
++WRAPPER_DEF(lchown)
++
++WRAPPER(int, fchownat)(int dirfd, const char *path, uid_t owner, gid_t group, int flags)
++{
++    int (*fchownat_real) (int dirfd, const char *path, uid_t owner, gid_t group, int flags) = LOOKUP_REAL(fchownat);
++    char buf[PATH_MAX];
++    return fchownat_real(dirfd, rewrite(path, buf), owner, group, flags);
++}
++WRAPPER_DEF(fchownat)
++
++WRAPPER(int, rename)(const char *oldpath, const char *newpath)
++{
++    int (*rename_real) (const char *oldpath, const char *newpath) = LOOKUP_REAL(rename);
++    char oldbuf[PATH_MAX];
++    char newbuf[PATH_MAX];
++    return rename_real(rewrite(oldpath, oldbuf), rewrite(newpath, newbuf));
++}
++WRAPPER_DEF(rename)
++
+ static void copy_temp_wildcard(char * dest, char * src, int suffixlen) {
+     int dest_len = strnlen(dest, PATH_MAX);
+     int src_len = strnlen(src, PATH_MAX);

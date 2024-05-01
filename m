@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "quag" <quag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.6.22 -> 0.6.23
-Date: Wed, 01 May 2024 06:12:52 +0000
-Message-ID: <308078.merged.1714543972@nixpkgs.nixlore.dev>
-In-Reply-To: <308078@nixpkgs.nixlore.dev>
-References: <308078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gema: init at 2.0
+Date: Wed, 01 May 2024 06:19:38 +0000
+Message-ID: <308152.rc1585931803@nixpkgs.nixlore.dev>
+In-Reply-To: <308152.rc1585922531@nixpkgs.nixlore.dev>
+References: <308152@nixpkgs.nixlore.dev> <308152.rc1585922531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308078
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308152#discussion_r1585931803
+X-GitHub-Login: quag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70682d23702403144897ebe1574434a3501d7279.
+> diff --git a/pkgs/by-name/ge/gema/package.nix b/pkgs/by-name/ge/gema/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "General purpose text processing utility based on the concept of pattern matching.";
+> +    homepage = "https://gema.sourceforge.net/";
+> +    license = lib.licenses.mit;
+> +    longDescription = "Reads an input file and copies it to an output file transforming the data as specified by the patterns defined by the user.";
+
+I would like to help. Is there a good way or place to start?

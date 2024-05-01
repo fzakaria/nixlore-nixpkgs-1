@@ -1,17 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cups-idprt
-Date: Wed, 01 May 2024 17:36:54 +0000
-Message-ID: <306560.c2088818429@nixpkgs.nixlore.dev>
-In-Reply-To: <306560@nixpkgs.nixlore.dev>
-References: <306560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.system_cmds: fix build without CoreFoundation hook
+Date: Wed, 01 May 2024 17:45:24 +0000
+Message-ID: <306960.r2034088116@nixpkgs.nixlore.dev>
+In-Reply-To: <306960@nixpkgs.nixlore.dev>
+References: <306960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306560#issuecomment-2088818429
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306960#pullrequestreview-2034088116
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no need to create an issue for a software you are packaging. Create the package right away.
+Approved.
 
-I wasn't planning on packaging the software. I opened this issue last week. About an hour ago I decided to bite the bullet and do it myself.
+LGTM and built on both Darwins.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

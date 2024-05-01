@@ -1,17 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-04-22
-Date: Tue, 30 Apr 2024 23:36:56 +0000
-Message-ID: <306510.r2032815482@nixpkgs.nixlore.dev>
-In-Reply-To: <306510@nixpkgs.nixlore.dev>
-References: <306510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trurl: 0.10 -> 0.12
+Date: Wed, 01 May 2024 01:11:55 +0000
+Message-ID: <306094.merged.1714525915@nixpkgs.nixlore.dev>
+In-Reply-To: <306094@nixpkgs.nixlore.dev>
+References: <306094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306510#pullrequestreview-2032815482
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306094
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Merged into master as 3b6b550f492cdd4ca8caadccbe9cda0e11a32951.

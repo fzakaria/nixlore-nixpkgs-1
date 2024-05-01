@@ -1,27 +1,22 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termsonic: init at 0-unstable-2024-02-02
-Date: Wed, 01 May 2024 13:43:18 +0000
-Message-ID: <306114.rc1586312690@nixpkgs.nixlore.dev>
-In-Reply-To: <306114.rc1586248270@nixpkgs.nixlore.dev>
-References: <306114@nixpkgs.nixlore.dev> <306114.rc1586248270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildComposerProject/Repository: drop empty phases
+Date: Wed, 01 May 2024 14:32:09 +0000
+Message-ID: <306226.rc1586361511@nixpkgs.nixlore.dev>
+In-Reply-To: <306226.rc1581492048@nixpkgs.nixlore.dev>
+References: <306226@nixpkgs.nixlore.dev> <306226.rc1581492048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306114#discussion_r1586312690
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306226#discussion_r1586361511
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ alsa-lib ];
-> +  strictDeps = true;
-> +  meta = with lib; {
-> +    homepage = "https://git.sixfoisneuf.fr/termsonic";
-> +    description = "A Subsonic client running in your terminal";
-> +    license = licenses.gpl3Plus;
-> +    platforms = with platforms; [
+> diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+> @@ -29,38 +29,9 @@ let
+>        patches = previousAttrs.patches or [ ];
+>        strictDeps = previousAttrs.strictDeps or true;
+>  
+> -      # Should we keep these empty phases?
 
-I didn't even notice that :)
+@SuperSandro2000 Do you plan to do something in here?

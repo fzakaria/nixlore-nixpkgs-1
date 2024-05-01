@@ -1,27 +1,17 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
-Date: Wed, 01 May 2024 17:42:53 +0000
-Message-ID: <308276.rc1586556805@nixpkgs.nixlore.dev>
-In-Reply-To: <308276.rc1586536716@nixpkgs.nixlore.dev>
-References: <308276@nixpkgs.nixlore.dev> <308276.rc1586536716@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: remove Exec=<absolute path> in desktop entries
+Date: Wed, 01 May 2024 17:43:58 +0000
+Message-ID: <308324.c2088827255@nixpkgs.nixlore.dev>
+In-Reply-To: <308324@nixpkgs.nixlore.dev>
+References: <308324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586556805
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308324#issuecomment-2088827255
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  GHC_VERSIONS = haskellPackages.ghc.version;
-> +
-> +  nativeBuildInputs = with haskellPackages; [
-> +    ghc
-> +    cabal-install
-> +    hpack
-> +  ];
+> The only potentially problematic case I can imagine is a GUI app package with a `bin` output. In that case installing `<package>` will only link the `bin` output but the launcher in `out` would not be installed but that is really the opposite issue. We could fix that by moving `share/applications` to `${!outputBin}`  in `multiple-outputs.sh` hook but it is probably extremely rare anyway.
 
-yeah okay, I'll remove it
+In this case having `bin` output is generally bad for these packages. Even if we install the desktop entry, there are still icons and so on.

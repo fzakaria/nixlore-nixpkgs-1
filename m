@@ -1,49 +1,346 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "arkannon" <arkannon@arkmac.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parsec-bin: Add darwin support
-Date: Wed, 01 May 2024 08:06:00 +0000
-Message-ID: <308204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parsec-bin: Add darwin support
+Date: Wed, 01 May 2024 08:06:01 +0000
+Message-ID: <308204.patch.cceeee93ff0b@nixpkgs.nixlore.dev>
+In-Reply-To: <308204@nixpkgs.nixlore.dev>
+References: <308204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308204/commits/cceeee93ff0b4a1ffb855681e6fbf728c19fd653
 X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changed how parsec nix files are called to add room for other OSes and architectures. Also changed the callPackage from allPackages.nix to default.nix from bin.nix.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/parsec/bin.nix     | 124 ------------------
+ pkgs/applications/misc/parsec/default.nix |  14 ++
+ pkgs/applications/misc/parsec/generic.nix | 153 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 +-
+ 4 files changed, 168 insertions(+), 125 deletions(-)
+ delete mode 100644 pkgs/applications/misc/parsec/bin.nix
+ create mode 100644 pkgs/applications/misc/parsec/default.nix
+ create mode 100644 pkgs/applications/misc/parsec/generic.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308204
-base-commit: e5332191028d534302bdad7c138f81005cdb1bff
+diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
+deleted file mode 100644
+index e6c250afc321..000000000000
+--- a/pkgs/applications/misc/parsec/bin.nix
++++ /dev/null
+@@ -1,124 +0,0 @@
+-{ stdenvNoCC
+-, stdenv
+-, lib
+-, dpkg
+-, autoPatchelfHook
+-, makeWrapper
+-, fetchurl
+-, alsa-lib
+-, openssl
+-, udev
+-, libglvnd
+-, libX11
+-, libXcursor
+-, libXi
+-, libXrandr
+-, libXfixes
+-, libpulseaudio
+-, libva
+-, ffmpeg_5
+-, libpng
+-, libjpeg8
+-, curl
+-, vulkan-loader
+-, gnome
+-, zenity ? gnome.zenity
+-}:
+-
+-stdenvNoCC.mkDerivation {
+-  pname = "parsec-bin";
+-  version = "150_93b";
+-
+-  src = fetchurl {
+-    url = "https://web.archive.org/web/20240329180120/https://builds.parsec.app/package/parsec-linux.deb";
+-    sha256 = "sha256-wfsauQMubnGKGfL9c0Zee5g3nn0eEnOFalQNL3d4weE=";
+-  };
+-
+-  unpackPhase = ''
+-    runHook preUnpack
+-
+-    dpkg-deb -x $src .
+-
+-    runHook postUnpack
+-  '';
+-
+-  nativeBuildInputs = [ dpkg autoPatchelfHook makeWrapper ];
+-
+-  buildInputs = [
+-    stdenv.cc.cc # libstdc++
+-    libglvnd
+-    libX11
+-  ];
+-
+-  runtimeDependenciesPath = lib.makeLibraryPath [
+-    stdenv.cc.cc
+-    libglvnd
+-    openssl
+-    udev
+-    alsa-lib
+-    libpulseaudio
+-    libva
+-    ffmpeg_5
+-    libpng
+-    libjpeg8
+-    curl
+-    libX11
+-    libXcursor
+-    libXi
+-    libXrandr
+-    libXfixes
+-    vulkan-loader
+-  ];
+-
+-  binPath = lib.makeBinPath [
+-    zenity
+-  ];
+-
+-  prepareParsec = ''
+-    if [[ ! -e "$HOME/.parsec/appdata.json" ]]; then
+-      mkdir -p "$HOME/.parsec"
+-      cp --no-preserve=mode,ownership,timestamps ${placeholder "out"}/share/parsec/skel/* "$HOME/.parsec/"
+-    fi
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir $out
+-    mv usr/* $out
+-
+-    wrapProgram $out/bin/parsecd \
+-      --prefix PATH : "$binPath" \
+-      --prefix LD_LIBRARY_PATH : "$runtimeDependenciesPath" \
+-      --run "$prepareParsec"
+-
+-    substituteInPlace $out/share/applications/parsecd.desktop \
+-      --replace "/usr/bin/parsecd" "parsecd" \
+-      --replace "/usr/share/icons" "${placeholder "out"}/share/icons"
+-
+-    runHook postInstall
+-  '';
+-
+-  # Only the main binary needs to be patched, the wrapper script handles
+-  # everything else. The libraries in `share/parsec/skel` would otherwise
+-  # contain dangling references when copied out of the nix store.
+-  dontAutoPatchelf = true;
+-
+-  fixupPhase = ''
+-    runHook preFixup
+-
+-    autoPatchelf $out/bin
+-
+-    runHook postFixup
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://parsec.app/";
+-    changelog = "https://parsec.app/changelog";
+-    description = "Remote streaming service client";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ arcnmx pabloaul ];
+-    platforms = platforms.linux;
+-    mainProgram = "parsecd";
+-  };
+-}
+diff --git a/pkgs/applications/misc/parsec/default.nix b/pkgs/applications/misc/parsec/default.nix
+new file mode 100644
+index 000000000000..dd64b156c3f7
+--- /dev/null
++++ b/pkgs/applications/misc/parsec/default.nix
+@@ -0,0 +1,14 @@
++{ targetPlatform, callPackage }:
++  if targetPlatform.isDarwin
++  then {
++    pname = "parsec-bin";
++    version = "150_93c";
++    url = "https://archive.org/download/20240430150_93C/parsec-macos.pkg";
++    hash = "sha256-xTtg0WW9XKN6VNxZzZWQ8ydzdy2XW5ZuHJs1DO2muLY=";
++  }
++  else {
++    pname = "parsec-bin";
++    version = "150_93b";
++    url = "https://web.archive.org/web/20240329180120/https://builds.parsec.app/package/parsec-linux.deb";
++    hash = "sha256-wfsauQMubnGKGfL9c0Zee5g3nn0eEnOFalQNL3d4weE=";
++  }
+diff --git a/pkgs/applications/misc/parsec/generic.nix b/pkgs/applications/misc/parsec/generic.nix
+new file mode 100644
+index 000000000000..a40377651cd0
+--- /dev/null
++++ b/pkgs/applications/misc/parsec/generic.nix
+@@ -0,0 +1,153 @@
++{ stdenvNoCC
++, stdenv
++, lib
++, dpkg
++, autoPatchelfHook
++, makeWrapper
++, fetchurl
++, alsa-lib
++, openssl
++, udev
++, libglvnd
++, libX11
++, libXcursor
++, libXi
++, libXrandr
++, libXfixes
++, libpulseaudio
++, libva
++, ffmpeg_5
++, libpng
++, libjpeg8
++, curl
++, vulkan-loader
++, gnome
++, zenity ? gnome.zenity
++, darwin
++, p7zip
++, libarchive
++}:
++
++{ pname
++, version
++, url
++, hash
++}:
++
++stdenvNoCC.mkDerivation rec {
++  inherit pname version;
++
++  src = fetchurl {
++    inherit url hash;
++  };
++
++  unpackPhase = lib.optionalString stdenv.isLinux
++  ''
++    runHook preUnpack
++
++    dpkg-deb -x $src .
++
++    runHook postUnpack
++  ''
++  + lib.optionalString stdenv.isDarwin
++  ''
++    7z x $src
++    bsdtar -xf Payload~
++  '';
++
++  nativeBuildInputs = lib.optionals stdenv.isLinux [
++    dpkg
++    autoPatchelfHook
++    makeWrapper
++  ] ++ lib.optionals stdenv.isDarwin [
++    libarchive
++    p7zip
++  ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    stdenv.cc.cc # libstdc++
++    libglvnd
++    libX11
++  ];
++
++  runtimeDependenciesPath = lib.optionalString stdenv.isLinux
++  (lib.makeLibraryPath [
++    stdenv.cc.cc
++    libglvnd
++    openssl
++    udev
++    alsa-lib
++    libpulseaudio
++    libva
++    ffmpeg_5
++    libpng
++    libjpeg8
++    curl
++    libX11
++    libXcursor
++    libXi
++    libXrandr
++    libXfixes
++    vulkan-loader
++  ]);
++
++  binPath = lib.makeBinPath [
++    zenity
++  ];
++
++  prepareParsec = ''
++    if [[ ! -e "$HOME/.parsec/appdata.json" ]]; then
++      mkdir -p "$HOME/.parsec"
++      cp --no-preserve=mode,ownership,timestamps ${placeholder "out"}/share/parsec/skel/* "$HOME/.parsec/"
++    fi
++  '';
++
++  installPhase = lib.optionalString stdenv.isLinux ''
++    runHook preInstall
++
++    mkdir $out
++    mv usr/* $out
++
++    wrapProgram $out/bin/parsecd \
++      --prefix PATH : "$binPath" \
++      --prefix LD_LIBRARY_PATH : "$runtimeDependenciesPath" \
++      --run "$prepareParsec"
++
++    substituteInPlace $out/share/applications/parsecd.desktop \
++      --replace "/usr/bin/parsecd" "parsecd" \
++      --replace "/usr/share/icons" "${placeholder "out"}/share/icons"
++
++    runHook postInstall
++  ''
++  + lib.optionalString stdenv.isDarwin
++  ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -R Parsec.app $out/Applications/
++
++    runHook postInstall
++  '';
++  # Only the main binary needs to be patched, the wrapper script handles
++  # everything else. The libraries in `share/parsec/skel` would otherwise
++  # contain dangling references when copied out of the nix store.
++  dontAutoPatchelf = true;
++
++  fixupPhase = lib.optionalString stdenv.isLinux ''
++    runHook preFixup
++
++    autoPatchelf $out/bin
++
++    runHook postFixup
++  '';
++
++  meta = with lib; {
++    homepage = "https://parsec.app/";
++    changelog = "https://parsec.app/changelog";
++    description = "Remote streaming service client";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ arcnmx pabloaul ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    mainProgram = "parsecd";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 628cbadf9136..e584a7eb58fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33780,7 +33780,7 @@ with pkgs;
+     enableDbusUi = false;
+   };
+ 
+-  parsec-bin = callPackage ../applications/misc/parsec/bin.nix { };
++  parsec-bin = callPackage ../applications/misc/parsec { };
+ 
+   pavucontrol = callPackage ../applications/audio/pavucontrol { };
+ 

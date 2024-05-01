@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: migrate some packages to finalAttrs, also reference lib explicitly in meta
-Date: Wed, 01 May 2024 12:22:09 +0000
-Message-ID: <307188.merged.1714566129@nixpkgs.nixlore.dev>
-In-Reply-To: <307188@nixpkgs.nixlore.dev>
-References: <307188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: remove vimplugin prefix
+Date: Wed, 01 May 2024 12:35:39 +0000
+Message-ID: <307167.merged.1714566939@nixpkgs.nixlore.dev>
+In-Reply-To: <307167@nixpkgs.nixlore.dev>
+References: <307167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307188
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307167
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b77e1a3af6b62ba1bba6f6c2cc47ce6e01cfec73.
+Merged into staging-next as 2b32fd65a31d54e9858734ad488df2a6434b4e8a.

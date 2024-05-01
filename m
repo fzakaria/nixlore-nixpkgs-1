@@ -1,15 +1,19 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrpc: 3.3.0 -> 3.4.0
-Date: Wed, 01 May 2024 13:52:55 +0000
-Message-ID: <308269.c2088497337@nixpkgs.nixlore.dev>
-In-Reply-To: <308269@nixpkgs.nixlore.dev>
-References: <308269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 24.3.1-2 -> 24.3.2-1
+Date: Wed, 01 May 2024 13:53:05 +0000
+Message-ID: <308202.r2033673562@nixpkgs.nixlore.dev>
+In-Reply-To: <308202@nixpkgs.nixlore.dev>
+References: <308202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308269#issuecomment-2088497337
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308202#pullrequestreview-2033673562
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh my bad
+Approved.
+
+Diff LGTM + tested on x86_64-linux.
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

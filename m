@@ -1,15 +1,17 @@
-From: "hlad" <hlad@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #325535 from r-ryantm/auto-update/mob
-Date: Wed, 01 May 2024 13:15:12 +0000
-Message-ID: <308272.patch.7ec2bf9e2849@nixpkgs.nixlore.dev>
-In-Reply-To: <308272@nixpkgs.nixlore.dev>
-References: <308272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-whatfeatures: 0.9.10 -> 0.9.11
+Date: Wed, 01 May 2024 13:16:28 +0000
+Message-ID: <308183.r2033585744@nixpkgs.nixlore.dev>
+In-Reply-To: <308183@nixpkgs.nixlore.dev>
+References: <308183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272/commits/7ec2bf9e2849debdb16503f39830a53ecf3bbdf2
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308183#pullrequestreview-2033585744
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7ec2bf9e2849debdb16503f39830a53ecf3bbdf2 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

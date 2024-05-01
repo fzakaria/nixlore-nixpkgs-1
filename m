@@ -1,48 +1,49 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.15.38 -> 2.15.43
-Date: Wed, 01 May 2024 20:19:09 +0000
-Message-ID: <308356.patch.7332d037a67c@nixpkgs.nixlore.dev>
-In-Reply-To: <308356@nixpkgs.nixlore.dev>
-References: <308356@nixpkgs.nixlore.dev>
+Subject: [wofi-emoji] `line 5: wtype: command not found`
+Date: Wed, 01 May 2024 20:19:34 +0000
+Message-ID: <308357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308356/commits/7332d037a67c609ec36779a2699a939608985426
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308357
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+wofi emoji gives error: `line 5: wtype: command not found`. 
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 9e10746b5363..cb76180fa7ab 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -59,14 +59,14 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.15.38"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.15.43"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ddZqexGrO2m8iUE9RDkks0ohm27dpitbsj+20aWUrJw=";
-+    hash = "sha256-L+1+4QXDya8wwjexPB0fwx6/nRDPDrMYaaYeRm2SEU8=";
-   };
- 
-   postPatch = ''
-@@ -78,7 +78,7 @@ with py.pkgs; buildPythonApplication rec {
-       --replace-fail 'prompt-toolkit>=3.0.24,<3.0.39' 'prompt-toolkit>=3.0.24'
- 
-     substituteInPlace requirements-base.txt \
--      --replace-fail "wheel==0.38.4" "wheel>=0.38.4"
-+      --replace-fail "wheel==0.43.0" "wheel>=0.43.0"
- 
-     # Upstream needs pip to build and install dependencies and validates this
-     # with a configure script, but we don't as we provide all of the packages
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Installed wofi-emoji using nix shell nixpkgs#wofi-emoji
+2. Ran wofi-emoji by typing wofi-emoji followed by pressing enter
+3. Chose any option (emoji)
+4. The immediate error is given `line 5: wtype: command not found`
+
+### Expected behavior
+It should not give this error and it should print the emoji in the terminal also copy it to paste it somewhere else.
+
+### Additional context
+I know that it wants `wtype` to be installed but as you can see it's a crucial part of `wofi-emoji` for it to even work properly, without it, it doesn't even copy the emoji or prints it, so basically I am saying that it should be made a dependency of `wofi-emoji` package and installed alongside it?
+
+If I am saying something wrong or stupid. Please do correct me.
+
+### Notify maintainers
+@ymarkus 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.86, NixOS, 23.11 (Tapir), 23.11.20240417.e402c3e`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `not found`
+```
+
+---
+#301907 I am sorry, I made one in the wrong format. I can't delete that now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308357

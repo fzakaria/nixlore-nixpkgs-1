@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] horcrux: init at unstable-2023-09-19
-Date: Wed, 01 May 2024 04:54:42 +0000
-Message-ID: <307856.rc1585890768@nixpkgs.nixlore.dev>
-In-Reply-To: <307856.rc1585860500@nixpkgs.nixlore.dev>
-References: <307856@nixpkgs.nixlore.dev> <307856.rc1585860500@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 04:58:45 +0000
+Message-ID: <307856.rc1585892166@nixpkgs.nixlore.dev>
+In-Reply-To: <307856.patch.12b2f372c0d5@nixpkgs.nixlore.dev>
+References: <307856@nixpkgs.nixlore.dev> <307856.patch.12b2f372c0d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307856#discussion_r1585890768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307856#discussion_r1585892166
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ho/horcrux/package.nix b/pkgs/by-name/ho/horcrux/package.nix
 > @@ -0,0 +1,23 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jesseduffield";
-> +    repo = "horcrux";
-> +    rev = "5e848abcca49a7ad359f5a24ef4ca7e0eda80889";
-> +    hash = "sha256-YOu3qJadfyA6MKW8OFLr0pFjGMOgCGie2f8VbG79IY0=";
-> +  };
+> +{ lib, buildGoModule, fetchFromGitHub }:
 > +
-> +  vendorHash = null;
+> +buildGoModule rec {
+> +  pname = "horcrux";
+> +  version = "0-unstable-2023-09-19";
 
-Thank you for providing additional context and the source to it, very helpful, @AndersonTorres 🙏
+I see that horcrux has a [v0.2 release](https://github.com/jesseduffield/horcrux/releases/tag/v0.2). @AndersonTorres should the version then be?
+
+```suggestion
+  version = "0.2-unstable-2023-09-19";
+```

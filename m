@@ -1,15 +1,27 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 23.11.5.1 -> 23.11.6.1
-Date: Wed, 01 May 2024 11:10:30 +0000
-Message-ID: <307973.merged.1714561830@nixpkgs.nixlore.dev>
-In-Reply-To: <307973@nixpkgs.nixlore.dev>
-References: <307973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: 0.10.7 -> 0.11.0
+Date: Wed, 01 May 2024 11:12:30 +0000
+Message-ID: <307972.rc1586189636@nixpkgs.nixlore.dev>
+In-Reply-To: <307972.rc1585984986@nixpkgs.nixlore.dev>
+References: <307972@nixpkgs.nixlore.dev> <307972.rc1585984986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307972#discussion_r1586189636
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8d11aedbdefb6387e0322f045b1ec75ce8c8114.
+> diff --git a/pkgs/tools/misc/snapper/default.nix b/pkgs/tools/misc/snapper/default.nix
+> @@ -6,13 +6,13 @@
+> [...]
+> +  version = "0.11.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "openSUSE";
+>      repo = "snapper";
+>      rev = "v${version}";
+> -    sha256 = "sha256-ELhWVimZWKaHL/PK7HtALKCTmzjcZN2ScDS0yOX3lVs=";
+> +    sha256 = "sha256-7FwjVk3kkC/suJ13BIEEfIswsPBYhdQI1IuPvNcXi4A=";
+
+I think this should be fixed automatically in a tree action.

@@ -1,23 +1,48 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.guix does not exist
-Date: Wed, 01 May 2024 18:11:30 +0000
-Message-ID: <308327.c2088865602@nixpkgs.nixlore.dev>
-In-Reply-To: <308327@nixpkgs.nixlore.dev>
-References: <308327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xdg-utils: Ensure xdg-mime can find the mimeinfo DB
+Date: Wed, 01 May 2024 18:12:40 +0000
+Message-ID: <308333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308327#issuecomment-2088865602
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308333
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe the line above should be `cfg = with lib; ...`
+## Description of changes
 
-No, that's not how nix or nixos modules work; options are defined under `options`, and values are set or accessed via `config`. Also, `cfg` on the LHS of the `=` means "the literal name `cfg`", not the binding defined in the let expression earlier.
+Append `${shared-mime-info}/share` to `XDG_DATA_DIRS` in `xdg-mime`'s wrapper.
 
-Some more background on how to write modules: https://nixos.org/manual/nixos/stable/#sec-writing-modules
-As well as nix language syntax: https://nixos.org/manual/nix/stable/language/values#attribute-set
+As discovered when testing #251474, `xdg-mime` can't find the mimeinfo DB otherwise:
 
-If you're facing an error, please provide the _full_ error, as well as the full context of the config.
-The output of `nix-shell -p nix-info --run "nix-info -m"` would be helpful as well.
+	❯ nix-shell --pure -I nixpkgs=. -p xdg-utils
+	$ xdg-mime query filetype /dev/stdin < some/picture.png
+	WARNING: You don't seem to have a mime-info database. The shared-mime-info package is available from http://freedesktop.org/ at /nix/store/jvkvicdw2hwl40gl52kakz4yi59lwpkh-perl5.38.2-File-MimeInfo-0.33/bin/mimetype line 175.
+	No mimeinfo database found
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - no NixOS test found
+  - no package tests
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  In progress
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308333
+base-commit: cbe7c76d9952ec125edece3aeb9757156c4c9b94

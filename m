@@ -1,53 +1,58 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma 6: Pinned kde application icons go blank after a while
-Date: Wed, 01 May 2024 11:57:18 +0000
-Message-ID: <308252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] glm: 0.9.9.8 -> 1.0.1, opensplat: 1.1.2 -> 1.1.3, fix frogatto's engine's build
+Date: Wed, 01 May 2024 11:59:28 +0000
+Message-ID: <308253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308252
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When pinning icons to the Plasma 6 Task Manager (i.e. task bar), after a while (days, weeks) the icons get corrupted. E.g. a shortcut to `konsole` becomes renamed to `org.kde.konsole.desktop` and the icon becomes blank. Both left-click and right-click still work as expected. Left-click will open the respective program and whilst running, the blank icon will be replaced by the correct icon. When the program is closed it returns to a blank icon.
+## Description of changes
 
-Issue can be mitigated by unpinning then re-pinning the icons, but as this is a regular occurrence this is somewhat annoying.
+* glm
+  * changelog: [1.0.0](https://github.com/g-truc/glm/releases/tag/1.0.0) [1.0.1](https://github.com/g-truc/glm/releases/tag/1.0.1)
+   * The 1.0 "release" seems to have put some features behind "experimental" [gates](https://github.com/g-truc/glm/blob/45008b225e28eb700fa0f7d3ff69b7c1db94fadf/glm/gtx/matrix_decompose.hpp#L24), so a define is necessary to avoid build failures on some dependent packages
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. In Plasma 6 pin a few short-cuts to the Task Manager
-2. Wait a few days to a week or two
+ * opensplat
+   * changelog: [1.1.3](https://github.com/pierotofy/OpenSplat/releases/tag/v1.1.3)
+   * The license change corrects an error on my part in the init pr
+ * frogatto / anura-engine:
+   * The glm update broke its build, but it also already contained an unrelated `-Werror` build failure . Cleanup en passant.
+   * I don't plan on testing whether this actually runs
 
-### Expected behavior
-For the icons to not get corrupted.
+## Things done
 
-### Screenshots
-![plasma-blank-icons](https://github.com/NixOS/nixpkgs/assets/18430320/b6f2c3d0-d9e7-40d9-a85c-e22b6def5ca8)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@K900 @NixOS/qt-kde
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.27, NixOS, 24.05 (Uakari), 24.05.20240416.5672bc9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `""`
- - channels(ch): `""`
- - nixpkgs: `/nix/store/3kwj19dbdfxnjbcns4hw307ylhz3wgrm-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/308252
+GitHub: https://github.com/NixOS/nixpkgs/pull/308253
+base-commit: 83c38d36a797d05e971d1e0e994dd7abb6b1a4f6

@@ -1,110 +1,170 @@
 From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] opensplat: 1.1.2 -> 1.1.3
-Date: Wed, 01 May 2024 11:59:29 +0000
-Message-ID: <308253.patch.277a6f55c50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] glm: 0.9.9.8 -> 1.0.1
+Date: Wed, 01 May 2024 11:59:30 +0000
+Message-ID: <308253.patch.8b1e042a5cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <308253@nixpkgs.nixlore.dev>
 References: <308253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253/commits/277a6f55c50e99e6ce8aacda7836cf0ec7320381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308253/commits/8b1e042a5cc8110c8ece3068cd603f55bbe0849b
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Notable changes: this gates some experimental features, requiring some dependencies to add -DGLM_ENABLE_EXPERIMENTAL
 ---
- pkgs/by-name/op/opensplat/package.nix | 36 +++++++++++++--------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ pkgs/by-name/op/opencomposite/package.nix  |  5 ++-
+ pkgs/by-name/op/opensplat/package.nix      |  5 ---
+ pkgs/development/libraries/glm/default.nix | 47 ++++++----------------
+ pkgs/games/frogatto/engine.nix             |  2 +
+ pkgs/games/solarus/default.nix             |  4 ++
+ 5 files changed, 21 insertions(+), 42 deletions(-)
 
+diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
+index dff4e5988cda..40fcab0b7bfb 100644
+--- a/pkgs/by-name/op/opencomposite/package.nix
++++ b/pkgs/by-name/op/opencomposite/package.nix
+@@ -41,8 +41,9 @@ stdenv.mkDerivation {
+   ];
+ 
+   cmakeFlags = [
+-    "-DUSE_SYSTEM_OPENXR=ON"
+-    "-DUSE_SYSTEM_GLM=ON"
++    (lib.cmakeBool "USE_SYSTEM_OPENXR" true)
++    (lib.cmakeBool "USE_SYSTEM_GLM" true)
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
+   ];
+ 
+   installPhase = ''
 diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
-index cd6052f5369b..262611c43422 100644
+index 262611c43422..d808a403e7bd 100644
 --- a/pkgs/by-name/op/opensplat/package.nix
 +++ b/pkgs/by-name/op/opensplat/package.nix
-@@ -4,13 +4,13 @@
-   cmake,
-   ninja,
-   fetchFromGitHub,
--  fetchpatch,
-   python3,
-   opencv,
-   nlohmann_json,
-   nanoflann,
-   glm,
-   cxxopts,
-+  nix-update-script,
-   config,
-   # Upstream has rocm/hip support, too. anyone?
-   cudaSupport ? config.cudaSupport,
-@@ -18,7 +18,7 @@
-   autoAddDriverRunpath,
- }:
- let
--  version = "1.1.2";
-+  version = "1.1.3";
-   torch = python3.pkgs.torch.override { inherit cudaSupport; };
-   # Using a normal stdenv with cuda torch gives
-   # ld: /nix/store/k1l7y96gv0nc685cg7i3g43i4icmddzk-python3.11-torch-2.2.1-lib/lib/libc10.so: undefined reference to `std::ios_base_library_init()@GLIBCXX_3.4.32'
-@@ -32,25 +32,12 @@ stdenv'.mkDerivation {
-     owner = "pierotofy";
-     repo = "OpenSplat";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3tk62b5fSf6wzuc5TwkdfAKgUMrw3ZxetCJa2RVMS/s=";
-+    hash = "sha256-2NcKb2SWU/vNsnd2KhdU85J60fJPuc44ZxIle/1UT6g=";
+@@ -35,11 +35,6 @@ stdenv'.mkDerivation {
+     hash = "sha256-2NcKb2SWU/vNsnd2KhdU85J60fJPuc44ZxIle/1UT6g=";
    };
  
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail glm::glm-header-only glm::glm
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
+index 417d70d621b6..3894db5ab9c8 100644
+--- a/pkgs/development/libraries/glm/default.nix
++++ b/pkgs/development/libraries/glm/default.nix
+@@ -1,61 +1,40 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.9.8";
++  version = "1.0.1";
+   pname = "glm";
+ 
+   src = fetchFromGitHub {
+     owner = "g-truc";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-F//+3L5Ozrw6s7t4LrcUmO7sN30ZSESdrPAYX57zgr8=";
++    sha256 = "sha256-GnGyzNRpzuguc3yYbEFtYLvG+KiCtRAktiN+NvbOICE=";
+   };
+ 
+-  # (https://github.com/g-truc/glm/pull/986 wasn't enough, and -Werror is used)
+-  # (https://github.com/g-truc/glm/pull/1055 neither)
 -  patches = [
 -    (fetchpatch {
--      name = "install-executables.patch";
--      url = "https://github.com/pierotofy/OpenSplat/commit/b4c4176819b508978583b7ebf66306171807a8e6.patch";
--      hash = "sha256-BUgPMcO3lt3ZEzv24u36k3aTEIoloOhxrCGi1KQ5Epk=";
+-      name = "glm-0.9.9.8-clang.patch";
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/glm/files/glm-0.9.9.8-clang.patch?id=79476d4b145a4a6b0cbc0e73a6cefb5d584bf8fa";
+-      hash = "sha256-D8O+qofnGUEaH5nQGdNddwHyr5FhPQa/lOup4z4SFgY=";
 -    })
 -  ];
 -
-   postPatch = ''
--    # the two vendored gsplats are so heavily modified they may be considered a fork
--    find vendor ! -name 'gsplat*' -maxdepth 1 -mindepth 1 -exec rm -rf {} +
--    mkdir vendor/{nanoflann,glm}
--    ln -s ${glm}/include/glm vendor/glm/glm
--    ln -s ${nanoflann}/include/nanoflann.hpp vendor/nanoflann/nanoflann.hpp
--    ln -s ${nlohmann_json}/include/nlohmann vendor/json
--    ln -s ${cxxopts}/include/cxxopts.hpp vendor/cxxopts.hpp
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail glm::glm-header-only glm::glm
-   '';
+   outputs = [ "out" "doc" ];
  
-   nativeBuildInputs = [
-@@ -63,6 +50,9 @@ stdenv'.mkDerivation {
+   nativeBuildInputs = [ cmake ];
  
-   buildInputs = [
-     nlohmann_json
-+    nanoflann
-+    glm
-+    cxxopts
-     torch.cxxdev
-     torch
-     opencv
-@@ -74,15 +64,23 @@ stdenv'.mkDerivation {
+-  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=102823
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11") "-fno-ipa-modref";
++  env.NIX_CFLAGS_COMPILE =
++    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=102823
++    if (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11") then "-fno-ipa-modref"
++    # Fix compilation errors on darwin
++    else if (stdenv.cc.isClang) then "-Wno-error"
++    else "";
  
    cmakeFlags = [
-     (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
-+    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
-   ] ++ lib.optionals cudaSupport [
-     (lib.cmakeFeature "GPU_RUNTIME" "CUDA")
-     (lib.cmakeFeature "CUDA_TOOLKIT_ROOT_DIR" "${cudaPackages.cudatoolkit}/")
+-    "-DBUILD_SHARED_LIBS=OFF"
+-    "-DBUILD_STATIC_LIBS=OFF"
+-    "-DGLM_TEST_ENABLE=${if doCheck then "ON" else "OFF"}"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" false)
++    (lib.cmakeBool "BUILD_STATIC_LIBS" false)
++    (lib.cmakeBool "GLM_TEST_ENABLE" doCheck)
    ];
  
-+  passthru.updateScript = nix-update-script { };
+   doCheck = true;
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    # Install header-only library
+-    mkdir -p $out/include
+-    cp -rv ../glm $out/include
+-    rm $out/include/glm/CMakeLists.txt
+-    rm $out/include/glm/detail/*.cpp
+-
+-    # Install CMake files
+-    mkdir -p $out/lib
+-    cp -rv ../cmake $out/lib
+-    substituteInPlace $out/lib/cmake/glm/glmConfig.cmake \
+-        --replace 'GLM_INCLUDE_DIRS ''${_IMPORT_PREFIX}' "GLM_INCLUDE_DIRS $out/include"
+-
++  postInstall = ''
+     # Install pkg-config file
+     mkdir -p $out/lib/pkgconfig
+     substituteAll ${./glm.pc.in} $out/lib/pkgconfig/glm.pc
+@@ -64,8 +43,6 @@ stdenv.mkDerivation rec {
+     mkdir -p $doc/share/doc/glm
+     cp -rv ../doc/api $doc/share/doc/glm/html
+     cp -v ../doc/manual.pdf $doc/share/doc/glm
+-
+-    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/games/frogatto/engine.nix b/pkgs/games/frogatto/engine.nix
+index 95e2135660fd..e74c94baf956 100644
+--- a/pkgs/games/frogatto/engine.nix
++++ b/pkgs/games/frogatto/engine.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     glm
+   ];
+ 
++  env.CXXFLAGS = "-DGLM_ENABLE_EXPERIMENTAL";
 +
-   meta = {
-     description = "Production-grade 3D gaussian splatting";
-     homepage = "https://github.com/pierotofy/OpenSplat/";
--    license = lib.licenses.mit;
-+    license = [
-+      # main
-+      lib.licenses.agpl3Only
-+      # vendored+modified gsplat
-+      lib.licenses.asl20
-+    ];
-     maintainers = [ lib.maintainers.jcaesar ];
-     platforms = lib.platforms.linux ++ lib.optionals (!cudaSupport) lib.platforms.darwin;
-   };
+   enableParallelBuilding = true;
+ 
+   installPhase = ''
+diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
+index 0e95a77a7cd4..536a19c5ace4 100644
+--- a/pkgs/games/solarus/default.nix
++++ b/pkgs/games/solarus/default.nix
+@@ -22,6 +22,10 @@ mkDerivation rec {
+     openal libmodplug libvorbis
+     qtbase glm ];
+ 
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
++  ];
++
+   preFixup = ''
+     mkdir $lib/
+     mv $out/lib $lib

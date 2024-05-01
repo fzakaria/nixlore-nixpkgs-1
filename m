@@ -1,15 +1,15 @@
-From: "stromseng" <stromseng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_surrealdb_1.3.1_=E2=86=92_1.4.2?=
-Date: Wed, 01 May 2024 08:57:30 +0000
-Message-ID: <308080.c2088176206@nixpkgs.nixlore.dev>
-In-Reply-To: <308080@nixpkgs.nixlore.dev>
-References: <308080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] offat: 0.17.2 -> 0.17.3
+Date: Wed, 01 May 2024 09:01:05 +0000
+Message-ID: <308088.merged.1714554065@nixpkgs.nixlore.dev>
+In-Reply-To: <308088@nixpkgs.nixlore.dev>
+References: <308088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308080#issuecomment-2088176206
-X-GitHub-Login: stromseng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I'm sorry, mixed up surrealist and surrealdb. Will update my request accordingly.
+Merged into master as fca89db49be29ca139ef198946ae9b8c772eb54c.

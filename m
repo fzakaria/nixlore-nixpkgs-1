@@ -1,23 +1,30 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: init at unstable-2024-03-17
-Date: Wed, 01 May 2024 10:49:17 +0000
-Message-ID: <298932.c2088281966@nixpkgs.nixlore.dev>
-In-Reply-To: <298932@nixpkgs.nixlore.dev>
-References: <298932@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 10:52:00 +0000
+Message-ID: <298932.rc1586170159@nixpkgs.nixlore.dev>
+In-Reply-To: <298932.patch.82f4bbd46fec@nixpkgs.nixlore.dev>
+References: <298932@nixpkgs.nixlore.dev> <298932.patch.82f4bbd46fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298932#issuecomment-2088281966
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298932#discussion_r1586170159
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @nbraud 
+> diff --git a/pkgs/applications/video/mpv/scripts/manga-reader.nix b/pkgs/applications/video/mpv/scripts/manga-reader.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    repo = "mpv-manga-reader";
+> +    rev = "6b65d98be7d20c8e272a4caa6c5018ed3a8bb2b3";
+> +    hash = "sha256-54n513lpn1KCErXJHqL+GKdDE1P52LolS6xDott/epY=";
+> +  };
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "Manga reading script for mpv ";
 
-Thanks alot for taking a look, and providing me with source and documentation to refer, and the commands that helped me walkthrough the changes without a hassle.
-
-The merge conflict tag slipped my sight, I did not get notifed and I may have ignored it thinking its auto label by bot. I will be careful, and will update my setup according to the new changes & practises.
-
-The feedback was very helpul, the source are helpful to learn and get more understanding on nix.
-
-Thank you!
+there's some extra whitespace left
+```suggestion
+    description = "Manga reading script for mpv";
+```

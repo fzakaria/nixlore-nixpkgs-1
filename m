@@ -1,13 +1,13 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Strum355" <Strum355@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/openrazer: add additional battery notifier options
-Date: Wed, 01 May 2024 12:34:50 +0000
-Message-ID: <273761.rc1586250813@nixpkgs.nixlore.dev>
-In-Reply-To: <273761.patch.e4af581d2f09@nixpkgs.nixlore.dev>
-References: <273761@nixpkgs.nixlore.dev> <273761.patch.e4af581d2f09@nixpkgs.nixlore.dev>
+Date: Wed, 01 May 2024 14:24:56 +0000
+Message-ID: <273761.rc1586354469@nixpkgs.nixlore.dev>
+In-Reply-To: <273761.rc1586250813@nixpkgs.nixlore.dev>
+References: <273761@nixpkgs.nixlore.dev> <273761.rc1586250813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273761#discussion_r1586250813
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273761#discussion_r1586354469
+X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        default = true;
 > +        default = false;
 
-I'm going to assume this wasn't a deliberate change, since it wasn't documented in the commit messages, and just handle the merge conflict.
+Not sure I remember why I did this anymore, but reverting it is fine :smile:

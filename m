@@ -1,59 +1,57 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] build-support/php: replace `--no-ansi` with `--no-progress`
-Date: Wed, 01 May 2024 09:16:36 +0000
-Message-ID: <308222.patch.e7ad48473141@nixpkgs.nixlore.dev>
-In-Reply-To: <308222@nixpkgs.nixlore.dev>
-References: <308222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.50.0 -> 0.51.0
+Date: Wed, 01 May 2024 09:27:11 +0000
+Message-ID: <308223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308222/commits/e7ad48473141a2a1f421ff8346d743463e192508
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308223
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/php/hooks/composer-install-hook.sh    | 4 ++--
- pkgs/build-support/php/hooks/composer-repository-hook.sh | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-index be336c141b29..a91263422bc8 100644
---- a/pkgs/build-support/php/hooks/composer-install-hook.sh
-+++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
-@@ -27,9 +27,9 @@ composerInstallConfigureHook() {
-         setComposeRootVersion
- 
-         composer \
--            --no-ansi \
-             --no-install \
-             --no-interaction \
-+            --no-progress \
-             ${composerNoDev:+--no-dev} \
-             ${composerNoPlugins:+--no-plugins} \
-             ${composerNoScripts:+--no-scripts} \
-@@ -104,8 +104,8 @@ composerInstallInstallHook() {
-     # Finally, run `composer install` to install the dependencies and generate
-     # the autoloader.
-     composer \
--      --no-ansi \
-       --no-interaction \
-+      --no-progress \
-       ${composerNoDev:+--no-dev} \
-       ${composerNoPlugins:+--no-plugins} \
-       ${composerNoScripts:+--no-scripts} \
-diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
-index 762e762761cc..c4fa0d52126c 100644
---- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
-+++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
-@@ -23,9 +23,9 @@ composerRepositoryConfigureHook() {
-         setComposeRootVersion
- 
-         composer \
--            --no-ansi \
-             --no-install \
-             --no-interaction \
-+            --no-progress \
-             ${composerNoDev:+--no-dev} \
-             ${composerNoPlugins:+--no-plugins} \
-             ${composerNoScripts:+--no-scripts} \
+* Update to 0.51.0
+* Modernize package by
+  - moving it to `pkgs/by-name`
+  - avoiding superfluous use of `pname` (see #277994 for details)
+  - avoiding `with lib;` in `meta` (see #208242 for details)
+  - sorting `meta` attributes alphabetically
+
+Diff: https://github.com/junegunn/fzf/compare/0.50.0...0.51.0
+Changelog: https://github.com/junegunn/fzf/blob/master/CHANGELOG.md#0510
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308223
+base-commit: 0f1c8f6479aea35fb839e8bb65d280f5a8309a41

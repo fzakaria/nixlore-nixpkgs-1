@@ -1,17 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vencord: 1.7.8 -> 1.7.9
-Date: Thu, 02 May 2024 07:46:23 +0000
-Message-ID: <308465.r2035056120@nixpkgs.nixlore.dev>
-In-Reply-To: <308465@nixpkgs.nixlore.dev>
-References: <308465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.40.0 -> 0.40.1
+Date: Thu, 02 May 2024 07:46:57 +0000
+Message-ID: <308457.c2089825588@nixpkgs.nixlore.dev>
+In-Reply-To: <308457@nixpkgs.nixlore.dev>
+References: <308457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308465#pullrequestreview-2035056120
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308457#issuecomment-2089825588
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-308457-to-release-23.11 origin/release-23.11
+cd .worktree/backport-308457-to-release-23.11
+git switch --create backport-308457-to-release-23.11
+git cherry-pick -x 8a19b4996de8e7b9b32a1db15015e44f88400427
+```

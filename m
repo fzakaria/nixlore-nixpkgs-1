@@ -1,21 +1,15 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aflplusplus: 4.10c -> 4.20c
-Date: Thu, 02 May 2024 14:13:03 +0000
-Message-ID: <305773.c2090601942@nixpkgs.nixlore.dev>
-In-Reply-To: <305773@nixpkgs.nixlore.dev>
-References: <305773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab: Add a second database connection
+Date: Thu, 02 May 2024 14:19:49 +0000
+Message-ID: <305764.c2090616226@nixpkgs.nixlore.dev>
+In-Reply-To: <305764@nixpkgs.nixlore.dev>
+References: <305764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#issuecomment-2090601942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305764#issuecomment-2090616226
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I completely forgot to update that hash, not sure why it built!
-
-Since the hash was the same, nix reused the old version's source.  There are two things you could do to prevent that sort of issue:
-- add a test with [`testVersion`](https://nixos.org/manual/nixpkgs/unstable/#tester-testVersion) ;
-- use an [`updateScript`](https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript) instead of updating manually.
-
-@Sigmanificient, would you want to do that yourself, or should I do it prior to merging?
+@ofborg test gitlab

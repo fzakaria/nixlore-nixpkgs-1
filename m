@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdnf: init at 3.5.6
-Date: Thu, 02 May 2024 12:47:33 +0000
-Message-ID: <307698.merged.1714654053@nixpkgs.nixlore.dev>
-In-Reply-To: <307698@nixpkgs.nixlore.dev>
-References: <307698@nixpkgs.nixlore.dev>
+Subject: Re: Clockify Electron issue
+Date: Thu, 02 May 2024 12:55:45 +0000
+Message-ID: <307953.c2090435641@nixpkgs.nixlore.dev>
+In-Reply-To: <307953@nixpkgs.nixlore.dev>
+References: <307953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307698
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307953#issuecomment-2090435641
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206669c7aa8138cdb56b1a815e38ff68c9b910f5.
+This [PR](https://github.com/NixOS/nixpkgs/pull/302016) has been created weeks ago to depend on the AppImage instead of the .deb, which would solve that issue

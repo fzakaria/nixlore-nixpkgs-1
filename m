@@ -1,54 +1,182 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blanket: 0.6.0 -> 0.7.0
-Date: Thu, 02 May 2024 06:51:49 +0000
-Message-ID: <308444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blanket: 0.6.0 -> 0.7.0
+Date: Thu, 02 May 2024 06:51:50 +0000
+Message-ID: <308444.patch.ce2d4c81da27@nixpkgs.nixlore.dev>
+In-Reply-To: <308444@nixpkgs.nixlore.dev>
+References: <308444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308444/commits/ce2d4c81da2708da8c3b199a1da5ff41bc916ff9
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR supercedes #308159 and targets `staging-next`, because the changes require a newer `libadwaita`, which is only available with Gnome 46, which in Nix is currently only available on `staging-next`.
-Update to 0.7.0 and modernize package as proposed by `nix run github:NixOS/nixfmt`.
-
-Closes #308146
-
-## Things done
-
-Moderni
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/blanket/default.nix | 67 --------------------
+ pkgs/by-name/bl/blanket/package.nix         | 68 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 68 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/applications/audio/blanket/default.nix
+ create mode 100644 pkgs/by-name/bl/blanket/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308444
-base-commit: 513adcb941528c466695521cea1368f148d66ebf
+diff --git a/pkgs/applications/audio/blanket/default.nix b/pkgs/applications/audio/blanket/default.nix
+deleted file mode 100644
+index 4b08f8cf223a..000000000000
+--- a/pkgs/applications/audio/blanket/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, pkg-config
+-, wrapGAppsHook4
+-, desktop-file-utils
+-, appstream-glib
+-, python3Packages
+-, glib
+-, gtk4
+-, libadwaita
+-, gobject-introspection
+-, gst_all_1
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "blanket";
+-  version = "0.6.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "rafaelmardojai";
+-    repo = "blanket";
+-    rev = "refs/tags/${version}";
+-    sha256 = "sha256-4gthT1x76IfXWkLaLMPtFS4TRlRGk5Enbu/k1jAHzwE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    wrapGAppsHook4
+-    desktop-file-utils
+-    gobject-introspection
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk4
+-    libadwaita
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pygobject3
+-  ];
+-
+-  format = "other";
+-
+-  postPatch = ''
+-    patchShebangs build-aux/meson/postinstall.py
+-    substituteInPlace build-aux/meson/postinstall.py \
+-      --replace gtk-update-icon-cache gtk4-update-icon-cache
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/rafaelmardojai/blanket";
+-    description = "Listen to different sounds";
+-    mainProgram = "blanket";
+-    maintainers = with maintainers; [ onny ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/bl/blanket/package.nix b/pkgs/by-name/bl/blanket/package.nix
+new file mode 100644
+index 000000000000..5ec6024331cf
+--- /dev/null
++++ b/pkgs/by-name/bl/blanket/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook4,
++  blueprint-compiler,
++  desktop-file-utils,
++  appstream-glib,
++  python3Packages,
++  glib,
++  gtk4,
++  libadwaita,
++  gobject-introspection,
++  gst_all_1,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "blanket";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "rafaelmardojai";
++    repo = "blanket";
++    rev = version;
++    hash = "sha256-mY7c5i0me7mMbD8c6eGJeaZpR8XI5QVL4n3M+j15Z1c=";
++  };
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    desktop-file-utils
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++  ];
++
++  propagatedBuildInputs = with python3Packages; [ pygobject3 ];
++
++  format = "other";
++
++  postPatch = ''
++    patchShebangs build-aux/meson/postinstall.py
++    substituteInPlace build-aux/meson/postinstall.py \
++      --replace gtk-update-icon-cache gtk4-update-icon-cache
++  '';
++
++  meta = {
++    description = "Listen to different sounds";
++    homepage = "https://github.com/rafaelmardojai/blanket";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "blanket";
++    maintainers = with lib.maintainers; [ onny ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af563c7ed52f..2873847aa232 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3394,8 +3394,6 @@ with pkgs;
+ 
+   bitwise = callPackage ../tools/misc/bitwise { };
+ 
+-  blanket = callPackage ../applications/audio/blanket { };
+-
+   blisp = darwin.apple_sdk_11_0.callPackage ../development/embedded/blisp {
+     inherit (darwin.apple_sdk_11_0.frameworks) IOKit;
+   };

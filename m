@@ -1,39 +1,47 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.py-libzfs: 22.12.4.2 -> 24.04.0
-Date: Thu, 02 May 2024 23:09:32 +0000
-Message-ID: <308642.patch.c6a3a06e5dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4
+Date: Thu, 02 May 2024 23:09:33 +0000
+Message-ID: <308642.patch.2cbe0633194e@nixpkgs.nixlore.dev>
 In-Reply-To: <308642@nixpkgs.nixlore.dev>
 References: <308642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642/commits/c6a3a06e5dec34aaaf80576760a81973644e3864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642/commits/2cbe0633194e987048207cd79a662ce761f56457
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No pre-release version at this moment, so use now-released 2.2.4.
 ---
- pkgs/development/python-modules/py-libzfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zfs/unstable.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-libzfs/default.nix b/pkgs/development/python-modules/py-libzfs/default.nix
-index 661a79dd6485..870328963caf 100644
---- a/pkgs/development/python-modules/py-libzfs/default.nix
-+++ b/pkgs/development/python-modules/py-libzfs/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index c8db9c5c5df9..1d8ced4dd5d7 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -16,19 +16,19 @@ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible = kernel.kernelOlder "6.9";
  
- buildPythonPackage rec {
-   pname = "py-libzfs";
--  version = "22.12.4.2";
-+  version = "24.04.0";
-   format = "setuptools";
+-  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_8;
  
-   src = fetchFromGitHub {
-     owner = "truenas";
-     repo = pname;
-     rev = "TS-${version}";
--    hash = "sha256-vBLbjP1gQEQNsTLc2W6uRzCFHQXZp+jGiwE0Pe8VTuw=";
-+    hash = "sha256-Uiu0RNE06++iNWUNcKpbZvreT2D7/EqHlFZJXKe3F4A=";
-   };
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.2.3-unstable-2024-04-09";
+-  rev = "28520cad2500b60ce8653e431990e33f77ff08f7";
++  version = "2.2.4";
++  # rev = "";
  
-   nativeBuildInputs = [ cython_0 ];
+   isUnstable = true;
+   tests = [
+     nixosTests.zfs.unstable
+   ];
+ 
+-  hash = "sha256-lGoiTmCWOxqACSYY0WA0gN6CN/1FyYhSVHmtYC1Izhg=";
++  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
+ }

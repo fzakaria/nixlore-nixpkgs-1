@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_meli:_0.8.4_=E2=86=92_0.8.5-rc.3?=
-Date: Thu, 02 May 2024 17:14:04 +0000
-Message-ID: <308557.c2091097511@nixpkgs.nixlore.dev>
-In-Reply-To: <308557@nixpkgs.nixlore.dev>
-References: <308557@nixpkgs.nixlore.dev>
+Subject: Re: nwjs 0.85: process_memory_range.cc(75) read out of range
+Date: Thu, 02 May 2024 17:18:38 +0000
+Message-ID: <308565.c2091105461@nixpkgs.nixlore.dev>
+In-Reply-To: <308565@nixpkgs.nixlore.dev>
+References: <308565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308557#issuecomment-2091097511
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308565#issuecomment-2091105461
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not package pre-releases. I'd love to take your first two patches though, so if you could remove the last patch of the set please?
+Yes, it's still present.
+
+I added a test: `nix run github:emmanuelrosa/nixpkgs-nwjs-0.85-issue#hello-nwjs-0_87`

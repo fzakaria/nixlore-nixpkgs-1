@@ -1,23 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.env-canada: 0.6.1 -> 0.6.2
-Date: Thu, 02 May 2024 23:47:49 +0000
-Message-ID: <308646.c2091916991@nixpkgs.nixlore.dev>
-In-Reply-To: <308646@nixpkgs.nixlore.dev>
-References: <308646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.74.0 -> 3.75.0
+Date: Thu, 02 May 2024 23:47:51 +0000
+Message-ID: <308645.c2091917025@nixpkgs.nixlore.dev>
+In-Reply-To: <308645@nixpkgs.nixlore.dev>
+References: <308645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308646#issuecomment-2091916991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308645#issuecomment-2091917025
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  1 package built:
 
-- home-assistant-component-tests.environment_canada
-- python311Packages.env-canada
-- python311Packages.env-canada.dist
-- python312Packages.env-canada
-- python312Packages.env-canada.dist
+- trufflehog

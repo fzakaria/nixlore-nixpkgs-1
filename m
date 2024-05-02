@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use dbus broker per default
-Date: Thu, 02 May 2024 14:34:13 +0000
-Message-ID: <299476.c2090647657@nixpkgs.nixlore.dev>
-In-Reply-To: <299476@nixpkgs.nixlore.dev>
-References: <299476@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell /tmp/ directories deleted while still in use
+Date: Thu, 02 May 2024 17:36:20 +0000
+Message-ID: <299272.c2091139054@nixpkgs.nixlore.dev>
+In-Reply-To: <299272@nixpkgs.nixlore.dev>
+References: <299272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476#issuecomment-2090647657
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299272#issuecomment-2091139054
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/would-it-be-feasible-to-make-dbus-broker-the-default-dbus-implementation-implemented/41760/20
+Shouldn't the temp directory be kept as long as it's actively in use by a shell?

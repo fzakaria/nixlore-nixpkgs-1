@@ -1,30 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "r3n3gad3p3arl" <r3n3gad3p3arl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpvScripts.mpv-notify-send: init at unstable-2020-02-24
-Date: Wed, 01 May 2024 10:33:06 +0000
-Message-ID: <288176.rc1586151861@nixpkgs.nixlore.dev>
-In-Reply-To: <288176.rc1586144530@nixpkgs.nixlore.dev>
-References: <288176@nixpkgs.nixlore.dev> <288176.rc1586144530@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 00:59:34 +0000
+Message-ID: <288176.c2089358699@nixpkgs.nixlore.dev>
+In-Reply-To: <288176@nixpkgs.nixlore.dev>
+References: <288176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288176#discussion_r1586151861
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288176#issuecomment-2089358699
+X-GitHub-Login: r3n3gad3p3arl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix b/pkgs/applications/video/mpv/scripts/mpv-notify-send.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +      url = "https://github.com/emilazy/mpv-notify-send/commit/948347e14890e15e89cd1e069beb1140e2d01dce.patch";
-> +      hash = "sha256-7aXQ8qeqG4yX0Uyn09xCIESnwPZsb6Frd7C49XgbpFw=";
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace notify-send.lua \
-> +      --replace "notify-send" "${libnotify}/bin/notify-send"
-
-FYI, that would be strictily equivalent to what you wrote:
-```suggestion
-      --replace "notify-send" "${lib.getExe libnotify}"
-```
+@nbraud Resolved the merge conflict and implemented your changes.

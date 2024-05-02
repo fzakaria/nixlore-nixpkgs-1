@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librosa: 0.10.1 -> 0.10.2-pre.1474631
-Date: Thu, 02 May 2024 13:48:59 +0000
-Message-ID: <308533.c2090549617@nixpkgs.nixlore.dev>
-In-Reply-To: <308533@nixpkgs.nixlore.dev>
-References: <308533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] showmethekey: 1.12.0 -> 1.13.0
+Date: Thu, 02 May 2024 13:49:29 +0000
+Message-ID: <308514.c2090550684@nixpkgs.nixlore.dev>
+In-Reply-To: <308514@nixpkgs.nixlore.dev>
+References: <308514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308533#issuecomment-2090549617
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308514#issuecomment-2090550684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry we don't name version in such a way. Use `0.10.1-unstable-2024-mm-dd`
+Result of `nixpkgs-review pr 308514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- showmethekey

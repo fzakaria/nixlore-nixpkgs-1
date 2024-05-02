@@ -1,32 +1,19 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcv-rack: fix `nix run` execution
-Date: Thu, 02 May 2024 11:20:13 +0000
-Message-ID: <308501.patch.51517cbfbc9d@nixpkgs.nixlore.dev>
-In-Reply-To: <308501@nixpkgs.nixlore.dev>
-References: <308501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"gnu-efi:_3.0.15_=E2=86=92_3.0.18"?=
+Date: Thu, 02 May 2024 11:20:22 +0000
+Message-ID: <308502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308501/commits/51517cbfbc9d1164bdfebe1fff4b00a67e251ae0
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308502
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix run nixpkgs#vcv-rack` assumes the main program named "vcv-rack" but
-it actually it is "Rack".
----
- pkgs/applications/audio/vcv-rack/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Reverts NixOS/nixpkgs#307063
 
-diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-index c086436de09f..8f107ee2cb9c 100644
---- a/pkgs/applications/audio/vcv-rack/default.nix
-+++ b/pkgs/applications/audio/vcv-rack/default.nix
-@@ -250,6 +250,7 @@ stdenv.mkDerivation rec {
-     # no-derivatives clause
-     license = with licenses; [ gpl3Plus cc-by-nc-40 unfreeRedistributable ];
-     maintainers = with maintainers; [ nathyong jpotier ddelabru ];
-+    mainProgram = "Rack";
-     platforms = platforms.linux;
-   };
- }
+https://github.com/NixOS/nixpkgs/pull/307063#issuecomment-2089848178
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308502
+base-commit: 4c704748b3f2dc351cfb7168793edd84837064a6

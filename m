@@ -1,24 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: build with correct passwd path
-Date: Thu, 02 May 2024 08:42:43 +0000
-Message-ID: <308325.rc1587274846@nixpkgs.nixlore.dev>
-In-Reply-To: <308325.patch.54a3d44e24b8@nixpkgs.nixlore.dev>
-References: <308325@nixpkgs.nixlore.dev> <308325.patch.54a3d44e24b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add nextcloud-update-db.service, nextcloud-cron isn't oneshot
+Date: Thu, 02 May 2024 08:51:19 +0000
+Message-ID: <308291.r2035179447@nixpkgs.nixlore.dev>
+In-Reply-To: <308291@nixpkgs.nixlore.dev>
+References: <308291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308325#discussion_r1587274846
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308291#pullrequestreview-2035179447
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -96,6 +96,10 @@ stdenv.mkDerivation {
->  
->    ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
->  
-> +  # openssh calls passwd to allow the user to reset an expired password, but nixos
-> +  # doesn't ship it at /usr/bin/passwd.
-> +  PATH_PASSWD_PROG = "/run/wrappers/bin/passwd";
+Approved.
 
-This should probably be only set when `stdenv.isLinux` (even if it is unlikely that macOS users are going to run nixpkgs sshd :) )
+Really cool improvement! Works on my Nextcloud instance
+
+Reviewed-by: onny <onny@users.noreply.github.com>

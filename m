@@ -1,17 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sudo-rs: 0.2.1 -> 0.2.2
-Date: Thu, 02 May 2024 21:19:40 +0000
-Message-ID: <308581.r2036946560@nixpkgs.nixlore.dev>
-In-Reply-To: <308581@nixpkgs.nixlore.dev>
-References: <308581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] lib/gvariant: Fix error message for unsupported primitives
+Date: Thu, 02 May 2024 21:19:44 +0000
+Message-ID: <308623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308581#pullrequestreview-2036946560
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308623
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #308111.
 
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308623
+base-commit: 93df9686c2112bd29c27c3c059a8d3f6da57ca7f

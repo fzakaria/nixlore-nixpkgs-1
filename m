@@ -1,48 +1,87 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "github@ArkieSoft" <wyatt@arkannon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Thu, 02 May 2024 03:49:41 +0000
-Message-ID: <308426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nextcloud-client-bin: init at 3.13.0
+Date: Thu, 02 May 2024 03:49:42 +0000
+Message-ID: <308426.patch.78d7178372df@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426/commits/78d7178372dfbd42ce21f1e4633bab3179c7b0e0
 X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds separate package since it is not built from source like nextcloud-client. Allows room in the future to add linux capability.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ .../ne/nextcloud-client-bin/package.nix       | 44 +++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nextcloud-client-bin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308426
-base-commit: 65d153261e9f006909d755d4c8e90058f34080c2
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b854584c8518..6e442bf52a15 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1635,6 +1635,12 @@
+     githubId = 62168569;
+     name = "arjix";
+   };
++  ArkieSoft = {
++    email = "wyatt@arkannon.com";
++    github = "ArkieSoft";
++    name = "ArkieSoft";
++    githubId = 140302424;
++  };
+   arkivm = {
+     email = "vikram186@gmail.com";
+     github = "arkivm";
+diff --git a/pkgs/by-name/ne/nextcloud-client-bin/package.nix b/pkgs/by-name/ne/nextcloud-client-bin/package.nix
+new file mode 100644
+index 000000000000..3d2b237405d4
+--- /dev/null
++++ b/pkgs/by-name/ne/nextcloud-client-bin/package.nix
+@@ -0,0 +1,44 @@
++{ p7zip
++, libarchive
++, stdenvNoCC
++, lib
++, fetchurl
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "nextcloud-client-bin";
++  version = "3.13.0";
++
++  src = fetchurl {
++    url = "https://github.com/nextcloud-releases/desktop/releases/download/v${finalAttrs.version}/Nextcloud-${finalAttrs.version}.pkg";
++    hash = "sha256-xqrOJxkFCQcTN7N0ZEjT85zn+u/o/fJUMZdaMBizls0=";
++  };
++
++  unpackPhase = ''
++    7z x $src
++    bsdtar -xf Payload~
++  '';
++
++  nativeBuildInputs = [
++    p7zip
++    libarchive
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -R Applications/Nextcloud.app $out/Applications
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://nextcloud.com";
++    description = "Desktop Client for Nextcloud";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ ArkieSoft ];
++    platforms = lib.platforms.darwin;
++    mainProgram = "nextcloud";
++  };
++})

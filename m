@@ -1,19 +1,15 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slumber: init at 1.0.1
-Date: Thu, 02 May 2024 06:25:27 +0000
-Message-ID: <308200.c2089693701@nixpkgs.nixlore.dev>
-In-Reply-To: <308200@nixpkgs.nixlore.dev>
-References: <308200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlockmore: 5.76 -> 5.77
+Date: Thu, 02 May 2024 06:27:45 +0000
+Message-ID: <308177.merged.1714631265@nixpkgs.nixlore.dev>
+In-Reply-To: <308177@nixpkgs.nixlore.dev>
+References: <308177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308200#issuecomment-2089693701
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308177
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308200` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- slumber
+Merged into master as 51f0aa6a5aa114de3e3603564909aa8e72225b36.

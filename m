@@ -1,58 +1,50 @@
-From: "Guillaume Desforges" <guillaume.desforges.pro@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dummyhttp: init at 1.0.3
-Date: Thu, 02 May 2024 16:45:36 +0000
-Message-ID: <308567.patch.8d285d87723d@nixpkgs.nixlore.dev>
-In-Reply-To: <308567@nixpkgs.nixlore.dev>
-References: <308567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stats: 2.10.10 -> 2.10.11
+Date: Thu, 02 May 2024 16:55:38 +0000
+Message-ID: <308568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308567/commits/8d285d87723d9e962377dd707c7ec2ca915ac26b
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308568
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dummyhttp/package.nix | 33 +++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/du/dummyhttp/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/du/dummyhttp/package.nix b/pkgs/by-name/du/dummyhttp/package.nix
-new file mode 100644
-index 000000000000..433649629cb0
---- /dev/null
-+++ b/pkgs/by-name/du/dummyhttp/package.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, darwin
-+, stdenv
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "dummyhttp";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "svenstaro";
-+    repo = "dummyhttp";
-+    rev = "v${version}";
-+    hash = "sha256-MDkyJAVNpCaAomAEweYrQeQWtil8bYo34ko9rAu+VBU=";
-+  };
-+
-+  cargoHash = "sha256-JkA0qW/MQH+XmiD9eiT0s70HxNNYyk9ecBo4k5nUF10=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "Super simple HTTP server that replies a fixed body with a fixed response code";
-+    homepage = "https://github.com/svenstaro/dummyhttp";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ GuillaumeDesforges ];
-+    mainProgram = "dummyhttp";
-+  };
-+}
-+
+Diff: https://github.com/exelban/stats/compare/v2.10.10..v2.10.11
+Changelog: https://github.com/exelban/stats/releases/tag/v2.10.11
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308568
+base-commit: 23f69f50f72ae19d7bbc7271abe30d8bc859207f

@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.95 -> 1.34.96
-Date: Thu, 02 May 2024 07:44:34 +0000
-Message-ID: <308458.c2089821663@nixpkgs.nixlore.dev>
-In-Reply-To: <308458@nixpkgs.nixlore.dev>
-References: <308458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 1.5.1 -> 1.5.2
+Date: Thu, 02 May 2024 07:45:04 +0000
+Message-ID: <308368.c2089822467@nixpkgs.nixlore.dev>
+In-Reply-To: <308368@nixpkgs.nixlore.dev>
+References: <308368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308458#issuecomment-2089821663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308368#issuecomment-2089822467
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  1 package built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
+- vesktop

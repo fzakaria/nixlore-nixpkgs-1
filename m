@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miriway: 0-unstable-2024-04-25 -> 0-unstable-2024-04-30
-Date: Thu, 02 May 2024 15:58:18 +0000
-Message-ID: <308555.patch.e3365fabf9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <308555@nixpkgs.nixlore.dev>
-References: <308555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Thu, 02 May 2024 16:00:14 +0000
+Message-ID: <308426.rc1587884244@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308555/commits/e3365fabf9a444704950fff889c9a34d56ac3513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#discussion_r1587884244
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/miriway/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/nextcloud-client-bin/generic.nix b/pkgs/applications/networking/nextcloud-client-bin/generic.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://nextcloud.com";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = [  ];
+> +    platforms = platforms.darwin;
+> +    mainProgrm = "nextcloud";
 
-diff --git a/pkgs/applications/window-managers/miriway/default.nix b/pkgs/applications/window-managers/miriway/default.nix
-index 8575c10a6ad6..b56127cc2948 100644
---- a/pkgs/applications/window-managers/miriway/default.nix
-+++ b/pkgs/applications/window-managers/miriway/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miriway";
--  version = "0-unstable-2024-04-25";
-+  version = "0-unstable-2024-04-30";
- 
-   src = fetchFromGitHub {
-     owner = "Miriway";
-     repo = "Miriway";
--    rev = "a3f074be78e77bab378f064452420923b6f9c331";
--    hash = "sha256-D+ClEJL/iCLARaTXe5QpI/uHE61Lajzz5A5EphgHCl8=";
-+    rev = "726ef446c89a75510311638a4892e97ad9e0fa4e";
-+    hash = "sha256-7OoCoZ4IHXYI73W93P9MzVGYFv/+MDcbbhPdJY9lD2M=";
-   };
- 
-   strictDeps = true;
+```suggestion
+  meta = {
+    homepage = "https://nextcloud.com";
+    license = lib.licenses.gpl2Plus;
+    maintainers = [  ];
+    platforms = lib.platforms.darwin;
+    mainProgrm = "nextcloud";
+```
+
+Using `with` is not recommended. https://nix.dev/guides/best-practices.html#with-scopes

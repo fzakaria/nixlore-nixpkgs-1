@@ -1,42 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
-Date: Thu, 02 May 2024 17:03:54 +0000
-Message-ID: <308525.c2091078040@nixpkgs.nixlore.dev>
-In-Reply-To: <308525@nixpkgs.nixlore.dev>
-References: <308525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 0.92.1 -> 0.93.0
+Date: Thu, 02 May 2024 17:04:46 +0000
+Message-ID: <308553.r2036338403@nixpkgs.nixlore.dev>
+In-Reply-To: <308553@nixpkgs.nixlore.dev>
+References: <308553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2091078040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308553#pullrequestreview-2036338403
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
+Working fine on Linux amd64 and Intel Mac
 
-- piper-train
-- piper-train.dist
-- tts
-- tts.dist
-
-  17 packages failed to build:
-
-- pianotrans
-- pianotrans.dist
-- pitivi
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.librosa
-- python311Packages.librosa.dist
-- python311Packages.piano-transcription-inference
-- python311Packages.piano-transcription-inference.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python311Packages.torch-audiomentations
-- python311Packages.torch-audiomentations.dist
-- python311Packages.torchlibrosa
-- python311Packages.torchlibrosa.dist
+Reviewed-by: Fryuni <Fryuni@users.noreply.github.com>

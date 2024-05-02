@@ -1,13 +1,13 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jikken: init at 0.7.1
-Date: Thu, 02 May 2024 15:58:51 +0000
-Message-ID: <305885.rc1587882420@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 17:16:31 +0000
+Message-ID: <305885.rc1588006017@nixpkgs.nixlore.dev>
 In-Reply-To: <305885.rc1587662893@nixpkgs.nixlore.dev>
 References: <305885@nixpkgs.nixlore.dev> <305885.rc1587662893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305885#discussion_r1587882420
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305885#discussion_r1588006017
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "A powerful, source control friendly REST API testing toolkit";
 > +    homepage = "https://github.com/jikkenio/jikken";
 
-> You may also want to add
-
-huh. TIL. I thought it was magic :laughing:
+The update bot *also* works without an `updateScript`, based on Repology metadata, but Repology only knows of another source for jikken (the Chocolatey software distro for Windows) so I'm not sure how quickly it would pick up on new jikken releases.

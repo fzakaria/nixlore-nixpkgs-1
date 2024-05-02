@@ -1,19 +1,15 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redka: init at 0.3.0
-Date: Thu, 02 May 2024 05:52:26 +0000
-Message-ID: <308361.c2089634989@nixpkgs.nixlore.dev>
-In-Reply-To: <308361@nixpkgs.nixlore.dev>
-References: <308361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: 2.2.12 -> 2.2.15
+Date: Thu, 02 May 2024 05:53:57 +0000
+Message-ID: <308345.c2089636443@nixpkgs.nixlore.dev>
+In-Reply-To: <308345@nixpkgs.nixlore.dev>
+References: <308345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308361#issuecomment-2089634989
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308345#issuecomment-2089636443
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308361` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- redka
+@NixOS/nixpkgs-merge-bot merge

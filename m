@@ -1,15 +1,15 @@
-From: "javaes" <javaes@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slumber: init at 1.0.1
-Date: Thu, 02 May 2024 09:39:31 +0000
-Message-ID: <308200.c2090027625@nixpkgs.nixlore.dev>
-In-Reply-To: <308200@nixpkgs.nixlore.dev>
-References: <308200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 3.4.1 -> 3.4.2
+Date: Thu, 02 May 2024 09:41:16 +0000
+Message-ID: <308447.merged.1714642876@nixpkgs.nixlore.dev>
+In-Reply-To: <308447@nixpkgs.nixlore.dev>
+References: <308447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308200#issuecomment-2090027625
-X-GitHub-Login: javaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308447
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @JayRovacsek , I have updated the PR, I hope I did it the right way.
+Merged into master as a75d2c193c2de0b6fbd14f39f370ec4f65231265.

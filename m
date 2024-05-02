@@ -1,17 +1,28 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-utils: Ensure xdg-mime can find the mimeinfo DB
-Date: Thu, 02 May 2024 21:40:52 +0000
-Message-ID: <308333.r2036994275@nixpkgs.nixlore.dev>
-In-Reply-To: <308333@nixpkgs.nixlore.dev>
-References: <308333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
+Date: Thu, 02 May 2024 21:48:46 +0000
+Message-ID: <308481.rc1588457621@nixpkgs.nixlore.dev>
+In-Reply-To: <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
+References: <308481@nixpkgs.nixlore.dev> <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308333#pullrequestreview-2036994275
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#discussion_r1588457621
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, autoPatchelfHook
+> +, fontconfig
+> +, libxkbcommon
+> +, pkg-config
+> +, ...
 
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+```suggestion
+```
+`...` is unnecessary when a package is called with `callPackage` as it will only populate the necessary fields anyway

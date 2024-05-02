@@ -1,57 +1,40 @@
-From: "sanxus" <sanxus@users.noreply.github.com>
+From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: Confused instruction about migrating `networking.networkmanager.extraConfig` to use the ini generator
-Date: Thu, 02 May 2024 02:55:16 +0000
-Message-ID: <308419@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_OPENTOFU_1.6.2_=E2=86=92_1.7.0?=
+Date: Thu, 02 May 2024 02:58:04 +0000
+Message-ID: <308420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308419
-X-GitHub-Login: sanxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308420
+X-GitHub-Login: bashfulrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+- Package name: OPENTOFU
+- Latest released version: 1.7.0
+- Current version on the unstable channel: 1.6.2
+- Current version on the stable/release channel: 1.6.1
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-In file `nixpkgs/nixos/modules/services/networking/networkmanager.nix`:
-```nix
-(mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
-  This option was removed in favour of `networking.networkmanager.settings`,
-  which accepts structured nix-code equivalent to the ini
-  and allows for overriding settings.
-  Example patch:
-  ```patch
-      networking.networkmanager = {
-  -    extraConfig = '''
-  -      [main]
-  -      no-auto-default=*
-  -    '''
-  +    extraConfig.main.no-auto-default = "*";
-  ...
-```
+**Notify maintainers**
 
-The code suggests option `networking.networkmanager.extraConfig` has been removed.
-However, in given example, it's still using `networking.networkmanager.extraConfig`.
+@gmemstr @NickCao @zowoq 
 
-This leads to a confusion.
+-----
 
-## Proposal
-
-Change it to `networking.networkmanager.settings`.
-
-## Checklist
-
-<!-- make sure this issue is not redundant or obsolete -->
-
-- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [ ] checked [open documentation issues] for possible duplicates
-- [ ] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/308419
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+There are a number of
+New features such as dynamic providers in Go that people may be looking to leverage. 
+
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308420

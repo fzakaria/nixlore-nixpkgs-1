@@ -1,30 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
-Date: Thu, 02 May 2024 14:13:08 +0000
-Message-ID: <308475.rc1587712188@nixpkgs.nixlore.dev>
-In-Reply-To: <308475.rc1587308717@nixpkgs.nixlore.dev>
-References: <308475@nixpkgs.nixlore.dev> <308475.rc1587308717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.1.0 -> 2.1.2
+Date: Thu, 02 May 2024 14:13:40 +0000
+Message-ID: <308530.c2090603197@nixpkgs.nixlore.dev>
+In-Reply-To: <308530@nixpkgs.nixlore.dev>
+References: <308530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1587712188
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308530#issuecomment-2090603197
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -694,7 +647,7 @@ in
->        [ xorg.xorgserver.out
->          xorg.xrandr
->          xorg.xrdb
-> -        xorg.setxkbmap
-> +        xorg.setxkbmap # TODO: does this work under wayland?
+ Result of `nixpkgs-review pr 308530` run on x86_64-linux 1 <https://github.com/Mic92/nixpkgs-review>
 
-When i run that blindly against a wayland session it prints 
+  1 package built:
 
-```log
-[nix-shell:~]$ setxkbmap 
-WARNING: Running setxkbmap against an Xwayland server
-```
-
-so i kind of assume that its mean as xserver only, possibly we could add it when enabling xwayland (but dont know it that make sense).
+- nixd

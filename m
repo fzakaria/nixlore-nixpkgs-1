@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: remove Exec=<absolute path> in desktop entries
-Date: Thu, 02 May 2024 08:16:10 +0000
-Message-ID: <308324.c2089871347@nixpkgs.nixlore.dev>
-In-Reply-To: <308324@nixpkgs.nixlore.dev>
-References: <308324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanidm: 1.1.0-rc.16 -> 1.2.0
+Date: Thu, 02 May 2024 08:16:19 +0000
+Message-ID: <308286.c2089871587@nixpkgs.nixlore.dev>
+In-Reply-To: <308286@nixpkgs.nixlore.dev>
+References: <308286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308324#issuecomment-2089871347
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308286#issuecomment-2089871587
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Plasma 5 I often observed that the start menu after a rebuild would still start the program from the old generation. I didn't notice that on Plasma 6 yet but maybe it is just coincidence and I didn't notice.
+Result of `nixpkgs-review pr 308286` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kanidm

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
-Date: Thu, 02 May 2024 09:10:25 +0000
-Message-ID: <303764.rc1587313832@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 10:23:38 +0000
+Message-ID: <303764.rc1587399272@nixpkgs.nixlore.dev>
 In-Reply-To: <303764.rc1568180895@nixpkgs.nixlore.dev>
 References: <303764@nixpkgs.nixlore.dev> <303764.rc1568180895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1587313832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1587399272
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Determine if you need to reboot your NixOS machine";
 > +      requires = [ "nixos-upgrade.service" ];
 
-So this module absolutely requires system.autoUpgrade? If not we could just make this conditional and I first thought that this would also work without auto upgrades.
+You can run the standalone binary from the shell if you want to manually trigger it, but to trigger the module, I don't see anything other than `system.autoUpgrade`.

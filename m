@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terser: 5.30.0 -> 5.30.4
-Date: Thu, 02 May 2024 13:23:16 +0000
-Message-ID: <308263.merged.1714656196@nixpkgs.nixlore.dev>
-In-Reply-To: <308263@nixpkgs.nixlore.dev>
-References: <308263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
+Date: Thu, 02 May 2024 13:25:23 +0000
+Message-ID: <308525.c2090495296@nixpkgs.nixlore.dev>
+In-Reply-To: <308525@nixpkgs.nixlore.dev>
+References: <308525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308263
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2090495296
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94035b482d181af0a0f8f77823a790b256b7c3cc.
+> Usually, we don't use fetchpatch with the PR's URL as the commits can change.
+
+That's only true for open PRs right? Once it's merged you cannot reopen it

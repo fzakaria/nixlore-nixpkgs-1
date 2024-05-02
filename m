@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-policy-agent: 0.64.0 -> 0.64.1
-Date: Thu, 02 May 2024 18:45:38 +0000
-Message-ID: <308590.patch.f084a3502de9@nixpkgs.nixlore.dev>
-In-Reply-To: <308590@nixpkgs.nixlore.dev>
-References: <308590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.9.3 -> 2.9.4
+Date: Thu, 02 May 2024 18:52:09 +0000
+Message-ID: <308589.r2036616467@nixpkgs.nixlore.dev>
+In-Reply-To: <308589@nixpkgs.nixlore.dev>
+References: <308589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308590/commits/f084a3502de9e8c504906db1f63d83351c2eb979
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308589#pullrequestreview-2036616467
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index 243810ef77a0..146a2e0c3bbe 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -11,13 +11,13 @@ assert enableWasmEval && stdenv.isDarwin -> builtins.throw "building with wasm o
- 
- buildGoModule rec {
-   pname = "open-policy-agent";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    hash = "sha256-BguL9ph7lNzOJs9s2l7jt/SjmD5Wy0MPrwIiEXL/Ip4=";
-+    hash = "sha256-IIW6AXv5x+uQGCZulPPB7IhRlCq7Ww76qUhMHg3Fx7g=";
-   };
- 
-   vendorHash = null;
+lgtm.
+I see this thing tries to do some dynamic pg stuff that doesn't really work on nix 
+
+```❯ ./result/bin/coder server
+Coder v2.9.3+a0cf836 - Your Self-Hosted Remote Development Platform
+Started HTTP listener at http://127.0.0.1:3000
+Using built-in PostgreSQL (/home/marcus/.config/coderv2/postgres)
+Encountered an error running "coder server"
+Usage: coder server [flags]
+Error: Failed to start built-in PostgreSQL. Optionally, specify an external deployment with `--postgres-url`: unable to init database using '/home/marcus/.config/coderv2/postgres/bin/bin/initdb -A password -U coder -D /home/marcus/.config/coderv2/postgres/data --pwfile=/home/marcus/.config/coderv2/postgres/runtime/pwfile': exit status 127
+Could not start dynamically linked executable: /home/marcus/.config/coderv2/postgres/bin/bin/initdb
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+```
+but that's the case for the previous version as well.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

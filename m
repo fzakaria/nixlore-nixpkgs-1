@@ -1,29 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "sanxus" <sanxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] trealla: 2.34.0 -> 2.51.7
-Date: Thu, 02 May 2024 03:29:23 +0000
-Message-ID: <308416.rc1587021154@nixpkgs.nixlore.dev>
-In-Reply-To: <308416.r2034752033@nixpkgs.nixlore.dev>
-References: <308416@nixpkgs.nixlore.dev> <308416.r2034752033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix incorrect documention about `networking.networkmanager.extraConfig`
+Date: Thu, 02 May 2024 03:29:29 +0000
+Message-ID: <308422.c2089466550@nixpkgs.nixlore.dev>
+In-Reply-To: <308422@nixpkgs.nixlore.dev>
+References: <308422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308416#discussion_r1587021154
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308422#issuecomment-2089466550
+X-GitHub-Login: sanxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-> @@ -1,38 +1,33 @@
-> [...]
-> +  version = "2.51.7";
->  
->    src = fetchFromGitHub {
->      owner = "trealla-prolog";
->      repo = "trealla";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-cqIiPeQO/M8MtpHRomN/fzxIq7TgUwZSvL3PFCVsEnY=";
-> +    hash = "";
+> The code change looks good, but you have to target the master branch instead of nixos-unstable
 
-```suggestion
-    hash = "sha256-fwL8+VLthdDBjm53GpGVHuqbTTbX1OSpMZwT4y6GZH0=";
-```
+I didn't notice that, sorry...

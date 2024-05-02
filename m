@@ -1,41 +1,19 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.dlib segfault
-Date: Thu, 02 May 2024 01:59:00 +0000
-Message-ID: <277004.c2089402825@nixpkgs.nixlore.dev>
-In-Reply-To: <277004@nixpkgs.nixlore.dev>
-References: <277004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells-environment: allow int and float in environment variables
+Date: Thu, 02 May 2024 22:28:10 +0000
+Message-ID: <276818.c2091852476@nixpkgs.nixlore.dev>
+In-Reply-To: <276818@nixpkgs.nixlore.dev>
+References: <276818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277004#issuecomment-2089402825
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#issuecomment-2091852476
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can replicate the freezing bug, I think: Importing `cv2` breaks `face_encodings`.
->
-> ```
-> $ nix-shell -I nixpkgs=channel:nixos-unstable -p python3Packages.{face-recognition,opencv4} --run python
-> 
-> Python 3.11.8 (main, Feb  6 2024, 21:21:21) [GCC 13.2.0] on linux
-> Type "help", "copyright", "credits" or "license" for more information.
-> >>> import face_recognition
-> >>> face_image = face_recognition.load_image_file("/path/to/face.jpg")
-> >>> face_recognition.face_encodings(face_image)
-> [array([ ... ])]
-> >>> import cv2
-> >>> face_recognition.face_encodings(face_image)
-> 
-> <hang>
-> ```
-This can be fixed by overriding the Dlib Python package like so:
-```nix
-dlib.override ({ dlib, ... }: {
-  dlib = dlib.override ({ blas, ... }: {
-    blas = blas.override ({ openblas, ... }: {
-      openblas = openblas.override { singleThreaded = true; };
-    });
-  });
-});
-```
-Other BLAS implementations, such as cuBLAS, seem fine.
+Not a fan of automatic coercions (we avoid them in `env` attribute of `mkDerivation` too) but I guess for `int`s the only downside is increased complexity.
+
+We should not stringify floats, though, because it is lossy in Nix and can be pretty confusing https://github.com/NixOS/nix/issues/5733#issuecomment-1529002378
+
+Also, looks like https://github.com/NixOS/nixpkgs/commit/579f230b0a0e00427c038a8b5948aff5ee082f3b does not support path in lists.

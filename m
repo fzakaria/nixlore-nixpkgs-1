@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.llama-index-core: 0.10.32 -> 0.10.33
-Date: Thu, 02 May 2024 08:17:16 +0000
-Message-ID: <308469.patch.556d4096611e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.llama-index-llms-ollama: 0.1.2 -> 0.1.3
+Date: Thu, 02 May 2024 08:17:17 +0000
+Message-ID: <308469.patch.248b24cf8d48@nixpkgs.nixlore.dev>
 In-Reply-To: <308469@nixpkgs.nixlore.dev>
 References: <308469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308469/commits/556d4096611e934c06ec7cf127af85e011cb0ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308469/commits/248b24cf8d4833f8c44d11e7c4ce8d2c376f1e37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.32...v0.10.33
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.33/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ .../python-modules/llama-index-llms-ollama/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 1b301ffb1452..d49c0f042f54 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -44,7 +44,7 @@ in
+diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+index dd1ccf563b77..a96b2f57c803 100644
+--- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
++++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.32";
-+  version = "0.10.33";
+   pname = "llama-index-llms-ollama";
+-  version = "0.1.2";
++  version = "0.1.3";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p+ye8o+paA6L8f1DiiiFJufyEqRn+ERNBWuhkoWfZb8=";
-+    hash = "sha256-UlKZX7qWb8/XeqxNTW9PawKauwZRsMjsFP+xXI1CyeE=";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_llms_ollama";
+     inherit version;
+-    hash = "sha256-GexyfQSMhzkV1bA32aL+lWUgwBmxHXq4w8QG3RHzTks=";
++    hash = "sha256-x5ZlS3PRA/kyTtTFXHbEm3NzirxuUNAllu1eKxxm3sU=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   build-system = [

@@ -1,53 +1,93 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] colmap: 3.7 -> 3.9.1 + cuda build fix
-Date: Thu, 02 May 2024 13:03:28 +0000
-Message-ID: <308521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colmap: 3.7 -> 3.9.1 + cuda build fix
+Date: Thu, 02 May 2024 13:03:29 +0000
+Message-ID: <308521.patch.62c2c640daf6@nixpkgs.nixlore.dev>
+In-Reply-To: <308521@nixpkgs.nixlore.dev>
+References: <308521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308521/commits/62c2c640daf6aa5d744303f40db9e081db373217
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-colmap:
- * [changelog](https://github.com/colmap/colmap/blob/0234ff0b3fced6d89b5cf482bf98592bfa7df8aa/CHANGELOG.txt)
- * respect `cudaPackages.cudaFlags.cudaCapabilities`
- * readd dependencies unvendored upstream
-
-(nixpkgs-review won't do anything, because of the vulnerable freeimage dependency.)
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/colmap/default.nix           | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308521
-base-commit: ee8eb92f6be813b1ade668391cebd6e0123c058c
+diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+index d071c90562cd..59e58351c0f6 100644
+--- a/pkgs/applications/science/misc/colmap/default.nix
++++ b/pkgs/applications/science/misc/colmap/default.nix
+@@ -1,43 +1,62 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, boost179, ceres-solver, eigen,
++{ lib, fetchFromGitHub, cmake, boost179, ceres-solver, eigen,
+   freeimage, glog, libGLU, glew, qtbase,
++  flann,
++  cgal,
++  gmp,
++  mpfr,
+   autoAddDriverRunpath,
+   config,
+-  cudaSupport ? config.cudaSupport, cudaPackages
++  stdenv,
++  qt5,
++  xorg,
++  cudaSupport ? config.cudaSupport,
++  cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities,
++  cudaPackages
+ }:
+ 
+ assert cudaSupport -> cudaPackages != { };
+ 
+ let
+   boost_static = boost179.override { enableStatic = true; };
++  stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+ 
+   # TODO: migrate to redist packages
+   inherit (cudaPackages) cudatoolkit;
+ in
+-mkDerivation rec {
+-  version = "3.7";
++stdenv'.mkDerivation rec {
++  version = "3.9.1";
+   pname = "colmap";
+   src = fetchFromGitHub {
+      owner = "colmap";
+      repo = "colmap";
+      rev = version;
+-     hash = "sha256-uVAw6qwhpgIpHkXgxttKupU9zU+vD0Za0maw2Iv4x+I=";
++     hash = "sha256-Xb4JOttCMERwPYs5DyGKHw+f9Wik1/rdJQKbgVuygH8=";
+   };
+ 
+-  # TODO: rm once the gcc11 issue is closed, https://github.com/colmap/colmap/issues/1418#issuecomment-1049305256
+   cmakeFlags = lib.optionals cudaSupport [
+-    "-DCUDA_ENABLED=ON"
+-    "-DCUDA_NVCC_FLAGS=--std=c++14"
++    (lib.cmakeBool "CUDA_ENABLED" true)
++    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES"
++      (lib.strings.concatStringsSep ";"
++        (map cudaPackages.cudaFlags.dropDot
++          cudaCapabilities)))
+   ];
+ 
+   buildInputs = [
+     boost_static ceres-solver eigen
+     freeimage glog libGLU glew qtbase
++    flann
++    cgal
++    gmp
++    mpfr
++    xorg.libSM
+   ] ++ lib.optionals cudaSupport [
+     cudatoolkit
++    cudaPackages.cuda_cudart.static
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
++    qt5.wrapQtAppsHook
+   ] ++ lib.optionals cudaSupport [
+     autoAddDriverRunpath
+   ];

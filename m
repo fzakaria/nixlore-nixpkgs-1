@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] blanket: 0.6.0 -> 0.7.0
-Date: Thu, 02 May 2024 06:37:53 +0000
-Message-ID: <308159.closed.1714631873@nixpkgs.nixlore.dev>
-In-Reply-To: <308159@nixpkgs.nixlore.dev>
-References: <308159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.milksnake: fix regex for python 3.11
+Date: Thu, 02 May 2024 06:39:34 +0000
+Message-ID: <308319.merged.1714631974@nixpkgs.nixlore.dev>
+In-Reply-To: <308319@nixpkgs.nixlore.dev>
+References: <308319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308319
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 92f75c76d1ed89bdf42ce993704407e7d0689f18.

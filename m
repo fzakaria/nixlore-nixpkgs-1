@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "TimothyLoyer" <TimothyLoyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.flake8: init at 2023.6.0
-Date: Thu, 02 May 2024 13:19:33 +0000
-Message-ID: <307449.rc1587624497@nixpkgs.nixlore.dev>
-In-Reply-To: <307449.rc1583750388@nixpkgs.nixlore.dev>
-References: <307449@nixpkgs.nixlore.dev> <307449.rc1583750388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.33.10 -> 0.33.13
+Date: Thu, 02 May 2024 13:52:33 +0000
+Message-ID: <307432.c2090557125@nixpkgs.nixlore.dev>
+In-Reply-To: <307432@nixpkgs.nixlore.dev>
+References: <307432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307449#discussion_r1587624497
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307432#issuecomment-2090557125
+X-GitHub-Login: TimothyLoyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2851,6 +2851,22 @@ let
-> [...]
-> +      ms-python.flake8 = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "flake8";
-> +          publisher = "ms-python";
-> +          version = "2023.6.0";
-> +          hash = "sha256-Hk7rioPvrxV0zMbwdighBAlGZ43rN4DLztTyiHqO6o4";
-> +        };
-> +        meta = with lib; {
-
-`changelog` is missing.
+Tested this on x86_64 / amd64 NixOS and it is working for me, thank you! :+1:

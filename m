@@ -1,49 +1,51 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pex: pin hatchlings 1.21.1
-Date: Thu, 02 May 2024 13:05:17 +0000
-Message-ID: <308522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pex: pin hatchlings 1.21.1
+Date: Thu, 02 May 2024 13:05:18 +0000
+Message-ID: <308522.patch.ebce8cb87b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <308522@nixpkgs.nixlore.dev>
+References: <308522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308522/commits/ebce8cb87b3e5e5a91859c4ede6889fcf8cf528c
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream requires hatchling <1.22 to build atm, so we pin it to the last release that qualifies.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pex/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308522
-base-commit: 4c3c9cd219250f143df64ff7cde90ce850bd0323
+diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+index daabf4625ce5..242821200d59 100644
+--- a/pkgs/development/python-modules/pex/default.nix
++++ b/pkgs/development/python-modules/pex/default.nix
+@@ -4,7 +4,18 @@
+ , hatchling
+ , pythonOlder
+ }:
+-
++let
++  # Pex requires hatchlings <1.22 atm, but plans to upgrade as per comment in their pyproject.toml
++  # https://github.com/pex-tool/pex/commit/ae6094d66d298eb0a6cd42caadba62fd9a7fe796#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711
++  hatchling_1_21 = hatchling.overridePythonAttrs (old: rec {
++    version = "1.21.1";
++    src = fetchPypi {
++      inherit (old) pname;
++      inherit version;
++      hash = "sha256-u6RARToiTn1EeEV/oujYw2M3Zbr6Apdaa1O5v5F5gLw=";
++    };
++  });
++in
+ buildPythonPackage rec {
+   pname = "pex";
+   version = "2.3.1";
+@@ -18,7 +29,7 @@ buildPythonPackage rec {
+   };
+ 
+   build-system = [
+-    hatchling
++    hatchling_1_21
+   ];
+ 
+   # A few more dependencies I don't want to handle right now...

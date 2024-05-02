@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.6.5 -> 1.7.0
-Date: Mon, 29 Apr 2024 11:41:27 +0000
-Message-ID: <299102.merged.1714390887@nixpkgs.nixlore.dev>
-In-Reply-To: <299102@nixpkgs.nixlore.dev>
-References: <299102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vzic: init at 0-unstable-2024-06-04
+Date: Thu, 02 May 2024 10:21:30 +0000
+Message-ID: <299093.rc1587397112@nixpkgs.nixlore.dev>
+In-Reply-To: <299093.patch.b937d377424e@nixpkgs.nixlore.dev>
+References: <299093@nixpkgs.nixlore.dev> <299093.patch.b937d377424e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299102
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299093#discussion_r1587397112
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af7f2fbfe348525ffd5290197fc6dfaa827bd7d.
+> diff --git a/pkgs/by-name/vz/vzic/package.nix b/pkgs/by-name/vz/vzic/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pkg-config,
+> +  glib,
+> +  tzdata,
+> +  libical,
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "vzic";
+> +  version = "tzdata2024a";
+
+```suggestion
+  version = "2024a";
+```

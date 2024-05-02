@@ -1,17 +1,27 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.29.3 -> 1.29.4
-Date: Thu, 02 May 2024 06:46:24 +0000
-Message-ID: <308029.r2034953304@nixpkgs.nixlore.dev>
-In-Reply-To: <308029@nixpkgs.nixlore.dev>
-References: <308029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Blender darwin
+Date: Thu, 02 May 2024 06:56:56 +0000
+Message-ID: <307833.rc1587153850@nixpkgs.nixlore.dev>
+In-Reply-To: <307833.rc1585951915@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev> <307833.rc1585951915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308029#pullrequestreview-2034953304
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1587153850
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  darwin,
+> +  libX11,
+> +  libXt,
+> +  libGL,
+> +  openimageio,
+> +  imath,
+> +  python3Packages,
+> +  python3
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Thank you for calling this out, @gador. I was not aware of the preference change through `nixfmt`, please discard my suggestion.

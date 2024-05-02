@@ -1,12 +1,12 @@
 From: "sertel" <sertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] adding coqPackages.ssprove
-Date: Thu, 02 May 2024 12:37:55 +0000
-Message-ID: <306981.rc1587565613@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 12:39:48 +0000
+Message-ID: <306981.rc1587567835@nixpkgs.nixlore.dev>
 In-Reply-To: <306981.rc1587553367@nixpkgs.nixlore.dev>
 References: <306981@nixpkgs.nixlore.dev> <306981.rc1587553367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306981#discussion_r1587565613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306981#discussion_r1587567835
 X-GitHub-Login: sertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  propagatedBuildInputs = [equations
 > +                           mathcomp
 
-Does it matter?
-It always loads all of mathcomp, as far as I understand `coqPackages.nix`.
+I can narrow this down to `mathcomp-ssreflect` if desired.

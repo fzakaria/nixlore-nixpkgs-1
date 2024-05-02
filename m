@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scc: 3.2.0 -> 3.3.0
-Date: Thu, 02 May 2024 12:02:41 +0000
-Message-ID: <308511.patch.5f0f49c078b1@nixpkgs.nixlore.dev>
-In-Reply-To: <308511@nixpkgs.nixlore.dev>
-References: <308511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcv-rack: fix `nix run` execution
+Date: Thu, 02 May 2024 12:03:50 +0000
+Message-ID: <308501.r2035559560@nixpkgs.nixlore.dev>
+In-Reply-To: <308501@nixpkgs.nixlore.dev>
+References: <308501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308511/commits/5f0f49c078b1e4c95789ad320de68f041bf7b73b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308501#pullrequestreview-2035559560
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/scc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/scc/default.nix b/pkgs/development/tools/misc/scc/default.nix
-index 63ef5ed345a7..f67760c45586 100644
---- a/pkgs/development/tools/misc/scc/default.nix
-+++ b/pkgs/development/tools/misc/scc/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "scc";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "boyter";
-     repo = "scc";
-     rev = "v${version}";
--    hash = "sha256-ZQIOV7TznaIrgSUgc5Pyc4sz2d5MFO+RgczQq3gZevk=";
-+    hash = "sha256-WZWFgbC/Yz+KNYK+bjm+rlf3MJVPMbL+7hyFOSaSewA=";
-   };
- 
-   vendorHash = null;
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

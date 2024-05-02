@@ -1,52 +1,258 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/xkb: extract from xserver
-Date: Thu, 02 May 2024 09:05:18 +0000
-Message-ID: <308475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/xkb: extract from xserver
+Date: Thu, 02 May 2024 09:05:19 +0000
+Message-ID: <308475.patch.1c7d99ff4565@nixpkgs.nixlore.dev>
+In-Reply-To: <308475@nixpkgs.nixlore.dev>
+References: <308475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475/commits/1c7d99ff4565acf53c08079e0ff6b3cff59366f7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-I did not test this yet.
-
-@Shawn8901 @alois31 can you help me review this, again? That would be lovely.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Despite being named X keyboard extension, it is also used under wayland.
 ---
+ nixos/modules/config/xkb.nix           | 73 +++++++++++++++++++
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/services/x11/xserver.nix | 99 ++++----------------------
+ 3 files changed, 88 insertions(+), 85 deletions(-)
+ create mode 100644 nixos/modules/config/xkb.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308475
-base-commit: a04eac9c5aa7f82e02d6e9e0b203b6eb5704c141
+diff --git a/nixos/modules/config/xkb.nix b/nixos/modules/config/xkb.nix
+new file mode 100644
+index 000000000000..f41269fc4d0e
+--- /dev/null
++++ b/nixos/modules/config/xkb.nix
+@@ -0,0 +1,73 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.environment.xkb;
++in
++{
++  options.environment.xkb = {
++    enable = lib.mkEnableOption "XKB - X Keyboard Extension";
++
++    dir = lib.mkOption {
++      type = lib.types.path;
++      default = "${pkgs.xkeyboard_config}/etc/X11/xkb";
++      defaultText = lib.literalExpression ''"''${pkgs.xkeyboard_config}/etc/X11/xkb"'';
++      description = ''
++        Path used for -xkbdir xserver parameter.
++      '';
++    };
++
++    layout = lib.mkOption {
++      type = lib.types.str;
++      default = "us";
++      description = ''
++        X keyboard layout, or multiple keyboard layouts separated by commas.
++      '';
++    };
++
++    model = lib.mkOption {
++      type = lib.types.str;
++      default = "pc104";
++      example = "presario";
++      description = ''
++        X keyboard model.
++      '';
++    };
++
++    options = lib.mkOption {
++      type = lib.types.commas;
++      default = "terminate:ctrl_alt_bksp";
++      example = "grp:caps_toggle,grp_led:scroll";
++      description = ''
++        X keyboard options; layout switching goes here.
++      '';
++    };
++
++    variant = lib.mkOption {
++      type = lib.types.str;
++      default = "";
++      example = "colemak";
++      description = ''
++        X keyboard variant.
++      '';
++    };
++  };
++
++  config = {
++    system.checks = lib.singleton (pkgs.runCommand "xkb-validated" {
++      inherit (cfg) dir model layout variant options;
++      nativeBuildInputs = with pkgs.buildPackages; [ xkbvalidate ];
++      preferLocalBuild = true;
++    } ''
++      ${lib.optionalString (config.environment.sessionVariables ? XKB_CONFIG_ROOT)
++        "export XKB_CONFIG_ROOT=${config.environment.sessionVariables.XKB_CONFIG_ROOT}"
++      }
++      XKB_CONFIG_ROOT="$dir" xkbvalidate "$model" "$layout" "$variant" "$options"
++      touch "$out"
++    '');
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9b8c627d4e1d..db34d1fe2178 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -46,6 +46,7 @@
+   ./config/xdg/portals/wlr.nix
+   ./config/xdg/sounds.nix
+   ./config/xdg/terminal-exec.nix
++  ./config/xkb.nix
+   ./config/zram.nix
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 5cec0ee0f1d5..a1a5282ee1d7 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -173,31 +173,16 @@ in
+         "Use services.xserver.fontPath instead of useXFS")
+       (mkRemovedOptionModule [ "services" "xserver" "useGlamor" ]
+         "Option services.xserver.useGlamor was removed because it is unnecessary. Drivers that uses Glamor will use it automatically.")
+-      (lib.mkRenamedOptionModuleWith {
+-        sinceRelease = 2311;
+-        from = [ "services" "xserver" "layout" ];
+-        to = [ "services" "xserver" "xkb" "layout" ];
+-      })
+-      (lib.mkRenamedOptionModuleWith {
+-        sinceRelease = 2311;
+-        from = [ "services" "xserver" "xkbModel" ];
+-        to = [ "services" "xserver" "xkb" "model" ];
+-      })
+-      (lib.mkRenamedOptionModuleWith {
+-        sinceRelease = 2311;
+-        from = [ "services" "xserver" "xkbOptions" ];
+-        to = [ "services" "xserver" "xkb" "options" ];
+-      })
+-      (lib.mkRenamedOptionModuleWith {
+-        sinceRelease = 2311;
+-        from = [ "services" "xserver" "xkbVariant" ];
+-        to = [ "services" "xserver" "xkb" "variant" ];
+-      })
+-      (lib.mkRenamedOptionModuleWith {
+-        sinceRelease = 2311;
+-        from = [ "services" "xserver" "xkbDir" ];
+-        to = [ "services" "xserver" "xkb" "dir" ];
+-      })
++      (lib.mkRenamedOptionModule [ "services" "xserver" "layout" ] [ "environment" "xkb" "layout" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkb" "layout" ] [ "environment" "xkb" "layout" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkb" "dir" ] [ "environment" "xkb" "dir" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkb" "model" ] [ "environment" "xkb" "model" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkb" "options" ] [ "environment" "xkb" "options" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkb" "variant" ] [ "environment" "xkb" "variant" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkbDir" ] [ "environment" "xkb" "dir" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkbModel" ] [ "environment" "xkb" "model" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkbOptions" ] [ "environment" "xkb" "options" ])
++      (lib.mkRenamedOptionModule [ "services" "xserver" "xkbVariant" ] [ "environment" "xkb" "variant" ])
+     ];
+ 
+ 
+@@ -362,52 +347,6 @@ in
+         '';
+       };
+ 
+-      xkb = {
+-        layout = mkOption {
+-          type = types.str;
+-          default = "us";
+-          description = ''
+-            X keyboard layout, or multiple keyboard layouts separated by commas.
+-          '';
+-        };
+-
+-        model = mkOption {
+-          type = types.str;
+-          default = "pc104";
+-          example = "presario";
+-          description = ''
+-            X keyboard model.
+-          '';
+-        };
+-
+-        options = mkOption {
+-          type = types.commas;
+-          default = "terminate:ctrl_alt_bksp";
+-          example = "grp:caps_toggle,grp_led:scroll";
+-          description = ''
+-            X keyboard options; layout switching goes here.
+-          '';
+-        };
+-
+-        variant = mkOption {
+-          type = types.str;
+-          default = "";
+-          example = "colemak";
+-          description = ''
+-            X keyboard variant.
+-          '';
+-        };
+-
+-        dir = mkOption {
+-          type = types.path;
+-          default = "${pkgs.xkeyboard_config}/etc/X11/xkb";
+-          defaultText = literalExpression ''"''${pkgs.xkeyboard_config}/etc/X11/xkb"'';
+-          description = ''
+-            Path used for -xkbdir xserver parameter.
+-          '';
+-        };
+-      };
+-
+       config = mkOption {
+         type = types.lines;
+         description = ''
+@@ -639,6 +578,8 @@ in
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
++    environment.xkb.enable = true;
++
+     services.displayManager.enable = true;
+ 
+     services.xserver.displayManager.lightdm.enable =
+@@ -683,7 +624,7 @@ in
+         {
+           "X11/xorg.conf".source = "${configFile}";
+           # -xkbdir command line option does not seems to be passed to xkbcomp.
+-          "X11/xkb".source = "${cfg.xkb.dir}";
++          "X11/xkb".source = "${config.environment.xkb.dir}";
+         })
+       # Needed since 1.18; see https://bugs.freedesktop.org/show_bug.cgi?id=89023#c5
+       // (let cfgPath = "X11/xorg.conf.d/10-evdev.conf"; in
+@@ -739,7 +680,7 @@ in
+ 
+     services.xserver.displayManager.xserverArgs =
+       [ "-config ${configFile}"
+-        "-xkbdir" "${cfg.xkb.dir}"
++        "-xkbdir" "${config.environment.xkb.dir}"
+       ] ++ optional (cfg.display != null) ":${toString cfg.display}"
+         ++ optional (cfg.tty     != null) "vt${toString cfg.tty}"
+         ++ optional (cfg.dpi     != null) "-dpi ${toString cfg.dpi}"
+@@ -756,18 +697,6 @@ in
+         xorg.xf86inputevdev.out
+       ];
+ 
+-    system.checks = singleton (pkgs.runCommand "xkb-validated" {
+-      inherit (cfg.xkb) dir model layout variant options;
+-      nativeBuildInputs = with pkgs.buildPackages; [ xkbvalidate ];
+-      preferLocalBuild = true;
+-    } ''
+-      ${optionalString (config.environment.sessionVariables ? XKB_CONFIG_ROOT)
+-        "export XKB_CONFIG_ROOT=${config.environment.sessionVariables.XKB_CONFIG_ROOT}"
+-      }
+-      XKB_CONFIG_ROOT="$dir" xkbvalidate "$model" "$layout" "$variant" "$options"
+-      touch "$out"
+-    '');
+-
+     services.xserver.config =
+       ''
+         Section "ServerFlags"

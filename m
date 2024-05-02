@@ -1,17 +1,27 @@
-From: "sanxus" <sanxus@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix incorrect documention about `networking.networkmanager.extraConfig`
-Date: Thu, 02 May 2024 03:29:29 +0000
-Message-ID: <308422.c2089466550@nixpkgs.nixlore.dev>
-In-Reply-To: <308422@nixpkgs.nixlore.dev>
-References: <308422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] trealla: 2.34.0 -> 2.51.7
+Date: Thu, 02 May 2024 03:30:33 +0000
+Message-ID: <308416.rc1587021695@nixpkgs.nixlore.dev>
+In-Reply-To: <308416.r2034752033@nixpkgs.nixlore.dev>
+References: <308416@nixpkgs.nixlore.dev> <308416.r2034752033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308422#issuecomment-2089466550
-X-GitHub-Login: sanxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308416#discussion_r1587021695
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The code change looks good, but you have to target the master branch instead of nixos-unstable
+> diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
+> @@ -1,38 +1,33 @@
+> [...]
+> +  libffi,
+> +  openssl,
+> +  readline,
+> +  stdenv,
+> +  valgrind,
+> +  xxd,
+> +  # Boolean flags
+> +  checkLeaks ? false,
 
-I didn't notice that, sorry...
+a comment about why you might not want to enable this test would be good. i'm assuming it's pretty taxing?

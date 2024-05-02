@@ -1,17 +1,22 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruffle: reformat, refactor, nightly-2024-03-25 -> nightly-2024-05-01
-Date: Thu, 02 May 2024 04:50:47 +0000
-Message-ID: <308399.r2034807993@nixpkgs.nixlore.dev>
-In-Reply-To: <308399@nixpkgs.nixlore.dev>
-References: <308399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sanix: init at 1.0.6
+Date: Thu, 02 May 2024 04:51:38 +0000
+Message-ID: <308372.c2089575877@nixpkgs.nixlore.dev>
+In-Reply-To: <308372@nixpkgs.nixlore.dev>
+References: <308372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308399#pullrequestreview-2034807993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308372#issuecomment-2089575877
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308372` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.sanix
+- python311Packages.sanix.dist
+- python312Packages.sanix
+- python312Packages.sanix.dist

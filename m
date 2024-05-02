@@ -1,29 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins.auto-save-nvim: switch to maintained fork, vimPlugins: update on 2024-04-28
-Date: Thu, 02 May 2024 15:39:12 +0000
-Message-ID: <307546.c2090833517@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 15:56:14 +0000
+Message-ID: <307546.c2090879103@nixpkgs.nixlore.dev>
 In-Reply-To: <307546@nixpkgs.nixlore.dev>
 References: <307546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307546#issuecomment-2090833517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307546#issuecomment-2090879103
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307546` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 307546` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 
 - lua54Packages.sqlite
 
-  291 packages built:
+  5 packages failed to build:
 
 - lua51Packages.sqlite
 - lua52Packages.sqlite
 - lua53Packages.sqlite
 - luajitPackages.sqlite
+- vimPlugins.nvim-dbee
+
+  286 packages built:
+
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.LazyVim
 - vimPlugins.LeaderF
@@ -154,7 +158,6 @@ Result of `nixpkgs-review pr 307546` run on aarch64-linux [1](https://github.com
 - vimPlugins.nvim-coverage
 - vimPlugins.nvim-dap-go
 - vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-dbee
 - vimPlugins.nvim-fzf
 - vimPlugins.nvim-gdb
 - vimPlugins.nvim-highlite

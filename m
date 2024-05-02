@@ -1,19 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
-Date: Thu, 02 May 2024 13:19:35 +0000
-Message-ID: <308525.c2090483676@nixpkgs.nixlore.dev>
-In-Reply-To: <308525@nixpkgs.nixlore.dev>
-References: <308525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release 23.11]: mdbook-pagetoc: 0.1.7 -> 0.2.0
+Date: Thu, 02 May 2024 13:19:55 +0000
+Message-ID: <308310.c2090484358@nixpkgs.nixlore.dev>
+In-Reply-To: <308310@nixpkgs.nixlore.dev>
+References: <308310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2090483676
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308310#issuecomment-2090484358
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to backport that PR?
-
-I wanted to do that but the PR contains 47 commits. Usually, we don't use `fetchpatch` with the PR's URL as the commits can change.
-However, manually importing that many commits would be painful...
-Not sure if there is a good solution.
+```
+       > error: package `clap_builder v4.5.2` cannot be built because it requires rustc 1.74 or newer, while the currently active rustc version is 1.73.0
+       > Either upgrade to rustc 1.74 or newer, or use
+       > cargo update -p clap_builder@4.5.2 --precise ver
+       > where `ver` is the latest version of `clap_builder` supporting rustc 1.73.0
+```

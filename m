@@ -1,49 +1,64 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wofi-emoji: unstable-2023-12-22 -> 1.0.0
-Date: Thu, 02 May 2024 02:10:23 +0000
-Message-ID: <308412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wofi-emoji: unstable-2023-12-22 -> 1.0.0
+Date: Thu, 02 May 2024 02:10:24 +0000
+Message-ID: <308412.patch.c82e39f05dee@nixpkgs.nixlore.dev>
+In-Reply-To: <308412@nixpkgs.nixlore.dev>
+References: <308412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308412/commits/c82e39f05dee5038274dddfa6ab0df3226e8b0e5
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Update wofi-emoji: unstable-2023-12-22 -> 1.0.0
-- Changelog: https://github.com/Zeioth/wofi-emoji/compare/2cc95880848134a3bbe0675bcb62a0dae1d0f572...v1.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/wofi-emoji/default.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308412
-base-commit: 9af4a4dab4caacd0e5b8424f7368ae78cd44bf1c
+diff --git a/pkgs/applications/misc/wofi-emoji/default.nix b/pkgs/applications/misc/wofi-emoji/default.nix
+index 38f0f8318134..5584ae7ac3b4 100644
+--- a/pkgs/applications/misc/wofi-emoji/default.nix
++++ b/pkgs/applications/misc/wofi-emoji/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, lib, fetchurl, fetchFromGitHub, jq, wofi, wtype, wl-clipboard }:
+ 
+ let emojiJSON = fetchurl {
+-  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.10/dist/emoji-en-US.json";
+-  hash = "sha256-UhAB5hVp5vV2d1FjIb2TBd2FJ6OPBbiP31HGAEDQFnA=";};
++  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.12/dist/emoji-en-US.json";
++  hash = "sha256-q6YcO8Fd1RuQe9rgY25Ga+cD7OULdDRC8Ck4or9h9oQ="; };
+ in
+ stdenv.mkDerivation rec {
+   pname = "wofi-emoji";
+-  version = "unstable-2023-12-22";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Zeioth";
+-    repo = pname;
+-    rev = "2cc95880848134a3bbe0675bcb62a0dae1d0f572";
+-    hash = "sha256-t9M8z8JxuvBDzNs98L7YTNUfTK23W1DYGdHDiXNQOgk=";
++    repo = "wofi-emoji";
++    rev = "v${version}";
++    hash = "sha256-wLZK7RcDxxlYuu27WNj+SoRoBiCqk9whp4Fyg0SOoPA=";
+   };
+ 
+   nativeBuildInputs = [ jq ];
+@@ -44,12 +44,12 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Simple emoji selector for Wayland using wofi and wl-clipboard";
+     homepage = "https://github.com/Zeioth/wofi-emoji";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.ymarkus ];
+-    platforms = platforms.all;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ymarkus ];
++    platforms = lib.platforms.all;
+     mainProgram = "wofi-emoji";
+   };
+ }

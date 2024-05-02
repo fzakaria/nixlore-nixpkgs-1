@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eyewitness: init at 20230525.1
-Date: Thu, 02 May 2024 15:01:28 +0000
-Message-ID: <308431.rc1587800255@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 15:01:39 +0000
+Message-ID: <308431.rc1587800512@nixpkgs.nixlore.dev>
 In-Reply-To: <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
 References: <308431@nixpkgs.nixlore.dev> <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431#discussion_r1587800255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431#discussion_r1587800512
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ey/eyewitness/package.nix b/pkgs/by-name/ey/eyewitness/package.nix
 > @@ -0,0 +1,62 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, python311Packages
+> [...]
+> +    geckodriver
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/eyewitness}
+> +    #mkdir -p $out/share/eyewitness
 
 ```suggestion
-, python3Packages
 ```

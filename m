@@ -1,19 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: 1.40.0-49176 -> 1.41.0-49440
-Date: Thu, 02 May 2024 16:45:33 +0000
-Message-ID: <308554.c2091040261@nixpkgs.nixlore.dev>
-In-Reply-To: <308554@nixpkgs.nixlore.dev>
-References: <308554@nixpkgs.nixlore.dev>
+Subject: Re: k3s: token can't be changed after cluster init
+Date: Thu, 02 May 2024 16:47:53 +0000
+Message-ID: <308201.c2091044111@nixpkgs.nixlore.dev>
+In-Reply-To: <308201@nixpkgs.nixlore.dev>
+References: <308201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308554#issuecomment-2091040261
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308201#issuecomment-2091044111
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308554` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Thanks! Not sure how I missed those instructions.
 
-  1 package built:
+It wasn't there when you first looked. Added it for you.
 
-- arc-browser
+I agree with your points.
+
+New issues should be opened for:
+* Failing to clean-up processes and systemd units
+* Changing directory structure for state/data or adding new parameters to K3s NixOS module.
+
+Contributions are welcomed.
+
+Best regards.

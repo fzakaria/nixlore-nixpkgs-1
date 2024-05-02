@@ -1,12 +1,12 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hieroglyphic: init at 1.0.1
-Date: Thu, 02 May 2024 21:40:15 +0000
-Message-ID: <307857.rc1588445309@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 21:41:44 +0000
+Message-ID: <307857.rc1588449591@nixpkgs.nixlore.dev>
 In-Reply-To: <307857.rc1588323180@nixpkgs.nixlore.dev>
 References: <307857@nixpkgs.nixlore.dev> <307857.rc1588323180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307857#discussion_r1588445309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307857#discussion_r1588449591
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ tomasajt ];
 > +    platfomrs = lib.platforms.linux ++ lib.platforms.darwin;
 
-Good to know, thanks for the info, I'll check it out
+Fixed

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] deltachat-desktop: 1.42.2 -> 1.44.0
-Date: Thu, 02 May 2024 09:10:55 +0000
-Message-ID: <303337.merged.1714641055@nixpkgs.nixlore.dev>
-In-Reply-To: <303337@nixpkgs.nixlore.dev>
-References: <303337@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
+Date: Thu, 02 May 2024 12:00:14 +0000
+Message-ID: <303285.c2090324260@nixpkgs.nixlore.dev>
+In-Reply-To: <303285@nixpkgs.nixlore.dev>
+References: <303285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303337
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2090324260
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as aadb630a1805df911f19c03cacd121501ac9582a.
+There's currently no blocker for OCaml and Coq, according to https://github.com/NixOS/nixpkgs/pull/307816#issuecomment-2085371952.
+
+Also, May 1 ends [AoE](https://en.wikipedia.org/wiki/Anywhere_on_Earth). All breaking changes are now restricted, except for desktop environments.

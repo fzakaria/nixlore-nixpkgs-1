@@ -1,15 +1,25 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unreferenced patch files
-Date: Thu, 02 May 2024 17:45:59 +0000
-Message-ID: <308127.c2091157498@nixpkgs.nixlore.dev>
-In-Reply-To: <308127@nixpkgs.nixlore.dev>
-References: <308127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.1.0 -> 2.1.2
+Date: Thu, 02 May 2024 17:46:51 +0000
+Message-ID: <308530.r2036467596@nixpkgs.nixlore.dev>
+In-Reply-To: <308530@nixpkgs.nixlore.dev>
+References: <308530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308127#issuecomment-2091157498
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308530#pullrequestreview-2036467596
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, let's not use `strace` for that.  I was thinking more an interpreter-level sort of feature  :sweat_smile:
+Approved.
+
+Result of `nixpkgs-review pr 308530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nixd
+
+Works as expected and fixes a slightly annoying bug that I hit just today.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

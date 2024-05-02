@@ -1,25 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
-Date: Thu, 02 May 2024 21:50:25 +0000
-Message-ID: <308481.rc1588459448@nixpkgs.nixlore.dev>
-In-Reply-To: <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
-References: <308481@nixpkgs.nixlore.dev> <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] root: enable `clad` for automatic differentiation and clean CMake flags
+Date: Thu, 02 May 2024 21:52:10 +0000
+Message-ID: <308497.rc1588461160@nixpkgs.nixlore.dev>
+In-Reply-To: <308497.rc1588092463@nixpkgs.nixlore.dev>
+References: <308497@nixpkgs.nixlore.dev> <308497.rc1588092463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#discussion_r1588459448
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497#discussion_r1588461160
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
-> @@ -0,0 +1,45 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, rustPlatform
-> +, autoPatchelfHook
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -193,8 +171,14 @@ stdenv.mkDerivation rec {
+>      # fatal error: module map file '/nix/store/<hash>-Libsystem-osx-10.12.6/include/module.modulemap' not found
+>      # fatal error: could not build module '_Builtin_intrinsics'
+>      "-Druntime_cxxmodules=OFF"
+> +
+> +    # clad fails to build on Darwin
+> +    "-Dclad=OFF"
 
-```suggestion
-```
-
-Seems to be unused
+Thanks for the suggestion!

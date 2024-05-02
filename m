@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim: move to python modules and use toPythonApplication
-Date: Wed, 01 May 2024 14:26:41 +0000
-Message-ID: <303130.merged.1714573601@nixpkgs.nixlore.dev>
-In-Reply-To: <303130@nixpkgs.nixlore.dev>
-References: <303130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] deltachat-desktop: 1.42.2 -> 1.44.0
+Date: Thu, 02 May 2024 09:10:55 +0000
+Message-ID: <303337.merged.1714641055@nixpkgs.nixlore.dev>
+In-Reply-To: <303337@nixpkgs.nixlore.dev>
+References: <303337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303130
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303337
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4082b9ebaa4c2a113d4ef24f19f4496a4eb4308.
+Merged into release-23.11 as aadb630a1805df911f19c03cacd121501ac9582a.

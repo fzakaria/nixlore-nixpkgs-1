@@ -1,72 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "f4z3r" <f4z3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pywaze: format with nixfmt
-Date: Thu, 02 May 2024 14:01:08 +0000
-Message-ID: <308535.patch.a993ce9f923b@nixpkgs.nixlore.dev>
-In-Reply-To: <308535@nixpkgs.nixlore.dev>
-References: <308535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajitPackages.sofa: init at 2024-04-30
+Date: Thu, 02 May 2024 14:04:27 +0000
+Message-ID: <308073.c2090582347@nixpkgs.nixlore.dev>
+In-Reply-To: <308073@nixpkgs.nixlore.dev>
+References: <308073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308535/commits/a993ce9f923b4098d393c327e9ff3659a80aecf2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308073#issuecomment-2090582347
+X-GitHub-Login: f4z3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pywaze/default.nix         | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+> Unfortunately does not build for me:
+> 
+> ```
+>        > Missing dependencies for sofa 0.4.0-0:
+>        >    compat53 >= 0.13 (not installed)
+> ```
+> 
+> This is rather strange as the dependency does seem to be declared.
 
-diff --git a/pkgs/development/python-modules/pywaze/default.nix b/pkgs/development/python-modules/pywaze/default.nix
-index 6440c57b493a..c47817f21bbe 100644
---- a/pkgs/development/python-modules/pywaze/default.nix
-+++ b/pkgs/development/python-modules/pywaze/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, hatchling
--, httpx
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, respx
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  httpx,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  respx,
- }:
- 
- buildPythonPackage rec {
-@@ -28,13 +29,9 @@ buildPythonPackage rec {
-       --replace-fail "--cov --cov-report term-missing --cov=src/pywaze " ""
-   '';
- 
--  build-system = [
--    hatchling
--  ];
-+  build-system = [ hatchling ];
- 
--  dependencies = [
--    httpx
--  ];
-+  dependencies = [ httpx ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-@@ -42,9 +39,7 @@ buildPythonPackage rec {
-     respx
-   ];
- 
--  pythonImportsCheck = [
--    "pywaze"
--  ];
-+  pythonImportsCheck = [ "pywaze" ];
- 
-   meta = with lib; {
-     description = "Module for calculating WAZE routes and travel times";
+Yup sorry, this is because compat53 is only on version 0.12.1-0 on unstable. I already fixed it on sofa itself, and released a new rockspec to luarocks. Just did not yet get to update this PR. Will do it tonight as soon as I get off from work.

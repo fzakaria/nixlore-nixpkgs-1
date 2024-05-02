@@ -1,27 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "systemofapwne" <systemofapwne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ax25ms: init at unstable-2024-04-28
-Date: Thu, 02 May 2024 12:00:58 +0000
-Message-ID: <307520.rc1587520423@nixpkgs.nixlore.dev>
-In-Reply-To: <307520.rc1587123431@nixpkgs.nixlore.dev>
-References: <307520@nixpkgs.nixlore.dev> <307520.rc1587123431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] uhd: fix python api feature
+Date: Thu, 02 May 2024 12:21:14 +0000
+Message-ID: <307435.c2090363648@nixpkgs.nixlore.dev>
+In-Reply-To: <307435@nixpkgs.nixlore.dev>
+References: <307435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307520#discussion_r1587520423
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307435#issuecomment-2090363648
+X-GitHub-Login: systemofapwne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ax/ax25ms/package.nix b/pkgs/by-name/ax/ax25ms/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +, autoconf
-> +, protobuf
-> +, pkg-config
-> +, grpc
-> +, libtool
-> +, which
-> +, automake
-> +, libax25
-
-Not applying this.
+I just confirmed that your PR works pretty well with our SDRs using the python API. I fully approve your PR.

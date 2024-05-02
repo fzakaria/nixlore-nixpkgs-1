@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mplhep: 0.3.46 -> 0.3.47
-Date: Thu, 02 May 2024 10:42:47 +0000
-Message-ID: <308491.patch.2d9ea46db672@nixpkgs.nixlore.dev>
-In-Reply-To: <308491@nixpkgs.nixlore.dev>
-References: <308491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch: install the vim plugin
+Date: Thu, 02 May 2024 10:43:07 +0000
+Message-ID: <308348.r2035394993@nixpkgs.nixlore.dev>
+In-Reply-To: <308348@nixpkgs.nixlore.dev>
+References: <308348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308491/commits/2d9ea46db67213db4188f13eaa372018b059c77e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348#pullrequestreview-2035394993
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mplhep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
-index 3988db9a8d28..cbf4e46b499e 100644
---- a/pkgs/development/python-modules/mplhep/default.nix
-+++ b/pkgs/development/python-modules/mplhep/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "mplhep";
--  version = "0.3.46";
-+  version = "0.3.47";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MEYIvKwQLbQPgaEEpSXs6v1MUQ/txzU8D0Ivd/6TlMw=";
-+    hash = "sha256-GDLI/Y6tWiI5JcmQJ7BnwvKPGwdAwJDN4yGOgINcdB8=";
-   };
- 
-   nativeBuildInputs = [
+P.S it would be nice to explain in the commit message why the `ruby` output was discarded.

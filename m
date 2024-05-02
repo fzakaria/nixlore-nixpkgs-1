@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.llm-nvim: init at 2024-02-22
-Date: Thu, 02 May 2024 19:31:55 +0000
-Message-ID: <306828.merged.1714678315@nixpkgs.nixlore.dev>
-In-Reply-To: <306828@nixpkgs.nixlore.dev>
-References: <306828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-rc.1
+Date: Thu, 02 May 2024 19:35:03 +0000
+Message-ID: <306959.c2091406809@nixpkgs.nixlore.dev>
+In-Reply-To: <306959@nixpkgs.nixlore.dev>
+References: <306959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306828
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306959#issuecomment-2091406809
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef52ce39a72d5954e842942355613afb3b32642.
+Nice work @Astavie! Glad to finally get this merged!

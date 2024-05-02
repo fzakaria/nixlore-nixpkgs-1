@@ -1,77 +1,82 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python311Packages.django-organizations: init at 2.4.1
-Date: Thu, 02 May 2024 23:21:49 +0000
-Message-ID: <308647.patch.c5d611959d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python311Packages.django-rest-mfa: init at 1.2.2
+Date: Thu, 02 May 2024 23:21:50 +0000
+Message-ID: <308647.patch.aadd02c6c55a@nixpkgs.nixlore.dev>
 In-Reply-To: <308647@nixpkgs.nixlore.dev>
 References: <308647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/c5d611959d2189e3ac6854c08f78d90106bd975f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/aadd02c6c55a346081131ec2e786b8dbbf347e6e
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-organizations/default.nix          | 38 +++++++++++++++++++
+ .../django-rest-mfa/default.nix               | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-organizations/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-rest-mfa/default.nix
 
-diff --git a/pkgs/development/python-modules/django-organizations/default.nix b/pkgs/development/python-modules/django-organizations/default.nix
+diff --git a/pkgs/development/python-modules/django-rest-mfa/default.nix b/pkgs/development/python-modules/django-rest-mfa/default.nix
 new file mode 100644
-index 000000000000..c83a8344e2a8
+index 000000000000..d6fd91d73a77
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-organizations/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/django-rest-mfa/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, django
-+, django-extensions
++, fetchFromGitLab
++, poetry-core
++, djangorestframework
++, fido2
++, pyotp
++, user-agents
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-organizations";
-+  version = "2.4.1";
++  pname = "django-rest-mfa";
++  version = "1.2.2";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "bennylope";
-+    repo = "django-organizations";
-+    rev = version;
-+    hash = "sha256-yCYb92YJRMaKZP9yW4xZz0LO5J7lxUsMWkAqfG8K8dc=";
++  src = fetchFromGitLab {
++    owner = "burke-software";
++    repo = "django-rest-mfa";
++    rev = "v${version}";
++    hash = "sha256-qXPHoV567adcSyeCuEvgvZJ+cZhDqq4WV2QSNoKcX88=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    poetry-core
 +  ];
 +
 +  dependencies = [
-+    django
-+    django-extensions
++    djangorestframework
++    fido2
++    pyotp
++    user-agents
 +  ];
 +
-+  pythonImportsCheck = [ "organizations" ];
++  pythonImportsCheck = [ "django_rest_mfa" ];
 +
 +  meta = {
-+    description = "Couple: Multi-user accounts for Django projects";
-+    homepage = "https://github.com/bennylope/django-organizations";
-+    license = lib.licenses.bsd2;
++    description = "OTP and FIDO2 multi-factor authentication endpoints built with Django Rest Framework";
++    homepage = "https://gitlab.com/burke-software/django-rest-mfa";
++    changelog = "https://gitlab.com/burke-software/django-rest-mfa/-/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ soyouzpanda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd68571ef4b2..e04c976113a0 100644
+index e04c976113a0..9bd864f14143 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3339,6 +3339,8 @@ self: super: with self; {
+@@ -3387,6 +3387,8 @@ self: super: with self; {
  
-   django-oauth-toolkit = callPackage ../development/python-modules/django-oauth-toolkit { };
+   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
  
-+  django-organizations = callPackage ../development/python-modules/django-organizations { };
++  django-rest-mfa = callPackage ../development/python-modules/django-rest-mfa { };
 +
-   django-otp = callPackage ../development/python-modules/django-otp { };
+   django-rest-polymorphic = callPackage ../development/python-modules/django-rest-polymorphic { };
  
-   django-paintstore = callPackage ../development/python-modules/django-paintstore { };
+   django-rest-registration = callPackage ../development/python-modules/django-rest-registration { };

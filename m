@@ -1,57 +1,60 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support/php: remove `makeBinaryWrapper`
-Date: Thu, 02 May 2024 16:15:29 +0000
-Message-ID: <308561.patch.9a380aa0b333@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/php: replace `--no-ansi` with `--no-progress`
+Date: Thu, 02 May 2024 16:15:30 +0000
+Message-ID: <308561.patch.4084b2e1aa31@nixpkgs.nixlore.dev>
 In-Reply-To: <308561@nixpkgs.nixlore.dev>
 References: <308561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308561/commits/9a380aa0b333c53618368914cff5915d56f03f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308561/commits/4084b2e1aa31627c4ddc8cf3b1e87d4c1b94b91d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 382220e679c962b65206b25a4abcb983ab04da6e)
+(cherry picked from commit e7ad48473141a2a1f421ff8346d743463e192508)
 ---
- pkgs/build-support/php/hooks/composer-install-hook.sh | 5 +++--
- pkgs/build-support/php/hooks/default.nix              | 3 +--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/php/hooks/composer-install-hook.sh    | 4 ++--
+ pkgs/build-support/php/hooks/composer-repository-hook.sh | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-index edba0e5eec4e..be336c141b29 100644
+index be336c141b29..a91263422bc8 100644
 --- a/pkgs/build-support/php/hooks/composer-install-hook.sh
 +++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
-@@ -117,8 +117,9 @@ composerInstallInstallHook() {
+@@ -27,9 +27,9 @@ composerInstallConfigureHook() {
+         setComposeRootVersion
  
-     # Create symlinks for the binaries.
-     jq -r -c 'try (.bin[] | select(test(".bat$")? | not) )' composer.json | while read -r bin; do
--        mkdir -p "$out"/share/php/"${pname}" "$out"/bin
--        makeWrapper "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
-+        echo -e "\e[32mCreating symlink ${bin}...\e[0m"
-+        mkdir -p "$out"/bin
-+        ln -s "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
-     done
+         composer \
+-            --no-ansi \
+             --no-install \
+             --no-interaction \
++            --no-progress \
+             ${composerNoDev:+--no-dev} \
+             ${composerNoPlugins:+--no-plugins} \
+             ${composerNoScripts:+--no-scripts} \
+@@ -104,8 +104,8 @@ composerInstallInstallHook() {
+     # Finally, run `composer install` to install the dependencies and generate
+     # the autoloader.
+     composer \
+-      --no-ansi \
+       --no-interaction \
++      --no-progress \
+       ${composerNoDev:+--no-dev} \
+       ${composerNoPlugins:+--no-plugins} \
+       ${composerNoScripts:+--no-scripts} \
+diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+index 762e762761cc..c4fa0d52126c 100644
+--- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+@@ -23,9 +23,9 @@ composerRepositoryConfigureHook() {
+         setComposeRootVersion
  
-     echo "Finished composerInstallInstallHook"
-diff --git a/pkgs/build-support/php/hooks/default.nix b/pkgs/build-support/php/hooks/default.nix
-index 98e81c88f9e9..ca96b1056db9 100644
---- a/pkgs/build-support/php/hooks/default.nix
-+++ b/pkgs/build-support/php/hooks/default.nix
-@@ -4,7 +4,6 @@
- , jq
- , writeShellApplication
- , moreutils
--, makeBinaryWrapper
- , cacert
- , buildPackages
- }:
-@@ -29,7 +28,7 @@ in
-   composerInstallHook = makeSetupHook
-     {
-       name = "composer-install-hook.sh";
--      propagatedBuildInputs = [ jq makeBinaryWrapper moreutils cacert ];
-+      propagatedBuildInputs = [ jq moreutils cacert ];
-       substitutions = {
-         # Specify the stdenv's `diff` by abspath to ensure that the user's build
-         # inputs do not cause us to find the wrong `diff`.
+         composer \
+-            --no-ansi \
+             --no-install \
+             --no-interaction \
++            --no-progress \
+             ${composerNoDev:+--no-dev} \
+             ${composerNoPlugins:+--no-plugins} \
+             ${composerNoScripts:+--no-scripts} \

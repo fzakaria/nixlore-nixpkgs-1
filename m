@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eprover: 3.0.03 -> 3.1
-Date: Thu, 02 May 2024 01:03:31 +0000
-Message-ID: <308403.patch.9664aea5d1d5@nixpkgs.nixlore.dev>
-In-Reply-To: <308403@nixpkgs.nixlore.dev>
-References: <308403@nixpkgs.nixlore.dev>
+Subject: Re: services.guix does not exist
+Date: Thu, 02 May 2024 01:13:08 +0000
+Message-ID: <308327.c2089368643@nixpkgs.nixlore.dev>
+In-Reply-To: <308327@nixpkgs.nixlore.dev>
+References: <308327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308403/commits/9664aea5d1d56973daa12b8d564f00bf979f527c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308327#issuecomment-2089368643
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/eprover/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for clarifying, learning something new about this project everyday.
 
-diff --git a/pkgs/applications/science/logic/eprover/default.nix b/pkgs/applications/science/logic/eprover/default.nix
-index d4a8b7a6b2e8..85833940157f 100644
---- a/pkgs/applications/science/logic/eprover/default.nix
-+++ b/pkgs/applications/science/logic/eprover/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eprover";
--  version = "3.0.03";
-+  version = "3.1";
- 
-   src = fetchurl {
-     url = "https://wwwlehre.dhbw-stuttgart.de/~sschulz/WORK/E_DOWNLOAD/V_${version}/E.tgz";
--    hash = "sha256-cS5zUe2N9Kd9uzbNpeBtvLbgUN0c3N3tGcYczK3KsdQ=";
-+    hash = "sha256-+E2z7JAkiNXhZrWRXFbhI5f9NmB0Q4eixab4GlAFqYY=";
-   };
- 
-   buildInputs = [ which ];
+Soham Gumaste
+***@***.***
+
+On Wed, May 1, 2024 at 3:45 PM éclairevoyant ***@***.***>
+wrote:
+
+> 23.11 is the release tag (frozen in time at Nov 2023)
+> nixos-23.11 is the current stable branch (until the 24.05 release)
+> As you guessed, nixos-23.11 is what is meant to be used.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/308327#issuecomment-2089113500>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABWJLT5JTQSYTGWKB5OM2LTZAFH77AVCNFSM6AAAAABHCJGUHGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDAOBZGEYTGNJQGA>
+> .
+> You are receiving this because you modified the open/close state.Message
+> ID: ***@***.***>
+>

@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "roman3pm" <roman3pm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kdePackages.accounts-qt: update repo and homepage
-Date: Thu, 02 May 2024 17:36:05 +0000
-Message-ID: <306914.c2091138388@nixpkgs.nixlore.dev>
-In-Reply-To: <306914@nixpkgs.nixlore.dev>
-References: <306914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.llm-nvim: init at 2024-02-22
+Date: Thu, 02 May 2024 17:46:27 +0000
+Message-ID: <306828.c2091158186@nixpkgs.nixlore.dev>
+In-Reply-To: <306828@nixpkgs.nixlore.dev>
+References: <306828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306914#issuecomment-2091138388
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306828#issuecomment-2091158186
+X-GitHub-Login: roman3pm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should have ben `rev-prefix` and not `rev` will send a follow up pr.
+@teto Should I patch this behavior? Any information on how to do this is welcome. Thanks!

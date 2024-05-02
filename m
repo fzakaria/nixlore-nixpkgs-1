@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "systemofapwne" <systemofapwne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.ceramic: fixed build
-Date: Thu, 02 May 2024 11:10:24 +0000
-Message-ID: <306295.merged.1714648224@nixpkgs.nixlore.dev>
-In-Reply-To: <306295@nixpkgs.nixlore.dev>
-References: <306295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhd: fix for python module failing to install
+Date: Thu, 02 May 2024 12:21:51 +0000
+Message-ID: <306273.c2090364701@nixpkgs.nixlore.dev>
+In-Reply-To: <306273@nixpkgs.nixlore.dev>
+References: <306273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306295
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306273#issuecomment-2090364701
+X-GitHub-Login: systemofapwne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9a4394db1bff56273aa6e70111d3ae8f8d6493.
+Closed in favour of this more solid PR: https://github.com/NixOS/nixpkgs/pull/307435

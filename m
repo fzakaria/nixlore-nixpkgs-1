@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sanxus" <sanxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnbd: 1.18.2 -> 1.20.1
-Date: Thu, 02 May 2024 02:53:02 +0000
-Message-ID: <308418.patch.2be8d75ed6df@nixpkgs.nixlore.dev>
-In-Reply-To: <308418@nixpkgs.nixlore.dev>
-References: <308418@nixpkgs.nixlore.dev>
+Subject: Documentation: Confused instruction about migrating `networking.networkmanager.extraConfig` to use the ini generator
+Date: Thu, 02 May 2024 02:55:16 +0000
+Message-ID: <308419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308418/commits/2be8d75ed6df7e0bb51554a68278c5302cebaf02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308419
+X-GitHub-Login: sanxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libnbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/libraries/libnbd/default.nix b/pkgs/development/libraries/libnbd/default.nix
-index 5889c8ef12d5..7a2e358d572b 100644
---- a/pkgs/development/libraries/libnbd/default.nix
-+++ b/pkgs/development/libraries/libnbd/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnbd";
--  version = "1.18.2";
-+  version = "1.20.1";
- 
-   src = fetchurl {
-     url = "https://download.libguestfs.org/libnbd/${lib.versions.majorMinor version}-stable/${pname}-${version}.tar.gz";
--    hash = "sha256-OYtNHAIGgwJuapoJNEMVkurUK9bQ7KO+V223bGC0TFI=";
-+    hash = "sha256-AoTfX6Ov9Trj9a9i+K+NYCwxhQ9C5YYqx/15RBtgJYw=";
-   };
- 
-   nativeBuildInputs = [
+In file `nixpkgs/nixos/modules/services/networking/networkmanager.nix`:
+```nix
+(mkRemovedOptionModule [ "networking" "networkmanager" "extraConfig" ] ''
+  This option was removed in favour of `networking.networkmanager.settings`,
+  which accepts structured nix-code equivalent to the ini
+  and allows for overriding settings.
+  Example patch:
+  ```patch
+      networking.networkmanager = {
+  -    extraConfig = '''
+  -      [main]
+  -      no-auto-default=*
+  -    '''
+  +    extraConfig.main.no-auto-default = "*";
+  ...
+```
+
+The code suggests option `networking.networkmanager.extraConfig` has been removed.
+However, in given example, it's still using `networking.networkmanager.extraConfig`.
+
+This leads to a confusion.
+
+## Proposal
+
+Change it to `networking.networkmanager.settings`.
+
+## Checklist
+
+<!-- make sure this issue is not redundant or obsolete -->
+
+- [ ] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308419

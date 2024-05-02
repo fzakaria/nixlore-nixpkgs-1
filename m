@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "iamcult" <iamcult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.04.23.08.01.stable_03
-Date: Thu, 02 May 2024 15:23:23 +0000
-Message-ID: <307576.c2090800172@nixpkgs.nixlore.dev>
-In-Reply-To: <307576@nixpkgs.nixlore.dev>
-References: <307576@nixpkgs.nixlore.dev>
+Subject: Re: SDDM does not inherit XKB layout
+Date: Thu, 02 May 2024 15:42:38 +0000
+Message-ID: <307882.c2090844213@nixpkgs.nixlore.dev>
+In-Reply-To: <307882@nixpkgs.nixlore.dev>
+References: <307882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307576#issuecomment-2090800172
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307882#issuecomment-2090844213
+X-GitHub-Login: iamcult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@annaleeleaves merge not permitted (#305350): 
-github id: 168274788 is not in maintainers, valid maintainers are: emilytrau, Enzime, imadnyc
+> using services.xserver.xkb options should fix that.
+
+But my initial report here is that SDDM isn't inheriting what I have set in the xserver.xkb options (neither is plasma 6, but that can be configured in settings). Maybe I'm misunderstanding what you're saying here?

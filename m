@@ -1,35 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: don't set ExecReload if enableReload is disabled
-Date: Thu, 02 May 2024 03:21:18 +0000
-Message-ID: <307076.rc1587017829@nixpkgs.nixlore.dev>
-In-Reply-To: <307076.rc1586999090@nixpkgs.nixlore.dev>
-References: <307076@nixpkgs.nixlore.dev> <307076.rc1586999090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.attacut: init at 1.1.0-dev
+Date: Thu, 02 May 2024 05:37:47 +0000
+Message-ID: <307542.rc1587085812@nixpkgs.nixlore.dev>
+In-Reply-To: <307542.patch.b7f4262d4070@nixpkgs.nixlore.dev>
+References: <307542@nixpkgs.nixlore.dev> <307542.patch.b7f4262d4070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307076#discussion_r1587017829
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307542#discussion_r1587085812
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -364,7 +364,7 @@ in
->          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
->          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
->          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
+> diff --git a/pkgs/development/python-modules/attacut/default.nix b/pkgs/development/python-modules/attacut/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    hash = "sha256-j7kI0HZEyoX+pFUNdFa09GG5xLHBeBhUxS6swLCGdMc=";
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-deprecation-warning.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/PyThaiNLP/attacut/pull/39.patch";
+> +      hash = "sha256-pIVxwitYM+7+6c2236R7GTnkgXKPVtK/SkdhGw+1Gb4=";
 
-Yes, I considered pointing this out here as well (as part of my review).
-
-But I eventually decided against doing so, because of an extremely fuzzy and far fetched interpretation of that comment:
-
-> Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
-
-being something like
-
-> [Caddy] validat[es] the configuration before applying [, which] ensures we'll get a proper error that will be reported when switching to the configuration.
-
-Caddy will never accept a broken config.
-
-But yeah, that's really far fetched.
-
-If you feel like updating the comment, please do :)
+Please use the commit instead of PR.

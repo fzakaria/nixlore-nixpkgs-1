@@ -1,43 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.27.3 -> 0.27.4
+Subject: [PATCH 1/1] kcl-cli: 0.8.6 -> 0.8.7
 Date: Thu, 02 May 2024 07:32:43 +0000
-Message-ID: <308459.patch.594c64e54d05@nixpkgs.nixlore.dev>
-In-Reply-To: <308459@nixpkgs.nixlore.dev>
-References: <308459@nixpkgs.nixlore.dev>
+Message-ID: <308460.patch.753a2d53faf3@nixpkgs.nixlore.dev>
+In-Reply-To: <308460@nixpkgs.nixlore.dev>
+References: <308460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308459/commits/594c64e54d05bf17f758fd3821f1e760329b6593
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308460/commits/753a2d53faf3032b998d326023ec2e0b38718eb7
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f856f53b908763a725ea0ccf2c84963367a7469f)
 ---
- pkgs/tools/networking/netbird/default.nix | 6 +++---
+ pkgs/by-name/kc/kcl-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 397a18b50596..352603739514 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
+diff --git a/pkgs/by-name/kc/kcl-cli/package.nix b/pkgs/by-name/kc/kcl-cli/package.nix
+index 5a8dfc9e4d02..ea0b5536b528 100644
+--- a/pkgs/by-name/kc/kcl-cli/package.nix
++++ b/pkgs/by-name/kc/kcl-cli/package.nix
+@@ -5,14 +5,14 @@
+ 
  buildGoModule rec {
-   pname = "netbird";
--  version = "0.27.3";
-+  version = "0.27.4";
- 
+   pname = "kcl-cli";
+-  version = "0.8.6";
++  version = "0.8.7";
    src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
+     owner = "kcl-lang";
+     repo = "cli";
      rev = "v${version}";
--    hash = "sha256-Df30R6/dKihB1F3NR9zH4AFe7IozN27xaGMe6M7hoDA=";
-+    hash = "sha256-+IcgzwLUA8OIa9od5LkGnI05FTbxC8PmOf8s5+akTrk=";
+-    hash = "sha256-A98Y5ktXFwn1XrFTwL8l04VW5zPNcMLtZCUf+niXx6c=";
++    hash = "sha256-OKRMgxynKmHnO+5tcKlispFkpQehHINzB6qphH+lwHQ=";
    };
- 
--  vendorHash = "sha256-HJEZ1VrKS1MXKtpDjVorMiecb94+f1mBWPkWng4YqZk=";
-+  vendorHash = "sha256-LPq6ovulE+xdoRaQpwA0mNqw3kFxMs/am1ucO8UmDtU=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+-  vendorHash = "sha256-zFTcwyK5HT1cwfHJB3n5Eh2JE3xuXqAluU3McA+FurQ=";
++  vendorHash = "sha256-dF0n1/SmQVd2BUVOPmvZWWUJYTn2mMnbgZC92luSY2s=";
+   ldflags = [
+     "-X=kcl-lang.io/cli/pkg/version.version=${version}"
+   ];

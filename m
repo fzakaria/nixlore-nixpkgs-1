@@ -1,43 +1,76 @@
-From: "RaySlash" <RaySlash@users.noreply.github.com>
+From: "RaySlash" <stevemathewjoy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yofi: init at 0.2.2
-Date: Thu, 02 May 2024 09:48:15 +0000
-Message-ID: <308481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yofi: init at 0.2.2
+Date: Thu, 02 May 2024 09:48:16 +0000
+Message-ID: <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
+In-Reply-To: <308481@nixpkgs.nixlore.dev>
+References: <308481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481/commits/7147b6bc27446034bda87f596e988ce6863ecd10
 X-GitHub-Login: RaySlash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Homepage: [https://github.com/l4l/yofi](https://github.com/l4l/yofi)
-yofi is a minimalistic menu for wayland written in rust.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
+ pkgs/by-name/yo/yofi/package.nix | 50 ++++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/yo/yofi/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308481
-base-commit: b9f69be14e9061c97f3814087740e2c4f2d713a9
+diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
+new file mode 100644
+index 000000000000..5227efa6fe7e
+--- /dev/null
++++ b/pkgs/by-name/yo/yofi/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, autoPatchelfHook
++, fontconfig
++, libxkbcommon
++, pkg-config
++, libgcc
++, wayland
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "yofi";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "l4l";
++    repo = "yofi";
++    rev = "refs/tags/${version}";
++    hash = "sha256-cepAZyA4RBgqeF20g6YOlZTM0aRqErw17yuQ3U24UEg=";
++  };
++
++  cargoHash = "sha256-iSy/y1iwhR8x3wDIfazMeROSrJ8uRyA10hoNo6y2OQc=";
++  nativeBuildInputs = [
++    autoPatchelfHook
++    pkg-config
++  ];
++
++  buildInputs = [
++    libgcc
++    libxkbcommon
++  ];
++
++  appendRunpaths = [
++    (lib.makeLibraryPath [ fontconfig wayland ])
++  ];
++
++  checkFlags = [
++    # Fail to run in sandbox environment.
++    "--skip=screen::context::test"
++  ];
++
++  meta = {
++    description = "A minimalist app launcher in Rust";
++    homepage = "https://github.com/l4l/yofi";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ rayslash ];
++    mainProgram = "yofi";
++  };
++}

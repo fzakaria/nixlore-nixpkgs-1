@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: announce removal of `buildFlags` and `buildFlagsArray`
-Date: Thu, 02 May 2024 10:58:35 +0000
-Message-ID: <279391.merged.1714647515@nixpkgs.nixlore.dev>
-In-Reply-To: <279391@nixpkgs.nixlore.dev>
-References: <279391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py65: 1.1.0 -> 1.2.0, clean up
+Date: Thu, 02 May 2024 20:10:55 +0000
+Message-ID: <279148.c2091470203@nixpkgs.nixlore.dev>
+In-Reply-To: <279148@nixpkgs.nixlore.dev>
+References: <279148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279391
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279148#issuecomment-2091470203
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a6742256e2fa7b27ce709a6c28c6c7a22545c71d.
+Result of `nixpkgs-review pr 279148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- py65 (python311Packages.py65)
+- py65.dist (python311Packages.py65.dist)
+- python312Packages.py65
+- python312Packages.py65.dist
+- smb3-foundry

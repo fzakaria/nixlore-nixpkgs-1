@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discover-overlay: 0.7.3 -> 0.7.4
-Date: Thu, 02 May 2024 16:42:34 +0000
-Message-ID: <308564.patch.220bb5d3263a@nixpkgs.nixlore.dev>
-In-Reply-To: <308564@nixpkgs.nixlore.dev>
-References: <308564@nixpkgs.nixlore.dev>
+Subject: nwjs 0.85: process_memory_range.cc(75) read out of range
+Date: Thu, 02 May 2024 16:43:46 +0000
+Message-ID: <308565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308564/commits/220bb5d3263aad954dfe6a606ab62c8509506fa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308565
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/discover-overlay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/di/discover-overlay/package.nix b/pkgs/by-name/di/discover-overlay/package.nix
-index fe52106ea530..418d21d80abd 100644
---- a/pkgs/by-name/di/discover-overlay/package.nix
-+++ b/pkgs/by-name/di/discover-overlay/package.nix
-@@ -2,14 +2,14 @@
- , wrapGAppsHook }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "discover-overlay";
--  version = "0.7.3";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trigg";
-     repo = "Discover";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-a9IPNy5i088rltQ9LYD+DgJ/1/wckQ2E5Bzg62t95yU=";
-+    hash = "sha256-qA+gvgKQlTjcm0JPUmJp47Ttvm+69CW4lOngnueLVpo=";
-   };
- 
-   buildInputs = [ gtk3 gtk-layer-shell ];
+Running nwjs 0.85 produces the error:` [0502/121840.734560:ERROR:process_memory_range.cc(75)] read out of range`
+The nwjs process then segfaults producing a coredump.
+
+### Steps To Reproduce
+
+I created a Nix flake to reproduce this issue (https://github.com/emmanuelrosa/nixpkgs-nwjs-0.85-issue). Steps to reproduce the behavior:
+
+1. `nix run github:emmanuelrosa/nixpkgs-nwjs-0.85-issue#hello-nwjs-0_85`
+
+### Expected behavior
+
+I expect nwjs to display the requested application, without crashing after a short moment. The expected behavior can be reproduced with the command:  `nix run github:emmanuelrosa/nixpkgs-nwjs-0.85-issue#hello-nwjs-0_84`
+
+### Notify maintainers
+
+@mikaelfangel
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.8, NixOS, 24.05 (Uakari), 24.05.20240430.d50a896`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/hc9bn49zf76y1ssz4bhj6jzijmz3mvf3-source`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308565

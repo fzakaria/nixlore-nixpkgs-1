@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafix: 0.10.0 -> 0.11.1
-Date: Sat, 27 Apr 2024 02:49:31 +0000
-Message-ID: <275815.closed.1714186171@nixpkgs.nixlore.dev>
-In-Reply-To: <275815@nixpkgs.nixlore.dev>
-References: <275815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openmpi: 4.1.6 -> 5.0.3
+Date: Thu, 02 May 2024 19:27:50 +0000
+Message-ID: <275796.c2091383874@nixpkgs.nixlore.dev>
+In-Reply-To: <275796@nixpkgs.nixlore.dev>
+References: <275796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275796#issuecomment-2091383874
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test slurm
+@GrahamcOfBorg build python3Packages.meep cp2k

@@ -1,34 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librosa: 0.10.1 -> 0.10.2-pre.1474631
-Date: Thu, 02 May 2024 16:04:21 +0000
-Message-ID: <308533.c2090895289@nixpkgs.nixlore.dev>
-In-Reply-To: <308533@nixpkgs.nixlore.dev>
-References: <308533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.76 -> 0.77
+Date: Thu, 02 May 2024 16:04:27 +0000
+Message-ID: <308550.c2090895446@nixpkgs.nixlore.dev>
+In-Reply-To: <308550@nixpkgs.nixlore.dev>
+References: <308550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308533#issuecomment-2090895289
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308550#issuecomment-2090895446
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308533` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308550` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages failed to build:
+  1 package built:
 
-- pianotrans
-- pianotrans.dist
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.librosa
-- python311Packages.librosa.dist
-- python311Packages.piano-transcription-inference
-- python311Packages.piano-transcription-inference.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python311Packages.torch-audiomentations
-- python311Packages.torch-audiomentations.dist
-- python311Packages.torchlibrosa
-- python311Packages.torchlibrosa.dist
+- rectangle

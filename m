@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
-Date: Thu, 02 May 2024 03:44:28 +0000
-Message-ID: <303764.rc1587028080@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 03:56:31 +0000
+Message-ID: <303764.rc1587032794@nixpkgs.nixlore.dev>
 In-Reply-To: <303764.rc1584674943@nixpkgs.nixlore.dev>
 References: <303764@nixpkgs.nixlore.dev> <303764.rc1584674943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1587028080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764#discussion_r1587032794
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      wantedBy = [ "multi-user.target" ];
 > +      serviceConfig = {
 
-I don't think so. It only compares a few filesystem paths and determines version from it. The only write operation it performs is to write what critical "package" was upgraded that necessitates a reboot in the `/var/run/reboot-required` file.
+That said, what do you think about hardening? Do you feel like it's needed, if yes, what do you want? I'm open to hearing it!

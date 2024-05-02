@@ -1,43 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.aiomysensors: 0.3.14 -> 0.3.15
-Date: Thu, 02 May 2024 07:20:42 +0000
-Message-ID: <308454.patch.69d0075c9152@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.aiomysensors: refactor
+Date: Thu, 02 May 2024 07:20:43 +0000
+Message-ID: <308454.patch.f04c85f1c097@nixpkgs.nixlore.dev>
 In-Reply-To: <308454@nixpkgs.nixlore.dev>
 References: <308454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308454/commits/69d0075c91522ea61c08178483cf584de0635b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308454/commits/f04c85f1c09767670909a5c749c9bc1b4e3bb7ff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiomysensors/compare/refs/tags/v0.3.14...v0.3.15
-
-Changelog: https://github.com/MartinHjelmare/aiomysensors/releases/tag/v0.3.15
 ---
- pkgs/development/python-modules/aiomysensors/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiomysensors/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiomysensors/default.nix b/pkgs/development/python-modules/aiomysensors/default.nix
-index 006f108da390..45365f630f2d 100644
+index 45365f630f2d..14d9a0c89dde 100644
 --- a/pkgs/development/python-modules/aiomysensors/default.nix
 +++ b/pkgs/development/python-modules/aiomysensors/default.nix
-@@ -15,7 +15,7 @@
+@@ -32,11 +32,11 @@ buildPythonPackage rec {
+       --replace-fail " --cov=src --cov-report=term-missing:skip-covered" ""
+   '';
  
- buildPythonPackage rec {
-   pname = "aiomysensors";
--  version = "0.3.14";
-+  version = "0.3.15";
-   pyproject = true;
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aiomysensors";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7Y7JE/GAX5gQrIGcErZTGQXyaf3QwsTFgviiHLWgGeI=";
-+    hash = "sha256-kgfz8VUTtOFN1hPkNJhPdRUKQn01BJn+92Ez6lgVGbc=";
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiofiles
+     asyncio-mqtt
+     awesomeversion
+@@ -56,10 +56,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Library to connect to MySensors gateways";
+-    mainProgram = "aiomysensors";
+     homepage = "https://github.com/MartinHjelmare/aiomysensors";
+     changelog = "https://github.com/MartinHjelmare/aiomysensors/releases/tag/v${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "aiomysensors";
    };
- 
-   postPatch = ''
+ }

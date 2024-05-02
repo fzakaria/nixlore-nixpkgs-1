@@ -1,40 +1,21 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "valodzka" <valodzka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xcffib: Fix darwin build
-Date: Thu, 02 May 2024 19:47:53 +0000
-Message-ID: <308602.patch.c5bd05312e36@nixpkgs.nixlore.dev>
-In-Reply-To: <308602@nixpkgs.nixlore.dev>
-References: <308602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dockerTools: fixup proot/fakeroot code - exclude also dev
+Date: Thu, 02 May 2024 19:55:54 +0000
+Message-ID: <308603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308602/commits/c5bd05312e36b28a0e0e33c696bcde55c8217630
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308603
+X-GitHub-Login: valodzka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set platforms
-https://github.com/tych0/xcffib/blob/a60303b80e3d3fa2e1f3521545307f565513ca35/module/__init__.py#L27 mentions darwin and windows
----
- pkgs/development/python-modules/xcffib/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Finish work of commit 49119155125e4ce346e2881eb5dd2f79515b8e18 of @Mic92, avoid to arhive also /dev which can fail and never usefull in containers
 
-diff --git a/pkgs/development/python-modules/xcffib/default.nix b/pkgs/development/python-modules/xcffib/default.nix
-index b0b00da0dc32..ff5215ccb4cc 100644
---- a/pkgs/development/python-modules/xcffib/default.nix
-+++ b/pkgs/development/python-modules/xcffib/default.nix
-@@ -47,11 +47,15 @@ buildPythonPackage rec {
-     "xcffib"
-   ];
- 
-+  # Tests use xvfb
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "A drop in replacement for xpyb, an XCB python binding";
-     homepage = "https://github.com/tych0/xcffib";
-     changelog = "https://github.com/tych0/xcffib/releases/tag/v${version}";
-     license = licenses.asl20;
-+    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
-     maintainers = with maintainers; [ kamilchm ];
-   };
- }
+## Description of changes
+
+Fix issues with docker build include unnecessary /dev directory
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308603
+base-commit: a6f8947d5a77b88ff43625408e2685c0be100a9b

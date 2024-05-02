@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell /tmp/ directories deleted while still in use
-Date: Thu, 02 May 2024 17:36:20 +0000
-Message-ID: <299272.c2091139054@nixpkgs.nixlore.dev>
-In-Reply-To: <299272@nixpkgs.nixlore.dev>
-References: <299272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
+Date: Thu, 02 May 2024 18:20:03 +0000
+Message-ID: <299309.c2091216856@nixpkgs.nixlore.dev>
+In-Reply-To: <299309@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299272#issuecomment-2091139054
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2091216856
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't the temp directory be kept as long as it's actively in use by a shell?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-december/1711/22

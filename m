@@ -1,27 +1,18 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghciwatch: init at 0.5.10
-Date: Thu, 02 May 2024 00:42:37 +0000
-Message-ID: <308276.rc1586951621@nixpkgs.nixlore.dev>
-In-Reply-To: <308276.rc1586926093@nixpkgs.nixlore.dev>
-References: <308276@nixpkgs.nixlore.dev> <308276.rc1586926093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] blanket: 0.6.0 -> 0.7.0
+Date: Thu, 02 May 2024 00:48:09 +0000
+Message-ID: <308159.c2089350108@nixpkgs.nixlore.dev>
+In-Reply-To: <308159@nixpkgs.nixlore.dev>
+References: <308159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308276#discussion_r1586951621
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308159#issuecomment-2089350108
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghciwatch/package.nix b/pkgs/by-name/gh/ghciwatch/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    description = "Ghci-based file watching recompiler for Haskell development";
-> +    homepage = "https://github.com/MercuryTechnologies/ghciwatch";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ mangoiv _9999years ];
-> +    mainProgram = "ghciwatch";
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
+`staging` and `staging-next` are used to test changes that require many rebuilds and testing, and this PR by itself doesn't meet the criteria for targeting staging-next.
+The most preferable branch would have been `gnome-46` branch, but it is not maintained anymore.
 
-I think i misread on account of reviewing on phone. it was below meta (unusual) and so i thought it was in meta.passthru.updateScript. can re-check when i get home
+So, moving on, as amaxine suggests this can be targeted to staging next. @afh, can you [rebase and retarget](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) this to staging next? I would recommend marking this as draft first, one small mistake can start a mass ping.

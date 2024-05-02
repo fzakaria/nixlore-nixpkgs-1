@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] trak: init at 0.0.5
-Date: Thu, 02 May 2024 13:38:23 +0000
-Message-ID: <304910.merged.1714657103@nixpkgs.nixlore.dev>
-In-Reply-To: <304910@nixpkgs.nixlore.dev>
-References: <304910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.3 -> 4.8.6
+Date: Thu, 02 May 2024 20:37:31 +0000
+Message-ID: <305047.c2091511811@nixpkgs.nixlore.dev>
+In-Reply-To: <305047@nixpkgs.nixlore.dev>
+References: <305047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304910
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305047#issuecomment-2091511811
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14a29d478122cd34c44a1c676ebfd8378d190cb2.
+Result of `nixpkgs-review pr 305047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.devito
+- python312Packages.devito.dist
+
+  2 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist

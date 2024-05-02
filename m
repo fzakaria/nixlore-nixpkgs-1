@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_24.05_=E2=80=94_Release_Schedule?=
-Date: Thu, 02 May 2024 12:00:14 +0000
-Message-ID: <303285.c2090324260@nixpkgs.nixlore.dev>
-In-Reply-To: <303285@nixpkgs.nixlore.dev>
-References: <303285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sparrow : 1.8.4 -> 1.9.0
+Date: Thu, 02 May 2024 12:29:57 +0000
+Message-ID: <303393.c2090380513@nixpkgs.nixlore.dev>
+In-Reply-To: <303393@nixpkgs.nixlore.dev>
+References: <303393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303285#issuecomment-2090324260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303393#issuecomment-2090380513
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's currently no blocker for OCaml and Coq, according to https://github.com/NixOS/nixpkgs/pull/307816#issuecomment-2085371952.
-
-Also, May 1 ends [AoE](https://en.wikipedia.org/wiki/Anywhere_on_Earth). All breaking changes are now restricted, except for desktop environments.
+Rebase upon a more current Nixpkgs.

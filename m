@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/espanso: add wayland and package option
-Date: Thu, 02 May 2024 08:26:22 +0000
-Message-ID: <285138.rc1587255185@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 22:53:31 +0000
+Message-ID: <285138.rc1588507874@nixpkgs.nixlore.dev>
 In-Reply-To: <285138.rc1478367044@nixpkgs.nixlore.dev>
 References: <285138@nixpkgs.nixlore.dev> <285138.rc1478367044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1587255185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1588507874
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = lib.mdDoc "Use the Wayland build of Espanso.";
 > +      };
 
-what @n8henrie said
-
-mkPackageOption takes a related packages argument and we can write that there
+I wanted to have a wayland option so it would be a bit more discoverable for users when enabling espanso, but a package option with the example set is good enough.

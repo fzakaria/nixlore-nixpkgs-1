@@ -1,69 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.elkm1-lib: format with nixfmt
-Date: Thu, 02 May 2024 07:20:10 +0000
-Message-ID: <308453.patch.7e2df24c9f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <308453@nixpkgs.nixlore.dev>
-References: <308453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slumber: init at 1.0.1
+Date: Thu, 02 May 2024 07:20:37 +0000
+Message-ID: <308200.r2035005961@nixpkgs.nixlore.dev>
+In-Reply-To: <308200@nixpkgs.nixlore.dev>
+References: <308200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308453/commits/7e2df24c9f3b9ce6b4d0b7ba4dc6bc2d3eac6675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308200#pullrequestreview-2035005961
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/elkm1-lib/default.nix      | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/elkm1-lib/default.nix b/pkgs/development/python-modules/elkm1-lib/default.nix
-index 6e3e88010f71..cf8c39c308dd 100644
---- a/pkgs/development/python-modules/elkm1-lib/default.nix
-+++ b/pkgs/development/python-modules/elkm1-lib/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, async-timeout
--, buildPythonPackage
--, fetchFromGitHub
--, fetchpatch
--, poetry-core
--, pyserial-asyncio-fast
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
-+{
-+  lib,
-+  async-timeout,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  poetry-core,
-+  pyserial-asyncio-fast,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -24,9 +25,7 @@ buildPythonPackage rec {
-     hash = "sha256-5YdmZO/8HimQ9Ft/K/I6xu0Av2SjUBp3+poBe7aVUpM=";
-   };
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     async-timeout
-@@ -38,9 +37,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [
--    "elkm1_lib"
--  ];
-+  pythonImportsCheck = [ "elkm1_lib" ];
- 
-   meta = with lib; {
-     description = "Python module for interacting with ElkM1 alarm/automation panel";
+You can try adding darwin support, or mark broken on darwin. Others lgtm
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/3b955aff-7d9f-43c8-93bc-d57d6910a391)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

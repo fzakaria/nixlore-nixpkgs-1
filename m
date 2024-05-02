@@ -1,27 +1,23 @@
-From: "mogeko" <mogeko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rke2: add rke2 service
-Date: Thu, 02 May 2024 14:09:31 +0000
-Message-ID: <308090.rc1587705913@nixpkgs.nixlore.dev>
-In-Reply-To: <308090.rc1587679380@nixpkgs.nixlore.dev>
-References: <308090@nixpkgs.nixlore.dev> <308090.rc1587679380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pywaze: 1.0.0 -> 1.0.1
+Date: Thu, 02 May 2024 14:10:30 +0000
+Message-ID: <308535.c2090596016@nixpkgs.nixlore.dev>
+In-Reply-To: <308535@nixpkgs.nixlore.dev>
+References: <308535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308090#discussion_r1587705913
-X-GitHub-Login: mogeko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308535#issuecomment-2090596016
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rke2/default.nix b/nixos/modules/services/cluster/rke2/default.nix
-> @@ -0,0 +1,276 @@
-> [...]
-> +      type = types.nullOr types.path;
-> +      description = "File path containing rke2 token to use when connecting to the server.";
-> +      default = null;
-> +    };
-> +
-> +    disable = mkOption {
-> +      type = with types;
-> +        listOf (enum [ "rke2-coredns" "rke2-ingress-nginx" "rke2-metrics-server" ]);
+Result of `nixpkgs-review pr 308535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't rule out that more will be added in the future, but according to this [docs](https://docs.rke2.io/reference/server_config#components) (and my experiment), the default startup of AddOns are just `rke2-coredns`, `rke2-ingress-nginx` and `rke2-metrics-server`.
+  5 packages built:
+
+- home-assistant-component-tests.waze_travel_time
+- python311Packages.pywaze
+- python311Packages.pywaze.dist
+- python312Packages.pywaze
+- python312Packages.pywaze.dist

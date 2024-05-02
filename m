@@ -1,37 +1,73 @@
 From: "Jonas Rembser" <jonas.rembser@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] root: add back explicit disabling of compiler warnings for clang
-Date: Thu, 02 May 2024 10:52:30 +0000
-Message-ID: <308497.patch.50a020aa5637@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] root: remove redundant cmake flags
+Date: Thu, 02 May 2024 10:52:31 +0000
+Message-ID: <308497.patch.35bbca41da0e@nixpkgs.nixlore.dev>
 In-Reply-To: <308497@nixpkgs.nixlore.dev>
 References: <308497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497/commits/50a020aa5637929897d12409b284e30d3e1f2244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497/commits/35bbca41da0ee1a12bb1aea631676f5d0e82bc7a
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6665f67b4eef1f0e6ed467c80e86ed10c3553594.
+This commit suggests to remove CMake flags that are the same as the
+default in ROOT.
 
-I misunderstood something when preparing that commit: I thought it was
-about compailer warnings when compiling ROOT with clang, but actually it
-was to avoid warning *when compiling clang*. This is still necessary.
+Many of these flags were useful in the past, but in the last years the
+default built configuration of ROOT was improved and many toggles are
+now unnecessary.
+
+Removing the redundant flags makes it clearer what the differences of
+the package to the default configuration are, and it's also more
+future-proof in case flags get deprecated or removed.
 ---
- pkgs/applications/science/misc/root/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../science/misc/root/default.nix             | 21 -------------------
+ 1 file changed, 21 deletions(-)
 
 diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 59bb9415b37d..6d6108a4360b 100644
+index 6d6108a4360b..ba8911f5fc0f 100644
 --- a/pkgs/applications/science/misc/root/default.nix
 +++ b/pkgs/applications/science/misc/root/default.nix
-@@ -195,6 +195,9 @@ stdenv.mkDerivation rec {
-     "-Druntime_cxxmodules=OFF"
-   ];
+@@ -151,40 +151,19 @@ stdenv.mkDerivation rec {
+   '';
  
-+  # suppress warnings from compilation of the vendored clang to avoid running into log limits on the Hydra
-+  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [ "-Wno-shadow" "-Wno-maybe-uninitialized" ];
-+
-   postInstall = ''
-     for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
-       wrapProgram "$out/bin/$prog" \
+   cmakeFlags = [
+-    "-Drpath=ON"
+     "-DCMAKE_INSTALL_BINDIR=bin"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-Dbuiltin_llvm=OFF"
+-    "-Dbuiltin_freetype=OFF"
+-    "-Dbuiltin_gtest=OFF"
+-    "-Dbuiltin_nlohmannjson=OFF"
+-    "-Dbuiltin_openui5=ON"
+     "-Dclad=OFF"
+-    "-Ddavix=ON"
+-    "-Ddcache=OFF"
+     "-Dfail-on-missing=ON"
+-    "-Dfftw3=OFF"
+     "-Dfitsio=OFF"
+-    "-Dfortran=OFF"
+     "-Dgnuinstall=ON"
+-    "-Dimt=ON"
+-    "-Dgviz=OFF"
+-    "-Dhttp=ON"
+     "-Dmysql=OFF"
+-    "-Dodbc=OFF"
+-    "-Dopengl=ON"
+     "-Dpgsql=OFF"
+-    "-Dpythia8=OFF"
+-    "-Droot7=ON"
+     "-Dsqlite=OFF"
+-    "-Dssl=ON"
+-    "-Dtmva=ON"
+     "-Dtmva-pymva=OFF"
+     "-Dvdt=OFF"
+-    "-Dwebgui=ON"
+-    "-Dxml=ON"
+-    "-Dxrootd=ON"
+   ]
+   ++ lib.optional (stdenv.cc.libc != null) "-DC_INCLUDE_DIRS=${lib.getDev stdenv.cc.libc}/include"
+   ++ lib.optionals stdenv.isDarwin [

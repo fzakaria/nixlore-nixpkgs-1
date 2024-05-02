@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "9glenda" <9glenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] znapzend: add --mailErrorSummaryTo
-Date: Thu, 02 May 2024 08:46:03 +0000
-Message-ID: <305386.merged.1714639563@nixpkgs.nixlore.dev>
-In-Reply-To: <305386@nixpkgs.nixlore.dev>
-References: <305386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
+Date: Thu, 02 May 2024 13:00:50 +0000
+Message-ID: <305525.c2090445936@nixpkgs.nixlore.dev>
+In-Reply-To: <305525@nixpkgs.nixlore.dev>
+References: <305525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305386
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525#issuecomment-2090445936
+X-GitHub-Login: 9glenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ee8e1eff0bef65143657cf6d825ce00f8bccc35.
+@eclairevoyant fixing darwin wasn't as easy as I imagined it to be. I decided to only support linux for now, due to not being able to properly test darwin builds (I don't own a mac).

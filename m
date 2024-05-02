@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mesa 24.1
-Date: Thu, 02 May 2024 18:54:53 +0000
-Message-ID: <306791.c2091277956@nixpkgs.nixlore.dev>
-In-Reply-To: <306791@nixpkgs.nixlore.dev>
-References: <306791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.llm-nvim: init at 2024-02-22
+Date: Thu, 02 May 2024 19:31:37 +0000
+Message-ID: <306828.c2091395449@nixpkgs.nixlore.dev>
+In-Reply-To: <306828@nixpkgs.nixlore.dev>
+References: <306828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2091277956
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306828#issuecomment-2091395449
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed RC2 builds, pushed.
+I had reported the issue a while ago at https://github.com/huggingface/llm.nvim/issues/64
+it's fine as is. We dont have a good mechanism for that yet https://github.com/NixOS/nixpkgs/issues/172538

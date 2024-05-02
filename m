@@ -1,27 +1,17 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] srgn: init at 0.12.0
-Date: Thu, 02 May 2024 14:41:20 +0000
-Message-ID: <308346.rc1587756674@nixpkgs.nixlore.dev>
-In-Reply-To: <308346.rc1587049430@nixpkgs.nixlore.dev>
-References: <308346@nixpkgs.nixlore.dev> <308346.rc1587049430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zls: 0.11.0 -> 0.12.0
+Date: Thu, 02 May 2024 14:41:41 +0000
+Message-ID: <308248.c2090676208@nixpkgs.nixlore.dev>
+In-Reply-To: <308248@nixpkgs.nixlore.dev>
+References: <308248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308346#discussion_r1587756674
-X-GitHub-Login: magistau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308248#issuecomment-2090676208
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +  cargoHash = "sha256-jy7KHcdkI+T8GbT6gH9ppJhQvhv/NPe+jRWKuybtQC4=";
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  postInstall = ''
-> +    for shell in bash zsh fish; do
-> +      installShellCompletion --cmd ${lib.escapeShellArg meta.mainProgram} "--$shell" <("$out/bin/${meta.mainProgram}" --completions "$shell")
-> +    done
-> +  '';
+> As @nbraud mentioned, zls 0.12 isnt backwards compatible with zig 0.11. Should we split this into zls_0_11 and zls_0_12 then?
 
-Is it better without the loop?
+Or update both in a single PR

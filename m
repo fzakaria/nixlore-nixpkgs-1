@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
-Date: Thu, 02 May 2024 13:25:23 +0000
-Message-ID: <308525.c2090495296@nixpkgs.nixlore.dev>
-In-Reply-To: <308525@nixpkgs.nixlore.dev>
-References: <308525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring-boot-cli: 3.2.4 -> 3.2.5
+Date: Thu, 02 May 2024 13:27:02 +0000
+Message-ID: <308374.r2035746386@nixpkgs.nixlore.dev>
+In-Reply-To: <308374@nixpkgs.nixlore.dev>
+References: <308374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2090495296
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308374#pullrequestreview-2035746386
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually, we don't use fetchpatch with the PR's URL as the commits can change.
+Approved.
 
-That's only true for open PRs right? Once it's merged you cannot reopen it
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

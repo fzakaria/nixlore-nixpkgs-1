@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.latest: 2.21 -> 2.22
-Date: Thu, 02 May 2024 08:18:05 +0000
-Message-ID: <308434.c2089874817@nixpkgs.nixlore.dev>
-In-Reply-To: <308434@nixpkgs.nixlore.dev>
-References: <308434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrpc: 3.3.0 -> 3.4.0
+Date: Thu, 02 May 2024 08:21:04 +0000
+Message-ID: <308269.c2089879602@nixpkgs.nixlore.dev>
+In-Reply-To: <308269@nixpkgs.nixlore.dev>
+References: <308269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308434#issuecomment-2089874817
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308269#issuecomment-2089879602
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn it, thanks for fixing!
+Result of `nixpkgs-review pr 308269` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- arrpc

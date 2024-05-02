@@ -1,17 +1,24 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.1.0 -> 2.1.2
-Date: Thu, 02 May 2024 14:14:24 +0000
-Message-ID: <308530.r2035876114@nixpkgs.nixlore.dev>
-In-Reply-To: <308530@nixpkgs.nixlore.dev>
-References: <308530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: build with correct passwd path
+Date: Thu, 02 May 2024 14:14:57 +0000
+Message-ID: <308325.rc1587714782@nixpkgs.nixlore.dev>
+In-Reply-To: <308325.rc1587274846@nixpkgs.nixlore.dev>
+References: <308325@nixpkgs.nixlore.dev> <308325.rc1587274846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308530#pullrequestreview-2035876114
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308325#discussion_r1587714782
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -96,6 +96,10 @@ stdenv.mkDerivation {
+>  
+>    ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
+>  
+> +  # openssh calls passwd to allow the user to reset an expired password, but nixos
+> +  # doesn't ship it at /usr/bin/passwd.
+> +  PATH_PASSWD_PROG = "/run/wrappers/bin/passwd";
 
-Reviewed-by: Ruixi-rebirth <Ruixi-rebirth@users.noreply.github.com>
+How about `isNixOS ? false` and then override it to true in `nixos/modules/programs/ssh.nix`?

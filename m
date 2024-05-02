@@ -1,48 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pysendfile: refactor
-Date: Thu, 02 May 2024 20:28:34 +0000
-Message-ID: <308610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pysendfile: refactor
+Date: Thu, 02 May 2024 20:28:35 +0000
+Message-ID: <308610.patch.c7ff1e36eca5@nixpkgs.nixlore.dev>
+In-Reply-To: <308610@nixpkgs.nixlore.dev>
+References: <308610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308610/commits/c7ff1e36eca51eb92a3463ada44b08422edca355
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/256776268)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pysendfile/default.nix     | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308610
-base-commit: 1f49ce9c46789c7ea9dea780ff1af6b03e889b87
+diff --git a/pkgs/development/python-modules/pysendfile/default.nix b/pkgs/development/python-modules/pysendfile/default.nix
+index af3c07cb851c..d59a99926435 100644
+--- a/pkgs/development/python-modules/pysendfile/default.nix
++++ b/pkgs/development/python-modules/pysendfile/default.nix
+@@ -1,31 +1,40 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, python
++, pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysendfile";
+   version = "2.0.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "05qf0m32isflln1zjgxlpw0wf469lj86vdwwqyizp1h94x5l22ji";
++    hash = "sha256-UQpBSycJhvujx5y3bZCkyRDHAb+0P/mDpdTpKEYFDhc=";
+   };
+ 
+-  checkPhase = ''
+-    # this test takes too long
+-    sed -i 's/test_big_file/noop/' test/test_sendfile.py
+-    ${python.executable} test/test_sendfile.py
+-  '';
++  build-system = [
++    setuptools
++  ];
++
++  # Tests depend on asynchat and asyncore
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "sendfile"
++  ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+-    homepage = "https://github.com/giampaolo/pysendfile";
+     description = "A Python interface to sendfile(2)";
++    homepage = "https://github.com/giampaolo/pysendfile";
++    changelog = "https://github.com/giampaolo/pysendfile/blob/release-${version}/HISTORY.rst";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
++    broken = stdenv.isDarwin;
+   };
+-
+ }

@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hieroglyphic: init at 1.0.1
-Date: Thu, 02 May 2024 20:38:57 +0000
-Message-ID: <307857.rc1588323180@nixpkgs.nixlore.dev>
-In-Reply-To: <307857.patch.defd2784227f@nixpkgs.nixlore.dev>
-References: <307857@nixpkgs.nixlore.dev> <307857.patch.defd2784227f@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 20:41:04 +0000
+Message-ID: <307857.rc1588325999@nixpkgs.nixlore.dev>
+In-Reply-To: <307857.rc1588323180@nixpkgs.nixlore.dev>
+References: <307857@nixpkgs.nixlore.dev> <307857.rc1588323180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307857#discussion_r1588323180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307857#discussion_r1588325999
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ tomasajt ];
 > +    platfomrs = lib.platforms.linux ++ lib.platforms.darwin;
 
-```suggestion
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-```
+btw the meta checks can be run locally to catch these without having to wait for borgo:
+https://github.com/NixOS/ofborg?tab=readme-ov-file#running-meta-checks-locally

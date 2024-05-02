@@ -1,28 +1,48 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] artalk: init at 2.8.6
-Date: Thu, 02 May 2024 23:25:05 +0000
-Message-ID: <308423.rc1588523504@nixpkgs.nixlore.dev>
-In-Reply-To: <308423.patch.401600913705@nixpkgs.nixlore.dev>
-References: <308423@nixpkgs.nixlore.dev> <308423.patch.401600913705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inxi: 3.3.04-1 -> 3.3.34-1
+Date: Thu, 02 May 2024 23:37:35 +0000
+Message-ID: <308057.c2091909806@nixpkgs.nixlore.dev>
+In-Reply-To: <308057@nixpkgs.nixlore.dev>
+References: <308057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308423#discussion_r1588523504
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308057#issuecomment-2091909806
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/artalk/package.nix b/pkgs/by-name/ar/artalk/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  passthru.tests = {
-> +    version = testers.testVersion {
-> +      package = artalk;
-> +      command = "${artalk}/bin/Artalk --version";
-> +    };
-> +  };
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 308057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please set `meta.mainProgram` to `"Artalk"`.
-Among other things, this makes `testers.testVersion` run the correct command by itself, so you can remove the explicit command call.
+  28 packages built:
+
+- blueberry
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.cinnamon-session
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- cinnamon.nemo.dev
+- cinnamon.pix
+- cinnamon.warpinator
+- cinnamon.xapp
+- cinnamon.xapp.dev
+- cinnamon.xreader
+- cinnamon.xviewer
+- hw-probe
+- hypnotix
+- inxi
+- lightdm-slick-greeter
+- python311Packages.xapp
+- python312Packages.xapp
+- sticky
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- xed-editor
+- xplayer
+
+verified changed source location, LGTM

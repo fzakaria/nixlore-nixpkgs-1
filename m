@@ -1,21 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: remove Exec=<absolute path> in desktop entries
-Date: Thu, 02 May 2024 07:44:30 +0000
-Message-ID: <308324.c2089821515@nixpkgs.nixlore.dev>
-In-Reply-To: <308324@nixpkgs.nixlore.dev>
-References: <308324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.95 -> 1.34.96
+Date: Thu, 02 May 2024 07:44:34 +0000
+Message-ID: <308458.c2089821663@nixpkgs.nixlore.dev>
+In-Reply-To: <308458@nixpkgs.nixlore.dev>
+References: <308458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308324#issuecomment-2089821515
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308458#issuecomment-2089821663
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen a seemingly valid reason to use store path:
+Result of `nixpkgs-review pr 308458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/58a1abdbae3217ca6b702f03d3b35125d88a2994/pkgs/applications/misc/redshift/default.nix#L80-L92
+  6 packages built:
 
-Unfortunately, the user who wrote this seems no longer active on GitHub.
-
-Now we have a problem. God knows why those packages that specifically replace `Exec=foo` with `Exec=$out/bin/foo` do this (most even without a comment) ? ?
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

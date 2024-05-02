@@ -1,18 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcmanfm-qt: no icons shown
-Date: Thu, 02 May 2024 21:59:35 +0000
-Message-ID: <306741.c2091815872@nixpkgs.nixlore.dev>
-In-Reply-To: <306741@nixpkgs.nixlore.dev>
-References: <306741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchHex: remove pname prefix
+Date: Thu, 02 May 2024 23:35:03 +0000
+Message-ID: <306772.c2091908213@nixpkgs.nixlore.dev>
+In-Reply-To: <306772@nixpkgs.nixlore.dev>
+References: <306772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306741#issuecomment-2091815872
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306772#issuecomment-2091908213
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should also be noted that the program runs slow because it keeps trying (and failing) to load the icons. This can be seen by running `strace pcmanfm-qt` as it shows a lot of `access("...", F_OK) = -1 ENOENT (No such file or directory)` messages.
+Result of `nixpkgs-review pr 306772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-However, when I launch pcmanfm-qt from my app launcher (albert) the icons show up normally and everything works fine.
-To be more precise I'm using an older version of albert (0.22.17) as it's currently broken from a recent update ([more details here](https://github.com/NixOS/nixpkgs/issues/305081)).
+  15 packages built:
+
+- akkoma
+- elixir-ls
+- elvis-erlang
+- erlang-ls
+- erlang_27-rc3
+- erlfmt
+- ex_doc
+- lexical
+- lfe (lfe_2_1)
+- livebook
+- mobilizon
+- plausible
+- pleroma
+- rebar3
+- sonic-pi
+
+LGTM, but I'll defer the merge decision to someone more versed in this than me
+@happysalada

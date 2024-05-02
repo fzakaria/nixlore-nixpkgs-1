@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pywaze: 1.0.0 -> 1.0.1
-Date: Thu, 02 May 2024 14:10:30 +0000
-Message-ID: <308535.c2090596016@nixpkgs.nixlore.dev>
-In-Reply-To: <308535@nixpkgs.nixlore.dev>
-References: <308535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 0.5.10 -> 0.5.11
+Date: Thu, 02 May 2024 14:10:53 +0000
+Message-ID: <308523.r2035865164@nixpkgs.nixlore.dev>
+In-Reply-To: <308523@nixpkgs.nixlore.dev>
+References: <308523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308535#issuecomment-2090596016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308523#pullrequestreview-2035865164
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.waze_travel_time
-- python311Packages.pywaze
-- python311Packages.pywaze.dist
-- python312Packages.pywaze
-- python312Packages.pywaze.dist
+Reviewed-by: MangoIV <MangoIV@users.noreply.github.com>

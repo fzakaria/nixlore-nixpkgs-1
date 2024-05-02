@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] infisical: set official infisical team as maintainers
-Date: Thu, 02 May 2024 15:25:22 +0000
-Message-ID: <305931.c2090803942@nixpkgs.nixlore.dev>
-In-Reply-To: <305931@nixpkgs.nixlore.dev>
-References: <305931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jikken: init at 0.7.1
+Date: Thu, 02 May 2024 15:58:51 +0000
+Message-ID: <305885.rc1587882420@nixpkgs.nixlore.dev>
+In-Reply-To: <305885.rc1587662893@nixpkgs.nixlore.dev>
+References: <305885@nixpkgs.nixlore.dev> <305885.rc1587662893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931#issuecomment-2090803942
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305885#discussion_r1587882420
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akhilmhdh Just a small reminder: the maintainer list is usually not exclusive, i.e. if someone has made meaningful contributions to a package, we cannot prevent them from adding their name to the maintainer list.
+> diff --git a/pkgs/by-name/ji/jikken/package.nix b/pkgs/by-name/ji/jikken/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.IOKit
+> +      darwin.apple_sdk.frameworks.Security
+> +    ];
+> +
+> +  meta = with lib; {
+> +    description = "A powerful, source control friendly REST API testing toolkit";
+> +    homepage = "https://github.com/jikkenio/jikken";
+
+> You may also want to add
+
+huh. TIL. I thought it was magic :laughing:

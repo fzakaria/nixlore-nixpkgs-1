@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
-Date: Thu, 02 May 2024 13:16:18 +0000
-Message-ID: <308525.c2090476770@nixpkgs.nixlore.dev>
-In-Reply-To: <308525@nixpkgs.nixlore.dev>
-References: <308525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.6.0 -> 0.7.0
+Date: Thu, 02 May 2024 13:16:47 +0000
+Message-ID: <308498.c2090477891@nixpkgs.nixlore.dev>
+In-Reply-To: <308498@nixpkgs.nixlore.dev>
+References: <308498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2090476770
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308498#issuecomment-2090477891
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to backport that PR?
+Please update hash, it propbably should have changed with the version bump

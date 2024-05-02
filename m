@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyprland: 2.2.12 -> 2.2.15
-Date: Thu, 02 May 2024 05:54:01 +0000
-Message-ID: <308345.c2089636536@nixpkgs.nixlore.dev>
-In-Reply-To: <308345@nixpkgs.nixlore.dev>
-References: <308345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.tree-sitter-langs: use stdenv.hostPlatform for sharedLibrary suffix
+Date: Thu, 02 May 2024 05:54:50 +0000
+Message-ID: <308305.merged.1714629290@nixpkgs.nixlore.dev>
+In-Reply-To: <308305@nixpkgs.nixlore.dev>
+References: <308305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308345#issuecomment-2089636536
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308305
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+Merged into master as 3ceb8981a4a395afd921ad29a8695d31450d7149.

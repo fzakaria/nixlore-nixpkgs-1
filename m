@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-04-15 -> 0-unstable-2024-04-28
-Date: Thu, 02 May 2024 09:54:02 +0000
-Message-ID: <308480.c2090061002@nixpkgs.nixlore.dev>
-In-Reply-To: <308480@nixpkgs.nixlore.dev>
-References: <308480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpupower: add meta.mainProgram
+Date: Thu, 02 May 2024 09:54:55 +0000
+Message-ID: <308476.r2035313818@nixpkgs.nixlore.dev>
+In-Reply-To: <308476@nixpkgs.nixlore.dev>
+References: <308476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308480#issuecomment-2090061002
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308476#pullrequestreview-2035313818
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308480` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- ols
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

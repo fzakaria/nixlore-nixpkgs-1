@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.ldfparser: 0.24.0 -> 0.25.0
-Date: Thu, 02 May 2024 13:27:06 +0000
-Message-ID: <308017.merged.1714656426@nixpkgs.nixlore.dev>
-In-Reply-To: <308017@nixpkgs.nixlore.dev>
-References: <308017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radiance: init at 5.4
+Date: Thu, 02 May 2024 13:27:28 +0000
+Message-ID: <307683.rc1587637035@nixpkgs.nixlore.dev>
+In-Reply-To: <307683.rc1585513133@nixpkgs.nixlore.dev>
+References: <307683@nixpkgs.nixlore.dev> <307683.rc1585513133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683#discussion_r1587637035
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55e8cd7607adc7d647995b3ed240a3e73d00085a.
+> diff --git a/pkgs/by-name/ra/radiance/package.nix b/pkgs/by-name/ra/radiance/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "radiance";
+> +  version = "5.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "LBNL-ETA";
+> +    repo = pname;
+> +    rev = "3be7601c";
+
+Thanks for the catch. Not sure where I even got that commit from 😱

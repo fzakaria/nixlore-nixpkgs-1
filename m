@@ -1,47 +1,95 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "Tochiaha" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eyewitness: init at 20230525.1
-Date: Thu, 02 May 2024 04:59:11 +0000
-Message-ID: <308431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eyewitness: init at 20230525.1
+Date: Thu, 02 May 2024 04:59:12 +0000
+Message-ID: <308431.patch.9b34b3f7379f@nixpkgs.nixlore.dev>
+In-Reply-To: <308431@nixpkgs.nixlore.dev>
+References: <308431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308431/commits/9b34b3f7379fd3fc8a7098949205f16401384c40
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ey/eyewitness/package.nix | 70 ++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/ey/eyewitness/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308431
-base-commit: 3be88f5dc7f56dcc747cce2a641ca71e3f8b6890
+diff --git a/pkgs/by-name/ey/eyewitness/package.nix b/pkgs/by-name/ey/eyewitness/package.nix
+new file mode 100644
+index 000000000000..7cda284f6be8
+--- /dev/null
++++ b/pkgs/by-name/ey/eyewitness/package.nix
+@@ -0,0 +1,70 @@
++{ lib
++, fetchFromGitHub
++, python3Packages
++, cmake
++, xvfb-run
++, firefox-esr
++, geckodriver
++, makeWrapper
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "eye-witness";
++  version = "20230525.1";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "redsiege";
++    repo = "EyeWitness";
++    rev = "v${version}";
++    hash = "sha256-nSPpPbwqagc5EadQ4AHgLhjQ0kDjmbdcwE/PL5FDL4I=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ] ++ [
++    makeWrapper
++  ];
++
++  dependencies = with python3Packages; [
++    selenium
++    fuzzywuzzy
++    pyvirtualdisplay
++    pylev
++    netaddr
++    pydevtool
++  ] ++ [
++    firefox-esr
++    xvfb-run
++    geckodriver
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/eyewitness}
++    cp -R * $out/share/eyewitness
++
++    runHook postInstall
++  '';
++
++  fixupPhase = ''
++    runHook preFixup
++
++    makeWrapper "${python3Packages.python.interpreter}" "$out/bin/eyewitness" \
++      --set PYTHONPATH "$PYTHONPATH" \
++      --add-flags "$out/share/eyewitness/Python/EyeWitness.py"
++
++    runHook postFixup
++  '';
++
++  meta = with lib; {
++    description = "Take screenshots of websites, and identify admin interfaces";
++    homepage = "https://github.com/redsiege/EyeWitness";
++    changelog = "https://github.com/redsiege/EyeWitness/blob/${src.rev}/CHANGELOG";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ tochiaha ];
++    mainProgram = "eye-witness";
++    platforms = platforms.all;
++  };
++}

@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maltego: 4.6.0 -> 4.7.0
-Date: Thu, 02 May 2024 07:28:47 +0000
-Message-ID: <308158.merged.1714634927@nixpkgs.nixlore.dev>
-In-Reply-To: <308158@nixpkgs.nixlore.dev>
-References: <308158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.elkm1-lib: 2.2.6 -> 2.2.7
+Date: Thu, 02 May 2024 07:29:26 +0000
+Message-ID: <308453.c2089796266@nixpkgs.nixlore.dev>
+In-Reply-To: <308453@nixpkgs.nixlore.dev>
+References: <308453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308158
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308453#issuecomment-2089796266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc5b2054bec55a61f7335e7542098bb91b767cda.
+Result of `nixpkgs-review pr 308453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.elkm1
+- python311Packages.elkm1-lib
+- python311Packages.elkm1-lib.dist
+- python312Packages.elkm1-lib
+- python312Packages.elkm1-lib.dist

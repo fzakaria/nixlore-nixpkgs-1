@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.95 -> 1.34.96
-Date: Thu, 02 May 2024 13:41:02 +0000
-Message-ID: <308458.merged.1714657262@nixpkgs.nixlore.dev>
-In-Reply-To: <308458@nixpkgs.nixlore.dev>
-References: <308458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.100 -> 9.2.101
+Date: Thu, 02 May 2024 13:42:37 +0000
+Message-ID: <308456.r2035785768@nixpkgs.nixlore.dev>
+In-Reply-To: <308456@nixpkgs.nixlore.dev>
+References: <308456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308456#pullrequestreview-2035785768
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b823e90023969e73d1955d4b33d076367db06b03.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,23 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.elkm1-lib: 2.2.6 -> 2.2.7
-Date: Thu, 02 May 2024 07:29:26 +0000
-Message-ID: <308453.c2089796266@nixpkgs.nixlore.dev>
-In-Reply-To: <308453@nixpkgs.nixlore.dev>
-References: <308453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiomysensors: 0.3.14 -> 0.3.15
+Date: Thu, 02 May 2024 07:29:30 +0000
+Message-ID: <308454.c2089796356@nixpkgs.nixlore.dev>
+In-Reply-To: <308454@nixpkgs.nixlore.dev>
+References: <308454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308453#issuecomment-2089796266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308454#issuecomment-2089796356
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308453` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  4 packages built:
 
-- home-assistant-component-tests.elkm1
-- python311Packages.elkm1-lib
-- python311Packages.elkm1-lib.dist
-- python312Packages.elkm1-lib
-- python312Packages.elkm1-lib.dist
+- python311Packages.aiomysensors
+- python311Packages.aiomysensors.dist
+- python312Packages.aiomysensors
+- python312Packages.aiomysensors.dist

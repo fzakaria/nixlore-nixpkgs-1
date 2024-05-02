@@ -1,48 +1,114 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "arkannon" <arkannon@arkmac.local>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud-client-bin: Add package for darwin support
-Date: Thu, 02 May 2024 04:09:41 +0000
-Message-ID: <308428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Finished syntax on netcloud-client-bin
+Date: Thu, 02 May 2024 04:09:42 +0000
+Message-ID: <308428.patch.4a79952414af@nixpkgs.nixlore.dev>
+In-Reply-To: <308428@nixpkgs.nixlore.dev>
+References: <308428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308428/commits/4a79952414af530a8826b515d8b0c3e45d0413c2
 X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added bin package to bring nextcloud-client to macOS
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nextcloud-client-bin/default.nix          |  2 +
+ .../nextcloud-client-bin/generic.nix          | 50 +++++++++++++++++++
+ .../nextcloud-client-bin-darwin.nix           |  7 +++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 61 insertions(+)
+ create mode 100644 pkgs/applications/networking/nextcloud-client-bin/default.nix
+ create mode 100644 pkgs/applications/networking/nextcloud-client-bin/generic.nix
+ create mode 100644 pkgs/applications/networking/nextcloud-client-bin/nextcloud-client-bin-darwin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308428
-base-commit: c1a16412b44d133c7f6a37ad993bfd7323bd9180
+diff --git a/pkgs/applications/networking/nextcloud-client-bin/default.nix b/pkgs/applications/networking/nextcloud-client-bin/default.nix
+new file mode 100644
+index 000000000000..62b661d12e68
+--- /dev/null
++++ b/pkgs/applications/networking/nextcloud-client-bin/default.nix
+@@ -0,0 +1,2 @@
++{ callPackage, targetPlatform }:
++callPackage ./nextcloud-client-bin-darwin.nix { }
+diff --git a/pkgs/applications/networking/nextcloud-client-bin/generic.nix b/pkgs/applications/networking/nextcloud-client-bin/generic.nix
+new file mode 100644
+index 000000000000..4d68f9427e94
+--- /dev/null
++++ b/pkgs/applications/networking/nextcloud-client-bin/generic.nix
+@@ -0,0 +1,50 @@
++{ darwin
++, p7zip
++, libarchive
++, stdenv
++, lib
++, fetchurl
++}:
++{ pname, version, url, hash }:
++
++let
++  inherit (stdenv) targetPlatform;
++  ARCH = if targetPlatform.isArch64 then "arm64" else "x64";
++in stdenv.mkDerivation rec {
++  inherit pname version;
++
++  src = fetchurl {
++    inherit url hash;
++  };
++
++  unpackPhase = lib.optionalString stdenv.isDarwin
++  ''
++    7z x $src
++    bsdtar -xf Payload~
++  '';
++
++  nativeBuildInputs = lib.optionalString stdenv.isDarwin [
++    p7zip
++    libarchive
++  ];
++
++  installPhase = lib.optionalString stdenv.isDarwin
++  ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    ls
++    cp -R Applications/Nextcloud.app $out/Applications
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://nextcloud.com";
++    license = licenses.gpl2Plus;
++    maintainers = [  ];
++    platforms = platforms.darwin;
++    mainProgrm = "nextcloud";
++  };
++}
++
+diff --git a/pkgs/applications/networking/nextcloud-client-bin/nextcloud-client-bin-darwin.nix b/pkgs/applications/networking/nextcloud-client-bin/nextcloud-client-bin-darwin.nix
+new file mode 100644
+index 000000000000..0594023f6429
+--- /dev/null
++++ b/pkgs/applications/networking/nextcloud-client-bin/nextcloud-client-bin-darwin.nix
+@@ -0,0 +1,7 @@
++{ callPackage }:
++callPackage ./generic.nix { } rec {
++  pname = "nextcloud-client-bin";
++  version = "3.13.0";
++  url = "https://github.com/nextcloud-releases/desktop/releases/latest/download/Nextcloud-3.13.0.pkg";
++  hash = "sha256-xqrOJxkFCQcTN7N0ZEjT85zn+u/o/fJUMZdaMBizls0=";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d6d04d8de07..aba0edcb6fc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11018,6 +11018,8 @@ with pkgs;
+ 
+   nextcloud-client = libsForQt5.callPackage ../applications/networking/nextcloud-client { };
+ 
++  nextcloud-client-bin = callPackage ../applications/networking/nextcloud-client-bin { };
++
+   nextcloud-news-updater = callPackage ../servers/nextcloud/news-updater.nix { };
+ 
+   nextcloud-notify_push = callPackage ../servers/nextcloud/notify_push.nix { };

@@ -1,15 +1,16 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.vue.vscode-typescript-vue-plugin
-Date: Wed, 01 May 2024 23:43:50 +0000
-Message-ID: <290469.closed.1714607030@nixpkgs.nixlore.dev>
-In-Reply-To: <290469@nixpkgs.nixlore.dev>
-References: <290469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.75 -> 0.76
+Date: Thu, 02 May 2024 17:12:28 +0000
+Message-ID: <290499.c2091094766@nixpkgs.nixlore.dev>
+In-Reply-To: <290499@nixpkgs.nixlore.dev>
+References: <290499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290469
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290499#issuecomment-2091094766
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.11`:
+- #308571

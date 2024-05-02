@@ -1,79 +1,91 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python311Packages.celery-batches: init at 0.9
-Date: Thu, 02 May 2024 23:21:47 +0000
-Message-ID: <308647.patch.d85d6e5116d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python311Packages.dj-stripe: init at 2.8.4
+Date: Thu, 02 May 2024 23:21:48 +0000
+Message-ID: <308647.patch.e9d1bb8bd8ea@nixpkgs.nixlore.dev>
 In-Reply-To: <308647@nixpkgs.nixlore.dev>
 References: <308647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/d85d6e5116d115d7b8c0ec7b3ffd4b142daa81a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/e9d1bb8bd8ea3c0d4cc191905e588c66544644be
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery-batches/default.nix | 40 +++++++++++++++++++
+ .../python-modules/dj-stripe/default.nix      | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/celery-batches/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dj-stripe/default.nix
 
-diff --git a/pkgs/development/python-modules/celery-batches/default.nix b/pkgs/development/python-modules/celery-batches/default.nix
+diff --git a/pkgs/development/python-modules/dj-stripe/default.nix b/pkgs/development/python-modules/dj-stripe/default.nix
 new file mode 100644
-index 000000000000..053bb397b325
+index 000000000000..7bef7014e08c
 --- /dev/null
-+++ b/pkgs/development/python-modules/celery-batches/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/dj-stripe/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
-+, setuptools
-+, wheel
-+, celery
++, fetchFromGitHub
++, poetry-core
++, django
++, stripe
++, mysqlclient
++, psycopg2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "celery-batches";
-+  version = "0.9";
++  pname = "dj-stripe";
++  version = "2.8.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "clokep";
-+    repo = "celery-batches";
-+    rev = "v${version}";
-+    hash = "sha256-w7k8VPtJf9VRB8lJC/ENk3kIMPITd+qRIXm1KrCktgc=";
++    owner = "dj-stripe";
++    repo = "dj-stripe";
++    rev = version;
++    hash = "sha256-uBJ1qaUADOPaZBDC+qlBLOz1qQVMT3JEN78eW4LbDbQ=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'stripe = ">=2.48.0,<5.0.0"' 'stripe = "*"'
++  '';
++
 +  build-system = [
-+    setuptools
-+    wheel
++    poetry-core
 +  ];
 +
 +  dependencies = [
-+    celery
++    django
++    stripe
 +  ];
 +
-+  pythonImportsCheck = [ "celery_batches" ];
++  passthru.optional-dependencies = {
++    mysql = [
++      mysqlclient
++    ];
++    postgres = [
++      psycopg2
++    ];
++  };
 +
 +  meta = {
-+    description = "Celery Batches allows processing of multiple Celery task requests together";
-+    homepage = "https://github.com/clokep/celery-batches";
-+    changelog = "https://github.com/clokep/celery-batches/blob/${src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
++    description = "Dj-stripe automatically syncs your Stripe Data to your local database as pre-implemented Django Models allowing you to use the Django ORM, in your code, to work with the data making it easier and faster";
++    homepage = "https://github.com/dj-stripe/dj-stripe/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ soyouzpanda ];
-+    mainProgram = "celery-batches";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 871185519964..5945c9116903 100644
+index 5945c9116903..cd68571ef4b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2003,6 +2003,8 @@ self: super: with self; {
+@@ -3471,6 +3471,8 @@ self: super: with self; {
  
-   celery = callPackage ../development/python-modules/celery { };
+   dj-static = callPackage ../development/python-modules/dj-static { };
  
-+  celery-batches = callPackage ../development/python-modules/celery-batches { };
++  dj-stripe = callPackage ../development/python-modules/dj-stripe { };
 +
-   celery-redbeat = callPackage ../development/python-modules/celery-redbeat { };
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
  
-   celery-singleton = callPackage ../development/python-modules/celery-singleton { };
+   dlib = callPackage ../development/python-modules/dlib {

@@ -1,47 +1,17 @@
-From: "toastal" <toastal@posteo.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] meli: support mirrors
-Date: Thu, 02 May 2024 18:20:31 +0000
-Message-ID: <308587.patch.b285b744ac6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meli: add mirrors fetching tarballs
+Date: Thu, 02 May 2024 18:20:52 +0000
+Message-ID: <308587.r2036555517@nixpkgs.nixlore.dev>
 In-Reply-To: <308587@nixpkgs.nixlore.dev>
 References: <308587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308587/commits/b285b744ac6edfd17a8620a707e42f1eb3a5363c
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308587#pullrequestreview-2036555517
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Servers go down. We can support mirrors for resilience.
----
- pkgs/by-name/me/meli/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
-index 3dc373a09024..a4ff654ad892 100644
---- a/pkgs/by-name/me/meli/package.nix
-+++ b/pkgs/by-name/me/meli/package.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , lib
--, fetchgit
-+, fetchzip
- , rustPlatform
- 
- # native build inputs
-@@ -24,9 +24,12 @@ rustPlatform.buildRustPackage rec {
-   pname = "meli";
-   version = "0.8.4";
- 
--  src = fetchgit {
--    url = "https://git.meli-email.org/meli/meli.git";
--    rev = "v${version}";
-+  src = fetchzip {
-+    urls = [
-+      "https://git.meli-email.org/meli/meli/archive/v${version}.tar.gz"
-+      "https://codeberg.org/meli/meli/archive/v${version}.tar.gz"
-+      "https://github.com/meli/meli/archive/refs/tags/v${version}.tar.gz"
-+    ];
-     hash = "sha256-wmIlYgXB17/i9Q+6C7pbcEjVlEuvhmqrSH+cDmaBKLs=";
-   };
- 
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

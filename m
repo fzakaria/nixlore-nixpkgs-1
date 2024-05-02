@@ -1,19 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.16.8 -> 5.0.0
-Date: Thu, 02 May 2024 20:06:49 +0000
-Message-ID: <308532.c2091464372@nixpkgs.nixlore.dev>
-In-Reply-To: <308532@nixpkgs.nixlore.dev>
-References: <308532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: build with correct passwd path
+Date: Thu, 02 May 2024 20:07:45 +0000
+Message-ID: <308325.rc1588291041@nixpkgs.nixlore.dev>
+In-Reply-To: <308325.rc1587274846@nixpkgs.nixlore.dev>
+References: <308325@nixpkgs.nixlore.dev> <308325.rc1587274846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308532#issuecomment-2091464372
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308325#discussion_r1588291041
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Telegram 5.0.0 works for me. But it outputs a ton of logs, such as:
-> 
-> > qt.svg: Error while inflating gzip file: SVG format check failed
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -96,6 +96,10 @@ stdenv.mkDerivation {
+>  
+>    ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
+>  
+> +  # openssh calls passwd to allow the user to reset an expired password, but nixos
+> +  # doesn't ship it at /usr/bin/passwd.
+> +  PATH_PASSWD_PROG = "/run/wrappers/bin/passwd";
 
-This particular log has been around for long. Anything else?
+Then it wouldn't be cached by hydra. IMO the priority should be to cache the version of openssh used by NixOS users.

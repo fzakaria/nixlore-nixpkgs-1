@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensmtpd: 7.4.0p0 -> 7.5.0p0
-Date: Thu, 02 May 2024 04:31:36 +0000
-Message-ID: <308429.patch.97057551543b@nixpkgs.nixlore.dev>
-In-Reply-To: <308429@nixpkgs.nixlore.dev>
-References: <308429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srgn: init at 0.12.0
+Date: Thu, 02 May 2024 04:33:29 +0000
+Message-ID: <308346.rc1587049430@nixpkgs.nixlore.dev>
+In-Reply-To: <308346.patch.abe7e6ea0342@nixpkgs.nixlore.dev>
+References: <308346@nixpkgs.nixlore.dev> <308346.patch.abe7e6ea0342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308429/commits/97057551543ba76f35373b9d8ba3a0074d85bdf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308346#discussion_r1587049430
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/opensmtpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +  cargoHash = "sha256-jy7KHcdkI+T8GbT6gH9ppJhQvhv/NPe+jRWKuybtQC4=";
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    for shell in bash zsh fish; do
+> +      installShellCompletion --cmd ${lib.escapeShellArg meta.mainProgram} "--$shell" <("$out/bin/${meta.mainProgram}" --completions "$shell")
+> +    done
+> +  '';
 
-diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
-index f93bc857116f..c642c62be1ce 100644
---- a/pkgs/servers/mail/opensmtpd/default.nix
-+++ b/pkgs/servers/mail/opensmtpd/default.nix
-@@ -18,14 +18,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opensmtpd";
--  version = "7.4.0p0";
-+  version = "7.5.0p0";
- 
-   nativeBuildInputs = [ autoreconfHook autoconf-archive pkgconf libtool bison ];
-   buildInputs = [ libevent zlib libressl db pam libxcrypt ];
- 
-   src = fetchurl {
-     url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
--    hash = "sha256-wYHMw0NKEeWDYZ4AAoUg1Ff+Bi403AO+6jWAeCIM43Q=";
-+    hash = "sha256-hPXBOTwMG+zHLO6pceCr1wdbLKfk4fiQm4Pt/Y3gw5w=";
-   };
- 
-   patches = [
+```suggestion
+
+  postInstall = ''
+    installShellCompletion --cmd srgn \
+      --bash <("$out"/bin/srgn  --completions bash) \
+      --fish <("$out"/bin/srgn --completions fish) \
+      --zsh <("$out"/bin/srgn --completions zsh)
+  '';
+```
+changes to `meta` should also not cause rebuilds

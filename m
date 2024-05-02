@@ -1,15 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fead: 0.1.3 -> 1.0.0
-Date: Wed, 01 May 2024 06:41:42 +0000
-Message-ID: <279959.c2088052235@nixpkgs.nixlore.dev>
-In-Reply-To: <279959@nixpkgs.nixlore.dev>
-References: <279959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Thu, 02 May 2024 16:13:25 +0000
+Message-ID: <279789.c2090934977@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279959#issuecomment-2088052235
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2090934977
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Never thought I would need this, but yes, I need this!

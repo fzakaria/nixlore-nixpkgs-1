@@ -1,17 +1,17 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] testers: add more parameters, add testVersion to my maintained packages
-Date: Thu, 02 May 2024 13:10:00 +0000
-Message-ID: <306307.rc1587610576@nixpkgs.nixlore.dev>
-In-Reply-To: <306307.rc1576539197@nixpkgs.nixlore.dev>
-References: <306307@nixpkgs.nixlore.dev> <306307.rc1576539197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: apply basic systemd hardening
+Date: Thu, 02 May 2024 13:13:23 +0000
+Message-ID: <306241.r2035711390@nixpkgs.nixlore.dev>
+In-Reply-To: <306241@nixpkgs.nixlore.dev>
+References: <306241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306307#discussion_r1587610576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306241#pullrequestreview-2035711390
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+Approved.
 
-@Atemu I would happily help write tests if you need or want
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

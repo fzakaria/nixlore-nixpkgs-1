@@ -1,19 +1,15 @@
-From: "JakeStanger" <JakeStanger@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironbar: 0.14.1 -> 0.15.0; added feature checks
-Date: Thu, 02 May 2024 20:50:55 +0000
-Message-ID: <307726.r2036864502@nixpkgs.nixlore.dev>
-In-Reply-To: <307726@nixpkgs.nixlore.dev>
-References: <307726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gnome: Remove deprecated options & global with expressions
+Date: Thu, 02 May 2024 21:17:40 +0000
+Message-ID: <308052.merged.1714684660@nixpkgs.nixlore.dev>
+In-Reply-To: <308052@nixpkgs.nixlore.dev>
+References: <308052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307726#pullrequestreview-2036864502
-X-GitHub-Login: JakeStanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308052
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and working, code LGTM now, cheers. Appreciate the effort in keeping this up to date :)
-
-Reviewed-by: JakeStanger <JakeStanger@users.noreply.github.com>
+Merged into master as 5b2b3b8558e55d618a80526fdfe9af1952321cf1.

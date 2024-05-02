@@ -1,173 +1,49 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "sanxus" <sanxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vis: migrate to by-name
-Date: Thu, 02 May 2024 03:01:59 +0000
-Message-ID: <308421.patch.e5de825be6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <308421@nixpkgs.nixlore.dev>
-References: <308421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix incorrect documention about `networking.networkmanager.extraConfig`
+Date: Thu, 02 May 2024 03:06:58 +0000
+Message-ID: <308422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308421/commits/e5de825be6e7d07384fcf7784d82f4d4179e1bd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308422
+X-GitHub-Login: sanxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vis/default.nix | 63 -----------------------
- pkgs/by-name/vi/vis/package.nix           | 63 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 63 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/applications/editors/vis/default.nix
- create mode 100644 pkgs/by-name/vi/vis/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vis/default.nix b/pkgs/applications/editors/vis/default.nix
-deleted file mode 100644
-index 0ef1efaf7577..000000000000
---- a/pkgs/applications/editors/vis/default.nix
-+++ /dev/null
-@@ -1,63 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, makeWrapper
--, copyDesktopItems, makeDesktopItem
--, ncurses, libtermkey, lua, tre
--, acl, libselinux
--}:
--
--let
--  luaEnv = lua.withPackages(ps: [ ps.lpeg ]);
--in
--stdenv.mkDerivation rec {
--  pname = "vis";
--  version  = "0.9";
--
--  src = fetchFromGitHub {
--    rev = "v${version}";
--    sha256 = "sha256-SYM3zlzhp3NdyOjtXc+pOiWY4/WA/Ax+qAWe18ggq3g=";
--    repo = "vis";
--    owner = "martanne";
--  };
--
--  nativeBuildInputs = [ pkg-config makeWrapper copyDesktopItems ];
--
--  buildInputs = [
--    ncurses
--    libtermkey
--    luaEnv
--    tre
--  ] ++ lib.optionals stdenv.isLinux [
--    acl
--    libselinux
--  ];
--
--  postInstall = ''
--    wrapProgram $out/bin/vis \
--      --prefix LUA_CPATH ';' "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
--      --prefix LUA_PATH ';' "${luaEnv}/share/lua/${lua.luaversion}/?.lua" \
--      --prefix VIS_PATH : "\$HOME/.config:$out/share/vis"
--  '';
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = "vis";
--      exec = "vis %U";
--      type = "Application";
--      icon = "accessories-text-editor";
--      comment = meta.description;
--      desktopName = "vis";
--      genericName = "Text editor";
--      categories = [ "Application" "Development" "IDE" ];
--      mimeTypes = [ "text/plain" "application/octet-stream" ];
--      startupNotify = false;
--      terminal = true;
--    })
--  ];
--
--  meta = with lib; {
--    description = "A vim like editor";
--    homepage = "https://github.com/martanne/vis";
--    license = licenses.isc;
--    maintainers = with maintainers; [ vrthra ramkromberg ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/by-name/vi/vis/package.nix b/pkgs/by-name/vi/vis/package.nix
-new file mode 100644
-index 000000000000..0ef1efaf7577
---- /dev/null
-+++ b/pkgs/by-name/vi/vis/package.nix
-@@ -0,0 +1,63 @@
-+{ lib, stdenv, fetchFromGitHub, pkg-config, makeWrapper
-+, copyDesktopItems, makeDesktopItem
-+, ncurses, libtermkey, lua, tre
-+, acl, libselinux
-+}:
-+
-+let
-+  luaEnv = lua.withPackages(ps: [ ps.lpeg ]);
-+in
-+stdenv.mkDerivation rec {
-+  pname = "vis";
-+  version  = "0.9";
-+
-+  src = fetchFromGitHub {
-+    rev = "v${version}";
-+    sha256 = "sha256-SYM3zlzhp3NdyOjtXc+pOiWY4/WA/Ax+qAWe18ggq3g=";
-+    repo = "vis";
-+    owner = "martanne";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config makeWrapper copyDesktopItems ];
-+
-+  buildInputs = [
-+    ncurses
-+    libtermkey
-+    luaEnv
-+    tre
-+  ] ++ lib.optionals stdenv.isLinux [
-+    acl
-+    libselinux
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/vis \
-+      --prefix LUA_CPATH ';' "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
-+      --prefix LUA_PATH ';' "${luaEnv}/share/lua/${lua.luaversion}/?.lua" \
-+      --prefix VIS_PATH : "\$HOME/.config:$out/share/vis"
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "vis";
-+      exec = "vis %U";
-+      type = "Application";
-+      icon = "accessories-text-editor";
-+      comment = meta.description;
-+      desktopName = "vis";
-+      genericName = "Text editor";
-+      categories = [ "Application" "Development" "IDE" ];
-+      mimeTypes = [ "text/plain" "application/octet-stream" ];
-+      startupNotify = false;
-+      terminal = true;
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "A vim like editor";
-+    homepage = "https://github.com/martanne/vis";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ vrthra ramkromberg ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0054b6f0a94..add3138d86ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35350,8 +35350,6 @@ with pkgs;
- 
-   neovim-remote = callPackage ../applications/editors/neovim/neovim-remote.nix { };
- 
--  vis = callPackage ../applications/editors/vis { };
--
-   viw = callPackage ../applications/editors/viw { };
- 
-   virter = callPackage ../applications/virtualization/virter { };
+Fixes #308419.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308422
+base-commit: c1a16412b44d133c7f6a37ad993bfd7323bd9180

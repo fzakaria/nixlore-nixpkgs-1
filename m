@@ -1,16 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.76 -> 0.77
-Date: Thu, 02 May 2024 17:13:42 +0000
-Message-ID: <308550.c2091096927@nixpkgs.nixlore.dev>
-In-Reply-To: <308550@nixpkgs.nixlore.dev>
-References: <308550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
+Date: Thu, 02 May 2024 17:26:46 +0000
+Message-ID: <308525.c2091120881@nixpkgs.nixlore.dev>
+In-Reply-To: <308525@nixpkgs.nixlore.dev>
+References: <308525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308550#issuecomment-2091096927
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2091120881
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #308572
+Result of `nixpkgs-review pr 308525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- tts
+- tts.dist
+
+  17 packages built:
+
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.librosa
+- python311Packages.librosa.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist

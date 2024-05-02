@@ -1,192 +1,260 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] glitchtip-backend: init at 4.0.9
-Date: Thu, 02 May 2024 23:21:54 +0000
-Message-ID: <308647.patch.4d43ba18980c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/glitchtip-backend: init module
+Date: Thu, 02 May 2024 23:21:55 +0000
+Message-ID: <308647.patch.f89ef1d668f7@nixpkgs.nixlore.dev>
 In-Reply-To: <308647@nixpkgs.nixlore.dev>
 References: <308647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/4d43ba18980cb78b14d88acab757d7c10a6308ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647/commits/f89ef1d668f7d33dc8c760f13183a1ef0d9e4cfe
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glitchtip/frontend.nix |  57 ++++++++++++++
- pkgs/by-name/gl/glitchtip/package.nix  | 102 +++++++++++++++++++++++++
- 2 files changed, 159 insertions(+)
- create mode 100644 pkgs/by-name/gl/glitchtip/frontend.nix
- create mode 100644 pkgs/by-name/gl/glitchtip/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/glitchtip.nix | 222 ++++++++++++++++++
+ 2 files changed, 223 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/glitchtip.nix
 
-diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 25c48fa93a01..0f2c71ed73e8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1384,6 +1384,7 @@
+   ./services/web-apps/galene.nix
+   ./services/web-apps/gerrit.nix
+   ./services/web-apps/glance.nix
++  ./services/web-apps/glitchtip.nix
+   ./services/web-apps/gotify-server.nix
+   ./services/web-apps/gotosocial.nix
+   ./services/web-apps/grocy.nix
+diff --git a/nixos/modules/services/web-apps/glitchtip.nix b/nixos/modules/services/web-apps/glitchtip.nix
 new file mode 100644
-index 000000000000..fb3554faa9c6
+index 000000000000..a7a6793adee6
 --- /dev/null
-+++ b/pkgs/by-name/gl/glitchtip/frontend.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, fetchFromGitLab
-+, buildNpmPackage
-+, jq
-+, moreutils
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "glitchtip-frontend";
-+  version = "4.0.9";
-+
-+  npmDepsHash = "sha256-mQAjvOmoDfvJiBCkiioWUhWqQE+SONUCm0wbxYyCCdo=";
-+
-+  src = fetchFromGitLab {
-+    owner = "glitchtip";
-+    repo = "glitchtip-frontend";
-+    rev = "v${version}";
-+    hash = "sha256-91ePKzaDM+YAGxCxT0XdIf3NJ9vFbLe9SYWdoMX+5Cg=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    jq
-+    moreutils
-+  ];
-+
-+  postPatch = ''
-+    find . -name package.json | while IFS=$'\n' read -r pkg_json; do
-+      <"$pkg_json" ${lib.getExe jq} '. + {
-+        "devDependencies": .devDependencies | del(.cypress) | del(."cypress-localstorage-commands")
-+      }' | ${moreutils}/bin/sponge "$pkg_json"
-+    done
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    npm run build-prod
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r dist/glitchtip-frontend $out/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Frontend for GlitchTip";
-+    homepage = "https://glitchtip.com";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+  };
-+}
-diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-new file mode 100644
-index 000000000000..e05f88fe15de
---- /dev/null
-+++ b/pkgs/by-name/gl/glitchtip/package.nix
-@@ -0,0 +1,102 @@
-+{ lib
-+, python311
-+, fetchFromGitLab
-+, callPackage
-+, stdenv
-+, makeWrapper
-+}:
++++ b/nixos/modules/services/web-apps/glitchtip.nix
+@@ -0,0 +1,222 @@
++{ config, pkgs, lib, ... }:
 +let
-+  pythonPackages = with python311.pkgs; [
-+    aiohttp
-+    anonymizeip
-+    boto3
-+    celery
-+    celery-batches
-+    dj-rest-auth
-+    dj-stripe
-+    django
-+    django-allauth
-+    django-anymail
-+    django-cors-headers
-+    django-csp
-+    django-environ
-+    django-extensions
-+    django-filter
-+    django-import-export
-+    django-ipware
-+    django-ninja
-+    django-organizations
-+    django-prometheus
-+    django-redis
-+    django-rest-mfa
-+    django-sql-utils
-+    django-storages
-+    djangorestframework
-+    drf-nested-routers
-+    google-cloud-logging
-+    gunicorn
-+    orjson
-+    psycopg
-+    sentry-sdk
-+    symbolic
-+    user-agents
-+    uvicorn
-+    uwsgi-chunked
-+    whitenoise
-+  ];
++  inherit (lib)
++    types
++    mkOption
++    mkEnableOption
++    mkPackageOption
++    mkIf
++    ;
 +
-+  frontend = callPackage ./frontend.nix { };
++  cfg = config.services.glitchtip;
++  pkg = cfg.package;
 +
++  env = {
++    DEBUG = "0";
++    DEBUG_TOOLBAR = "0";
++  } // lib.optionalAttrs cfg.redis.createLocally {
++    REDIS_URL = "redis+socket://${config.services.redis.servers.glitchtip.unixSocket}";
++  } // {
++    DATABASE_URL = "postgresql://@/glitchtip";
++  } // cfg.extraConfig // {
++    PYTHONPATH = "${pkgs.python311.pkgs.makePythonPath pkg.propagatedBuildInputs}:${pkg}/lib/glitchtip";
++  };
++
++  manage = pkgs.writeShellScript "manage" ''
++    set -o allexport
++    ${lib.toShellVars env}
++    eval "$(${config.systemd.package}/bin/systemctl show -pUID,GID,MainPID tandoor-recipes.service)"
++    exec ${pkgs.util-linux}/bin/nsenter \
++      -t $MainPID -m -S $UID -G $GID \
++      ${pkg}/bin/glitchtip "$@"
++  '';
++
++  gunicornArgs = builtins.concatStringsSep " " ([ "--bind=${cfg.address}:${toString cfg.port}" ] ++ cfg.gunicorn.extraArgs);
++
++  celeryArgs = builtins.concatStringsSep " " cfg.celery.extraArgs;
 +in
-+stdenv.mkDerivation rec {
-+  pname = "glitchtip";
-+  version = "4.0.9";
-+  pyproject = true;
++{
++  meta.maintainers = [ lib.maintainers.soyouzpanda ];
 +
-+  src = fetchFromGitLab {
-+    owner = "glitchtip";
-+    repo = "glitchtip-backend";
-+    rev = "v${version}";
-+    hash = "sha256-6WRJgRKU3cI1wPC5bPN+Vn8TtaNAcr1LlKweWH1aOmM=";
++  options = {
++    services.glitchtip = {
++      enable = mkEnableOption "Glitchtip";
++      package = mkPackageOption pkgs "glitchtip" { };
++
++      user = mkOption {
++        type = types.str;
++        default = "glitchtip";
++        description = "User account under which glitchtip runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "glitchtip";
++        description = "Group under which glitchtip runs.";
++      };
++
++      address = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "Web interface address.";
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 8080;
++        description = "Web interface port.";
++      };
++
++      extraPythonPackages = mkOption {
++        type = types.listOf types.package;
++        default = [ ];
++        description = "Extra python packages.";
++      };
++
++      gunicorn.extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = "Extra arguments for gunicorn";
++      };
++
++      celery.extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = "Extra arguments for celery";
++      };
++
++      database.createLocally = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to automatically set up the Postgresql instance.
++        '';
++      };
++
++      redis.createLocally = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to automatically set up the Redis instance.
++        '';
++      };
++
++      extraConfig = mkOption {
++        type = types.attrsOf types.str;
++        default = { };
++        description = ''
++          Environment variables used for Glitchtip.
++        '';
++      };
++
++      extraConfigFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Path to file containing environment variables used for Glitchtip.
++        '';
++      };
++    };
 +  };
 +
-+  propagatedBuildInputs = pythonPackages;
++  config = mkIf cfg.enable {
++    users.users = mkIf (cfg.user == "glitchtip") {
++      glitchtip = {
++        description = "Glithctip service";
++        home = "/var/lib/glitchtip";
++        group = cfg.group;
++        extraGroups = lib.optionals cfg.redis.createLocally [ "redis-glitchtip" ];
++        isSystemUser = true;
++      };
++    };
 +
-+  nativeBuildInputs = [ makeWrapper python311 ];
++    users.groups = mkIf (cfg.group == "glitchtip") {
++      glitchtip = { };
++    };
 +
-+  passthru = {
-+    inherit frontend;
-+  };
++    services.redis.servers.glitchtip.enable = cfg.redis.createLocally;
 +
-+  buildPhase = ''
-+    runHook preBuild
++    services.postgresql = mkIf cfg.database.createLocally {
++      enable = true;
++      ensureDatabases = [ "glitchtip" ];
++      ensureUsers = [{
++        name = "glitchtip";
++        ensureDBOwnership = true;
++      }];
++    };
 +
-+    export DEBUG=0
-+    export DEBUG_TOOLBAR=0
++    systemd.services =
++      let
++        commonConfig = {
++          User = cfg.user;
++          Group = cfg.group;
++          RuntimeDirectory = "glitchtip";
++          StateDirectory = "glitchtip";
++          EnvironmentFile = cfg.extraConfigFile;
++          AmbientCapabilities = "";
++          CapabilityBoundingSet = [ "" ];
++          DevicePolicy = "closed";
++          LockPersonality = true;
++          NoNewPrivileges = true;
++          ProtectKernelTunables = true;
++          ProtectProc = "invisible";
++          ProtectSystem = "strict";
++          RemoveIPC = true;
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          PrivateDevices = true;
++          PrivateTmp = true;
++          ProcSubset = "pid";
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++        };
++      in
++      {
++        glitchtip = {
++          description = "Glitchtip";
 +
-+    ln -s ${passthru.frontend} dist
-+    python3 manage.py collectstatic
++          after = [ "network.target" "redis-glitchtip.service" "postgresql.service" ];
++          wantedBy = [ "multi-user.target" ];
 +
-+    runHook postBuild
-+  '';
++          preStart = ''
++            ln -sf ${manage} /var/lib/glitchtip/glitchtip-manage
++            ${pkg}/bin/glitchtip migrate
++          '';
 +
-+  installPhase = ''
-+    runHook preInstall
++          serviceConfig = {
++            ExecStart = ''
++              ${pkgs.python311.pkgs.gunicorn}/bin/gunicorn ${gunicornArgs} glitchtip.wsgi
++            '';
 +
-+    mkdir -p $out/lib
-+    cp -r . $out/lib/glitchtip
-+    chmod +x $out/lib/glitchtip/manage.py
-+    makeWrapper $out/lib/glitchtip/manage.py $out/bin/glitchtip \
-+      --prefix PYTHONPATH : "$PYTHONPATH"
++            WorkingDirectory = "${pkg}/lib/glitchtip";
++          } // commonConfig;
 +
-+    runHook postInstall
-+  '';
++          environment = env;
++        };
 +
-+  meta = {
-+    description = "Django backend for GlitchTip";
-+    homepage = "https://glitchtip.com";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+    mainProgram = "glitchtip";
++        glitchtip-worker = {
++          description = "gltichtip job runnner";
++
++          after = [ "network.target" "redis-glitchtip.service" "postgresql.service" ];
++          wantedBy = [ "multi-user.target" ];
++
++          serviceConfig = {
++            ExecStart = "${pkgs.python311.pkgs.celery}/bin/celery -A glitchtip worker ${celeryArgs}";
++
++            WorkingDirectory = "${pkg}/lib/glitchtip";
++          } // commonConfig;
++
++          environment = env;
++        };
++      };
 +  };
 +}

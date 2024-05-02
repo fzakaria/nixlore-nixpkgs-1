@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added aarch64-darwin version of lmstudio + updated lmstudio to 0.2.22
-Date: Thu, 02 May 2024 21:53:48 +0000
-Message-ID: <308621.rc1588462351@nixpkgs.nixlore.dev>
-In-Reply-To: <308621.rc1588414817@nixpkgs.nixlore.dev>
-References: <308621@nixpkgs.nixlore.dev> <308621.rc1588414817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.logilab-common: fix test failure on Python 3.12
+Date: Thu, 02 May 2024 21:55:51 +0000
+Message-ID: <308627.c2091811350@nixpkgs.nixlore.dev>
+In-Reply-To: <308627@nixpkgs.nixlore.dev>
+References: <308627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308621#discussion_r1588462351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308627#issuecomment-2091811350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  sourceRoot = ".";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/Applications
-> +    cp -r *.app $out/Applications
+Result of `nixpkgs-review pr 308627` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fair enough!
+  8 packages built:
+
+- python311Packages.logilab-common
+- python311Packages.logilab-common.dist
+- python311Packages.logilab-constraint
+- python311Packages.logilab-constraint.dist
+- python312Packages.logilab-common
+- python312Packages.logilab-common.dist
+- python312Packages.logilab-constraint
+- python312Packages.logilab-constraint.dist

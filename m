@@ -1,27 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docker example instructions only work for some images
-Date: Thu, 02 May 2024 05:38:56 +0000
-Message-ID: <308436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] simutrans: 121.0 -> 124.3.1; adopt, refactor
+Date: Thu, 02 May 2024 05:40:03 +0000
+Message-ID: <308395.c2089622178@nixpkgs.nixlore.dev>
+In-Reply-To: <308395@nixpkgs.nixlore.dev>
+References: <308395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308436
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308395#issuecomment-2089622178
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Instructions](https://github.com/NixOS/nixpkgs/blob/0024829c285c89ff24b064c1920e3ca86ea04e86/pkgs/build-support/docker/examples.nix#L1-L8):
-```
-# Examples of using the docker tools to build packages.
-#
-# This file defines several docker images. In order to use an image,
-# build its derivation with `nix-build`, and then load the result with
-# `docker load`. For example:
-#
-#  $ nix-build '<nixpkgs>' -A dockerTools.examples.redis
-#  $ docker load < result
-```
-However, these instructions don't apply to some of the images. It looks like `"$(nix-build '<nixpkgs>' -A dockerTools.examples.bashNoTagStreamLayered)" | docker load` is the pattern for `streamLayeredImage`s.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308436
+I've converted this to a draft to prevent it merging immediately because i noticed something peculiar: When i tried actually playing the game just now, the tutorial doesn't work. It throws an error. I've asked in the Simutrans Discord and will resolve this issue before marking it as ready again. What i had tested previously is just getting to the splash screen, making sure everything looks right, ensuring the revision is properly set, and disabling the broken Install button.

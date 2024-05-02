@@ -1,61 +1,37 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "Jonas Rembser" <jonas.rembser@cern.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] root: enable `clad` for automatic differentiation and clean CMake flags
-Date: Thu, 02 May 2024 10:52:29 +0000
-Message-ID: <308497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] root: add back explicit disabling of compiler warnings for clang
+Date: Thu, 02 May 2024 10:52:30 +0000
+Message-ID: <308497.patch.50a020aa5637@nixpkgs.nixlore.dev>
+In-Reply-To: <308497@nixpkgs.nixlore.dev>
+References: <308497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497/commits/50a020aa5637929897d12409b284e30d3e1f2244
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This reverts commit 6665f67b4eef1f0e6ed467c80e86ed10c3553594.
 
-Clad is a clang plugin that can be used in Cling to create gradients of
-C++ functions.
-
-It is included in ROOT via `ExternalProject_Add`:
-
-https://github.com/root-project/root/blob/master/interpreter/cling/tools/plugins/clad/CMakeLists.txt
-
-Clad is used for example in RooFit to create analytical gradients of
-likelihoods.
-
-Two other changes in separate commits:
-  * revert one commit from #308122 about disabling warnings that was actually wrong
-  * to make the configuration clearer and more future-proof, avoid cmake flags that are identical to the default
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I misunderstood something when preparing that commit: I thought it was
+about compailer warnings when compiling ROOT with clang, but actually it
+was to avoid warning *when compiling clang*. This is still necessary.
 ---
+ pkgs/applications/science/misc/root/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308497
-base-commit: 614d4b0abbcc78acc950fa8fbca375cb341834e4
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 59bb9415b37d..6d6108a4360b 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -195,6 +195,9 @@ stdenv.mkDerivation rec {
+     "-Druntime_cxxmodules=OFF"
+   ];
+ 
++  # suppress warnings from compilation of the vendored clang to avoid running into log limits on the Hydra
++  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [ "-Wno-shadow" "-Wno-maybe-uninitialized" ];
++
+   postInstall = ''
+     for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
+       wrapProgram "$out/bin/$prog" \

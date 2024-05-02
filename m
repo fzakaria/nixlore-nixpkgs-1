@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marimo: 0.4.7 -> 0.4.10
-Date: Thu, 02 May 2024 16:38:41 +0000
-Message-ID: <308563.patch.609df6f218a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marimo: 0.4.7 -> 0.4.10
+Date: Thu, 02 May 2024 16:42:27 +0000
+Message-ID: <308563.r2036288593@nixpkgs.nixlore.dev>
 In-Reply-To: <308563@nixpkgs.nixlore.dev>
 References: <308563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308563/commits/609df6f218a34e448393ec16c08e269a77f8eece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308563#pullrequestreview-2036288593
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 47ee0ed04f8c..54f6fd858e35 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.4.7";
-+  version = "0.4.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-shB7TIllXRja0RNLu+IyvFBQViee4Ypj5KGWh3AlMB4=";
-+    hash = "sha256-F6Hf8KPIkXuRhO/1mVHE1wfU6//vbUK1ghoqANmZjag=";
-   };
- 
-   build-system = [
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>

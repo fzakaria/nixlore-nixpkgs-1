@@ -1,29 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
-Date: Thu, 02 May 2024 21:24:36 +0000
-Message-ID: <308481.rc1588420356@nixpkgs.nixlore.dev>
-In-Reply-To: <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
-References: <308481@nixpkgs.nixlore.dev> <308481.patch.7147b6bc2744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Thu, 02 May 2024 21:27:19 +0000
+Message-ID: <308426.c2091712785@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#discussion_r1588420356
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#issuecomment-2091712785
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "yofi";
-> +  version = "0.2.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "l4l";
-> +    repo = "yofi";
-> +    rev = version;
-
-```suggestion
-    rev = "refs/tags/${version}";
-```
+I would recommend you to do a "soft reset" by using `git reset --soft HEAD~1` to remove your old name and email from the commit. It will delete the commit from the history and move it's changes back into the staging area. However, make sure to commit your changes first before doing this.

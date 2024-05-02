@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanidm: 1.1.0-rc.16 -> 1.2.0
-Date: Thu, 02 May 2024 08:16:38 +0000
-Message-ID: <308286.r2035110107@nixpkgs.nixlore.dev>
-In-Reply-To: <308286@nixpkgs.nixlore.dev>
-References: <308286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 9.35 -> 9.36
+Date: Thu, 02 May 2024 08:17:04 +0000
+Message-ID: <308289.c2089872795@nixpkgs.nixlore.dev>
+In-Reply-To: <308289@nixpkgs.nixlore.dev>
+References: <308289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308286#pullrequestreview-2035110107
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308289#issuecomment-2089872795
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Nitpick: Please use `perlPackages` as a prefix in the commit message instead of `perl538Packages`, otherwise LGTM
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+No problem. I just blindly copied the format of the last changes to `perl-packages.nix` but I agree without version makes more sense. updated the commit now.

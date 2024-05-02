@@ -1,51 +1,74 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "Alexander Foremny" <aforemny@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plowshare: remove
-Date: Thu, 02 May 2024 14:27:15 +0000
-Message-ID: <308538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plowshare: remove
+Date: Thu, 02 May 2024 14:27:16 +0000
+Message-ID: <308538.patch.ce4cf7f5d0a9@nixpkgs.nixlore.dev>
+In-Reply-To: <308538@nixpkgs.nixlore.dev>
+References: <308538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308538/commits/ce4cf7f5d0a963aa1f087210ee4efe0226d6200e
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The plowshare project [seems abandoned](https://github.com/mcrapet/plowshare/graphs/contributors).
-
-Related #157874
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/plowshare/default.nix | 35 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 2 files changed, 37 deletions(-)
+ delete mode 100644 pkgs/tools/misc/plowshare/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308538
-base-commit: 329fe3a6811f1f887f157d14cdd7ba4c04b6acfa
+diff --git a/pkgs/tools/misc/plowshare/default.nix b/pkgs/tools/misc/plowshare/default.nix
+deleted file mode 100644
+index 4a87e5787bd2..000000000000
+--- a/pkgs/tools/misc/plowshare/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, curl, recode, spidermonkey_102 }:
+-
+-stdenv.mkDerivation rec {
+-
+-  pname = "plowshare";
+-  version = "2.1.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "mcrapet";
+-    repo = "plowshare";
+-    rev = "v${version}";
+-    sha256 = "1p8s60dlzaldp006yj710s371aan915asyjhd99188vrj4jj1x79";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    make PREFIX="$out" install
+-
+-    for fn in plow{del,down,list,mod,probe,up}; do
+-      wrapProgram "$out/bin/$fn" --prefix PATH : "${lib.makeBinPath [ curl recode spidermonkey_102 ]}"
+-    done
+-  '';
+-
+-  meta = {
+-    description = ''
+-      A command-line download/upload tool for popular file sharing websites
+-    '';
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ aforemny ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e06b90d40bf..485dea868d4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11981,8 +11981,6 @@ with pkgs;
+ 
+   plotutils = callPackage ../tools/graphics/plotutils { };
+ 
+-  plowshare = callPackage ../tools/misc/plowshare { };
+-
+   pmenu = callPackage ../tools/X11/pmenu { };
+ 
+   pngcheck = callPackage ../tools/graphics/pngcheck { };

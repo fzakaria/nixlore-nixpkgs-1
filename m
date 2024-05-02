@@ -1,24 +1,25 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Blender darwin
-Date: Thu, 02 May 2024 06:59:03 +0000
-Message-ID: <307833.rc1587155699@nixpkgs.nixlore.dev>
-In-Reply-To: <307833.rc1585943147@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev> <307833.rc1585943147@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 07:02:44 +0000
+Message-ID: <307833.rc1587159401@nixpkgs.nixlore.dev>
+In-Reply-To: <307833.rc1585941535@nixpkgs.nixlore.dev>
+References: <307833@nixpkgs.nixlore.dev> <307833.rc1585941535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1587155699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#discussion_r1587159401
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -385,7 +385,8 @@ stdenv.mkDerivation (finalAttrs: {
->      license = with lib.licenses; [ gpl2Plus ] ++ lib.optional cudaSupport unfree;
->      platforms = [
->        "aarch64-linux"
-> -      "x86_64-darwin"
-> +      # the current apple sdk is too old (currently 11_0) and fails to build "metal" on x86_64-darwin
-> +      # "x86_64-darwin"
+> @@ -362,7 +363,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          for engine in BLENDER_EEVEE CYCLES; do
+>            echo "Rendering with $engine..."
+>            # Beware that argument order matters
+> -          ${finalAttrs.finalPackage}/${BLENDER_EXE} \
+> +          ${finalAttrs.finalPackage}/bin/blender \
 
-Apologies if my wording was ambiguous. I meant what @veprbl phrased more precisely.
+If the package's `mainProgram` would change, then `${lib.getExe finalAttrs.finalPackage}` would be more "future-proof", but I can see that `mainProgram` will hardly change, if ever, especially for `blender`.
+
+Using `${lib.getExe finalAttrs.finalPackage}` might have a slight added benefit for other (new) packages if future contributors look at the blender nix package for inspiration / "best practices". 🙂

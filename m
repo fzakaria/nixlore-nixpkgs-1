@@ -1,12 +1,12 @@
 From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 9.35 -> 9.36
-Date: Thu, 02 May 2024 04:21:20 +0000
-Message-ID: <308289.r2034784489@nixpkgs.nixlore.dev>
-In-Reply-To: <308289@nixpkgs.nixlore.dev>
-References: <308289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages: clean up unnecessary use of rec
+Date: Thu, 02 May 2024 04:24:01 +0000
+Message-ID: <308350.r2034786223@nixpkgs.nixlore.dev>
+In-Reply-To: <308350@nixpkgs.nixlore.dev>
+References: <308350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308289#pullrequestreview-2034784489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308350#pullrequestreview-2034786223
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-As @stigtsp said, need to rewrite the commit message for consistency.
+Please retitle commit message to `perlPackages: ...`

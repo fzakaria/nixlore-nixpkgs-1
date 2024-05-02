@@ -1,47 +1,76 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4
-Date: Thu, 02 May 2024 23:09:33 +0000
-Message-ID: <308642.patch.2cbe0633194e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zfs_2_2: 2.2.3 -> 2.2.4
+Date: Thu, 02 May 2024 23:09:34 +0000
+Message-ID: <308642.patch.a1dcb54257af@nixpkgs.nixlore.dev>
 In-Reply-To: <308642@nixpkgs.nixlore.dev>
 References: <308642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642/commits/2cbe0633194e987048207cd79a662ce761f56457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642/commits/a1dcb54257af49396329dc8467a465b21d7746b9
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No pre-release version at this moment, so use now-released 2.2.4.
----
- pkgs/os-specific/linux/zfs/unstable.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Now compatible with Linux 6.8.
 
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index c8db9c5c5df9..1d8ced4dd5d7 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -16,19 +16,19 @@ callPackage ./generic.nix args {
+https://github.com/openzfs/zfs/releases/tag/zfs-2.2.4
+
+Need to patch py-libzfs to support incompatible API change.
+---
+ pkgs/development/python-modules/py-libzfs/default.nix | 8 ++++++++
+ pkgs/os-specific/linux/zfs/2_2.nix                    | 8 ++++----
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-libzfs/default.nix b/pkgs/development/python-modules/py-libzfs/default.nix
+index 870328963caf..c65f50b4e5ff 100644
+--- a/pkgs/development/python-modules/py-libzfs/default.nix
++++ b/pkgs/development/python-modules/py-libzfs/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch2
+ , cython_0
+ , zfs
+ }:
+@@ -18,6 +19,13 @@ buildPythonPackage rec {
+     hash = "sha256-Uiu0RNE06++iNWUNcKpbZvreT2D7/EqHlFZJXKe3F4A=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/truenas/py-libzfs/commit/b5ffe1f1d6097df6e2f5cc6dd3c968872ec60804.patch";
++      hash = "sha256-6r5hQ/o7c4vq4Tfh0l1WbeK3AuPvi+1wzkwkIn1qEes=";
++    })
++  ];
++
+   nativeBuildInputs = [ cython_0 ];
+   buildInputs = [ zfs ];
+ 
+diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
+index 455c17383604..14c88f195dbf 100644
+--- a/pkgs/os-specific/linux/zfs/2_2.nix
++++ b/pkgs/os-specific/linux/zfs/2_2.nix
+@@ -14,17 +14,17 @@ callPackage ./generic.nix args {
+   # this attribute is the correct one for this package.
+   kernelModuleAttribute = "zfs_2_2";
    # check the release notes for compatible kernels
-   kernelCompatible = kernel.kernelOlder "6.9";
+-  kernelCompatible = kernel.kernelOlder "6.8";
++  kernelCompatible = kernel.kernelOlder "6.9";
  
 -  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
 +  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_8;
  
-   # this package should point to a version / git revision compatible with the latest kernel release
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.2.3-unstable-2024-04-09";
--  rev = "28520cad2500b60ce8653e431990e33f77ff08f7";
+   # this package should point to the latest release.
+-  version = "2.2.3";
 +  version = "2.2.4";
-+  # rev = "";
  
-   isUnstable = true;
    tests = [
-     nixosTests.zfs.unstable
+     nixosTests.zfs.installer
+     nixosTests.zfs.series_2_2
    ];
  
--  hash = "sha256-lGoiTmCWOxqACSYY0WA0gN6CN/1FyYhSVHmtYC1Izhg=";
+-  hash = "sha256-Bzkow15OitUUQ+mTYhCXgTrQl+ao/B4feleHY/rSSjg=";
 +  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
  }

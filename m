@@ -1,50 +1,41 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php.packages.psysh: 0.11.21 -> 0.12.3
-Date: Thu, 02 May 2024 20:18:47 +0000
-Message-ID: <308608.patch.7f75d072064a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] build-support/php: let the `mkComposerRepository` be overridable
+Date: Thu, 02 May 2024 20:18:48 +0000
+Message-ID: <308608.patch.880bbde30785@nixpkgs.nixlore.dev>
 In-Reply-To: <308608@nixpkgs.nixlore.dev>
 References: <308608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608/commits/7f75d072064a939099c6576e259afba1e343c951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608/commits/880bbde3078513674f5635139f34b779b9d711a3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TODO: Is it the best way to do that?
 ---
- pkgs/development/php-packages/psysh/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/build-support/php/build-composer-project.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-index 1f443f136578..63618d5c2574 100644
---- a/pkgs/development/php-packages/psysh/default.nix
-+++ b/pkgs/development/php-packages/psysh/default.nix
-@@ -1,18 +1,22 @@
--{ fetchFromGitHub, lib, php }:
-+{ fetchFromGitHub, fetchurl, lib, php }:
+diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+index 80c63bcde71b..671c059dcf39 100644
+--- a/pkgs/build-support/php/build-composer-project.nix
++++ b/pkgs/build-support/php/build-composer-project.nix
+@@ -62,7 +62,7 @@ let
+         runHook postInstallCheck
+       '';
  
- php.buildComposerProject (finalAttrs: {
-   pname = "psysh";
--  version = "0.11.21";
-+  version = "0.12.3";
+-      composerRepository = phpDrv.mkComposerRepository {
++      composerRepository = phpDrv.mkComposerRepository ({
+         inherit composer composer-local-repo-plugin;
+         inherit (finalAttrs) patches pname src vendorHash version;
  
-   src = fetchFromGitHub {
-     owner = "bobthecow";
-     repo = "psysh";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YuBn4mrgOzGeMGfGcyZySAISmQdv3WRGn91PRozyxdI=";
-+    hash = "sha256-v2UAhxnfnVwA05sxcqMU5vmQcwlBcc901PYJqYf+pCw=";
-   };
+@@ -71,7 +71,7 @@ let
+         composerNoPlugins = previousAttrs.composerNoPlugins or true;
+         composerNoScripts = previousAttrs.composerNoScripts or true;
+         composerStrictValidation = previousAttrs.composerStrictValidation or true;
+-      };
++      } // (previousAttrs.composerRepository or {}));
  
--  composerLock = ./composer.lock;
--  vendorHash = "sha256-FZFeO7UiVssxTf0JX6wdjrAE+jucYnfQJA1eOng39lQ=";
-+  composerLock = fetchurl {
-+    name = "composer.lock";
-+    url = "https://github.com/bobthecow/psysh/releases/download/v${finalAttrs.version}/composer-v${finalAttrs.version}.lock";
-+    hash = "sha256-ur6mzla3uXeFL6aEHAPdpxGdvcgzOgTLW/CKPbNqeCg=";
-+  };
-+  vendorHash = "";
- 
-   meta = {
-     changelog = "https://github.com/bobthecow/psysh/releases/tag/v${finalAttrs.version}";
+       COMPOSER_CACHE_DIR="/dev/null";
+       COMPOSER_DISABLE_NETWORK="1";

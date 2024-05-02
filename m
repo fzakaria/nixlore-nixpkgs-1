@@ -1,27 +1,29 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "NullTxt" <NullTxt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: fix symlink to guest additions iso
-Date: Thu, 02 May 2024 15:03:22 +0000
-Message-ID: <306592.rc1587802922@nixpkgs.nixlore.dev>
-In-Reply-To: <306592.rc1587324976@nixpkgs.nixlore.dev>
-References: <306592@nixpkgs.nixlore.dev> <306592.rc1587324976@nixpkgs.nixlore.dev>
+Subject: Re: ida-free fails to launch
+Date: Thu, 02 May 2024 15:49:14 +0000
+Message-ID: <306602.c2090857607@nixpkgs.nixlore.dev>
+In-Reply-To: <306602@nixpkgs.nixlore.dev>
+References: <306602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306592#discussion_r1587802922
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2090857607
+X-GitHub-Login: NullTxt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions-iso/default.nix
-> @@ -1,22 +1,11 @@
-> [...]
-> -  buildCommand = ''
-> -    mkdir -p $out
-> -    cp $src $out/
-> -  '';
-> -
-> +fetchurl {
-> +  url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
-> +  sha256 = "0efbcb9bf4722cb19292ae00eba29587432e918d3b1f70905deb70f7cf78e8ce";
+> Hello I have the same error
+> 
+> ```
+> ./ida64 
+> qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> 
+> Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+> 
+> [1]    148731 IOT instruction (core dumped)  ./ida64
+> ```
+> 
+> I'm on endeavouros with wayland and I installed ida with the .run file on their website
 
-Yes, actually, it explictely [accepts the `meta` argument](https://github.com/NixOS/nixpkgs/blob/5c24cf2f0a12ad855f444c30b2421d044120c66f/pkgs/build-support/fetchurl/default.nix#L100), then [passes it to `mkDerivation`](https://github.com/NixOS/nixpkgs/blob/5c24cf2f0a12ad855f444c30b2421d044120c66f/pkgs/build-support/fetchurl/default.nix#L188).
+I would suggest trying it with the nix package on unstable

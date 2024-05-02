@@ -1,27 +1,15 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Thu, 02 May 2024 19:53:35 +0000
-Message-ID: <308426.rc1588277214@nixpkgs.nixlore.dev>
-In-Reply-To: <308426.rc1587877501@nixpkgs.nixlore.dev>
-References: <308426@nixpkgs.nixlore.dev> <308426.rc1587877501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 0.92.1 -> 0.93.0
+Date: Thu, 02 May 2024 19:56:00 +0000
+Message-ID: <308553.merged.1714679760@nixpkgs.nixlore.dev>
+In-Reply-To: <308553@nixpkgs.nixlore.dev>
+References: <308553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#discussion_r1588277214
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308553
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client-bin/generic.nix b/pkgs/applications/networking/nextcloud-client-bin/generic.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = lib.optionalString stdenv.isDarwin [
-> +    p7zip
-> +    libarchive
-> +  ];
-> +
-> +  installPhase = lib.optionalString stdenv.isDarwin
-
-Ok removed the bits and resquashed the commit
+Merged into master as d2e6e612a683b82482257de6c7969c666c73055f.

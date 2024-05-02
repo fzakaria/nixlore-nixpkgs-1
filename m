@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnu-efi:_3.0.15_=E2=86=92_3.0.18;_fwupd-efi:_1.?= =?utf-8?q?5_=E2=86=92_1.6?=
-Date: Thu, 02 May 2024 11:19:57 +0000
-Message-ID: <307063.c2090250892@nixpkgs.nixlore.dev>
-In-Reply-To: <307063@nixpkgs.nixlore.dev>
-References: <307063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] invidious: 0.20.1-unstable-2024-04-10 -> 2.20240427
+Date: Thu, 02 May 2024 11:28:29 +0000
+Message-ID: <307083.rc1587478600@nixpkgs.nixlore.dev>
+In-Reply-To: <307083.rc1587314635@nixpkgs.nixlore.dev>
+References: <307083@nixpkgs.nixlore.dev> <307083.rc1587314635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307063#issuecomment-2090250892
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083#discussion_r1587478600
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which shows that the aarch64 regression is still there, I can't believe it...
+> diff --git a/pkgs/servers/invidious/default.nix b/pkgs/servers/invidious/default.nix
+> @@ -110,6 +126,10 @@ crystal.buildCrystalPackage rec {
+>      mainProgram = "invidious";
+>      homepage = "https://invidious.io/";
+>      license = licenses.agpl3Plus;
+> -    maintainers = with maintainers; [ sbruder ];
+> +    maintainers = with maintainers; [
+> +      _999eagle
+> +      GaetanLepage
+> +      sbruder
+
+Done

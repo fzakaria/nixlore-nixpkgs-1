@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "grahamnorris" <grahamnorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flashgbx: init at 3.37
-Date: Wed, 01 May 2024 23:53:33 +0000
-Message-ID: <291763.rc1586930574@nixpkgs.nixlore.dev>
-In-Reply-To: <291763.patch.c22f28f85a32@nixpkgs.nixlore.dev>
-References: <291763@nixpkgs.nixlore.dev> <291763.patch.c22f28f85a32@nixpkgs.nixlore.dev>
+Date: Thu, 02 May 2024 08:22:37 +0000
+Message-ID: <291763.rc1587250677@nixpkgs.nixlore.dev>
+In-Reply-To: <291763.rc1586930574@nixpkgs.nixlore.dev>
+References: <291763@nixpkgs.nixlore.dev> <291763.rc1586930574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291763#discussion_r1586930574
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291763#discussion_r1587250677
+X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    python3Packages.setuptools
 
-```suggestion
-    python3Packages.setuptools
-    copyDesktopItems
-```
+Included in the latest push.

@@ -1,15 +1,15 @@
-From: "edfloreshz" <edfloreshz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-tasks: init at 0-unstable-2024-04-30
-Date: Thu, 02 May 2024 22:36:43 +0000
-Message-ID: <305008.c2091861432@nixpkgs.nixlore.dev>
-In-Reply-To: <305008@nixpkgs.nixlore.dev>
-References: <305008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libinput: move out of xserver
+Date: Thu, 02 May 2024 23:39:46 +0000
+Message-ID: <304902.r2037123032@nixpkgs.nixlore.dev>
+In-Reply-To: <304902@nixpkgs.nixlore.dev>
+References: <304902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305008#issuecomment-2091861432
-X-GitHub-Login: edfloreshz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304902#pullrequestreview-2037123032
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everybody for the hard work! 🦾
+This module is mostly xserver stuff. We should probably revert this change and create a new module that does just the udev install.

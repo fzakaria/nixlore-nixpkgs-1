@@ -1,30 +1,23 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rke2: add rke2 service
-Date: Thu, 02 May 2024 14:27:21 +0000
-Message-ID: <308090.rc1587735714@nixpkgs.nixlore.dev>
-In-Reply-To: <308090.rc1587679380@nixpkgs.nixlore.dev>
-References: <308090@nixpkgs.nixlore.dev> <308090.rc1587679380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] notmuch: install the vim plugin
+Date: Thu, 02 May 2024 14:28:12 +0000
+Message-ID: <308348.r2035914810@nixpkgs.nixlore.dev>
+In-Reply-To: <308348@nixpkgs.nixlore.dev>
+References: <308348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308090#discussion_r1587735714
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308348#pullrequestreview-2035914810
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rke2/default.nix b/nixos/modules/services/cluster/rke2/default.nix
-> @@ -0,0 +1,276 @@
-> [...]
-> +      type = types.nullOr types.path;
-> +      description = "File path containing rke2 token to use when connecting to the server.";
-> +      default = null;
-> +    };
-> +
-> +    disable = mkOption {
-> +      type = with types;
-> +        listOf (enum [ "rke2-coredns" "rke2-ingress-nginx" "rke2-metrics-server" ]);
+Changes requested.
 
-Yes, that's true. However, if you place a file `my-addon.yaml` in `/var/lib/rancher/rke2/server/manifests/`, the add-on controller will apply every resource in the file. If you now want to let the add-on controller delete the applied resources, you need to pass `--disable my-addon`. This wouldn't be possible with the `disable` option, if it takes an enum.
+@RyanGibb it looks better overall, but it doesn't make sense to put the `finalAttrs` commit at the end. It makes much more sense to put it before the `withRuby && withVim` commit, as it makes the overall complexity of the diffs much cleaner.
 
-I guess the important part of the [docs](https://docs.rke2.io/helm#disabling-addons) is 
-> in addition to AddOns for any additional manifests placed in the manifests directory
+Also, the explanation in the commit message about the removal of the `ruby` output is not phrased well. I'd write it as follows (format it of course to Git commit messages' 80 characters format:
+
+> We removed the ruby output so we will be able to reference the ruby files from the vim plugin, which is in `$out`. If we try to reference $ruby from $out we get a cyclic dependency.
+
+No need to mention the idea of duplicating `$ruby` and `$out`, if you don't explain why you don't do that :).

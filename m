@@ -1,15 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce 10.13 Libc
-Date: Wed, 24 Apr 2024 15:38:51 +0000
-Message-ID: <273012.c2075246057@nixpkgs.nixlore.dev>
-In-Reply-To: <273012@nixpkgs.nixlore.dev>
-References: <273012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
+Date: Thu, 02 May 2024 18:35:18 +0000
+Message-ID: <272954.c2091242549@nixpkgs.nixlore.dev>
+In-Reply-To: <272954@nixpkgs.nixlore.dev>
+References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273012#issuecomment-2075246057
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-2091242549
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron, mostly it's just verifying that things in #273425 build. I will be picking this back up soon, not sure things are still conflict-free and such.
+> I'll rebase when I get a chance. Suggestions on updating the hashes to SRI en masse would be appreciated.
+
+Not sure what editor you use, but in nvim this sorts it 
+
+```
+:%s/sha256 = "/hash = "sha256-/
+```
+(except for the cpu plugin which already hash sha256- prefix).

@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] root: enable `clad` for automatic differentiation and clean CMake flags
-Date: Thu, 02 May 2024 22:40:42 +0000
-Message-ID: <308497.rc1588501245@nixpkgs.nixlore.dev>
-In-Reply-To: <308497.rc1588081529@nixpkgs.nixlore.dev>
-References: <308497@nixpkgs.nixlore.dev> <308497.rc1588081529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
+Date: Thu, 02 May 2024 22:44:05 +0000
+Message-ID: <308481.rc1588503170@nixpkgs.nixlore.dev>
+In-Reply-To: <308481.rc1588463698@nixpkgs.nixlore.dev>
+References: <308481@nixpkgs.nixlore.dev> <308481.rc1588463698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497#discussion_r1588501245
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#discussion_r1588503170
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-> @@ -151,40 +151,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/yo/yofi/package.nix b/pkgs/by-name/yo/yofi/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
->      "-Dsqlite=OFF"
-> -    "-Dssl=ON"
-> -    "-Dtmva=ON"
->      "-Dtmva-pymva=OFF"
->      "-Dvdt=OFF"
-> -    "-Dwebgui=ON"
-> -    "-Dxml=ON"
-> -    "-Dxrootd=ON"
+> +
+> +  cargoHash = "sha256-iSy/y1iwhR8x3wDIfazMeROSrJ8uRyA10hoNo6y2OQc=";
+> +  buildInputs = buildDeps;
+> +  nativeBuildInputs = buildDeps;
+> +
+> +  postFixup = ''
+> +    patchelf $out/bin/yofi --add-rpath ${lib.makeLibraryPath buildDeps}
+> +  '';
 
-Makes sense!
+So `patchelf --add-rpath` achieves the same thing, then?

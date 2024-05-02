@@ -1,49 +1,54 @@
-From: "szaffarano" <szaffarano@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Zaffarano?= <sebas@zaffarano.com.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asm-lsp: 0.4.2 -> 0.6.0
-Date: Thu, 02 May 2024 11:41:26 +0000
-Message-ID: <308506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asm-lsp: 0.4.2 -> 0.6.0
+Date: Thu, 02 May 2024 11:41:27 +0000
+Message-ID: <308506.patch.bf056df8071e@nixpkgs.nixlore.dev>
+In-Reply-To: <308506@nixpkgs.nixlore.dev>
+References: <308506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308506/commits/bf056df8071ebd8c516824d52072818d5f1c2165
 X-GitHub-Login: szaffarano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates `asm-lsp` to v0.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/as/asm-lsp/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308506
-base-commit: 32c351874a4f01e2e8ad12b160ab53ff2068c7ed
+diff --git a/pkgs/by-name/as/asm-lsp/package.nix b/pkgs/by-name/as/asm-lsp/package.nix
+index b68123dd42b1..9a44f68ca64f 100644
+--- a/pkgs/by-name/as/asm-lsp/package.nix
++++ b/pkgs/by-name/as/asm-lsp/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ let
+   pname = "asm-lsp";
+-  version = "0.4.2";
++  version = "0.6.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage {
+     owner = "bergercookie";
+     repo = "asm-lsp";
+     rev = "v${version}";
+-    hash = "sha256-EGgYOU6y23ULjnMGNjYhgF0JMPgvRuQ4UOWqwJxhBpU=";
++    hash = "sha256-vOkuTJFP2zme8S+u5j1TXt6BXnwtASRVH4Dre9g1dtk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -26,7 +26,12 @@ rustPlatform.buildRustPackage {
+     openssl
+   ];
+ 
+-  cargoHash = "sha256-x8Cj39Wki+pdoNIO8QPGK29KFJrHtDMoZJIXFEldno0=";
++  cargoHash = "sha256-lmOnBcLWfTCuQcPiRmPoFD/QvagfkApFP6/h1ot7atU=";
++
++  # tests expect ~/.cache/asm-lsp to be writable
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
+ 
+   meta = {
+     description = "Language server for NASM/GAS/GO Assembly";

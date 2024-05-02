@@ -1,15 +1,16 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "sanxus" <sanxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Thu, 02 May 2024 04:44:03 +0000
-Message-ID: <308426.reopened.1714625043@nixpkgs.nixlore.dev>
-In-Reply-To: <308426@nixpkgs.nixlore.dev>
-References: <308426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix incorrect documention about `networking.networkmanager.extraConfig`
+Date: Thu, 02 May 2024 04:44:48 +0000
+Message-ID: <308422.c2089570101@nixpkgs.nixlore.dev>
+In-Reply-To: <308422@nixpkgs.nixlore.dev>
+References: <308422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308422#issuecomment-2089570101
+X-GitHub-Login: sanxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Who has write access?
+It seems I have no appropriate access in order to merge this PR.

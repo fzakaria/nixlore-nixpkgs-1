@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "magistau" <magistau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.1.0 -> 2.1.2
-Date: Thu, 02 May 2024 14:41:03 +0000
-Message-ID: <308530.c2090673705@nixpkgs.nixlore.dev>
-In-Reply-To: <308530@nixpkgs.nixlore.dev>
-References: <308530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srgn: init at 0.12.0
+Date: Thu, 02 May 2024 14:41:20 +0000
+Message-ID: <308346.rc1587756674@nixpkgs.nixlore.dev>
+In-Reply-To: <308346.rc1587049430@nixpkgs.nixlore.dev>
+References: <308346@nixpkgs.nixlore.dev> <308346.rc1587049430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308530#issuecomment-2090673705
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308346#discussion_r1587756674
+X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm only runs every so often; I don't think it's more frequent than daily.
+> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  };
+> +  cargoHash = "sha256-jy7KHcdkI+T8GbT6gH9ppJhQvhv/NPe+jRWKuybtQC4=";
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    for shell in bash zsh fish; do
+> +      installShellCompletion --cmd ${lib.escapeShellArg meta.mainProgram} "--$shell" <("$out/bin/${meta.mainProgram}" --completions "$shell")
+> +    done
+> +  '';
+
+Is it better without the loop?

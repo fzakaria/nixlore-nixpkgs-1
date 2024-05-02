@@ -1,58 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.pysendfile: format with nixfmt
-Date: Thu, 02 May 2024 20:28:36 +0000
-Message-ID: <308610.patch.d987921c24d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.pyftpdlib: refactor
+Date: Thu, 02 May 2024 20:28:37 +0000
+Message-ID: <308610.patch.30bc72655945@nixpkgs.nixlore.dev>
 In-Reply-To: <308610@nixpkgs.nixlore.dev>
 References: <308610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308610/commits/d987921c24d820a47c6cbe0dbbd32c50ccc0f2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308610/commits/30bc72655945382c5be451289604999f3575736a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysendfile/default.nix     | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../development/python-modules/pyftpdlib/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysendfile/default.nix b/pkgs/development/python-modules/pysendfile/default.nix
-index d59a99926435..0edd04ae331a 100644
---- a/pkgs/development/python-modules/pysendfile/default.nix
-+++ b/pkgs/development/python-modules/pysendfile/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, fetchPypi
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/pyftpdlib/default.nix b/pkgs/development/python-modules/pyftpdlib/default.nix
+index 5ff81a268f2e..1066a8bb2fb0 100644
+--- a/pkgs/development/python-modules/pyftpdlib/default.nix
++++ b/pkgs/development/python-modules/pyftpdlib/default.nix
+@@ -6,12 +6,13 @@
+ , pyopenssl
+ , pysendfile
+ , pythonOlder
++, setuptools
  }:
  
  buildPythonPackage rec {
-@@ -18,16 +19,12 @@ buildPythonPackage rec {
-     hash = "sha256-UQpBSycJhvujx5y3bZCkyRDHAb+0P/mDpdTpKEYFDhc=";
+   pname = "pyftpdlib";
+   version = "1.5.9";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,7 +21,11 @@ buildPythonPackage rec {
+     hash = "sha256-Mj1MQvFAau203xj69oD2TzLAgP9m9sJgkLpZL1v8Sg8=";
    };
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     pysendfile
+   ];
  
-   # Tests depend on asynchat and asyncore
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "sendfile"
--  ];
-+  pythonImportsCheck = [ "sendfile" ];
+@@ -45,9 +50,10 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     description = "A Python interface to sendfile(2)";
+     description = "Asynchronous FTP server library";
+-    mainProgram = "ftpbench";
+     homepage = "https://github.com/giampaolo/pyftpdlib/";
++    changelog = "https://github.com/giampaolo/pyftpdlib/blob/release-${version}/HISTORY.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
++    mainProgram = "ftpbench";
+   };
+ }

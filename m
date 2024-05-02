@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppsspp: refactor
-Date: Thu, 02 May 2024 01:26:59 +0000
-Message-ID: <304863.c2089378186@nixpkgs.nixlore.dev>
-In-Reply-To: <304863@nixpkgs.nixlore.dev>
-References: <304863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] trak: init at 0.0.5
+Date: Thu, 02 May 2024 13:38:11 +0000
+Message-ID: <304910.r2035774983@nixpkgs.nixlore.dev>
+In-Reply-To: <304910@nixpkgs.nixlore.dev>
+References: <304910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304863#issuecomment-2089378186
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304910#pullrequestreview-2035774983
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3864
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/6b71730c-cf14-430a-8779-fa0fac09c242)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

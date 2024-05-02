@@ -1,26 +1,28 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horcrux: init at unstable-2023-09-19
-Date: Thu, 02 May 2024 05:58:49 +0000
-Message-ID: <307856.rc1587100530@nixpkgs.nixlore.dev>
-In-Reply-To: <307856.patch.12b2f372c0d5@nixpkgs.nixlore.dev>
-References: <307856@nixpkgs.nixlore.dev> <307856.patch.12b2f372c0d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt: init at v0.4.2
+Date: Thu, 02 May 2024 06:11:46 +0000
+Message-ID: <308015.rc1587110881@nixpkgs.nixlore.dev>
+In-Reply-To: <308015.patch.5a92bab5eb8a@nixpkgs.nixlore.dev>
+References: <308015@nixpkgs.nixlore.dev> <308015.patch.5a92bab5eb8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307856#discussion_r1587100530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308015#discussion_r1587110881
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/horcrux/package.nix b/pkgs/by-name/ho/horcrux/package.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
+> diff --git a/pkgs/by-name/tt/tt/package.nix b/pkgs/by-name/tt/tt/package.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildGoModule
 
-I ran this new package through `nix run github:NixOS/nixfmt` and the following changes below were made. Might be worthwhile to use what will likely be the standard format. What do you think, @markus-heinrich?
+I ran this through `nix run github:NixOS/nixfmt` and the following changes were suggested. Apologies if I advised a leading comma before, I wasn't aware of a change in preference. 
 ```suggestion
 {
   lib,
-  buildGoModule,
   fetchFromGitHub,
-}:
+  buildGoModule,
+  installShellFiles,
 ```

@@ -1,27 +1,42 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: token can't be changed after cluster init
-Date: Thu, 02 May 2024 16:47:53 +0000
-Message-ID: <308201.c2091044111@nixpkgs.nixlore.dev>
-In-Reply-To: <308201@nixpkgs.nixlore.dev>
-References: <308201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.librosa: 0.10.1 -> 0.10.2
+Date: Thu, 02 May 2024 17:03:54 +0000
+Message-ID: <308525.c2091078040@nixpkgs.nixlore.dev>
+In-Reply-To: <308525@nixpkgs.nixlore.dev>
+References: <308525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308201#issuecomment-2091044111
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308525#issuecomment-2091078040
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Not sure how I missed those instructions.
+Result of `nixpkgs-review pr 308525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It wasn't there when you first looked. Added it for you.
+  4 packages marked as broken and skipped:
 
-I agree with your points.
+- piper-train
+- piper-train.dist
+- tts
+- tts.dist
 
-New issues should be opened for:
-* Failing to clean-up processes and systemd units
-* Changing directory structure for state/data or adding new parameters to K3s NixOS module.
+  17 packages failed to build:
 
-Contributions are welcomed.
-
-Best regards.
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.librosa
+- python311Packages.librosa.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torch-audiomentations
+- python311Packages.torch-audiomentations.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist

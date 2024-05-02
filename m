@@ -1,24 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Kladki" <Kladki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] root: enable `clad` for automatic differentiation and clean CMake flags
-Date: Thu, 02 May 2024 18:09:51 +0000
-Message-ID: <308497.rc1588092463@nixpkgs.nixlore.dev>
-In-Reply-To: <308497.patch.db942c10c8e8@nixpkgs.nixlore.dev>
-References: <308497@nixpkgs.nixlore.dev> <308497.patch.db942c10c8e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.6.0 -> 0.7.0
+Date: Thu, 02 May 2024 18:21:00 +0000
+Message-ID: <308498.c2091218489@nixpkgs.nixlore.dev>
+In-Reply-To: <308498@nixpkgs.nixlore.dev>
+References: <308498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497#discussion_r1588092463
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308498#issuecomment-2091218489
+X-GitHub-Login: Kladki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-> @@ -193,8 +171,14 @@ stdenv.mkDerivation rec {
->      # fatal error: module map file '/nix/store/<hash>-Libsystem-osx-10.12.6/include/module.modulemap' not found
->      # fatal error: could not build module '_Builtin_intrinsics'
->      "-Druntime_cxxmodules=OFF"
-> +
-> +    # clad fails to build on Darwin
-> +    "-Dclad=OFF"
-
-Probably use a single definition, if possible, like `-Dclad=${if stdenv.isDarwin then "OFF" else "ON"}`
+Dupe of https://github.com/NixOS/nixpkgs/pull/306801 ?

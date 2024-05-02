@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add nextcloud-update-db.service, nextcloud-cron isn't oneshot
-Date: Thu, 02 May 2024 08:51:19 +0000
-Message-ID: <308291.r2035179447@nixpkgs.nixlore.dev>
-In-Reply-To: <308291@nixpkgs.nixlore.dev>
-References: <308291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vis: 0.8 -> 0.9
+Date: Thu, 02 May 2024 08:52:38 +0000
+Message-ID: <308421.c2089933768@nixpkgs.nixlore.dev>
+In-Reply-To: <308421@nixpkgs.nixlore.dev>
+References: <308421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308291#pullrequestreview-2035179447
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308421#issuecomment-2089933768
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Really cool improvement! Works on my Nextcloud instance
-
-Reviewed-by: onny <onny@users.noreply.github.com>
+Tested using the Cachix build to work properly on stable.

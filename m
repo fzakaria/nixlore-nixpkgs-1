@@ -1,68 +1,32 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] fretboard: 5.4 -> 6.1
-Date: Fri, 03 May 2024 15:19:00 +0000
-Message-ID: <308825.patch.6487cc28213a@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] neovim: Use cmakeFlagsArray instead of cmakeFlags
+Date: Fri, 03 May 2024 15:19:01 +0000
+Message-ID: <308825.patch.fb09556b12b9@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/6487cc28213a466a1708b2fd350ef1dd8ea3ffc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/fb09556b12b99360df5d65994f312a25efa6a795
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes neovim on platforms where luajit is not supported
 ---
- pkgs/by-name/fr/fretboard/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fr/fretboard/package.nix b/pkgs/by-name/fr/fretboard/package.nix
-index fa772d61867f..a4582832ae2d 100644
---- a/pkgs/by-name/fr/fretboard/package.nix
-+++ b/pkgs/by-name/fr/fretboard/package.nix
-@@ -16,21 +16,21 @@
- , wrapGAppsHook4
- }:
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index b29e020cbf61..0dd8ca8a0877 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -148,7 +148,7 @@ in {
+     # check that the above patching actually works
+     disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fretboard";
--  version = "5.4";
-+  version = "6.1";
- 
-   src = fetchFromGitHub {
-     owner = "bragefuglseth";
-     repo = "fretboard";
--    rev = "v${version}";
--    hash = "sha256-GqnwAB7hmg2QLwSWqrZtTp6+FybK8/v4GZx/lMi0dGY=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Jr7DxoOmggcAxU1y+2jXZvMgAf9SDSA7t5Jr2AYZV7s=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit src;
--    name = "${pname}-${version}";
--    hash = "sha256-sGvb1+HKIqNSgCV9UzkCrkGrpjA34Pe9eq2/w3K/w/E=";
-+    src = finalAttrs.src;
-+    name = "${finalAttrs.pname}-${finalAttrs.version}";
-+    hash = "sha256-P7dafWBaHVrxh30YxKiraKPMjtmGTTNd8qvoJ1M2vKI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,12 +58,12 @@ stdenv.mkDerivation rec {
-   ]);
- 
-   meta = with lib; {
-+    changelog = "https://github.com/bragefuglseth/fretboard/releases/tag/v${finalAttrs.version}";
-     description = "Look up guitar chords";
--    homepage = "https://github.com/bragefuglseth/fretboard";
--    changelog = "https://github.com/bragefuglseth/fretboard/releases/tag/v${version}";
-+    homepage = "https://apps.gnome.org/Fretboard/";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ michaelgrahamevans ];
-     mainProgram = "fretboard";
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-     platforms = platforms.unix;
-   };
--}
-+})
+-    cmakeFlags = [
++    cmakeFlagsArray = [
+       # Don't use downloaded dependencies. At the end of the configurePhase one
+       # can spot that cmake says this option was "not used by the project".
+       # That's because all dependencies were found and

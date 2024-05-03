@@ -1,17 +1,19 @@
-From: "AMS21" <AMS21@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_LLVM_18.1.4_=E2=86=92_18.1.5?=
-Date: Fri, 03 May 2024 08:37:33 +0000
-Message-ID: <308748.c2092561590@nixpkgs.nixlore.dev>
-In-Reply-To: <308748@nixpkgs.nixlore.dev>
-References: <308748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csvq: move to pkgs/by-name
+Date: Fri, 03 May 2024 08:38:05 +0000
+Message-ID: <308699.r2037670405@nixpkgs.nixlore.dev>
+In-Reply-To: <308699@nixpkgs.nixlore.dev>
+References: <308699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308748#issuecomment-2092561590
-X-GitHub-Login: AMS21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308699#pullrequestreview-2037670405
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Want to submit a PR? The last upgrade was very straightforward: [ba69cd4](https://github.com/NixOS/nixpkgs/commit/ba69cd4eb436dd367f3f4ec37d0c2f93db7af287)
+Approved.
 
-I'll give it a shot
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/b24d39b4-6689-46d4-9383-4b6aa7706264)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

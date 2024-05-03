@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valeStyles.google: 0.6.0 -> 0.6.1
-Date: Fri, 03 May 2024 11:53:52 +0000
-Message-ID: <308782.patch.0a6a5ca4c120@nixpkgs.nixlore.dev>
-In-Reply-To: <308782@nixpkgs.nixlore.dev>
-References: <308782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs_2_2: 2.2.3 -> 2.2.4; zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4; python3Packages.py-libzfs: 22.12.4.2 -> 24.04.0
+Date: Fri, 03 May 2024 11:54:08 +0000
+Message-ID: <308642.c2092851435@nixpkgs.nixlore.dev>
+In-Reply-To: <308642@nixpkgs.nixlore.dev>
+References: <308642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308782/commits/0a6a5ca4c120c7f8287fcb754365de2dc9fb889f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642#issuecomment-2092851435
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/styles.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @nbraud Indeed, it’s fetchpatch-ed in the zfs update commit as it’s an incompatible change that only works in concert with the zfs update.
 
-diff --git a/pkgs/tools/text/vale/styles.nix b/pkgs/tools/text/vale/styles.nix
-index f2513289a548..93d2053085b7 100644
---- a/pkgs/tools/text/vale/styles.nix
-+++ b/pkgs/tools/text/vale/styles.nix
-@@ -48,12 +48,12 @@ in
- 
-   google = buildStyle rec {
-     name = "Google";
--    version = "0.6.0";
-+    version = "0.6.1";
-     src = fetchFromGitHub {
-       owner = "errata-ai";
-       repo = "Google";
-       rev = "v${version}";
--      hash = "sha256-TQS/hgS6tEWPSuZpEbX65MdYSE/+HJVcnzIuQbhIG2M=";
-+      hash = "sha256-jSmfUgzlIbDVh2zLtnTNpM/z6dHMp358F9adLZ5+qcw=";
-     };
-     meta = {
-       description = "A Vale-compatible implementation of the Google Developer Documentation Style Guide";
+Ah thanks.  I missed it because I looked at c6a3a06e5dec34aaaf80576760a81973644e3864 when it's in a1dcb54257af49396329dc8467a465b21d7746b9... which makes more sense anyhow, that way everything builds on every commit  :)
+
+PS: Confirmed `py-libzfs` builds now

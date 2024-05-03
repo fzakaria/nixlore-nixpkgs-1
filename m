@@ -1,75 +1,45 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nagios: add passthru.tests.version
-Date: Fri, 03 May 2024 14:17:15 +0000
-Message-ID: <308813.patch.6edec2311c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nagios: enable darwin support
+Date: Fri, 03 May 2024 14:17:16 +0000
+Message-ID: <308813.patch.d4d29642b03b@nixpkgs.nixlore.dev>
 In-Reply-To: <308813@nixpkgs.nixlore.dev>
 References: <308813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308813/commits/6edec2311c2acf1086cb5379026acea76c821f4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308813/commits/d4d29642b03be147104e4854108ee5bbbc7b76f3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/nagios/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ nixos/tests/all-tests.nix                  | 2 +-
+ pkgs/servers/monitoring/nagios/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d4da32c44990..e8bfaee763bc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -585,7 +585,7 @@ in {
+   mysql-backup = handleTest ./mysql/mysql-backup.nix {};
+   mysql-replication = handleTest ./mysql/mysql-replication.nix {};
+   n8n = handleTest ./n8n.nix {};
+-  nagios = handleTest ./nagios.nix {};
++  nagios = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./nagios.nix {};
+   nar-serve = handleTest ./nar-serve.nix {};
+   nat.firewall = handleTest ./nat.nix { withFirewall = true; };
+   nat.standalone = handleTest ./nat.nix { withFirewall = false; };
 diff --git a/pkgs/servers/monitoring/nagios/default.nix b/pkgs/servers/monitoring/nagios/default.nix
-index c046b5f3ef42..a93166083135 100644
+index a93166083135..4f39239bfe08 100644
 --- a/pkgs/servers/monitoring/nagios/default.nix
 +++ b/pkgs/servers/monitoring/nagios/default.nix
-@@ -10,16 +10,17 @@
- , unzip
- , nixosTests
- , nix-update-script
-+, testers
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "nagios";
-   version = "4.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "NagiosEnterprises";
-     repo = "nagioscore";
--    rev = "refs/tags/nagios-${version}";
-+    rev = "refs/tags/nagios-${finalAttrs.version}";
-     hash = "sha256-LD572aR6g67pH3QllnLD3g0bnck+vlC/YTN83WamHRs=";
-   };
- 
-@@ -46,7 +47,7 @@ stdenv.mkDerivation rec {
- 
-   # Do not create /var directories
-   preInstall = ''
--    substituteInPlace Makefile --replace '$(MAKE) install-basic' ""
-+    substituteInPlace Makefile --replace-fail '$(MAKE) install-basic' ""
-   '';
-   installTargets = "install install-config";
-   postInstall = ''
-@@ -59,6 +60,10 @@ stdenv.mkDerivation rec {
-   passthru = {
-     tests = {
-       inherit (nixosTests) nagios;
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "nagios --version";
-+      };
-     };
-     updateScript = nix-update-script {
-       extraArgs = [ "--version-regex" "nagios-(.*)" ];
-@@ -68,10 +73,10 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A host, service and network monitoring program";
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
      homepage = "https://www.nagios.org/";
--    changelog = "https://github.com/NagiosEnterprises/nagioscore/blob/nagios-${version}/Changelog";
-+    changelog = "https://github.com/NagiosEnterprises/nagioscore/blob/nagios-${finalAttrs.version}/Changelog";
+     changelog = "https://github.com/NagiosEnterprises/nagioscore/blob/nagios-${finalAttrs.version}/Changelog";
      license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
      mainProgram = "nagios";
      maintainers = with lib.maintainers; [ immae thoughtpolice relrod anthonyroussel ];
    };
--}
-+})

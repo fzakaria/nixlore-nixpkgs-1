@@ -1,45 +1,45 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] CODEOWNERS: Drop piegames
-Date: Fri, 03 May 2024 11:41:09 +0000
-Message-ID: <308778.patch.e0c850e97fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] conduit: Drop piegames from maintainers
+Date: Fri, 03 May 2024 11:41:10 +0000
+Message-ID: <308778.patch.3813ff1a48c1@nixpkgs.nixlore.dev>
 In-Reply-To: <308778@nixpkgs.nixlore.dev>
 References: <308778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308778/commits/e0c850e97fb4f788b0ade33e751148c9ef3ec903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308778/commits/3813ff1a48c169c943d5aed0dbeccaa852db9a56
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ nixos/modules/services/matrix/conduit.nix | 2 +-
+ pkgs/servers/matrix-conduit/default.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 109b64d7392a..3d45e69971b1 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -41,7 +41,7 @@
- /pkgs/top-level/splice.nix                       @Ericson2314
- /pkgs/top-level/release-cross.nix                @Ericson2314
- /pkgs/stdenv/generic                             @Ericson2314
--/pkgs/stdenv/generic/check-meta.nix              @Ericson2314 @piegamesde
-+/pkgs/stdenv/generic/check-meta.nix              @Ericson2314
- /pkgs/stdenv/cross                               @Ericson2314
- /pkgs/build-support/cc-wrapper                   @Ericson2314
- /pkgs/build-support/bintools-wrapper             @Ericson2314
-@@ -305,13 +305,6 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
- # terraform providers
- /pkgs/applications/networking/cluster/terraform-providers @zowoq
+diff --git a/nixos/modules/services/matrix/conduit.nix b/nixos/modules/services/matrix/conduit.nix
+index 9b8a4f45c268..b1d9b0424295 100644
+--- a/nixos/modules/services/matrix/conduit.nix
++++ b/nixos/modules/services/matrix/conduit.nix
+@@ -9,7 +9,7 @@ let
+   configFile = format.generate "conduit.toml" cfg.settings;
+ in
+   {
+-    meta.maintainers = with maintainers; [ pstn piegames ];
++    meta.maintainers = with maintainers; [ pstn ];
+     options.services.matrix-conduit = {
+       enable = mkEnableOption "matrix-conduit";
  
--# Matrix
--/pkgs/servers/heisenbridge                                 @piegamesde
--/pkgs/servers/matrix-conduit                               @piegamesde
--/nixos/modules/services/misc/heisenbridge.nix              @piegamesde
--/nixos/modules/services/misc/matrix-conduit.nix            @piegamesde
--/nixos/tests/matrix-conduit.nix                            @piegamesde
--
- # Forgejo
- nixos/modules/services/misc/forgejo.nix      @bendlas @emilylange
- pkgs/applications/version-management/forgejo @bendlas @emilylange
+diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+index 1eb7500222d3..115c7e226e84 100644
+--- a/pkgs/servers/matrix-conduit/default.nix
++++ b/pkgs/servers/matrix-conduit/default.nix
+@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A Matrix homeserver written in Rust";
+     homepage = "https://conduit.rs/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ pstn piegames pimeys ];
++    maintainers = with maintainers; [ pstn pimeys ];
+     mainProgram = "conduit";
+   };
+ }

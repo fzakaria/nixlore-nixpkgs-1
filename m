@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.14.6 -> 3.14.11
-Date: Fri, 03 May 2024 10:00:29 +0000
-Message-ID: <308761.merged.1714730429@nixpkgs.nixlore.dev>
-In-Reply-To: <308761@nixpkgs.nixlore.dev>
-References: <308761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat-matrix: substitute matrix_upload
+Date: Fri, 03 May 2024 10:07:17 +0000
+Message-ID: <308652.c2092699667@nixpkgs.nixlore.dev>
+In-Reply-To: <308652@nixpkgs.nixlore.dev>
+References: <308652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308761
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308652#issuecomment-2092699667
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeec72414cdb8350052ff3076c66211e9f8e9386.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3869

@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gdal 3.8.4
-Date: Fri, 03 May 2024 07:14:11 +0000
-Message-ID: <302137.c2092441133@nixpkgs.nixlore.dev>
-In-Reply-To: <302137@nixpkgs.nixlore.dev>
-References: <302137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.4.7 -> 0.5.1
+Date: Fri, 03 May 2024 10:48:50 +0000
+Message-ID: <302199.c2092759514@nixpkgs.nixlore.dev>
+In-Reply-To: <302199@nixpkgs.nixlore.dev>
+References: <302199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302137#issuecomment-2092441133
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302199#issuecomment-2092759514
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just successfully ran `nix build --rebuild github:nixos/nixpkgs/nixos-unstable#gdal`
+Superseded by #302765

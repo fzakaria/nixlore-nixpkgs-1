@@ -1,17 +1,26 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttfb: 1.11.0 -> 1.12.0
-Date: Fri, 03 May 2024 06:19:12 +0000
-Message-ID: <308691.r2037460391@nixpkgs.nixlore.dev>
-In-Reply-To: <308691@nixpkgs.nixlore.dev>
-References: <308691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pysendfile: refactor
+Date: Fri, 03 May 2024 06:23:57 +0000
+Message-ID: <308610.c2092379744@nixpkgs.nixlore.dev>
+In-Reply-To: <308610@nixpkgs.nixlore.dev>
+References: <308610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308691#pullrequestreview-2037460391
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308610#issuecomment-2092379744
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308610` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
+  8 packages built:
+
+- python311Packages.pyftpdlib
+- python311Packages.pyftpdlib.dist
+- python311Packages.pysendfile
+- python311Packages.pysendfile.dist
+- python312Packages.pyftpdlib
+- python312Packages.pyftpdlib.dist
+- python312Packages.pysendfile
+- python312Packages.pysendfile.dist

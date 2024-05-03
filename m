@@ -1,36 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ets_0.2.1_=E2=86=92_0.3.0?=
-Date: Fri, 03 May 2024 12:44:37 +0000
-Message-ID: <308789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfs_2_2: 2.2.3 -> 2.2.4; zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4; python3Packages.py-libzfs: 22.12.4.2 -> 24.04.0
+Date: Fri, 03 May 2024 12:44:47 +0000
+Message-ID: <308642.c2092945170@nixpkgs.nixlore.dev>
+In-Reply-To: <308642@nixpkgs.nixlore.dev>
+References: <308642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308789
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308642#issuecomment-2092945170
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: ets
-- Latest released version: 0.3.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-> **NOTE:** Looks like [zmwangx/ets](https://github.com/zmwangx/ets) is not maintained anymore. There is a fork, [gdubicki/ets](https://github.com/gdubicki/ets), that took over from the previous repository.
-
-### Notify Maintainers
-
-@cameronfyfe
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308789
+I cannot replicate; ceph successfully builds on x86_64-linux on this branch, based off latest master (5c95d720282c70aae65447fe21c380a319010d17).

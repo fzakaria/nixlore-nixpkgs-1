@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inotify-info: unstable-2024-01-05 -> 0.0.1
-Date: Fri, 03 May 2024 14:41:38 +0000
-Message-ID: <308759.r2038238510@nixpkgs.nixlore.dev>
-In-Reply-To: <308759@nixpkgs.nixlore.dev>
-References: <308759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauri-beta: init at 2.0.0-beta.17
+Date: Fri, 03 May 2024 14:43:07 +0000
+Message-ID: <308819.c2093163792@nixpkgs.nixlore.dev>
+In-Reply-To: <308819@nixpkgs.nixlore.dev>
+References: <308819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308759#pullrequestreview-2038238510
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819#issuecomment-2093163792
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good, I only have pretty-minor feedback
+I will fix the editor config tmr.

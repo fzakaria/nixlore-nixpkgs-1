@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.lacuscore: 1.9.2 -> 1.9.3
-Date: Fri, 03 May 2024 07:33:42 +0000
-Message-ID: <308732.patch.e0d856327728@nixpkgs.nixlore.dev>
-In-Reply-To: <308732@nixpkgs.nixlore.dev>
-References: <308732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
+Date: Fri, 03 May 2024 07:33:43 +0000
+Message-ID: <308718.rc1588840688@nixpkgs.nixlore.dev>
+In-Reply-To: <308718.rc1588814406@nixpkgs.nixlore.dev>
+References: <308718@nixpkgs.nixlore.dev> <308718.rc1588814406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308732/commits/e0d856327728d4d70946daabfddbfaa1a6d7525e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1588840688
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ail-project/LacusCore/compare/refs/tags/v1.9.2...v1.9.3
+> diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
+> @@ -21,9 +23,22 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    # FIXME: remove with the next release
+> +    # https://github.com/elkowar/eww/pull/1084 - patch to fix string truncation in eww config
+> +    (fetchpatch {
+> +      name = "fix-eww-string-truncation.patch";
+> +      url = "https://github.com/elkowar/eww/commit/2c8811512460ce6cc75e021d8d081813647699dc.patch";
+> +      hash = "sha256-oYrpuTI8KbMtboOdc8xw3UrAEkLu5xnphgey7koKmrc=";
+> +    })
+> +  ];
 
-Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.9.3
----
- pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
-index 950c215e9005..d03376184bba 100644
---- a/pkgs/development/python-modules/lacuscore/default.nix
-+++ b/pkgs/development/python-modules/lacuscore/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "lacuscore";
--  version = "1.9.2";
-+  version = "1.9.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "ail-project";
-     repo = "LacusCore";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-vfhRbbutNuZW/oI/eCJUXydCn47ThOlWRz2NJJrE3Tw=";
-+    hash = "sha256-jfbDg74vHwOFvbOETPSaApFCpzw9Khu8PgGpsoAwSGc=";
-   };
- 
-   pythonRelaxDeps = [
+Yep, thought the same :) looked at the changes, pretty harmless bugfixes and deps update

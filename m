@@ -1,66 +1,56 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] darwin.system_cmds: fix build without CoreFoundation hook
-Date: Fri, 03 May 2024 15:19:31 +0000
-Message-ID: <308825.patch.1e497778a371@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.docutils: 0.21.1 -> 0.21.2
+Date: Fri, 03 May 2024 15:19:32 +0000
+Message-ID: <308825.patch.8b84a4ea999f@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/1e497778a371cb3051e4727b7857fc6f0888b1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/8b84a4ea999ffd66f4448814ac772170b2f8395d
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://docutils.sourceforge.io/RELEASE-NOTES.html#release-0-21-2-2024-04-23
 ---
- .../darwin/apple-source-releases/system_cmds/meson.build | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../development/python-modules/docutils/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build
-index de73e88f5d4d..af08b5074bef 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build
-@@ -88,6 +88,7 @@ install_man('accton/accton.8')
- executable(
-     'arch',
-     build_by_default : sdk_version.version_compare('>=11'),
-+    dependencies : [ core_foundation ],
-     install : sdk_version.version_compare('>=11'),
-     sources : 'arch/arch.c'
- )
-@@ -145,7 +146,7 @@ install_man('chkpasswd/chkpasswd.8')
+diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+index 161e5361c1c1..fdf766f37f05 100644
+--- a/pkgs/development/python-modules/docutils/default.nix
++++ b/pkgs/development/python-modules/docutils/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchgit
++, fetchFromRepoOrCz
+ , buildPythonPackage
+ , flit-core
+ , pillow
+@@ -8,17 +8,20 @@
+ , pythonOlder
+ }:
  
- executable(
-     'chpass',
--    dependencies : [ cfopen_directory, directory_service, open_directory ],
-+    dependencies : [ core_foundation, cfopen_directory, directory_service, open_directory ],
-     install : true,
-     sources : [
-         'chpass/chpass.c',
-@@ -358,7 +359,7 @@ install_man(
- executable(
-     'nvram',
-     c_args : '-DTARGET_OS_BRIDGE=0',
--    dependencies : [ iokit, libc_private, xnu_private ],
-+    dependencies : [ core_foundation, iokit, libc_private, xnu_private ],
-     install : true,
-     sources : 'nvram/nvram.c'
- )
-@@ -377,7 +378,7 @@ install_man('pagesize/pagesize.1')
++# Note: this package is used to build LLVM’s documentation, which is part of the Darwin stdenv.
++# It cannot use `fetchgit` because that would pull curl into the bootstrap, which is disallowed.
++
+ let self = buildPythonPackage rec {
+   pname = "docutils";
+-  version = "0.21.1";
++  version = "0.21.2";
+   pyproject = true;
  
- executable(
-     'passwd',
--    dependencies : [ cfopen_directory, directory_service, open_directory, pam ],
-+    dependencies : [ core_foundation, cfopen_directory, directory_service, open_directory, pam ],
-     install : true,
-     sources : [
-         'passwd/file_passwd.c',
-@@ -521,7 +522,7 @@ executable(
-     'zlog',
-     build_by_default : sdk_version.version_compare('>=11'),
-     c_args : '-DKERN_NOT_FOUND=56',
--    dependencies : core_symbolication,
-+    dependencies : [ core_foundation, core_symbolication ],
-     install : sdk_version.version_compare('>=11'),
-     sources : [
-         'zlog/SymbolicationHelper.c',
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchgit {
+-    url = "git://repo.or.cz/docutils.git";
++  src = fetchFromRepoOrCz {
++    repo = "docutils";
+     rev = "docutils-${version}";
+-    hash = "sha256-ahnj6iKjyUCDxhgxJdwEb8huFIGpbuuLQBHDzKj6O9E=";
++    hash = "sha256-Q+9yW+BYUEvPYV504368JsAoKKoaTZTeKh4tVeiNv5Y=";
+   };
+ 
+   build-system = [ flit-core ];

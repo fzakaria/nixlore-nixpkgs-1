@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-gtk-theme: 2023-12-31 -> 2024-04-28
-Date: Fri, 03 May 2024 15:15:48 +0000
-Message-ID: <308755.merged.1714749348@nixpkgs.nixlore.dev>
-In-Reply-To: <308755@nixpkgs.nixlore.dev>
-References: <308755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauri-beta: init at 2.0.0-beta.17
+Date: Fri, 03 May 2024 15:17:06 +0000
+Message-ID: <308819.rc1589348968@nixpkgs.nixlore.dev>
+In-Reply-To: <308819.rc1589319090@nixpkgs.nixlore.dev>
+References: <308819@nixpkgs.nixlore.dev> <308819.rc1589319090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308755
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819#discussion_r1589348968
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aae0909b02ffb4d0d4a45db322df7a8c9fdd34e.
+> diff --git a/pkgs/development/tools/rust/cargo-tauri/beta.nix b/pkgs/development/tools/rust/cargo-tauri/beta.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +in
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "tauri";
+> +  version = "2.0.0-beta.17";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tauri-apps";
+> +    repo = pname;
+
+The `pname is there since tauri could change names and it's used twice in src.name`

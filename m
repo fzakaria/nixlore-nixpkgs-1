@@ -1,19 +1,34 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onedriver: doesn't work on KDE plasma - TLS/SSL support not available; install glib-networking
-Date: Fri, 03 May 2024 07:41:34 +0000
-Message-ID: <308666.c2092476285@nixpkgs.nixlore.dev>
-In-Reply-To: <308666@nixpkgs.nixlore.dev>
-References: <308666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.roadlib: 0.23.0 -> 0.24.0, python312Packages.roadtx: 1.7.0 -> 1.8.1
+Date: Fri, 03 May 2024 07:43:09 +0000
+Message-ID: <308705.c2092478379@nixpkgs.nixlore.dev>
+In-Reply-To: <308705@nixpkgs.nixlore.dev>
+References: <308705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308666#issuecomment-2092476285
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308705#issuecomment-2092478379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @Yeshey and thanks for reporting this!
+Result of `nixpkgs-review pr 308705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The `wrapGAppsHook` is [already there](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/on/onedriver/package.nix) although it is only available in the `unstable` channel for now, can you please test if the derivation from nixpkgs-unstable works for you? If not, I will add the missing dependency and make a PR asap :)
+  16 packages built:
 
-As for the GIO_EXTRA_MODULES variable I am not sure there is something I can do at the derivation level.
+- python311Packages.roadlib
+- python311Packages.roadlib.dist
+- python311Packages.roadrecon
+- python311Packages.roadrecon.dist
+- python311Packages.roadtools
+- python311Packages.roadtools.dist
+- python311Packages.roadtx
+- python311Packages.roadtx.dist
+- python312Packages.roadlib
+- python312Packages.roadlib.dist
+- python312Packages.roadrecon
+- python312Packages.roadrecon.dist
+- python312Packages.roadtools
+- python312Packages.roadtools.dist
+- python312Packages.roadtx
+- python312Packages.roadtx.dist

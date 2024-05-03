@@ -1,42 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2n-tls: 1.4.12 -> 1.4.14
-Date: Fri, 03 May 2024 21:07:12 +0000
-Message-ID: <308888.patch.4040c21ed8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <308888@nixpkgs.nixlore.dev>
-References: <308888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-bitcoin-exporter: expose package option
+Date: Fri, 03 May 2024 21:09:17 +0000
+Message-ID: <308796.merged.1714770557@nixpkgs.nixlore.dev>
+In-Reply-To: <308796@nixpkgs.nixlore.dev>
+References: <308796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308888/commits/4040c21ed8e7196b1883ce4672993109cbc04871
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308796
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/s2n-tls/compare/v1.4.12...v1.4.14
-Changes:
-- https://github.com/aws/s2n-tls/releases/tag/v1.4.13
-- https://github.com/aws/s2n-tls/releases/tag/v1.4.14
----
- pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
-index 36f11372775d..60e6eaf5b535 100644
---- a/pkgs/development/libraries/s2n-tls/default.nix
-+++ b/pkgs/development/libraries/s2n-tls/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.4.12";
-+  version = "1.4.14";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-gOCnRuJ1YM+SkrOJ/5TGANl442e7Umh3HK5DFNLJi/A=";
-+    hash = "sha256-FEEjsJ5l87yuFDDzJPcAQ0O7OG6neK5PX+DMY5OIKJM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as 23f72abf0cf1bff3fa34abb93448c4987ccb807a.

@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] buildGoModule: find build/test targets with `go list`
-Date: Fri, 03 May 2024 12:22:38 +0000
-Message-ID: <284568.rc1589129755@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 12:24:30 +0000
+Message-ID: <284568.rc1589131427@nixpkgs.nixlore.dev>
 In-Reply-To: <284568.patch.ef1d463af670@nixpkgs.nixlore.dev>
 References: <284568@nixpkgs.nixlore.dev> <284568.patch.ef1d463af670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568#discussion_r1589129755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568#discussion_r1589131427
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -304,7 +356,9 @@ let
+> @@ -226,13 +248,23 @@ let
 > [...]
-> -lib.warnIf (buildFlags != "" || buildFlagsArray != "")
-> +  lib.warnIf
-> +  (buildFlags != "" || buildFlagsArray != "")
->    "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
-> -lib.warnIf (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
-> +  lib.warnIf
-> +  (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
->    package
+> +        read -ra flags < <(collectFlags)
+> +        if [[ -n "$subPackages" ]]; then
+> +          local subPkgs
+> +          read -ra subPkgs < <(echo "$subPackages" | sed "s,\(^\| \),\1./,g")
+> +          go list \
+> +              -f '{{ .Dir }}' \
+> +              "''${flags[@]}" \
+> +              "''${subPkgs[@]}" | \
 
-Please undo the formatting, to have less noise
+Can we fallback this to ./... to avoid the duplication?

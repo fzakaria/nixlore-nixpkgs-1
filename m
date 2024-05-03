@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slumber: init at 1.0.1
-Date: Fri, 03 May 2024 09:50:43 +0000
-Message-ID: <308200.r2037791734@nixpkgs.nixlore.dev>
-In-Reply-To: <308200@nixpkgs.nixlore.dev>
-References: <308200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asm-lsp: 0.4.2 -> 0.6.0
+Date: Fri, 03 May 2024 09:50:45 +0000
+Message-ID: <308506.c2092673098@nixpkgs.nixlore.dev>
+In-Reply-To: <308506@nixpkgs.nixlore.dev>
+References: <308506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308200#pullrequestreview-2037791734
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308506#issuecomment-2092673098
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Ofborg seems to be failing still, could you resolve the eval error?

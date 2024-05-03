@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_compcert:_3.13.1_=E2=86=92_3.14?=
-Date: Fri, 03 May 2024 10:13:12 +0000
-Message-ID: <308752.r2037830840@nixpkgs.nixlore.dev>
-In-Reply-To: <308752@nixpkgs.nixlore.dev>
-References: <308752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: add wrapGAppsHook3 to fix file dialog
+Date: Fri, 03 May 2024 10:14:51 +0000
+Message-ID: <308757.c2092711128@nixpkgs.nixlore.dev>
+In-Reply-To: <308757@nixpkgs.nixlore.dev>
+References: <308757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308752#pullrequestreview-2037830840
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308757#issuecomment-2092711128
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+the qt file choose doesn't pop up without this change. Previously the app would just exit/crash, when it tried to show a file choose pop-up.

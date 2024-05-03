@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opustags: 1.9.0 -> 1.10.0
-Date: Fri, 03 May 2024 12:26:40 +0000
-Message-ID: <308786.patch.492f7b448438@nixpkgs.nixlore.dev>
-In-Reply-To: <308786@nixpkgs.nixlore.dev>
-References: <308786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 3.5.13 -> 3.5.14
+Date: Fri, 03 May 2024 12:27:09 +0000
+Message-ID: <308773.merged.1714739229@nixpkgs.nixlore.dev>
+In-Reply-To: <308773@nixpkgs.nixlore.dev>
+References: <308773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308786/commits/492f7b4484384b979358c29e571418ba49c2e838
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308773
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/opustags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/opustags/default.nix b/pkgs/applications/audio/opustags/default.nix
-index 314d475a04ed..7978e4864ac4 100644
---- a/pkgs/applications/audio/opustags/default.nix
-+++ b/pkgs/applications/audio/opustags/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opustags";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "fmang";
-     repo = "opustags";
-     rev = version;
--    sha256 = "sha256-cRDyE6/nv8g0OWxZ/AqfwVrk3cSIycvbjvQm9CyQK7g=";
-+    sha256 = "sha256-2t6fhA1s1sKpHTmaMtK+DZ8xLpS6ntq33b4ycuMc8x8=";
-   };
- 
- 
+Merged into master as 5c95d720282c70aae65447fe21c380a319010d17.

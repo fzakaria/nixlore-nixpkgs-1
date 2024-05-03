@@ -1,91 +1,87 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] SDL_sound: migrate to by-name
-Date: Fri, 03 May 2024 03:48:27 +0000
-Message-ID: <308701.patch.8da03f65bae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] SDL_stretch: migrate to by-name
+Date: Fri, 03 May 2024 03:48:28 +0000
+Message-ID: <308701.patch.368e31ee85bb@nixpkgs.nixlore.dev>
 In-Reply-To: <308701@nixpkgs.nixlore.dev>
 References: <308701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/8da03f65bae7133f43f945a327be6f0799c1274f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/368e31ee85bb53b46d5c1337987df07f6716ef01
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL_sound/package.nix         | 22 +++++++++++++++++++
- .../libraries/SDL_sound/default.nix           | 22 -------------------
+ pkgs/by-name/sd/SDL_stretch/package.nix       | 20 +++++++++++++++++++
+ .../libraries/SDL_stretch/default.nix         | 20 -------------------
  pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 22 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL_sound/package.nix
- delete mode 100644 pkgs/development/libraries/SDL_sound/default.nix
+ 3 files changed, 20 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_stretch/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL_stretch/default.nix
 
-diff --git a/pkgs/by-name/sd/SDL_sound/package.nix b/pkgs/by-name/sd/SDL_sound/package.nix
+diff --git a/pkgs/by-name/sd/SDL_stretch/package.nix b/pkgs/by-name/sd/SDL_stretch/package.nix
 new file mode 100644
-index 000000000000..bdc97e98f341
+index 000000000000..99f86dd258b3
 --- /dev/null
-+++ b/pkgs/by-name/sd/SDL_sound/package.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, lib, fetchurl, SDL, libvorbis, flac, libmikmod }:
++++ b/pkgs/by-name/sd/SDL_stretch/package.nix
+@@ -0,0 +1,20 @@
++{ lib, stdenv, fetchurl, SDL }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "SDL_sound";
-+  version = "1.0.3";
++  pname = "SDL_stretch";
++  version = "0.3.1";
 +
 +  src = fetchurl {
-+    url = "https://icculus.org/SDL_sound/downloads/${pname}-${version}.tar.gz";
-+    sha256 = "1pz6g56gcy7pmmz3hhych3iq9jvinml2yjz15fjqjlj8pc5zv69r";
++    url = "mirror://sourceforge/sdl-stretch/${version}/${pname}-${version}.tar.bz2";
++    sha256 = "1mzw68sn4yxbp8429jg2h23h8xw2qjid51z1f5pdsghcn3x0pgvw";
 +  };
 +
-+  buildInputs = [ SDL libvorbis flac libmikmod ];
-+
-+  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++  buildInputs = [ SDL ];
 +
 +  meta = with lib; {
-+    description = "SDL sound library";
-+    platforms = platforms.unix;
-+    license = licenses.lgpl21;
-+    homepage = "https://www.icculus.org/SDL_sound/";
++     description = "Stretch Functions For SDL";
++     homepage = "https://sdl-stretch.sourceforge.net/";
++     license = licenses.lgpl2;
++     platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/libraries/SDL_sound/default.nix b/pkgs/development/libraries/SDL_sound/default.nix
+diff --git a/pkgs/development/libraries/SDL_stretch/default.nix b/pkgs/development/libraries/SDL_stretch/default.nix
 deleted file mode 100644
-index bdc97e98f341..000000000000
---- a/pkgs/development/libraries/SDL_sound/default.nix
+index 99f86dd258b3..000000000000
+--- a/pkgs/development/libraries/SDL_stretch/default.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
--{ stdenv, lib, fetchurl, SDL, libvorbis, flac, libmikmod }:
+@@ -1,20 +0,0 @@
+-{ lib, stdenv, fetchurl, SDL }:
 -
 -stdenv.mkDerivation rec {
--  pname = "SDL_sound";
--  version = "1.0.3";
+-  pname = "SDL_stretch";
+-  version = "0.3.1";
 -
 -  src = fetchurl {
--    url = "https://icculus.org/SDL_sound/downloads/${pname}-${version}.tar.gz";
--    sha256 = "1pz6g56gcy7pmmz3hhych3iq9jvinml2yjz15fjqjlj8pc5zv69r";
+-    url = "mirror://sourceforge/sdl-stretch/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "1mzw68sn4yxbp8429jg2h23h8xw2qjid51z1f5pdsghcn3x0pgvw";
 -  };
 -
--  buildInputs = [ SDL libvorbis flac libmikmod ];
--
--  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
+-  buildInputs = [ SDL ];
 -
 -  meta = with lib; {
--    description = "SDL sound library";
--    platforms = platforms.unix;
--    license = licenses.lgpl21;
--    homepage = "https://www.icculus.org/SDL_sound/";
+-     description = "Stretch Functions For SDL";
+-     homepage = "https://sdl-stretch.sourceforge.net/";
+-     license = licenses.lgpl2;
+-     platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86af9344f401..981015b4b165 100644
+index 981015b4b165..3e707ede6126 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -24297,8 +24297,6 @@ with pkgs;
  
    SDL_net = callPackage ../development/libraries/SDL_net { };
  
--  SDL_sound = callPackage ../development/libraries/SDL_sound { };
+-  SDL_stretch= callPackage ../development/libraries/SDL_stretch { };
 -
-   SDL_stretch= callPackage ../development/libraries/SDL_stretch { };
- 
    SDL_ttf = callPackage ../development/libraries/SDL_ttf { };
+ 
+   SDL2 = callPackage ../development/libraries/SDL2 {

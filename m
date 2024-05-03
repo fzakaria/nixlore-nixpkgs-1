@@ -1,101 +1,39 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] bcachefs-tools: reformat using nixfmt-rfc-style, use lib. explicitly
-Date: Fri, 03 May 2024 07:52:28 +0000
-Message-ID: <308738.patch.f2033d6f01c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] lacus: 1.8.0 -> 1.9.0
+Date: Fri, 03 May 2024 07:52:29 +0000
+Message-ID: <308738.patch.78860188f15b@nixpkgs.nixlore.dev>
 In-Reply-To: <308738@nixpkgs.nixlore.dev>
 References: <308738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/f2033d6f01c95971d42e1f4635ab9d92bcd24513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/78860188f15b81f8deea3771a9c5c772880fb3b5
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../filesystems/bcachefs-tools/default.nix    | 60 ++++++++++---------
- 1 file changed, 32 insertions(+), 28 deletions(-)
+ pkgs/by-name/la/lacus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index a8802afcb962..4170271f4a79 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -1,26 +1,27 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, libuuid
--, libsodium
--, keyutils
--, liburcu
--, zlib
--, libaio
--, zstd
--, lz4
--, attr
--, udev
--, nixosTests
--, fuse3
--, cargo
--, rustc
--, rustPlatform
--, makeWrapper
--, writeScript
--, python3
--, fuseSupport ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libuuid,
-+  libsodium,
-+  keyutils,
-+  liburcu,
-+  zlib,
-+  libaio,
-+  zstd,
-+  lz4,
-+  attr,
-+  udev,
-+  nixosTests,
-+  fuse3,
-+  cargo,
-+  rustc,
-+  rustPlatform,
-+  makeWrapper,
-+  writeScript,
-+  python3,
-+  fuseSupport ? false,
- }:
+diff --git a/pkgs/by-name/la/lacus/package.nix b/pkgs/by-name/la/lacus/package.nix
+index 1bef9b506093..873fce501507 100644
+--- a/pkgs/by-name/la/lacus/package.nix
++++ b/pkgs/by-name/la/lacus/package.nix
+@@ -5,14 +5,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -68,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
-   ] ++ lib.optional fuseSupport "BCACHEFS_FUSE=1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lacus";
+-  version = "1.8.0";
++  version = "1.9.0";
+   pyproject = true;
  
--
-   # FIXME: Try enabling this once the default linux kernel is at least 6.7
-   doCheck = false; # needs bcachefs module loaded on builder
- 
-@@ -107,11 +107,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tool for managing bcachefs filesystems";
-     homepage = "https://bcachefs.org/";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ davidak johnrtitor Madouura ];
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      davidak
-+      johnrtitor
-+      Madouura
-+    ];
-+    platforms = lib.platforms.linux;
+   src = fetchFromGitHub {
+     owner = "ail-project";
+     repo = "lacus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3sgTt3SsasltChCqHAWyujtUvoLwHWZzfWwlfnJA+zE=";
++    hash = "sha256-VFNW13PupJOroIhqnuLOq3mqU9nXEy1hmjHBQfErSN8=";
    };
- })
+ 
+   nativeBuildInputs = with python3.pkgs; [

@@ -1,98 +1,101 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] SDL2_pango: refactor
-Date: Fri, 03 May 2024 03:48:37 +0000
-Message-ID: <308701.patch.2b4c724097e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] SDL2_ttf: refactor
+Date: Fri, 03 May 2024 03:48:38 +0000
+Message-ID: <308701.patch.5c5e9658c9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <308701@nixpkgs.nixlore.dev>
 References: <308701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/2b4c724097e9f4a453be722c26e6b740aa7a23ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/5c5e9658c9b15b54ba025ff1b3df91fe50845570
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- strictDeps
 - add lib.teams.sdl.members
-- remove @rradiol (since inactive, #290642)
 ---
- pkgs/by-name/sd/SDL2_Pango/package.nix | 48 ++++++++++++++------------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ pkgs/by-name/sd/SDL2_ttf/package.nix | 58 +++++++++++++++++++++-------
+ 1 file changed, 44 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_Pango/package.nix b/pkgs/by-name/sd/SDL2_Pango/package.nix
-index e81d392ca6d6..8394e3d41649 100644
---- a/pkgs/by-name/sd/SDL2_Pango/package.nix
-+++ b/pkgs/by-name/sd/SDL2_Pango/package.nix
-@@ -1,48 +1,50 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, autoreconfHook
--, pkg-config
--, freetype
--, pango
--, SDL2
--, darwin
+diff --git a/pkgs/by-name/sd/SDL2_ttf/package.nix b/pkgs/by-name/sd/SDL2_ttf/package.nix
+index 3407478b39b1..ddc34a6ededd 100644
+--- a/pkgs/by-name/sd/SDL2_ttf/package.nix
++++ b/pkgs/by-name/sd/SDL2_ttf/package.nix
+@@ -1,32 +1,62 @@
+-{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2, freetype, harfbuzz, libGL, testers }:
 +{
 +  lib,
 +  SDL2,
-+  autoreconfHook,
 +  darwin,
-+  fetchFromGitHub,
++  fetchurl,
 +  freetype,
-+  pango,
++  harfbuzz,
++  libGL,
 +  pkg-config,
 +  stdenv,
- }:
++  testers,
++}:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl2-pango";
-   version = "2.1.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "SDL2_ttf";
+   version = "2.22.0";
  
-   src = fetchFromGitHub {
-     owner = "markuskimius";
-     repo = "SDL2_Pango";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-8SL5ylxi87TuKreC8m2kxlLr8rcmwYYvwkp4vQZ9dkc=";
+   src = fetchurl {
+-    url = "https://www.libsdl.org/projects/SDL_ttf/release/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    url = "https://www.libsdl.org/projects/SDL_ttf/release/SDL2_ttf-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-1Iy9HOR1ueF4IGvzty1Wtm2E1E9krAWAMyg5YjTWdyM=";
    };
  
--  outputs = [ "out" "dev" ];
--
--  strictDeps = true;
--
-   nativeBuildInputs = [
+-  configureFlags = [ "--disable-harfbuzz-builtin" ]
+-    ++ lib.optionals stdenv.isDarwin [ "--disable-sdltest" ];
++  nativeBuildInputs = [
 +    SDL2
-     autoreconfHook
-     pkg-config
--    SDL2
-   ];
++    pkg-config
++  ];
  
-   buildInputs = [
+-  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
 +    SDL2
-     freetype
-     pango
--    SDL2
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.libobjc
-   ];
++    freetype
++    harfbuzz
++  ]
++  ++ lib.optionals (!stdenv.isDarwin) [
++    libGL
++  ]
++  ++ lib.optionalss stdenv.isDarwin [
++    darwin.libobjc
++  ];
  
--  meta = with lib; {
--    description = "A library for graphically rendering internationalized and tagged text in SDL2 using TrueType fonts";
-+  outputs = [ "out" "dev" ];
-+
+-  buildInputs = [ SDL2 freetype harfbuzz ]
+-    ++ lib.optional (!stdenv.isDarwin) libGL
+-    ++ lib.optional stdenv.isDarwin darwin.libobjc;
++  configureFlags = [
++    (lib.enableFeature false "harfbuzz-builtin")
++    (lib.enableFeature (!stdenv.isDarwin) "sdltest")
++  ];
+ 
+-  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+-    package = finalAttrs.finalPackage;
 +  strictDeps = true;
 +
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
+   };
+ 
+-  meta = with lib; {
+-    description = "Support for TrueType (.ttf) font files with Simple Directmedia Layer";
+-    platforms = platforms.unix;
+-    license = licenses.zlib;
 +  meta = {
-     homepage = "https://github.com/markuskimius/SDL2_Pango";
--    license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ rardiol ];
--    platforms = platforms.all;
-+    description = "A library for graphically rendering internationalized and tagged text in SDL2 using TrueType fonts";
-+    license = lib.licenses.lgpl21Plus;
+     homepage = "https://github.com/libsdl-org/SDL_ttf";
++    description = "Support for TrueType (.ttf) font files with Simple Directmedia Layer";
++    license = lib.licenses.zlib;
 +    maintainers = lib.teams.sdl.members
 +                  ++ (with lib.maintainers; [ ]);
 +    inherit (SDL2.meta) platforms;
+     pkgConfigModules = [ "SDL2_ttf" ];
    };
--}
-+})
+ })

@@ -1,52 +1,53 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: add tests for `--json` and `--configuration-revision` flags of `nixos-version`
-Date: Fri, 03 May 2024 15:49:17 +0000
-Message-ID: <308837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: add configuration revision tests
+Date: Fri, 03 May 2024 15:49:18 +0000
+Message-ID: <308837.patch.0887fd8696e0@nixpkgs.nixlore.dev>
+In-Reply-To: <308837@nixpkgs.nixlore.dev>
+References: <308837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308837/commits/0887fd8696e0d3a8d7f676e04b9ca1d638219042
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The added tests ensure that `nixos-version --json` and `nixos-version --configuration-revision` return the git revision set via `system.configurationRevision`.
-
-I erroneously opened https://github.com/NixOS/nixpkgs/issues/303945, because I thought this functionality was broken, but I had just removed `system.configurationRevision` from my config by mistake.
-The test ensures this functionality is working as intended.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The added tests ensure that nixos-version --json and --configuration-revision
+return the git revision set via system.configurationRevision.
+I erroneously opened https://github.com/NixOS/nixpkgs/issues/303945, because
+I thought this functionality was broken, but I had just removed configurationRevision
+from my config by mistake.
+The test ensures this is working as intended.
 ---
+ nixos/tests/misc.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308837
-base-commit: 5fd8536a9a5932d4ae8de52b7dc08d92041237fc
+diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
+index e7842debba7a..232cdaa5bdd6 100644
+--- a/nixos/tests/misc.nix
++++ b/nixos/tests/misc.nix
+@@ -2,6 +2,7 @@
+ 
+ import ./make-test-python.nix ({ lib, pkgs, ...} : let
+   foo = pkgs.writeText "foo" "Hello World";
++  fakeSelfDotRev = "a5c58fc8bea401cea8db100cfa41431679716d81";
+ in {
+   name = "misc";
+   meta.maintainers = with lib.maintainers; [ eelco ];
+@@ -40,6 +41,7 @@ in {
+       boot.kernel.sysctl."vm.swappiness" = 1;
+       boot.kernelParams = [ "vsyscall=emulate" ];
+       system.extraDependencies = [ foo ];
++      system.configurationRevision = fakeSelfDotRev;
+     };
+ 
+   testScript =
+@@ -68,6 +70,8 @@ in {
+ 
+       with subtest("nixos-version"):
+           machine.succeed("[ `nixos-version | wc -w` = 2 ]")
++          machine.succeed("nixos-version --configuration-revision | grep ${fakeSelfDotRev}")
++          machine.succeed("nixos-version --json | grep ${fakeSelfDotRev}")
+ 
+       with subtest("nixos-rebuild"):
+           assert "NixOS module" in machine.succeed("nixos-rebuild --help")

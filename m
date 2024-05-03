@@ -1,19 +1,27 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeclarity: fix Darwin build
-Date: Fri, 03 May 2024 01:11:29 +0000
-Message-ID: <308153.c2091990539@nixpkgs.nixlore.dev>
-In-Reply-To: <308153@nixpkgs.nixlore.dev>
-References: <308153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Fri, 03 May 2024 01:15:13 +0000
+Message-ID: <308426.rc1588587293@nixpkgs.nixlore.dev>
+In-Reply-To: <308426.rc1588390536@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev> <308426.rc1588390536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308153#issuecomment-2091990539
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#discussion_r1588587293
+X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308153` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/nextcloud-client-bin/package.nix b/pkgs/by-name/ne/nextcloud-client-bin/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +let
+> +  inherit (stdenv) targetPlatform;
+> +  ARCH = if targetPlatform.isArch64 then "arm64" else "x64";
+> +in stdenv.mkDerivation (finalAttrs: {
+> +  pname = "nextcloud-client-bin";
+> +  version = "3.13.0";
+> +  src = fetchurl {
+> +    url = "https://github.com/nextcloud-releases/desktop/releases/latest/download/Nextcloud-3.13.0.pkg";
 
-  1 package failed to build:
-
-- kubeclarity
+Changed per advice.

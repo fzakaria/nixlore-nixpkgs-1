@@ -1,51 +1,56 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "0xb10c" <b10c@b10c.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin-prometheus-exporter: 0.5.0 -> 0.7.0
-Date: Fri, 03 May 2024 12:23:57 +0000
-Message-ID: <308785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin-prometheus-exporter: 0.5.0 -> 0.7.0
+Date: Fri, 03 May 2024 12:23:58 +0000
+Message-ID: <308785.patch.4db633d65c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <308785@nixpkgs.nixlore.dev>
+References: <308785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308785/commits/4db633d65c3c67dc72b6634b83c899c9c37f7a36
 X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jvstein/bitcoin-prometheus-exporter/blob/master/CHANGELOG.md and https://github.com/jvstein/bitcoin-prometheus-exporter/compare/v0.5.0...v0.7.0
-
-Also drops the https://github.com/jvstein/bitcoin-prometheus-exporter/pull/11 patch and disables building with the makefile, as we don't want to build the docker containers (https://github.com/jvstein/bitcoin-prometheus-exporter/blob/v0.7.0/Makefile).
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Drops the https://github.com/jvstein/bitcoin-prometheus-exporter/pull/11
+patch and disables building with the make file, as we don't want to
+build the docker containers (https://github.com/jvstein/bitcoin-prometheus-exporter/blob/v0.7.0/Makefile).
 ---
+ .../monitoring/prometheus/bitcoin-exporter.nix    | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308785
-base-commit: eba1ebd6095dc1552a7708ed55070cc788e4a835
+diff --git a/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix b/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
+index f2d50fe85014..2a1c3d32fa63 100644
+--- a/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/bitcoin-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bitcoin-prometheus-exporter";
+-  version = "0.5.0";
++  version = "0.7.0";
+ 
+   format = "other";
+ 
+@@ -10,17 +10,12 @@ python3Packages.buildPythonApplication rec {
+     owner = "jvstein";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0l0j6dyb0vflh386z3g8srysay5sf47g5rg2f5xrkckv86rjr115";
++    sha256 = "sha256-ZWr+bBNnRYzqjatOJ4jYGzvTyfheceY2UDvG4Juvo5I=";
+   };
+ 
+-  patches = [
+-    # remove after update to new release
+-    (fetchpatch {
+-      name = "configurable-listening-address.patch";
+-      url = "https://patch-diff.githubusercontent.com/raw/jvstein/bitcoin-prometheus-exporter/pull/11.patch";
+-      sha256 = "0a2l8aqgprc1d5k8yg1gisn6imh9hzg6j0irid3pjvp5i5dcnhyq";
+-    })
+-  ];
++  # Copying bitcoind-monitor.py is enough.
++  # The makefile builds docker containers.
++  dontBuild = true;
+ 
+   propagatedBuildInputs = with python3Packages; [ prometheus-client bitcoinlib riprova ];
+ 

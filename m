@@ -1,51 +1,43 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "Rvfg" <i@rvf6.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
-Date: Fri, 03 May 2024 06:27:22 +0000
-Message-ID: <308725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5: substitute path in all desktop files and dbus service files
+Date: Fri, 03 May 2024 06:27:23 +0000
+Message-ID: <308725.patch.bab0370ccaa9@nixpkgs.nixlore.dev>
+In-Reply-To: <308725@nixpkgs.nixlore.dev>
+References: <308725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725/commits/bab0370ccaa9fbf1e6f83e892ff38bc85b545e2c
 X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fcitx5 does not load addons properly if activated by dbus.
-
-This PR substitutes the Exec path in fcitx5 dbus service file to fix it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/inputmethods/fcitx5/with-addons.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308725
-base-commit: 4f554f0ff09c4cd34ca201c759c29008d1010eac
+diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+index 614074595f51..58175eedade8 100644
+--- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
++++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+@@ -36,13 +36,13 @@ symlinkJoin {
+       wrapProgram $out/bin/fcitx5-config-qt --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5"
+     ''}
+ 
+-    desktop=share/applications/org.fcitx.Fcitx5.desktop
+-    autostart=etc/xdg/autostart/org.fcitx.Fcitx5.desktop
+-    rm $out/$desktop
+-    rm $out/$autostart
+-    cp ${fcitx5}/$desktop $out/$desktop
+-    sed -i $out/$desktop -e "s|^Exec=.*|Exec=$out/bin/fcitx5|g"
+-    ln -s $out/$desktop $out/$autostart
++    pushd $out
++    grep -Rl --include=\*.{desktop,service} share/applications etc/xdg/autostart share/dbus-1/services -e ${fcitx5} | while read -r file; do
++      rm $file
++      cp ${fcitx5}/$file $file
++      substituteInPlace $file --replace-fail ${fcitx5} $out
++    done
++    popd
+   '';
+ 
+   inherit (fcitx5) meta;

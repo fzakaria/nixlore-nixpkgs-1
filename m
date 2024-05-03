@@ -1,25 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
-Date: Fri, 03 May 2024 18:38:15 +0000
-Message-ID: <308801.c2093558900@nixpkgs.nixlore.dev>
-In-Reply-To: <308801@nixpkgs.nixlore.dev>
-References: <308801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin-ffmpeg: update, fix build
+Date: Fri, 03 May 2024 18:44:22 +0000
+Message-ID: <308845.merged.1714761862@nixpkgs.nixlore.dev>
+In-Reply-To: <308845@nixpkgs.nixlore.dev>
+References: <308845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-2093558900
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308845
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing to keep in mind is the existence of #307562.
-
-I did see that issue. I haven't tested against https://github.com/NixOS/nixpkgs/pull/307562#issuecomment-2087015893 yet, but I'll do so shortly and paste the results. I started this PR as a 1-to-1 port of the perl code, so I'm "hoping" that this issue is also present in this PR, then they can be addressed together.
-
-> port the fstab handling to the same logic the .mount unit uses.
-
-That sounds great, I believe the logic was if any of the mount options change (and nothing else changed), reload the unit, otherwise restart it?
-
-> I don't think we should rush this before 24.05 branch-off.
-
-Definitely no rush
+Merged into master as d716a0aa2bd0ee610308f4dbaa7ef938e8dc50e4.

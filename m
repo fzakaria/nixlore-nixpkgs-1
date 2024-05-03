@@ -1,19 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.icoextract: 0.1.4 -> 0.1.5
-Date: Fri, 03 May 2024 00:57:40 +0000
-Message-ID: <308618.r2037166115@nixpkgs.nixlore.dev>
-In-Reply-To: <308618@nixpkgs.nixlore.dev>
-References: <308618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat-matrix: substitute matrix_upload
+Date: Fri, 03 May 2024 00:59:24 +0000
+Message-ID: <308652.c2091971952@nixpkgs.nixlore.dev>
+In-Reply-To: <308652@nixpkgs.nixlore.dev>
+References: <308652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308618#pullrequestreview-2037166115
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308652#issuecomment-2091971952
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308652` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+- weechatScripts.weechat-matrix

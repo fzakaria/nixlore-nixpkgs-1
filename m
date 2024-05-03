@@ -1,63 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.133.5 -> 0.133.7
-Date: Fri, 03 May 2024 21:39:58 +0000
-Message-ID: <308893.patch.759c4539004e@nixpkgs.nixlore.dev>
-In-Reply-To: <308893@nixpkgs.nixlore.dev>
-References: <308893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redisinsight: 2.32 -> 2.48.0
+Date: Fri, 03 May 2024 21:56:34 +0000
+Message-ID: <308894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308893/commits/759c4539004e442863ebd487c0d25319a94720c9
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308894
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zed-industries/zed/compare/refs/tags/v0.133.5...0.133.7
+## Description of changes
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.133.7
+Releases: https://github.com/RedisInsight/RedisInsight/releases
+
+This PR bumps the version of the `redisinsight` package.
+
+The webpack build-time has become much longer since the `2.32`, so don't worry if it seems like nothing is happening during the build process.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ze/zed-editor/Cargo.lock  | 3 ++-
- pkgs/by-name/ze/zed-editor/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zed-editor/Cargo.lock b/pkgs/by-name/ze/zed-editor/Cargo.lock
-index b45efeb690f5..fd193939f3de 100644
---- a/pkgs/by-name/ze/zed-editor/Cargo.lock
-+++ b/pkgs/by-name/ze/zed-editor/Cargo.lock
-@@ -4088,6 +4088,7 @@ name = "fsevent"
- version = "0.1.0"
- dependencies = [
-  "bitflags 2.4.2",
-+ "core-foundation",
-  "fsevent-sys 3.1.0",
-  "parking_lot",
-  "tempfile",
-@@ -12607,7 +12608,7 @@ dependencies = [
- 
- [[package]]
- name = "zed"
--version = "0.133.5"
-+version = "0.133.7"
- dependencies = [
-  "activity_indicator",
-  "anyhow",
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 9c79b602b469..cc33e17a3f35 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -27,13 +27,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zed";
--  version = "0.133.5";
-+  version = "0.133.7";
- 
-   src = fetchFromGitHub {
-     owner = "zed-industries";
-     repo = "zed";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-52vWOlaxVcjlKLrBW+anh6i7kfBCD5cTHWcjLFiY9BA=";
-+    hash = "sha256-alhOAcp4aika+v9FWnM2UWVLmzXnAhJD0z2WnYwDN8k=";
-     fetchSubmodules = true;
-   };
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308894
+base-commit: 33d738eb12b97f0865efe8e1b5aff34daf1b5826

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioairzone-cloud: 0.4.7 -> 0.5.0
-Date: Fri, 03 May 2024 10:48:46 +0000
-Message-ID: <301860.closed.1714733326@nixpkgs.nixlore.dev>
-In-Reply-To: <301860@nixpkgs.nixlore.dev>
-References: <301860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stripe: 8.9.0 -> 9.1.0
+Date: Fri, 03 May 2024 16:04:39 +0000
+Message-ID: <301978.c2093305007@nixpkgs.nixlore.dev>
+In-Reply-To: <301978@nixpkgs.nixlore.dev>
+References: <301978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301860
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301978#issuecomment-2093305007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

@@ -1,59 +1,15 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] forge-sparks: 0.2.0 -> 0.3.0
-Date: Fri, 03 May 2024 15:18:55 +0000
-Message-ID: <308825.patch.478d5802338d@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge master into staging-next
+Date: Fri, 03 May 2024 15:18:56 +0000
+Message-ID: <308825.patch.1b295167ffef@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/478d5802338d56488769f0fddcb2872696a6f167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/1b295167ffef832dfe8fd81df32603e12abaa6c4
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-sparks/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forge-sparks/package.nix b/pkgs/by-name/fo/forge-sparks/package.nix
-index 5a1601004706..f7fb36ad2c60 100644
---- a/pkgs/by-name/fo/forge-sparks/package.nix
-+++ b/pkgs/by-name/fo/forge-sparks/package.nix
-@@ -17,15 +17,15 @@
- , wrapGAppsHook4
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "forge-sparks";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rafaelmardojai";
--    repo = pname;
--    rev = version;
--    hash = "sha256-kUvUAJLCqIQpjm8RzAZaHVkdDCD9uKSQz9cYN60xS+4=";
-+    repo = "forge-sparks";
-+    rev = finalAttrs.version;
-+    hash = "sha256-1Aq9Bv1UEckoA9IkQ9++rM6623GD41hgBJoeXKr2ipM=";
-     fetchSubmodules = true;
-   };
- 
-@@ -59,12 +59,12 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/rafaelmardojai/forge-sparks/releases/tag/${finalAttrs.version}";
-     description = "Get Git forges notifications";
-     homepage = "https://github.com/rafaelmardojai/forge-sparks";
--    changelog = "https://github.com/rafaelmardojai/forge-sparks/releases/tag/${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ michaelgrahamevans ];
-     mainProgram = "forge-sparks";
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-     platforms = platforms.linux;
-   };
--}
-+})
+[nixlore: commit 1b295167ffef832dfe8fd81df32603e12abaa6c4 is a merge and has no patch of its own.]

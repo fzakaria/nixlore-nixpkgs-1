@@ -1,23 +1,21 @@
-From: "bobrippling" <bobrippling@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ebusd: clean up module
-Date: Fri, 03 May 2024 07:35:12 +0000
-Message-ID: <308500.rc1588842205@nixpkgs.nixlore.dev>
-In-Reply-To: <308500.rc1588798648@nixpkgs.nixlore.dev>
-References: <308500@nixpkgs.nixlore.dev> <308500.rc1588798648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: fix incorrect documention about `extraConfig`
+Date: Fri, 03 May 2024 07:52:50 +0000
+Message-ID: <308531.r2037597860@nixpkgs.nixlore.dev>
+In-Reply-To: <308531@nixpkgs.nixlore.dev>
+References: <308531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308500#discussion_r1588842205
-X-GitHub-Login: bobrippling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308531#pullrequestreview-2037597860
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/ebusd.nix b/nixos/modules/services/home-automation/ebusd.nix
-> @@ -81,7 +49,7 @@ in
->        type = types.str;
->        default = "https://cfg.ebusd.eu/";
->        description = ''
-> -        Read CSV config files from PATH (local folder or HTTPS URL) [https://cfg.ebusd.eu/]
-> +        Directory to read CSV config files from. This can be a local folder or an URL.
+Changes requested.
 
-Sorted 👍
+Please title the commit (and PR) in the format
+```
+nixos/networkmanager: ...
+```
+as per the contribution guidelines on commits.

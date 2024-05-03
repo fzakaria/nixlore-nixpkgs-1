@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.domeneshop: 0.4.3 -> 0.4.4
-Date: Fri, 03 May 2024 07:36:39 +0000
-Message-ID: <308650.merged.1714721799@nixpkgs.nixlore.dev>
-In-Reply-To: <308650@nixpkgs.nixlore.dev>
-References: <308650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.airthings-ble: 0.7.1 -> 0.8.0
+Date: Fri, 03 May 2024 07:37:53 +0000
+Message-ID: <308731.c2092471506@nixpkgs.nixlore.dev>
+In-Reply-To: <308731@nixpkgs.nixlore.dev>
+References: <308731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308650
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308731#issuecomment-2092471506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5153d1bf7782bae1efb7981e0ab3c54c532e1f.
+Result of `nixpkgs-review pr 308731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.airthings_ble
+- python311Packages.airthings-ble
+- python311Packages.airthings-ble.dist
+- python312Packages.airthings-ble
+- python312Packages.airthings-ble.dist

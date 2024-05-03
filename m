@@ -1,31 +1,68 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbirdPackages.thunderbird-102: convert to a `throw`
-Date: Fri, 03 May 2024 14:35:42 +0000
-Message-ID: <308820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbirdPackages.thunderbird-102: remove
+Date: Fri, 03 May 2024 14:35:43 +0000
+Message-ID: <308820.patch.47f2d764008a@nixpkgs.nixlore.dev>
+In-Reply-To: <308820@nixpkgs.nixlore.dev>
+References: <308820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308820/commits/47f2d764008ab3a6f7347eeb61b98fce77a83734
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Build-related checkboxes: N/A
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mailreaders/thunderbird/packages.nix      | 39 +------------------
+ 1 file changed, 1 insertion(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308820
-base-commit: bb80a12f1fd61545a6bb540543fb70a111e74d35
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 5a55476d4b9e..74fdf44742d8 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -3,44 +3,7 @@
+ rec {
+   thunderbird = thunderbird-115;
+ 
+-  thunderbird-102 = (buildMozillaMach rec {
+-    pname = "thunderbird";
+-    version = "102.14.0";
+-    application = "comm/mail";
+-    applicationName = "Mozilla Thunderbird";
+-    binaryName = pname;
+-    src = fetchurl {
+-      url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-      hash = "sha512-SuPyFoM67FVCH4J9VbwbX8LwrU/v7LJ3JKW+MxjDUd8k0wpIl7kk5zPtLjmVvihLbRNQSdRgARQ/sclh/vwYMA==";
+-    };
+-    extraPatches = [
+-      # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+-      ./no-buildconfig.patch
+-    ];
+-
+-    meta = with lib; {
+-      changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
+-      description = "A full-featured e-mail client";
+-      homepage = "https://thunderbird.net/";
+-      mainProgram = "thunderbird";
+-      maintainers = with maintainers; [ eelco lovesegfault pierron vcunat ];
+-      platforms = platforms.unix;
+-      badPlatforms = platforms.darwin;
+-      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
+-                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+-      license = licenses.mpl20;
+-      knownVulnerabilities = [ "Thunderbird 102 support has ended" ];
+-    };
+-    updateScript = callPackage ./update.nix {
+-      attrPath = "thunderbird-unwrapped";
+-      versionPrefix = "102";
+-    };
+-  }).override {
+-    geolocationSupport = false;
+-    webrtcSupport = false;
+-
+-    pgoSupport = false; # console.warn: feeds: "downloadFeed: network connection unavailable"
+-  };
++  thunderbird-102 = throw "Thunderbird 102 support ended in September 2023";
+ 
+   thunderbird-115 = (buildMozillaMach rec {
+     pname = "thunderbird";

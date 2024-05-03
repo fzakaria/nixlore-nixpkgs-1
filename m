@@ -1,27 +1,26 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.attacut: init at 1.1.0-dev
-Date: Fri, 03 May 2024 13:08:35 +0000
-Message-ID: <307542.rc1589177883@nixpkgs.nixlore.dev>
-In-Reply-To: <307542.rc1588606316@nixpkgs.nixlore.dev>
-References: <307542@nixpkgs.nixlore.dev> <307542.rc1588606316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bob: fix vulnerable dependencies
+Date: Fri, 03 May 2024 13:52:25 +0000
+Message-ID: <307213.rc1589235025@nixpkgs.nixlore.dev>
+In-Reply-To: <307213.rc1589079903@nixpkgs.nixlore.dev>
+References: <307213@nixpkgs.nixlore.dev> <307213.rc1589079903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307542#discussion_r1589177883
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307213#discussion_r1589235025
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/attacut/default.nix b/pkgs/development/python-modules/attacut/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      url = "https://github.com/PyThaiNLP/attacut/commit/c3d430ae42bbf22b000da449c6f045b78442f88e.patch";
-> +      hash = "sha256-iVkW50bdSVKZLq/lOcgrfk7gVDmZzqJb6gybMnm2Gw0=";
-> +    })
+> diff --git a/pkgs/development/tools/build-managers/bob/default.nix b/pkgs/development/tools/build-managers/bob/default.nix
+> @@ -11,9 +17,18 @@ buildGoModule rec {
+>      hash = "sha256-zmWfOLBb+GWw9v6LdCC7/WaP1Wz7UipPwqkmI1+rG8Q=";
+>    };
+>  
+> +  patches = [
+> +    # Fix vulnerable dependencies
+> +    # Backport of https://github.com/benchkram/bob/pull/387
 > +    (fetchpatch {
-> +      name = "fix-nptyping-deprecated-array.patch";
-> +      url = "https://github.com/PyThaiNLP/attacut/commit/a707297b3f08a015d32d8ac241aa8cb11128cbd4.patch";
-> +      hash = "sha256-pIVxwitYM+7+6c2236R7GTnkgXKPVtK/SkdhGw+1Gb4=";
-> +    })
+> +      url = "https://github.com/katexochen/bob/commit/5020e6fafbfbcb1b3add5d936886423ce882793d.patch";
 
-@natsukium ok, i remove no more need nptyping module with sed...
+You could also use `https://github.com/benchkram/bob/commit/5020e6fafbfbcb1b3add5d936886423ce882793d.patch`. The commit is indirectly included in the main repo because of the PR.

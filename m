@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
-Date: Fri, 03 May 2024 06:31:28 +0000
-Message-ID: <308718.rc1588790747@nixpkgs.nixlore.dev>
-In-Reply-To: <308718.patch.f9e540adaee6@nixpkgs.nixlore.dev>
-References: <308718@nixpkgs.nixlore.dev> <308718.patch.f9e540adaee6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.64.0 -> 0.64.1
+Date: Fri, 03 May 2024 06:32:46 +0000
+Message-ID: <308590.merged.1714717966@nixpkgs.nixlore.dev>
+In-Reply-To: <308590@nixpkgs.nixlore.dev>
+References: <308590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1588790747
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308590
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-> @@ -17,13 +19,25 @@ rustPlatform.buildRustPackage rec {
-> [...]
->      repo = "eww";
-> -    rev = "refs/tags/v${version}";
-> +    rev = "v${version}";
->      hash = "sha256-rzDnplFJNiHe+XbxbhZMEhPJMiJsmdVqtZxlxhzzpTk=";
->    };
->  
-> +  patches = [
-> +    # FIXME: remove with the next update
-
-Would be best to also explain the patch's purpose, or at least link to the issue
+Merged into master as 097f9ab2b1545ae2ead0d9a97f724f97789cdd8c.

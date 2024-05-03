@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python3Packages.aiohttp: apply patches for CVE-2024-30251
-Date: Fri, 03 May 2024 15:41:43 +0000
-Message-ID: <308764.r2038437334@nixpkgs.nixlore.dev>
-In-Reply-To: <308764@nixpkgs.nixlore.dev>
-References: <308764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.88.1 -> 1.89.0
+Date: Fri, 03 May 2024 15:42:32 +0000
+Message-ID: <308821.merged.1714750952@nixpkgs.nixlore.dev>
+In-Reply-To: <308821@nixpkgs.nixlore.dev>
+References: <308821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308764#pullrequestreview-2038437334
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308821
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+Merged into master as 5fd8536a9a5932d4ae8de52b7dc08d92041237fc.

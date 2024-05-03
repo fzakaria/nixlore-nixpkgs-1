@@ -1,18 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-04-22
-Date: Fri, 03 May 2024 15:40:12 +0000
-Message-ID: <306080.c2093265134@nixpkgs.nixlore.dev>
-In-Reply-To: <306080@nixpkgs.nixlore.dev>
-References: <306080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-mgmt-containerservice: 29.1.0 -> 30.0.0
+Date: Fri, 03 May 2024 15:52:28 +0000
+Message-ID: <306415.c2093283179@nixpkgs.nixlore.dev>
+In-Reply-To: <306415@nixpkgs.nixlore.dev>
+References: <306415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306080#issuecomment-2093265134
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306415#issuecomment-2093283179
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's not great, bringing a few hundred build regressions (closest view probably [here](https://hydra.nixos.org/eval/1806057?compare=1806045#tabs-now-fail) so far), mostly because of python packages &ndash; but:
-- I see nothing critical
-- just waiting wouldn't help much, most likely
-- ZHF will be soon, so hopefully the issues will attract more attention and get reduced.
+Result of `nixpkgs-review pr 306415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- prowler
+- prowler.dist
+
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-mgmt-containerservice
+- python311Packages.azure-mgmt-containerservice.dist
+- python312Packages.azure-mgmt-containerservice
+- python312Packages.azure-mgmt-containerservice.dist

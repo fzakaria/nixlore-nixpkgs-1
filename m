@@ -1,87 +1,113 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] SDL_stretch: migrate to by-name
-Date: Fri, 03 May 2024 03:48:28 +0000
-Message-ID: <308701.patch.368e31ee85bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] SDL_ttf: migrate to by-name
+Date: Fri, 03 May 2024 03:48:29 +0000
+Message-ID: <308701.patch.d33e40160003@nixpkgs.nixlore.dev>
 In-Reply-To: <308701@nixpkgs.nixlore.dev>
 References: <308701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/368e31ee85bb53b46d5c1337987df07f6716ef01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/d33e40160003f02887041df3db30a9d8f384c24f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL_stretch/package.nix       | 20 +++++++++++++++++++
- .../libraries/SDL_stretch/default.nix         | 20 -------------------
+ pkgs/by-name/sd/SDL_ttf/package.nix           | 33 +++++++++++++++++++
+ .../development/libraries/SDL_ttf/default.nix | 33 -------------------
  pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 20 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL_stretch/package.nix
- delete mode 100644 pkgs/development/libraries/SDL_stretch/default.nix
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_ttf/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL_ttf/default.nix
 
-diff --git a/pkgs/by-name/sd/SDL_stretch/package.nix b/pkgs/by-name/sd/SDL_stretch/package.nix
+diff --git a/pkgs/by-name/sd/SDL_ttf/package.nix b/pkgs/by-name/sd/SDL_ttf/package.nix
 new file mode 100644
-index 000000000000..99f86dd258b3
+index 000000000000..5d353e3a6c0d
 --- /dev/null
-+++ b/pkgs/by-name/sd/SDL_stretch/package.nix
-@@ -0,0 +1,20 @@
-+{ lib, stdenv, fetchurl, SDL }:
++++ b/pkgs/by-name/sd/SDL_ttf/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchurl, fetchpatch, SDL, freetype }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "SDL_stretch";
-+  version = "0.3.1";
++  pname = "SDL_ttf";
++  version = "2.0.11";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/sdl-stretch/${version}/${pname}-${version}.tar.bz2";
-+    sha256 = "1mzw68sn4yxbp8429jg2h23h8xw2qjid51z1f5pdsghcn3x0pgvw";
++    url = "https://www.libsdl.org/projects/SDL_ttf/release/${pname}-${version}.tar.gz";
++    sha256 = "1dydxd4f5kb1288i5n5568kdk2q7f8mqjr7i7sd33nplxjaxhk3j";
 +  };
 +
-+  buildInputs = [ SDL ];
++  patches = [
++    # Bug #830: TTF_RenderGlyph_Shaded is broken
++    (fetchpatch {
++      url = "https://bugzilla-attachments.libsdl.org/attachment.cgi?id=830";
++      sha256 = "0cfznfzg1hs10wl349z9n8chw80i5adl3iwhq4y102g0xrjyb72d";
++    })
++  ];
++
++  patchFlags = [ "-p0" ];
++
++  buildInputs = [ SDL freetype ];
++
++  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
 +
 +  meta = with lib; {
-+     description = "Stretch Functions For SDL";
-+     homepage = "https://sdl-stretch.sourceforge.net/";
-+     license = licenses.lgpl2;
-+     platforms = platforms.linux;
++    description = "SDL TrueType library";
++    license = licenses.zlib;
++    platforms = platforms.all;
++    homepage = "https://www.libsdl.org/projects/SDL_ttf/release-1.2.html";
++    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
-diff --git a/pkgs/development/libraries/SDL_stretch/default.nix b/pkgs/development/libraries/SDL_stretch/default.nix
+diff --git a/pkgs/development/libraries/SDL_ttf/default.nix b/pkgs/development/libraries/SDL_ttf/default.nix
 deleted file mode 100644
-index 99f86dd258b3..000000000000
---- a/pkgs/development/libraries/SDL_stretch/default.nix
+index 5d353e3a6c0d..000000000000
+--- a/pkgs/development/libraries/SDL_ttf/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
--{ lib, stdenv, fetchurl, SDL }:
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchpatch, SDL, freetype }:
 -
 -stdenv.mkDerivation rec {
--  pname = "SDL_stretch";
--  version = "0.3.1";
+-  pname = "SDL_ttf";
+-  version = "2.0.11";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/sdl-stretch/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "1mzw68sn4yxbp8429jg2h23h8xw2qjid51z1f5pdsghcn3x0pgvw";
+-    url = "https://www.libsdl.org/projects/SDL_ttf/release/${pname}-${version}.tar.gz";
+-    sha256 = "1dydxd4f5kb1288i5n5568kdk2q7f8mqjr7i7sd33nplxjaxhk3j";
 -  };
 -
--  buildInputs = [ SDL ];
+-  patches = [
+-    # Bug #830: TTF_RenderGlyph_Shaded is broken
+-    (fetchpatch {
+-      url = "https://bugzilla-attachments.libsdl.org/attachment.cgi?id=830";
+-      sha256 = "0cfznfzg1hs10wl349z9n8chw80i5adl3iwhq4y102g0xrjyb72d";
+-    })
+-  ];
+-
+-  patchFlags = [ "-p0" ];
+-
+-  buildInputs = [ SDL freetype ];
+-
+-  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
 -
 -  meta = with lib; {
--     description = "Stretch Functions For SDL";
--     homepage = "https://sdl-stretch.sourceforge.net/";
--     license = licenses.lgpl2;
--     platforms = platforms.linux;
+-    description = "SDL TrueType library";
+-    license = licenses.zlib;
+-    platforms = platforms.all;
+-    homepage = "https://www.libsdl.org/projects/SDL_ttf/release-1.2.html";
+-    maintainers = with maintainers; [ abbradar ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 981015b4b165..3e707ede6126 100644
+index 3e707ede6126..0b9303a022b7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -24297,8 +24297,6 @@ with pkgs;
  
    SDL_net = callPackage ../development/libraries/SDL_net { };
  
--  SDL_stretch= callPackage ../development/libraries/SDL_stretch { };
+-  SDL_ttf = callPackage ../development/libraries/SDL_ttf { };
 -
-   SDL_ttf = callPackage ../development/libraries/SDL_ttf { };
- 
    SDL2 = callPackage ../development/libraries/SDL2 {
+     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+   };

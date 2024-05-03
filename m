@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] libaom: 3.8.2 -> 3.9.0
-Date: Fri, 03 May 2024 15:19:21 +0000
-Message-ID: <308825.patch.ff5eaadbfd39@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] libxmlb: 0.3.18 -> 0.3.19
+Date: Fri, 03 May 2024 15:19:22 +0000
+Message-ID: <308825.patch.30e655fe86c0@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/ff5eaadbfd39af5e1e7074e44ef7a4f2172994d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/30e655fe86c04ac058b84ed6a3230919b515af22
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/hughsie/libxmlb/releases/tag/0.3.19
 ---
- pkgs/development/libraries/libaom/default.nix | 4 ++--
+ pkgs/development/libraries/libxmlb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index ffac6412ef95..29efaa2c2820 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -8,11 +8,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libaom";
--  version = "3.8.2";
-+  version = "3.9.0";
+diff --git a/pkgs/development/libraries/libxmlb/default.nix b/pkgs/development/libraries/libxmlb/default.nix
+index cb790f52acb7..c26807a67952 100644
+--- a/pkgs/development/libraries/libxmlb/default.nix
++++ b/pkgs/development/libraries/libxmlb/default.nix
+@@ -18,7 +18,7 @@
  
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
--    hash = "sha256-x152jIe7QxeprFEFJnXBfou8yHuW0oHImLIVkSxByWw=";
-+    hash = "sha256-ON/BWCO2k7fADW3ZANKjnRE8SrQZpjdyUF1N0fD/xnc=";
-     stripRoot = false;
+ stdenv.mkDerivation rec {
+   pname = "libxmlb";
+-  version = "0.3.18";
++  version = "0.3.19";
+ 
+   outputs = [ "out" "lib" "dev" "devdoc" "installedTests" ];
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     owner = "hughsie";
+     repo = "libxmlb";
+     rev = version;
+-    hash = "sha256-usVisj05BVLGD2b48Xpcu0xPOix13pO8FrKVHCYvlb8=";
++    hash = "sha256-gXLWHkT+h/wvmmi7PyIx16gbeYznVOT7CwuBgF3bjOY=";
    };
  
+   patches = [

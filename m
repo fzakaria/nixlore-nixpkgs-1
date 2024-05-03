@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
-Date: Fri, 03 May 2024 18:38:20 +0000
-Message-ID: <298849.c2093558991@nixpkgs.nixlore.dev>
-In-Reply-To: <298849@nixpkgs.nixlore.dev>
-References: <298849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nagiosPlugins: init from pkgs/servers/monitoring/nagios/plugins
+Date: Fri, 03 May 2024 19:57:17 +0000
+Message-ID: <298757.c2093677336@nixpkgs.nixlore.dev>
+In-Reply-To: <298757@nixpkgs.nixlore.dev>
+References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2093558991
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757#issuecomment-2093677336
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I rebased this on top of the first few commits of #308138.
+@SuperSandro2000 Thank you for your review! I handled all your feedbacks.

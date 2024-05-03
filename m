@@ -1,16 +1,15 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ebusd: clean up module
-Date: Fri, 03 May 2024 07:54:30 +0000
-Message-ID: <308500.c2092493864@nixpkgs.nixlore.dev>
-In-Reply-To: <308500@nixpkgs.nixlore.dev>
-References: <308500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-chrome: move independently of `chromium`, add jnsgruk as maintainer, remove leftover `google-chrome-{beta,dev}` code paths
+Date: Fri, 03 May 2024 08:05:00 +0000
+Message-ID: <308383.c2092515295@nixpkgs.nixlore.dev>
+In-Reply-To: <308383@nixpkgs.nixlore.dev>
+References: <308383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308500#issuecomment-2092493864
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308383#issuecomment-2092515295
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobrippling THX a lot!
-@happysalada it's reviewed and ready for merge!
+LGTM, assuming the test skipping/failures is normal?

@@ -1,39 +1,54 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] wayland-protocols: 1.34 -> 1.35
-Date: Fri, 03 May 2024 15:18:53 +0000
-Message-ID: <308825.patch.601827afda73@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] switcheroo: 2.1.0 -> 2.2.0
+Date: Fri, 03 May 2024 15:18:54 +0000
+Message-ID: <308825.patch.76bb72e3a6bf@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/601827afda7355a766a61f8cc1fe37acb2cfcc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/76bb72e3a6bff5d0ed8745981c4c3a8232a7894f
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wayland/protocols.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sw/switcheroo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index e150c87c15d1..a260b2b63b92 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
+index 9d2327f4095a..aa132910b1c2 100644
+--- a/pkgs/by-name/sw/switcheroo/package.nix
++++ b/pkgs/by-name/sw/switcheroo/package.nix
+@@ -18,19 +18,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
--  version = "1.34";
-+  version = "1.35";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "switcheroo";
+-  version = "2.1.0";
++  version = "2.2.0";
  
-   # https://gitlab.freedesktop.org/wayland/wayland-protocols/-/issues/48
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform && stdenv.hostPlatform.linker == "bfd" && wayland.withLibraries;
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
--    hash = "sha256-xZsnys2F9guvTuX4DfXA0Vdg6taiQysAq34uBXTcr+s=";
-+    hash = "sha256-N6JxaigTPcgZNBxWiinSHoy3ITDlwSah/PyfQsI9las=";
+   src = fetchFromGitLab {
+     owner = "adhami3310";
+     repo = "Switcheroo";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hopN2ynksaYoNYjXrh7plmhfmGYyqqK75GOtbsE95ZY=";
++    hash = "sha256-AwecOA8HWGimhQyCEG3Z3hhwa9RVWssykUXsdvqqs9U=";
    };
  
-   postPatch = lib.optionalString doCheck ''
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     src = finalAttrs.src;
+     name = "switcheroo-${finalAttrs.version}";
+-    hash = "sha256-wN6MsiOgYFgzDzdGei0ptRbG+h+xMJiFfzCcg6Xtryw=";
++    hash = "sha256-fpI4ue30DhkeWAolyeots+LkaRyaIPhYmIqRmx08i2s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
+     description = "An app for converting images between different formats";
+-    homepage = "https://gitlab.com/adhami3310/Switcheroo";
++    homepage = "https://apps.gnome.org/Converter/";
+     license = licenses.gpl3Plus;
+     mainProgram = "switcheroo";
+     maintainers = with maintainers; [ michaelgrahamevans ];

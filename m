@@ -1,17 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.14 -> 0.0.1-rc.15
-Date: Fri, 03 May 2024 00:34:57 +0000
-Message-ID: <308648.r2037155174@nixpkgs.nixlore.dev>
-In-Reply-To: <308648@nixpkgs.nixlore.dev>
-References: <308648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] telegram-desktop: 4.16.8 -> 5.0.0
+Date: Fri, 03 May 2024 00:35:03 +0000
+Message-ID: <308659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308648#pullrequestreview-2037155174
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308659
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #308532.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308659
+base-commit: 383ffe076d9b633a2e97b6e4dd97fc15fcf30159

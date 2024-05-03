@@ -1,15 +1,22 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Fri, 03 May 2024 10:02:32 +0000
-Message-ID: <286496.c2092690464@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add `networking.machineId`
+Date: Fri, 03 May 2024 14:50:20 +0000
+Message-ID: <286140.rc1589315006@nixpkgs.nixlore.dev>
+In-Reply-To: <286140.rc1588534512@nixpkgs.nixlore.dev>
+References: <286140@nixpkgs.nixlore.dev> <286140.rc1588534512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2092690464
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286140#discussion_r1589315006
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edmundmiller @zeuner I opened this [PR](https://github.com/NixOS/nixpkgs/pull/308756) to included `nf-test`. I would have added you as reviewers but I can't (I only seem to get suggestions for github handles starting with numbers and a).
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -604,6 +604,7 @@ in {
+>    networking.scripted = handleTest ./networking/networkd-and-scripted.nix { networkd = false; };
+>    networking.networkd = handleTest ./networking/networkd-and-scripted.nix { networkd = true; };
+>    networking.networkmanager = handleTest ./networking/networkmanager.nix {};
+> +  networking.machineid = handleTest ./networking/machineid.nix {};
+
+Fixed it it. I moved it outside the folder, and now it just matches the other networking test in the main test folder. Should be fine :)

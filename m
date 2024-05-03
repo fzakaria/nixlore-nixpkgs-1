@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storm: 2.4.0 -> 2.6.2
-Date: Fri, 03 May 2024 13:45:58 +0000
-Message-ID: <305407.merged.1714743958@nixpkgs.nixlore.dev>
-In-Reply-To: <305407@nixpkgs.nixlore.dev>
-References: <305407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xmlsec: 1.3.13 -> 1.3.14
+Date: Fri, 03 May 2024 16:43:06 +0000
+Message-ID: <305434.c2093378694@nixpkgs.nixlore.dev>
+In-Reply-To: <305434@nixpkgs.nixlore.dev>
+References: <305434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305407
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305434#issuecomment-2093378694
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba008d2553215e051c9bc2459f84b1ec00d5315f.
+Already on master.

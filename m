@@ -1,21 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
-Date: Fri, 03 May 2024 03:02:33 +0000
-Message-ID: <302570.rc1588622682@nixpkgs.nixlore.dev>
-In-Reply-To: <302570.patch.021a0ffe57d5@nixpkgs.nixlore.dev>
-References: <302570@nixpkgs.nixlore.dev> <302570.patch.021a0ffe57d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.12.4-alpha
+Date: Fri, 03 May 2024 03:37:15 +0000
+Message-ID: <302886.rc1588634770@nixpkgs.nixlore.dev>
+In-Reply-To: <302886.patch.0a7ab11fd91a@nixpkgs.nixlore.dev>
+References: <302886@nixpkgs.nixlore.dev> <302886.patch.0a7ab11fd91a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#discussion_r1588622682
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302886#discussion_r1588634770
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jotta-cli.nix b/nixos/modules/services/networking/jotta-cli.nix
-> @@ -0,0 +1,43 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
+> diff --git a/pkgs/applications/blockchains/lightning-terminal/default.nix b/pkgs/applications/blockchains/lightning-terminal/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  gnumake ? pkgs.gnumake,
+> +  go ? pkgs.go,
+> +  git ? pkgs.git,
+> +  stdenv ? pkgs.stdenv,
+> +  mkYarnPackage ? pkgs.mkYarnPackage,
+> +  fixup_yarn_lock ? pkgs.fixup_yarn_lock,
+> +  buildGoModule ? pkgs.buildGoModule
+> +}:
 
-https://github.com/NixOS/nixpkgs/issues/208242
+Is there a reason to set them like this? For most package, we can just import by name and not have to check and qualify

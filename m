@@ -1,43 +1,15 @@
-From: "AMS21" <AMS21@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_LLVM_18.1.4_=E2=86=92_18.1.5?=
-Date: Fri, 03 May 2024 08:24:44 +0000
-Message-ID: <308748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yq: 3.4.1 -> 3.4.3
+Date: Fri, 03 May 2024 08:25:58 +0000
+Message-ID: <308733.merged.1714724758@nixpkgs.nixlore.dev>
+In-Reply-To: <308733@nixpkgs.nixlore.dev>
+References: <308733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308748
-X-GitHub-Login: AMS21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: LLVM
-- Latest released version: [18.1.5](https://github.com/llvm/llvm-project/releases/tag/llvmorg-18.1.5)
-
-- Current version on the unstable channel: 18.1.4
-- Current version on the stable/release channel: 18.1.4
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@dtzWill
-@Ericson2314
-@lovek323
-@alyssais
-@RossComputerGuy
-@rrbutani
-@sternenseemann
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/308748
+Merged into master as 9788bf725220bfca831b2941bc4685c75ff2188d.

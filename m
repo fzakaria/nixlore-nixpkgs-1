@@ -1,19 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "layday" <layday@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.13 -> 0.11.16
-Date: Fri, 03 May 2024 09:08:34 +0000
-Message-ID: <308751.c2092608387@nixpkgs.nixlore.dev>
-In-Reply-To: <308751@nixpkgs.nixlore.dev>
-References: <308751@nixpkgs.nixlore.dev>
+Subject: Free-threaded Python 3.13 builds
+Date: Fri, 03 May 2024 09:12:27 +0000
+Message-ID: <308754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308751#issuecomment-2092608387
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308754
+X-GitHub-Login: layday
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It would be helpful to have these prebuilt by e.g. offering a `python313` variant such as `python313-freethreading`.  The official Python 3.13 installers offer or will offer free-threaded builds as an option, see https://discuss.python.org/t/pep-703-making-the-global-interpreter-lock-optional-in-cpython-acceptance/37075/37 and there is some discussion on the naming convention in other distros at https://github.com/python/steering-council/issues/221.
 
-  1 package built:
-
-- typstyle
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308754

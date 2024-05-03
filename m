@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] psysh: 0.11.21 -> 0.12.3 + build-support/php: update
-Date: Fri, 03 May 2024 07:16:23 +0000
-Message-ID: <308608.rc1588824696@nixpkgs.nixlore.dev>
-In-Reply-To: <308608.patch.880bbde30785@nixpkgs.nixlore.dev>
-References: <308608@nixpkgs.nixlore.dev> <308608.patch.880bbde30785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.77.1 -> 0.77.2
+Date: Fri, 03 May 2024 07:16:44 +0000
+Message-ID: <308649.merged.1714720604@nixpkgs.nixlore.dev>
+In-Reply-To: <308649@nixpkgs.nixlore.dev>
+References: <308649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608#discussion_r1588824696
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
-> @@ -62,7 +62,7 @@ let
->          runHook postInstallCheck
->        '';
->  
-> -      composerRepository = phpDrv.mkComposerRepository {
-> +      composerRepository = phpDrv.mkComposerRepository ({
-
-I would use `previousAttrs.composerRepository or phpDrv.mkComposerRepository …`. This looks more like `composerRepositoryArgs` and having different behaviour when passing it to `buildComposerProject` and to `overrideAttrs` would be confusing.
+Merged into master as 7d0a7688a470f336e39677cfb2f99810345410fe.

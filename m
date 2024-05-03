@@ -1,35 +1,78 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftpm2nix: avoid top-level `with` in support module
-Date: Fri, 03 May 2024 15:52:53 +0000
-Message-ID: <308838.patch.e721e6b799f8@nixpkgs.nixlore.dev>
-In-Reply-To: <308838@nixpkgs.nixlore.dev>
-References: <308838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauri-beta: init at 2.0.0-beta.17
+Date: Fri, 03 May 2024 15:53:54 +0000
+Message-ID: <308819.c2093285242@nixpkgs.nixlore.dev>
+In-Reply-To: <308819@nixpkgs.nixlore.dev>
+References: <308819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308838/commits/e721e6b799f8b60fc7896fa3a93a41e0788a9913
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819#issuecomment-2093285242
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These functions are accessed from the following attrset paths:
+Here if you want to continue on to it but I am moving this to an overlay.
 
-- `swiftpm2nix.mkPinFile`
-- `swiftpm2nix.helpers.sources`
-- `swiftpm2nix.helpers.configure`
----
- pkgs/development/tools/swiftpm2nix/support.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```nix
+{ lib
+, stdenv
+, rustPlatform
+, fetchFromGitHub
+, openssl
+, pkg-config
+, glibc
+, libsoup
+, cairo
+, gtk3
+, webkitgtk
+, darwin
+}:
 
-diff --git a/pkgs/development/tools/swiftpm2nix/support.nix b/pkgs/development/tools/swiftpm2nix/support.nix
-index dfc2d01a4501..3debda233c5f 100644
---- a/pkgs/development/tools/swiftpm2nix/support.nix
-+++ b/pkgs/development/tools/swiftpm2nix/support.nix
-@@ -1,6 +1,6 @@
- { lib, fetchgit, formats }:
--with lib;
- let
-+  inherit (lib) concatStrings listToAttrs makeOverridable mapAttrsToList nameValuePair;
-   json = formats.json { };
- in rec {
- 
+let
+  inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+in
+rustPlatform.buildRustPackage rec {
+  pname = "tauri";
+  version = "2.0.0-beta.17";
+
+  src = fetchFromGitHub {
+    owner = "tauri-apps";
+    repo = "tauri";
+    rev = "tauri-${version}";
+    hash = "sha256-M+L8R4DIiWBVYFSBYc6rcsxEqJipDfK0R5KqSTldQjE";
+  };
+
+  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+  sourceRoot = "${src.name}/tooling/cli";
+
+  cargoHash = "sha256-45R8oyWwI1rgclhC7jehZQrDEPanJPqLSpg0v6TimQo=";
+
+  nativeBuildInputs = [ 
+	    pkg-config
+	  ];
+	
+	  buildInputs = [ 
+	    openssl
+	  ] 
+	  ++ lib.optionals stdenv.isLinux [ 
+	    glibc libsoup cairo gtk3 webkitgtk 
+	  ]
+	  ++ lib.optionals stdenv.isDarwin [ 
+	    CoreServices 
+	    Security 
+	    SystemConfiguration 
+	  ];
+	  
+	  strictDeps = true;
+
+  meta = {
+	    description = "Build smaller, faster, and more secure desktop applications with a web frontend";
+	    homepage = "https://tauri.app/";
+	    license = with lib.licenses; [ asl20 /* or */ mit ];
+	    mainProgram = "cargo-tauri-beta";
+	    maintainers = with lib.maintainers; [ dit7ya happysalada eveeifyeve ];
+	  };
+	}
+```

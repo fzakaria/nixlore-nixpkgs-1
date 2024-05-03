@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] yard: 0.9.34 -> 0.9.36
-Date: Fri, 03 May 2024 15:05:13 +0000
-Message-ID: <308211.merged.1714748713@nixpkgs.nixlore.dev>
-In-Reply-To: <308211@nixpkgs.nixlore.dev>
-References: <308211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rosa: 1.2.36 -> 1.2.38
+Date: Fri, 03 May 2024 15:16:57 +0000
+Message-ID: <308534.c2093226800@nixpkgs.nixlore.dev>
+In-Reply-To: <308534@nixpkgs.nixlore.dev>
+References: <308534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308211
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308534#issuecomment-2093226800
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 7bd77d4dfa4b51eaaec1bb58313d419ae4b522e2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3872

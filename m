@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] discord: 0.0.51 -> 0.0.52
-Date: Fri, 03 May 2024 13:35:24 +0000
-Message-ID: <308795.merged.1714743324@nixpkgs.nixlore.dev>
-In-Reply-To: <308795@nixpkgs.nixlore.dev>
-References: <308795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix and Update bazel-watcher to 0.25.1
+Date: Fri, 03 May 2024 13:41:37 +0000
+Message-ID: <308775.r2038177184@nixpkgs.nixlore.dev>
+In-Reply-To: <308775@nixpkgs.nixlore.dev>
+References: <308775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308795
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308775#pullrequestreview-2038177184
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5771c2f0e8998292d31e54430740d96c79fae164.
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

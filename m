@@ -1,54 +1,59 @@
 From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] switcheroo: 2.1.0 -> 2.2.0
-Date: Fri, 03 May 2024 15:18:54 +0000
-Message-ID: <308825.patch.76bb72e3a6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] forge-sparks: 0.2.0 -> 0.3.0
+Date: Fri, 03 May 2024 15:18:55 +0000
+Message-ID: <308825.patch.478d5802338d@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/76bb72e3a6bff5d0ed8745981c4c3a8232a7894f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/478d5802338d56488769f0fddcb2872696a6f167
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/switcheroo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fo/forge-sparks/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-index 9d2327f4095a..aa132910b1c2 100644
---- a/pkgs/by-name/sw/switcheroo/package.nix
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -18,19 +18,19 @@
+diff --git a/pkgs/by-name/fo/forge-sparks/package.nix b/pkgs/by-name/fo/forge-sparks/package.nix
+index 5a1601004706..f7fb36ad2c60 100644
+--- a/pkgs/by-name/fo/forge-sparks/package.nix
++++ b/pkgs/by-name/fo/forge-sparks/package.nix
+@@ -17,15 +17,15 @@
+ , wrapGAppsHook4
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "switcheroo";
--  version = "2.1.0";
-+  version = "2.2.0";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "forge-sparks";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-   src = fetchFromGitLab {
-     owner = "adhami3310";
-     repo = "Switcheroo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hopN2ynksaYoNYjXrh7plmhfmGYyqqK75GOtbsE95ZY=";
-+    hash = "sha256-AwecOA8HWGimhQyCEG3Z3hhwa9RVWssykUXsdvqqs9U=";
+   src = fetchFromGitHub {
+     owner = "rafaelmardojai";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-kUvUAJLCqIQpjm8RzAZaHVkdDCD9uKSQz9cYN60xS+4=";
++    repo = "forge-sparks";
++    rev = finalAttrs.version;
++    hash = "sha256-1Aq9Bv1UEckoA9IkQ9++rM6623GD41hgBJoeXKr2ipM=";
+     fetchSubmodules = true;
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     src = finalAttrs.src;
-     name = "switcheroo-${finalAttrs.version}";
--    hash = "sha256-wN6MsiOgYFgzDzdGei0ptRbG+h+xMJiFfzCcg6Xtryw=";
-+    hash = "sha256-fpI4ue30DhkeWAolyeots+LkaRyaIPhYmIqRmx08i2s=";
-   };
+@@ -59,12 +59,12 @@ stdenv.mkDerivation rec {
+   ];
  
-   nativeBuildInputs = [
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = with lib; {
-     changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
-     description = "An app for converting images between different formats";
--    homepage = "https://gitlab.com/adhami3310/Switcheroo";
-+    homepage = "https://apps.gnome.org/Converter/";
-     license = licenses.gpl3Plus;
-     mainProgram = "switcheroo";
-     maintainers = with maintainers; [ michaelgrahamevans ];
++    changelog = "https://github.com/rafaelmardojai/forge-sparks/releases/tag/${finalAttrs.version}";
+     description = "Get Git forges notifications";
+     homepage = "https://github.com/rafaelmardojai/forge-sparks";
+-    changelog = "https://github.com/rafaelmardojai/forge-sparks/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ michaelgrahamevans ];
+     mainProgram = "forge-sparks";
++    maintainers = with maintainers; [ michaelgrahamevans ];
+     platforms = platforms.linux;
+   };
+-}
++})

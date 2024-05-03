@@ -1,38 +1,15 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] gst_all_1.gst-plugins-ugly: remove now-unnecessary opencore-amr
-Date: Fri, 03 May 2024 15:18:17 +0000
-Message-ID: <308825.patch.73d8996fa773@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] Merge master into staging-next
+Date: Fri, 03 May 2024 15:18:18 +0000
+Message-ID: <308825.patch.3e8920f50b73@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/73d8996fa773bb07170a50de672acf94fbd5ef91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/3e8920f50b7356e85b474ffd22c59b7a9c9c1524
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gstreamer/ugly/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index 52643f57903a..40b6e169c225 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -15,7 +15,6 @@
- , x264
- , libintl
- , lib
--, opencore-amr
- , IOKit
- , CoreFoundation
- , DiskArbitration
-@@ -49,7 +48,6 @@ stdenv.mkDerivation rec {
-     gst-plugins-base
-     orc
-     libintl
--    opencore-amr
-   ] ++ lib.optionals enableGplPlugins [
-     a52dec
-     libcdio
+[nixlore: commit 3e8920f50b7356e85b474ffd22c59b7a9c9c1524 is a merge and has no patch of its own.]

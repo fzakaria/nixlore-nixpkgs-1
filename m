@@ -1,49 +1,72 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tauri-beta: init at 2.0.0-beta.17
-Date: Fri, 03 May 2024 14:34:47 +0000
-Message-ID: <308819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feat: beta version of tauri
+Date: Fri, 03 May 2024 14:34:48 +0000
+Message-ID: <308819.patch.0ca3cd525f21@nixpkgs.nixlore.dev>
+In-Reply-To: <308819@nixpkgs.nixlore.dev>
+References: <308819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819/commits/0ca3cd525f218594b4626a8abb1c8fdf7bcfc5ed
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a version of `cargo-tauri` for the beta version of tauri or known as v2 for people who want to use tauri v2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/cargo-tauri/beta.nix           | 46 +++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/cargo-tauri/beta.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308819
-base-commit: 0004238fbd5aca20b6f8093ab535bf0b8b40c7d1
+diff --git a/pkgs/development/tools/rust/cargo-tauri/beta.nix b/pkgs/development/tools/rust/cargo-tauri/beta.nix
+new file mode 100644
+index 000000000000..1b31b2d9e9d9
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-tauri/beta.nix
+@@ -0,0 +1,46 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, openssl
++, pkg-config
++, glibc
++, libsoup
++, cairo
++, gtk3
++, webkitgtk
++, darwin
++}:
++
++let
++  inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
++in
++rustPlatform.buildRustPackage rec {
++  pname = "tauri";
++  version = "2.0.0-beta.17";
++
++  src = fetchFromGitHub {
++    owner = "tauri-apps";
++    repo = pname;
++    rev = "tauri-v${version}";
++    hash = "sha256-M+L8R4DIiWBVYFSBYc6rcsxEqJipDfK0R5KqSTldQjE";
++  };
++
++  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
++  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
++  sourceRoot = "${src.name}/tooling/cli";
++
++  cargoHash = "sha256-45R8oyWwI1rgclhC7jehZQrDEPanJPqLSpg0v6TimQo=";
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
++    ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
++  nativeBuildInputs = [ pkg-config ];
++
++  meta = with lib; {
++    description = "Build smaller, faster, and more secure desktop applications with a web frontend";
++    mainProgram = "cargo-tauri-beta";
++    homepage = "https://tauri.app/";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ dit7ya happysalada ];
++  };
++}
+\ No newline at end of file

@@ -1,19 +1,15 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ida-free fails to launch
-Date: Fri, 03 May 2024 15:29:53 +0000
-Message-ID: <306602.c2093247158@nixpkgs.nixlore.dev>
-In-Reply-To: <306602@nixpkgs.nixlore.dev>
-References: <306602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] R: 4.3.3 -> 4.4.0
+Date: Fri, 03 May 2024 15:30:10 +0000
+Message-ID: <306933.c2093247538@nixpkgs.nixlore.dev>
+In-Reply-To: <306933@nixpkgs.nixlore.dev>
+References: <306933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2093247158
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306933#issuecomment-2093247538
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Then why the **** are you on the nix issue tracker?
-> 
-> Me? What do you mean by that?
-
-No, not you :) I am sorry, If I hurt you. There was a deleted comment which said "I don't use nix and I don't want to install it"
+Should the severity be downgraded, now that a backported fix was applied in #308781 ?

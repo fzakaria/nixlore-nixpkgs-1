@@ -1,19 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.9.0 -> 7.10.0
-Date: Fri, 03 May 2024 14:05:22 +0000
-Message-ID: <308800.r2038229701@nixpkgs.nixlore.dev>
-In-Reply-To: <308800@nixpkgs.nixlore.dev>
-References: <308800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 6 -> 7
+Date: Fri, 03 May 2024 14:05:53 +0000
+Message-ID: <308809.c2093093753@nixpkgs.nixlore.dev>
+In-Reply-To: <308809@nixpkgs.nixlore.dev>
+References: <308809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308800#pullrequestreview-2038229701
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308809#issuecomment-2093093753
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Will merge, provided it build OK
-
-Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
+Oops, sorry for the pings. Perhaps I should've just used `master` as a base and ignore eval failing :sweat_smile:

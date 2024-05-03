@@ -1,28 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
-Date: Fri, 03 May 2024 07:21:34 +0000
-Message-ID: <308718.rc1588829108@nixpkgs.nixlore.dev>
-In-Reply-To: <308718.rc1588814406@nixpkgs.nixlore.dev>
-References: <308718@nixpkgs.nixlore.dev> <308718.rc1588814406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] psysh: 0.11.21 -> 0.12.3 + build-support/php: update
+Date: Fri, 03 May 2024 07:21:37 +0000
+Message-ID: <308608.rc1588829162@nixpkgs.nixlore.dev>
+In-Reply-To: <308608.patch.7a3eb2e56f65@nixpkgs.nixlore.dev>
+References: <308608@nixpkgs.nixlore.dev> <308608.patch.7a3eb2e56f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1588829108
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608#discussion_r1588829162
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-> @@ -21,9 +23,22 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +    # FIXME: remove with the next release
-> +    # https://github.com/elkowar/eww/pull/1084 - patch to fix string truncation in eww config
-> +    (fetchpatch {
-> +      name = "fix-eww-string-truncation.patch";
-> +      url = "https://github.com/elkowar/eww/commit/2c8811512460ce6cc75e021d8d081813647699dc.patch";
-> +      hash = "sha256-oYrpuTI8KbMtboOdc8xw3UrAEkLu5xnphgey7koKmrc=";
-> +    })
-> +  ];
+> diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+> @@ -40,7 +40,7 @@ php.buildComposerProject (finalAttrs: {
+>        --prefix PATH : ${lib.makeBinPath [ _7zz cacert curl git unzip xz ]}
+>    '';
+>  
+> -  vendorHash = "sha256-dNNV9fTyGyRoGeDV/vBjn0aMgkaUMsrKQv5AOoiYokQ=";
+> +  vendorHash = "sha256-4s912b04PTPbK9+suni9uJ2Cx4qDb8CkMLy6y25a1eQ=";
 
-I thought the same, since it also [incorporates](https://github.com/elkowar/eww/compare/v0.6.0...2c8811512460ce6cc75e021d8d081813647699dc) Cargo.toml and other changes I was hesitant.
-Second opinion, @eclairevoyant?
+Yeah, this is bad. If we want to not break BC for outside consumers, we would need to introduce `mkComposerRepository2` and `buildComposerProject2`, and deprecate the old one.

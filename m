@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312packages.bsddb3
-Date: Fri, 03 May 2024 08:31:57 +0000
-Message-ID: <308232.c2092553324@nixpkgs.nixlore.dev>
-In-Reply-To: <308232@nixpkgs.nixlore.dev>
-References: <308232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dk: 2.1 -> 2.2
+Date: Fri, 03 May 2024 08:34:11 +0000
+Message-ID: <308194.merged.1714725251@nixpkgs.nixlore.dev>
+In-Reply-To: <308194@nixpkgs.nixlore.dev>
+References: <308194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308232#issuecomment-2092553324
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308194
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scrapy claims to support Python 3.12. Are you sure bsddb3 is still in their dependency chain?
+Merged into master as be50b0d5595c14e0561e60d99d62a695d7d43a8c.

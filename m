@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/generic.nix: Fix CONFIG_RUST
-Date: Fri, 03 May 2024 10:12:36 +0000
-Message-ID: <308763.c2092707775@nixpkgs.nixlore.dev>
-In-Reply-To: <308763@nixpkgs.nixlore.dev>
-References: <308763@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_compcert:_3.13.1_=E2=86=92_3.14?=
+Date: Fri, 03 May 2024 10:13:12 +0000
+Message-ID: <308752.r2037830840@nixpkgs.nixlore.dev>
+In-Reply-To: <308752@nixpkgs.nixlore.dev>
+References: <308752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308763#issuecomment-2092707775
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308752#pullrequestreview-2037830840
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I'm also wondering if we need to go back to optionalAttrs, since older kernels probably won't recognise CONFIG_RUST:
+Approved.
 
-@OfBorg build linux_5_10
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

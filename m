@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] gdtoolkit: 3.3.1 -> 4.2.2
-Date: Fri, 03 May 2024 18:56:27 +0000
-Message-ID: <308817.r2038828326@nixpkgs.nixlore.dev>
-In-Reply-To: <308817@nixpkgs.nixlore.dev>
-References: <308817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cvxpy: unbreak
+Date: Fri, 03 May 2024 18:59:31 +0000
+Message-ID: <308856.merged.1714762771@nixpkgs.nixlore.dev>
+In-Reply-To: <308856@nixpkgs.nixlore.dev>
+References: <308856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308817#pullrequestreview-2038828326
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308856
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This is change is not enough to update the package. See my inline comment.
+Merged into master as 210a7495735c828ba5a48d8451d1d8c40142bdcb.

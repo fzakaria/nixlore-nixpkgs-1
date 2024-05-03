@@ -1,23 +1,25 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newsflash: 3.1.6 -> 3.2.0
-Date: Fri, 03 May 2024 17:46:59 +0000
-Message-ID: <299291.c2093489173@nixpkgs.nixlore.dev>
-In-Reply-To: <299291@nixpkgs.nixlore.dev>
-References: <299291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Add network library
+Date: Fri, 03 May 2024 18:30:43 +0000
+Message-ID: <299409.c2093549133@nixpkgs.nixlore.dev>
+In-Reply-To: <299409@nixpkgs.nixlore.dev>
+References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299291#issuecomment-2093489173
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#issuecomment-2093549133
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also noticed that the version in the about dialog was listed as 0.0.0, so I also added a patch to hardcode the version from nixpkgs:
+hey @djacu :wave:
 
-Before           |  After
-------------------|--------------------------
-![image](https://github.com/NixOS/nixpkgs/assets/382041/3e5d825a-68cf-4a37-acd9-4baaa85b2f94)  |  ![image](https://github.com/NixOS/nixpkgs/assets/382041/35597826-a930-47f5-93a4-bdf6b82c7368)
+thank you for all of the work you have put into this! it looks like a fair bit of effort on your part to address all the helpful comments from @infinisil and @roberth! :heart:
 
-It looks like we missed this in the update to 3.0.0: https://gitlab.com/news-flash/news_flash_gtk/-/commit/26bf40e4312c09db975872efd98ee9439ce3c3c5#0cc1139e3347f573ae1feee5b73dbc8a8a21fcfa_4_3
+i also appreciate the research you did in order to respond to @RaitoBezarius! it seems like you covered the concern quite well and have demonstrated established norms, all of which make sense to me from my years of experience
 
-The CI for newsflash uses sed to update this: https://gitlab.com/news-flash/news_flash_gtk/-/commit/26bf40e4312c09db975872efd98ee9439ce3c3c5#587d266bb27a4dc3022bbed44dfa19849df3044c_17_55
+---
+
+is everyone happy with merging this? i think it would be very helpful to have this PR merged so it doesn't cause any problems for the GSoC student who [intends to continue with the great work you've started here](https://github.com/NixOS/GSoC/blob/989a0a84ec51df780998246030e9f06c1ed59e8b/ideas/2024.md#nixpkgs-library-networking-functions) ... i would hate to see a GSoC student or Dan do a bunch of redundant work
+
+@infinisil - all good? :slightly_smiling_face:

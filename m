@@ -1,26 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] psysh: 0.11.21 -> 0.12.3 + build-support/php: update
-Date: Fri, 03 May 2024 07:30:04 +0000
-Message-ID: <308608.rc1588837536@nixpkgs.nixlore.dev>
-In-Reply-To: <308608.patch.47bfa0e5ece3@nixpkgs.nixlore.dev>
-References: <308608@nixpkgs.nixlore.dev> <308608.patch.47bfa0e5ece3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
+Date: Fri, 03 May 2024 07:32:01 +0000
+Message-ID: <308718.rc1588839180@nixpkgs.nixlore.dev>
+In-Reply-To: <308718.rc1588817316@nixpkgs.nixlore.dev>
+References: <308718@nixpkgs.nixlore.dev> <308718.rc1588817316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608#discussion_r1588837536
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1588839180
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/psysh/default.nix b/pkgs/development/php-packages/psysh/default.nix
-> @@ -16,7 +16,18 @@ php.buildComposerProject (finalAttrs: {
->      url = "https://github.com/bobthecow/psysh/releases/download/v${finalAttrs.version}/composer-v${finalAttrs.version}.lock";
->      hash = "sha256-ur6mzla3uXeFL6aEHAPdpxGdvcgzOgTLW/CKPbNqeCg=";
->    };
-> -  vendorHash = "";
-> +
-> +  composerRepository = {
+> diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
+> @@ -32,18 +47,34 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    # requires unstable rust features
+>    RUSTC_BOOTSTRAP = 1;
+>  
+>    meta = {
+> -    description = "ElKowars wacky widgets";
+> +    description = "A widget system made in Rust to create widgets for any WM";
+> +    longDescription = ''
+> +      Eww (ElKowar's Wacky Widgets) is a widget system made in Rust, which lets
 
-Yeah, this is confusing. I would expect this attribute to be passed the result of `mkcomposerRepository`.
-
-If you apply the suggested change to `buildComposerProjectOverride`, you should be able to use `composerRepository = previousAttrs.composerRepository.overrideAttrs { preBuild = …; };`
+Well, I've always used it that way :)
+better to have another opinion
+I don't think it matters that much to be honest.

@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] testers.hasPkgConfigModules: add optional version check
-Date: Fri, 03 May 2024 20:18:56 +0000
-Message-ID: <307770.merged.1714767536@nixpkgs.nixlore.dev>
-In-Reply-To: <307770@nixpkgs.nixlore.dev>
-References: <307770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] powerpipe: init at 0.2.0
+Date: Fri, 03 May 2024 20:49:29 +0000
+Message-ID: <307971.r2038977757@nixpkgs.nixlore.dev>
+In-Reply-To: <307971@nixpkgs.nixlore.dev>
+References: <307971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307770
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307971#pullrequestreview-2038977757
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a817fdac5fea62e89332ea223c0a5ea8b6443341.
+Approved.
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

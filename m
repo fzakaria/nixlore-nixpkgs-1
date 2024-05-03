@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.tcolorpy: 0.1.4 -> 0.1.6
-Date: Fri, 03 May 2024 06:18:50 +0000
-Message-ID: <308724.patch.f63ce293385c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.tcolorpy: refactor
+Date: Fri, 03 May 2024 06:18:51 +0000
+Message-ID: <308724.patch.591e7cca4fed@nixpkgs.nixlore.dev>
 In-Reply-To: <308724@nixpkgs.nixlore.dev>
 References: <308724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308724/commits/f63ce293385cc9641977c2805814843724384128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308724/commits/591e7cca4fed5e44414e09d394027cd0a9256fa6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tcolorpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tcolorpy/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/tcolorpy/default.nix b/pkgs/development/python-modules/tcolorpy/default.nix
-index ab7b6bc198de..28b66c2dd51b 100644
+index 28b66c2dd51b..f807ca1bf08a 100644
 --- a/pkgs/development/python-modules/tcolorpy/default.nix
 +++ b/pkgs/development/python-modules/tcolorpy/default.nix
-@@ -7,14 +7,14 @@
+@@ -3,12 +3,14 @@
+   fetchFromGitHub,
+   lib,
+   pytestCheckHook,
++  setuptools,
++  setuptools-scm,
+ }:
  
  buildPythonPackage rec {
    pname = "tcolorpy";
--  version = "0.1.4";
-+  version = "0.1.6";
-   format = "setuptools";
+   version = "0.1.6";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "thombashi";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cCdKeixRfXkvEGBqozMWw2RjliLdzhlMv8GE2Q40LZQ=";
-+    hash = "sha256-esucU+So1YKzkuMt6ICCrQ5SzQVv24lh12SE1Jl5Y/w=";
+@@ -17,6 +19,13 @@ buildPythonPackage rec {
+     hash = "sha256-esucU+So1YKzkuMt6ICCrQ5SzQVv24lh12SE1Jl5Y/w=";
    };
  
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [ "tcolorpy" ];
++
    nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {

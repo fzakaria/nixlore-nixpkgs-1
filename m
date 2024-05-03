@@ -1,32 +1,41 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] neovim: Use cmakeFlagsArray instead of cmakeFlags
-Date: Fri, 03 May 2024 15:19:01 +0000
-Message-ID: <308825.patch.fb09556b12b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] gnome.gnome-boxes: Drop unused appstream-glib
+Date: Fri, 03 May 2024 15:19:02 +0000
+Message-ID: <308825.patch.d5da2039169a@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/fb09556b12b99360df5d65994f312a25efa6a795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/d5da2039169a6902317c3122fde0649ffb98b8be
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes neovim on platforms where luajit is not supported
----
- pkgs/applications/editors/neovim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It was replaced with appstream-cli but we do not really need to validate appstream files.
 
-diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index b29e020cbf61..0dd8ca8a0877 100644
---- a/pkgs/applications/editors/neovim/default.nix
-+++ b/pkgs/applications/editors/neovim/default.nix
-@@ -148,7 +148,7 @@ in {
-     # check that the above patching actually works
-     disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
+Missed in 113994dfc7f3c61aaf6bf7f69e4bc19e266de56c
+---
+ pkgs/desktops/gnome/apps/gnome-boxes/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index 44ea1a88ffc1..cc05ebbb34df 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -14,7 +14,6 @@
+ , gtk3
+ , libvirt
+ , spice-gtk
+-, appstream-glib
+ , spice-protocol
+ , libhandy
+ , libsoup_3
+@@ -65,7 +64,6 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
--    cmakeFlags = [
-+    cmakeFlagsArray = [
-       # Don't use downloaded dependencies. At the end of the configurePhase one
-       # can spot that cmake says this option was "not used by the project".
-       # That's because all dependencies were found and
+   nativeBuildInputs = [
+-    appstream-glib # for appstream-util
+     gettext
+     gobject-introspection
+     itstool

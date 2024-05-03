@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.12.4-alpha
-Date: Fri, 03 May 2024 08:40:43 +0000
-Message-ID: <302886.r2037674313@nixpkgs.nixlore.dev>
-In-Reply-To: <302886@nixpkgs.nixlore.dev>
-References: <302886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kakoune-lsp: 16.0.0 -> 17.1.1
+Date: Fri, 03 May 2024 09:25:42 +0000
+Message-ID: <302761.r2037744451@nixpkgs.nixlore.dev>
+In-Reply-To: <302761@nixpkgs.nixlore.dev>
+References: <302761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302886#pullrequestreview-2037674313
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302761#pullrequestreview-2037744451
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please re-read https://github.com/NixOS/nixpkgs/tree/master/pkgs#contributing-to-nixpkgs-packages and relevant parts in nixpkgs manual. There are way too many problems.
+Approved.
+
+The new version seems to work very well, including code actions when perl is not in PATH (which was previously broken).
+
+Reviewed-by: alois31 <alois31@users.noreply.github.com>

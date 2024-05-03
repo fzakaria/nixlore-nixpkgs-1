@@ -1,17 +1,26 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virtualbox
-Date: Fri, 03 May 2024 15:15:09 +0000
-Message-ID: <300483.c2093223798@nixpkgs.nixlore.dev>
-In-Reply-To: <300483@nixpkgs.nixlore.dev>
-References: <300483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: Do not run createdb.sh unless configured to setup the database
+Date: Fri, 03 May 2024 20:05:50 +0000
+Message-ID: <300090.rc1589680489@nixpkgs.nixlore.dev>
+In-Reply-To: <300090.patch.8bb777ee3780@nixpkgs.nixlore.dev>
+References: <300090@nixpkgs.nixlore.dev> <300090.patch.8bb777ee3780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300483#issuecomment-2093223798
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300090#discussion_r1589680489
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue seems to be that we use a JDK that doesn't have `wsimport` anymore. See also: https://gitweb.gentoo.org/repo/gentoo.git/tree/app-emulation/virtualbox/virtualbox-7.0.14-r2.ebuild#n85
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -277,7 +277,11 @@ in {
+>                ''export SMTP_USER_PWD="$(< $CREDENTIALS_DIRECTORY/SMTP_USER_PWD )"''}
+> 
+>              # setup
+> -            ${cfg.package}/createdb.sh
+> +            ${
+> +              if cfg.database.postgres.setup
 
-@Magicloud @MaxSilvesterQWE Can you check whether this PR ( https://github.com/NixOS/nixpkgs/pull/308824 ) fixes things for you? Ideally, if you could run `nixpkgs-review` on that PR, I'd be super grateful!
+i would suggest `optionalString` here instead, but yeah this change looks right to me
+
+@Ma27 - would you like to comment before merge?

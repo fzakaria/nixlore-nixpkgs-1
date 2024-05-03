@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] R: 4.3.3 -> 4.4.0
-Date: Fri, 03 May 2024 15:32:27 +0000
-Message-ID: <306933.c2093251281@nixpkgs.nixlore.dev>
-In-Reply-To: <306933@nixpkgs.nixlore.dev>
-References: <306933@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pikepdf
+Date: Fri, 03 May 2024 15:41:26 +0000
+Message-ID: <306651.c2093266862@nixpkgs.nixlore.dev>
+In-Reply-To: <306651@nixpkgs.nixlore.dev>
+References: <306651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306933#issuecomment-2093251281
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306651#issuecomment-2093266862
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping the security flag, the vulnerability has been taken care of in #308781. The PR likely needs to be rebased because the patch that was added will not be applicable on top of 4.4.0 since it already includes it.
-
-Also this should probably wait the 24.05 branch-off before being merged, breaking change are currently restricted.
+@kirillrdy that appears to work!

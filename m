@@ -1,50 +1,83 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cve-bin-util: 3.2 -> 3.3
-Date: Fri, 03 May 2024 17:41:12 +0000
-Message-ID: <308858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib4sbom: init at 0.7.1
+Date: Fri, 03 May 2024 17:41:13 +0000
+Message-ID: <308858.patch.ebdd2392bf12@nixpkgs.nixlore.dev>
+In-Reply-To: <308858@nixpkgs.nixlore.dev>
+References: <308858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308858/commits/ebdd2392bf1200ac9a2f8e21640db0d12f8a6fc7
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Was able to remove the patch and old version of `packaging` with the upgrade.
-Added `lib4sbom` since it's a new dependency and wasn't packaged yet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #228377
 ---
+ pkgs/by-name/li/lib4sbom/package.nix | 57 ++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/li/lib4sbom/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308858
-base-commit: 84419726dfc85347db77b91263656846100c9471
+diff --git a/pkgs/by-name/li/lib4sbom/package.nix b/pkgs/by-name/li/lib4sbom/package.nix
+new file mode 100644
+index 000000000000..c9c159f1b6ad
+--- /dev/null
++++ b/pkgs/by-name/li/lib4sbom/package.nix
+@@ -0,0 +1,57 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "lib4sbom";
++  version = "0.7.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "anthonyharrison";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-UQZZYTRDbUqSH6F8hjhp9L70025cRO3zXQ8Aoznotg4=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    pyyaml
++    semantic-version
++    defusedxml
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # stub tests that always fail
++    "TestCycloneDXGenerator"
++    "TestCcycloneDX_parser"
++    "TestGenerator"
++    "TestOutput"
++    "TestParser"
++    "TestSPDX_Generator"
++    "TestSPDX_Parser"
++    # tests with missing getters
++    "test_set_downloadlocation"
++    "test_set_homepage"
++    "test_set_checksum"
++    "test_set_externalreference"
++    # checks for invalid return type
++    "test_set_type"
++    # wrong capilatization
++    "test_set_supplier"
++    "test_set_originator"
++  ];
++
++  pythonImportsCheck = [ "lib4sbom" ];
++
++  meta = with lib; {
++    description = "Library to ingest and generate SBOMs";
++    homepage = "https://github.com/anthonyharrison/lib4sbom";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ teatwig ];
++  };
++}

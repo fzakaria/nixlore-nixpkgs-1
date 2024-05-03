@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.ninja_utils: init at 0.9.0
-Date: Mon, 29 Apr 2024 13:13:08 +0000
-Message-ID: <288786.merged.1714396388@nixpkgs.nixlore.dev>
-In-Reply-To: <288786@nixpkgs.nixlore.dev>
-References: <288786@nixpkgs.nixlore.dev>
+Subject: Re: quickwit: Include and reference default config file
+Date: Fri, 03 May 2024 07:03:34 +0000
+Message-ID: <289000.c2092426798@nixpkgs.nixlore.dev>
+In-Reply-To: <289000@nixpkgs.nixlore.dev>
+References: <289000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288786
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289000#issuecomment-2092426798
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fad5cd87f0fa3439c62601227b1aa99f70affa99.
+Hey @nh2,
+I've begun to work on the nixos module for quickwit myself and hit the same issue with the UI (https://github.com/NixOS/nixpkgs/pull/307808). 
+From what I saw in their Dockerfile the UI is built from node then copied to quickwit sources. 
+But I'm not sure Nix can build node apps.

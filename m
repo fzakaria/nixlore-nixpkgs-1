@@ -1,37 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_001/100]_gnome.gnome-shell-extensions:_46.0_=E2=86=92_46?= =?utf-8?q?.1?=
-Date: Fri, 03 May 2024 15:18:02 +0000
-Message-ID: <308825.patch.0bd22df46dd6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_002/100]_gnome.gnome-shell:_46.0_=E2=86=92_46.1?=
+Date: Fri, 03 May 2024 15:18:03 +0000
+Message-ID: <308825.patch.d277117e0bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/0bd22df46dd6af328ea959d84cbbec781aeeff79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/d277117e0bfc2fd98e739857fc40d2dbde44cb30
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/46.0...46.1
+https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/46.0...46.1
 ---
- pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-index 99bf332b18c8..4fdaf68f6c1e 100644
---- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
-@@ -13,11 +13,11 @@
- 
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index 7b2ca73c43da..67c6daa1f343 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -66,13 +66,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell-extensions";
+   pname = "gnome-shell";
 -  version = "46.0";
 +  version = "46.1";
  
+   outputs = [ "out" "devdoc" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
--    hash = "sha256-2BOPiM2S35+TIwkUnCNvvdd8G8CVRFA2q36w7NpTwBo=";
-+    hash = "sha256-xbpQcA2nephvAGC+7az8AX5+yCKD8qY4SEKggHvEVT8=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-a8QTQLbeBXdOl8/iD+uobis8ycgTkRjyS9hKxj6CtT4=";
++    hash = "sha256-ZPmZhEwQHmO/KU1FsTjeVjGa0vMmKCchqtD6hgZTs2k=";
    };
  
    patches = [

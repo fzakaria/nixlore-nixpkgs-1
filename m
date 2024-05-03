@@ -1,72 +1,43 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.prophet: format with nixfmt
-Date: Fri, 03 May 2024 21:23:33 +0000
-Message-ID: <308892.patch.cad3e35784d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.prophet: use new python naming scheme
+Date: Fri, 03 May 2024 21:23:34 +0000
+Message-ID: <308892.patch.1630f4e921b0@nixpkgs.nixlore.dev>
 In-Reply-To: <308892@nixpkgs.nixlore.dev>
 References: <308892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308892/commits/cad3e35784d0482054d93d6cb533949e15cc7eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308892/commits/1630f4e921b0ba5f5c426485492458abf0d65292
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/prophet/default.nix        | 36 ++++++++++---------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/prophet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/prophet/default.nix b/pkgs/development/python-modules/prophet/default.nix
-index 5c1e07961204..5a5f511fd305 100644
+index 5a5f511fd305..3ef34ee1a6db 100644
 --- a/pkgs/development/python-modules/prophet/default.nix
 +++ b/pkgs/development/python-modules/prophet/default.nix
-@@ -1,21 +1,22 @@
--{ lib
--, buildPythonPackage
--, pythonOlder
--, fetchFromGitHub
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchFromGitHub,
-+  setuptools,
+@@ -37,9 +37,9 @@ buildPythonPackage rec {
  
--, cmdstanpy
--, numpy
--, matplotlib
--, pandas
--, holidays
--, tqdm
--, importlib-resources
-+  cmdstanpy,
-+  numpy,
-+  matplotlib,
-+  pandas,
-+  holidays,
-+  tqdm,
-+  importlib-resources,
+   env.PROPHET_REPACKAGE_CMDSTAN = "false";
  
--, dask
--, distributed
-+  dask,
-+  distributed,
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
--, pytestCheckHook
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -48,7 +49,10 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     cmdstanpy
+     numpy
+     matplotlib
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
      importlib-resources
    ];
  
--  passthru.optional-dependencies.parallel = [ dask distributed ] ++ dask.optional-dependencies.dataframe;
-+  passthru.optional-dependencies.parallel = [
-+    dask
-+    distributed
-+  ] ++ dask.optional-dependencies.dataframe;
- 
-   preCheck = ''
-     # use the generated files from $out for testing
+-  passthru.optional-dependencies.parallel = [
++  optional-dependencies.parallel = [
+     dask
+     distributed
+   ] ++ dask.optional-dependencies.dataframe;

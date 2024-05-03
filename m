@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ucsmsdk: 0.9.16 -> 0.9.17
-Date: Fri, 03 May 2024 08:05:21 +0000
-Message-ID: <308741.patch.05237d2d1b99@nixpkgs.nixlore.dev>
-In-Reply-To: <308741@nixpkgs.nixlore.dev>
-References: <308741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor cleanups for clatd module and release notes
+Date: Fri, 03 May 2024 08:05:59 +0000
+Message-ID: <308622.r2037617735@nixpkgs.nixlore.dev>
+In-Reply-To: <308622@nixpkgs.nixlore.dev>
+References: <308622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308741/commits/05237d2d1b99f39c224f3a711b4ff04f2214f9e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308622#pullrequestreview-2037617735
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ucsmsdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ucsmsdk/default.nix b/pkgs/development/python-modules/ucsmsdk/default.nix
-index 7d285b062880..f2442d2a6078 100644
---- a/pkgs/development/python-modules/ucsmsdk/default.nix
-+++ b/pkgs/development/python-modules/ucsmsdk/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "ucsmsdk";
--  version = "0.9.16";
-+  version = "0.9.17";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "CiscoUcs";
-     repo = "ucsmsdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9ksHA8uvBv370/6Umt5iz/4F8VsDDI9X8kVc5Lv0RVk=";
-+    hash = "sha256-Ejn99MArKZjCHsl81WSHfpWV3Kz/mBrItIa0tPVProU=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: wegank <wegank@users.noreply.github.com>

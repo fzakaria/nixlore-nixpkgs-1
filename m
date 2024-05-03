@@ -1,49 +1,43 @@
-From: "amiryal" <amiryal@users.noreply.github.com>
+From: "Amir Yalon" <git@please.nospammail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jujutsu: 0.16.0 -> 0.17.0
-Date: Fri, 03 May 2024 20:30:55 +0000
-Message-ID: <308881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jujutsu: 0.16.0 -> 0.17.0
+Date: Fri, 03 May 2024 20:30:56 +0000
+Message-ID: <308881.patch.b1578b227fa1@nixpkgs.nixlore.dev>
+In-Reply-To: <308881@nixpkgs.nixlore.dev>
+References: <308881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308881/commits/b1578b227fa1371f40ab32525332f599a7069c4e
 X-GitHub-Login: amiryal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/martinvonz/jj/releases/tag/v0.17.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/jujutsu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308881
-base-commit: a817fdac5fea62e89332ea223c0a5ea8b6443341
+diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
+index 8b5580650b32..3ec435d88792 100644
+--- a/pkgs/applications/version-management/jujutsu/default.nix
++++ b/pkgs/applications/version-management/jujutsu/default.nix
+@@ -19,16 +19,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jujutsu";
+-  version = "0.16.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "martinvonz";
+     repo = "jj";
+     rev = "v${version}";
+-    hash = "sha256-7bMyboF1JG/roFgo3cusYTi7qd2a6W+u1RJHgoBXNL0=";
++    hash = "sha256-9Otm4EtBhSPix/perfhxHkgVhN0i/2+3JV50ex7xAlY=";
+   };
+ 
+-  cargoHash = "sha256-nPBHIUBm4bQLuj93kE8CUfzA34uUyapVjswz9FFCiTk=";
++  cargoHash = "sha256-snaqfiTfSKWnjCCUwptAJAl+n2CBRdBSswPR/y555k0=";
+ 
+   cargoBuildFlags = [ "--bin" "jj" ]; # don't install the fake editors
+   useNextest = false; # nextest is the upstream integration framework, but is problematic for test skipping

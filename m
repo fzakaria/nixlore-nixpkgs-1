@@ -1,36 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/30] lacus: refactor
-Date: Fri, 03 May 2024 07:52:30 +0000
-Message-ID: <308738.patch.9b8fa676da11@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/30] nwjs: 0.85.0 -> 0.87.0
+Date: Fri, 03 May 2024 07:52:31 +0000
+Message-ID: <308738.patch.3a772a7f599e@nixpkgs.nixlore.dev>
 In-Reply-To: <308738@nixpkgs.nixlore.dev>
 References: <308738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/9b8fa676da1166c9e92ecc0fb073864b4adab5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/3a772a7f599efe7b2bc24c71ff7eec6a8e6f3825
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lacus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/nwjs/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/la/lacus/package.nix b/pkgs/by-name/la/lacus/package.nix
-index 873fce501507..0f62ff18fed5 100644
---- a/pkgs/by-name/la/lacus/package.nix
-+++ b/pkgs/by-name/la/lacus/package.nix
-@@ -15,11 +15,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-VFNW13PupJOroIhqnuLOq3mqU9nXEy1hmjHBQfErSN8=";
+diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+index fd03766560ff..1d7d3b4db180 100644
+--- a/pkgs/development/tools/nwjs/default.nix
++++ b/pkgs/development/tools/nwjs/default.nix
+@@ -85,7 +85,7 @@ let
+     extraOutputsToInstall = [ "lib" "out" ];
    };
  
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     poetry-core
-   ];
+-  version = "0.85.0";
++  version = "0.87.0";
+ in
+ stdenv.mkDerivation {
+   pname = "nwjs";
+@@ -96,10 +96,10 @@ stdenv.mkDerivation {
+     in fetchurl {
+       url = "https://dl.nwjs.io/v${version}/nwjs-${flavor}v${version}-linux-${bits}.tar.gz";
+       hash = {
+-        "sdk-ia32" = "sha256-QcFKX+TLRBYAMt5oUYoVMfBgGFZZ/4pdhhtNI0OxF/M=";
+-        "sdk-x64" = "sha256-Wqq0iI5VLa/hJLTNF10YpFTtLRP6okjCC2EzlXxeuWI=";
+-        "ia32" = "sha256-st/J/Zejo3R0dKxxdM7XBvmAlfsO2+2i5lYlAv9A5lY=";
+-        "x64" = "sha256-hxSyzNEH6UJVejUqoG01vpJxb319wrLgp7uyF6Pt5YQ=";
++        "sdk-ia32" = "sha256-We4tSI8rQbEIoxNgTP/IkL/sD7GegVQDAtXUSY4AoB0=";
++        "sdk-x64" = "sha256-pWsNVHNm1gVAy9ofZ6g1Im5TpzxM2bmJ6RENa21N4qM=";
++        "ia32" = "sha256-ExxzzErT3GBI1yLYycojDkzKZ2VuvsOjaingQiK1Kww=";
++        "x64" = "sha256-tKm3aTlfPuevdjqFFEVU6nvIixoBDUcnJPFyO1PNRqE=";
+       }."${flavor + bits}";
+     };
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     flask-restx
-     gunicorn
-     lacuscore

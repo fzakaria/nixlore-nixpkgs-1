@@ -1,22 +1,27 @@
-From: "soenkeliebau" <soenkeliebau@users.noreply.github.com>
+From: "tstack" <tstack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lnav: 0.11.2 -> 0.12.1
-Date: Thu, 02 May 2024 21:42:02 +0000
-Message-ID: <304752.c2091775205@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 02:54:08 +0000
+Message-ID: <304752.c2092044964@nixpkgs.nixlore.dev>
 In-Reply-To: <304752@nixpkgs.nixlore.dev>
 References: <304752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304752#issuecomment-2091775205
-X-GitHub-Login: soenkeliebau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304752#issuecomment-2092044964
+X-GitHub-Login: tstack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full disclosure: that patch should be taken with a fair amount of salt!
-That was just the first simple thing that I could come up with to make this work. Not sure if for example there is a chance to hit that other codepath with a hardcoded default value.
+> Full disclosure: that patch should be taken with a fair amount of salt!
 
-Also, embedding the patch in the .nix file is kinda ugly, but can't be helped because otherwise `${tzdata}` wouldn't be interpolated.. 
+You say that, but it's not too different from what was done in the official nix package for the date library:
 
-It would be nicer to come up with a generic patch that checks the TZDIR (which is set by tzdata automatically) env var and uses that instead of hardcoding a default.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/howard-hinnant-date/default.nix
 
-https://github.com/samuel-emrys/date/commit/97551678c4f238d7b6f7bdba2a5abbf505c06259 has some code to that effect I believe. But my C skills are quite frankly not up to fully understanding what is happening and adapting it.
+I ended up doing this:
+
+https://github.com/tstack/lnav/blob/40a93ca3d398df80601b3382cd2776cd9f53049a/src/third-party/date/src/tz.cpp#L350-L353
+
+Which is what was done here:
+
+https://github.com/HowardHinnant/date/pull/579/files

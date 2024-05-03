@@ -1,27 +1,27 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
-Date: Fri, 03 May 2024 15:01:46 +0000
-Message-ID: <308718.rc1589330922@nixpkgs.nixlore.dev>
-In-Reply-To: <308718.rc1588816919@nixpkgs.nixlore.dev>
-References: <308718@nixpkgs.nixlore.dev> <308718.rc1588816919@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 15:02:27 +0000
+Message-ID: <308718.rc1589331839@nixpkgs.nixlore.dev>
+In-Reply-To: <308718.rc1588814406@nixpkgs.nixlore.dev>
+References: <308718@nixpkgs.nixlore.dev> <308718.rc1588814406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1589330922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1589331839
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-> @@ -32,18 +47,34 @@ rustPlatform.buildRustPackage rec {
+> @@ -21,9 +23,22 @@ rustPlatform.buildRustPackage rec {
 > [...]
->    meta = {
-> -    description = "ElKowars wacky widgets";
-> +    description = "A widget system made in Rust to create widgets for any WM";
-> +    longDescription = ''
-> +      Eww (ElKowar's Wacky Widgets) is a widget system made in Rust, which lets
-> +      you create your own widgets similarly to how you can in AwesomeWM.
-> +      The key difference: It is independent of your window manager!
-> +      It can be configured in yuck and themed using CSS, very easy
+> +    # FIXME: remove with the next release
+> +    # https://github.com/elkowar/eww/pull/1084 - patch to fix string truncation in eww config
+> +    (fetchpatch {
+> +      name = "fix-eww-string-truncation.patch";
+> +      url = "https://github.com/elkowar/eww/commit/2c8811512460ce6cc75e021d8d081813647699dc.patch";
+> +      hash = "sha256-oYrpuTI8KbMtboOdc8xw3UrAEkLu5xnphgey7koKmrc=";
+> +    })
+> +  ];
 
-Done.
+Using the version `0.6.0-unstable-2024-04-26`.

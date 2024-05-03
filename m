@@ -1,44 +1,30 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libajantv2: add pkg-config file
-Date: Fri, 03 May 2024 15:18:10 +0000
-Message-ID: <308825.patch.3aa0dd4e1084@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] orc: 0.4.36 -> 0.4.38
+Date: Fri, 03 May 2024 15:18:11 +0000
+Message-ID: <308825.patch.193536199465@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/3aa0dd4e10849dd6461316e4d90567fe8fc19c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/193536199465915e76ccc963190be2b3e6cdf472
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libajantv2/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/compilers/orc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libajantv2/default.nix b/pkgs/development/libraries/libajantv2/default.nix
-index 89d609b327ab..278752b18738 100644
---- a/pkgs/development/libraries/libajantv2/default.nix
-+++ b/pkgs/development/libraries/libajantv2/default.nix
-@@ -28,6 +28,21 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ];
- 
-+  postInstall = ''
-+    mkdir -p "$out/lib/pkgconfig"
-+    cat >"$out/lib/pkgconfig/libajantv2.pc" <<EOF
-+    prefix=$out
-+    libdir=\''${prefix}/lib
-+    includedir=\''${prefix}/include/ajalibraries
-+
-+    Name: libajantv2
-+    Description: Library for controlling AJA NTV2 video devices
-+    Version: ${version}
-+    Libs: -L\''${libdir} -lajantv2
-+    Cflags: -I\''${includedir} -I\''${includedir}/ajantv2/includes
-+    EOF
-+  '';
-+
-   meta = with lib; {
-     description = "AJA NTV2 Open Source Static Libs and Headers for building applications that only wish to statically link against";
-     homepage = "https://github.com/aja-video/ntv2";
+diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
+index 07bee8ecd278..9841fd94f2d0 100644
+--- a/pkgs/development/compilers/orc/default.nix
++++ b/pkgs/development/compilers/orc/default.nix
+@@ -60,6 +60,6 @@ in stdenv.mkDerivation rec {
+     # under the 3-clause BSD license. The rest is 2-clause BSD license.
+     license = with licenses; [ bsd3 bsd2 ];
+     platforms = platforms.unix;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ lilyinstarlight ];
+   };
+ }

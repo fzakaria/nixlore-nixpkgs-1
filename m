@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [Backport release-23.11] level-zero: 1.15.1 -> 1.16.4, intel-graphics-compiler: 1.0.14828.8 -> 1.0.16238.4, intel-compute-runtime: 23.30.26918.20 -> 24.13.29138.7
-Date: Fri, 03 May 2024 01:25:15 +0000
-Message-ID: <306833.c2091999211@nixpkgs.nixlore.dev>
-In-Reply-To: <306833@nixpkgs.nixlore.dev>
-References: <306833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] adding coqPackages.ssprove
+Date: Fri, 03 May 2024 04:56:29 +0000
+Message-ID: <306981.rc1588691490@nixpkgs.nixlore.dev>
+In-Reply-To: <306981.rc1587552623@nixpkgs.nixlore.dev>
+References: <306981@nixpkgs.nixlore.dev> <306981.rc1587552623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306833#issuecomment-2091999211
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306981#discussion_r1588691490
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/coq-modules/ssprove/default.nix b/pkgs/development/coq-modules/ssprove/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    # This is the original dependency:
+> +    # { cases = ["8.17" "1.18.0"]; out = "0.1.0"; }
+> +    # But it is not loadable. The math-comp nixpkgs configuration
+> +    # will always only output version 1.18.0 for Coq 8.17.
+> +    # Hence, the Coq 8.17 and math-comp 1.17.0 must be explicitly set
+> +    # to load it.
+> +    # (This version is not on the math-comp CI and hence not checked.)
+> +    { cases = ["8.17" "1.17.0"]; out = "0.1.0"; }
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3866
+Fine.

@@ -1,12 +1,12 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dub-to-nix,buildDubPackage: allow git-type dependencies
-Date: Fri, 03 May 2024 09:40:55 +0000
-Message-ID: <305582.rc1588977835@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 09:47:36 +0000
+Message-ID: <305582.rc1588984582@nixpkgs.nixlore.dev>
 In-Reply-To: <305582.rc1588937722@nixpkgs.nixlore.dev>
 References: <305582@nixpkgs.nixlore.dev> <305582.rc1588937722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305582#discussion_r1588977835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305582#discussion_r1588984582
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          mkdir -p "$DUB_HOME/packages/${dep.pname}/${dep.version}"
 > +          cp -r --no-preserve=all ${dep.src} "$DUB_HOME/packages/${dep.pname}/${dep.version}/${dep.pname}"
 
-I'll check if it works when I get home later today.
+Now that I think about it, we shouldn't actually use symlinks, because then we won't be able to patch the dependencies, if that's ever needed

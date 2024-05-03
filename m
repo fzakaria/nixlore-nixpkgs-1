@@ -1,15 +1,16 @@
-From: "PrimaMateria" <PrimaMateria@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mockoon: 6.1.0 -> 8.1.1
-Date: Thu, 02 May 2024 22:18:38 +0000
-Message-ID: <306091.c2091837003@nixpkgs.nixlore.dev>
-In-Reply-To: <306091@nixpkgs.nixlore.dev>
-References: <306091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpaperd: 0.3.0 -> 1.0.1 & mv to by-name
+Date: Fri, 03 May 2024 00:39:29 +0000
+Message-ID: <306417.c2091959793@nixpkgs.nixlore.dev>
+In-Reply-To: <306417@nixpkgs.nixlore.dev>
+References: <306417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091#issuecomment-2091837003
-X-GitHub-Login: PrimaMateria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306417#issuecomment-2091959793
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed. And also I realized that the update.sh I wrote is then wrong because it doesn't calculate new hash, it just uses `sed` to overwrite the version in the nix file. Anyway, update.sh is now removed.
+@nbraud Hopefully that last force push works. I'd just like to point out another PR from r-ryantm that currently depends on this change but is otherwise ready to merge (https://github.com/NixOS/nixpkgs/pull/305629),
+thank you.

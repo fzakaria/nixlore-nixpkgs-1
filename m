@@ -1,15 +1,17 @@
-From: "sertel" <sertel@users.noreply.github.com>
+From: "supercoolspy" <supercoolspy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] adding coqPackages.ssprove
-Date: Fri, 03 May 2024 12:04:44 +0000
-Message-ID: <306981.c2092880299@nixpkgs.nixlore.dev>
-In-Reply-To: <306981@nixpkgs.nixlore.dev>
-References: <306981@nixpkgs.nixlore.dev>
+Subject: Re: ida-free fails to launch
+Date: Fri, 03 May 2024 14:03:42 +0000
+Message-ID: <306602.c2093089548@nixpkgs.nixlore.dev>
+In-Reply-To: <306602@nixpkgs.nixlore.dev>
+References: <306602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306981#issuecomment-2092880299
-X-GitHub-Login: sertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2093089548
+X-GitHub-Login: supercoolspy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your help on this PR, @vbgl!
+> Then why the **** are you on the nix issue tracker?
+
+Me? What do you mean by that?

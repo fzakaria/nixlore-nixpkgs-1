@@ -1,22 +1,23 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added aarch64-darwin version of lmstudio + updated lmstudio to 0.2.22
-Date: Fri, 03 May 2024 06:40:26 +0000
-Message-ID: <308621.c2092396733@nixpkgs.nixlore.dev>
-In-Reply-To: <308621@nixpkgs.nixlore.dev>
-References: <308621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26
+Date: Fri, 03 May 2024 06:41:09 +0000
+Message-ID: <308718.rc1588797454@nixpkgs.nixlore.dev>
+In-Reply-To: <308718.rc1588790174@nixpkgs.nixlore.dev>
+References: <308718@nixpkgs.nixlore.dev> <308718.rc1588790174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308621#issuecomment-2092396733
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718#discussion_r1588797454
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit log message is not valid. It should be something like:
-> 
-> lmstudio: enable
-> 
-> Where needs to be replaced with the architecture you're adding.
+> diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
+> @@ -17,13 +19,25 @@ rustPlatform.buildRustPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "elkowar";
+>      repo = "eww";
+> -    rev = "refs/tags/v${version}";
+> +    rev = "v${version}";
 
-Did so. Should I also create two commits? First adding aarch64-darwin and then updating the version? 
-Is there also a message for adding me as a maintainer?
+There's absolutely no reason for this change. And it's better to be explicit especially if branches get created in the future as well as for the sake of update scripts.

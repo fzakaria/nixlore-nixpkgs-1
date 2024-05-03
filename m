@@ -1,17 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 0.91.1 -> 0.91.3
-Date: Fri, 03 May 2024 00:33:08 +0000
-Message-ID: <308644.r2037154278@nixpkgs.nixlore.dev>
-In-Reply-To: <308644@nixpkgs.nixlore.dev>
-References: <308644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.74.0 -> 3.75.0
+Date: Fri, 03 May 2024 00:33:34 +0000
+Message-ID: <308645.c2091956024@nixpkgs.nixlore.dev>
+In-Reply-To: <308645@nixpkgs.nixlore.dev>
+References: <308645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308644#pullrequestreview-2037154278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308645#issuecomment-2091956024
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308645` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- trufflehog

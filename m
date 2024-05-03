@@ -1,16 +1,16 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix local dependencies; help needed to add rquickshare
-Date: Fri, 03 May 2024 19:35:04 +0000
-Message-ID: <307840.c2093649960@nixpkgs.nixlore.dev>
-In-Reply-To: <307840@nixpkgs.nixlore.dev>
-References: <307840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
+Date: Fri, 03 May 2024 20:00:51 +0000
+Message-ID: <308055.c2093681484@nixpkgs.nixlore.dev>
+In-Reply-To: <308055@nixpkgs.nixlore.dev>
+References: <308055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307840#issuecomment-2093649960
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#issuecomment-2093681484
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't worked a ton in the node ecosystem, but I vaguely remember there being a mkNpmWorkspace function or something if you want to try looking for that(though that might be my memory making that up) 
-Unfortunately it looks like the node documentation isn't super great; I'd see if you can find another package that can package a dependency like this to see how it's done, because I'm sure this isn't the only one.
+`meta` should be the last attribute
+moved `postInstall` above `meta` and squashed

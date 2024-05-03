@@ -1,17 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] migrate: 3.7.2 -> 5.0.6
-Date: Fri, 03 May 2024 14:39:30 +0000
-Message-ID: <308490.r2038304100@nixpkgs.nixlore.dev>
-In-Reply-To: <308490@nixpkgs.nixlore.dev>
-References: <308490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastahack: init at 1.0.0
+Date: Fri, 03 May 2024 14:41:02 +0000
+Message-ID: <308495.c2093159986@nixpkgs.nixlore.dev>
+In-Reply-To: <308495@nixpkgs.nixlore.dev>
+References: <308495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308490#pullrequestreview-2038304100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308495#issuecomment-2093159986
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308495` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- fastahack

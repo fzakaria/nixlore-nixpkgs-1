@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.mitoClone2: fix build
-Date: Fri, 03 May 2024 07:11:33 +0000
-Message-ID: <302202.merged.1714720293@nixpkgs.nixlore.dev>
-In-Reply-To: <302202@nixpkgs.nixlore.dev>
-References: <302202@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gdal 3.8.4
+Date: Fri, 03 May 2024 07:14:11 +0000
+Message-ID: <302137.c2092441133@nixpkgs.nixlore.dev>
+In-Reply-To: <302137@nixpkgs.nixlore.dev>
+References: <302137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302202
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302137#issuecomment-2092441133
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd4089a1bc949a1cd48996a1752b24df7dc47ea0.
+I just successfully ran `nix build --rebuild github:nixos/nixpkgs/nixos-unstable#gdal`

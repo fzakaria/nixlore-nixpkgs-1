@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.19.1 -> 0.25.6
-Date: Fri, 03 May 2024 16:49:27 +0000
-Message-ID: <307401.closed.1714754967@nixpkgs.nixlore.dev>
-In-Reply-To: <307401@nixpkgs.nixlore.dev>
-References: <307401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlt: 7.22.0 -> 7.24.0
+Date: Fri, 03 May 2024 16:50:21 +0000
+Message-ID: <307358.c2093389473@nixpkgs.nixlore.dev>
+In-Reply-To: <307358@nixpkgs.nixlore.dev>
+References: <307358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307358#issuecomment-2093389473
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emilua: 0.6.0 -> 0.7.2
-Date: Fri, 03 May 2024 06:37:22 +0000
-Message-ID: <308155.c2092393394@nixpkgs.nixlore.dev>
-In-Reply-To: <308155@nixpkgs.nixlore.dev>
-References: <308155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ebusd: clean up module
+Date: Fri, 03 May 2024 06:42:53 +0000
+Message-ID: <308500.rc1588798648@nixpkgs.nixlore.dev>
+In-Reply-To: <308500.patch.aa10bacb813a@nixpkgs.nixlore.dev>
+References: <308500@nixpkgs.nixlore.dev> <308500.patch.aa10bacb813a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308155#issuecomment-2092393394
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308500#discussion_r1588798648
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/home-automation/ebusd.nix b/nixos/modules/services/home-automation/ebusd.nix
+> @@ -81,7 +49,7 @@ in
+>        type = types.str;
+>        default = "https://cfg.ebusd.eu/";
+>        description = ''
+> -        Read CSV config files from PATH (local folder or HTTPS URL) [https://cfg.ebusd.eu/]
+> +        Directory to read CSV config files from. This can be a local folder or an URL.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3867
+a url, not an url

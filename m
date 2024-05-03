@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: warn about buildFlags only when using buildPhase provided by buildGoModule
-Date: Fri, 03 May 2024 17:45:54 +0000
-Message-ID: <298847.c2093487849@nixpkgs.nixlore.dev>
-In-Reply-To: <298847@nixpkgs.nixlore.dev>
-References: <298847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
+Date: Fri, 03 May 2024 18:38:20 +0000
+Message-ID: <298849.c2093558991@nixpkgs.nixlore.dev>
+In-Reply-To: <298849@nixpkgs.nixlore.dev>
+References: <298849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298847#issuecomment-2093487849
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2093558991
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @wegank , missed that. Let me know if you need an additional pair of eyes on it.
+OK I rebased this on top of the first few commits of #308138.

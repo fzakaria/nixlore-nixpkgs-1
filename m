@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.0.20240420 -> 0.10.0.20240502
-Date: Fri, 03 May 2024 16:51:20 +0000
-Message-ID: <308470.closed.1714755080@nixpkgs.nixlore.dev>
-In-Reply-To: <308470@nixpkgs.nixlore.dev>
-References: <308470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2024-02-26 -> 2024-05-01
+Date: Fri, 03 May 2024 17:11:41 +0000
+Message-ID: <308240.c2093435399@nixpkgs.nixlore.dev>
+In-Reply-To: <308240@nixpkgs.nixlore.dev>
+References: <308240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308240#issuecomment-2093435399
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh, also the same question for Enlightenment.

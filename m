@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] psysh: 0.11.21 -> 0.12.3 + build-support/php: update
-Date: Fri, 03 May 2024 07:32:41 +0000
-Message-ID: <308608.rc1588839762@nixpkgs.nixlore.dev>
-In-Reply-To: <308608.rc1588834400@nixpkgs.nixlore.dev>
-References: <308608@nixpkgs.nixlore.dev> <308608.rc1588834400@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 07:33:10 +0000
+Message-ID: <308608.rc1588840195@nixpkgs.nixlore.dev>
+In-Reply-To: <308608.rc1588837536@nixpkgs.nixlore.dev>
+References: <308608@nixpkgs.nixlore.dev> <308608.rc1588837536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608#discussion_r1588839762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308608#discussion_r1588840195
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -  vendorHash = "";
 > +
 > +  composerRepository = {
-> +    preBuild = ''
 
-`make` ? What does make has anything to do in here?
+Yeah I'm not yet at ease with this.... I will do the change.

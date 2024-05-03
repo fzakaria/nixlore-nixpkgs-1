@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openasar: unstable-2023-10-24 -> 0-unstable-2024-01-13, move out of discord, adpot, update script
-Date: Fri, 03 May 2024 16:47:18 +0000
-Message-ID: <307836.merged.1714754838@nixpkgs.nixlore.dev>
-In-Reply-To: <307836@nixpkgs.nixlore.dev>
-References: <307836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.04.23.08.01.stable_03
+Date: Fri, 03 May 2024 17:18:47 +0000
+Message-ID: <307576.merged.1714756727@nixpkgs.nixlore.dev>
+In-Reply-To: <307576@nixpkgs.nixlore.dev>
+References: <307576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307836
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307576
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 852e83dbc593f420b57fd7d458f8b2edf8f0a1b3.
+Merged into master as df2353cfdc7712816e89cdefd4728aa73feb80f7.

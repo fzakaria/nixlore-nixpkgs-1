@@ -1,40 +1,19 @@
-From: "Jack Wilsdon" <jack.wilsdon@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-tasks: use renamed wrapGAppsHook3
-Date: Fri, 03 May 2024 00:34:31 +0000
-Message-ID: <308658.patch.4facacb5f7b0@nixpkgs.nixlore.dev>
-In-Reply-To: <308658@nixpkgs.nixlore.dev>
-References: <308658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inshellisense: 0.0.1-rc.14 -> 0.0.1-rc.15
+Date: Fri, 03 May 2024 00:34:54 +0000
+Message-ID: <308648.c2091956879@nixpkgs.nixlore.dev>
+In-Reply-To: <308648@nixpkgs.nixlore.dev>
+References: <308648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308658/commits/4facacb5f7b000dea87c8b78c746100b6faa6c48
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308648#issuecomment-2091956879
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-tasks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 308648` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/co/cosmic-tasks/package.nix b/pkgs/by-name/co/cosmic-tasks/package.nix
-index a6dd72fbea08..6116b37844c1 100644
---- a/pkgs/by-name/co/cosmic-tasks/package.nix
-+++ b/pkgs/by-name/co/cosmic-tasks/package.nix
-@@ -2,7 +2,7 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
--, wrapGAppsHook
-+, wrapGAppsHook3
- , atk
- , cairo
- , gdk-pixbuf
-@@ -57,7 +57,7 @@ in rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
--    wrapGAppsHook
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
+  1 package built:
+
+- inshellisense

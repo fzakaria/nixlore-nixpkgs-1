@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc0: init at 0.30.0
-Date: Thu, 02 May 2024 20:10:57 +0000
-Message-ID: <305525.merged.1714680657@nixpkgs.nixlore.dev>
-In-Reply-To: <305525@nixpkgs.nixlore.dev>
-References: <305525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-activewindow: init at 1.0.1
+Date: Fri, 03 May 2024 06:31:36 +0000
+Message-ID: <305404.c2092387102@nixpkgs.nixlore.dev>
+In-Reply-To: <305404@nixpkgs.nixlore.dev>
+References: <305404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305525
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305404#issuecomment-2092387102
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcee90df675f5f544d130119987184c8706c2875.
+> LGTM however the "unknown event" messages could be fixed upstream
+
+they can be disabled using the silent build flag

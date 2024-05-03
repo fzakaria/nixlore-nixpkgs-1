@@ -1,29 +1,22 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] added aarch64-darwin version of lmstudio + updated lmstudio to 0.2.22
-Date: Fri, 03 May 2024 12:45:15 +0000
-Message-ID: <308621.c2092945925@nixpkgs.nixlore.dev>
-In-Reply-To: <308621@nixpkgs.nixlore.dev>
-References: <308621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish75: init at 7.5.0
+Date: Fri, 03 May 2024 12:46:25 +0000
+Message-ID: <308604.rc1589153546@nixpkgs.nixlore.dev>
+In-Reply-To: <308604.patch.5ea230c8fd17@nixpkgs.nixlore.dev>
+References: <308604@nixpkgs.nixlore.dev> <308604.patch.5ea230c8fd17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308621#issuecomment-2092945925
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308604#discussion_r1589153546
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There should be multiple commits:
-> 
-> 1. maintainers: add `eeedean`
-> 2. lmstudio: add new maintainer
-> 3. lmstudio: enable aarch64-darwin build
+> diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+> @@ -61,4 +61,9 @@ in
+>      version = "7.4.3";
+>      hash = "sha256-655DUH+Dbu8uMoAtRt08+S7KPVR7pLZA/aWbQHzbG4g=";
+>    };
+> +  # EOL 2025-03-15
 
-Thank you very much for your patience and making it clear to me. 
-
-I split the change into 4 Commits now: 
- * [maintainers: add eeedean](https://github.com/NixOS/nixpkgs/pull/308621/commits/fd44d43abbb05bdb3242abcbdc436624ced92c71)
- * [lmstudio: add new maintainer](https://github.com/NixOS/nixpkgs/pull/308621/commits/35c956668e8420d1aad36ab51b3f5e693cb00d1e)
- * [lmstudio: 0.2.20 -> 0.2.22](https://github.com/NixOS/nixpkgs/pull/308621/commits/143636c5ce4dbc5dfd0e7e980032f6f36b33629f)
- * [lmstudio: enable aarch64-darwin build](https://github.com/NixOS/nixpkgs/pull/308621/commits/90ee270cf5b406dd260ae61ca94d6f91d15ac1f0)
-
-That should be compliant now, right?
+Should there be a release note stating that varnish74 will be EOL in early 2025?

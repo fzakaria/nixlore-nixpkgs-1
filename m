@@ -1,22 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
-Date: Thu, 02 May 2024 18:35:18 +0000
-Message-ID: <272954.c2091242549@nixpkgs.nixlore.dev>
-In-Reply-To: <272954@nixpkgs.nixlore.dev>
-References: <272954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kddockwidgets: 1.7.0 -> 2.0.0
+Date: Fri, 03 May 2024 16:18:09 +0000
+Message-ID: <272826.c2093325438@nixpkgs.nixlore.dev>
+In-Reply-To: <272826@nixpkgs.nixlore.dev>
+References: <272826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-2091242549
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272826#issuecomment-2093325438
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll rebase when I get a chance. Suggestions on updating the hashes to SRI en masse would be appreciated.
-
-Not sure what editor you use, but in nvim this sorts it 
-
-```
-:%s/sha256 = "/hash = "sha256-/
-```
-(except for the cpu plugin which already hash sha256- prefix).
+Already on master.

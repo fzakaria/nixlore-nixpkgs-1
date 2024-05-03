@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lacuscore: 1.9.2 -> 1.9.3
-Date: Fri, 03 May 2024 07:38:32 +0000
-Message-ID: <308732.c2092472333@nixpkgs.nixlore.dev>
-In-Reply-To: <308732@nixpkgs.nixlore.dev>
-References: <308732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
+Date: Fri, 03 May 2024 07:41:02 +0000
+Message-ID: <308725.c2092475587@nixpkgs.nixlore.dev>
+In-Reply-To: <308725@nixpkgs.nixlore.dev>
+References: <308725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308732#issuecomment-2092472333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725#issuecomment-2092475587
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- lacus
-- lacus.dist
-- python311Packages.lacuscore
-- python311Packages.lacuscore.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
+Not sure why the desktop file uses an absolute path (see #308324) in the first place. As for the dbus service I'm admittedly not experienced enough with that to comment.

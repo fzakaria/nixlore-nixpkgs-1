@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bcachefs-tools: 1.4.1 -> 1.7.0
-Date: Fri, 03 May 2024 14:13:40 +0000
-Message-ID: <304761.c2093109928@nixpkgs.nixlore.dev>
-In-Reply-To: <304761@nixpkgs.nixlore.dev>
-References: <304761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libinput: move out of xserver
+Date: Fri, 03 May 2024 15:03:30 +0000
+Message-ID: <304902.c2093202346@nixpkgs.nixlore.dev>
+In-Reply-To: <304902@nixpkgs.nixlore.dev>
+References: <304902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304761#issuecomment-2093109928
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304902#issuecomment-2093202346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Moving the legacy stuff to xserver specific module would be cleaner.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3871
+Having the options split between multiple areas is not really cleaner instead of having it all together for libinput.
+
+> Also, I am not even sure if the X11 configs are used on X11 at all. At least on GNOME
+
+Gnome is strange and using Wayland, so it is not using them, I remember that it at least worked on Plasma5 a while ago.

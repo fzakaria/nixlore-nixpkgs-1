@@ -1,69 +1,49 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: apply patch for CVE-2024-27322
-Date: Fri, 03 May 2024 15:17:35 +0000
-Message-ID: <308781.c2093227813@nixpkgs.nixlore.dev>
-In-Reply-To: <308781@nixpkgs.nixlore.dev>
-References: <308781@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] systemd: fix build in macOS sandbox
+Date: Fri, 03 May 2024 15:18:01 +0000
+Message-ID: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308781#issuecomment-2093227813
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  3 packages failed to build:
+See https://github.com/systemd/systemd/blob/a56820d16a6e73c89dab9611f5602f3e67baee4c/meson.build#L80-L84
 
-- jasp-desktop
-- python311Packages.cnvkit
-- python311Packages.cnvkit.dist
+## Things done
 
-  43 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- R
-- R.tex
-- cantor
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- jetbrains.dataspell
-- labplot
-- ocamlPackages.ocaml-r
-- postgresql12JitPackages.plr
-- postgresql12Packages.plr
-- postgresql13JitPackages.plr
-- postgresql13Packages.plr
-- postgresql14JitPackages.plr
-- postgresql14Packages.plr
-- postgresql15JitPackages.plr
-- postgresql15Packages.plr
-- postgresql16JitPackages.plr
-- postgresql16Packages.plr
-- python311Packages.radian
-- python311Packages.radian.dist
-- python311Packages.rchitect
-- python311Packages.rchitect.dist
-- python311Packages.rpy2
-- python311Packages.rpy2.dist
-- python312Packages.radian
-- python312Packages.radian.dist
-- python312Packages.rchitect
-- python312Packages.rchitect.dist
-- python312Packages.rpy2
-- python312Packages.rpy2.dist
-- quarto
-- rWrapper
-- radianWrapper
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- sage
-- sageWithDoc
-- spark
-- spark_3_4
-- vscode-extensions.reditorsupport.r
+---
 
-The `jad-desktop` failure was caused by an OOM, I have been to rebuilt it with no issue on less busy system. The `cnvkit` failures do not seem to be related to this change.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/308825
+base-commit: 1aae0909b02ffb4d0d4a45db322df7a8c9fdd34e

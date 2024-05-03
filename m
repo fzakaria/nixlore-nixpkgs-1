@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] turbo: 1.11.3 -> 1.13.2
-Date: Thu, 02 May 2024 22:32:37 +0000
-Message-ID: <301781.merged.1714689157@nixpkgs.nixlore.dev>
-In-Reply-To: <301781@nixpkgs.nixlore.dev>
-References: <301781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioairzone-cloud: 0.4.7 -> 0.5.0
+Date: Fri, 03 May 2024 10:48:46 +0000
+Message-ID: <301860.c2092759413@nixpkgs.nixlore.dev>
+In-Reply-To: <301860@nixpkgs.nixlore.dev>
+References: <301860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301781
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301860#issuecomment-2092759413
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48015a607ecff3ba4ce422dca16049acfc2a1ba.
+Superseded by #302765

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbreakouthd: 1.1.7 -> 1.1.8
-Date: Fri, 03 May 2024 22:05:31 +0000
-Message-ID: <308769.c2093821497@nixpkgs.nixlore.dev>
-In-Reply-To: <308769@nixpkgs.nixlore.dev>
-References: <308769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.9.18 -> 1.9.19
+Date: Fri, 03 May 2024 22:07:46 +0000
+Message-ID: <308879.merged.1714774066@nixpkgs.nixlore.dev>
+In-Reply-To: <308879@nixpkgs.nixlore.dev>
+References: <308879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308769#issuecomment-2093821497
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308879
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Merged into master as a21593956c2d66d7283cab2dc0b8388d7e042cf0.

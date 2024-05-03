@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kitt3120" <Kitt3120@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-tss: 4.0.1 -> 4.1.0
-Date: Fri, 03 May 2024 12:10:10 +0000
-Message-ID: <307100.c2092891721@nixpkgs.nixlore.dev>
-In-Reply-To: <307100@nixpkgs.nixlore.dev>
-References: <307100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputmodule: init inputmodule-control (pkg), init inputmodule (module)
+Date: Fri, 03 May 2024 12:14:11 +0000
+Message-ID: <307293.c2092897963@nixpkgs.nixlore.dev>
+In-Reply-To: <307293@nixpkgs.nixlore.dev>
+References: <307293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307100#issuecomment-2092891721
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293#issuecomment-2092897963
+X-GitHub-Login: Kitt3120
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For next time:
+Hey @Aleksanaa, I've seen your name show up often around here :) Would you mind taking a look at my PR?
 
----
+Also, I'm new to the nixpkgs repo. Is it okay to ping for reviews? Or would my PR just get picked up soon anyway?
 
-This PR rebuilds a lot of packages which means we must target staging. Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) to not potentially ping a lot of people.
+Edit: Okay, have some conflicts with upstream now, will resolve tomorrow.

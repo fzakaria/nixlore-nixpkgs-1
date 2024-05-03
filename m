@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "randomnetcat" <randomnetcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-supergrafx: unstable-2024-03-22 -> unstable-2024-05-03
-Date: Fri, 03 May 2024 23:23:30 +0000
-Message-ID: <308912.patch.304dce0db120@nixpkgs.nixlore.dev>
-In-Reply-To: <308912@nixpkgs.nixlore.dev>
-References: <308912@nixpkgs.nixlore.dev>
+Subject: Tailscale hardening breaks Tailscale SSH
+Date: Fri, 03 May 2024 23:31:10 +0000
+Message-ID: <308913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308912/commits/304dce0db1208b1c36acaf79d34ea08c8dc2f8f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308913
+X-GitHub-Login: randomnetcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+On nixpkgs commit `49050352f602fe87d16ff7b2b6a05b79eb20dc6f`, running Tailscale with Tailscale SSH connected, then trying to connect to it, results in an error: `start failed: pty.Open: open /dev/ptmx: operation not permitted`.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index d0fbc4f33836..521093216f08 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -115,10 +115,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "beetle-supergrafx-libretro",
--            "rev": "e41f864c0abb36aef20f8e37cd9d9a92c00a9221",
--            "hash": "sha256-LkkW5mQmwv89ZECssVh43ezwe4xMagUOiSz82OupISQ="
-+            "rev": "77a965d3433b1585638b54aa6a15d0c33a64ea0c",
-+            "hash": "sha256-KuXvzse/EnzCcRoWVtZP1f/SKOp6qGrLbzbQEuFQGqA="
-         },
--        "version": "unstable-2024-03-22"
-+        "version": "unstable-2024-05-03"
-     },
-     "beetle-vb": {
-         "fetcher": "fetchFromGitHub",
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable the tailscale node service with `services.tailscale.enable = true;`
+2. Run `tailscale up --ssh` (in my case, using a systemd service).
+3. Attempt to use Tailscale SSH to access the node (e.g. `ssh root@[tailscale-name]`).
+4. Observe that no shell is opened and the connection is closed immediately.
+
+### Expected behavior
+A shell opens (if the default SSH behavior is unchanged).
+
+### Additional context
+This appears to the result of https://github.com/NixOS/nixpkgs/pull/306241. The underlying patch sets the systemd hardening option `DevicePolicy=strict`, along with an allowlist of devices. This prevents `tailscaled` from accessing `/dev/ptmx`, which is needed to open a PTY for the shell.
+
+### Notify maintainers
+@danderson @mbaillie @twitchyliquid64 @jk @mfrw
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240502.4905035`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.0`
+ - nixpkgs: `/nix/store/8f3zp3vcd356mfa4007fdcdbwbjxbaxi-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308913

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chermnyx" <chermnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sensu-go-backend: 6.9.2 -> 6.11.0
-Date: Thu, 02 May 2024 09:10:45 +0000
-Message-ID: <305083.merged.1714641045@nixpkgs.nixlore.dev>
-In-Reply-To: <305083@nixpkgs.nixlore.dev>
-References: <305083@nixpkgs.nixlore.dev>
+Subject: Re: Overriden default shortcuts may stop working after relogin
+Date: Fri, 03 May 2024 15:11:32 +0000
+Message-ID: <305119.c2093217757@nixpkgs.nixlore.dev>
+In-Reply-To: <305119@nixpkgs.nixlore.dev>
+References: <305119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305083
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305119#issuecomment-2093217757
+X-GitHub-Login: chermnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 2858f2952b7bf6d1c0bea836d59aed2d565248d3.
+People are reporting the same issue on Arch, so I'm closing this issue because it's probably KDE bug

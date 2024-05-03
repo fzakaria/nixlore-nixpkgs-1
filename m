@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bimmer-connected: 0.14.6 -> 0.15.0
-Date: Fri, 03 May 2024 11:30:17 +0000
-Message-ID: <300162.closed.1714735817@nixpkgs.nixlore.dev>
-In-Reply-To: <300162@nixpkgs.nixlore.dev>
-References: <300162@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox
+Date: Fri, 03 May 2024 15:15:09 +0000
+Message-ID: <300483.c2093223798@nixpkgs.nixlore.dev>
+In-Reply-To: <300483@nixpkgs.nixlore.dev>
+References: <300483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300162
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300483#issuecomment-2093223798
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The issue seems to be that we use a JDK that doesn't have `wsimport` anymore. See also: https://gitweb.gentoo.org/repo/gentoo.git/tree/app-emulation/virtualbox/virtualbox-7.0.14-r2.ebuild#n85
+
+@Magicloud @MaxSilvesterQWE Can you check whether this PR ( https://github.com/NixOS/nixpkgs/pull/308824 ) fixes things for you? Ideally, if you could run `nixpkgs-review` on that PR, I'd be super grateful!

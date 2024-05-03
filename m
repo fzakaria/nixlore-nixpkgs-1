@@ -1,46 +1,72 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eww: 0.6.0 -> 0.6.0-unstable-2024-04-26 use 2c8811512460ce6cc75e021d8d081813647699dc to fix string truncation bug https://github.com/elkowar/eww/pull/1084
-Date: Fri, 03 May 2024 05:36:09 +0000
-Message-ID: <308718.patch.b41e30ee8f96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eww: update description, add long description reformat using nixfmt-rfc-style
+Date: Fri, 03 May 2024 05:36:10 +0000
+Message-ID: <308718.patch.f9e540adaee6@nixpkgs.nixlore.dev>
 In-Reply-To: <308718@nixpkgs.nixlore.dev>
 References: <308718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718/commits/b41e30ee8f968f2865f9eeca78ce4ba9eaa72de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308718/commits/f9e540adaee62ba6bb0f49074ee923e8b27bfb5a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ew/eww/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/ew/eww/package.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index e60ad71ae9c2..1fc69cd48000 100644
+index 1fc69cd48000..76cd0eb46fab 100644
 --- a/pkgs/by-name/ew/eww/package.nix
 +++ b/pkgs/by-name/ew/eww/package.nix
-@@ -12,16 +12,19 @@
+@@ -26,7 +26,10 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "eww";
--  version = "0.6.0";
-+  version = "0.6.0-unstable-2024-04-26";
+   cargoHash = "sha256-ClnIW7HxbQcC85OyoMhBLFjVtdEUCOARuimfS4uRi+E=";
  
-   src = fetchFromGitHub {
-     owner = "elkowar";
-     repo = "eww";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-rzDnplFJNiHe+XbxbhZMEhPJMiJsmdVqtZxlxhzzpTk=";
-+    # FIXME: change to a release tag once a new release is available
-+    # https://github.com/elkowar/eww/pull/1084
-+    # using the revision to fix string truncation issue in eww config
-+    rev = "2c8811512460ce6cc75e021d8d081813647699dc";
-+    hash = "sha256-eDOg5Ink3iWT/B1WpD9po5/UxS4DEaVO4NPIRyjSheM=";
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook3
++  ];
+ 
+   buildInputs = [
+     gtk3
+@@ -35,7 +38,10 @@ rustPlatform.buildRustPackage rec {
+     librsvg
+   ];
+ 
+-  cargoBuildFlags = [ "--bin" "eww" ];
++  cargoBuildFlags = [
++    "--bin"
++    "eww"
++  ];
+ 
+   cargoTestFlags = cargoBuildFlags;
+ 
+@@ -43,10 +49,23 @@ rustPlatform.buildRustPackage rec {
+   RUSTC_BOOTSTRAP = 1;
+ 
+   meta = {
+-    description = "ElKowars wacky widgets";
++    description = "A widget system made in Rust to create widgets for any WM";
++    longDescription = ''
++      Eww (ElKowar's Wacky Widgets) is a widget system made in Rust which lets
++      you create your own widgets similarly to how you can in AwesomeWM.
++      The key difference: It is independent of your window manager!
++      It can be configured in yuck and themed using CSS, is very easy
++      to customize and provides all the flexibility you need!
++    '';
+     homepage = "https://github.com/elkowar/eww";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ coffeeispower eclairevoyant figsoda lom w-lfchen ];
++    maintainers = with lib.maintainers; [
++      coffeeispower
++      eclairevoyant
++      figsoda
++      lom
++      w-lfchen
++    ];
+     mainProgram = "eww";
+     broken = stdenv.isDarwin;
    };
- 
--  cargoHash = "sha256-n9nd5E/VO+0BgkhrfQpeihlIkoVQRf6CMiPCK5opvvw=";
-+  cargoHash = "sha256-ClnIW7HxbQcC85OyoMhBLFjVtdEUCOARuimfS4uRi+E=";
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
- 

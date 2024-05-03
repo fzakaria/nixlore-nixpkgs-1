@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.6.4 -> 1.6.5
-Date: Fri, 03 May 2024 12:31:21 +0000
-Message-ID: <308787.patch.ff381db4e75e@nixpkgs.nixlore.dev>
-In-Reply-To: <308787@nixpkgs.nixlore.dev>
-References: <308787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valeStyles.google: 0.6.0 -> 0.6.1
+Date: Fri, 03 May 2024 12:35:39 +0000
+Message-ID: <308782.r2038047529@nixpkgs.nixlore.dev>
+In-Reply-To: <308782@nixpkgs.nixlore.dev>
+References: <308782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308787/commits/ff381db4e75e7f57f5eece18aef1dd22469cff1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308782#pullrequestreview-2038047529
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 8f0ae1b22dd0..b537a8056cf3 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-xG2eLKqGv+wqpSGBUMoYGSQ22lrMHDpQzrSyxyHMHoc=";
-+    hash = "sha256-DD9tecF6oZOg501DUMm5KEPC2BOxMa78YGIXLvhsRys=";
-   };
- 
--  cargoHash = "sha256-xNTSvJZWX19kmaFoLLHNKIrcsTFYWwN+7Ubym0hCwTA=";
-+  cargoHash = "sha256-veVE4THR58DAOo0CqMCnN3EqCOEge8K0PvLM0KgHDnI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

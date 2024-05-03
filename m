@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _0xproto: 1.603 -> 2.000
-Date: Fri, 03 May 2024 18:51:15 +0000
-Message-ID: <308266.merged.1714762275@nixpkgs.nixlore.dev>
-In-Reply-To: <308266@nixpkgs.nixlore.dev>
-References: <308266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts: comply with RFC166 formatting
+Date: Fri, 03 May 2024 19:16:38 +0000
+Message-ID: <308068.c2093623095@nixpkgs.nixlore.dev>
+In-Reply-To: <308068@nixpkgs.nixlore.dev>
+References: <308068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308266
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308068#issuecomment-2093623095
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ced89ef4087b1c5e93ee63fd420466db8c304303.
+Rebased and regenerated the formatting commit, to address merge conflicts.
+I believe this can go in, as other frequent contributors to the `mpvScripts` scope agree we should comply with RFC166

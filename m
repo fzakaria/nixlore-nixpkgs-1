@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.oracledb: 2.1.2 -> 2.2.0
-Date: Fri, 03 May 2024 16:26:41 +0000
-Message-ID: <308772.merged.1714753601@nixpkgs.nixlore.dev>
-In-Reply-To: <308772@nixpkgs.nixlore.dev>
-References: <308772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] stats: 2.10.10 -> 2.10.11
+Date: Fri, 03 May 2024 16:30:42 +0000
+Message-ID: <308823.r2038549571@nixpkgs.nixlore.dev>
+In-Reply-To: <308823@nixpkgs.nixlore.dev>
+References: <308823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308823#pullrequestreview-2038549571
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d88e2d581fee6aa0daaea9551628684c5d5eb3cd.
+Approved.
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

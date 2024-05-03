@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.04.23.08.01.stable_03
-Date: Fri, 03 May 2024 17:18:47 +0000
-Message-ID: <307576.merged.1714756727@nixpkgs.nixlore.dev>
-In-Reply-To: <307576@nixpkgs.nixlore.dev>
-References: <307576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WIP: flutter/dart: add android as `flutterTargetPlatform`
+Date: Fri, 03 May 2024 17:22:28 +0000
+Message-ID: <307983.c2093453139@nixpkgs.nixlore.dev>
+In-Reply-To: <307983@nixpkgs.nixlore.dev>
+References: <307983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307576
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307983#issuecomment-2093453139
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df2353cfdc7712816e89cdefd4728aa73feb80f7.
+Ok, so now I'm stuck fetching the gradle dependencies, but the soultion to that problem can most probably be derived from https://github.com/owickstrom/minimal-kotlin-nix-example
+I'll see when I find time

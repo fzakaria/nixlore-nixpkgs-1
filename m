@@ -1,20 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] invidious: 0.20.1-unstable-2024-04-10 -> 2.20240427
-Date: Thu, 02 May 2024 23:08:26 +0000
-Message-ID: <307083.c2091888781@nixpkgs.nixlore.dev>
-In-Reply-To: <307083@nixpkgs.nixlore.dev>
-References: <307083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/66] staging-next-23.11 iteration 8 - 2024-04-27
+Date: Fri, 03 May 2024 02:10:04 +0000
+Message-ID: <307168.c2092023495@nixpkgs.nixlore.dev>
+In-Reply-To: <307168@nixpkgs.nixlore.dev>
+References: <307168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083#issuecomment-2091888781
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307168#issuecomment-2092023495
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/257605884
-https://hydra.nixos.org/build/257606022
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-the `error: a 'x86_64-linux' with features {} is required to build '/nix/store/jigkhxqq2n55ba68zbwxqj05b4lpfpg5-append-initrd-secrets.drv',` happens from time to time. Oh god i wish the ofborg darwin builders were steady and timely
-
-@ofborg build invidious
+https://discourse.nixos.org/t/why-is-unpatched-glibc-2-38-44-still-on-latest-stable-23-11/44746/1

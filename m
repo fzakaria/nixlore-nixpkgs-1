@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 1.7.8 -> 2.0.0
-Date: Fri, 03 May 2024 08:33:27 +0000
-Message-ID: <308596.merged.1714725207@nixpkgs.nixlore.dev>
-In-Reply-To: <308596@nixpkgs.nixlore.dev>
-References: <308596@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_LLVM_18.1.4_=E2=86=92_18.1.5?=
+Date: Fri, 03 May 2024 08:34:30 +0000
+Message-ID: <308748.c2092557094@nixpkgs.nixlore.dev>
+In-Reply-To: <308748@nixpkgs.nixlore.dev>
+References: <308748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308748#issuecomment-2092557094
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b433045860799c3702f809079d00790103e76db8.
+Want to submit a PR?  The last upgrade was very straightforward: https://github.com/NixOS/nixpkgs/commit/ba69cd4eb436dd367f3f4ec37d0c2f93db7af287

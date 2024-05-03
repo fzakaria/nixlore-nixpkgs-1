@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.icoextract: 0.1.4 -> 0.1.5
-Date: Fri, 03 May 2024 01:01:19 +0000
-Message-ID: <308618.c2091973296@nixpkgs.nixlore.dev>
-In-Reply-To: <308618@nixpkgs.nixlore.dev>
-References: <308618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.23.6 -> 1.27.0
+Date: Fri, 03 May 2024 01:06:38 +0000
+Message-ID: <308638.c2091980405@nixpkgs.nixlore.dev>
+In-Reply-To: <308638@nixpkgs.nixlore.dev>
+References: <308638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308618#issuecomment-2091973296
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308638#issuecomment-2091980405
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, can you update the [thumbnailer](https://github.com/NixOS/nixpkgs/blob/8873c2554ee6e6d76396dc0b5d56bcaf37ec4c06/pkgs/development/python-modules/icoextract/exe-thumbnailer.thumbnailer) in nixpkgs with the changes from [upstream](https://github.com/jlu5/icoextract/commit/31ce309a4b5ed345ede44bb1270ca06cc6f32aae)?
+Alrighty, this looks good to merge to me. All build failures seem to be unrelated to the update (and `openai` in general).

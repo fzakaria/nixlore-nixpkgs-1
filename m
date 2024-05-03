@@ -1,19 +1,19 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-activewindow: init at 1.0.1
-Date: Fri, 03 May 2024 08:18:23 +0000
-Message-ID: <305404.c2092534490@nixpkgs.nixlore.dev>
-In-Reply-To: <305404@nixpkgs.nixlore.dev>
-References: <305404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] storm: 2.4.0 -> 2.6.2
+Date: Fri, 03 May 2024 13:45:38 +0000
+Message-ID: <305407.r2038185043@nixpkgs.nixlore.dev>
+In-Reply-To: <305407@nixpkgs.nixlore.dev>
+References: <305407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305404#issuecomment-2092534490
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305407#pullrequestreview-2038185043
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > LGTM however the "unknown event" messages could be fixed upstream
-> 
-> they can be disabled using the silent build flag
+Approved.
 
-I personally don't mind them. They might end up in a log that you won't see, or if you do see them, perhaps you get motivated enough to contribute to hyprland-activewindow or hyprland-rs. I personally am but I'm still a beginner in rust. Thanks for the tip, though, @yavko, and keep it up!
+Looks good. Also it seems there are no breakages according to the changelog.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

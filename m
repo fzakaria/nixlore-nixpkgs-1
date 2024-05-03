@@ -1,31 +1,52 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] nixos/wastebin: fix typo
-Date: Fri, 03 May 2024 07:52:35 +0000
-Message-ID: <308738.patch.c46effbdf01d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] tuba: 0.6.3 -> 0.7.2
+Date: Fri, 03 May 2024 07:52:36 +0000
+Message-ID: <308738.patch.47361f259a35@nixpkgs.nixlore.dev>
 In-Reply-To: <308738@nixpkgs.nixlore.dev>
 References: <308738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/c46effbdf01dd30491214735d5984d1a1a061065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738/commits/47361f259a356ad02c8be0ffc950677cc7cd643e
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/wastebin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/tuba/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/wastebin.nix b/nixos/modules/services/misc/wastebin.nix
-index 3d0af2862683..f24bf94fa52b 100644
---- a/nixos/modules/services/misc/wastebin.nix
-+++ b/nixos/modules/services/misc/wastebin.nix
-@@ -10,7 +10,7 @@ in
+diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+index 9c70ab85ae03..b99b76511be4 100644
+--- a/pkgs/applications/misc/tuba/default.nix
++++ b/pkgs/applications/misc/tuba/default.nix
+@@ -21,18 +21,19 @@
+ , libsecret
+ , libwebp
+ , libspelling
++, icu
+ , gst_all_1
+ , nix-update-script
+ }:
  
-   options.services.wastebin = {
+ stdenv.mkDerivation rec {
+   pname = "tuba";
+-  version = "0.6.3";
++  version = "0.7.2";
+   src = fetchFromGitHub {
+     owner = "GeopJr";
+     repo = "Tuba";
+     rev = "v${version}";
+-    hash = "sha256-AdUXKiTMC/0R4RI9I9Y/x0mNwhtUEIBke4Mm9lu9CX8=";
++    hash = "sha256-PRbepitFSvdw/7y5VlnSdsQwnlTQg4ktM4t1/x6SmAY=";
+   };
  
--    enable = mkEnableOption "Wastenbin pastebin service";
-+    enable = mkEnableOption "Wastebin, a pastebin service";
- 
-     package = mkPackageOption pkgs "wastebin" { };
- 
+   nativeBuildInputs = [
+@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
+     libsecret
+     libwebp
+     libspelling
++    icu
+   ] ++ (with gst_all_1; [
+     gstreamer
+     gst-libav

@@ -1,122 +1,100 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] SDL_image: migrate to by-name
-Date: Fri, 03 May 2024 03:48:25 +0000
-Message-ID: <308701.patch.1fb1d5d2cbb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] SDL_sixel: migrate to by-name
+Date: Fri, 03 May 2024 03:48:26 +0000
+Message-ID: <308701.patch.de8b5f80a8d0@nixpkgs.nixlore.dev>
 In-Reply-To: <308701@nixpkgs.nixlore.dev>
 References: <308701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/1fb1d5d2cbb530304ad3da7230a0e7f4cc262d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308701/commits/de8b5f80a8d018d40ce3de20ef514b0e7c814e52
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL_image/package.nix         | 38 +++++++++++++++++++
- .../libraries/SDL_image/default.nix           | 38 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 38 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL_image/package.nix
- delete mode 100644 pkgs/development/libraries/SDL_image/default.nix
+ pkgs/by-name/sd/SDL_sixel/package.nix         | 27 +++++++++++++++++++
+ .../libraries/SDL_sixel/default.nix           | 27 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 27 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL_sixel/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL_sixel/default.nix
 
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
+diff --git a/pkgs/by-name/sd/SDL_sixel/package.nix b/pkgs/by-name/sd/SDL_sixel/package.nix
 new file mode 100644
-index 000000000000..30f71bd3e520
+index 000000000000..189fdee05b26
 --- /dev/null
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchurl, fetchpatch, SDL, libpng, libjpeg, libtiff, giflib, libXpm, pkg-config }:
++++ b/pkgs/by-name/sd/SDL_sixel/package.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, libsixel }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "SDL_image";
-+  version = "1.2.12";
++stdenv.mkDerivation {
++  pname = "SDL_sixel";
++  version = "1.2-nightly";
 +
-+  src = fetchurl {
-+    url    = "https://www.libsdl.org/projects/SDL_image/release/${pname}-${version}.tar.gz";
-+    sha256 = "16an9slbb8ci7d89wakkmyfvp7c0cval8xw4hkg0842nhhlp540b";
++  src = fetchFromGitHub {
++    owner = "saitoha";
++    repo = "SDL1.2-SIXEL";
++    rev = "ab3fccac6e34260a617be511bd8c2b2beae41952";
++    sha256 = "0gm2vngdac17lzw9azkhzazmfq3byjddms14gqjk18vnynfqp5wp";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2017-2887";
-+      url = "https://github.com/libsdl-org/SDL_image/commit/e7723676825cd2b2ffef3316ec1879d7726618f2.patch";
-+      includes = [ "IMG_xcf.c" ];
-+      sha256 = "174ka2r95i29nlshzgp6x5vc68v7pi8lhzf33and2b1ms49g4jb7";
-+    })
-+  ];
-+
-+  configureFlags = [
-+    # Disable its dynamic loading or dlopen will fail because of no proper rpath
-+    "--disable-jpg-shared"
-+    "--disable-png-shared"
-+    "--disable-tif-shared"
-+  ] ++ lib.optional stdenv.isDarwin "--disable-sdltest";
++  configureFlags = [ "--enable-video-sixel" ];
 +
 +  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ SDL libpng libjpeg libtiff giflib libXpm ];
++  buildInputs = [ libsixel ];
 +
 +  meta = with lib; {
-+    description = "SDL image library";
-+    homepage    = "http://www.libsdl.org/projects/SDL_image/";
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
-+    license     = licenses.zlib;
++    description = "A cross-platform multimedia library, that supports sixel graphics on consoles";
++    mainProgram = "sdl-config";
++    homepage    = "https://github.com/saitoha/SDL1.2-SIXEL";
++    maintainers = with maintainers; [ vrthra ];
++    platforms   = platforms.linux;
++    license     = licenses.lgpl21;
 +  };
 +}
-diff --git a/pkgs/development/libraries/SDL_image/default.nix b/pkgs/development/libraries/SDL_image/default.nix
+diff --git a/pkgs/development/libraries/SDL_sixel/default.nix b/pkgs/development/libraries/SDL_sixel/default.nix
 deleted file mode 100644
-index 30f71bd3e520..000000000000
---- a/pkgs/development/libraries/SDL_image/default.nix
+index 189fdee05b26..000000000000
+--- a/pkgs/development/libraries/SDL_sixel/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, stdenv, fetchurl, fetchpatch, SDL, libpng, libjpeg, libtiff, giflib, libXpm, pkg-config }:
+@@ -1,27 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, libsixel }:
 -
--stdenv.mkDerivation rec {
--  pname = "SDL_image";
--  version = "1.2.12";
+-stdenv.mkDerivation {
+-  pname = "SDL_sixel";
+-  version = "1.2-nightly";
 -
--  src = fetchurl {
--    url    = "https://www.libsdl.org/projects/SDL_image/release/${pname}-${version}.tar.gz";
--    sha256 = "16an9slbb8ci7d89wakkmyfvp7c0cval8xw4hkg0842nhhlp540b";
+-  src = fetchFromGitHub {
+-    owner = "saitoha";
+-    repo = "SDL1.2-SIXEL";
+-    rev = "ab3fccac6e34260a617be511bd8c2b2beae41952";
+-    sha256 = "0gm2vngdac17lzw9azkhzazmfq3byjddms14gqjk18vnynfqp5wp";
 -  };
 -
--  patches = [
--    (fetchpatch {
--      name = "CVE-2017-2887";
--      url = "https://github.com/libsdl-org/SDL_image/commit/e7723676825cd2b2ffef3316ec1879d7726618f2.patch";
--      includes = [ "IMG_xcf.c" ];
--      sha256 = "174ka2r95i29nlshzgp6x5vc68v7pi8lhzf33and2b1ms49g4jb7";
--    })
--  ];
--
--  configureFlags = [
--    # Disable its dynamic loading or dlopen will fail because of no proper rpath
--    "--disable-jpg-shared"
--    "--disable-png-shared"
--    "--disable-tif-shared"
--  ] ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+-  configureFlags = [ "--enable-video-sixel" ];
 -
 -  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ SDL libpng libjpeg libtiff giflib libXpm ];
+-  buildInputs = [ libsixel ];
 -
 -  meta = with lib; {
--    description = "SDL image library";
--    homepage    = "http://www.libsdl.org/projects/SDL_image/";
--    maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
--    license     = licenses.zlib;
+-    description = "A cross-platform multimedia library, that supports sixel graphics on consoles";
+-    mainProgram = "sdl-config";
+-    homepage    = "https://github.com/saitoha/SDL1.2-SIXEL";
+-    maintainers = with maintainers; [ vrthra ];
+-    platforms   = platforms.linux;
+-    license     = licenses.lgpl21;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1330d94e06a7..cc3d784f2b2e 100644
+index cc3d784f2b2e..86af9344f401 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24295,8 +24295,6 @@ with pkgs;
+@@ -24293,8 +24293,6 @@ with pkgs;
  
-   SDL_sixel = callPackage ../development/libraries/SDL_sixel { };
+   SDL = SDL_classic;
  
--  SDL_image = callPackage ../development/libraries/SDL_image { };
+-  SDL_sixel = callPackage ../development/libraries/SDL_sixel { };
 -
    SDL_mixer = callPackage ../development/libraries/SDL_mixer { };
  

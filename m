@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.bids-validator: 1.14.4 -> 1.14.5
 Date: Fri, 03 May 2024 16:35:29 +0000
-Message-ID: <302196.c2093367500@nixpkgs.nixlore.dev>
+Message-ID: <302196.closed.1714754129@nixpkgs.nixlore.dev>
 In-Reply-To: <302196@nixpkgs.nixlore.dev>
 References: <302196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302196#issuecomment-2093367500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302196
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already on master.
+Closed without merging.

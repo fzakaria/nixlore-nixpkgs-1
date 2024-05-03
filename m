@@ -1,30 +1,24 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskellPackages.json-sop: build with ghc 9.8
-Date: Fri, 03 May 2024 23:43:05 +0000
-Message-ID: <308919.patch.67eb894b10ad@nixpkgs.nixlore.dev>
-In-Reply-To: <308919@nixpkgs.nixlore.dev>
-References: <308919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages: fix build of SOP libraries
+Date: Fri, 03 May 2024 23:43:56 +0000
+Message-ID: <308919.rc1589810335@nixpkgs.nixlore.dev>
+In-Reply-To: <308919.patch.90e0533ffa68@nixpkgs.nixlore.dev>
+References: <308919@nixpkgs.nixlore.dev> <308919.patch.90e0533ffa68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308919/commits/67eb894b10ad927d12c06dddabf70306ecb1c648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308919#discussion_r1589810335
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+> @@ -3788,9 +3787,6 @@ dont-distribute-packages:
+>   - sqlcli-odbc
+>   - sqlite-simple-interpolate
+>   - sqlite-simple-typed
+> - - squeal-postgresql
+> - - squeal-postgresql-ltree
+> - - squeal-postgresql-uuid-ossp
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 92a2eddadc61..3a74b6c24865 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -94,6 +94,7 @@ self: super: {
-   diagrams-svg = doJailbreak super.diagrams-svg;  # base <4.19, text <2.1
-   generics-sop = doJailbreak super.generics-sop_0_5_1_4; # th-abstraction >=0.6 && <0.7
-   ghc-trace-events = doJailbreak super.ghc-trace-events; # text < 2.1, bytestring < 0.12, base < 4.19
-+  json-sop = doJailbreak super.json-sop; # aeson <2.2, base <4.19, text <2.1
-   primitive-unlifted = doJailbreak super.primitive-unlifted; # bytestring < 0.12
-   statestack = doJailbreak super.statestack; # base < 4.19
-   newtype-generics = doJailbreak super.newtype-generics; # base < 4.19
+I don't know what these are but they all build now

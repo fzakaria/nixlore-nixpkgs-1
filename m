@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.kombu: 5.3.5 -> 5.3.7
-Date: Fri, 03 May 2024 16:34:37 +0000
-Message-ID: <300701.closed.1714754077@nixpkgs.nixlore.dev>
-In-Reply-To: <300701@nixpkgs.nixlore.dev>
-References: <300701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.friendly-traceback: init at unstable-2022-11-28
+Date: Fri, 03 May 2024 17:41:52 +0000
+Message-ID: <300908.closed.1714758112@nixpkgs.nixlore.dev>
+In-Reply-To: <300908@nixpkgs.nixlore.dev>
+References: <300908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300908
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

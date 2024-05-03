@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_LLVM_18.1.4_=E2=86=92_18.1.5?=
-Date: Fri, 03 May 2024 08:34:30 +0000
-Message-ID: <308748.c2092557094@nixpkgs.nixlore.dev>
-In-Reply-To: <308748@nixpkgs.nixlore.dev>
-References: <308748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: add meta.mainProgram
+Date: Fri, 03 May 2024 08:36:31 +0000
+Message-ID: <308632.r2037668102@nixpkgs.nixlore.dev>
+In-Reply-To: <308632@nixpkgs.nixlore.dev>
+References: <308632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308748#issuecomment-2092557094
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308632#pullrequestreview-2037668102
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Want to submit a PR?  The last upgrade was very straightforward: https://github.com/NixOS/nixpkgs/commit/ba69cd4eb436dd367f3f4ec37d0c2f93db7af287
+Approved.
+
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/2c8ce45d-9d4b-4554-abbe-bbb979ba42ba)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

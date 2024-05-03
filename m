@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzim: 9.2.0 -> 9.2.1
-Date: Fri, 03 May 2024 00:05:49 +0000
-Message-ID: <308551.merged.1714694749@nixpkgs.nixlore.dev>
-In-Reply-To: <308551@nixpkgs.nixlore.dev>
-References: <308551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] root: enable `clad` for automatic differentiation and clean CMake flags
+Date: Fri, 03 May 2024 00:29:12 +0000
+Message-ID: <308497.c2091953299@nixpkgs.nixlore.dev>
+In-Reply-To: <308497@nixpkgs.nixlore.dev>
+References: <308497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308551
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308497#issuecomment-2091953299
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172094c8c1f83ee7f6d7dd10e64fdc7da0e4ac3b.
+So the build with clad is failing https://github.com/NixOS/nixpkgs/pull/308497/checks?check_run_id=24533603142, you may need to sideload via `FETCHCONTENT_SOURCE_DIR_` from a `fetchgit` (e.g. this is how it's done in `arrow-cpp` package).

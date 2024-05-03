@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.25.0 -> 2.27.0
-Date: Fri, 03 May 2024 14:36:38 +0000
-Message-ID: <308696.merged.1714746998@nixpkgs.nixlore.dev>
-In-Reply-To: <308696@nixpkgs.nixlore.dev>
-References: <308696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbirdPackages.thunderbird-102: convert to a `throw`
+Date: Fri, 03 May 2024 14:36:42 +0000
+Message-ID: <308820.c2093152435@nixpkgs.nixlore.dev>
+In-Reply-To: <308820@nixpkgs.nixlore.dev>
+References: <308820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308696
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308820#issuecomment-2093152435
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a2d9db01405b89313f1eb2321eaf4c950a88aeb.
+As pointed out, maybe someone could consider it a breaking change, even if the package was marked as insecure.  In that case we'd need to wait with the merge after 24.05 fork-off.

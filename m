@@ -1,17 +1,15 @@
-From: "pixL404" <pixL404@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `programs.hyprland.envVars.enable` breaks SDDM and X11 sessions
-Date: Fri, 03 May 2024 08:48:05 +0000
-Message-ID: <308287.c2092577179@nixpkgs.nixlore.dev>
-In-Reply-To: <308287@nixpkgs.nixlore.dev>
-References: <308287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Fri, 03 May 2024 09:08:35 +0000
+Message-ID: <308426.c2092608422@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308287#issuecomment-2092577179
-X-GitHub-Login: pixL404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#issuecomment-2092608422
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enabling wayland for SDDM, makes it impossible for me to start X11 only sessions (eg Pantheon)
-
-Is this expected, or is there a way to use SDDM with wayland and X11 sessions?
+Please reword the commit to `nextcloud-client-bin: init at 3.13.0` and change the pr title as well

@@ -1,15 +1,24 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Fri, 03 May 2024 01:02:46 +0000
-Message-ID: <308426.reopened.1714698166@nixpkgs.nixlore.dev>
-In-Reply-To: <308426@nixpkgs.nixlore.dev>
-References: <308426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: build with correct passwd path
+Date: Fri, 03 May 2024 01:10:22 +0000
+Message-ID: <308325.rc1588581744@nixpkgs.nixlore.dev>
+In-Reply-To: <308325.rc1587274846@nixpkgs.nixlore.dev>
+References: <308325@nixpkgs.nixlore.dev> <308325.rc1587274846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308325#discussion_r1588581744
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -96,6 +96,10 @@ stdenv.mkDerivation {
+>  
+>    ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null}= [ "-laudit" ] ++ lib.optionals withKerberos [ "-lkeyutils" ];
+>  
+> +  # openssh calls passwd to allow the user to reset an expired password, but nixos
+> +  # doesn't ship it at /usr/bin/passwd.
+> +  PATH_PASSWD_PROG = "/run/wrappers/bin/passwd";
+
+yeah, fair enough

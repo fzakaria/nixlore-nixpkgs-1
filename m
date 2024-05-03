@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda-client: 23.3.13 -> 23.3.14
-Date: Fri, 03 May 2024 11:19:28 +0000
-Message-ID: <308727.merged.1714735168@nixpkgs.nixlore.dev>
-In-Reply-To: <308727@nixpkgs.nixlore.dev>
-References: <308727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.51 -> 0.0.52
+Date: Fri, 03 May 2024 11:20:14 +0000
+Message-ID: <308591.merged.1714735214@nixpkgs.nixlore.dev>
+In-Reply-To: <308591@nixpkgs.nixlore.dev>
+References: <308591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308727
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308591
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cb80597183901fe378588d11fdde03edea64635.
+Merged into master as 9c6468a956b9322dd6dbd3a7da1bbb5c73215a66.

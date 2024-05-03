@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: init at 0.5.1
-Date: Fri, 03 May 2024 13:07:13 +0000
-Message-ID: <304749.c2092983727@nixpkgs.nixlore.dev>
-In-Reply-To: <304749@nixpkgs.nixlore.dev>
-References: <304749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.manim-slides: 5.1.3 -> 5.1.4
+Date: Fri, 03 May 2024 16:03:26 +0000
+Message-ID: <304695.c2093303207@nixpkgs.nixlore.dev>
+In-Reply-To: <304695@nixpkgs.nixlore.dev>
+References: <304695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304749#issuecomment-2092983727
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304695#issuecomment-2093303207
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3870
+Already on master.

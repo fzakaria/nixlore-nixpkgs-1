@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: Adding sparse protocol
-Date: Fri, 03 May 2024 17:28:00 +0000
-Message-ID: <304583.c2093463917@nixpkgs.nixlore.dev>
-In-Reply-To: <304583@nixpkgs.nixlore.dev>
-References: <304583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/ollama: set service working directory to `home`
+Date: Fri, 03 May 2024 17:40:14 +0000
+Message-ID: <304744.r2038711233@nixpkgs.nixlore.dev>
+In-Reply-To: <304744@nixpkgs.nixlore.dev>
+References: <304744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304583#issuecomment-2093463917
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304744#pullrequestreview-2038711233
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look in a few hours, thanks for re-pinging.
+Approved.
+
+Reviewed-by: abysssol <abysssol@users.noreply.github.com>

@@ -1,31 +1,35 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protonplus: init at 0.4.9
-Date: Fri, 03 May 2024 07:45:37 +0000
-Message-ID: <296126.rc1588856208@nixpkgs.nixlore.dev>
-In-Reply-To: <296126.patch.933a4dcedcac@nixpkgs.nixlore.dev>
-References: <296126@nixpkgs.nixlore.dev> <296126.patch.933a4dcedcac@nixpkgs.nixlore.dev>
+Date: Fri, 03 May 2024 07:46:15 +0000
+Message-ID: <296126.r2037587934@nixpkgs.nixlore.dev>
+In-Reply-To: <296126@nixpkgs.nixlore.dev>
+References: <296126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296126#discussion_r1588856208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296126#pullrequestreview-2037587934
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protonplus/package.nix b/pkgs/by-name/pr/protonplus/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    mainProgram = "com.vysp3r.ProtonPlus";
-> +    description = "A simple Wine and Proton-based compatibility tools manager";
-> +    homepage = "https://github.com/Vysp3r/ProtonPlus";
-> +    changelog = "https://github.com/Vysp3r/ProtonPlus/releases/tag/v${finalAttrs.version}";
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 296126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    license = licenses.gpl3Only;
-```
+  1 package built:
 
-or `gpl3Plus`
+- protonplus
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored

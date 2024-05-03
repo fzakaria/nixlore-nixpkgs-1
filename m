@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
-Date: Fri, 03 May 2024 09:55:42 +0000
-Message-ID: <307731.c2092680519@nixpkgs.nixlore.dev>
-In-Reply-To: <307731@nixpkgs.nixlore.dev>
-References: <307731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radiance: init at 5.4
+Date: Fri, 03 May 2024 10:18:06 +0000
+Message-ID: <307683.c2092715652@nixpkgs.nixlore.dev>
+In-Reply-To: <307683@nixpkgs.nixlore.dev>
+References: <307683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2092680519
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683#issuecomment-2092715652
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> since the motivation of this PR is to fix upgrading failures
+> When you make the changes to replace the GitHub mirror with the official release URL could you also please re-work the commits, so that there are two commits only? One for the license with the message `lib/licenses: add radiance` and one for the package with the message `radiance: init at 5.4`?
 
-No, their problems also appear after rebooting. Next time maybe we'll go with a `stateVersion`.
+Yeah sure 👍🏼 Probably would've done a cleanup rebase anyways later on ;p

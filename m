@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.allure-python-commons-test: 2.13.4 -> 2.13.5
-Date: Fri, 03 May 2024 16:27:20 +0000
-Message-ID: <301929.closed.1714753640@nixpkgs.nixlore.dev>
-In-Reply-To: <301929@nixpkgs.nixlore.dev>
-References: <301929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.zarr: 2.17.1 -> 2.17.2
+Date: Fri, 03 May 2024 16:37:00 +0000
+Message-ID: <302006.c2093369671@nixpkgs.nixlore.dev>
+In-Reply-To: <302006@nixpkgs.nixlore.dev>
+References: <302006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302006#issuecomment-2093369671
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

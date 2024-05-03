@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.316.0 -> 2.316.1
-Date: Fri, 03 May 2024 12:07:49 +0000
-Message-ID: <308783.patch.0c2614538185@nixpkgs.nixlore.dev>
-In-Reply-To: <308783@nixpkgs.nixlore.dev>
-References: <308783@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsi686Linux.ncurses5
+Date: Fri, 03 May 2024 12:16:44 +0000
+Message-ID: <308784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308783/commits/0c26145381855f72b442c9373fb90b54d02ba3f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308784
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index f219438d134d..f93517265e65 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -22,13 +22,13 @@ assert builtins.all (x: builtins.elem x [ "node20" ]) nodeRuntimes;
- 
- buildDotnetModule rec {
-   pname = "github-runner";
--  version = "2.316.0";
-+  version = "2.316.1";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-LoXVe4ZuVIFoqz+N8WK950Wm8zssCoKVj6HSkPvDFYU=";
-+    hash = "sha256-y7HU71Pk0SrZ+IPaVa/XyMeHylfjUSEju+gp1vyVKtQ=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#pkgsi686Linux.ncurses5` 
+
+### Build log
+
+```
+error: builder for '/nix/store/qrblidcrxqb8mb1llys1rah4r33ipxmc-ncurses-abi5-compat-6.4.drv' failed to produce output path for output 'dev' at '/nix/store/qrblidcrxqb8mb1llys1rah4r33ipxmc-ncurses-abi5-compat-6.4.drv.chroot/nix/store/qjy34z05zcnl9bvv9p99mz9ws06ykk4l-ncurses-abi5-compat-6.4-dev'
+```
+
+### Additional context
+
+I stumbled upon this Issue in https://github.com/NixOS/nixpkgs/pull/307983#issuecomment-2086270230, much more context can be seen in that PR
+
+### Notify maintainers
+
+! split ncurses into dev output: @vcunat 
+
+last commit in ncurses: @ConnorBaker 
+also output related commits in ncurses: @dezgeg
+added i686pkgsLinux.ncurses to android build tools: @Artturin @hadilq 
+
+### Metadata
+
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.25, NixOS, 24.05 (Uakari), 24.05.20240408.4cba8b5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/store/450afzqlzzgw6wnyc3dwysf3i5yxyqkr-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308784

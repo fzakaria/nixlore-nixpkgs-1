@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: Install shell completions
-Date: Thu, 02 May 2024 23:36:10 +0000
-Message-ID: <308055.r2037120588@nixpkgs.nixlore.dev>
-In-Reply-To: <308055@nixpkgs.nixlore.dev>
-References: <308055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.04.16.08.02.stable_00 -> 0.2024.04.23.08.01.stable_03
+Date: Fri, 03 May 2024 00:38:05 +0000
+Message-ID: <307576.r2037156719@nixpkgs.nixlore.dev>
+In-Reply-To: <307576@nixpkgs.nixlore.dev>
+References: <307576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308055#pullrequestreview-2037120588
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307576#pullrequestreview-2037156719
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Reviewed-by: imadnyc <imadnyc@users.noreply.github.com>

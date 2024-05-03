@@ -1,30 +1,38 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] gst_all_1.gst-plugins-base: disable drm on darwin
-Date: Fri, 03 May 2024 15:18:14 +0000
-Message-ID: <308825.patch.a6ccdd6af2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] gst_all_1.gst-plugins-good: make libdrm linux-only
+Date: Fri, 03 May 2024 15:18:15 +0000
+Message-ID: <308825.patch.6023993a2bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <308825@nixpkgs.nixlore.dev>
 References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/a6ccdd6af2fac0b7af21c25b0ca4fc3c4cf09b7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/6023993a2bbb0900a3fc82caaeeea42945639aaa
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/gstreamer/good/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 55953b54504c..72dbef5c6dee 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -126,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (!enableAlsa) "-Dalsa=disabled"
-   ++ lib.optional (!enableCdparanoia) "-Dcdparanoia=disabled"
-   ++ lib.optionals stdenv.isDarwin [
-+    "-Ddrm=disabled"
-     "-Dlibvisual=disabled"
-   ];
- 
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 14faa5fd586f..05c1d0c0f632 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -106,7 +106,6 @@ stdenv.mkDerivation rec {
+     bzip2
+     libdv
+     libvpx
+-    libdrm
+     speex
+     opencore-amr
+     flac
+@@ -148,6 +147,7 @@ stdenv.mkDerivation rec {
+   ]) ++ lib.optionals stdenv.isDarwin [
+     Cocoa
+   ] ++ lib.optionals stdenv.isLinux [
++    libdrm
+     libGL
+     libv4l
+     libpulseaudio

@@ -1,49 +1,37 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] systemd: fix build in macOS sandbox
-Date: Fri, 03 May 2024 15:18:01 +0000
-Message-ID: <308825@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_gnome.gnome-shell-extensions:_46.0_=E2=86=92_46?= =?utf-8?q?.1?=
+Date: Fri, 03 May 2024 15:18:02 +0000
+Message-ID: <308825.patch.0bd22df46dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <308825@nixpkgs.nixlore.dev>
+References: <308825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308825/commits/0bd22df46dd6af328ea959d84cbbec781aeeff79
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See https://github.com/systemd/systemd/blob/a56820d16a6e73c89dab9611f5602f3e67baee4c/meson.build#L80-L84
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/46.0...46.1
 ---
+ pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308825
-base-commit: 1aae0909b02ffb4d0d4a45db322df7a8c9fdd34e
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+index 99bf332b18c8..4fdaf68f6c1e 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-shell-extensions";
+-  version = "46.0";
++  version = "46.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-2BOPiM2S35+TIwkUnCNvvdd8G8CVRFA2q36w7NpTwBo=";
++    hash = "sha256-xbpQcA2nephvAGC+7az8AX5+yCKD8qY4SEKggHvEVT8=";
+   };
+ 
+   patches = [

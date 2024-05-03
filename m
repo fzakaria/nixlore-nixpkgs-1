@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: 1.36.1 -> 1.37.0
-Date: Fri, 03 May 2024 10:28:54 +0000
-Message-ID: <308767.patch.171fa441a985@nixpkgs.nixlore.dev>
-In-Reply-To: <308767@nixpkgs.nixlore.dev>
-References: <308767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-core: 0.10.33 -> 0.10.34
+Date: Fri, 03 May 2024 10:29:16 +0000
+Message-ID: <308737.merged.1714732156@nixpkgs.nixlore.dev>
+In-Reply-To: <308737@nixpkgs.nixlore.dev>
+References: <308737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308767/commits/171fa441a985646b3ff3ff4d3342e27d90a19c28
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.37.0
----
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index 19242ddf0c51..0da5940acbee 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.36.1";
-+  version = "1.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     rev = version;
--    hash = "sha256-LZ25EWO4cOVnF0bWFKwGfnX7kpzNafp1X6+/JYxn6Ek=";
-+    hash = "sha256-YYwnIWZJowIWCUY6PNRd3xWfzoHcSrFiAa3lEE7Vvw8=";
-   };
- 
--  npmDepsHash = "sha256-6EorAqPLusWAEfTePn+O+tgZcv3g82mkPs2hSHPRRfo=";
-+  npmDepsHash = "sha256-tba/VGybkC+eQwtPhAL98+shFOSH8lIbkSQ/KHggDqM=";
- 
-   buildInputs = [
-     systemdMinimal
+Merged into master as 023b2eaecf4a55fe1e5916c9e398f964ba388d45.

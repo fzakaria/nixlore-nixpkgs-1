@@ -1,15 +1,17 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "akhilmhdh" <akhilmhdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.kmonad: mark as broken on darwin
-Date: Fri, 03 May 2024 05:40:46 +0000
-Message-ID: <305823.c2092342170@nixpkgs.nixlore.dev>
-In-Reply-To: <305823@nixpkgs.nixlore.dev>
-References: <305823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] infisical: set official infisical team as maintainers
+Date: Fri, 03 May 2024 17:12:13 +0000
+Message-ID: <305931.c2093436114@nixpkgs.nixlore.dev>
+In-Reply-To: <305931@nixpkgs.nixlore.dev>
+References: <305931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305823#issuecomment-2092342170
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931#issuecomment-2093436114
+X-GitHub-Login: akhilmhdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann since I don't really have a way to test this, the sanest solution seems to be to just mark the package as broken on darwin for now.
+Hey @Aleksanaa We don't mind that but if possible some kinda of comment regarding whose the main stakeholder / primary contact point something of those sort would be helpful. 
+
+Like we don't want our customers to ping a person who has no direct relation. Not a biggie but still a concern, that's all

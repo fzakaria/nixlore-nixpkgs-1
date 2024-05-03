@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.13.2 -> 1.13.3
-Date: Fri, 03 May 2024 20:07:29 +0000
-Message-ID: <308569.merged.1714766849@nixpkgs.nixlore.dev>
-In-Reply-To: <308569@nixpkgs.nixlore.dev>
-References: <308569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] po4a: 0.62 -> 0.71
+Date: Fri, 03 May 2024 20:10:33 +0000
+Message-ID: <308738.r2038931108@nixpkgs.nixlore.dev>
+In-Reply-To: <308738@nixpkgs.nixlore.dev>
+References: <308738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308569
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308738#pullrequestreview-2038931108
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d034147f4652b864fbb364d4b6c66c57702d2a4.
+This commit mixes formatting cleanups and src changes, is it possible to split this up in 2 commits?

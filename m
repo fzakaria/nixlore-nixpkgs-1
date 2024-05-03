@@ -1,23 +1,21 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inotify-info: unstable-2024-01-05 -> 0.0.1
-Date: Fri, 03 May 2024 19:49:53 +0000
-Message-ID: <308759.rc1589668555@nixpkgs.nixlore.dev>
-In-Reply-To: <308759.rc1589267324@nixpkgs.nixlore.dev>
-References: <308759@nixpkgs.nixlore.dev> <308759.rc1589267324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.30.0 -> 2.31.0
+Date: Fri, 03 May 2024 19:51:19 +0000
+Message-ID: <308846.c2093670137@nixpkgs.nixlore.dev>
+In-Reply-To: <308846@nixpkgs.nixlore.dev>
+References: <308846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308759#discussion_r1589668555
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308846#issuecomment-2093670137
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
-> @@ -22,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://github.com/mikesart/inotify-info";
->      license = licenses.mit;
->      mainProgram = "inotify-info";
-> -    maintainers = with maintainers; [ motiejus ];
-> +    maintainers = with maintainers; [motiejus];
+Result of `nixpkgs-review pr 308846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This was automatically formatted with alejandra formatter.
+  3 packages built:
+
+- mold
+- mold-wrapped
+- universal-android-debloater

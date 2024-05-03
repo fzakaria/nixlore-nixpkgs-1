@@ -1,53 +1,50 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: unbreak enableWebService
-Date: Fri, 03 May 2024 15:14:12 +0000
-Message-ID: <308824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: unbreak enableWebService
+Date: Fri, 03 May 2024 15:14:13 +0000
+Message-ID: <308824.patch.4832d27a281e@nixpkgs.nixlore.dev>
+In-Reply-To: <308824@nixpkgs.nixlore.dev>
+References: <308824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308824/commits/4832d27a281eb2fc8d6e90be0325a3f43e1ccba2
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`enableWebService` depends on wsimport, which is only available in JDK 8. Stick to that version for now and hope that upstream fixes this.
-
-Fixes #300483 (hopefully).
-
-Marking this as Draft, because can't run `nixpkgs-review` right now. If someone has the resources to test this, please comment on this PR and I'll mark this ready for review!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+enableWebService depends on wsimport, which is only available in JDK
+8. Stick to that version for now and hope that upstream fixes this.
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix                         | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308824
-base-commit: 7b03b33128815b8e34bc5d27372e1abc8d2f3813
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 3b0783a1509b..963153184cf2 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -24,6 +24,9 @@
+ # See https://github.com/cyberus-technology/virtualbox-kvm/issues/12
+ assert enableKvm -> !enableHardening;
+ 
++# The web services use Java infrastructure.
++assert enableWebService -> javaBindings;
++
+ with lib;
+ 
+ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fdbd40af2b98..2567105286cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35329,7 +35329,9 @@ with pkgs;
+   virtualbox = libsForQt5.callPackage ../applications/virtualization/virtualbox {
+     stdenv = stdenv_32bit;
+     inherit (gnome2) libIDL;
+-    jdk = openjdk17;
++
++    # VirtualBox uses wsimport, which was removed after JDK 8.
++    jdk = jdk8;
+   };
+ 
+   virtualboxKvm = lowPrio (virtualbox.override {

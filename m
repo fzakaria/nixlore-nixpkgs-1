@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 23.2.0 -> 24.3.0
-Date: Fri, 03 May 2024 11:03:00 +0000
-Message-ID: <302751.closed.1714734180@nixpkgs.nixlore.dev>
-In-Reply-To: <302751@nixpkgs.nixlore.dev>
-References: <302751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-auth-ldap: 4.7.0 -> 4.8.0
+Date: Fri, 03 May 2024 16:34:59 +0000
+Message-ID: <302616.c2093366739@nixpkgs.nixlore.dev>
+In-Reply-To: <302616@nixpkgs.nixlore.dev>
+References: <302616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302751
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302616#issuecomment-2093366739
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

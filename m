@@ -1,55 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.py-zabbix: format with nixfmt
-Date: Fri, 03 May 2024 13:13:06 +0000
-Message-ID: <308797.patch.cdb49c94adb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.py-zabbix: refactor
+Date: Fri, 03 May 2024 13:13:07 +0000
+Message-ID: <308797.patch.fe80abc3f536@nixpkgs.nixlore.dev>
 In-Reply-To: <308797@nixpkgs.nixlore.dev>
 References: <308797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308797/commits/cdb49c94adb784d1ab0f171ef06cdc125fbc075c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308797/commits/fe80abc3f536badb67af5212c0bc10669436d40f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-zabbix/default.nix      | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/py-zabbix/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/py-zabbix/default.nix b/pkgs/development/python-modules/py-zabbix/default.nix
-index b39a706c6538..c34ab3cbaa1a 100644
+index c34ab3cbaa1a..96508a84de15 100644
 --- a/pkgs/development/python-modules/py-zabbix/default.nix
 +++ b/pkgs/development/python-modules/py-zabbix/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, fetchpatch
--, pytestCheckHook
--, pythonOlder
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  pytestCheckHook,
-+  pythonOlder,
+@@ -5,12 +5,13 @@
+   fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-@@ -29,13 +30,9 @@ buildPythonPackage rec {
+   pname = "py-zabbix";
+   version = "1.1.7";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -30,6 +31,8 @@ buildPythonPackage rec {
      })
    ];
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
  
--  pythonImportsCheck = [
--    "pyzabbix"
--  ];
-+  pythonImportsCheck = [ "pyzabbix" ];
- 
+   pythonImportsCheck = [ "pyzabbix" ];
+@@ -37,6 +40,7 @@ buildPythonPackage rec {
    meta = with lib; {
      description = "Python module to interact with Zabbix";
+     homepage = "https://github.com/adubkov/py-zabbix";
++    changelog = "https://github.com/adubkov/py-zabbix/releases/tag/${version}";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ fab ];
+   };

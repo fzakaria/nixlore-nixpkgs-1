@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: add wrapGAppsHook3 to fix file dialog
-Date: Fri, 03 May 2024 15:48:17 +0000
-Message-ID: <308757.c2093277032@nixpkgs.nixlore.dev>
-In-Reply-To: <308757@nixpkgs.nixlore.dev>
-References: <308757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauri-beta: init at 2.0.0-beta.17
+Date: Fri, 03 May 2024 15:49:15 +0000
+Message-ID: <308819.c2093278479@nixpkgs.nixlore.dev>
+In-Reply-To: <308819@nixpkgs.nixlore.dev>
+References: <308819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308757#issuecomment-2093277032
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308819#issuecomment-2093278479
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Wasted my time

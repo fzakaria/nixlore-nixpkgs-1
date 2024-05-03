@@ -1,29 +1,15 @@
-From: "piegames" <git@piegames.de>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] heisenbridge: Drop piegames from maintainers
-Date: Fri, 03 May 2024 11:41:11 +0000
-Message-ID: <308778.patch.315db4f0f26e@nixpkgs.nixlore.dev>
-In-Reply-To: <308778@nixpkgs.nixlore.dev>
-References: <308778@nixpkgs.nixlore.dev>
+Subject: Re: nwjs 0.85: process_memory_range.cc(75) read out of range
+Date: Fri, 03 May 2024 11:41:53 +0000
+Message-ID: <308565.c2092834320@nixpkgs.nixlore.dev>
+In-Reply-To: <308565@nixpkgs.nixlore.dev>
+References: <308565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308778/commits/315db4f0f26ecb703722e02a3ec300125d83d7ff
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308565#issuecomment-2092834320
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/heisenbridge.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
-index de109e726633..54c298f1b560 100644
---- a/nixos/modules/services/misc/heisenbridge.nix
-+++ b/nixos/modules/services/misc/heisenbridge.nix
-@@ -210,5 +210,5 @@ in
-     };
-   };
- 
--  meta.maintainers = [ lib.maintainers.piegames ];
-+  meta.maintainers = [ ];
- }
+So this is seems related to https://github.com/NixOS/nixpkgs/issues/305779. On wayland it doesn't coredump. betaflight-configurator has problems with nwjs >=0.85.0 which I thought was specific with it, but looks like there's a general problem with nwjs 0.85.0 in nixos.

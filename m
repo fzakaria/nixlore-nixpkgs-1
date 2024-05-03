@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.py-zabbix: disable failing tests on Python 3.12
-Date: Fri, 03 May 2024 20:39:09 +0000
-Message-ID: <308797.merged.1714768749@nixpkgs.nixlore.dev>
-In-Reply-To: <308797@nixpkgs.nixlore.dev>
-References: <308797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-bitcoin-exporter: expose package option
+Date: Fri, 03 May 2024 20:39:24 +0000
+Message-ID: <308796.c2093731673@nixpkgs.nixlore.dev>
+In-Reply-To: <308796@nixpkgs.nixlore.dev>
+References: <308796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308796#issuecomment-2093731673
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d05d3577989899fc2888bfbce4dcfd317c127c3b.
+@ofborg test prometheus-exporters.bitcoin

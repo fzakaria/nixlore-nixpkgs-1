@@ -1,51 +1,33 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "Wanja Hentze" <wanja.hentze@bevuta.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Linux Hardened Kernels 2024-05-03
-Date: Fri, 03 May 2024 15:36:43 +0000
-Message-ID: <308833@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] linux/hardened/update.py: fix removal of unsupported versions
+Date: Fri, 03 May 2024 15:36:44 +0000
+Message-ID: <308833.patch.51f8375daaaf@nixpkgs.nixlore.dev>
+In-Reply-To: <308833@nixpkgs.nixlore.dev>
+References: <308833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308833/commits/51f8375daaaf40d3fe80d18883335b50c234d405
 X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I simply ran update.py (after fixing a bug in it) and it did its thing.
-
-This obsoletes https://github.com/NixOS/nixpkgs/pull/301858.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The update script notices when a version is no longer supported,
+but fails to actually remove it from the json file.
+This commit fixes that.
 ---
+ pkgs/os-specific/linux/kernel/hardened/update.py | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308833
-base-commit: 4a6b83b05df1a8bd7d99095ec4b4d271f2956b64
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index cb624ebe86b9..1e34ca209aa9 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -211,6 +211,7 @@ with open(NIXPKGS_KERNEL_PATH / "kernels-org.json") as kernel_versions_json:
+ 
+ # Remove patches for unpackaged kernel versions.
+ for kernel_key in sorted(patches.keys() - kernel_versions.keys()):
++    del patches[kernel_key]
+     commit_patches(kernel_key=kernel_key, message="remove")
+ 
+ g = Github(os.environ.get("GITHUB_TOKEN"))

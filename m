@@ -1,50 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.gipc: 1.4.0 -> 1.6.0
-Date: Sat, 04 May 2024 08:08:53 +0000
-Message-ID: <309002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.gipc: refactor
+Date: Sat, 04 May 2024 08:08:54 +0000
+Message-ID: <309002.patch.5070bd50b058@nixpkgs.nixlore.dev>
+In-Reply-To: <309002@nixpkgs.nixlore.dev>
+References: <309002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309002/commits/5070bd50b0583968ebe9d65dc8d186fc5fe5e391
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jgehrcke/gipc/blob/1.6.0/CHANGELOG.rst
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/256681883)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gipc/default.nix           | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309002
-base-commit: d32560238207b8e26d88b265207b216ee46b8450
+diff --git a/pkgs/development/python-modules/gipc/default.nix b/pkgs/development/python-modules/gipc/default.nix
+index 297b6c9865de..462f7d335398 100644
+--- a/pkgs/development/python-modules/gipc/default.nix
++++ b/pkgs/development/python-modules/gipc/default.nix
+@@ -3,12 +3,16 @@
+ , fetchFromGitHub
+ , gevent
+ , pytestCheckHook
++, pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gipc";
+   version = "1.4.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "jgehrcke";
+@@ -19,10 +23,14 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "gevent>=1.5,<=21.12.0" "gevent>=1.5"
++      --replace-fail "gevent>=1.5,<=21.12.0" "gevent>=1.5"
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     gevent
+   ];
+ 
+@@ -30,6 +38,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [
++    "gipc"
++  ];
++
+   meta = with lib; {
+     description = "gevent-cooperative child processes and IPC";
+     longDescription = ''
+@@ -42,6 +54,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "http://gehrcke.de/gipc";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+-
+ }

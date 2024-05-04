@@ -1,95 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] python312Packages.aiohttp-isal: init at 0.3.1
-Date: Sat, 04 May 2024 22:10:25 +0000
-Message-ID: <309131.patch.5e455b5f956c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] python312Packages.aiomcache: init at 0.8.1
+Date: Sat, 04 May 2024 22:10:26 +0000
+Message-ID: <309131.patch.ca777257768b@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/5e455b5f956cd2b92880e5e2877257092b539b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/ca777257768b73fa6e4d2db8009912ec4aed7586
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp-isal/default.nix   | 56 +++++++++++++++++++
+ .../python-modules/aiomcache/default.nix      | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-isal/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiomcache/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-isal/default.nix b/pkgs/development/python-modules/aiohttp-isal/default.nix
+diff --git a/pkgs/development/python-modules/aiomcache/default.nix b/pkgs/development/python-modules/aiomcache/default.nix
 new file mode 100644
-index 000000000000..dbaac3028777
+index 000000000000..d7315a0cd5e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-isal/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/aiomcache/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, pythonOlder
 +
 +# build-system
-+, poetry-core
++, setuptools
 +
 +# dependencies
-+, aiohttp
-+, isal
-+
-+# tests
-+, pytestCheckHook
++, python-memcached
++, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp-isal";
-+  version = "0.3.1";
++  pname = "aiomcache";
++  version = "0.8.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = "aiohttp-isal";
++    owner = "aio-libs";
++    repo = "aiomcache";
 +    rev = "v${version}";
-+    hash = "sha256-rSXV5Z5JdznQGtRI83UIbaSfbIYkUHphJTVK/LM2V4U=";
++    hash = "sha256-oRMN1seEjFSsq4wjkIXHM7Osq8y/5WFExGCEr6eM9vc=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    aiohttp
-+    isal
++    python-memcached
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    typing-extensions
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    sed -i '/addopts/d' pyproject.toml
-+  '';
++  doCheck = false; # executes memcached in docker
 +
 +  pythonImportsCheck = [
-+    "aiohttp_isal"
++    "aiomcache"
 +  ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/bdraco/aiohttp-isal/blob/${src.rev}/CHANGELOG.md";
-+    description = "Isal support for aiohttp";
-+    homepage = "https://github.com/bdraco/aiohttp-isal";
-+    license = licenses.asl20;
++    changelog = "https://github.com/aio-libs/aiomcache/blob/${src.rev}/CHANGES.rst";
++    description = "Minimal asyncio memcached client";
++    homepage = "https://github.com/aio-libs/aiomcache/";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95a297bc76a4..ccbb1217b58b 100644
+index ccbb1217b58b..4b44a567a041 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -249,6 +249,8 @@ self: super: with self; {
+@@ -309,6 +309,8 @@ self: super: with self; {
  
-   aiohttp-fast-url-dispatcher = callPackage ../development/python-modules/aiohttp-fast-url-dispatcher { };
+   aiolyric = callPackage ../development/python-modules/aiolyric { };
  
-+  aiohttp-isal = callPackage ../development/python-modules/aiohttp-isal { };
++  aiomcache = callPackage ../development/python-modules/aiomcache { };
 +
-   aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+   aiomisc = callPackage ../development/python-modules/aiomisc { };
  
-   aiohttp-oauthlib = callPackage ../development/python-modules/aiohttp-oauthlib { };
+   aiomisc-pytest = callPackage ../development/python-modules/aiomisc-pytest { };

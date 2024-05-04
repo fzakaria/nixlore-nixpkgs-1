@@ -1,18 +1,20 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uboot: 2023.07.02 -> 2024.01 bad instruction when run with qemu
-Date: Sat, 04 May 2024 22:37:14 +0000
-Message-ID: <309137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-23.11] typos-lsp: init at 0.1.12
+Date: Sat, 04 May 2024 22:38:52 +0000
+Message-ID: <309138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309137
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309138
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit cdc6e3f3b59d77027371a8c2c43e24b7ac0b9e80 seems to build a `ubootQemuAarch64` that uses an illegal instruction sequence when doing XHCI enumeration, see https://gitlab.com/qemu-project/qemu/-/issues/2312#note_1888152804
+Bot-based backport to `release-23.11`, triggered by a label in #289022.
 
-I'm still working out whether this is a problem with u-boot or its linker script; the problem doesn't seem to be due to anything Nixpkgs is doing as far as I can tell though.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309137
+GitHub: https://github.com/NixOS/nixpkgs/pull/309138
+base-commit: b980b91038fc4b09067ef97bbe5ad07eecca1e76

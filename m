@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.8.0 -> 4.9.1
-Date: Sat, 04 May 2024 16:13:01 +0000
-Message-ID: <308970.c2094282773@nixpkgs.nixlore.dev>
-In-Reply-To: <308970@nixpkgs.nixlore.dev>
-References: <308970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8852au: 70bdde2 -> 5894bc6
+Date: Sat, 04 May 2024 16:15:28 +0000
+Message-ID: <308613.merged.1714839328@nixpkgs.nixlore.dev>
+In-Reply-To: <308613@nixpkgs.nixlore.dev>
+References: <308613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308970#issuecomment-2094282773
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308613
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer to wait until electron 30 is packaged. See https://github.com/SpacingBat3/WebCord/releases/tag/v4.9.0
-
-fair point, it does build and run with 29 though.
-
-I will just mark this as a draft. if someone sees this and electron 30 is out ping me
+Merged into master as 2468d3ac447c787e09988fd29ae3dc526be84483.

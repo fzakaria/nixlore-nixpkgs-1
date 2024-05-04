@@ -1,20 +1,19 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
-Date: Sat, 04 May 2024 16:46:30 +0000
-Message-ID: <309042.c2094297369@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 16:49:05 +0000
+Message-ID: <309042.r2039515813@nixpkgs.nixlore.dev>
 In-Reply-To: <309042@nixpkgs.nixlore.dev>
 References: <309042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#issuecomment-2094297369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#pullrequestreview-2039515813
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Kicked off Linux build before leaving so couldn't check if it actually fixed my gpu detection. But it builds 😀
 
-- fastfetch
-- fastfetch.man
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

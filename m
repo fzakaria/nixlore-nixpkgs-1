@@ -1,127 +1,72 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ananicy-rules-cachyos: migrate to pkgs/by-name
-Date: Sat, 04 May 2024 17:48:12 +0000
-Message-ID: <309083.patch.c9d6d7636d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <309083@nixpkgs.nixlore.dev>
-References: <309083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/consul: add options for registering services
+Date: Sat, 04 May 2024 17:48:31 +0000
+Message-ID: <309084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309083/commits/c9d6d7636d3b416a39b2bb5e88b1ffb6547a491f
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309084
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../an/ananicy-rules-cachyos/package.nix      | 40 +++++++++++++++++++
- pkgs/misc/ananicy-rules-cachyos/default.nix   | 40 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 40 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/an/ananicy-rules-cachyos/package.nix
- delete mode 100644 pkgs/misc/ananicy-rules-cachyos/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-new file mode 100644
-index 000000000000..7a146013a6d0
---- /dev/null
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "ananicy-rules-cachyos";
-+  version = "unstable-2024-05-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "CachyOS";
-+    repo = "ananicy-rules";
-+    rev = "5276c6dd11966dcf6f9588c6148949837abb8200";
-+    hash = "sha256-we2kdQb5rSJldP0HxBLAR5czTc3aayWElp5vAfmQ4ag=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/etc/ananicy.d
-+    rm README.md LICENSE
-+    cp -r * $out/etc/ananicy.d
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/CachyOS/ananicy-rules";
-+    description = "CachyOS' ananicy-rules meant to be used with ananicy-cpp";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      artturin
-+      diniamo
-+      johnrtitor
-+    ];
-+  };
-+}
-diff --git a/pkgs/misc/ananicy-rules-cachyos/default.nix b/pkgs/misc/ananicy-rules-cachyos/default.nix
-deleted file mode 100644
-index 7a146013a6d0..000000000000
---- a/pkgs/misc/ananicy-rules-cachyos/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  stdenvNoCC,
--  fetchFromGitHub,
--}:
--
--stdenvNoCC.mkDerivation {
--  pname = "ananicy-rules-cachyos";
--  version = "unstable-2024-05-04";
--
--  src = fetchFromGitHub {
--    owner = "CachyOS";
--    repo = "ananicy-rules";
--    rev = "5276c6dd11966dcf6f9588c6148949837abb8200";
--    hash = "sha256-we2kdQb5rSJldP0HxBLAR5czTc3aayWElp5vAfmQ4ag=";
--  };
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/etc/ananicy.d
--    rm README.md LICENSE
--    cp -r * $out/etc/ananicy.d
--    runHook postInstall
--  '';
--
--  meta = {
--    homepage = "https://github.com/CachyOS/ananicy-rules";
--    description = "CachyOS' ananicy-rules meant to be used with ananicy-cpp";
--    license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      artturin
--      diniamo
--      johnrtitor
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03b0215e8080..3763f28e5211 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28351,8 +28351,6 @@ with pkgs;
- 
-   ananicy-cpp = callPackage ../misc/ananicy-cpp { };
- 
--  ananicy-rules-cachyos = callPackage ../misc/ananicy-rules-cachyos { };
--
-   andagii = callPackage ../data/fonts/andagii { };
- 
-   andika = callPackage ../data/fonts/andika { };
+This adds options under `services.consul.services` to allow declaratively registering Consul services with the agent. The repetition in the name is a little awkward, but "services" is what they're called, so I think anything else would be confusing.
+
+The config file for services will trigger a reload of Consul when it's changed. This allows services to be registered/deregistered without disrupting others.
+
+For testing, I've been running a version of this for months on my home servers.
+
+Example:
+```nix
+{
+  services.consul.services.miniflux = {
+    port = 9999;
+
+    meta.metrics_path = "/metrics";
+
+    checks = [
+      {
+        name = "miniflux is ready";
+        http = "http://localhost:9999/healthcheck";
+        interval = "15s";
+        timeout = "5s";
+      }
+    ];
+  };
+}
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309084
+base-commit: de80f1eeac3152c5bbfb1f8891b6414d526bfc54

@@ -1,55 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.evaluate: 0.4.1 -> 0.4.2
-Date: Sat, 04 May 2024 10:54:10 +0000
-Message-ID: <309020.patch.b4f1e0e97462@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.evaluate: cleanup dependencies and adopt pypa build
+Date: Sat, 04 May 2024 10:54:11 +0000
+Message-ID: <309020.patch.bb48a82df54e@nixpkgs.nixlore.dev>
 In-Reply-To: <309020@nixpkgs.nixlore.dev>
 References: <309020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309020/commits/b4f1e0e97462eee16ffdcb2e3dea908bf897e722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309020/commits/bb48a82df54e4e3744aa5f63f420e42b8d7fbbba
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/evaluate/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/evaluate/default.nix           | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/evaluate/default.nix b/pkgs/development/python-modules/evaluate/default.nix
-index b300ca9bb7ec..83d48284b7b7 100644
+index 83d48284b7b7..9eeb02422a47 100644
 --- a/pkgs/development/python-modules/evaluate/default.nix
 +++ b/pkgs/development/python-modules/evaluate/default.nix
-@@ -16,14 +16,13 @@
+@@ -3,8 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+-  pythonRelaxDepsHook,
+-  cookiecutter,
+   datasets,
+   dill,
+   fsspec,
+@@ -14,8 +12,8 @@
+   numpy,
+   packaging,
    pandas,
-   pyarrow,
+-  pyarrow,
    requests,
--  responses,
++  setuptools,
    tqdm,
    xxhash,
  }:
- 
+@@ -23,22 +21,20 @@
  buildPythonPackage rec {
    pname = "evaluate";
--  version = "0.4.1";
-+  version = "0.4.2";
-   format = "setuptools";
+   version = "0.4.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -32,7 +31,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "huggingface";
-     repo = pname;
+-    repo = pname;
++    repo = "evaluate";
      rev = "refs/tags/v${version}";
--    hash = "sha256-axcJg0ZalEd4FOySCiFReKL7wmTCtLaw71YqyLHq8fc=";
-+    hash = "sha256-CGBluY7wFr+RdUW4QTUN18z1WKAB104ayrkzzPZHZ/w=";
+     hash = "sha256-CGBluY7wFr+RdUW4QTUN18z1WKAB104ayrkzzPZHZ/w=";
    };
  
-   nativeBuildInputs = [ pythonRelaxDepsHook ];
-@@ -52,7 +51,6 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-  pythonRelaxDeps = [ "responses" ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    cookiecutter
++  dependencies = [
+     datasets
+     numpy
+     dill
+@@ -50,7 +46,6 @@ buildPythonPackage rec {
+     fsspec
      huggingface-hub
      packaging
-     pyarrow
--    responses
+-    pyarrow
    ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
  
    # most tests require internet access.

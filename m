@@ -1,50 +1,156 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicale: 3.1.9 -> 3.2.0
-Date: Sat, 04 May 2024 19:28:50 +0000
-Message-ID: <309094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: 3.1.9 -> 3.2.0
+Date: Sat, 04 May 2024 19:28:51 +0000
+Message-ID: <309094.patch.149c810dcf86@nixpkgs.nixlore.dev>
+In-Reply-To: <309094@nixpkgs.nixlore.dev>
+References: <309094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309094/commits/149c810dcf8678a5c2f87ba44bd77793fb18adbb
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/Kozea/Radicale/blob/master/CHANGELOG.md#320
-
-Moves the package to pkgs/by-name, updates the version number, and adds the new pika dependency. This doesn't need a changelog entry since it's a minor version bump and doesn't have breaking changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/radicale/package.nix | 54 ++++++++++++++++++++++++++++
+ pkgs/servers/radicale/3.x.nix        | 53 ---------------------------
+ pkgs/top-level/all-packages.nix      |  4 +--
+ 3 files changed, 55 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/ra/radicale/package.nix
+ delete mode 100644 pkgs/servers/radicale/3.x.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309094
-base-commit: 469e40974a6670f8786e02dc929cf4037f8bfd3e
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+new file mode 100644
+index 000000000000..d3637df36b07
+--- /dev/null
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, python3
++, fetchFromGitHub
++, nixosTests
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "radicale";
++  version = "3.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Kozea";
++    repo = "Radicale";
++    rev = "v${version}";
++    hash = "sha256-RxC8VOfdTXJZiAroDHTKjJqGWu65Z5uyb4WK1LOqubQ=";
++  };
++
++  postPatch = ''
++    sed -i '/addopts/d' setup.cfg
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    defusedxml
++    passlib
++    vobject
++    pika
++    python-dateutil
++    pytz # https://github.com/Kozea/Radicale/issues/816
++  ] ++ passlib.optional-dependencies.bcrypt;
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest7CheckHook
++    waitress
++  ];
++
++  passthru.tests = {
++    inherit (nixosTests) radicale;
++  };
++
++  meta = with lib; {
++    homepage = "https://radicale.org/v3.html";
++    changelog = "https://github.com/Kozea/Radicale/blob/${src.rev}/CHANGELOG.md";
++    description = "CalDAV and CardDAV server";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ dotlambda erictapen ];
++  };
++}
+diff --git a/pkgs/servers/radicale/3.x.nix b/pkgs/servers/radicale/3.x.nix
+deleted file mode 100644
+index c9523233379e..000000000000
+--- a/pkgs/servers/radicale/3.x.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, nixosTests
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "radicale";
+-  version = "3.1.9";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "Kozea";
+-    repo = "Radicale";
+-    rev = "v${version}";
+-    hash = "sha256-i4NQ1+ltRE0g8AoyGKKVcgZgSmLeppnobu6bf2+XmWY=";
+-  };
+-
+-  postPatch = ''
+-    sed -i '/addopts/d' setup.cfg
+-  '';
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    setuptools
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    defusedxml
+-    passlib
+-    vobject
+-    python-dateutil
+-    pytz # https://github.com/Kozea/Radicale/issues/816
+-  ] ++ passlib.optional-dependencies.bcrypt;
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytest7CheckHook
+-    waitress
+-  ];
+-
+-  passthru.tests = {
+-    inherit (nixosTests) radicale;
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://radicale.org/v3.html";
+-    changelog = "https://github.com/Kozea/Radicale/blob/${src.rev}/CHANGELOG.md";
+-    description = "CalDAV and CardDAV server";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ dotlambda erictapen ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39a3dcd715e3..d5f37d82e0fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26584,9 +26584,7 @@ with pkgs;
+   };
+ 
+   radicale2 = callPackage ../servers/radicale/2.x.nix { };
+-  radicale3 = callPackage ../servers/radicale/3.x.nix { };
+-
+-  radicale = radicale3;
++  radicale3 = radicale;
+ 
+   qcal = callPackage ../tools/networking/qcal/default.nix { };
+ 

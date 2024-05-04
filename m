@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audible-cli: 0.3.1 -> 0.3.2b3
-Date: Sat, 04 May 2024 23:45:20 +0000
-Message-ID: <309145.patch.84035f530bae@nixpkgs.nixlore.dev>
-In-Reply-To: <309145@nixpkgs.nixlore.dev>
-References: <309145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.13 -> 0.2.14
+Date: Sat, 04 May 2024 23:52:45 +0000
+Message-ID: <309134.c2094504495@nixpkgs.nixlore.dev>
+In-Reply-To: <309134@nixpkgs.nixlore.dev>
+References: <309134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309145/commits/84035f530bae0caa5d98de938f6a622ca4be2d25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309134#issuecomment-2094504495
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audible-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 309134` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/au/audible-cli/package.nix b/pkgs/by-name/au/audible-cli/package.nix
-index 7e78e2a8d395..3a5b0aa2d91e 100644
---- a/pkgs/by-name/au/audible-cli/package.nix
-+++ b/pkgs/by-name/au/audible-cli/package.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "audible-cli";
--  version = "0.3.1";
-+  version = "0.3.2b3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkb79";
-     repo = "audible-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AYL7lcYYY7gK12Id94aHRWRlCiznnF4r+lpI5VFpAWY=";
-+    hash = "sha256-gGHluJWDAE4pm0QHIx6RDHIOG1d/LGk2k2CR+OQJrWg=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+  1 package built:
+
+- spacedrive

@@ -1,27 +1,15 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Sat, 04 May 2024 22:22:42 +0000
-Message-ID: <308426.rc1590172735@nixpkgs.nixlore.dev>
-In-Reply-To: <308426.rc1589680708@nixpkgs.nixlore.dev>
-References: <308426@nixpkgs.nixlore.dev> <308426.rc1589680708@nixpkgs.nixlore.dev>
+Subject: Re: `programs.hyprland.envVars.enable` breaks SDDM and X11 sessions
+Date: Sat, 04 May 2024 22:45:51 +0000
+Message-ID: <308287.closed.1714862751@nixpkgs.nixlore.dev>
+In-Reply-To: <308287@nixpkgs.nixlore.dev>
+References: <308287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#discussion_r1590172735
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308287
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nextcloud-client-bin/package.nix b/pkgs/by-name/ne/nextcloud-client-bin/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/nextcloud-releases/desktop/releases/download/v${finalAttrs.version}/Nextcloud-${finalAttrs.version}.pkg";
-> +    hash = "sha256-xqrOJxkFCQcTN7N0ZEjT85zn+u/o/fJUMZdaMBizls0=";
-> +  };
-> +
-> +  unpackPhase =
-> +    ''
-
-This has been changed
+Closed.

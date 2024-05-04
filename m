@@ -1,17 +1,23 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] webcord{,-vencord}: move to pkgs/by-name, format with nixfmt, fixes for update scripts
-Date: Sat, 04 May 2024 22:12:49 +0000
-Message-ID: <308993.r2039555194@nixpkgs.nixlore.dev>
-In-Reply-To: <308993@nixpkgs.nixlore.dev>
-References: <308993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: mark packages using librusty_v8 as binaryNativeCode
+Date: Sat, 04 May 2024 22:35:45 +0000
+Message-ID: <308949.rc1590174100@nixpkgs.nixlore.dev>
+In-Reply-To: <308949.rc1589867610@nixpkgs.nixlore.dev>
+References: <308949@nixpkgs.nixlore.dev> <308949.rc1589867610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308993#pullrequestreview-2039555194
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308949#discussion_r1590174100
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
+> @@ -158,6 +158,10 @@ rustPlatform.buildRustPackage {
+>      description = "Open-source developer platform to turn scripts into workflows and UIs";
+>      homepage = "https://windmill.dev";
+>      license = lib.licenses.agpl3Only;
+> +    sourceProvenance = with lib.sourceTypes; [
+> +      binaryNativeCode
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+It would make sense if librusty is an element of input set.

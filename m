@@ -1,22 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sat, 04 May 2024 21:21:10 +0000
-Message-ID: <274052.rc1590157011@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1558644929@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1558644929@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 21:23:33 +0000
+Message-ID: <274052.rc1590158238@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.rc1590107616@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.rc1590107616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1590157011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1590158238
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17060,6 +17060,13 @@
->      github = "rosehobgoblin";
->      githubId = 84164410;
->    };
-> +  Rory = {
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +            '';
+> +            default = {};
+> +            type = lib.types.submodule {
+> +              freeformType = format.type;
+> +              options = {
+> +                use = lib.mkOption {
+> +                  type = lib.types.bool;
+> +                  default = if cfg.pantalaimon.enable then true else false;
 
-There is no such rule.
+I think I resolved all instances of this? CI still seems to fail though. Ideas?

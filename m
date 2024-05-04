@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
-Date: Sat, 04 May 2024 15:55:03 +0000
-Message-ID: <309006.rc1590009776@nixpkgs.nixlore.dev>
-In-Reply-To: <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
-References: <309006@nixpkgs.nixlore.dev> <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: allow building on all platforms
+Date: Sat, 04 May 2024 16:02:07 +0000
+Message-ID: <308994.c2094277494@nixpkgs.nixlore.dev>
+In-Reply-To: <308994@nixpkgs.nixlore.dev>
+References: <308994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#discussion_r1590009776
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994#issuecomment-2094277494
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  # Tests are launched by default from makefile
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+Is that true though ? I would prefer to have it fail the build, or mark it as failed automatically.
 
-no `meta.mainProgram` ?
+If your package depends on autopatchelf, you probably do not want it to silently turn into a noop. And you probably do not want to use it for these platforms anyway.
+
+Le 4 mai 2024 16:16:28 GMT+02:00, Nick Cao ***@***.***> a écrit :
+>While the hook should be available on all `hostPlatform`, it should be nop for non-elf `targetPlatform`.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/308994#issuecomment-2094217778
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

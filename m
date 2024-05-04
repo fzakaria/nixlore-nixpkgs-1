@@ -1,47 +1,101 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: fix build of gargoyle libs
-Date: Sat, 04 May 2024 01:13:35 +0000
-Message-ID: <308934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: fix build of gargoyle libs
+Date: Sat, 04 May 2024 01:13:36 +0000
+Message-ID: <308934.patch.3afb2cb944c5@nixpkgs.nixlore.dev>
+In-Reply-To: <308934@nixpkgs.nixlore.dev>
+References: <308934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308934/commits/3afb2cb944c508a6bdd435215b544aef10781e93
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml        | 3 ---
+ pkgs/development/haskell-modules/hackage-packages.nix       | 5 -----
+ 4 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308934
-base-commit: 2d3d38d58dfef099c6d22758a619a9b37eaea82c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 402fe4b56c1e..a0a33a708511 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1366,6 +1366,12 @@ self: super: {
+     pkgs.postgresqlTestHook
+   ] super.users-postgresql-simple;
+ 
++  # Need https://github.com/obsidiansystems/gargoyle/pull/45
++  gargoyle = doJailbreak super.gargoyle;
++  gargoyle-postgresql = doJailbreak super.gargoyle-postgresql;
++  gargoyle-postgresql-nix = doJailbreak (addBuildTool [pkgs.postgresql] super.gargoyle-postgresql-nix);
++  gargoyle-postgresql-connect = doJailbreak super.gargoyle-postgresql-connect;
++
+   # PortMidi needs an environment variable to have ALSA find its plugins:
+   # https://github.com/NixOS/nixpkgs/issues/6860
+   PortMidi = overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 2c1c9578a5b7..e3659feac16f 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1899,7 +1899,6 @@ broken-packages:
+   - gang-of-threads # failure in job https://hydra.nixos.org/build/252716251 at 2024-03-16
+   - Ganymede # failure in job https://hydra.nixos.org/build/233248892 at 2023-09-02
+   - garepinoh # failure in job https://hydra.nixos.org/build/233238111 at 2023-09-02
+-  - gargoyle # failure in job https://hydra.nixos.org/build/233196445 at 2023-09-02
+   - gas # failure in job https://hydra.nixos.org/build/233233966 at 2023-09-02
+   - gasp # failure in job https://hydra.nixos.org/build/252731457 at 2024-03-16
+   - gather # failure in job https://hydra.nixos.org/build/233208848 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index b58da3ac10b6..262ebdfe76ac 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -1487,9 +1487,6 @@ dont-distribute-packages:
+  - galois-fft
+  - galois-field
+  - gamma
+- - gargoyle-postgresql
+- - gargoyle-postgresql-connect
+- - gargoyle-postgresql-nix
+  - gbs-downloader
+  - gbu
+  - gdax
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 238ba5f804ff..44974e80814f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -114574,8 +114574,6 @@ self: {
+        ];
+        description = "Automatically spin up and spin down local daemons";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "gargoyle-postgresql" = callPackage
+@@ -114597,7 +114595,6 @@ self: {
+        ];
+        description = "Manage PostgreSQL servers with gargoyle";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "gargoyle-postgresql-connect" = callPackage
+@@ -114615,7 +114612,6 @@ self: {
+        ];
+        description = "Connect to gargoyle-managed postgresql instances";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "gargoyle-postgresql-nix" = callPackage
+@@ -114636,7 +114632,6 @@ self: {
+        ];
+        description = "Manage PostgreSQL servers with gargoyle and nix";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "garlic-bread" = callPackage

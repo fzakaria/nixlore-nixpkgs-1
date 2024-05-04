@@ -1,43 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] zigbee2mqtt: 1.36.1 -> 1.37.0
-Date: Sat, 04 May 2024 00:44:57 +0000
-Message-ID: <308928.patch.171fa441a985@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] graphite-gtk-theme: 2023-12-31 -> 2024-04-28
+Date: Sat, 04 May 2024 00:44:58 +0000
+Message-ID: <308928.patch.1c4f8146a791@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/171fa441a985646b3ff3ff4d3342e27d90a19c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/1c4f8146a7919ab8a40564a33ae593ea898c7358
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.37.0
 ---
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/themes/graphite-gtk-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index 19242ddf0c51..0da5940acbee 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/data/themes/graphite-gtk-theme/default.nix b/pkgs/data/themes/graphite-gtk-theme/default.nix
+index ef453e7cbbda..5fadc70d1181 100644
+--- a/pkgs/data/themes/graphite-gtk-theme/default.nix
++++ b/pkgs/data/themes/graphite-gtk-theme/default.nix
+@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: grub screens" [ "1080p" "2k" "4k" ] grubScreens
  
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.36.1";
-+  version = "1.37.0";
+ stdenvNoCC.mkDerivation rec {
+   inherit pname;
+-  version = "2023-12-31";
++  version = "2024-04-28";
  
    src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
+     owner = "vinceliuice";
+     repo = pname;
      rev = version;
--    hash = "sha256-LZ25EWO4cOVnF0bWFKwGfnX7kpzNafp1X6+/JYxn6Ek=";
-+    hash = "sha256-YYwnIWZJowIWCUY6PNRd3xWfzoHcSrFiAa3lEE7Vvw8=";
+-    hash = "sha256-tAby1nLRBdkVQy448BXloBw8oeYqN2aFEs0jahNI3jg=";
++    hash = "sha256-7P8dTPk0LwXU3e44TeechCNsxtzw+w01B56IWtCUcCI=";
    };
  
--  npmDepsHash = "sha256-6EorAqPLusWAEfTePn+O+tgZcv3g82mkPs2hSHPRRfo=";
-+  npmDepsHash = "sha256-tba/VGybkC+eQwtPhAL98+shFOSH8lIbkSQ/KHggDqM=";
- 
-   buildInputs = [
-     systemdMinimal
+   nativeBuildInputs = [

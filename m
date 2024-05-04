@@ -1,32 +1,15 @@
-From: "thegentlegeek" <thegentlegeek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: FreeShow
-Date: Sat, 04 May 2024 14:15:04 +0000
-Message-ID: <309046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: allow building on all platforms
+Date: Sat, 04 May 2024 14:16:07 +0000
+Message-ID: <308994.c2094217778@nixpkgs.nixlore.dev>
+In-Reply-To: <308994@nixpkgs.nixlore.dev>
+References: <308994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309046
-X-GitHub-Login: thegentlegeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994#issuecomment-2094217778
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A dynamic, user-friendly, and open-source presenter built for all of your presentations. Alternative to software like ProPresenter.
-
-**Metadata**
-
-* homepage URL: https://freeshow.app/
-* source URL: https://github.com/ChurchApps/FreeShow
-* license: GPLv3
-* platforms: Linux, macOS, Windows
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309046
+While the hook should be available on all `hostPlatform`, it should be nop for non-elf `targetPlatform`.

@@ -1,47 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CarterLi" <CarterLi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.casa-formats-io: refactor
-Date: Sat, 04 May 2024 13:26:15 +0000
-Message-ID: <309039.c2094197303@nixpkgs.nixlore.dev>
-In-Reply-To: <309039@nixpkgs.nixlore.dev>
-References: <309039@nixpkgs.nixlore.dev>
+Subject: Re: [Fastfetch] Replace hard coded paths
+Date: Sat, 04 May 2024 13:27:50 +0000
+Message-ID: <308849.c2094200097@nixpkgs.nixlore.dev>
+In-Reply-To: <308849@nixpkgs.nixlore.dev>
+References: <308849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309039#issuecomment-2094197303
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308849#issuecomment-2094200097
+X-GitHub-Login: CarterLi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages failed to build:
-
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.reproject
-- python311Packages.reproject.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python312Packages.aplpy
-- python312Packages.aplpy.dist
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.reproject
-- python312Packages.reproject.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-
-  8 packages built:
-
-- python311Packages.astropy-healpix
-- python311Packages.astropy-healpix.dist
-- python311Packages.casa-formats-io
-- python311Packages.casa-formats-io.dist
-- python312Packages.astropy-healpix
-- python312Packages.astropy-healpix.dist
-- python312Packages.casa-formats-io
-- python312Packages.casa-formats-io.dist
+https://github.com/fastfetch-cli/fastfetch/releases/tag/2.11.3 was released with `CUSTOM_AMDGPU_IDS_PATH` support

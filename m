@@ -1,51 +1,119 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ssh: add services.openssh.package
-Date: Sat, 04 May 2024 13:05:15 +0000
-Message-ID: <309036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ssh: add services.openssh.package
+Date: Sat, 04 May 2024 13:05:16 +0000
+Message-ID: <309036.patch.ff1c82ee0751@nixpkgs.nixlore.dev>
+In-Reply-To: <309036@nixpkgs.nixlore.dev>
+References: <309036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309036/commits/ff1c82ee07514b770092a2651d3d5d27f5003cee
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: Allow the sshd package to be built differently to the ssh package (programs.ssh.package). For example, build sshd(1) without OpenSSL, but built ssh(1) with OpenSSL support.
+Motivation: Allow the sshd package to be built differently to the ssh
+package (programs.ssh.package). For example, build sshd(1) without
+openssl, but built ssh(1) with OpenSSL support.
 
 Set the default to be programs.ssh.package, to preserve compatibility.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/ssh/sshd.nix  | 19 +++++++++++++------
+ nixos/tests/openssh.nix                       | 12 ++++++------
+ 2 files changed, 19 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309036
-base-commit: 7024082ed69ad0884e65a5e8af09cda3fba824d6
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index c62bccd462d3..d1bb28e9a7da 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -5,11 +5,11 @@ with lib;
+ let
+ 
+   # The splicing information needed for nativeBuildInputs isn't available
+-  # on the derivations likely to be used as `cfgc.package`.
++  # on the derivations likely to be used as `cfg.package`.
+   # This middle-ground solution ensures *an* sshd can do their basic validation
+   # on the configuration.
+   validationPackage = if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform
+-    then cfgc.package
++    then cfg.package
+     else pkgs.buildPackages.openssh;
+ 
+   # dont use the "=" operator
+@@ -169,6 +169,13 @@ in
+         '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        default = config.programs.ssh.package;
++        defaultText = literalExpression "programs.ssh.package";
++        description = "OpenSSH package to use for sshd.";
++      };
++
+       startWhenNeeded = mkOption {
+         type = types.bool;
+         default = false;
+@@ -533,8 +540,8 @@ in
+       };
+     users.groups.sshd = {};
+ 
+-    services.openssh.moduliFile = mkDefault "${cfgc.package}/etc/ssh/moduli";
+-    services.openssh.sftpServerExecutable = mkDefault "${cfgc.package}/libexec/sftp-server";
++    services.openssh.moduliFile = mkDefault "${cfg.package}/etc/ssh/moduli";
++    services.openssh.sftpServerExecutable = mkDefault "${cfg.package}/libexec/sftp-server";
+ 
+     environment.etc = authKeysFiles // authPrincipalsFiles //
+       { "ssh/moduli".source = cfg.moduliFile;
+@@ -548,7 +555,7 @@ in
+             wantedBy = optional (!cfg.startWhenNeeded) "multi-user.target";
+             after = [ "network.target" ];
+             stopIfChanged = false;
+-            path = [ cfgc.package pkgs.gawk ];
++            path = [ cfg.package pkgs.gawk ];
+             environment.LD_LIBRARY_PATH = nssModulesPath;
+ 
+             restartTriggers = optionals (!cfg.startWhenNeeded) [
+@@ -582,7 +589,7 @@ in
+             serviceConfig =
+               { ExecStart =
+                   (optionalString cfg.startWhenNeeded "-") +
+-                  "${cfgc.package}/bin/sshd " + (optionalString cfg.startWhenNeeded "-i ") +
++                  "${cfg.package}/bin/sshd " + (optionalString cfg.startWhenNeeded "-i ") +
+                   "-D " +  # don't detach into a daemon process
+                   "-f /etc/ssh/sshd_config";
+                 KillMode = "process";
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 2684b6f45e84..4d3a562392ed 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -111,11 +111,11 @@ in {
+     server-no-openssl =
+       { ... }:
+       {
+-        programs.ssh.package = pkgs.opensshPackages.openssh.override {
+-          linkOpenssl = false;
+-        };
+         services.openssh = {
+           enable = true;
++          package = pkgs.opensshPackages.openssh.override {
++            linkOpenssl = false;
++          };
+           hostKeys = [
+             { type = "ed25519"; path = "/etc/ssh/ssh_host_ed25519_key"; }
+           ];
+@@ -136,11 +136,11 @@ in {
+     server-no-pam =
+       { pkgs, ... }:
+       {
+-        programs.ssh.package = pkgs.opensshPackages.openssh.override {
+-          withPAM = false;
+-        };
+         services.openssh = {
+           enable = true;
++          package = pkgs.opensshPackages.openssh.override {
++            withPAM = false;
++          };
+           settings = {
+             UsePAM = false;
+           };

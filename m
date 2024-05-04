@@ -1,49 +1,125 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darklua: move to by-name, format with nixfmt-rfc-style
-Date: Sat, 04 May 2024 21:59:03 +0000
-Message-ID: <309128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darklua: move to pkgs/by-name
+Date: Sat, 04 May 2024 21:59:04 +0000
+Message-ID: <309128.patch.104a7afe4729@nixpkgs.nixlore.dev>
+In-Reply-To: <309128@nixpkgs.nixlore.dev>
+References: <309128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309128/commits/104a7afe4729b257f8ef165080a3afee490162f9
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Moves the package to by-name (so I can take advantage of nixpkgs-merge-bot) and formats it with nixfmt-rfc-style while I'm here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/darklua/package.nix        | 39 ++++++++++++++++++++++
+ pkgs/development/tools/darklua/default.nix | 39 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/da/darklua/package.nix
+ delete mode 100644 pkgs/development/tools/darklua/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309128
-base-commit: 7ac68075805d78c259fe5d4f73a9a1df149eb785
+diff --git a/pkgs/by-name/da/darklua/package.nix b/pkgs/by-name/da/darklua/package.nix
+new file mode 100644
+index 000000000000..adcce178dfef
+--- /dev/null
++++ b/pkgs/by-name/da/darklua/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, darwin
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "darklua";
++  version = "0.13.0";
++
++  src = fetchFromGitHub {
++    owner = "seaofvoices";
++    repo = "darklua";
++    rev = "v${version}";
++    hash = "sha256-FF0UEvylHFrGYgE3ASs0IwnYrh7gIClZUREtXjyVsPM=";
++  };
++
++  cargoHash = "sha256-XrWhOosQM+BaqViIju7urCi1B8+6kq8Taxe5T8LFzVE=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++
++  # error: linker `aarch64-linux-gnu-gcc` not found
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
++  meta = with lib; {
++    description = "A command line tool that transforms Lua code";
++    mainProgram = "darklua";
++    homepage = "https://darklua.com";
++    changelog = "https://github.com/seaofvoices/darklua/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tomodachi94 ];
++  };
++}
+diff --git a/pkgs/development/tools/darklua/default.nix b/pkgs/development/tools/darklua/default.nix
+deleted file mode 100644
+index adcce178dfef..000000000000
+--- a/pkgs/development/tools/darklua/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib
+-, stdenv
+-, darwin
+-, rustPlatform
+-, fetchFromGitHub
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "darklua";
+-  version = "0.13.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "seaofvoices";
+-    repo = "darklua";
+-    rev = "v${version}";
+-    hash = "sha256-FF0UEvylHFrGYgE3ASs0IwnYrh7gIClZUREtXjyVsPM=";
+-  };
+-
+-  cargoHash = "sha256-XrWhOosQM+BaqViIju7urCi1B8+6kq8Taxe5T8LFzVE=";
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreServices
+-  ];
+-
+-
+-  # error: linker `aarch64-linux-gnu-gcc` not found
+-  postPatch = ''
+-    rm .cargo/config.toml
+-  '';
+-
+-  meta = with lib; {
+-    description = "A command line tool that transforms Lua code";
+-    mainProgram = "darklua";
+-    homepage = "https://darklua.com";
+-    changelog = "https://github.com/seaofvoices/darklua/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ tomodachi94 ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22fd01c4d61b..e0f8a1c0063d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2986,8 +2986,6 @@ with pkgs;
+ 
+   cool-retro-term = libsForQt5.callPackage ../applications/terminal-emulators/cool-retro-term { };
+ 
+-  darklua = callPackage ../development/tools/darklua { };
+-
+   darktile = callPackage ../applications/terminal-emulators/darktile { };
+ 
+   dterm = callPackage ../applications/terminal-emulators/dterm { };

@@ -1,71 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] python312Packages.bluetooth-adapters: 0.18.0 -> 0.19.1
-Date: Sat, 04 May 2024 22:10:12 +0000
-Message-ID: <309131.patch.1251d7bd11fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] python312Packages.bluetooth-auto-recovery: 1.4.1 -> 1.4.2
+Date: Sat, 04 May 2024 22:10:13 +0000
+Message-ID: <309131.patch.5c283b791861@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/1251d7bd11fa487c067f93cbeb777e0a0ceee2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/5c283b791861d7279a259110a2eb60deb7722149
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.19.1/CHANGELOG.md
+https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.4.2/CHANGELOG.md
 ---
- .../python-modules/bluetooth-adapters/default.nix      | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-index cf6924f2f3d6..b9ca27e563ed 100644
---- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-@@ -13,12 +13,13 @@
- , pythonOlder
- , sphinx-rtd-theme
- , sphinxHook
-+, uart-devices
- , usb-devices
- }:
+diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
+index a3e137cae493..861aaab2d138 100644
+--- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
++++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-adapters";
--  version = "0.18.0";
-+  version = "0.19.1";
+   pname = "bluetooth-auto-recovery";
+-  version = "1.4.1";
++  version = "1.4.2";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -27,7 +28,7 @@ buildPythonPackage rec {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
-     repo = "bluetooth-adapters";
+     repo = "bluetooth-auto-recovery";
      rev = "refs/tags/v${version}";
--    hash = "sha256-KPmCOPCK7muT0qptJMKQwWU/6tvepkdHwlNYcrvpRLg=";
-+    hash = "sha256-r+Ll9ODFal+I2MwrwHakPFWD3GiE/n0f/dYs69jmmpU=";
+-    hash = "sha256-4LgEb90QsjTMsVat6fe9B3b6f93bHTgJgQNsRbyti2M=";
++    hash = "sha256-JaFazXjbHohj4+rPkQA/SaBP0irHrre3vaCqz7T2bwE=";
    };
  
    postPatch = ''
-@@ -40,20 +41,21 @@ buildPythonPackage rec {
-     "doc"
-   ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     myst-parser
-     poetry-core
-     sphinx-rtd-theme
-     sphinxHook
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     aiooui
-     async-timeout
-     bleak
-     dbus-fast
-     mac-vendor-lookup
-+    uart-devices
-     usb-devices
-   ];
- 

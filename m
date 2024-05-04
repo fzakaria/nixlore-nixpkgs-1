@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ananicy-rules-cachyos: unstable-2024-04-22 -> unstable-2024-05-04
-Date: Sat, 04 May 2024 18:56:41 +0000
-Message-ID: <309083.merged.1714849001@nixpkgs.nixlore.dev>
-In-Reply-To: <309083@nixpkgs.nixlore.dev>
-References: <309083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.sniprun: 1.3.12 -> 1.3.13
+Date: Sat, 04 May 2024 18:56:53 +0000
+Message-ID: <309091.c2094346992@nixpkgs.nixlore.dev>
+In-Reply-To: <309091@nixpkgs.nixlore.dev>
+References: <309091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309083
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309091#issuecomment-2094346992
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791e05037de5b497a23c3d8c821a4751a722547b.
+Result of `nixpkgs-review pr 309091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vimPlugins.sniprun

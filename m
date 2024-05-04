@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.textdistance: 4.6.1 -> 4.6.2
-Date: Sat, 04 May 2024 14:44:38 +0000
-Message-ID: <307326.merged.1714833878@nixpkgs.nixlore.dev>
-In-Reply-To: <307326@nixpkgs.nixlore.dev>
-References: <307326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpic: 2023.06.01 -> 2024.01.01
+Date: Sat, 04 May 2024 14:47:02 +0000
+Message-ID: <307338.r2039368402@nixpkgs.nixlore.dev>
+In-Reply-To: <307338@nixpkgs.nixlore.dev>
+References: <307338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307338#pullrequestreview-2039368402
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25801f9a1617671c9ee2924939840ccfdde53418.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

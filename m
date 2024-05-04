@@ -1,51 +1,72 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: 3.22.0 -> 3.23.0
-Date: Sat, 04 May 2024 20:53:31 +0000
-Message-ID: <309109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: 3.22.0 -> 3.23.0
+Date: Sat, 04 May 2024 20:53:32 +0000
+Message-ID: <309109.patch.e66800136473@nixpkgs.nixlore.dev>
+In-Reply-To: <309109@nixpkgs.nixlore.dev>
+References: <309109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309109/commits/e66800136473f8a4713b91c53e6aa0b65a6d95ca
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to drop armv7 patches pending upstream inclusion as they conflict against a new release.
+Had to drop armv7 patches pending upstream inclusion as they conflict
+against a new release.
 
 Changes: https://sourceforge.net/p/valgrind/mailman/message/58765284/
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/valgrind/default.nix       | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309109
-base-commit: 1e0d7cdbeb1f2c16e57b976069abd7de74047133
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index c8046b68cd96..547f07d2ee6d 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "valgrind";
+-  version = "3.22.0";
++  version = "3.23.0";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/pub/${pname}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-yBHbWt0sX3KZRMr0fE56Zdyqu5Rh5HK1eHZd179tLUw=";
++    hash = "sha256-xcNKM4BFe5t1YG34kBAuffLHArlCDC6++VQPi11WJk0=";
+   };
+ 
+   patches = [
+@@ -28,18 +28,19 @@ stdenv.mkDerivation rec {
+     })
+     # Fix build on armv7l.
+     # https://bugs.kde.org/show_bug.cgi?id=454346
+-    (fetchpatch {
+-      url = "https://bugsfiles.kde.org/attachment.cgi?id=149172";
+-      sha256 = "sha256-4MASLsEK8wcshboR4YOc6mIt7AvAgDPvqIZyHqlvTEs=";
+-    })
+-    (fetchpatch {
+-      url = "https://bugsfiles.kde.org/attachment.cgi?id=149173";
+-      sha256 = "sha256-jX9hD4utWRebbXMJYZ5mu9jecvdrNP05E5J+PnKRTyQ=";
+-    })
+-    (fetchpatch {
+-      url = "https://bugsfiles.kde.org/attachment.cgi?id=149174";
+-      sha256 = "sha256-f1YIFIhWhXYVw3/UNEWewDak2mvbAd3aGzK4B+wTlys=";
+-    })
++    #   Applied on 3.22.0. Does not apply on 3.23.0.
++    #(fetchpatch {
++    #  url = "https://bugsfiles.kde.org/attachment.cgi?id=149172";
++    #  sha256 = "sha256-4MASLsEK8wcshboR4YOc6mIt7AvAgDPvqIZyHqlvTEs=";
++    #})
++    #(fetchpatch {
++    #  url = "https://bugsfiles.kde.org/attachment.cgi?id=149173";
++    #  sha256 = "sha256-jX9hD4utWRebbXMJYZ5mu9jecvdrNP05E5J+PnKRTyQ=";
++    #})
++    #(fetchpatch {
++    #  url = "https://bugsfiles.kde.org/attachment.cgi?id=149174";
++    #  sha256 = "sha256-f1YIFIhWhXYVw3/UNEWewDak2mvbAd3aGzK4B+wTlys=";
++    #})
+   ];
+ 
+   outputs = [ "out" "dev" "man" "doc" ];

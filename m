@@ -1,19 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.50.4 -> 0.51.1
-Date: Sat, 04 May 2024 10:23:22 +0000
-Message-ID: <309016.c2094109801@nixpkgs.nixlore.dev>
-In-Reply-To: <309016@nixpkgs.nixlore.dev>
-References: <309016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dummyhttp: init at 1.0.3
+Date: Sat, 04 May 2024 10:24:03 +0000
+Message-ID: <308567.rc1589954575@nixpkgs.nixlore.dev>
+In-Reply-To: <308567.patch.8d285d87723d@nixpkgs.nixlore.dev>
+References: <308567@nixpkgs.nixlore.dev> <308567.patch.8d285d87723d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309016#issuecomment-2094109801
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308567#discussion_r1589954575
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/du/dummyhttp/package.nix b/pkgs/by-name/du/dummyhttp/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "dummyhttp";
+> +  version = "1.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "svenstaro";
+> +    repo = pname;
 
-  1 package built:
+```suggestion
+    repo = "dummyhttp";
+```
 
-- trivy
+It is not recommended to reference `pname` from behind. ref: https://github.com/NixOS/nixpkgs/issues/277994

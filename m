@@ -1,19 +1,15 @@
-From: "CrepeGoat" <CrepeGoat@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig_0_11
-Date: Sat, 04 May 2024 06:47:36 +0000
-Message-ID: <299091.c2094052303@nixpkgs.nixlore.dev>
-In-Reply-To: <299091@nixpkgs.nixlore.dev>
-References: <299091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: preload pcsclite lib
+Date: Sat, 04 May 2024 17:28:21 +0000
+Message-ID: <299095.c2094318145@nixpkgs.nixlore.dev>
+In-Reply-To: <299095@nixpkgs.nixlore.dev>
+References: <299095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299091#issuecomment-2094052303
-X-GitHub-Login: CrepeGoat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299095#issuecomment-2094318145
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can confirm that `nix-shell -p zig` now works (and as mentioned installs zig 0.12.0), thanks @iFreilicht !
-
-> I'm not sure if this should be closed, since the issue still persists for Zig 0.11...
-
-I have no comments here, just confirming that the linked PR seems to fix my particular issue.
+@activeshadow I already approved your MR so I'm afraid there's nothing else I can do for you since I don't have the permission to merge it. You can either try to find someone with merge permissions or wait and keep your fingers crossed :)

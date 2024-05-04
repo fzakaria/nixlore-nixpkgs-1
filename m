@@ -1,51 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dbus: fix switching from dbus-broker to dbus
-Date: Sat, 04 May 2024 16:26:55 +0000
-Message-ID: <309068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dbus: fix switching from dbus-broker to dbus
+Date: Sat, 04 May 2024 16:26:56 +0000
+Message-ID: <309068.patch.21ab17debeab@nixpkgs.nixlore.dev>
+In-Reply-To: <309068@nixpkgs.nixlore.dev>
+References: <309068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309068/commits/21ab17debeab844336d2c064471ba984200b3c8a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When switching ``services.dbus.implementation = "dbus-broker";`` back to "dbus", we don't want to start/stop/restart any dbus related service.
-
-see #307731
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/system/dbus.nix               | 12 ++++++++++++
+ .../system/activation/switch-to-configuration.pl     |  3 +++
+ 2 files changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309068
-base-commit: bc71d01d7530c65c95b37dfd4820c3375e3fb6fb
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index 8dba0aca6433..26f4eba707f9 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -147,6 +147,10 @@ in
+       };
+ 
+       systemd.services.dbus = {
++        aliases = [
++          # hack aiding to prevent dbus from restarting when switching from dbus-broker back to dbus
++          "dbus-broker.service"
++        ];
+         # Don't restart dbus-daemon. Bad things tend to happen if we do.
+         reloadIfChanged = true;
+         restartTriggers = [
+@@ -158,6 +162,10 @@ in
+       };
+ 
+       systemd.user.services.dbus = {
++        aliases = [
++          # hack aiding to prevent dbus from restarting when switching from dbus-broker back to dbus
++          "dbus-broker.service"
++        ];
+         # Don't restart dbus-daemon. Bad things tend to happen if we do.
+         reloadIfChanged = true;
+         restartTriggers = [
+@@ -184,6 +192,8 @@ in
+       # https://github.com/NixOS/nixpkgs/issues/108643
+       systemd.services.dbus-broker = {
+         aliases = [
++          # allow other services to just depend on dbus,
++          # but also a hack aiding to prevent dbus from restarting when switching from dbus-broker back to dbus
+           "dbus.service"
+         ];
+         unitConfig = {
+@@ -203,6 +213,8 @@ in
+ 
+       systemd.user.services.dbus-broker = {
+         aliases = [
++          # allow other services to just depend on dbus,
++          # but also a hack aiding to prevent dbus from restarting when switching from dbus-broker back to dbus
+           "dbus.service"
+         ];
+         # Don't restart dbus. Bad things tend to happen if we do.
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index ba45231465fb..cabc1dcc2d65 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -472,6 +472,9 @@ sub handle_modified_unit { ## no critic(Subroutines::ProhibitManyArgs, Subroutin
+             $units_to_reload->{$unit} = 1;
+             record_unit($reload_list_file, $unit);
+         }
++        elsif ($unit eq "dbus.service" || $unit eq "dbus-broker.service") {
++            # dbus service should only ever be reloaded, not started/stoped/restarted as that would break the system.
++        }
+         elsif (!parse_systemd_bool(\%new_unit_info, "Service", "X-RestartIfChanged", 1) || parse_systemd_bool(\%new_unit_info, "Unit", "RefuseManualStop", 0) || parse_systemd_bool(\%new_unit_info, "Unit", "X-OnlyManualStart", 0)) {
+             $units_to_skip->{$unit} = 1;
+         } else {

@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tcheronneau" <tcheronneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] dragmap: init at 1.3.0
-Date: Sat, 04 May 2024 05:47:38 +0000
-Message-ID: <307720.c2094036978@nixpkgs.nixlore.dev>
-In-Reply-To: <307720@nixpkgs.nixlore.dev>
-References: <307720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/quickwit: init
+Date: Sat, 04 May 2024 06:22:35 +0000
+Message-ID: <307808.rc1589908577@nixpkgs.nixlore.dev>
+In-Reply-To: <307808.rc1589854646@nixpkgs.nixlore.dev>
+References: <307808@nixpkgs.nixlore.dev> <307808.rc1589854646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307720#issuecomment-2094036978
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#discussion_r1589908577
+X-GitHub-Login: tcheronneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass ping, please resubmit.
+> diff --git a/nixos/modules/services/search/quickwit.nix b/nixos/modules/services/search/quickwit.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +          };
+> +
+> +        };
+> +      };
+> +    };
+> +  };
+> +  config = mkIf cfg.enable {
+> +    users.users.quickwit = {
+
+No it is deprecated to do this way (from a previous package I've done I was told that).

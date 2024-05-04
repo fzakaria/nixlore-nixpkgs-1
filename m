@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmerfem: init at 9.0
-Date: Sat, 04 May 2024 15:19:10 +0000
-Message-ID: <308687.r2039373483@nixpkgs.nixlore.dev>
-In-Reply-To: <308687@nixpkgs.nixlore.dev>
-References: <308687@nixpkgs.nixlore.dev>
+Subject: Re: system instability after `nixos-rebuild switch` on `nixos-unstable`
+Date: Sat, 04 May 2024 15:21:15 +0000
+Message-ID: <308925.c2094256409@nixpkgs.nixlore.dev>
+In-Reply-To: <308925@nixpkgs.nixlore.dev>
+References: <308925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308687#pullrequestreview-2039373483
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308925#issuecomment-2094256409
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It would be great if there were some mechanism to warn users before we break their system.

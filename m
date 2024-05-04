@@ -1,27 +1,17 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
-Date: Sat, 04 May 2024 16:02:59 +0000
-Message-ID: <309006.rc1590010853@nixpkgs.nixlore.dev>
-In-Reply-To: <309006.rc1590009776@nixpkgs.nixlore.dev>
-References: <309006@nixpkgs.nixlore.dev> <309006.rc1590009776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoPatchelfHook: allow building on all platforms
+Date: Sat, 04 May 2024 16:04:36 +0000
+Message-ID: <308994.c2094278632@nixpkgs.nixlore.dev>
+In-Reply-To: <308994@nixpkgs.nixlore.dev>
+References: <308994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#discussion_r1590010853
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994#issuecomment-2094278632
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  # Tests are launched by default from makefile
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+> Is that true though ? I would prefer to have it fail the build, or mark it as failed automatically.
 
-Unless I'm mistaken, there is a mainProgram defined as `dragen-os` ?
+Maybe, but the current situation is somewhat bad, like in https://github.com/NixOS/nixpkgs/pull/304336#discussion_r1575252767 where it spams the log.

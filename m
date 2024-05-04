@@ -1,36 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbip-country-lite: 2024-04 -> 2024-05
-Date: Sat, 04 May 2024 01:32:14 +0000
-Message-ID: <308936.patch.aed7aed3526d@nixpkgs.nixlore.dev>
-In-Reply-To: <308936@nixpkgs.nixlore.dev>
-References: <308936@nixpkgs.nixlore.dev>
+Subject: Using services.udev.packages incorrectly adds packages to runtime closure.
+Date: Sat, 04 May 2024 01:32:24 +0000
+Message-ID: <308937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308936/commits/aed7aed3526d239c05fc3b212442e5ac7d0e8630
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308937
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/dbip-country-lite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+This is part bug and partly just sub-optimal but easy to fix. `udevRulesFor` correctly copies and patches udev rules so they no longer have a runtime dependency on the original package (regardless of using a single or multi-output derivation). If the rules themselves contain nix-store paths, then runtime dependencies are still added as needed.
 
-diff --git a/pkgs/data/misc/dbip-country-lite/default.nix b/pkgs/data/misc/dbip-country-lite/default.nix
-index ca151c3b4dfb..9bf3cbdf4cf3 100644
---- a/pkgs/data/misc/dbip-country-lite/default.nix
-+++ b/pkgs/data/misc/dbip-country-lite/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbip-country-lite";
--  version = "2024-04";
-+  version = "2024-05";
- 
-   src = fetchurl {
-     url = "https://download.db-ip.com/free/dbip-country-lite-${finalAttrs.version}.mmdb.gz";
--    hash = "sha256-tpiggDnhYPeLJ21mctXjbNSS2Gw4RI8gnpc1stDVmMc=";
-+    hash = "sha256-MFhBCnYOJOVQl+xJ4wxi10nyb5MfRHnNVlba9LV1nsY=";
-   };
- 
-   dontUnpack = true;
+However `systemd.services.systemd-udevd.restartTriggers` is set to the original packages list causing the full packages contents to be included in the final closure. While only a minor issue, udev rules must be managed by the system NixOS config and cannot be managed by tools like `home-manager` or activated by packages from `nix shell`.  Also, udev rules are often shipped by large applications like `saleae-logic-2` and some android packages; including the entire package just to add much smaller udev rules isn't optimal.
+
+### Improvements
+* Add `udev` output to large applications like `saleae-logic-2`.
+* Change `systemd.services.systemd-udevd.restartTriggers` to use `udevRulesFor` path and `hwdbBin` (seems like it should be included too).
+* discard string context for X-Restart-Triggers #236367
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308937

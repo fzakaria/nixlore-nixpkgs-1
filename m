@@ -1,55 +1,26 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] electron_29: 29.3.0 -> 29.3.2; electron_30: init at 30.0.2
-Date: Sat, 04 May 2024 13:37:03 +0000
-Message-ID: <309041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] electron: Reformat info.json
+Date: Sat, 04 May 2024 13:37:04 +0000
+Message-ID: <309041.patch.63b0ce1eed03@nixpkgs.nixlore.dev>
+In-Reply-To: <309041@nixpkgs.nixlore.dev>
+References: <309041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309041/commits/63b0ce1eed03e754355105deedfb6e35254f389c
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-### Electron 29
-- Changelog: https://github.com/electron/electron/releases/tag/v29.3.2
-- Diff: https://github.com/electron/electron/compare/refs/tags/v29.3.0...v29.3.2
-- Fixes CVE-2024-4058
-- Fixes CVE-2024-4060
-
-### Electron 30
-- Changelog: https://github.com/electron/electron/releases/tag/v30.0.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Commit 59b9b17 improved our `update.py` script. It will now sort the
+`info.json` entries in ascending order. This commit reformats the
+`info.json` file to make the next modification to it easier to review.
 ---
+ pkgs/development/tools/electron/info.json | 2982 ++++++++++-----------
+ 1 file changed, 1491 insertions(+), 1491 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 263525 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309041
-base-commit: 68496e4101f2e4c50bb451078bc03f6e18951d54
+The whole patch: https://github.com/NixOS/nixpkgs/commit/63b0ce1eed03e754355105deedfb6e35254f389c.patch

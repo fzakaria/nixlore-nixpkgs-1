@@ -1,29 +1,91 @@
-From: "Petingoso" <Petingoso@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua51Packages.nfd: fix module not loading
-Date: Sat, 04 May 2024 18:49:35 +0000
-Message-ID: <309026.c2094345360@nixpkgs.nixlore.dev>
-In-Reply-To: <309026@nixpkgs.nixlore.dev>
-References: <309026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.2 -> 0.4.3
+Date: Sat, 04 May 2024 18:55:26 +0000
+Message-ID: <308977.c2094346651@nixpkgs.nixlore.dev>
+In-Reply-To: <308977@nixpkgs.nixlore.dev>
+References: <308977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309026#issuecomment-2094345360
-X-GitHub-Login: Petingoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977#issuecomment-2094346651
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sry if that was not clear, my suggestion was to add tests to this nix package because there are none while the source itself seems to have busted tests at least https://github.com/Alloyed/nativefiledialog/tree/master/lua/spec . You can see how it's done at
-> 
-> https://github.com/NixOS/nixpkgs/blob/73cb87fe1534b9e3a37a6c3e04e7c1001f464044/pkgs/development/lua-modules/overrides.nix#L66
-> 
-> (hopefully it will get easier).
-> No commit in seven years though.
+Result of `nixpkgs-review pr 308977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It actually pulls from a more modern fork, https://github.com/Vexatos/nativefiledialog.
-Issue is I'm trying to go through the different phases via a nixshell but being everything wrapped in buildLuaRocksPackage I'm not understanding how to go about it as at the time of CheckPhase i don't seem to have anything built.
+  2 packages marked as broken and skipped:
 
-Right now when i trigger a CheckPhase it seems luarocks complains `Argument missing: please specify a rockspec to use on current directory.`
+- khoj
+- khoj.dist
 
-Being the snippet reproducible with just `doCheck = true;` inside buildLuarocksPackage
+  6 packages failed to build:
 
-Edit: I think it has to do with buildLuarocksPackage running luarocks test on the wrong dir (https://github.com/NixOS/nixpkgs/blob/efd518852d119c174039619a8c84fd11d1afba71/pkgs/development/interpreters/lua-5/build-luarocks-package.nix#L206C1-L206C13)
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  59 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist

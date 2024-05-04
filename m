@@ -1,80 +1,49 @@
-From: "Sean Behan" <codebam@riseup.net>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.gen-nvim: init at 2024-12-29
-Date: Sat, 04 May 2024 21:49:39 +0000
-Message-ID: <309123.patch.979e9693f1fd@nixpkgs.nixlore.dev>
-In-Reply-To: <309123@nixpkgs.nixlore.dev>
-References: <309123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages: fix pip build on python that does not ship with tomllib
+Date: Sat, 04 May 2024 21:49:58 +0000
+Message-ID: <309124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309123/commits/979e9693f1fd4f664f85f4042ba4a0412fc04937
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309124
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/generated.nix             | 15 ++++++++++++++-
- .../editors/vim/plugins/overrides.nix             |  4 ++++
- .../editors/vim/plugins/vim-plugin-names          |  1 +
- 3 files changed, 19 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 4928f5c7b88e..2c911d26b5a1 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5070,6 +5070,19 @@ final: prev:
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  gen-nvim = buildVimPlugin {
-+    pname = "gen.nvim";
-+    version = "2024-12-29";
-+    src = fetchFromGitHub {
-+      owner = "David-Kunz";
-+      repo = "gen.nvim";
-+      rev = "e09a8dbffa139ad60d5b47998fcc8669ead1ebf4";
-+      sha256 = "1fl559n01cdckv0mw5d49z72sxxqfqhqhxx1d2025gjix3db4wmk";
-+    };
-+    meta.homepage = "https://github.com/David-Kunz/gen.nvim/";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   gen_tags-vim = buildVimPlugin {
-     pname = "gen_tags.vim";
-     version = "2023-03-06";
-@@ -5913,7 +5926,7 @@ final: prev:
-       rev = "1b7ec0a713a2aa9965848d8b93f66dc93716fd1c";
-       sha256 = "05np3p0lnsra6c6vx3h81vrba3nhwxrqb5l3qkdbx5bl58dds9bn";
-     };
--    meta.homepage = "https://github.com/TheBlob42/houdini.nvim";
-+    meta.homepage = "https://github.com/TheBlob42/houdini.nvim/";
-     meta.hydraPlatforms = [ ];
-   };
- 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4254136fef87..81907f3a7e34 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1285,6 +1285,10 @@ in
-     '';
-   };
- 
-+  gen-nvim = super.gen-nvim.overrideAttrs {
-+    runtimeDeps = [ curl ];
-+  };
-+
-   ghcid = super.ghcid.overrideAttrs {
-     configurePhase = "cd plugins/nvim";
-   };
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c8dcabe943a0..7fd33b6350bc 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -388,6 +388,7 @@ https://github.com/gfanto/fzf-lsp.nvim/,,
- https://github.com/junegunn/fzf.vim/,,
- https://github.com/NTBBloodbath/galaxyline.nvim/,,
- https://github.com/gbprod/nord.nvim/,,gbprod-nord
-+https://github.com/David-Kunz/gen.nvim/,HEAD,
- https://github.com/jsfaint/gen_tags.vim/,,
- https://github.com/gentoo/gentoo-syntax/,,
- https://github.com/ndmitchell/ghcid/,,
+Pip is broken on Python < 3.11, since those versions don't ship with tomllib
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309124
+base-commit: 818f65922cf7bdc4f67395a171416382777e8bce

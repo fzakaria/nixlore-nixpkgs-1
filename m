@@ -1,19 +1,15 @@
-From: "ErrorNoInternet" <ErrorNoInternet@users.noreply.github.com>
+From: "l4l" <l4l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `su` does not work in`nixos-enter`: Authentication service cannot retrieve authentication info
-Date: Sat, 04 May 2024 15:16:03 +0000
-Message-ID: <308285.c2094254674@nixpkgs.nixlore.dev>
-In-Reply-To: <308285@nixpkgs.nixlore.dev>
-References: <308285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
+Date: Sat, 04 May 2024 15:25:34 +0000
+Message-ID: <308481.c2094257695@nixpkgs.nixlore.dev>
+In-Reply-To: <308481@nixpkgs.nixlore.dev>
+References: <308481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308285#issuecomment-2094254674
-X-GitHub-Login: ErrorNoInternet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#issuecomment-2094257695
+X-GitHub-Login: l4l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does sudo have to do with it though? On my config, I have sudo disabled and doas enabled instead and it still happens. It's about su
-
-It doesn't have anything to do with sudo (except PAM), I was replying to that specific comment ("and I can't rebuild my system due to this bug.").
-
-I see the same error with `sudo` in a nixos-enter, and I also couldn't rebuild my system until I did `export SUDO_USER=` since nixos-rebuild uses `sudo` as long as you have a non-empty SUDO_USER.
+aarch64 most likely should work as well, though never tried to cross-compile it

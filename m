@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
-Date: Sat, 04 May 2024 22:43:42 +0000
-Message-ID: <309099.c2094492683@nixpkgs.nixlore.dev>
-In-Reply-To: <309099@nixpkgs.nixlore.dev>
-References: <309099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.13 -> 0.2.14
+Date: Sat, 04 May 2024 22:44:29 +0000
+Message-ID: <309134.c2094492830@nixpkgs.nixlore.dev>
+In-Reply-To: <309134@nixpkgs.nixlore.dev>
+References: <309134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#issuecomment-2094492683
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309134#issuecomment-2094492830
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This could than replace this whole section in the wiki right? https://wiki.nixos.org/wiki/K3s#Cluster_Reset
+Result of `nixpkgs-review pr 309134` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spacedrive

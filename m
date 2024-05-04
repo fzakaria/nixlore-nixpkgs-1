@@ -1,17 +1,28 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] webcord{,-vencord}: move to pkgs/by-name, format with nixfmt, fixes for update scripts
-Date: Sat, 04 May 2024 16:28:19 +0000
-Message-ID: <308993.r2039497941@nixpkgs.nixlore.dev>
-In-Reply-To: <308993@nixpkgs.nixlore.dev>
-References: <308993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
+Date: Sat, 04 May 2024 16:29:06 +0000
+Message-ID: <308951.rc1590014284@nixpkgs.nixlore.dev>
+In-Reply-To: <308951.patch.6fc65a60ee02@nixpkgs.nixlore.dev>
+References: <308951@nixpkgs.nixlore.dev> <308951.patch.6fc65a60ee02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308993#pullrequestreview-2039497941
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#discussion_r1590014284
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I didn't know that we're using the new formatter in nixpkgs now, nor that we can include a package in `all-packages.nix` even if it's stored in by-name.
+> diff --git a/pkgs/by-name/cr/criterion/package.nix b/pkgs/by-name/cr/criterion/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +
+> +  outputs = [
+> +    "dev"
+> +    "out"
+> +  ];
+> +
+> +  passthru.tests = {
+> +    version =
 
-Main thing I wonder is if the bot that makes PRs off of update scripts will get messed up if the new electron version isn't in nixpkgs? I assume it'd just fail to build but still make the PR though.
+1. A full custom test is better suited here.
+2. It's better to transplant this expression in a proper file, say `tests/001-version.nix`.

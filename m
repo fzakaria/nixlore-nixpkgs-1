@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ibis-framework: 8.0.0 -> 9.0.0
-Date: Sat, 04 May 2024 06:46:26 +0000
-Message-ID: <308332.merged.1714805186@nixpkgs.nixlore.dev>
-In-Reply-To: <308332@nixpkgs.nixlore.dev>
-References: <308332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-utils: Ensure xdg-mime can find the mimeinfo DB
+Date: Sat, 04 May 2024 08:48:38 +0000
+Message-ID: <308333.merged.1714812518@nixpkgs.nixlore.dev>
+In-Reply-To: <308333@nixpkgs.nixlore.dev>
+References: <308333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308332
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308333
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b7afe94312a0c250dbca00f5f12eb09ba203101.
+Merged into staging as fd35844982782e17d8de296812a6977b03746955.

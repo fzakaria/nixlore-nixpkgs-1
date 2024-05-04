@@ -1,15 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elmerfem: init at 9.0
-Date: Sat, 04 May 2024 15:17:31 +0000
-Message-ID: <308687.c2094255122@nixpkgs.nixlore.dev>
-In-Reply-To: <308687@nixpkgs.nixlore.dev>
-References: <308687@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 15:19:07 +0000
+Message-ID: <308687.rc1590005163@nixpkgs.nixlore.dev>
+In-Reply-To: <308687.patch.fadec74becfa@nixpkgs.nixlore.dev>
+References: <308687@nixpkgs.nixlore.dev> <308687.patch.fadec74becfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308687#issuecomment-2094255122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308687#discussion_r1590005163
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308687` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/engineering/elmerfem/default.nix b/pkgs/applications/science/engineering/elmerfem/default.nix
+
+your package should be located in `pkgs/by-name/el/elmerfem/package.nix`

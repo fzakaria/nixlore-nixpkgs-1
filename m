@@ -1,51 +1,38 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jetbrains.plugins: fix plugin discovery
-Date: Sat, 04 May 2024 09:44:48 +0000
-Message-ID: <309011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jetbrains.plugins: allow non-bundled plugins to be discovered
+Date: Sat, 04 May 2024 09:44:49 +0000
+Message-ID: <309011.patch.3043c09398c6@nixpkgs.nixlore.dev>
+In-Reply-To: <309011@nixpkgs.nixlore.dev>
+References: <309011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309011/commits/3043c09398c6f480045b7c424beecf26c26e9129
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+In recent JetBrains releases, a `plugin-classpath.txt` made its
+appearance. That file seems to be a cache of some kind that the IDEs
+use to discover which plugins are bundled with an IDE release.
 
-In recent JetBrains releases, a `plugin-classpath.txt` made its appearance. That file seems to be a cache of some kind that the IDEs use to discover which plugins are bundled with an IDE release.
-
-If that file is removed, there seems to be a fallback mechanism that instead goes through the list of subdirectories in `plugins`. That works rather better for us, as we don’t know how to generate a `plugin-classpath.txt`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If that file is removed, there seems to be a fallback mechanism that
+instead goes through the list of subdirectories in `plugins`. That
+works rather better for us, as we don’t know how to generate a
+`plugin-classpath.txt`.
 ---
+ pkgs/applications/editors/jetbrains/plugins/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309011
-base-commit: d32560238207b8e26d88b265207b216ee46b8450
+diff --git a/pkgs/applications/editors/jetbrains/plugins/default.nix b/pkgs/applications/editors/jetbrains/plugins/default.nix
+index 40c7fdbc1853..a8901c6cb016 100644
+--- a/pkgs/applications/editors/jetbrains/plugins/default.nix
++++ b/pkgs/applications/editors/jetbrains/plugins/default.nix
+@@ -104,6 +104,7 @@ rec {
+         ''
+           cp -r ${ide} $out
+           chmod +w -R $out
++          rm -f $out/${meta.mainProgram}/plugins/plugin-classpath.txt
+           IFS=' ' read -ra pluginArray <<< "$newPlugins"
+           for plugin in "''${pluginArray[@]}"
+           do

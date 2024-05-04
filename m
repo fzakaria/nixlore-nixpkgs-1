@@ -1,135 +1,52 @@
-From: "Matthieu C." <886074+teto@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-qt: move to pkgs/by-name
-Date: Sat, 04 May 2024 17:23:50 +0000
-Message-ID: <309074.patch.a4de7e8a7d56@nixpkgs.nixlore.dev>
-In-Reply-To: <309074@nixpkgs.nixlore.dev>
-References: <309074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyprland: 0.39.1 -> 0.40.0; hyprwayland-scanner: init at 0.3.4
+Date: Sat, 04 May 2024 17:25:05 +0000
+Message-ID: <309075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309074/commits/a4de7e8a7d5674531f43d089a4ca96379f1cf395
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309075
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/neovim/neovim-qt.nix | 44 -------------------
- pkgs/by-name/ne/neovim-qt/package.nix         | 44 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 45 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/applications/editors/neovim/neovim-qt.nix
- create mode 100644 pkgs/by-name/ne/neovim-qt/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/editors/neovim/neovim-qt.nix b/pkgs/applications/editors/neovim/neovim-qt.nix
-deleted file mode 100644
-index 75067585653b..000000000000
---- a/pkgs/applications/editors/neovim/neovim-qt.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib, mkDerivation, fetchFromGitHub, cmake, doxygen, msgpack, neovim, python3Packages, qtbase, qtsvg }:
--
--mkDerivation rec {
--  pname = "neovim-qt-unwrapped";
--  version = "0.2.18";
--
--  src = fetchFromGitHub {
--    owner  = "equalsraf";
--    repo   = "neovim-qt";
--    rev    = "v${version}";
--    sha256 = "sha256-BitFHHwL2aqBUpY/8eHaZIFvnDCeABC6w33Vmbx0z2g=";
--  };
--
--  cmakeFlags = [
--    "-DUSE_SYSTEM_MSGPACK=1"
--    "-DENABLE_TESTS=0"  # tests fail because xcb platform plugin is not found
--  ];
--
--  buildInputs = [
--    neovim.unwrapped # only used to generate help tags at build time
--    qtbase
--    qtsvg
--  ] ++ (with python3Packages; [
--    jinja2 python msgpack
--  ]);
--
--  nativeBuildInputs = [ cmake doxygen ];
--
--  preCheck = ''
--    # The GUI tests require a running X server, disable them
--    sed -i ../test/CMakeLists.txt -e '/^add_xtest_gui/d'
--  '';
--
--  doCheck = true;
--
--  meta = with lib; {
--    description = "Neovim client library and GUI, in Qt5";
--    homepage = "https://github.com/equalsraf/neovim-qt";
--    license     = licenses.isc;
--    mainProgram = "nvim-qt";
--    maintainers = with maintainers; [ peterhoeg ];
--    inherit (neovim.meta) platforms;
--  };
--}
-diff --git a/pkgs/by-name/ne/neovim-qt/package.nix b/pkgs/by-name/ne/neovim-qt/package.nix
-new file mode 100644
-index 000000000000..0c48b294dc38
---- /dev/null
-+++ b/pkgs/by-name/ne/neovim-qt/package.nix
-@@ -0,0 +1,44 @@
-+{ lib, libsForQt5, fetchFromGitHub, cmake, doxygen, msgpack, neovim, python3Packages, qtbase, qtsvg }:
-+
-+libsForQt5.mkDerivation rec {
-+  pname = "neovim-qt-unwrapped";
-+  version = "0.2.18";
-+
-+  src = fetchFromGitHub {
-+    owner  = "equalsraf";
-+    repo   = "neovim-qt";
-+    rev    = "v${version}";
-+    sha256 = "sha256-BitFHHwL2aqBUpY/8eHaZIFvnDCeABC6w33Vmbx0z2g=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DUSE_SYSTEM_MSGPACK=1"
-+    "-DENABLE_TESTS=0"  # tests fail because xcb platform plugin is not found
-+  ];
-+
-+  buildInputs = [
-+    neovim.unwrapped # only used to generate help tags at build time
-+    qtbase
-+    qtsvg
-+  ] ++ (with python3Packages; [
-+    jinja2 python msgpack
-+  ]);
-+
-+  nativeBuildInputs = [ cmake doxygen ];
-+
-+  preCheck = ''
-+    # The GUI tests require a running X server, disable them
-+    sed -i ../test/CMakeLists.txt -e '/^add_xtest_gui/d'
-+  '';
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Neovim client library and GUI, in Qt5";
-+    homepage = "https://github.com/equalsraf/neovim-qt";
-+    license     = licenses.isc;
-+    mainProgram = "nvim-qt";
-+    maintainers = with maintainers; [ peterhoeg ];
-+    inherit (neovim.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0a75821593e..b804d0502699 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35328,7 +35328,7 @@ with pkgs;
- 
-   neovim-gtk = callPackage ../applications/editors/neovim/neovim-gtk.nix { };
- 
--  neovim-qt-unwrapped = libsForQt5.callPackage ../applications/editors/neovim/neovim-qt.nix { };
-+  neovim-qt-unwrapped = callPackage ../by-name/ne/neovim-qt/package.nix { };
-   neovim-qt = libsForQt5.callPackage ../applications/editors/neovim/qt.nix { };
- 
-   gnvim-unwrapped = callPackage ../applications/editors/neovim/gnvim { };
+- **hyprwayland-scanner: init at 0.3.4** - needed for Hyprland
+- **hyprland: 0.39.1 -> 0.40.0** - [CHANGELOG](https://github.com/hyprwm/Hyprland/releases/v0.40.0)
+
+Blocked until https://github.com/NixOS/nixpkgs/pull/306557 lands in master. Tracking https://nixpk.gs/pr-tracker.html?pr=306557.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309075
+base-commit: 7a338b0febc1994ed42ee1aed8c752674abf0632

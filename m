@@ -1,34 +1,25 @@
 From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: siyuan
-Date: Sat, 04 May 2024 19:01:34 +0000
-Message-ID: <305131.c2094348189@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 22:30:32 +0000
+Message-ID: <305131.c2094481324@nixpkgs.nixlore.dev>
 In-Reply-To: <305131@nixpkgs.nixlore.dev>
 References: <305131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305131#issuecomment-2094348189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305131#issuecomment-2094481324
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried wraping the appimage. It launches the first time and works properly. but on the second launch it give a couple of errors. `Failed to get kernel serve port` and `Successfully avoid potential data corruption`.
-I think it's the same issue that @TomaSajt mentioned. Running `chmod -R +w workspace` makes it work properly.
+> Relevant files:
+> 
+>     * https://github.com/88250/gulu/blob/master/file.go
+> 
+I took a peek at this. `filelock.CopyNewtimes` only stops calling `os.chtime` on the new files and still sets the source mode.
+https://github.com/88250/gulu/blob/dfdea8ef020e51fd98cafd39b42ae46b14830ee5/file.go#L275
+https://github.com/88250/gulu/blob/dfdea8ef020e51fd98cafd39b42ae46b14830ee5/file.go#L290
 
+I think calling `os.chmod` on the files copied to the dest should be enough to fix it. right? 
 
-
-```
-{
-  lib,
-  fetchurl,
-  appimageTools
-}:
-appimageTools.wrapType2 rec {
-  name = "siyuan";
-  version = "3.0.12";
-  src = fetchurl {
-    url = "https://github.com/siyuan-note/siyuan/releases/download/v${version}/siyuan-${version}-linux.AppImage";
-    hash = "sha256-grGEYRUplX4rFI3n1ARj3kvHCmYCb3pAWQYKfgGK60E=";
-  };
-}
-```
+Would you like to create a pull request for it? It's hard to keep track of things in the comments.

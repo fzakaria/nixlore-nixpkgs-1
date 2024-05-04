@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: support NIXOS_OZONE_WL and fix sso login redirects
-Date: Fri, 03 May 2024 22:02:20 +0000
-Message-ID: <301283.merged.1714773740@nixpkgs.nixlore.dev>
-In-Reply-To: <301283@nixpkgs.nixlore.dev>
-References: <301283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: unstable-2024-03-20 -> 0-unstable-2024-04-30
+Date: Sat, 04 May 2024 16:04:02 +0000
+Message-ID: <301205.merged.1714838642@nixpkgs.nixlore.dev>
+In-Reply-To: <301205@nixpkgs.nixlore.dev>
+References: <301205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301283
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a708d697a2bdacfecc5bc0a15efbf122ca3c797.
+Merged into master as 8dc78bf7d3700da57f06892806f1f67b4a4b0680.

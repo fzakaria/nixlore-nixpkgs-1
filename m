@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gipc: 1.4.0 -> 1.6.0
-Date: Sat, 04 May 2024 13:33:35 +0000
-Message-ID: <309002.merged.1714829615@nixpkgs.nixlore.dev>
-In-Reply-To: <309002@nixpkgs.nixlore.dev>
-References: <309002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luajitPackages.luatext, lua51Packages.luatext, lua52Packages.luatext, lua53Packages.luatext, lua54Packages.luatext: init at 2024-05-04
+Date: Sat, 04 May 2024 13:34:02 +0000
+Message-ID: <309030.c2094203177@nixpkgs.nixlore.dev>
+In-Reply-To: <309030@nixpkgs.nixlore.dev>
+References: <309030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309002
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309030#issuecomment-2094203177
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb90e7af8bc32c0e048c181c53cc4089af71dc31.
+If I merge now this is going to clash with https://github.com/NixOS/nixpkgs/pull/305799 (notably the 2nd column of csv should now be the full uri to the rockspec) but even better would be for to have luatext on luarocks.org . I propose we wait for that PR to reach master before merging this. Alternatively you could target staging but it's a bit annoying so if you can wait for 1-2 weeks for this to be merged, solution 1 is easier

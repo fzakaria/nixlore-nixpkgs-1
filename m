@@ -1,48 +1,27 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fastfetch: set paths for pci.ids amdgpu.ids
-Date: Sat, 04 May 2024 13:37:57 +0000
-Message-ID: <309042.patch.b413c925a0fd@nixpkgs.nixlore.dev>
-In-Reply-To: <309042@nixpkgs.nixlore.dev>
-References: <309042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/backport: Add checkboxes for acceptable and unacceptable changes
+Date: Sat, 04 May 2024 13:40:59 +0000
+Message-ID: <309032.rc1589989328@nixpkgs.nixlore.dev>
+In-Reply-To: <309032.patch.be41c8e76a5f@nixpkgs.nixlore.dev>
+References: <309032@nixpkgs.nixlore.dev> <309032.patch.be41c8e76a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042/commits/b413c925a0fd00a7f157004cdecd29e8389eeae7
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309032#discussion_r1589989328
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -31,5 +31,26 @@ jobs:
+> [...]
+> +            * [ ] The PR deserves an addition to the release notes
+> +            * [ ] The PR will cause a state migration which risks the loss of user data
+> +
+> +            Reasons why a breaking change still needs to be backported:
+> +
+> +            * [ ] The PR updates security critical applications, such as `firefox` and `chromium`
+> +            * [ ] The PR is required to continue interoperating with external services, such as `spotify`, `steam`, and `discord`
+> +            * [ ] Other, detailed in a comment below
 
-diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-index 94fea4eacbce..0115b1baa114 100644
---- a/pkgs/by-name/fa/fastfetch/package.nix
-+++ b/pkgs/by-name/fa/fastfetch/package.nix
-@@ -11,6 +11,7 @@
- , hwdata
- , imagemagick_light
- , libXrandr
-+, libdrm
- , libglvnd
- , libpulseaudio
- , libselinux
-@@ -77,6 +78,7 @@ stdenv'.mkDerivation (finalAttrs: {
-     ddcutil
-     glib
-     hwdata
-+    libdrm
-     libpulseaudio
-     libselinux
-     libsepol
-@@ -132,6 +134,9 @@ stdenv'.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
-     (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
-     (lib.cmakeBool "ENABLE_XRANDR" x11Support)
-+  ] ++ lib.optionals stdenv.isLinux [
-+    (lib.cmakeOptionType "filepath" "CUSTOM_PCI_IDS_PATH" "${hwdata}/share/hwdata/pci.ids")
-+    (lib.cmakeOptionType "filepath" "CUSTOM_AMDGPU_IDS_PATH" "${libdrm}/share/libdrm/amdgpu.ids")
-   ];
- 
-   postInstall = ''
+One issue is that this will not be shown for manual backports, of which there are quite a few. So a lot of people won't see this detail - which is why I was suggesting putting information in CONTRIBUTING.

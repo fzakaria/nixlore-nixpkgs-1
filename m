@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mattermost-desktop gitlab sso login fix.
-Date: Fri, 03 May 2024 22:02:22 +0000
-Message-ID: <279645.closed.1714773742@nixpkgs.nixlore.dev>
-In-Reply-To: <279645@nixpkgs.nixlore.dev>
-References: <279645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: Make `~/.ssh/authorized_keys` optional in AuthorizedKeysFiles
+Date: Sat, 04 May 2024 10:13:50 +0000
+Message-ID: <279894.c2094107383@nixpkgs.nixlore.dev>
+In-Reply-To: <279894@nixpkgs.nixlore.dev>
+References: <279894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279645
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279894#issuecomment-2094107383
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Doesn't seem to help  :scream_cat:

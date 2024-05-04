@@ -1,27 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/quickwit: init
-Date: Fri, 03 May 2024 23:26:07 +0000
-Message-ID: <307808.rc1589804441@nixpkgs.nixlore.dev>
-In-Reply-To: <307808.patch.731fc79d17ab@nixpkgs.nixlore.dev>
-References: <307808@nixpkgs.nixlore.dev> <307808.patch.731fc79d17ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
+Date: Sat, 04 May 2024 00:34:48 +0000
+Message-ID: <307731.c2093917347@nixpkgs.nixlore.dev>
+In-Reply-To: <307731@nixpkgs.nixlore.dev>
+References: <307731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#discussion_r1589804441
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2093917347
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/quickwit.nix b/nixos/modules/services/search/quickwit.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    environmentFile = mkOption {
-> +      type = types.nullOr types.path;
-> +      default = null;
-> +      description = "Environment file to pass to the systemd service.";
-> +    };
-> +
-> +    settings = mkOption {
-> +      description = "Quickwit settings.";
+I think we have a massive problem. Machines in the state switched from dbus-broker to dbus cannot be rebooted with `reboot` or `systemctl reboot` and need to be hard-reseted. Any GUI crashes and anything relying on polkit breaks as it hangs in startup and is restarted because of the dbus change. I've tested this by simply changing services.dbus.implementation from dbus-broker to dbus 💀 
 
-Would be good to link what can be configured here, probably https://quickwit.io/docs/configuration/node-config ?
+~~I have a change https://github.com/NixOS/nixpkgs/commit/ea57104adfe1cb7cba00e3553623700b6e1a9333 which prevents dbus from disappearing and completely crashing the desktop but polkit still dies.~~ I think I messed up my testing and accidentally started with dbus and that once worked.

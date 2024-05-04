@@ -1,22 +1,20 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
-Date: Sat, 04 May 2024 16:33:14 +0000
-Message-ID: <309042.rc1590014845@nixpkgs.nixlore.dev>
-In-Reply-To: <309042.rc1590008187@nixpkgs.nixlore.dev>
-References: <309042@nixpkgs.nixlore.dev> <309042.rc1590008187@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 16:40:12 +0000
+Message-ID: <309042.c2094294643@nixpkgs.nixlore.dev>
+In-Reply-To: <309042@nixpkgs.nixlore.dev>
+References: <309042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#discussion_r1590014845
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#issuecomment-2094294643
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-> @@ -118,6 +120,8 @@ stdenv'.mkDerivation (finalAttrs: {
->  
->    cmakeFlags = [
->      (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
-> +    (lib.cmakeOptionType "filepath" "CUSTOM_PCI_IDS_PATH" "${hwdata}/share/hwdata/pci.ids")
+Result of `nixpkgs-review pr 309042` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Many thanks for the review. Have amended with the requested changes. I think that is correct now.
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

@@ -1,12 +1,12 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
-Date: Sat, 04 May 2024 09:45:22 +0000
-Message-ID: <277368.rc1589943929@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 09:48:52 +0000
+Message-ID: <277368.rc1589944827@nixpkgs.nixlore.dev>
 In-Reply-To: <277368.rc1548649468@nixpkgs.nixlore.dev>
 References: <277368@nixpkgs.nixlore.dev> <277368.rc1548649468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1589943929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1589944827
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        in which secret tokens can be specified securely by optionally defining a value for
 > +        `MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET`.
 
-To be more precise, I think this environment variable has been removed in both mautrix-signal and mautrix-whatsapp when they were rewritten in Go.
+@Ma27 Are you using double puppeting with your Signal bridge? If so, how do you configure it?

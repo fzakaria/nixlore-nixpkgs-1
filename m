@@ -1,43 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python312Packages.llama-index-core: 0.10.33 -> 0.10.34
-Date: Sat, 04 May 2024 00:44:32 +0000
-Message-ID: <308928.patch.9009757709d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python311Packages.ucsmsdk: 0.9.16 -> 0.9.17
+Date: Sat, 04 May 2024 00:44:33 +0000
+Message-ID: <308928.patch.05237d2d1b99@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/9009757709d43bc6e47cf044268a9bfb19e6d06d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/05237d2d1b99f39c224f3a711b4ff04f2214f9e0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.33...v0.10.34
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.34/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
+ pkgs/development/python-modules/ucsmsdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index d49c0f042f54..0c76c6f8c471 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -44,7 +44,7 @@ in
+diff --git a/pkgs/development/python-modules/ucsmsdk/default.nix b/pkgs/development/python-modules/ucsmsdk/default.nix
+index 7d285b062880..f2442d2a6078 100644
+--- a/pkgs/development/python-modules/ucsmsdk/default.nix
++++ b/pkgs/development/python-modules/ucsmsdk/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.33";
-+  version = "0.10.34";
-   pyproject = true;
+   pname = "ucsmsdk";
+-  version = "0.9.16";
++  version = "0.9.17";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
+   src = fetchFromGitHub {
+     owner = "CiscoUcs";
+     repo = "ucsmsdk";
      rev = "refs/tags/v${version}";
--    hash = "sha256-UlKZX7qWb8/XeqxNTW9PawKauwZRsMjsFP+xXI1CyeE=";
-+    hash = "sha256-KOoTN+ERJZHOer82lLBTWzWW5MIoJaqOmhoa3HYk0fs=";
+-    hash = "sha256-9ksHA8uvBv370/6Umt5iz/4F8VsDDI9X8kVc5Lv0RVk=";
++    hash = "sha256-Ejn99MArKZjCHsl81WSHfpWV3Kz/mBrItIa0tPVProU=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   propagatedBuildInputs = [

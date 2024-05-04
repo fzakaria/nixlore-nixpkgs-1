@@ -1,69 +1,79 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] pythonPackages.indico-fonts: init at 1.2
-Date: Sat, 04 May 2024 16:54:41 +0000
-Message-ID: <309071.patch.331924e7eb5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] pythonPackages.flask-webpackext: init at 1.0.2
+Date: Sat, 04 May 2024 16:54:42 +0000
+Message-ID: <309071.patch.4d78d59ff939@nixpkgs.nixlore.dev>
 In-Reply-To: <309071@nixpkgs.nixlore.dev>
 References: <309071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/331924e7eb5e387d4a42bb95af595f438a0701aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/4d78d59ff939c27af608d057120e7f1fc520df62
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/indico-fonts/default.nix   | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/indico-fonts/default.nix
+ .../flask-webpackext/default.nix              | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-webpackext/default.nix
 
-diff --git a/pkgs/development/python-modules/indico-fonts/default.nix b/pkgs/development/python-modules/indico-fonts/default.nix
+diff --git a/pkgs/development/python-modules/flask-webpackext/default.nix b/pkgs/development/python-modules/flask-webpackext/default.nix
 new file mode 100644
-index 000000000000..4a481c526d38
+index 000000000000..0f23d1bd53d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/indico-fonts/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/flask-webpackext/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, python3
-+, fetchPypi
++, fetchFromGitHub
++, pywebpack
 +}:
 +
 +python3.pkgs.buildPythonPackage rec {
-+  pname = "indico-fonts";
-+  version = "1.2";
++  pname = "flask-webpackext";
++  version = "1.0.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-bwEh+VYRY2ZXjgR2s+KhZWwUexgMb3C8EXhok23KAD0=";
++  src = fetchFromGitHub {
++    owner = "inveniosoftware";
++    repo = "flask-webpackext";
++    rev = "v${version}";
++    hash = "sha256-mwLGhvFzid7SUWQpCNeQyWb4ZZxSI5yic9Nq8AO++YE=";
 +  };
 +
 +  nativeBuildInputs = [
 +    python3.pkgs.setuptools
 +    python3.pkgs.wheel
++    python3.pkgs.pytest-runner
 +  ];
 +
-+  pythonImportsCheck = [ "indico_fonts" ];
++  propagatedBuildInputs = [
++    python3.pkgs.flask
++    pywebpack
++  ];
++
++  pythonImportsCheck = [ "flask_webpackext" ];
 +
 +  meta = with lib; {
-+    description = "Indico - Binary fonts";
-+    homepage = "https://pypi.org/project/indico-fonts/";
-+    license = with licenses; [ arphicpl ofl wadalab ];
++    description = "Webpack integration for Flask";
++    homepage = "https://github.com/inveniosoftware/flask-webpackext";
++    changelog = "https://github.com/inveniosoftware/flask-webpackext/blob/${src.rev}/CHANGES.rst";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ thubrecht ];
-+    mainProgram = "indico-fonts";
++    mainProgram = "flask-webpackext";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81c0511f877b..b6bde776cdb8 100644
+index b6bde776cdb8..4a1b0e12674d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5749,6 +5749,8 @@ self: super: with self; {
+@@ -4365,6 +4365,8 @@ self: super: with self; {
  
-   indexed-zstd = callPackage ../development/python-modules/indexed-zstd { inherit (pkgs) zstd; };
+   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
  
-+  indico-fonts = callPackage ../development/python-modules/indico-fonts { };
++  flask-webpackext = callPackage ../development/python-modules/flask-webpackext { };
 +
-   infinity = callPackage ../development/python-modules/infinity { };
+   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
  
-   inflect = callPackage ../development/python-modules/inflect { };
+   flatbuffers = callPackage ../development/python-modules/flatbuffers {

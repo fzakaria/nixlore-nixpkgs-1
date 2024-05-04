@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "6hD77QdX" <6hD77QdX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr_3: 3.2.2 -> 3.2.126
-Date: Fri, 03 May 2024 16:06:28 +0000
-Message-ID: <291549.closed.1714752388@nixpkgs.nixlore.dev>
-In-Reply-To: <291549@nixpkgs.nixlore.dev>
-References: <291549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Sat, 04 May 2024 18:54:18 +0000
+Message-ID: <291339.c2094346404@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2094346404
+X-GitHub-Login: 6hD77QdX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Daily driving GNOME 46 for a few weeks already, so far no problems, just enjoying this release
+
+Pardon my ignorance. How can I try 46 already?

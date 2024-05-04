@@ -1,18 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
-Date: Sat, 04 May 2024 07:35:03 +0000
-Message-ID: <307731.c2094064808@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 07:43:01 +0000
+Message-ID: <307731.c2094066643@nixpkgs.nixlore.dev>
 In-Reply-To: <307731@nixpkgs.nixlore.dev>
 References: <307731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2094064808
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2094066643
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My suggestion would be:  we use the exact same unit file name (dbus.service) instead of using the aliasing.  IThat way we're sure nixos-rebuild `systemctl restart`s (or ignores) it instead of `systemctl stop dbus-broker; systemctl start dbus`.   
+I'd like to understand what's going on. Ideally, the activation script should understand what aliases are, so we don't need to deviate from how this is called on other distros to workaround bugs in our activation script.
 
-Maybe the alias stuff only works one direction?
-So it saved us for dbus->dbus-broker  but not the other way around?
+As initially wrote, I propose we write a VM test with 2 specializations, testing switching back and forth, and ensure it keeps the old implementation running in both cases. That should allow testing out the behavior, ideally fixing the activation script.

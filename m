@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchaudio: 2.2.2 -> 2.3.0
-Date: Sat, 04 May 2024 16:36:49 +0000
-Message-ID: <306774.c2094293238@nixpkgs.nixlore.dev>
-In-Reply-To: <306774@nixpkgs.nixlore.dev>
-References: <306774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.6.0 -> 0.7.0
+Date: Sat, 04 May 2024 18:13:24 +0000
+Message-ID: <306801.c2094335984@nixpkgs.nixlore.dev>
+In-Reply-To: <306801@nixpkgs.nixlore.dev>
+References: <306801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306774#issuecomment-2094293238
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306801#issuecomment-2094335984
+X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#306749
+yup. no more build errors for me

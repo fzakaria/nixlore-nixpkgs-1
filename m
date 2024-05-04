@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.netutils: 1.8.0 -> 1.8.1
-Date: Sat, 04 May 2024 16:04:32 +0000
-Message-ID: <305631.merged.1714838672@nixpkgs.nixlore.dev>
-In-Reply-To: <305631@nixpkgs.nixlore.dev>
-References: <305631@nixpkgs.nixlore.dev>
+Subject: Re: Betaflight Configurator won't launch.
+Date: Sat, 04 May 2024 16:40:11 +0000
+Message-ID: <305779.c2094294635@nixpkgs.nixlore.dev>
+In-Reply-To: <305779@nixpkgs.nixlore.dev>
+References: <305779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305631
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305779#issuecomment-2094294635
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69da60c4026e0911ef7069f75e7679d161c1bb5a.
+This shouldn't crash now on master, but unfortunately the nwjs version bump introduces another problem where it still does not load properly with > 0.85.0 (at least for me) which may be an upstream issue since they bundle an older version with their binaries.

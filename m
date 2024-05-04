@@ -1,165 +1,152 @@
 From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib4sbom: move to development/python-modules
-Date: Sat, 04 May 2024 10:35:24 +0000
-Message-ID: <309019.patch.efcd99da80e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cve-bin-util: restructure build inputs
+Date: Sat, 04 May 2024 10:35:25 +0000
+Message-ID: <309019.patch.c97c7525d2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <309019@nixpkgs.nixlore.dev>
 References: <309019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309019/commits/efcd99da80e4b22d1c8d9f0693703f5f0dccccb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309019/commits/c97c7525d2e788468adde0ce70eb5ed21c086d1c
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* move python runtime dependencies to `dependencies` and `optional-dependencies`
+* move `pip` to `propagatedBuildInputs` since it's only required at
+  runtime
+* remove unused dependencies
+  * `isort` is only used for formatting during development
+* sort dependencies alphabetically
 ---
- pkgs/by-name/li/lib4sbom/package.nix          | 57 -----------------
- .../python-modules/lib4sbom/default.nix       | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 63 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/by-name/li/lib4sbom/package.nix
- create mode 100644 pkgs/development/python-modules/lib4sbom/default.nix
+ pkgs/tools/security/cve-bin-tool/default.nix | 88 ++++++++++----------
+ 1 file changed, 42 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/by-name/li/lib4sbom/package.nix b/pkgs/by-name/li/lib4sbom/package.nix
-deleted file mode 100644
-index c9c159f1b6ad..000000000000
---- a/pkgs/by-name/li/lib4sbom/package.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib
--, python3Packages
--, fetchFromGitHub
--}:
--
--python3Packages.buildPythonPackage rec {
--  pname = "lib4sbom";
--  version = "0.7.1";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "anthonyharrison";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-UQZZYTRDbUqSH6F8hjhp9L70025cRO3zXQ8Aoznotg4=";
--  };
--
--  propagatedBuildInputs = with python3Packages; [
--    pyyaml
--    semantic-version
--    defusedxml
--  ];
--
--  nativeCheckInputs = with python3Packages; [
--    pytestCheckHook
--  ];
--
--  disabledTests = [
--    # stub tests that always fail
--    "TestCycloneDXGenerator"
--    "TestCcycloneDX_parser"
--    "TestGenerator"
--    "TestOutput"
--    "TestParser"
--    "TestSPDX_Generator"
--    "TestSPDX_Parser"
--    # tests with missing getters
--    "test_set_downloadlocation"
--    "test_set_homepage"
--    "test_set_checksum"
--    "test_set_externalreference"
--    # checks for invalid return type
--    "test_set_type"
--    # wrong capilatization
--    "test_set_supplier"
--    "test_set_originator"
--  ];
--
--  pythonImportsCheck = [ "lib4sbom" ];
--
--  meta = with lib; {
--    description = "Library to ingest and generate SBOMs";
--    homepage = "https://github.com/anthonyharrison/lib4sbom";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ teatwig ];
--  };
--}
-diff --git a/pkgs/development/python-modules/lib4sbom/default.nix b/pkgs/development/python-modules/lib4sbom/default.nix
-new file mode 100644
-index 000000000000..0840b14c70b7
---- /dev/null
-+++ b/pkgs/development/python-modules/lib4sbom/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pyyaml
-+, semantic-version
-+, defusedxml
+diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
+index 67b882ee103f..b269cd362f2b 100644
+--- a/pkgs/tools/security/cve-bin-tool/default.nix
++++ b/pkgs/tools/security/cve-bin-tool/default.nix
+@@ -1,35 +1,31 @@
+ { lib
+ , buildPythonApplication
+ , fetchFromGitHub
++  # aiohttp[speedups]
++, aiodns
++, aiohttp
++, beautifulsoup4
++, brotlipy
++, cvss
++, distro
+ , filetype
++, google-cloud-sdk
++, jinja2
+ , jsonschema
+ , lib4sbom
+ , packageurl-python
+-, python-gnupg
++, packaging
+ , plotly
+-, beautifulsoup4
 +, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lib4sbom";
-+  version = "0.7.1";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "anthonyharrison";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-UQZZYTRDbUqSH6F8hjhp9L70025cRO3zXQ8Aoznotg4=";
-+  };
-+
++, python-gnupg
+ , pyyaml
+-, isort
+-, py
+-, jinja2
+-, rpmfile
+-, reportlab
+-, zstandard
+ , rich
+-, aiohttp
++, rpmfile
++, setuptools
+ , toml
+-, distro
+-  # aiohttp[speedups]
+-, aiodns
+-, brotlipy
+-, faust-cchardet
+-, pillow
+-, pytestCheckHook
+ , xmlschema
+-, setuptools
+-, packaging
+-, cvss
+-, google-cloud-sdk
++, zstandard
++, reportlab
+ , pip
+ , testers
+ , cve-bin-tool
+@@ -50,45 +46,45 @@ buildPythonApplication rec {
+   # Wants to open a sqlite database, access the internet, etc
+   doCheck = false;
+ 
+-  propagatedNativeBuildInputs = [
+-    pip
+-  ];
+-
+-  propagatedBuildInputs = [
+-    google-cloud-sdk
 +  dependencies = [
-+    pyyaml
-+    semantic-version
-+    defusedxml
++    # aiohttp[speedups]
++    aiodns
++    aiohttp
++    beautifulsoup4
++    brotlipy
++    cvss
++    distro
+     filetype
++    google-cloud-sdk # gsutil
++    jinja2
+     jsonschema
+     lib4sbom
+     packageurl-python
+-    python-gnupg
++    packaging
+     plotly
+-    beautifulsoup4
++    python-gnupg
+     pyyaml
+-    isort
+-    py
+-    jinja2
+-    rpmfile
+-    reportlab
+-    zstandard
+     rich
+-    aiohttp
+-    toml
+-    distro
+-    # aiohttp[speedups]
+-    aiodns
+-    brotlipy
+-    faust-cchardet
+-    # needed by brotlipy
+-    pillow
++    rpmfile
+     setuptools
++    toml
+     xmlschema
+-    cvss
+-    packaging
++    zstandard
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # stub tests that always fail
-+    "TestCycloneDXGenerator"
-+    "TestCcycloneDX_parser"
-+    "TestGenerator"
-+    "TestOutput"
-+    "TestParser"
-+    "TestSPDX_Generator"
-+    "TestSPDX_Parser"
-+    # tests with missing getters
-+    "test_set_downloadlocation"
-+    "test_set_homepage"
-+    "test_set_checksum"
-+    "test_set_externalreference"
-+    # checks for invalid return type
-+    "test_set_type"
-+    # wrong capilatization
-+    "test_set_supplier"
-+    "test_set_originator"
-+  ];
-+
-+  pythonImportsCheck = [ "lib4sbom" ];
-+
-+  meta = with lib; {
-+    description = "Library to ingest and generate SBOMs";
-+    homepage = "https://github.com/anthonyharrison/lib4sbom";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ teatwig ];
++  optional-dependencies = {
++    pdf = [
++      reportlab
++    ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a78d1c956a7a..d2bc87b3c22e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6564,6 +6564,8 @@ self: super: with self; {
- 
-   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
- 
-+  lib4sbom = callPackage ../development/python-modules/lib4sbom { };
 +
-   libais = callPackage ../development/python-modules/libais { };
++  propagatedBuildInputs = [
++    pip
+   ];
  
-   libarchive-c = callPackage ../development/python-modules/libarchive-c {
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "cve_bin_tool"

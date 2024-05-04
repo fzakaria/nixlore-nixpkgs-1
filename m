@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: allow building on all platforms
-Date: Sat, 04 May 2024 16:04:36 +0000
-Message-ID: <308994.c2094278632@nixpkgs.nixlore.dev>
-In-Reply-To: <308994@nixpkgs.nixlore.dev>
-References: <308994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
+Date: Sat, 04 May 2024 16:04:53 +0000
+Message-ID: <308951.r2039453766@nixpkgs.nixlore.dev>
+In-Reply-To: <308951@nixpkgs.nixlore.dev>
+References: <308951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994#issuecomment-2094278632
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#pullrequestreview-2039453766
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that true though ? I would prefer to have it fail the build, or mark it as failed automatically.
+Approved.
 
-Maybe, but the current situation is somewhat bad, like in https://github.com/NixOS/nixpkgs/pull/304336#discussion_r1575252767 where it spams the log.
+Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>

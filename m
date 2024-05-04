@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "awlsring" <awlsring@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlfmt: 0.11.0 -> 0.12.0
-Date: Sat, 04 May 2024 01:42:26 +0000
-Message-ID: <308939.patch.de79ab1ac40f@nixpkgs.nixlore.dev>
-In-Reply-To: <308939@nixpkgs.nixlore.dev>
-References: <308939@nixpkgs.nixlore.dev>
+Subject: Package request: scrutiny
+Date: Sat, 04 May 2024 01:42:32 +0000
+Message-ID: <308940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308939/commits/de79ab1ac40f3883382fb503e296da38b3b28d15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308940
+X-GitHub-Login: awlsring
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yamlfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/yamlfmt/default.nix b/pkgs/development/tools/yamlfmt/default.nix
-index 5f8c043b196f..1b7b34c70bd0 100644
---- a/pkgs/development/tools/yamlfmt/default.nix
-+++ b/pkgs/development/tools/yamlfmt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "yamlfmt";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7+ui5jEJkjejAZRdM+okoF3Qw8SJSTKJS7LNNnBgz0g=";
-+    sha256 = "sha256-hT5+7WaFl19iIdXWFPD82BE9z/2wzHKJJvVE4ZpZwsk=";
-   };
- 
--  vendorHash = "sha256-JiFVc2+LcCgvnEX6W4XBtIgXcILEO2HZT4DTp62eUJU=";
-+  vendorHash = "sha256-UfULQw7wAEJjTFp6+ACF5Ki04eFKeUEgmbt1c8pUolA=";
- 
-   doCheck = false;
- 
+Scrutiny is an application that allows for HDD monitoring using SMART. Scrutiny can be ran as an all in one application, or be ran in hub and spoke mode where numerous servers report their data to a central backend.
+
+**Metadata**
+
+* homepage URL: https://github.com/AnalogJ/scrutiny/tree/master
+* source URL: https://github.com/AnalogJ/scrutiny/tree/master
+* license: mit
+* platforms: freebsd, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/308940

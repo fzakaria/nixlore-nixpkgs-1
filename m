@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomascft" <thomascft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplist: 2.4.0 -> 2.6.0
-Date: Sat, 04 May 2024 15:12:36 +0000
-Message-ID: <309055.patch.31edf2914fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <309055@nixpkgs.nixlore.dev>
-References: <309055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Luau: installs libraries + headers
+Date: Sat, 04 May 2024 15:14:31 +0000
+Message-ID: <308906.c2094254239@nixpkgs.nixlore.dev>
+In-Reply-To: <308906@nixpkgs.nixlore.dev>
+References: <308906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309055/commits/31edf2914fc5254b0bfed4bf657fd4938205ffed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308906#issuecomment-2094254239
+X-GitHub-Login: thomascft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libplist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> could you check the difference in closure size with `nix path-info -Sh <DRV>` ? headers or libraries sometimes come out into different outputs to minimize closure size.
 
-diff --git a/pkgs/development/libraries/libplist/default.nix b/pkgs/development/libraries/libplist/default.nix
-index 8e38347c722e..3bec7f5578c3 100644
---- a/pkgs/development/libraries/libplist/default.nix
-+++ b/pkgs/development/libraries/libplist/default.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libplist";
--  version = "2.4.0";
-+  version = "2.6.0";
- 
-   outputs = [ "bin" "dev" "out" ] ++ lib.optional enablePython "py";
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "libimobiledevice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-bH40HSp76w56tlxO5M1INAW4wRR7O27AY4H/CyEcp+Y=";
-+    hash = "sha256-hitRcOjbF+L9Og9/qajqFqOhKfRn9+iWLoCKmS9dT80=";
-   };
- 
-   nativeBuildInputs = [
+Sure thing!
+`nix path-info -Sh .#luau`
+`/nix/store/hqv3fpyc2yviarih9bbdxc8rpv4qyi53-luau-0.621	 78.2M`

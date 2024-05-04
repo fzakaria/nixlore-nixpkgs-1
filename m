@@ -1,71 +1,91 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] webcord{,-vencord}: move to pkgs/by-name, format with nixfmt, fixes for update scripts
-Date: Sat, 04 May 2024 20:14:50 +0000
-Message-ID: <308993.c2094366806@nixpkgs.nixlore.dev>
-In-Reply-To: <308993@nixpkgs.nixlore.dev>
-References: <308993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.2 -> 0.4.3
+Date: Sat, 04 May 2024 20:17:19 +0000
+Message-ID: <308977.c2094367568@nixpkgs.nixlore.dev>
+In-Reply-To: <308977@nixpkgs.nixlore.dev>
+References: <308977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308993#issuecomment-2094366806
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977#issuecomment-2094367568
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Assuming the update script works properly
+Result of `nixpkgs-review pr 308977` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems to.
+  2 packages marked as broken and skipped:
 
-Update log
-```
-$ nix-shell maintainers/scripts/update.nix --argstr package webcord
+- khoj
+- khoj.dist
 
-Going to be running update for following packages:
- - webcord-4.8.0
+  54 packages failed to build:
 
-Press Enter key to continue...
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist
 
-Running update for:
- - webcord-4.8.0: UPDATING ...
- - webcord-4.8.0: DONE.
+  11 packages built:
 
-Packages updated!
-
-$ git diff
-diff --git a/pkgs/by-name/we/webcord/package.nix b/pkgs/by-name/we/webcord/package.nix
-index d38fd3570215..f3fb33f5dcc4 100644
---- a/pkgs/by-name/we/webcord/package.nix
-+++ b/pkgs/by-name/we/webcord/package.nix
-@@ -11,16 +11,16 @@
-
- buildNpmPackage rec {
-   pname = "webcord";
--  version = "4.8.0";
-+  version = "4.9.1";
-
-   src = fetchFromGitHub {
-     owner = "SpacingBat3";
-     repo = "WebCord";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x9Ejb8yxgQhlEfUUfoqbgSffNNtOoFeAyb3OISR+Jz4=";
-+    hash = "sha256-sYTMfqZokwJ3CFtArkUckCpQlnyJ1BVpewU92sNaKC8=";
-   };
-
--  npmDepsHash = "sha256-7H4I4vKygMgsPh+OvZZGhpkoQQu1a51yUTwEPJSBM18=";
-+  npmDepsHash = "sha256-LxOqpUVl2hXZrfTQfMz1+fVGRuNwG6dX03fGQVYmqq0=";
-
-   nativeBuildInputs = [
-     copyDesktopItems
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b9377590668..21785b51cc8c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35573,7 +35573,7 @@ with pkgs;
-
-   webcamoid = libsForQt5.callPackage ../applications/video/webcamoid { };
-
--  webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_29; };
-+  webcord = callPackage ../by-name/we/webcord/package.nix { electron = electron_30; };
-
-   webex = callPackage ../applications/networking/instant-messengers/webex { };
-```
+- nbqa
+- nbqa.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

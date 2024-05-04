@@ -1,31 +1,17 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wastebin: fix typo
-Date: Sat, 04 May 2024 04:24:38 +0000
-Message-ID: <308966.patch.c46effbdf01d@nixpkgs.nixlore.dev>
-In-Reply-To: <308966@nixpkgs.nixlore.dev>
-References: <308966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cve-bin-util: 3.2 -> 3.3
+Date: Sat, 04 May 2024 04:25:22 +0000
+Message-ID: <308858.rc1589881173@nixpkgs.nixlore.dev>
+In-Reply-To: <308858.rc1589853817@nixpkgs.nixlore.dev>
+References: <308858@nixpkgs.nixlore.dev> <308858.rc1589853817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308966/commits/c46effbdf01dd30491214735d5984d1a1a061065
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308858#discussion_r1589881173
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/wastebin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/li/lib4sbom/package.nix b/pkgs/by-name/li/lib4sbom/package.nix
 
-diff --git a/nixos/modules/services/misc/wastebin.nix b/nixos/modules/services/misc/wastebin.nix
-index 3d0af2862683..f24bf94fa52b 100644
---- a/nixos/modules/services/misc/wastebin.nix
-+++ b/nixos/modules/services/misc/wastebin.nix
-@@ -10,7 +10,7 @@ in
- 
-   options.services.wastebin = {
- 
--    enable = mkEnableOption "Wastenbin pastebin service";
-+    enable = mkEnableOption "Wastebin, a pastebin service";
- 
-     package = mkPackageOption pkgs "wastebin" { };
- 
+Yes you're right. I didn't recheck the conventions and just did a quick grep in `by-name` whether it defined any other libraries.

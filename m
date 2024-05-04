@@ -1,30 +1,15 @@
-From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] craftos-pc: enable strictDeps
-Date: Sat, 04 May 2024 21:12:39 +0000
-Message-ID: <309113.patch.6631259d7c64@nixpkgs.nixlore.dev>
-In-Reply-To: <309113@nixpkgs.nixlore.dev>
-References: <309113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 5.0.0 -> 5.0.1
+Date: Sat, 04 May 2024 21:14:17 +0000
+Message-ID: <309086.merged.1714857257@nixpkgs.nixlore.dev>
+In-Reply-To: <309086@nixpkgs.nixlore.dev>
+References: <309086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309113/commits/6631259d7c64907c02b721987a39265d02915e39
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309086
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/craftos-pc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
-index fe2654a31fc7..0d077d7669f2 100644
---- a/pkgs/applications/emulators/craftos-pc/default.nix
-+++ b/pkgs/applications/emulators/craftos-pc/default.nix
-@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ patchelf unzip ];
-   buildInputs = [ poco openssl SDL2 SDL2_mixer ncurses libpng pngpp libwebp ];
-+  strictDeps = true;
- 
-   preBuild = ''
-     cp -R ${craftos2-lua}/* ./craftos2-lua/
+Merged into master as b5d9cd2be29605743075ea07b9409ec235e6f968.

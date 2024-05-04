@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "inexcode" <inexcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jruby: 9.4.6.0 -> 9.4.7.0
-Date: Sat, 04 May 2024 19:50:04 +0000
-Message-ID: <309097.patch.76766e2e4e54@nixpkgs.nixlore.dev>
-In-Reply-To: <309097@nixpkgs.nixlore.dev>
-References: <309097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-dcpt310: init at 1.0.1
+Date: Sat, 04 May 2024 19:56:46 +0000
+Message-ID: <309096.c2094362805@nixpkgs.nixlore.dev>
+In-Reply-To: <309096@nixpkgs.nixlore.dev>
+References: <309096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309097/commits/76766e2e4e54c33edc605f10b5be9447d42cd46c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309096#issuecomment-2094362805
+X-GitHub-Login: inexcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/jruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For some reason, driver stopped working when I tried to move it to `pkgs/by-name` directory. Do I still need to place it there? Would appreciate some help on this.
 
-diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index 5f31e8ef29ee..8758c88b9c01 100644
---- a/pkgs/development/interpreters/jruby/default.nix
-+++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -6,11 +6,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jruby";
--  version = "9.4.6.0";
-+  version = "9.4.7.0";
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/jruby.org/downloads/${finalAttrs.version}/jruby-bin-${finalAttrs.version}.tar.gz";
--    hash = "sha256-LaFN5BUrcf2/o1ukaHpG7xLNRldAM3tUnMH+bHwTmBM=";
-+    hash = "sha256-8cOfgldQUwClKP+D/kch++YahVq7JePSfVLUOsl6TYA=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+Upd: looks like it is related to the binary being i686. I tried to apply workounds from #305014 but it didn't help me much. With the following code:
+https://gist.github.com/inexcode/d171bc70633ec7486b1a52956371fac2
+I get `/nix/store/sghzssq970sqalbj0svk7flx6n5rrydf-cups-brother-dcpt310-1.0.1/opt/brother/Printers/dcpt310/lpd/brdcpt310filter: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory` and I'm not sure how to fix it.

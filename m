@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "qkqsb" <qkqsb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.10.3 -> 0.10.4
-Date: Sat, 04 May 2024 17:52:58 +0000
-Message-ID: <309069.merged.1714845178@nixpkgs.nixlore.dev>
-In-Reply-To: <309069@nixpkgs.nixlore.dev>
-References: <309069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add qkqsb
+Date: Sat, 04 May 2024 18:10:46 +0000
+Message-ID: <309081.closed.1714846246@nixpkgs.nixlore.dev>
+In-Reply-To: <309081@nixpkgs.nixlore.dev>
+References: <309081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309069
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309081
+X-GitHub-Login: qkqsb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de80f1eeac3152c5bbfb1f8891b6414d526bfc54.
+Closed without merging.

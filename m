@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-wide: Replace unsupported dontCheck with doCheck attribute
-Date: Sat, 04 May 2024 19:44:05 +0000
-Message-ID: <307838.c2094360138@nixpkgs.nixlore.dev>
-In-Reply-To: <307838@nixpkgs.nixlore.dev>
-References: <307838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 8.6.1 -> 9.0.0
+Date: Sat, 04 May 2024 20:20:46 +0000
+Message-ID: <307571.c2094368714@nixpkgs.nixlore.dev>
+In-Reply-To: <307571@nixpkgs.nixlore.dev>
+References: <307571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307838#issuecomment-2094360138
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307571#issuecomment-2094368714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback, @TomaSajt, very much appreciated. I may not have read your previous comment as thorough as I should have before making more changes to this PR. Hopefully I've now paid closer attention—although it is getting a bit late in the evening for me 🥱
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3880

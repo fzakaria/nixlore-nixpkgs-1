@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python311Packages.oracledb: 2.1.2 -> 2.2.0
-Date: Sat, 04 May 2024 00:45:18 +0000
-Message-ID: <308928.patch.3251e2767863@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] ceph: switch python from 3.10 to 3.11
+Date: Sat, 04 May 2024 00:45:19 +0000
+Message-ID: <308928.patch.54fd6284797d@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/3251e2767863f58d2c6b5c2033c6e25fe449c7de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/54fd6284797d5111dc73dffe14bc297ea29fa791
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Some of the dependencies wouldn't build anymore:
+https://hydra.nixos.org/build/257585236/nixlog/5/tail
+
+Tested on x86_64-linux:
+ceph ceph-client ceph-csi ceph-dev ceph.tests
 ---
- pkgs/development/python-modules/oracledb/default.nix | 4 ++--
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
-index 4434d5a386d3..401051bf1156 100644
---- a/pkgs/development/python-modules/oracledb/default.nix
-+++ b/pkgs/development/python-modules/oracledb/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "oracledb";
--  version = "2.1.2";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MFS8wpXXN4g0unpazrhlmF6VSRX5sHqEPqhMOCTGoLI=";
-+    hash = "sha256-9Sx984sTJDtc5YNFe4B0ijRoK5u4Nw2iSXhotxl2eYs=";
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index a460445f5ac9..314e72f3b9cb 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -41,7 +41,7 @@
+ , lz4
+ , oath-toolkit
+ , openldap
+-, python310
++, python311
+ , rdkafka
+ , rocksdb
+ , snappy
+@@ -168,7 +168,7 @@ let
    };
  
-   build-system = [
+   # Watch out for python <> boost compatibility
+-  python = python310.override {
++  python = python311.override {
+     packageOverrides = self: super: let
+       cryptographyOverrideVersion = "40.0.1";
+       bcryptOverrideVersion = "4.0.1";

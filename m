@@ -1,62 +1,53 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gdk-pixbuf: enable other loaders, disable ani loader
-Date: Sat, 04 May 2024 05:02:09 +0000
-Message-ID: <308976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdk-pixbuf: enable other loaders
+Date: Sat, 04 May 2024 05:02:10 +0000
+Message-ID: <308976.patch.e69ace568e16@nixpkgs.nixlore.dev>
+In-Reply-To: <308976@nixpkgs.nixlore.dev>
+References: <308976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308976/commits/e69ace568e16728dd82336c260ee48dd9e1035a4
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Starting with 2.42.11, several loaders are disabled by default:
-
-https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/163
-
-This breaks at least the following on master:
-
-- building eduke32
-- building netsurf-browser
-- gkrellm builds but segfaults on launch
-- edit(@bobby285271): also Budgie desktop's workspace switcher via libxfce4windowing's [xfw-wnck-icon](https://gitlab.xfce.org/xfce/libxfce4windowing/-/blob/main/libxfce4windowing/xfw-wnck-icon.c)
-
-This enables the "others" option to restore previous behavior while still removing the ani loader due to CVE-2022-48622.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/313199
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+2.42.11 disables several loaders by default. The meson option "others" reenables
+these for packages that still depend on them.
 ---
+ pkgs/development/libraries/gdk-pixbuf/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308976
-base-commit: 63659f437f08d6f771830a760e151e43af8ddafa
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index a90a2c5c9f78..ea9ff1d91808 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -21,6 +21,7 @@
+ , buildPackages
+ , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
+ , gobject-introspection
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -41,6 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Move installed tests to a separate output
+     ./installed-tests-path.patch
++    # Remove post 2.42.11
++    (fetchpatch {
++      name = "fix-meson.build-typo.patch";
++      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/238893d8cd6f9c2616a05ab521a29651a17a38c2.patch";
++      hash = "sha256-6IhdNH6hhygSXD7EJo/hoBLFeb2lJlBIHNBPTkA3Do0=";
++    })
+   ];
+ 
+   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
+@@ -79,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dgio_sniffing=false"
+     (lib.mesonBool "gtk_doc" withIntrospection)
+     (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonEnable "others" true)
+   ];
+ 
+   postPatch = ''

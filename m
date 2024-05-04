@@ -1,53 +1,165 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "tea" <tea@teatwig.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cve-util-bin: restructure build inputs
-Date: Sat, 04 May 2024 10:35:23 +0000
-Message-ID: <309019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib4sbom: move to development/python-modules
+Date: Sat, 04 May 2024 10:35:24 +0000
+Message-ID: <309019.patch.efcd99da80e4@nixpkgs.nixlore.dev>
+In-Reply-To: <309019@nixpkgs.nixlore.dev>
+References: <309019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309019/commits/efcd99da80e4b22d1c8d9f0693703f5f0dccccb7
 X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Moved `lib4sbom` to `development/python-modules` (https://github.com/NixOS/nixpkgs/pull/308858#discussion_r1589853817)
-* Updated dependencies in `cve-bin-util` to remove some unused ones and move `pip` to `propagatesBuildInputs` so it can actually be found (https://github.com/NixOS/nixpkgs/pull/308858#discussion_r1589853964)
-* To match the upstream package, `reportlab` is now an optional dependency
-
-Tested database update, SBOM scanning and scanning of `requirements.txt`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lib4sbom/package.nix          | 57 -----------------
+ .../python-modules/lib4sbom/default.nix       | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 63 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/by-name/li/lib4sbom/package.nix
+ create mode 100644 pkgs/development/python-modules/lib4sbom/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309019
-base-commit: 6c55feae295d8ae804064553faefa740c49e9936
+diff --git a/pkgs/by-name/li/lib4sbom/package.nix b/pkgs/by-name/li/lib4sbom/package.nix
+deleted file mode 100644
+index c9c159f1b6ad..000000000000
+--- a/pkgs/by-name/li/lib4sbom/package.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib
+-, python3Packages
+-, fetchFromGitHub
+-}:
+-
+-python3Packages.buildPythonPackage rec {
+-  pname = "lib4sbom";
+-  version = "0.7.1";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "anthonyharrison";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-UQZZYTRDbUqSH6F8hjhp9L70025cRO3zXQ8Aoznotg4=";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pyyaml
+-    semantic-version
+-    defusedxml
+-  ];
+-
+-  nativeCheckInputs = with python3Packages; [
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = [
+-    # stub tests that always fail
+-    "TestCycloneDXGenerator"
+-    "TestCcycloneDX_parser"
+-    "TestGenerator"
+-    "TestOutput"
+-    "TestParser"
+-    "TestSPDX_Generator"
+-    "TestSPDX_Parser"
+-    # tests with missing getters
+-    "test_set_downloadlocation"
+-    "test_set_homepage"
+-    "test_set_checksum"
+-    "test_set_externalreference"
+-    # checks for invalid return type
+-    "test_set_type"
+-    # wrong capilatization
+-    "test_set_supplier"
+-    "test_set_originator"
+-  ];
+-
+-  pythonImportsCheck = [ "lib4sbom" ];
+-
+-  meta = with lib; {
+-    description = "Library to ingest and generate SBOMs";
+-    homepage = "https://github.com/anthonyharrison/lib4sbom";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ teatwig ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/lib4sbom/default.nix b/pkgs/development/python-modules/lib4sbom/default.nix
+new file mode 100644
+index 000000000000..0840b14c70b7
+--- /dev/null
++++ b/pkgs/development/python-modules/lib4sbom/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pyyaml
++, semantic-version
++, defusedxml
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "lib4sbom";
++  version = "0.7.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "anthonyharrison";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-UQZZYTRDbUqSH6F8hjhp9L70025cRO3zXQ8Aoznotg4=";
++  };
++
++  dependencies = [
++    pyyaml
++    semantic-version
++    defusedxml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # stub tests that always fail
++    "TestCycloneDXGenerator"
++    "TestCcycloneDX_parser"
++    "TestGenerator"
++    "TestOutput"
++    "TestParser"
++    "TestSPDX_Generator"
++    "TestSPDX_Parser"
++    # tests with missing getters
++    "test_set_downloadlocation"
++    "test_set_homepage"
++    "test_set_checksum"
++    "test_set_externalreference"
++    # checks for invalid return type
++    "test_set_type"
++    # wrong capilatization
++    "test_set_supplier"
++    "test_set_originator"
++  ];
++
++  pythonImportsCheck = [ "lib4sbom" ];
++
++  meta = with lib; {
++    description = "Library to ingest and generate SBOMs";
++    homepage = "https://github.com/anthonyharrison/lib4sbom";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ teatwig ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a78d1c956a7a..d2bc87b3c22e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6564,6 +6564,8 @@ self: super: with self; {
+ 
+   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
+ 
++  lib4sbom = callPackage ../development/python-modules/lib4sbom { };
++
+   libais = callPackage ../development/python-modules/libais { };
+ 
+   libarchive-c = callPackage ../development/python-modules/libarchive-c {

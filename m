@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svgsym: unbreak Hackage package
-Date: Sat, 04 May 2024 16:43:51 +0000
-Message-ID: <308852.c2094296212@nixpkgs.nixlore.dev>
-In-Reply-To: <308852@nixpkgs.nixlore.dev>
-References: <308852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
+Date: Sat, 04 May 2024 16:46:30 +0000
+Message-ID: <309042.c2094297369@nixpkgs.nixlore.dev>
+In-Reply-To: <309042@nixpkgs.nixlore.dev>
+References: <309042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308852#issuecomment-2094296212
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#issuecomment-2094297369
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'll keep it in mind for the future!
+Result of `nixpkgs-review pr 309042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

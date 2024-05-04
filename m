@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eww 0.6.0 string truncation problems?
-Date: Sat, 04 May 2024 04:11:21 +0000
-Message-ID: <308473.closed.1714795881@nixpkgs.nixlore.dev>
-In-Reply-To: <308473@nixpkgs.nixlore.dev>
-References: <308473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.16.0 -> 0.17.0
+Date: Sat, 04 May 2024 04:33:00 +0000
+Message-ID: <308433.merged.1714797180@nixpkgs.nixlore.dev>
+In-Reply-To: <308433@nixpkgs.nixlore.dev>
+References: <308433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308473
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308433
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a05b3362454424611b99647a157c32d66007a7f4.

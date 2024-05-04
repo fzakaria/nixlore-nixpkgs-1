@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8852au: 70bdde2 -> 5894bc6
-Date: Sat, 04 May 2024 02:01:14 +0000
-Message-ID: <308613.c2093956313@nixpkgs.nixlore.dev>
-In-Reply-To: <308613@nixpkgs.nixlore.dev>
-References: <308613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cve-bin-util: 3.2 -> 3.3
+Date: Sat, 04 May 2024 02:05:11 +0000
+Message-ID: <308858.merged.1714788311@nixpkgs.nixlore.dev>
+In-Reply-To: <308858@nixpkgs.nixlore.dev>
+References: <308858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308613#issuecomment-2093956313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308858
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please remove the merge commits, it's also a common git practice to use a branch other than master when making PRs that way commiters can edit them and you can make multiple PRs.
+Merged into master as c67f3c42880bc4e0c9e0ee9183f03a3dd79b84f1.

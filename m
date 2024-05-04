@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llama-index-readers-file: 0.1.19 -> 0.1.20
-Date: Sat, 04 May 2024 07:39:05 +0000
-Message-ID: <308657.r2039278853@nixpkgs.nixlore.dev>
-In-Reply-To: <308657@nixpkgs.nixlore.dev>
-References: <308657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lacus: 1.8.0 -> 1.9.0
+Date: Sat, 04 May 2024 07:39:09 +0000
+Message-ID: <308867.c2094065855@nixpkgs.nixlore.dev>
+In-Reply-To: <308867@nixpkgs.nixlore.dev>
+References: <308867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308657#pullrequestreview-2039278853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308867#issuecomment-2094065855
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  2 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- lacus
+- lacus.dist

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] argc: support cross-compilation
-Date: Sat, 04 May 2024 19:32:42 +0000
-Message-ID: <305729.merged.1714851162@nixpkgs.nixlore.dev>
-In-Reply-To: <305729@nixpkgs.nixlore.dev>
-References: <305729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: refactor linker data
+Date: Sat, 04 May 2024 20:15:18 +0000
+Message-ID: <305699.c2094366921@nixpkgs.nixlore.dev>
+In-Reply-To: <305699@nixpkgs.nixlore.dev>
+References: <305699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305729
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305699#issuecomment-2094366921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc71d01d7530c65c95b37dfd4820c3375e3fb6fb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3879

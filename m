@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hishtory: 0.292 -> 0.293
-Date: Sat, 04 May 2024 01:42:58 +0000
-Message-ID: <308828.merged.1714786978@nixpkgs.nixlore.dev>
-In-Reply-To: <308828@nixpkgs.nixlore.dev>
-References: <308828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 18.2.1 -> 18.2.2
+Date: Sat, 04 May 2024 01:43:24 +0000
+Message-ID: <308826.r2039191992@nixpkgs.nixlore.dev>
+In-Reply-To: <308826@nixpkgs.nixlore.dev>
+References: <308826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308826#pullrequestreview-2039191992
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 627b1309031e4f4f5048e7c55c8ec8932c60caca.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

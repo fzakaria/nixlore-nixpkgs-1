@@ -1,15 +1,42 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8852au: 70bdde2 -> 5894bc6
+Subject: [PATCH 1/1] checkov: 3.2.74 -> 3.2.79
 Date: Sat, 04 May 2024 10:05:50 +0000
-Message-ID: <308613.closed.1714817150@nixpkgs.nixlore.dev>
-In-Reply-To: <308613@nixpkgs.nixlore.dev>
-References: <308613@nixpkgs.nixlore.dev>
+Message-ID: <309013.patch.48fe3d1dcbef@nixpkgs.nixlore.dev>
+In-Reply-To: <309013@nixpkgs.nixlore.dev>
+References: <309013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308613
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309013/commits/48fe3d1dcbefb7de32cbd4aee070c5f85fa73f74
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.74...3.2.79
+
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.79
+---
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 1d0108049d76..bb9506dee19a 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.74";
++  version = "3.2.79";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Ge0SCoZeBdEKGjvPXGzsYptKBzNWrUbjLEdNxsYUlcI=";
++    hash = "sha256-FQTRvi4HLfYavaLjfXrngnT/1nOGVXvedaUq7nG6ZAk=";
+   };
+ 
+   patches = [ ./flake8-compat-5.x.patch ];

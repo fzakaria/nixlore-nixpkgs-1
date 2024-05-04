@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.mame: unstable-2024-04-26 -> unstable-2024-05-03
-Date: Sat, 04 May 2024 13:23:27 +0000
-Message-ID: <308926.merged.1714829007@nixpkgs.nixlore.dev>
-In-Reply-To: <308926@nixpkgs.nixlore.dev>
-References: <308926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: moved to pkgs/by-name
+Date: Sat, 04 May 2024 13:25:23 +0000
+Message-ID: <309029.merged.1714829123@nixpkgs.nixlore.dev>
+In-Reply-To: <309029@nixpkgs.nixlore.dev>
+References: <309029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308926
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309029
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73eef7831b9efa58b7147557ac1106d355a4ebc.
+Merged into master as c2149a80d21e33c2fe501af43c7c59b6900797e4.

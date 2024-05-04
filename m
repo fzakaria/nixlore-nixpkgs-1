@@ -1,66 +1,51 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/shells-environment: #276818 follow up
-Date: Sat, 04 May 2024 13:05:10 +0000
-Message-ID: <308779.c2094160140@nixpkgs.nixlore.dev>
-In-Reply-To: <308779@nixpkgs.nixlore.dev>
-References: <308779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh: add services.openssh.package
+Date: Sat, 04 May 2024 13:05:15 +0000
+Message-ID: <309036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308779#issuecomment-2094160140
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309036
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comparison for reviewing (output of grep is sorted the same as in configuration.nix for readability).
+Motivation: Allow the sshd package to be built differently to the ssh package (programs.ssh.package). For example, build sshd(1) without OpenSSL, but built ssh(1) with OpenSSL support.
 
-```bash
-$ cat configuration.nix
-{
-  boot.isContainer = true;
+Set the default to be programs.ssh.package, to preserve compatibility.
 
-  environment.variables = {
-    _TEST_VAR_FLOAT = 3.14;
-    _TEST_VAR_LONG_FLOAT = 3.141592653589793;
-    _TEST_VAR_NUM = 3;
-    _TEST_VAR_PATH = /etc/nixos;
-    _TEST_VAR_STRING = "Drive stand election lose other";
+## Description of changes
 
-    _TEST_VAR_LIST_FLOAT = [ 3.14 6.91 ];
-    _TEST_VAR_LIST_LONG_FLOAT = [ 3.141592653589793 6.912020665538062 ];
-    _TEST_VAR_LIST_NUM = [ 91231 5234 ];
-    _TEST_VAR_LIST_PATH = [ /etc/nixos /etc/nixos/abc ];
-    _TEST_VAR_LIST_STRING = [ "Drive stand election lose other" "You same generation parent continue six reflect food" ];
-  };
+## Things done
 
-  system.stateVersion = "24.05";
-}
-$ gh pr checkout 308779
-$ nix build -I nixos-config=configuration.nix -I nixpkgs=. -f ./nixos config.system.build.toplevel
-$ grep _TEST result/etc/set-environment
-export _TEST_NUM="3"
-export _TEST_PATH="/etc/nixos"
-export _TEST_STRING="Drive stand election lose other"
-export _TEST_LIST_NUM="91231:5234"
-export _TEST_VAR_LIST_PATH="/nix/store/9a7q6cc4f9d8sx6ib92v04xj3h2rh870-nixos:/nix/store/78wv9ad687h7713fl7ssm6040c9frq4z-abc"
-export _TEST_LIST_STRING="Drive stand election lose other:You same generation parent continue six reflect food"
-$ git checkout upstream/nixos-unstable
-HEAD is now at 63c3a29ca824 Merge pull request #308440 from K900/skip-hibernate-test
-$ nix build -I nixos-config=configuration.nix -I nixpkgs=. -f ./nixos config.system.build.toplevel
-$ grep _TEST result/etc/set-environment
-export _TEST_FLOAT="3.140000"
-export _TEST_LONG_FLOAT="3.141593"
-export _TEST_NUM="3"
-export _TEST_PATH="/etc/nixos"
-export _TEST_STRING="Drive stand election lose other"
-export _TEST_LIST_FLOAT="3.140000:6.910000"
-export _TEST_LIST_LONG_FLOAT="3.141593:6.912021"
-export _TEST_LIST_NUM="91231:5234"
-export _TEST_LIST_STRING="Drive stand election lose other:You same generation parent continue six reflect food"
-$ git checkout 89cd26c # commit before #276818
-$ grep _TEST result/etc/set-environment
-export _TEST_PATH="/nix/store/9a7q6cc4f9d8sx6ib92v04xj3h2rh870-nixos"
-export _TEST_STRING="Drive stand election lose other"
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-To clarify, if some variable is omitted in grep result, it raises an error.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309036
+base-commit: 7024082ed69ad0884e65a5e8af09cda3fba824d6

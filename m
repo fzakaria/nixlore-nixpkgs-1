@@ -1,94 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.emv: refactor
-Date: Sat, 04 May 2024 08:45:31 +0000
-Message-ID: <309007.patch.46a58ebd681e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.emv: format with nixfmt
+Date: Sat, 04 May 2024 08:45:32 +0000
+Message-ID: <309007.patch.6be65abaa9ed@nixpkgs.nixlore.dev>
 In-Reply-To: <309007@nixpkgs.nixlore.dev>
 References: <309007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309007/commits/46a58ebd681e72ae4f67a7f7098b5065ac810196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309007/commits/6be65abaa9eda676aafc175c850bdc8f497875d1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/emv/default.nix            | 36 +++++++++++--------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ .../python-modules/emv/default.nix            | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/emv/default.nix b/pkgs/development/python-modules/emv/default.nix
-index c7be7ba9e7fa..f5d39ffe3330 100644
+index f5d39ffe3330..69d3a9ef910e 100644
 --- a/pkgs/development/python-modules/emv/default.nix
 +++ b/pkgs/development/python-modules/emv/default.nix
-@@ -6,24 +6,39 @@
- , pycountry
- , terminaltables
- , pytestCheckHook
-+, setuptools
- , pythonOlder
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, click
+-, pyscard
+-, pycountry
+-, terminaltables
+-, pytestCheckHook
+-, setuptools
+-, pythonOlder
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  click,
++  pyscard,
++  pycountry,
++  terminaltables,
++  pytestCheckHook,
++  setuptools,
++  pythonOlder,
  }:
  
  buildPythonPackage rec {
-   pname = "emv";
-   version = "1.0.14";
--  format = "setuptools";
-+  pyproject = true;
+@@ -34,9 +35,7 @@ buildPythonPackage rec {
+       --replace-fail "terminaltables==3.1.0" "terminaltables"
+   '';
  
--  disabled = pythonOlder "3.4";
-+  disabled = pythonOlder "3.7";
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
-   src = fetchFromGitHub {
-     owner = "russss";
-     repo = "python-emv";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-MnaeQZ0rA3i0CoUA6HgJQpwk5yo4rm9e+pc5XzRd1eg=";
-   };
- 
--  propagatedBuildInputs = [
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '"enum-compat==0.0.3",' "" \
-+      --replace-fail '"argparse==1.4.0",' "" \
-+      --replace-fail "click==7.1.2" "click" \
-+      --replace-fail "pyscard==2.0.0" "pyscard" \
-+      --replace-fail "pycountry==20.7.3" "pycountry" \
-+      --replace-fail "terminaltables==3.1.0" "terminaltables"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
+   dependencies = [
      click
-     pyscard
-     pycountry
-@@ -34,25 +49,16 @@ buildPythonPackage rec {
-     pytestCheckHook
+@@ -45,13 +44,9 @@ buildPythonPackage rec {
+     terminaltables
    ];
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"enum-compat==0.0.3",' "" \
--      --replace '"argparse==1.4.0",' "" \
--      --replace "click==7.1.2" "click" \
--      --replace "pyscard==2.0.0" "pyscard" \
--      --replace "pycountry==20.7.3" "pycountry" \
--      --replace "terminaltables==3.1.0" "terminaltables"
--  '';
--
-   pythonImportsCheck = [
-     "emv"
-   ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "emv"
+-  ];
++  pythonImportsCheck = [ "emv" ];
  
    meta = with lib; {
      description = "Implementation of the EMV chip-and-pin smartcard protocol";
--    mainProgram = "emvtool";
-     homepage = "https://github.com/russss/python-emv";
-+    changelog = "https://github.com/russss/python-emv/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lukegb ];
-+    mainProgram = "emvtool";
-   };
- }

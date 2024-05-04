@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rich-rst: 1.2.0 -> 1.3.0
-Date: Sat, 04 May 2024 14:34:23 +0000
-Message-ID: <307589.merged.1714833263@nixpkgs.nixlore.dev>
-In-Reply-To: <307589@nixpkgs.nixlore.dev>
-References: <307589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: 0.14.1 -> 0.15.0; added feature checks
+Date: Sat, 04 May 2024 14:53:56 +0000
+Message-ID: <307726.rc1590001195@nixpkgs.nixlore.dev>
+In-Reply-To: <307726.patch.3567088dfebd@nixpkgs.nixlore.dev>
+References: <307726@nixpkgs.nixlore.dev> <307726.patch.3567088dfebd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307726#discussion_r1590001195
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e0729cd19d493a8310a932be9d607bc99c436b7.
+> diff --git a/pkgs/by-name/ir/ironbar/package.nix b/pkgs/by-name/ir/ironbar/package.nix
+> @@ -43,35 +49,44 @@ rustPlatform.buildRustPackage rec {
+>      hicolor-icon-theme
+>      gsettings-desktop-schemas
+>      libxkbcommon
+> -    openssl
+> -  ];
+> +  ] ++ (if hasFeature "http" then [ openssl ] else [ ])
+
+```suggestion
+  ] ++ lib.optionals (hasFeature "http") [ openssl ]
+```

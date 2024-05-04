@@ -1,47 +1,40 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] python3Packages.rpds-py: 0.17.0 -> 0.18.0
-Date: Sat, 04 May 2024 16:54:47 +0000
-Message-ID: <309071.patch.c4b1f3307896@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] python3Packages.pyasn1-modules: 0.3.0 -> 0.4.0
+Date: Sat, 04 May 2024 16:54:48 +0000
+Message-ID: <309071.patch.aa6dac47dccb@nixpkgs.nixlore.dev>
 In-Reply-To: <309071@nixpkgs.nixlore.dev>
 References: <309071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/c4b1f33078966e22826bacc672b3668c72959679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/aa6dac47dccb7a3030f47dc8af87146dc20c1589
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyasn1-modules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
-index 76798ccfc397..b589c1880466 100644
---- a/pkgs/development/python-modules/rpds-py/default.nix
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/pyasn1-modules/default.nix b/pkgs/development/python-modules/pyasn1-modules/default.nix
+index 28516a203e4b..8114f90fc84f 100644
+--- a/pkgs/development/python-modules/pyasn1-modules/default.nix
++++ b/pkgs/development/python-modules/pyasn1-modules/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "rpds-py";
--  version = "0.17.1";
-+  version = "0.18.0";
-   format = "pyproject";
+   pname = "pyasn1-modules";
+-  version = "0.3.0";
++  version = "0.4.0";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -20,13 +20,13 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "rpds_py";
-     inherit version;
--    hash = "sha256-AhCyZo8kwHgwcmC/iL2snW8Qk2Nd9RI3ib/uTY1/yOc=";
-+    hash = "sha256-QoIURu56dvXZ9x+eM6T7L/1yS7Pn+TOGFQthpDEVeI0=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "pyasn1";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-AAS1VuppCIxgswpLSHFAc6q9cyJBLpdDuU9D1KU13vg=";
++    hash = "sha256-UJycVfj08+3zjHPji5Qlh3yqeS30dEwu1pyrN1yo1Vc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-sFutrKLa2ISxtUN7hmw2P02nl4SM6Hn4yj1kkXrNWmI=";
-+    hash = "sha256-wd1teRDhjQWlKjFIahURj0iwcfkpyUvqIWXXscW7eek=";
-   };
- 
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

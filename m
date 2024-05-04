@@ -1,41 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] python312Packages.fyta-cli: 0.4.0 -> 0.4.1
-Date: Sat, 04 May 2024 22:10:15 +0000
-Message-ID: <309131.patch.0379de44fd68@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] python312Packages.habluetooth: 2.4.2 -> 2.8.0
+Date: Sat, 04 May 2024 22:10:16 +0000
+Message-ID: <309131.patch.4e43d17ca680@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/0379de44fd6811d819e32ac21f82fda79704335f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/4e43d17ca680128a5ab8f5af954472e08976ed48
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dontinelli/fyta_cli/releases/tag/v0.4.1
+https://github.com/Bluetooth-Devices/habluetooth/blob/v2.8.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/fyta-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/habluetooth/default.nix           | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fyta-cli/default.nix b/pkgs/development/python-modules/fyta-cli/default.nix
-index 7e0b2971be50..79189827c7e9 100644
---- a/pkgs/development/python-modules/fyta-cli/default.nix
-+++ b/pkgs/development/python-modules/fyta-cli/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index e84fa94ae0c1..ece95d5f999e 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, async-interrupt
+ , bleak
+ , bleak-retry-connector
+ , bluetooth-adapters
+@@ -16,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "fyta-cli";
--  version = "0.4.0";
-+  version = "0.4.1";
+   pname = "habluetooth";
+-  version = "2.4.2";
++  version = "2.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dontinelli";
-     repo = "fyta_cli";
+   disabled = pythonOlder "3.10";
+@@ -25,22 +26,23 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "habluetooth";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ThxC+s0vkvFQw9FKMWO+cHJB1ci+USdxQa4PRqHrKLM=";
-+    hash = "sha256-eWuuHIq79n1oFsvBfVySfGCtHz+MlFRR3j8uqtVR+V0=";
+-    hash = "sha256-IoVXmq9ShwLpGtoxVOtoirSirJJ1DqBI/mP7PmK7OUs=";
++    hash = "sha256-Qmq81iZpeLNrSIvxgkHl6ZYntlRwQPfPWRY2ZToQXCs=";
    };
  
-   build-system = [ hatchling ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace " --cov=habluetooth --cov-report=term-missing:skip-covered" ""
++      --replace-fail " --cov=habluetooth --cov-report=term-missing:skip-covered" ""
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+     poetry-core
+     setuptools
+     wheel
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    async-interrupt
+     bleak
+     bleak-retry-connector
+     bluetooth-adapters

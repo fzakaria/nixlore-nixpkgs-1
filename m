@@ -1,49 +1,250 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckstation: 0.1-6292 -> 0.1-6658
-Date: Sat, 04 May 2024 04:56:25 +0000
-Message-ID: <308974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckstation: 0.1-6292 -> 0.1-6658
+Date: Sat, 04 May 2024 04:56:26 +0000
+Message-ID: <308974.patch.ed9fb7ec9cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <308974@nixpkgs.nixlore.dev>
+References: <308974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308974/commits/ed9fb7ec9cc0a76605e5ef0b7330bd6de24ee967
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to most recent upstream tagged release with new dependencies
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/duckstation/default.nix         |  27 +++-
+ .../duckstation/shaderc-changes.patch         | 135 ++++++++++++++++++
+ 2 files changed, 156 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/applications/emulators/duckstation/shaderc-changes.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308974
-base-commit: a05b3362454424611b99647a157c32d66007a7f4
+diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+index 91d2b23705ad..d2313125a3c7 100644
+--- a/pkgs/applications/emulators/duckstation/default.nix
++++ b/pkgs/applications/emulators/duckstation/default.nix
+@@ -8,6 +8,7 @@
+ , extra-cmake-modules
+ , libXrandr
+ , libbacktrace
++, libwebp
+ , makeWrapper
+ , ninja
+ , pkg-config
+@@ -15,21 +16,31 @@
+ , qtsvg
+ , qttools
+ , qtwayland
++, shaderc
+ , substituteAll
+ , vulkan-loader
+ , wayland
+ , wrapQtAppsHook
+ }:
+ 
++# Duckstation requires a patched shaderc to build
++# https://raw.githubusercontent.com/stenzek/duckstation/master/scripts/shaderc-changes.patch
++# Vendored patch has some changes to CMakeLists.txt & CHANGES removed as it will not build with them.
++let
++  shaderc' = shaderc.overrideAttrs (old: {
++    patches = old.patches or [ ] ++ [ ./shaderc-changes.patch ];
++  });
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "duckstation";
+-  version = "0.1-6292";
++  version = "0.1-6658";
+ 
+   src = fetchFromGitHub {
+     owner = "stenzek";
+     repo = "duckstation";
+-    rev = "0bc42c38aab49030118f507c9783de047769148b";
+-    hash = "sha256-8OavixSwEWihFY2fEdsepR1lqWlTH+//xZRKwb7lFCQ=";
++    rev = "4e0c417add264226b3db065c1466791f0591a1b5";
++    hash = "sha256-fN0bcjqjMmK3qVLlrYmR2VgjK0BjdK4nUj8vNYdFC3I=";
+   };
+ 
+   patches = [
+@@ -40,14 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
+       src = ./002-hardcode-vars.diff;
+       gitHash = finalAttrs.src.rev;
+       gitBranch = "master";
+-      gitTag = "${finalAttrs.version}-g0bc42c38";
+-      gitDate = "2024-02-06T22:47:47+09:00";
++      gitTag = "${finalAttrs.version}-g4e0c417a";
++      gitDate = "2024-04-16T12:49:54+10:00";
+     })
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
+-    extra-cmake-modules
+     ninja
+     pkg-config
+     qttools
+@@ -57,11 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     curl
++    extra-cmake-modules # needed here if strictDeps = true
+     libXrandr
+     libbacktrace
++    libwebp
+     qtbase
+     qtsvg
+     qtwayland
++    shaderc'
+     wayland
+   ]
+   ++ cubeb.passthru.backendLibs;
+@@ -75,7 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck
++
+     bin/common-tests
++
+     runHook postCheck
+   '';
+ 
+diff --git a/pkgs/applications/emulators/duckstation/shaderc-changes.patch b/pkgs/applications/emulators/duckstation/shaderc-changes.patch
+new file mode 100644
+index 000000000000..e9f015b068cd
+--- /dev/null
++++ b/pkgs/applications/emulators/duckstation/shaderc-changes.patch
+@@ -0,0 +1,135 @@
++--- a/libshaderc/include/shaderc/shaderc.h
+++++ b/libshaderc/include/shaderc/shaderc.h
++@@ -319,6 +319,10 @@ SHADERC_EXPORT void shaderc_compile_options_set_source_language(
++ SHADERC_EXPORT void shaderc_compile_options_set_generate_debug_info(
++     shaderc_compile_options_t options);
++ 
+++// Sets the compiler mode to emit non-semantic debug information in the output.
+++SHADERC_EXPORT void shaderc_compile_options_set_emit_non_semantic_debug_info(
+++    shaderc_compile_options_t options);
+++
++ // Sets the compiler optimization level to the given level. Only the last one
++ // takes effect if multiple calls of this function exist.
++ SHADERC_EXPORT void shaderc_compile_options_set_optimization_level(
++--- a/libshaderc/include/shaderc/shaderc.hpp
+++++ b/libshaderc/include/shaderc/shaderc.hpp
++@@ -172,6 +172,12 @@ class CompileOptions {
++     shaderc_compile_options_set_generate_debug_info(options_);
++   }
++ 
+++  // Sets the compiler mode to emit non-semantic debug information in the
+++  // output.
+++  void SetEmitNonSemanticDebugInfo() {
+++    shaderc_compile_options_set_emit_non_semantic_debug_info(options_);
+++  }
+++
++   // Sets the compiler optimization level to the given level. Only the last one
++   // takes effect if multiple calls of this function exist.
++   void SetOptimizationLevel(shaderc_optimization_level level) {
++--- a/libshaderc/src/shaderc.cc
+++++ b/libshaderc/src/shaderc.cc
++@@ -422,6 +422,11 @@ void shaderc_compile_options_set_generate_debug_info(
++   options->compiler.SetGenerateDebugInfo();
++ }
++ 
+++void shaderc_compile_options_set_emit_non_semantic_debug_info(
+++    shaderc_compile_options_t options) {
+++  options->compiler.SetEmitNonSemanticDebugInfo();
+++}
+++
++ void shaderc_compile_options_set_optimization_level(
++     shaderc_compile_options_t options, shaderc_optimization_level level) {
++   auto opt_level = shaderc_util::Compiler::OptimizationLevel::Zero;
++--- a/libshaderc_util/include/libshaderc_util/compiler.h
+++++ b/libshaderc_util/include/libshaderc_util/compiler.h
++@@ -195,6 +195,7 @@ class Compiler {
++         warnings_as_errors_(false),
++         suppress_warnings_(false),
++         generate_debug_info_(false),
+++        emit_non_semantic_debug_info_(false),
++         enabled_opt_passes_(),
++         target_env_(TargetEnv::Vulkan),
++         target_env_version_(TargetEnvVersion::Default),
++@@ -220,6 +221,10 @@ class Compiler {
++   // such as identifier names and line numbers.
++   void SetGenerateDebugInfo();
++ 
+++  // Requests that the compiler emit non-semantic debug information.
+++  // Requires VK_KHR_shader_non_semantic_info.
+++  void SetEmitNonSemanticDebugInfo();
+++
++   // Sets the optimization level to the given level. Only the last one takes
++   // effect if multiple calls of this method exist.
++   void SetOptimizationLevel(OptimizationLevel level);
++@@ -486,6 +491,10 @@ class Compiler {
++   // output.
++   bool generate_debug_info_;
++ 
+++  // When true and generate_debug_info_ is also set, generate non-semantic debug
+++  // information.
+++  bool emit_non_semantic_debug_info_;
+++
++   // Optimization passes to be applied.
++   std::vector<PassId> enabled_opt_passes_;
++ 
++--- a/libshaderc_util/src/compiler.cc
+++++ b/libshaderc_util/src/compiler.cc
++@@ -341,6 +341,11 @@ std::tuple<bool, std::vector<uint32_t>, size_t> Compiler::Compile(
++   options.generateDebugInfo = generate_debug_info_;
++   options.disableOptimizer = true;
++   options.optimizeSize = false;
+++  options.emitNonSemanticShaderDebugInfo =
+++      generate_debug_info_ && emit_non_semantic_debug_info_;
+++  options.emitNonSemanticShaderDebugSource =
+++      generate_debug_info_ && emit_non_semantic_debug_info_;
+++
++   // Note the call to GlslangToSpv also populates compilation_output_data.
++   glslang::GlslangToSpv(*program.getIntermediate(used_shader_stage), spirv,
++                         &options);
++@@ -438,6 +443,10 @@ void Compiler::SetGenerateDebugInfo() {
++   }
++ }
++ 
+++void Compiler::SetEmitNonSemanticDebugInfo() {
+++  emit_non_semantic_debug_info_ = true;
+++}
+++
++ void Compiler::SetOptimizationLevel(Compiler::OptimizationLevel level) {
++   // Clear previous settings first.
++   enabled_opt_passes_.clear();
++--- a/third_party/CMakeLists.txt
+++++ b/third_party/CMakeLists.txt
++@@ -20,9 +20,9 @@ set(SHADERC_TINT_DIR "${SHADERC_THIRD_PARTY_ROOT_DIR}/tint" CACHE STRING
++ set(SHADERC_ABSL_DIR "${SHADERC_THIRD_PARTY_ROOT_DIR}/abseil_cpp" CACHE STRING
++   "Location of re2 source")
++ 
++-set( SKIP_GLSLANG_INSTALL ${SHADERC_SKIP_INSTALL} )
++-set( SKIP_SPIRV_TOOLS_INSTALL ${SHADERC_SKIP_INSTALL} )
++-set( SKIP_GOOGLETEST_INSTALL ${SHADERC_SKIP_INSTALL} )
+++set( SKIP_GLSLANG_INSTALL ON )
+++set( SKIP_SPIRV_TOOLS_INSTALL ON )
+++set( SKIP_GOOGLETEST_INSTALL ON )
++ 
++ # Configure third party projects.
++ if(${SHADERC_ENABLE_TESTS})
++@@ -64,7 +64,10 @@ if (NOT TARGET SPIRV-Tools)
++       add_subdirectory(${SHADERC_RE2_DIR} re2)
++       add_subdirectory(${SHADERC_EFFCEE_DIR} effcee)
++     endif()
++-    add_subdirectory(${SHADERC_SPIRV_TOOLS_DIR} spirv-tools)
+++    set(SPIRV_SKIP_EXECUTABLES ON CACHE BOOL "Skip building SPIRV-Tools executables")
+++    set(SPIRV_TOOLS_BUILD_STATIC OFF CACHE BOOL "Skip building two SPIRV-Tools libs")
+++    set(SPIRV_TOOLS_LIBRARY_TYPE STATIC CACHE STRING "Build static SPIRV-Tools libs")
+++    add_subdirectory(${SHADERC_SPIRV_TOOLS_DIR} spirv-tools EXCLUDE_FROM_ALL)
++     if (NOT "${SPIRV_SKIP_TESTS}")
++       if (MSVC)
++         if (${MSVC_VERSION} LESS 1920)
++@@ -83,7 +86,7 @@ endif()
++ 
++ if (NOT TARGET glslang)
++   if (IS_DIRECTORY ${SHADERC_GLSLANG_DIR})
++-    add_subdirectory(${SHADERC_GLSLANG_DIR} glslang)
+++    add_subdirectory(${SHADERC_GLSLANG_DIR} glslang EXCLUDE_FROM_ALL)
++   endif()
++   if (NOT TARGET glslang)
++     message(FATAL_ERROR "glslang was not found - required for compilation")

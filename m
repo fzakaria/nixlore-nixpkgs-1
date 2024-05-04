@@ -1,55 +1,88 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] k3s: update all versions, fix patches
-Date: Sat, 04 May 2024 20:56:41 +0000
-Message-ID: <309110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] k3s: fix go version patch
+Date: Sat, 04 May 2024 20:56:42 +0000
+Message-ID: <309110.patch.b099ab586fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <309110@nixpkgs.nixlore.dev>
+References: <309110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309110/commits/b099ab586fd90ab006fb5ae3adf3aaef950dd738
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Previously we attempted to ignore Kubernetes upstream build
+recommendations by reverting the commit in K3S that started trying to
+enforce them. This commit is no longer cleanly revertable.
 
-More information is available in commits, but fixes the k3s build process and bumps active versions to latest. Saw that folks were struggling with the update (https://github.com/NixOS/nixpkgs/issues/308061)
+Now we bypass the detection by overwriting the variable
+(`version.UpstreamGolang`) with the version we want to use instead (from
+the `go` input).
 
-## Things done
-
-Ran tests for all versions on x86_64-linux and aarch64-linux:
-
-```bash
-for version in 27 28 29; do; echo "Building $version"; nix build .#k3s_1_${version}; echo "Testing ${version}"; nix build .#k3s_1_${version}.passthru.tests.{single-node,multi-node,etcd}; done | tee k3s-build-test.out
-```
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows the package to be cleanly updated again.
 ---
+ .../networking/cluster/k3s/builder.nix           | 16 ++++------------
+ pkgs/top-level/all-packages.nix                  |  1 +
+ 2 files changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309110
-base-commit: 9a16693887ccd31954db78b2292a27a8483efff3
+diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+index b5f017b85b05..e4c7a42fd578 100644
+--- a/pkgs/applications/networking/cluster/k3s/builder.nix
++++ b/pkgs/applications/networking/cluster/k3s/builder.nix
+@@ -30,7 +30,6 @@ lib:
+ # It is likely we will have to split out additional builders for additional
+ # versions in the future, or customize this one further.
+ { lib
+-, fetchpatch
+ , makeWrapper
+ , socat
+ , iptables
+@@ -56,6 +55,7 @@ lib:
+ , sqlite
+ , nixosTests
+ , pkgsBuildBuild
++, go
+ }:
+ 
+ # k3s is a kinda weird derivation. One of the main points of k3s is the
+@@ -93,8 +93,9 @@ let
+ 
+   # https://github.com/k3s-io/k3s/blob/5fb370e53e0014dc96183b8ecb2c25a61e891e76/scripts/build#L19-L40
+   versionldflags = [
+-    "-X github.com/rancher/k3s/pkg/version.Version=v${k3sVersion}"
+-    "-X github.com/rancher/k3s/pkg/version.GitCommit=${lib.substring 0 8 k3sCommit}"
++    "-X github.com/k3s-io/k3s/pkg/version.Version=v${k3sVersion}"
++    "-X github.com/k3s-io/k3s/pkg/version.GitCommit=${lib.substring 0 8 k3sCommit}"
++    "-X github.com/k3s-io/k3s/pkg/version.UpstreamGolang=go${go.version}"
+     "-X k8s.io/client-go/pkg/version.gitVersion=v${k3sVersion}"
+     "-X k8s.io/client-go/pkg/version.gitCommit=${k3sCommit}"
+     "-X k8s.io/client-go/pkg/version.gitTreeState=clean"
+@@ -185,15 +186,6 @@ let
+     src = k3sRepo;
+     vendorHash = k3sVendorHash;
+ 
+-    patches =
+-      # Disable: Add runtime checking of golang version
+-      (fetchpatch {
+-        # https://github.com/k3s-io/k3s/pull/9054
+-        url = "https://github.com/k3s-io/k3s/commit/b297996b9252b02e56e9425f55f6becbf6bb7832.patch";
+-        hash = "sha256-xBOY2jnLhT9dtVKtq26V9QUnuX1q6E/9UcO9IaU719U=";
+-        revert = true;
+-      });
+-
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ libseccomp sqlite.dev ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0054b6f0a94..2ab0cf2033c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32216,6 +32216,7 @@ with pkgs;
+ 
+   inherit (callPackage ../applications/networking/cluster/k3s {
+     buildGoModule = buildGo121Module;
++    go = go_1_21;
+   }) k3s_1_26 k3s_1_27 k3s_1_28 k3s_1_29;
+   k3s = k3s_1_29;
+ 

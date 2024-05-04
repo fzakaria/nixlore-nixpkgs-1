@@ -1,17 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stevenblack-blocklist: 3.14.44 -> 3.14.71
-Date: Sat, 04 May 2024 15:07:06 +0000
-Message-ID: <309004.r2039372020@nixpkgs.nixlore.dev>
-In-Reply-To: <309004@nixpkgs.nixlore.dev>
-References: <309004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/intel-gpu-tools: init basic security wrapper
+Date: Sat, 04 May 2024 15:09:26 +0000
+Message-ID: <309049.c2094250269@nixpkgs.nixlore.dev>
+In-Reply-To: <309049@nixpkgs.nixlore.dev>
+References: <309049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309004#pullrequestreview-2039372020
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309049#issuecomment-2094250269
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Sorry force pushed from the wrong branch, didn't mean to ping everyone here! Will re-open a new PR.

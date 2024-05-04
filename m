@@ -1,53 +1,77 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
-Date: Sat, 04 May 2024 03:15:50 +0000
-Message-ID: <308951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] criterion: 2.4.1 -> 2.4.2
+Date: Sat, 04 May 2024 03:15:51 +0000
+Message-ID: <308951.patch.558c5c655973@nixpkgs.nixlore.dev>
+In-Reply-To: <308951@nixpkgs.nixlore.dev>
+References: <308951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951/commits/558c5c6559730420356ee6703c0c351b2f97d3fb
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- update criterion: `2.4.1` -> `2.4.2` (fix #283639)
-- add myself as maintainer
-- migrate to by-name
-- add version check
-- formatted with newer `nixfmt-rfc-style`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+criterion: follo wrap files revision
 ---
+ .../libraries/criterion/default.nix           | 34 +++++++++++++++++--
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308951
-base-commit: e049102f0fb2d47c888a2c1a4007b19c0d73cf96
+diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
+index 9b3304f6012f..ea8f56affc9d 100644
+--- a/pkgs/development/libraries/criterion/default.nix
++++ b/pkgs/development/libraries/criterion/default.nix
+@@ -2,15 +2,31 @@
+ , cmake, ninja, protobuf, libffi, libgit2, dyncall, nanomsg, nanopbMalloc
+ , python3Packages }:
+ 
+-stdenv.mkDerivation rec {
++let
++  # follow revisions defined in .wrap files
++  debugbreak = fetchFromGitHub {
++    owner = "MrAnno";
++    repo = "debugbreak";
++    rev = "83bf7e933311b88613cbaadeced9c2e2c811054a";
++    sha256 = "sha256-OPrPGBUZN73Nl5NMEf/nME843yTolt913yjut3rAos0=";
++  };
++
++  klib = fetchFromGitHub {
++    owner = "attractivechaos";
++    repo = "klib";
++    rev = "cdb7e9236dc47abf8da7ebd702cc6f7f21f0c502";
++    sha256 = "sha256-+GaI5nXz4jYI0rO17xDhNtFpLlGL2WzeSVLMfB6Cl6E=";
++  };
++
++in stdenv.mkDerivation rec {
+   pname = "criterion";
+-  version = "2.4.1";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Snaipe";
+     repo = "Criterion";
+     rev = "v${version}";
+-    sha256 = "KT1XvhT9t07/ubsqzrVUp4iKcpVc1Z+saGF4pm2RsgQ=";
++    sha256 = "sha256-5GH7AYjrnBnqiSmp28BoaM1Xmy8sPs1atfqJkGy3Yf0=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -31,6 +47,18 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  prePatch = ''
++    cp -r ${debugbreak} subprojects/debugbreak
++    cp -r ${klib} subprojects/klib
++
++    for dep in "debugbreak" "klib"; do
++      local meson="$dep/meson.build"
++
++      chmod +w subprojects/$dep
++      cp subprojects/packagefiles/$meson subprojects/$meson
++    done
++  '';
++
+   postPatch = ''
+     patchShebangs ci/isdir.py src/protocol/gen-pb.py
+   '';

@@ -1,15 +1,31 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rosa: 1.2.36 -> 1.2.38
-Date: Sat, 04 May 2024 02:49:56 +0000
-Message-ID: <308534.merged.1714790996@nixpkgs.nixlore.dev>
-In-Reply-To: <308534@nixpkgs.nixlore.dev>
-References: <308534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emilua: 0.6.0 -> 0.7.2
+Date: Sat, 04 May 2024 02:52:38 +0000
+Message-ID: <308155.rc1589862196@nixpkgs.nixlore.dev>
+In-Reply-To: <308155.patch.1f44a4b6abc1@nixpkgs.nixlore.dev>
+References: <308155@nixpkgs.nixlore.dev> <308155.patch.1f44a4b6abc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308155#discussion_r1589862196
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3e8db69144e291a3bfc74e205825b5bfd22ff0.
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -90,7 +93,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +  doCheck = true;
+> +
+> +  # Skipped test: libpsx
+> +  # Known issue with no-new-privs disabled in the Nix build environment.
+> +  checkPhase = ''
+> +  runHook preTest
+> +    meson test --print-errorlogs --no-suite libpsx
+> +  runHook postTest
+
+```suggestion
+  runHook preCheck
+    meson test --print-errorlogs --no-suite libpsx
+  runHook postCheck
+```

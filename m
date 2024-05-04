@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python312Packages.mkdocstrings-python: 1.9.2 -> 1.10.0
-Date: Sat, 04 May 2024 00:44:30 +0000
-Message-ID: <308928.patch.cb5b2f9aa368@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python312Packages.mkdocs-rss-plugin: 1.12.1 -> 1.12.2
+Date: Sat, 04 May 2024 00:44:31 +0000
+Message-ID: <308928.patch.1c2c9516fa70@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/cb5b2f9aa36815f3614e2cc2c4a5e320f1bbb18b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/1c2c9516fa706b75d531b0bcfeb6e254e08395b3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/python/compare/refs/tags/1.9.2...1.10.0
+Diff: https://github.com/Guts/mkdocs-rss-plugin/compare/refs/tags/1.12.1...1.12.2
 
-Changelog: https://github.com/mkdocstrings/python/blob/1.10.0/CHANGELOG.md
+Changelog: https://github.com/Guts/mkdocs-rss-plugin/blob/refs/tags/1.12.2/CHANGELOG.md
 ---
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
+ pkgs/development/python-modules/mkdocs-rss-plugin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index 7a57a73338ad..094713367e90 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
+index 5328c196c31e..a11dd831e8bb 100644
+--- a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
++++ b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.9.2";
-+  version = "1.10.0";
+   pname = "mkdocs-rss-plugin";
+-  version = "1.12.1";
++  version = "1.12.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Guts";
+     repo = "mkdocs-rss-plugin";
      rev = "refs/tags/${version}";
--    hash = "sha256-UJSDnkdohFn+U7i5fYiRVMLZZ8Nyb0fdihBZl2z2RBc=";
-+    hash = "sha256-sKRheGIR//kmiznHKsVGd35oSvGHgoocsbYCzDRv2Zs=";
+-    hash = "sha256-cLQfhMYW/9Eb+IamQIC7fZRTm/ORD8xbcrmKkSkUrMs=";
++    hash = "sha256-CeVt4Vkr3tGvWsDQtw8eAaRS5jBeDei0TrS5rViSCaI=";
    };
  
-   build-system = [ pdm-backend ];
+   postPatch = ''

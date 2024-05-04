@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.rsgeo: fixed build
-Date: Sat, 04 May 2024 12:35:38 +0000
-Message-ID: <307749.merged.1714826138@nixpkgs.nixlore.dev>
-In-Reply-To: <307749@nixpkgs.nixlore.dev>
-References: <307749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] picoc: 2015-05-04 -> 2.1-unstable-2018-06-05
+Date: Sat, 04 May 2024 13:22:21 +0000
+Message-ID: <307966.merged.1714828941@nixpkgs.nixlore.dev>
+In-Reply-To: <307966@nixpkgs.nixlore.dev>
+References: <307966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307749
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307966
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f58cd3e57844ac78cabb981b0b4997b474876a3.
+Merged into master as b8f096091b618b2954f35827bdc55cb0f2bb3579.

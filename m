@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thegentlegeek" <thegentlegeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wurlitzer: 3.0.3 -> 3.1.0
-Date: Sat, 04 May 2024 14:14:33 +0000
-Message-ID: <308995.merged.1714832073@nixpkgs.nixlore.dev>
-In-Reply-To: <308995@nixpkgs.nixlore.dev>
-References: <308995@nixpkgs.nixlore.dev>
+Subject: Package request: FreeShow
+Date: Sat, 04 May 2024 14:15:04 +0000
+Message-ID: <309046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308995
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309046
+X-GitHub-Login: thegentlegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4490f42857f95e1ab9d2714d0c3de2946ec76865.
+**Project description**
+
+A dynamic, user-friendly, and open-source presenter built for all of your presentations. Alternative to software like ProPresenter.
+
+**Metadata**
+
+* homepage URL: https://freeshow.app/
+* source URL: https://github.com/ChurchApps/FreeShow
+* license: GPLv3
+* platforms: Linux, macOS, Windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309046

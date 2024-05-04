@@ -1,28 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
-Date: Sat, 04 May 2024 17:30:54 +0000
-Message-ID: <309042.c2094319094@nixpkgs.nixlore.dev>
-In-Reply-To: <309042@nixpkgs.nixlore.dev>
-References: <309042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 6 -> 7
+Date: Sat, 04 May 2024 17:41:46 +0000
+Message-ID: <308809.r2039521549@nixpkgs.nixlore.dev>
+In-Reply-To: <308809@nixpkgs.nixlore.dev>
+References: <308809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#issuecomment-2094319094
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308809#pullrequestreview-2039521549
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> 
-> after:
-> 
-> ```
-> 
-> GPU 1: NVIDIA GeForce RTX 3060 Lite Hash Rate [Discrete]
-> 
-> GPU 2: AMD Raphael @ 0.60 GHz [Integrated]
-> 
-> ```
-> 
+The build did not change so my review does not change.
 
-Excited for the GPU detection to work again. Thanks :)
+Reviewed-by: schuelermine <schuelermine@users.noreply.github.com>

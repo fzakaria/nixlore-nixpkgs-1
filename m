@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "James Taranto" <taranto.james@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-23.11] typos-lsp: init at 0.1.12
-Date: Sat, 04 May 2024 22:38:52 +0000
-Message-ID: <309138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] maintainers: add tarantoj
+Date: Sat, 04 May 2024 22:38:53 +0000
+Message-ID: <309138.patch.9b99be3d1ae0@nixpkgs.nixlore.dev>
+In-Reply-To: <309138@nixpkgs.nixlore.dev>
+References: <309138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309138/commits/9b99be3d1ae028ffa93fbe0da1f3613aa328c3d8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #289022.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1a5fce43cf3ebb9ddf64b7975ce3eb25b375f711)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/309138
-base-commit: b980b91038fc4b09067ef97bbe5ad07eecca1e76
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f850a16fc0d2..25a1ca738278 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17760,6 +17760,12 @@
+     githubId = 11619234;
+     name = "Sergey Volkov";
+   };
++  tarantoj = {
++    email = "taranto.james@gmail.com";
++    github = "tarantoj";
++    githubId = 13129552;
++    name = "James Taranto";
++  };
+   tari = {
+     email = "peter@taricorp.net";
+     github = "tari";

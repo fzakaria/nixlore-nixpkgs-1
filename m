@@ -1,48 +1,138 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] po4a: 0.62 -> 0.71
-Date: Sat, 04 May 2024 08:51:15 +0000
-Message-ID: <309008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] po4a: formatting cleanup
+Date: Sat, 04 May 2024 08:51:16 +0000
+Message-ID: <309008.patch.b7ef78ce9adb@nixpkgs.nixlore.dev>
+In-Reply-To: <309008@nixpkgs.nixlore.dev>
+References: <309008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309008/commits/b7ef78ce9adba9bdc670aecba40f4670f6f90dfb
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I only tested that po4a itself work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/perl-modules/Po4a/default.nix | 69 ++++++++++++++++---
+ 1 file changed, 61 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309008
-base-commit: 158b4a04bed734e26ace3f2c306a2c286276c551
+diff --git a/pkgs/development/perl-modules/Po4a/default.nix b/pkgs/development/perl-modules/Po4a/default.nix
+index 38569204f5a8..e73874749705 100644
+--- a/pkgs/development/perl-modules/Po4a/default.nix
++++ b/pkgs/development/perl-modules/Po4a/default.nix
+@@ -1,15 +1,37 @@
+-{ stdenv, lib, fetchurl, docbook_xsl, docbook_xsl_ns, gettext, libxslt, glibcLocales, docbook_xml_dtd_412, docbook_sgml_dtd_41, opensp, bash
+-, perl, buildPerlPackage, ModuleBuild, TextWrapI18N, LocaleGettext, TermReadKey, SGMLSpm, UnicodeLineBreak, PodParser, YAMLTiny
+-, fetchpatch, writeShellScriptBin
++{ stdenv
++, lib
++, fetchurl
++, docbook_xsl
++, docbook_xsl_ns
++, gettext
++, libxslt
++, glibcLocales
++, docbook_xml_dtd_412
++, docbook_sgml_dtd_41
++, opensp
++, bash
++, perl
++, buildPerlPackage
++, ModuleBuild
++, TextWrapI18N
++, LocaleGettext
++, SGMLSpm
++, UnicodeLineBreak
++, PodParser
++, YAMLTiny
++, fetchpatch
++, writeShellScriptBin
+ }:
+ 
+ buildPerlPackage rec {
+   pname = "po4a";
+   version = "0.62";
++
+   src = fetchurl {
+     url = "https://github.com/mquinson/po4a/releases/download/v${version}/po4a-${version}.tar.gz";
+     sha256 = "0eb510a66f59de68cf7a205342036cc9fc08b39334b91f1456421a5f3359e68b";
+   };
++
+   patches = [
+     (fetchpatch {
+       # make devdoc output reproducible
+@@ -20,25 +42,54 @@ buildPerlPackage rec {
+   ];
+ 
+   strictDeps = true;
++
+   nativeBuildInputs =
+     # the tests for the tex-format use kpsewhich -- texlive's file finding utility.
+     # We don't want to depend on texlive here, so we replace it with a minimal
+     # shellscript that suffices for the tests in t/fmt/tex/, i.e. it looks up
+     # article.cls to an existing file, but doesn't find article-wrong.cls.
+-    let kpsewhich-stub = writeShellScriptBin "kpsewhich"
+-      ''[[ $1 = "article.cls" ]] && echo /dev/null'';
++    let
++      kpsewhich-stub = writeShellScriptBin "kpsewhich"
++        ''[[ $1 = "article.cls" ]] && echo /dev/null'';
+     in
+-    [ gettext libxslt docbook_xsl docbook_xsl_ns ModuleBuild docbook_xml_dtd_412 docbook_sgml_dtd_41 opensp kpsewhich-stub glibcLocales ];
+-  propagatedBuildInputs = lib.optional (!stdenv.hostPlatform.isMusl) TextWrapI18N ++ [ LocaleGettext SGMLSpm UnicodeLineBreak PodParser YAMLTiny ];
++    [
++      gettext
++      libxslt
++      docbook_xsl
++      docbook_xsl_ns
++      ModuleBuild
++      docbook_xml_dtd_412
++      docbook_sgml_dtd_41
++      opensp
++      kpsewhich-stub
++      glibcLocales
++    ];
++
+   # TODO: TermReadKey was temporarily removed from propagatedBuildInputs to unfreeze the build
++  propagatedBuildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) [
++    TextWrapI18N
++  ] ++ [
++    LocaleGettext
++    SGMLSpm
++    UnicodeLineBreak
++    PodParser
++    YAMLTiny
++  ];
++
+   buildInputs = [ bash ];
++
+   LC_ALL = "en_US.UTF-8";
+   SGML_CATALOG_FILES = "${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml";
++
+   preConfigure = ''
+     touch Makefile.PL
+     export PERL_MB_OPT="--install_base=$out --prefix=$out"
+   '';
+-  buildPhase = "perl Build.PL --install_base=$out --install_path=\"lib=$out/${perl.libPrefix}\"; ./Build build";
++
++  buildPhase = ''
++    perl Build.PL --install_base=$out --install_path="lib=$out/${perl.libPrefix}"
++    ./Build build
++  '';
+ 
+   # Disabling tests on musl
+   # Void linux package have investigated the failure and tracked it down to differences in gettext behavior. They decided to disable tests.
+@@ -53,12 +104,14 @@ buildPerlPackage rec {
+     export SGML_CATALOG_FILES=${docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat
+     ./Build test
+   '';
++
+   installPhase = ''
+     ./Build install
+     for f in $out/bin/*; do
+       substituteInPlace $f --replace "#! /usr/bin/env perl" "#!${perl}/bin/perl"
+     done
+   '';
++
+   meta = {
+     description = "Tools for helping translation of documentation";
+     homepage = "https://po4a.org";

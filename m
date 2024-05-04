@@ -1,28 +1,19 @@
-From: "Sicheng-Pan" <Sicheng-Pan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libretro.ppsspp: system ffmpeg cause glitches
-Date: Sat, 04 May 2024 20:42:10 +0000
-Message-ID: <309107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: init at 1.1.0
+Date: Sat, 04 May 2024 20:45:09 +0000
+Message-ID: <309103.c2094374637@nixpkgs.nixlore.dev>
+In-Reply-To: <309103@nixpkgs.nixlore.dev>
+References: <309103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309107
-X-GitHub-Login: Sicheng-Pan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309103#issuecomment-2094374637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-System ffmpeg leads to severe glitches in ppsspp with libretro.
+Result of `nixpkgs-review pr 309103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-See #304616
+  1 package built:
 
-### Notify maintainers
-@aanderse @edwtjo @thiagokokada 
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309107
+- misconfig-mapper

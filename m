@@ -1,54 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] python312Packages.zigpy: 0.63.5 -> 0.64.0
-Date: Sat, 04 May 2024 22:10:22 +0000
-Message-ID: <309131.patch.e3ed1d5c3849@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] home-assistant.intents: 2024.4.3 -> 2024.4.24
+Date: Sat, 04 May 2024 22:10:23 +0000
+Message-ID: <309131.patch.8bcc51b1470f@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/e3ed1d5c38495a31892b438c6b03706300c42e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/8bcc51b1470f05c7b170aeea233d0486f2013f8d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy/releases/tag/0.64.0
 ---
- pkgs/development/python-modules/zigpy/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 0a32dea6649a..3cc9a89e70b3 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 744adc8b4973..e72240cd6b83 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.63.5";
-+  version = "0.64.0";
+   pname = "home-assistant-intents";
+-  version = "2024.4.3";
++  version = "2024.4.24";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-iZxHXxheyoA5vo0Pxojs7QE8rSyTpsYpJ6/OzDSZJ20=";
-+    hash = "sha256-4p/CUAZQLiADWzjXMOeYUX0OJgZczHrI2/sVRuXiFSI=";
+   disabled = pythonOlder "3.9";
+@@ -29,8 +29,9 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "home-assistant";
+     repo = "intents-package";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-hcstD1qkngZAl/jKLez+4qDs/ZIandkVkY2jrvZqph8=";
++    # https://github.com/home-assistant/intents-package/issues/3
++    rev = "a68176a189c3def87cb11ad39baacea2440ce668";
++    hash = "sha256-SUIJWoA0ltg+bjYn4J5kvAk4Eh23uxEcdxonkTSV0m0=";
+     fetchSubmodules = true;
    };
  
-   postPatch = ''
-@@ -72,10 +72,8 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # # Our two manual scans succeeded and the periodic one was attempted
--    # assert len(mock_scan.mock_calls) == 3
--    # AssertionError: assert 4 == 3
--    "test_periodic_scan_priority"
-+    # assert quirked.quirk_metadata.quirk_location.endswith("zigpy/tests/test_quirks_v2.py]-line:104") is False
-+    "test_quirks_v2"
-   ];
- 
-   disabledTestPaths = [

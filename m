@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: 0.37.11 -> 0.37.12
-Date: Sat, 04 May 2024 13:35:05 +0000
-Message-ID: <309033.c2094203465@nixpkgs.nixlore.dev>
-In-Reply-To: <309033@nixpkgs.nixlore.dev>
-References: <309033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nbdev: 2.3.14 -> 2.3.20
+Date: Sat, 04 May 2024 13:35:36 +0000
+Message-ID: <308597.r2039353643@nixpkgs.nixlore.dev>
+In-Reply-To: <308597@nixpkgs.nixlore.dev>
+References: <308597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309033#issuecomment-2094203465
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308597#pullrequestreview-2039353643
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

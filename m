@@ -1,25 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
-Date: Sat, 04 May 2024 15:42:45 +0000
-Message-ID: <309042.rc1590008187@nixpkgs.nixlore.dev>
-In-Reply-To: <309042.patch.b413c925a0fd@nixpkgs.nixlore.dev>
-References: <309042@nixpkgs.nixlore.dev> <309042.patch.b413c925a0fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
+Date: Sat, 04 May 2024 15:54:48 +0000
+Message-ID: <309006.rc1590009716@nixpkgs.nixlore.dev>
+In-Reply-To: <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
+References: <309006@nixpkgs.nixlore.dev> <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#discussion_r1590008187
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#discussion_r1590009716
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
-> @@ -118,6 +120,8 @@ stdenv'.mkDerivation (finalAttrs: {
->  
->    cmakeFlags = [
->      (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
-> +    (lib.cmakeOptionType "filepath" "CUSTOM_PCI_IDS_PATH" "${hwdata}/share/hwdata/pci.ids")
+> diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  # https://github.com/Illumina/DRAGMAP/issues/63
+> +  patches = [ ./cstdint.patch ];
+> +
+> +  GTEST_INCLUDEDIR = "${gtest.dev}/include";
+> +  CPPFLAGS = "-I ${boost.dev}/include";
+> +  LDFLAGS = "-L ${boost.out}/lib";
+> +
+> +  installPhase = ''
 
-looks like we're only including hwdata in build inputs for linux atm, can move that to the linux section with libdrm too... 
-
-EDIT: Its in linux only section because fastfetch only uses it for gpu detection on linux.
-https://github.com/search?q=repo%3Afastfetch-cli%2Ffastfetch%20hwdata&type=code
+Shouldn't this be the `postInstall` ?

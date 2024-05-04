@@ -1,31 +1,35 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] labwc-gtktheme: unstable-2022-07-17 -> 0-unstable-2022-07-17
+Subject: [PATCH 1/2] maintainers: add cjshearer
 Date: Sat, 04 May 2024 22:02:32 +0000
-Message-ID: <309129.patch.6e045bdb7b10@nixpkgs.nixlore.dev>
-In-Reply-To: <309129@nixpkgs.nixlore.dev>
-References: <309129@nixpkgs.nixlore.dev>
+Message-ID: <309130.patch.7fa3c4caff9c@nixpkgs.nixlore.dev>
+In-Reply-To: <309130@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309129/commits/6e045bdb7b1001bce82f7881d31fb3cf12611b7c
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130/commits/7fa3c4caff9c0852085528e90c0e9da990c7693c
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/labwc-gtktheme/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/la/labwc-gtktheme/package.nix b/pkgs/by-name/la/labwc-gtktheme/package.nix
-index 2d4dd3351840..0e9645e59628 100644
---- a/pkgs/by-name/la/labwc-gtktheme/package.nix
-+++ b/pkgs/by-name/la/labwc-gtktheme/package.nix
-@@ -9,7 +9,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "labwc-gtktheme";
--  version = "unstable-2022-07-17";
-+  version = "0-unstable-2022-07-17";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 96cee3a89273..75ab1517e779 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3762,6 +3762,12 @@
+     githubId = 136485;
+     name = "Chad Jablonski";
+   };
++  cjshearer = {
++    email = "cjshearer@live.com";
++    github = "cjshearer";
++    githubId = 7173077;
++    name = "Cody Shearer";
++  };
+   ck3d = {
+     email = "ck3d@gmx.de";
+     github = "ck3d";

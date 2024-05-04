@@ -1,45 +1,27 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_zx_7.2.3_=E2=86=92_8.1.2?=
-Date: Sat, 04 May 2024 14:44:33 +0000
-Message-ID: <309047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/backport: Add checkboxes for acceptable and unacceptable changes
+Date: Sat, 04 May 2024 14:45:34 +0000
+Message-ID: <309032.rc1590000065@nixpkgs.nixlore.dev>
+In-Reply-To: <309032.rc1589989328@nixpkgs.nixlore.dev>
+References: <309032@nixpkgs.nixlore.dev> <309032.rc1589989328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309047
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309032#discussion_r1590000065
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: zx
-- Latest released version: **[google/zx v8.1.2](https://github.com/google/zx/releases/tag/8.1.2)**
-  **Changelog**:
-    - [google/zx v8.1.1](https://github.com/google/zx/releases/tag/8.1.1)
-    - [google/zx v8.1.0](https://github.com/google/zx/releases/tag/8.1.0)
-    - [google/zx v8.0.2](https://github.com/google/zx/releases/tag/8.0.2)
-    - [google/zx v8.0.1](https://github.com/google/zx/releases/tag/8.0.1)
-    - **[google/zx v8.0.0](https://github.com/google/zx/releases/tag/8.0.0)**:
-        - includes breaking changes at the API level; unsure of whether this deserves being mentioned on release notes or not;
-        - now uses [esbuild](https://github.com/evanw/esbuild); unsure of whether this impacts packaging (too much).
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -31,5 +31,26 @@ jobs:
+> [...]
+> +            * [ ] The PR deserves an addition to the release notes
+> +            * [ ] The PR will cause a state migration which risks the loss of user data
+> +
+> +            Reasons why a breaking change still needs to be backported:
+> +
+> +            * [ ] The PR updates security critical applications, such as `firefox` and `chromium`
+> +            * [ ] The PR is required to continue interoperating with external services, such as `spotify`, `steam`, and `discord`
+> +            * [ ] Other, detailed in a comment below
 
-- Current version on the unstable channel: 7.2.3
-- Current version on the stable/release channel: 7.2.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-(admittedly not easy, given how short the package name is and how GitHub search works; I apologize in advance if I missed something)
-
-**Notify maintainers**
-@hlolli
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309047
+Can we extend the workflow to have the bot comment on all PRs targeting `release-xx.yy` and `staging-xx.yy` with a similar checklist?

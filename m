@@ -1,76 +1,77 @@
 From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] pythonPackages.flask-multipass: init at 0.5.4
-Date: Sat, 04 May 2024 16:54:36 +0000
-Message-ID: <309071.patch.87c14c9ab604@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] pythonPackages.flask-pluginengine: init at 0.5
+Date: Sat, 04 May 2024 16:54:37 +0000
+Message-ID: <309071.patch.2bf40ab437e1@nixpkgs.nixlore.dev>
 In-Reply-To: <309071@nixpkgs.nixlore.dev>
 References: <309071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/87c14c9ab604455ef635bc41f4e7a259102d66ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/2bf40ab437e10ffdbf7382855cce6e403ad40d7a
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-multipass/default.nix               | 37 +++++++++++++++++++
+ .../flask-pluginengine/default.nix            | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-multipass/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-pluginengine/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-multipass/default.nix b/pkgs/development/python-modules/flask-multipass/default.nix
+diff --git a/pkgs/development/python-modules/flask-pluginengine/default.nix b/pkgs/development/python-modules/flask-pluginengine/default.nix
 new file mode 100644
-index 000000000000..08006b1612e7
+index 000000000000..9352ede95cc6
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-multipass/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/flask-pluginengine/default.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, python3
 +, fetchFromGitHub
 +}:
 +
 +python3.pkgs.buildPythonPackage rec {
-+  pname = "flask-multipass";
-+  version = "0.5.4";
++  pname = "flask-pluginengine";
++  version = "0.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "indico";
-+    repo = "flask-multipass";
++    repo = "flask-pluginengine";
 +    rev = "v${version}";
-+    hash = "sha256-MxJIprLqRLVLTZeslMccJFxVjXCJxb3iH6PRIMJSChI=";
++    hash = "sha256-O41z1GYA4pau6UP2rw4aU4SMr3sXsn4yd+yMvVNwT0k=";
 +  };
 +
 +  nativeBuildInputs = [
 +    python3.pkgs.setuptools
 +    python3.pkgs.wheel
++    python3.pkgs.importlib-metadata
 +  ];
 +
 +  propagatedBuildInputs = [
 +    python3.pkgs.flask
 +  ];
 +
-+  pythonImportsCheck = [ "flask_multipass" ];
++  pythonImportsCheck = [ "flask_pluginengine" ];
 +
 +  meta = with lib; {
-+    description = "Multi-backend authentication system for Flask";
-+    homepage = "https://github.com/indico/flask-multipass";
-+    changelog = "https://github.com/indico/flask-multipass/blob/${src.rev}/CHANGES.rst";
++    description = "Plugin system for Flask applications";
++    homepage = "https://github.com/indico/flask-pluginengine";
++    changelog = "https://github.com/indico/flask-pluginengine/blob/${src.rev}/CHANGES.rst";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ thubrecht ];
-+    mainProgram = "flask-multipass";
++    mainProgram = "flask-pluginengine";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2832c39dd64b..0c6951c0a536 100644
+index 0c6951c0a536..e7e27283e30b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4309,6 +4309,8 @@ self: super: with self; {
+@@ -4319,6 +4319,8 @@ self: super: with self; {
  
-   flask-mongoengine = callPackage ../development/python-modules/flask-mongoengine { };
+   flask-paranoid = callPackage ../development/python-modules/flask-paranoid { };
  
-+  flask-multipass = callPackage ../development/python-modules/flask-multipass { };
++  flask-pluginengine = callPackage ../development/python-modules/flask-pluginengine { };
 +
-   flask-mysqldb = callPackage ../development/python-modules/flask-mysqldb { };
+   flask-principal = callPackage ../development/python-modules/flask-principal { };
  
-   flask-openid = callPackage ../development/python-modules/flask-openid { };
+   flask-pymongo = callPackage ../development/python-modules/flask-pymongo { };

@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] python312Packages.bluetooth-auto-recovery: 1.4.1 -> 1.4.2
-Date: Sat, 04 May 2024 22:10:13 +0000
-Message-ID: <309131.patch.5c283b791861@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] python312Packages.deebot-client: 7.0.0 -> 7.1.0
+Date: Sat, 04 May 2024 22:10:14 +0000
+Message-ID: <309131.patch.19465308bbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/5c283b791861d7279a259110a2eb60deb7722149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/19465308bbb20d65777351c43b3e582c3b0c5cde
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/bluetooth-auto-recovery/blob/v1.4.2/CHANGELOG.md
+https://github.com/DeebotUniverse/client.py/releases/tag/7.1.0
 ---
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
+ pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index a3e137cae493..861aaab2d138 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 31c5b2d4e959..6ee1ae0cc4ee 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "1.4.1";
-+  version = "1.4.2";
+   pname = "deebot-client";
+-  version = "7.0.0";
++  version = "7.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "bluetooth-auto-recovery";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4LgEb90QsjTMsVat6fe9B3b6f93bHTgJgQNsRbyti2M=";
-+    hash = "sha256-JaFazXjbHohj4+rPkQA/SaBP0irHrre3vaCqz7T2bwE=";
+   disabled = pythonOlder "3.12";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RlLWC1TLjrwQ7t727WpjePJA1zGj4460Ioj6efm/jSw=";
++    hash = "sha256-x4P0hFsyo/QLQA+MOecbiKfZ/5TL6WKWXftsLz9XBA4=";
    };
  
-   postPatch = ''
+   build-system = [

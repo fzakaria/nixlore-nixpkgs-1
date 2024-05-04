@@ -1,44 +1,35 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.pyelftools: fix license metadata
-Date: Sat, 04 May 2024 06:31:18 +0000
-Message-ID: <308994.patch.facc9ddaafb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] autoPatchelfHook: allow building on all platforms
+Date: Sat, 04 May 2024 06:31:19 +0000
+Message-ID: <308994.patch.570292ef6da7@nixpkgs.nixlore.dev>
 In-Reply-To: <308994@nixpkgs.nixlore.dev>
 References: <308994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994/commits/facc9ddaafb2aac1bbe465525d7892eb41e3ce21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994/commits/570292ef6da79694321670f2e4ccf8e2c98e72c6
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This change allows using autoPatchelfHook in nativeBuildInputs when
+cross-compiling from non-Linux platform. Technically, the hook is
+platform-independent and only limited by the dependencies, namely
+patchelf (`platforms = all`) and pyelftools (inherits from python, that
+is, `platforms = linux ++ darwin ++ windows`).
 ---
- .../python-modules/pyelftools/default.nix            | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-index 063215f5bc6e..85110fdf94aa 100644
---- a/pkgs/development/python-modules/pyelftools/default.nix
-+++ b/pkgs/development/python-modules/pyelftools/default.nix
-@@ -38,12 +38,18 @@ buildPythonPackage rec {
-     "elftools"
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 012ca8aaf600..cefad4d25783 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -193,7 +193,6 @@ with pkgs;
+       pythonInterpreter = "${python3.withPackages (ps: [ ps.pyelftools ])}/bin/python";
+       autoPatchelfScript = ../build-support/setup-hooks/auto-patchelf.py;
+     };
+-    meta.platforms = lib.platforms.linux;
+   } ../build-support/setup-hooks/auto-patchelf.sh;
  
--  meta = with lib; {
-+  meta = {
-     description = "Python library for analyzing ELF files and DWARF debugging information";
-     homepage = "https://github.com/eliben/pyelftools";
-     changelog = "https://github.com/eliben/pyelftools/blob/v${version}/CHANGES";
--    license = licenses.publicDomain;
--    maintainers = with maintainers; [ igsha pamplemousse ];
-+    license = with lib.licenses; [
-+      # Public domain with Unlicense waiver.
-+      unlicense
-+      # pyelftools bundles construct library that is licensed under MIT license.
-+      # See elftools/construct/{LICENSE,README} in the source code.
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ igsha pamplemousse ];
-     mainProgram = "readelf.py";
-   };
- }
+   tomato-c = callPackage ../applications/misc/tomato-c { };

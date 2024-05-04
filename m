@@ -1,54 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.types-beautifulsoup4: format with nixfmt
-Date: Sat, 04 May 2024 10:14:56 +0000
-Message-ID: <309017.patch.0fd633a1a7fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.types-beautifulsoup4: refactor
+Date: Sat, 04 May 2024 10:14:57 +0000
+Message-ID: <309017.patch.07dff8f7d65d@nixpkgs.nixlore.dev>
 In-Reply-To: <309017@nixpkgs.nixlore.dev>
 References: <309017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309017/commits/0fd633a1a7fdb3d986f59a1fdeeb2dd5a369ac55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309017/commits/07dff8f7d65d5fc02346e68efa45a2dfa50e3fb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../types-beautifulsoup4/default.nix            | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../python-modules/types-beautifulsoup4/default.nix        | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/types-beautifulsoup4/default.nix b/pkgs/development/python-modules/types-beautifulsoup4/default.nix
-index 4ac5808d968f..9b9823d105b2 100644
+index 9b9823d105b2..24a48b3bdca9 100644
 --- a/pkgs/development/python-modules/types-beautifulsoup4/default.nix
 +++ b/pkgs/development/python-modules/types-beautifulsoup4/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, types-html5lib
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  types-html5lib,
+@@ -2,20 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   types-html5lib,
  }:
  
  buildPythonPackage rec {
-@@ -14,16 +15,12 @@ buildPythonPackage rec {
+   pname = "types-beautifulsoup4";
+   version = "4.12.0.20240504";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
      hash = "sha256-17evTMxS/CJ4TTOlKWleNDKam91dtqZJybJcssOhSNU=";
    };
  
--  propagatedBuildInputs = [
--    types-html5lib
--  ];
-+  propagatedBuildInputs = [ types-html5lib ];
+-  propagatedBuildInputs = [ types-html5lib ];
++  build-system = [ setuptools ];
++
++  dependencies = [ types-html5lib ];
  
    # Module has no tests
    doCheck = false;
- 
--  pythonImportsCheck = [
--    "bs4-stubs"
--  ];
-+  pythonImportsCheck = [ "bs4-stubs" ];
- 
-   meta = with lib; {
-     description = "Typing stubs for beautifulsoup4";

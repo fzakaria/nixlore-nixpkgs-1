@@ -1,27 +1,27 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/quickwit: init
-Date: Sat, 04 May 2024 02:20:53 +0000
-Message-ID: <307808.rc1589856292@nixpkgs.nixlore.dev>
-In-Reply-To: <307808.rc1589852104@nixpkgs.nixlore.dev>
-References: <307808@nixpkgs.nixlore.dev> <307808.rc1589852104@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 02:21:00 +0000
+Message-ID: <307808.rc1589856301@nixpkgs.nixlore.dev>
+In-Reply-To: <307808.rc1589804441@nixpkgs.nixlore.dev>
+References: <307808@nixpkgs.nixlore.dev> <307808.rc1589804441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#discussion_r1589856292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#discussion_r1589856301
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/quickwit.nix b/nixos/tests/quickwit.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/nixos/modules/services/search/quickwit.nix b/nixos/modules/services/search/quickwit.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +  name = "quickwit";
+> +    environmentFile = mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
+> +      description = "Environment file to pass to the systemd service.";
+> +    };
 > +
-> +  nodes.machine = { config, pkgs, ... }: {
-> +    services.quickwit = {
-> +      enable = true;
-> +      settings = {
-> +        Listen = "127.0.0.1";
-> +        Port = 7280;
+> +    settings = mkOption {
+> +      description = "Quickwit settings.";
 
-I fixed this
+I added this

@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] opustags: 1.9.0 -> 1.10.0
-Date: Sat, 04 May 2024 00:45:49 +0000
-Message-ID: <308928.patch.492f7b448438@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] guile-lzlib: 0.0.2 -> 0.3.0
+Date: Sat, 04 May 2024 00:45:50 +0000
+Message-ID: <308928.patch.6b66d6196378@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/492f7b4484384b979358c29e571418ba49c2e838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/6b66d619637859e5d25ef453ab8669dc2deb4d51
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/opustags/default.nix | 4 ++--
+ pkgs/by-name/gu/guile-lzlib/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/opustags/default.nix b/pkgs/applications/audio/opustags/default.nix
-index 314d475a04ed..7978e4864ac4 100644
---- a/pkgs/applications/audio/opustags/default.nix
-+++ b/pkgs/applications/audio/opustags/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/by-name/gu/guile-lzlib/package.nix b/pkgs/by-name/gu/guile-lzlib/package.nix
+index f60a03b6da90..701c364da712 100644
+--- a/pkgs/by-name/gu/guile-lzlib/package.nix
++++ b/pkgs/by-name/gu/guile-lzlib/package.nix
+@@ -10,11 +10,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "opustags";
--  version = "1.9.0";
-+  version = "1.10.0";
+   pname = "guile-lzlib";
+-  version = "0.0.2";
++  version = "0.3.0";
  
-   src = fetchFromGitHub {
-     owner = "fmang";
-     repo = "opustags";
-     rev = version;
--    sha256 = "sha256-cRDyE6/nv8g0OWxZ/AqfwVrk3cSIycvbjvQm9CyQK7g=";
-+    sha256 = "sha256-2t6fhA1s1sKpHTmaMtK+DZ8xLpS6ntq33b4ycuMc8x8=";
+   src = fetchurl {
+     url = "https://notabug.org/guile-lzlib/guile-lzlib/archive/${version}.tar.gz";
+-    hash = "sha256-hiPbd9RH57n/v8vCiDkOcGprGomxFx2u1gh0z+x+T4c=";
++    hash = "sha256-p/mcjSoUPgXqItstyLnObCfK6UIWK0XuMBXtkCevD/I=";
    };
  
- 
+   strictDeps = true;

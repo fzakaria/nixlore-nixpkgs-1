@@ -1,88 +1,65 @@
 From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] k3s: fix go version patch
-Date: Sat, 04 May 2024 20:56:42 +0000
-Message-ID: <309110.patch.b099ab586fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] k3s_1_29: 1.29.3+k3s1 -> 1.29.4+k3s1
+Date: Sat, 04 May 2024 20:56:43 +0000
+Message-ID: <309110.patch.9de66e2ea5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <309110@nixpkgs.nixlore.dev>
 References: <309110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309110/commits/b099ab586fd90ab006fb5ae3adf3aaef950dd738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309110/commits/9de66e2ea5a5c31a9fd51ea3e03db31a71870168
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously we attempted to ignore Kubernetes upstream build
-recommendations by reverting the commit in K3S that started trying to
-enforce them. This commit is no longer cleanly revertable.
-
-Now we bypass the detection by overwriting the variable
-(`version.UpstreamGolang`) with the version we want to use instead (from
-the `go` input).
-
-This allows the package to be cleanly updated again.
 ---
- .../networking/cluster/k3s/builder.nix           | 16 ++++------------
- pkgs/top-level/all-packages.nix                  |  1 +
- 2 files changed, 5 insertions(+), 12 deletions(-)
+ .../cluster/k3s/1_29/chart-versions.nix          |  8 ++++----
+ .../networking/cluster/k3s/1_29/versions.nix     | 16 ++++++++--------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index b5f017b85b05..e4c7a42fd578 100644
---- a/pkgs/applications/networking/cluster/k3s/builder.nix
-+++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -30,7 +30,6 @@ lib:
- # It is likely we will have to split out additional builders for additional
- # versions in the future, or customize this one further.
- { lib
--, fetchpatch
- , makeWrapper
- , socat
- , iptables
-@@ -56,6 +55,7 @@ lib:
- , sqlite
- , nixosTests
- , pkgsBuildBuild
-+, go
- }:
- 
- # k3s is a kinda weird derivation. One of the main points of k3s is the
-@@ -93,8 +93,9 @@ let
- 
-   # https://github.com/k3s-io/k3s/blob/5fb370e53e0014dc96183b8ecb2c25a61e891e76/scripts/build#L19-L40
-   versionldflags = [
--    "-X github.com/rancher/k3s/pkg/version.Version=v${k3sVersion}"
--    "-X github.com/rancher/k3s/pkg/version.GitCommit=${lib.substring 0 8 k3sCommit}"
-+    "-X github.com/k3s-io/k3s/pkg/version.Version=v${k3sVersion}"
-+    "-X github.com/k3s-io/k3s/pkg/version.GitCommit=${lib.substring 0 8 k3sCommit}"
-+    "-X github.com/k3s-io/k3s/pkg/version.UpstreamGolang=go${go.version}"
-     "-X k8s.io/client-go/pkg/version.gitVersion=v${k3sVersion}"
-     "-X k8s.io/client-go/pkg/version.gitCommit=${k3sCommit}"
-     "-X k8s.io/client-go/pkg/version.gitTreeState=clean"
-@@ -185,15 +186,6 @@ let
-     src = k3sRepo;
-     vendorHash = k3sVendorHash;
- 
--    patches =
--      # Disable: Add runtime checking of golang version
--      (fetchpatch {
--        # https://github.com/k3s-io/k3s/pull/9054
--        url = "https://github.com/k3s-io/k3s/commit/b297996b9252b02e56e9425f55f6becbf6bb7832.patch";
--        hash = "sha256-xBOY2jnLhT9dtVKtq26V9QUnuX1q6E/9UcO9IaU719U=";
--        revert = true;
--      });
--
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ libseccomp sqlite.dev ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0054b6f0a94..2ab0cf2033c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32216,6 +32216,7 @@ with pkgs;
- 
-   inherit (callPackage ../applications/networking/cluster/k3s {
-     buildGoModule = buildGo121Module;
-+    go = go_1_21;
-   }) k3s_1_26 k3s_1_27 k3s_1_28 k3s_1_29;
-   k3s = k3s_1_29;
- 
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
+index 1acca4d0e101..7595645c35b5 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/chart-versions.nix
+@@ -1,10 +1,10 @@
+ {
+     traefik-crd  = {
+-        url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-25.0.2+up25.0.0.tgz";
+-        sha256 = "0jygzsn5pxzf7423x5iqfffgx5xvm7c7hfck46y7vpv1fdkiipcq";
++        url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-25.0.3+up25.0.0.tgz";
++        sha256 = "1z693i4kd3jyf26ccnb0sxjyxadipl6k13n7jyg5v4y93fv1rpdw";
+     };
+     traefik = {
+-        url = "https://k3s.io/k3s-charts/assets/traefik/traefik-25.0.2+up25.0.0.tgz";
+-        sha256 = "1g9n19lnqdkmbbr3rnbwc854awha0kqqfwyxanyx1lg5ww8ldp89";
++        url = "https://k3s.io/k3s-charts/assets/traefik/traefik-25.0.3+up25.0.0.tgz";
++        sha256 = "1a24qlp7c6iri72ka1i37l1lzn13xibrd26dy295z2wzr55gg7if";
+     };
+ }
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+index cf1f57e0fe60..31dd51fa9ca6 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+@@ -1,14 +1,14 @@
+ {
+-  k3sVersion = "1.29.3+k3s1";
+-  k3sCommit = "8aecc26b0f167d5e9e4e9fbcfd5a471488bf5957";
+-  k3sRepoSha256 = "12285mhwi6cifsw3gjxxmd1g2i5f7vkdgzdc6a78rkvnx7z1j3p3";
+-  k3sVendorHash = "sha256-pID2h/rvvKyfHWoglYPbbliAby+9R2zoh7Ajd36qjVQ=";
++  k3sVersion = "1.29.4+k3s1";
++  k3sCommit = "94e29e2ef5d79904f730e2024c8d1682b901b2d5";
++  k3sRepoSha256 = "0kkhd2fnlmjanzvwgdclmbg6azw3r1a2lj5207716pavxmb9ld7y";
++  k3sVendorHash = "sha256-wOX+ktGPFYUKLZBK/bQhWWG+SnRCkNYnk3Tz8wpMo5A=";
+   chartVersions = import ./chart-versions.nix;
+-  k3sRootVersion = "0.12.2";
+-  k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";
++  k3sRootVersion = "0.13.0";
++  k3sRootSha256 = "1jq5f0lm08abx5ikarf92z56fvx4kjpy2nmzaazblb34lajw87vj";
+   k3sCNIVersion = "1.4.0-k3s2";
+   k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+-  containerdVersion = "1.7.11-k3s2";
+-  containerdSha256 = "0279sil02wz7310xhrgmdbc0r2qibj9lafy0i9k24jdrh74icmib";
++  containerdVersion = "1.7.15-k3s1";
++  containerdSha256 = "18hlj4ixjk7wvamfd66xyc0cax2hs9s7yjvlx52afxdc73194y0f";
+   criCtlVersion = "1.29.0-k3s1";
+ }

@@ -1,20 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bareos
-Date: Sat, 04 May 2024 18:09:36 +0000
-Message-ID: <304748.c2094334786@nixpkgs.nixlore.dev>
-In-Reply-To: <304748@nixpkgs.nixlore.dev>
-References: <304748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.habluetooth: 2.4.2 -> 2.6.0
+Date: Sat, 04 May 2024 22:24:19 +0000
+Message-ID: <304754.closed.1714861459@nixpkgs.nixlore.dev>
+In-Reply-To: <304754@nixpkgs.nixlore.dev>
+References: <304754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304748#issuecomment-2094334786
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304754
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi.  
-corrected metadata:  
-- homepage URL: https://www.bareos.com/ 
-- source URL: https://github.com/bareos/bareos 
-- license: AGPLv3 
-- platforms: unix
+Closed without merging.

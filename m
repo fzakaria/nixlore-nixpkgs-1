@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.luajr:
-Date: Sat, 04 May 2024 13:26:20 +0000
-Message-ID: <307191.c2094197447@nixpkgs.nixlore.dev>
-In-Reply-To: <307191@nixpkgs.nixlore.dev>
-References: <307191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-git-helper: 1.4.0 -> 2.0.0
+Date: Sat, 04 May 2024 14:00:49 +0000
+Message-ID: <307084.merged.1714831249@nixpkgs.nixlore.dev>
+In-Reply-To: <307084@nixpkgs.nixlore.dev>
+References: <307084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307191#issuecomment-2094197447
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307084
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you fix up the commit message please? It has a linebreak.
-
-fixed the message, but merging is still blocked?
+Merged into master as 7b6eaab9250f5ff54a19b7972f91fb5be8639d15.

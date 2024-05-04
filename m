@@ -1,17 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.{qtquick3d,qtpurchasing}: init
-Date: Sat, 04 May 2024 15:31:59 +0000
-Message-ID: <308874.c2094259814@nixpkgs.nixlore.dev>
-In-Reply-To: <308874@nixpkgs.nixlore.dev>
-References: <308874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 2.11.0 -> 2.11.3
+Date: Sat, 04 May 2024 15:32:14 +0000
+Message-ID: <309042.r2039394880@nixpkgs.nixlore.dev>
+In-Reply-To: <309042@nixpkgs.nixlore.dev>
+References: <309042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308874#issuecomment-2094259814
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309042#pullrequestreview-2039394880
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we actually need these?
+Changes requested.
 
-That person in discourse needs them
+libdrm hide behind linux check

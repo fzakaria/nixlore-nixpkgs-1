@@ -1,13 +1,13 @@
-From: "lytedev" <lytedev@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plausible: Do not run createdb.sh unless configured to setup the database
-Date: Sat, 04 May 2024 15:31:33 +0000
-Message-ID: <300090.rc1590006640@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 18:41:18 +0000
+Message-ID: <300090.rc1590078846@nixpkgs.nixlore.dev>
 In-Reply-To: <300090.rc1589680489@nixpkgs.nixlore.dev>
 References: <300090@nixpkgs.nixlore.dev> <300090.rc1589680489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300090#discussion_r1590006640
-X-GitHub-Login: lytedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300090#discussion_r1590078846
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +            ${
 > +              if cfg.database.postgres.setup
 
-Updated to use `optionalString`; thanks for the tip!
-
-Hopefully that looks better now :+1:
+awesome! thank you

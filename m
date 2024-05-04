@@ -1,25 +1,23 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPythonPackage, buildPythonApplication: make doCheck default less confusing
-Date: Sat, 04 May 2024 23:32:29 +0000
-Message-ID: <308377.c2094501340@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 23:36:50 +0000
+Message-ID: <308377.c2094501962@nixpkgs.nixlore.dev>
 In-Reply-To: <308377@nixpkgs.nixlore.dev>
 References: <308377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308377#issuecomment-2094501340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308377#issuecomment-2094501962
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh
+@TomaSajt
 
-> What is the motivation for `doCheck` to be `true` for python packages / applications opposed to it being `false` for the (majority?) of regular packages?
+> Here's the change that broke/changed the old default of `false` to `true`: [f7e28bf](https://github.com/NixOS/nixpkgs/commit/f7e28bf5d8181926e600a222cb70180519d09726)
 
-I haven't inspect into the reason why it is enabled by default. The design choice has been made years ago. What I'm doing in this PR is to uncover it.
+Thanks a lot for finding it out! (#68244)
 
-Besides, defaulting `doCheck`/`doInstallCheck` `true` isn't uncommon for build helpers. Searching the codebase with regular expression `do(Install)?Check = .* or true`, we can find similar defaults in language-specific build helpers of Crystal, Go, Haskell, PHP, and Rust, aside from Python. Such defaults are sensible when there are some default checks or some arguments that, if set, would enable certain pre-defined checks.
+> We could also set `config.doCheckByDefault or true` as the default, so that it starts respecting the config value again. This should not cause rebuilds, unless you have the config set to `false`, but then you're probably always expecting massive rebuilds anyway.
 
-> Also: should this information about what (`doCheck` and/or `doInstallCheck`) to use for python packages / applications find its way to the [Python-specific section of the Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#python)?
-
-It would be great to explain them  in the Nixpkgs Manual. However, I plan to propose setting it directly via `doInstallCheck` and `installCheckPhase` to make it  less ambiguous. The documentation will be added there.
+According to [the documentation](https://nixos.org/manual/nixpkgs/unstable/#opt-doCheckByDefault), `config.doCheckByDefault` is "default to `false`", and "changing the default may cause a mass rebuild." AFAIK, it is unexpected for `doCheckByDefault = false` to cause rebuild.

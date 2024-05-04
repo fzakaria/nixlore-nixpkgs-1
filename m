@@ -1,42 +1,43 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.xmobar: Enable separate bin output
-Date: Sat, 04 May 2024 05:33:07 +0000
-Message-ID: <308985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.xmobar: Enable separate bin output
+Date: Sat, 04 May 2024 05:33:08 +0000
+Message-ID: <308985.patch.58f0ebf2c58b@nixpkgs.nixlore.dev>
+In-Reply-To: <308985@nixpkgs.nixlore.dev>
+References: <308985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308985/commits/58f0ebf2c58b3301f4d0ce78b083959a8e76aa8b
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since xmobar is first and foremost an executable, this seems sensible.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/308985
-base-commit: 2d3d38d58dfef099c6d22758a619a9b37eaea82c
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 01c366b57962..0c6435771e54 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1377,4 +1377,6 @@ self: super: builtins.intersectAttrs super {
+   pvar = dontCheck super.pvar;
+ 
+   kmonad = enableSeparateBinOutput super.kmonad;
++
++  xmobar = enableSeparateBinOutput super.xmobar;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d0a75821593e..10d16f2d9729 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35872,7 +35872,7 @@ with pkgs;
+ 
+   xlife = callPackage ../applications/graphics/xlife { };
+ 
+-  xmobar = haskellPackages.xmobar;
++  xmobar = haskellPackages.xmobar.bin;
+ 
+   xmonad-log = callPackage ../tools/misc/xmonad-log { };
+ 

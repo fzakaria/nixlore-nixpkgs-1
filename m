@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cloudflare: 2.19.2 -> 2.19.4
-Date: Sat, 04 May 2024 14:17:01 +0000
-Message-ID: <308992.merged.1714832221@nixpkgs.nixlore.dev>
-In-Reply-To: <308992@nixpkgs.nixlore.dev>
-References: <308992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swww: 0.9.4 -> 0.9.5
+Date: Sat, 04 May 2024 14:20:38 +0000
+Message-ID: <308987.r2039360331@nixpkgs.nixlore.dev>
+In-Reply-To: <308987@nixpkgs.nixlore.dev>
+References: <308987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308987#pullrequestreview-2039360331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d690b76aaa1c7a90497a18d000a0dc39405e269.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

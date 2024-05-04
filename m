@@ -1,17 +1,21 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
-Date: Sat, 04 May 2024 10:02:27 +0000
-Message-ID: <308951.r2039313079@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 10:05:29 +0000
+Message-ID: <308951.c2094105066@nixpkgs.nixlore.dev>
 In-Reply-To: <308951@nixpkgs.nixlore.dev>
 References: <308951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#pullrequestreview-2039313079
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#issuecomment-2094105066
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
+  3 packages built:
+
+- criterion
+- criterion.dev
+- siril

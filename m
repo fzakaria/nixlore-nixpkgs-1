@@ -1,124 +1,49 @@
-From: "bymoses" <bymoses@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_nodePackages=5Flatest.volar_1.6.5_=E2=86=92_2.0?= =?utf-8?q?.13?=
-Date: Sat, 04 May 2024 21:51:45 +0000
-Message-ID: <309125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lexical: 0.6.0 -> 0.6.1
+Date: Sat, 04 May 2024 21:53:05 +0000
+Message-ID: <309126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309125
-X-GitHub-Login: bymoses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309126
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: nodePackages_latest.volar, but new version of it should be called nodePackages_latest.vue-language-server (see [related issue](https://github.com/vuejs/language-tools/pull/3134))
-- Latest released version: 2.0.16 (see notes below)
+## Description of changes
 
-- Current version on the unstable channel: 1.6.5
-- Current version on the stable/release channel: 1.6.5
+Changelog: https://github.com/lexical-lsp/lexical/blob/main/CHANGELOG.md#v061
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+## Things done
 
-**Notify maintainers**
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@MatthewCash @ryanccn
-
------
-
-I've tried to make a derivation by my own, but it appears to be a little bit more complex than I thought. It's my first attempt to make something within nix ecosystem tho.
-I faced the version incompatibility issue with current pnpm (8.15.8) in unstable channel and [pnpm-lock.json](https://github.com/vuejs/language-tools/blob/master/pnpm-lock.yaml) of v2.0.16. It requires at least ^9 version of pnpm. So I decided to use latest available to build version which is 2.0.13. After a couple attempts I've created buildable draft of derivation, but couldn't figure out how to extract needed bin script to $out dir
-```nix
-{ lib
-, stdenv
-, fetchFromGitHub
-, stdenvNoCC
-, nodePackages
-, pkg-config
-, jq
-, moreutils
-, cacert
-}:
-
-stdenv.mkDerivation rec {
-  pname = "vue-language-server";
-  version = "2.0.13";
-
-  src = fetchFromGitHub {
-    owner = "vuejs";
-    repo = "language-tools";
-    rev = "v${version}";
-    hash = "sha256-YORq0czhVb0B0OMJG4V0W0tuNlhgvfnbA4SAneSgvMM=";
-  };
-
-  pnpm-deps = stdenvNoCC.mkDerivation {
-    pname = "${pname}-pnpm-deps";
-    inherit src version;
-
-    nativeBuildInputs = [
-      jq
-      moreutils
-      nodePackages.pnpm
-      cacert
-    ];
-
-    installPhase = ''
-      export HOME=$(mktemp -d)
-      pnpm config set store-dir $out
-      # use --ignore-script and --no-optional to avoid downloading binaries
-      # use --frozen-lockfile to avoid checking git deps
-      pnpm install --frozen-lockfile --no-optional --ignore-script
-
-      # Remove timestamp and sort the json files
-      rm -rf $out/v3/tmp
-      for f in $(find $out -name "*.json"); do
-        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
-        jq --sort-keys . $f | sponge $f
-      done
-    '';
-
-    dontFixup = true;
-    dontBuild = true;
-    outputHashMode = "recursive";
-    outputHash = "sha256-ga1LdDVwaiiwidy7WHBtwHDnfwfbqpgSWAY5Xb40Wyg=";
-  };
-
-  nativeBuildInputs = [
-    nodePackages.pnpm
-    pkg-config
-  ];
-
-  preBuild = ''
-    export HOME=$(mktemp -d)
-    export STORE_PATH=$(mktemp -d)
-    cp -Tr ${pnpm-deps} "$STORE_PATH"
-    chmod -R +w "$STORE_PATH"
-
-    pnpm config set store-dir $STORE_PATH
-    pnpm install --offline --frozen-lockfile --no-optional --ignore-script
-    patchShebangs node_modules/{*,.*}
-
-    pnpm build
-  '';
-
-  installPhase = ''
-    echo "What's next??"
-  '';
-
-  meta = with lib; {
-    description = "";
-    homepage = "https://github.com/vuejs/language-tools";
-    license = licenses.mit;
-    mainProgram = "vue-language-server";
-    platforms = platforms.all;
-  };
-}
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309125
+GitHub: https://github.com/NixOS/nixpkgs/pull/309126
+base-commit: 7ac68075805d78c259fe5d4f73a9a1df149eb785

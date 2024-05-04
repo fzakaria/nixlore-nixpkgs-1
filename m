@@ -1,15 +1,15 @@
-From: "l4l" <l4l@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yofi: init at 0.2.2
-Date: Sat, 04 May 2024 15:25:34 +0000
-Message-ID: <308481.c2094257695@nixpkgs.nixlore.dev>
-In-Reply-To: <308481@nixpkgs.nixlore.dev>
-References: <308481@nixpkgs.nixlore.dev>
+Subject: Re: `su` does not work in`nixos-enter`: Authentication service cannot retrieve authentication info
+Date: Sat, 04 May 2024 15:32:29 +0000
+Message-ID: <308285.c2094259983@nixpkgs.nixlore.dev>
+In-Reply-To: <308285@nixpkgs.nixlore.dev>
+References: <308285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308481#issuecomment-2094257695
-X-GitHub-Login: l4l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308285#issuecomment-2094259983
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 most likely should work as well, though never tried to cross-compile it
+I just reinstalled my whole system with `nixos-install --flake <bla>`. Well, that worked at least...

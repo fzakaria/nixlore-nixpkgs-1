@@ -1,19 +1,27 @@
-From: "thomascft" <thomascft@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Luau: installs libraries + headers
-Date: Sat, 04 May 2024 15:15:06 +0000
-Message-ID: <308906.c2094254431@nixpkgs.nixlore.dev>
-In-Reply-To: <308906@nixpkgs.nixlore.dev>
-References: <308906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmerfem: init at 9.0
+Date: Sat, 04 May 2024 15:16:47 +0000
+Message-ID: <308687.rc1590004754@nixpkgs.nixlore.dev>
+In-Reply-To: <308687.patch.fadec74becfa@nixpkgs.nixlore.dev>
+References: <308687@nixpkgs.nixlore.dev> <308687.patch.fadec74becfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308906#issuecomment-2094254431
-X-GitHub-Login: thomascft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308687#discussion_r1590004754
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the PR. I've not tested the actual change itself, but I did notice the commit doesn't follow our conventions.
-> 
-> Please make sure to set the commit message (and PR title) as per the guidelines: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+> diff --git a/pkgs/applications/science/engineering/elmerfem/default.nix b/pkgs/applications/science/engineering/elmerfem/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +buildInputs = [ arpack blas lapack mpi vtk];
+> +meta = with lib; {
+> +  homepage = "https://www.elmerfem.org";
+> +  description = "Elmer is a finite element software for multiphysical problems";
+> +  license = licenses.gpl2;
+> +  maintainers = with maintainers; [qkqsb];
+> +  platforms = platforms.unix;
 
-Sorry about that, I must've missed that section while reading. They've both been updated
+add `meta.mainProgram`

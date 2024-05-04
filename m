@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system instability after `nixos-rebuild switch` on `nixos-unstable`
-Date: Sat, 04 May 2024 19:45:18 +0000
-Message-ID: <308925.c2094360441@nixpkgs.nixlore.dev>
-In-Reply-To: <308925@nixpkgs.nixlore.dev>
-References: <308925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] webcord{,-vencord}: move to pkgs/by-name, format with nixfmt, fixes for update scripts
+Date: Sat, 04 May 2024 20:10:54 +0000
+Message-ID: <308993.r2039536398@nixpkgs.nixlore.dev>
+In-Reply-To: <308993@nixpkgs.nixlore.dev>
+References: <308993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308925#issuecomment-2094360441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308993#pullrequestreview-2039536398
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is a bug, not an intended feature 😅
+Approved.
+
+Assuming the update script works properly looks good
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

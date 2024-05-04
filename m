@@ -1,42 +1,71 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: =?utf-8?q?L=C3=A9ana_=E6=B1=9F?= <leana.jiang@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] trezor-suite: 24.3.2 -> 24.4.3
-Date: Sat, 04 May 2024 00:44:54 +0000
-Message-ID: <308928.patch.4d7c65032c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] typstyle: 0.11.13 -> 0.11.16
+Date: Sat, 04 May 2024 00:44:55 +0000
+Message-ID: <308928.patch.1d35c905a884@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/4d7c65032c0752b8e9a0bc8564b194b291d6dc8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/1d35c905a8846e249a9e4904f74dbb0b240be101
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/trezor-suite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ty/typstyle/Cargo.lock  |  2 +-
+ pkgs/by-name/ty/typstyle/package.nix | 14 ++++++++++++--
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index 328e423535f3..76968bda6735 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/ty/typstyle/Cargo.lock b/pkgs/by-name/ty/typstyle/Cargo.lock
+index 47ae5437f5b9..73892cb629cf 100644
+--- a/pkgs/by-name/ty/typstyle/Cargo.lock
++++ b/pkgs/by-name/ty/typstyle/Cargo.lock
+@@ -3649,7 +3649,7 @@ dependencies = [
  
- let
-   pname = "trezor-suite";
--  version = "24.3.2";
-+  version = "24.4.3";
-   name = "${pname}-${version}";
+ [[package]]
+ name = "typstyle"
+-version = "0.11.13"
++version = "0.11.16"
+ dependencies = [
+  "anyhow",
+  "clap",
+diff --git a/pkgs/by-name/ty/typstyle/package.nix b/pkgs/by-name/ty/typstyle/package.nix
+index aa44d1de31c8..1022537164f8 100644
+--- a/pkgs/by-name/ty/typstyle/package.nix
++++ b/pkgs/by-name/ty/typstyle/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, fetchpatch
+ , pkg-config
+ , libgit2
+ , zlib
+@@ -10,15 +11,24 @@
  
-   suffix = {
-@@ -19,8 +19,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/latest/download/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--      aarch64-linux = "sha512-oj/UrUFTH0QZD2eTHdR/Lu6Tz6AIhbIBgPJD3jH1YJKgOZIzX21H0KSddMgu+iKPw2WmoKf0UP+qqf+yFs/mVQ==";
--      x86_64-linux  = "sha512-RakNuSDKR0neO0IZwTVaARX9tWNDfJwOBFL3teUsNlcrur862I1c6NaaA/RxriujolDRI+wgG0twaUGEXXar5g==";
-+      aarch64-linux = "sha512-EPpnEgE9euHGSo7CFMJg7hF3p5LqPc3zPxDQsNzyOI2lNv90vydtEmOm1fORj0MXbQsGLLS1nSzMH3vI6O9WmA==";
-+      x86_64-linux  = "sha512-FjHaomHjMSVwxO63NEEC5UjotzDlrX8yTGaz20RyoadClAUKIeVfeEt/5jDueFr2ZXfeLraRIQ0ywKm+wkC2EQ==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ rustPlatform.buildRustPackage rec {
+   pname = "typstyle";
+-  version = "0.11.13";
++  version = "0.11.16";
+ 
+   src = fetchFromGitHub {
+     owner = "Enter-tainer";
+     repo = "typstyle";
+     rev = "v${version}";
+-    hash = "sha256-xJoL/YgdkORQf+U/1E2OVk6pD/IuXxJJTw+Xufonjd0=";
++    hash = "sha256-ZmGrdAHbU4PQgd9haoVEZ8Wn8Scujm9bJAtvO2+aPoQ=";
    };
  
++  patches = [
++    (fetchpatch {
++      # Trim whitespace patch
++      name = "whitespace-trim.patch";
++      url = "https://github.com/Enter-tainer/typstyle/commit/127b7362f5938e091e2e5a33976ad3f63b6e4ee3.patch";
++      hash = "sha256-Xzo51bgpEUKP7WDQ7BFNAZsyofPcPDIJMWOf4S+GGvI=";
++    })
++  ];
++
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {

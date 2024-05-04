@@ -1,27 +1,27 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/quickwit: init
-Date: Sat, 04 May 2024 18:35:36 +0000
-Message-ID: <307808.rc1590076160@nixpkgs.nixlore.dev>
-In-Reply-To: <307808.rc1589858281@nixpkgs.nixlore.dev>
-References: <307808@nixpkgs.nixlore.dev> <307808.rc1589858281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyb: 1.80 -> 1.81
+Date: Sat, 04 May 2024 18:58:09 +0000
+Message-ID: <307668.rc1590086333@nixpkgs.nixlore.dev>
+In-Reply-To: <307668.rc1582631717@nixpkgs.nixlore.dev>
+References: <307668@nixpkgs.nixlore.dev> <307668.rc1582631717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#discussion_r1590076160
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307668#discussion_r1590086333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/quickwit.nix b/nixos/modules/services/search/quickwit.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/tools/backup/gyb/default.nix b/pkgs/tools/backup/gyb/default.nix
+> @@ -28,14 +27,19 @@ python3Packages.buildPythonApplication rec {
 > [...]
-> +  config = mkIf cfg.enable {
-> +    users.users.quickwit = {
-> +      description = "Quickwit daemon user";
-> +      isSystemUser = true;
-> +      group = "quickwit";
-> +    };
-> +    users.groups.quickwit = {};
-> +    system.activationScripts.makeQuickwitDir = ''
+>  
+>      runHook postInstall
+>    '';
+>  
+>    checkPhase = ''
+> +    runHook preCheck
+> +
+> +    unset PYTHONPATH
 
-I did like that because I saw it in another package (I don't exactly remember which one though).
+We should move that into a subshell, to not effect other hooks.

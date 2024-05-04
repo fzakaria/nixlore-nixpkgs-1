@@ -1,39 +1,65 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stackit-objectstorage: 1.9.0 -> 1.10.0
-Date: Sat, 12 Dec 2026 09:51:50 +0000
-Message-ID: <601224.patch.136861eeee79@nixpkgs.nixlore.dev>
-In-Reply-To: <601224@nixpkgs.nixlore.dev>
-References: <601224@nixpkgs.nixlore.dev>
+Subject: vivaldi could not find the Qt platform plugin "xcb" in ""
+Date: Sat, 04 May 2024 15:16:48 +0000
+Message-ID: <309056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601224/commits/136861eeee79232fcae7c84887ec8ce1cd92dbc8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309056
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/stackitcloud/stackit-sdk-python/blob/services/objectstorage/v1.10.0/services/objectstorage/CHANGELOG.md
----
- .../python-modules/stackit-objectstorage/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/stackit-objectstorage/default.nix b/pkgs/development/python-modules/stackit-objectstorage/default.nix
-index e4e9b9e74f88..bf943ffb8fdf 100644
---- a/pkgs/development/python-modules/stackit-objectstorage/default.nix
-+++ b/pkgs/development/python-modules/stackit-objectstorage/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "stackit-objectstorage";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "stackit_objectstorage";
-     inherit (finalAttrs) version;
--    hash = "sha256-4nKH1s6GmO1GD1d5M2jUG5tBhrZW6Bjr++L5Sr2y6O8=";
-+    hash = "sha256-nGzoVxbp5CA5XGPqMfcIS8WcPDZoy+vv7wDYF9h5Gmg=";
-   };
- 
-   build-system = [ hatchling ];
+When trying to run vivaldi  6.6.3271.61 stable on the nixos 'unstable' channel, I get the following error: 
+
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+[0504/204138.752892:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+[0504/204138.753036:ERROR:elf_dynamic_array_reader.h(64)] tag not found
+[0504/204138.753600:ERROR:process_memory_range.cc(75)] read out of range
+fish: Job 1, 'vivaldi' terminated by signal SIGABRT (Abort)
+
+```
+This happens on both X & Wayland.
+
+### Steps To Reproduce
+
+1. Install vivaldi by adding inside `configuration.nix`
+2. Run it on the command line
+3. Witness error
+
+### Expected behavior
+
+Expect the application to run normally & not exit as before launching.
+
+### Screenshots
+
+N/A
+
+### Additional context
+
+Similar issue in another program: https://github.com/NixOS/nixpkgs/issues/301819
+
+### Notify maintainers
+
+@otwieracz @badmutex
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.29, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309056

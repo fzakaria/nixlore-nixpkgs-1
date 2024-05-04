@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor cleanups for clatd module and release notes
-Date: Sat, 04 May 2024 17:25:11 +0000
-Message-ID: <308622.merged.1714843511@nixpkgs.nixlore.dev>
-In-Reply-To: <308622@nixpkgs.nixlore.dev>
-References: <308622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] webcord{,-vencord}: move to pkgs/by-name, format with nixfmt, fixes for update scripts
+Date: Sat, 04 May 2024 17:27:11 +0000
+Message-ID: <308993.c2094317846@nixpkgs.nixlore.dev>
+In-Reply-To: <308993@nixpkgs.nixlore.dev>
+References: <308993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308622
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308993#issuecomment-2094317846
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed858272138349b73d22a9c513b3672b4e68ffb.
+webcord-vencord should be moved too

@@ -1,261 +1,49 @@
-From: "Tom Hubrecht" <tom@hubrecht.ovh>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] indico: init at 3.3.1
-Date: Sat, 04 May 2024 16:54:50 +0000
-Message-ID: <309071.patch.b270031a32c7@nixpkgs.nixlore.dev>
-In-Reply-To: <309071@nixpkgs.nixlore.dev>
-References: <309071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ostree.tests.musl: init
+Date: Sat, 04 May 2024 17:08:12 +0000
+Message-ID: <309072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071/commits/b270031a32c73dd23027b22ce3e7611b5983a63c
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309072
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/indico/01-setup.patch |  13 ++
- pkgs/by-name/in/indico/package.nix    | 215 ++++++++++++++++++++++++++
- 2 files changed, 228 insertions(+)
- create mode 100644 pkgs/by-name/in/indico/01-setup.patch
- create mode 100644 pkgs/by-name/in/indico/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/in/indico/01-setup.patch b/pkgs/by-name/in/indico/01-setup.patch
-new file mode 100644
-index 000000000000..ed14bd06bcf2
---- /dev/null
-+++ b/pkgs/by-name/in/indico/01-setup.patch
-@@ -0,0 +1,13 @@
-+diff --git a/setup.py b/setup.py
-+index efbb4adabe..1cfb52ebb7 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -37,7 +37,7 @@ class BuildWithTranslations(build):
-+             if not os.path.exists(po_file):
-+                 continue
-+             with open(os.devnull, 'w') as devnull:
-+-                output = subprocess.check_output(['npx', 'react-jsx-i18n', 'compile', po_file], stderr=devnull)
-++                output = subprocess.check_output(['@reactJsxI18n@', 'compile', po_file], stderr=devnull)
-+             json.loads(output)  # just to be sure the JSON is valid
-+             with open(json_file, 'wb') as f:
-+                 f.write(output)
-diff --git a/pkgs/by-name/in/indico/package.nix b/pkgs/by-name/in/indico/package.nix
-new file mode 100644
-index 000000000000..0e46bcf9e25d
---- /dev/null
-+++ b/pkgs/by-name/in/indico/package.nix
-@@ -0,0 +1,215 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+  fetchPypi,
-+  substituteAll,
-+  react-jsx-i18n,
-+}:
-+
-+let
-+  python3Packages =
-+    (python3.override {
-+      packageOverrides = self: super: {
-+        # The migration to SA2 is not done yet
-+        sqlalchemy = self.sqlalchemy_1_4;
-+
-+        flask-sqlalchemy = super.flask-sqlalchemy.overridePythonAttrs (old: rec {
-+          version = "3.0.5";
-+          src = fetchPypi {
-+            pname = "flask_sqlalchemy";
-+            inherit version;
-+            hash = "sha256-xXZeWMoUVAG1IQbA9GF4VpJDxdolVWviwjHsxghnxbE=";
-+          };
-+        });
-+      };
-+    }).pkgs;
-+in
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "indico";
-+  version = "3.3.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "indico";
-+    repo = "indico";
-+    rev = "v${version}";
-+    hash = "sha256-SSfjJFU54P9WnYRFGjs71w89Ecm3eXjYOJiZNaxcidg=";
-+  };
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./01-setup.patch;
-+      reactJsxI18n = lib.getExe react-jsx-i18n;
-+    })
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    alembic
-+    amqp
-+    asttokens
-+    async-timeout
-+    attrs
-+    authlib
-+    babel
-+    bcrypt
-+    billiard
-+    bleach
-+    blinker
-+    brotli
-+    cachelib
-+    cachetools
-+    captcha
-+    celery
-+    certifi
-+    cffi
-+    chardet
-+    charset-normalizer
-+    click
-+    click-didyoumean
-+    click-plugins
-+    click-repl
-+    colorclass
-+    cryptography
-+    cssselect2
-+    decorator
-+    deprecated
-+    distro
-+    dnspython
-+    email-validator
-+    executing
-+    feedgen
-+    flask
-+    flask-babel
-+    flask-caching
-+    flask-cors
-+    flask-limiter
-+    flask-marshmallow
-+    flask-migrate
-+    flask-multipass
-+    flask-pluginengine
-+    flask-sqlalchemy
-+    flask-webpackext
-+    flask-wtf
-+    fonttools
-+    google-auth
-+    greenlet
-+    hiredis
-+    html2text
-+    html5lib
-+    icalendar
-+    idna
-+    importlib-metadata
-+    importlib-resources
-+    indico-fonts
-+    ipython
-+    itsdangerous
-+    jedi
-+    jinja2
-+    jsonschema
-+    jsonschema-specifications
-+    kombu
-+    limits
-+    lxml
-+    mako
-+    markdown
-+    markdown-it-py
-+    markupsafe
-+    marshmallow
-+    marshmallow-dataclass
-+    marshmallow-enum
-+    marshmallow-oneofschema
-+    marshmallow-sqlalchemy
-+    matplotlib-inline
-+    mdurl
-+    mypy-extensions
-+    ordered-set
-+    packaging
-+    parso
-+    pexpect
-+    pillow
-+    prompt-toolkit
-+    psycopg2
-+    ptyprocess
-+    pure-eval
-+    pyasn1
-+    pyasn1-modules
-+    pycountry
-+    pycparser
-+    pydyf
-+    pygments
-+    pynpm
-+    pypdf
-+    pyphen
-+    pypng
-+    python-dateutil
-+    pytz
-+    pywebpack
-+    pyyaml
-+    qrcode
-+    redis
-+    referencing
-+    reportlab
-+    requests
-+    rich
-+    rpds-py
-+    rsa
-+    sentry-sdk
-+    simplejson
-+    six
-+    speaklater
-+    sqlalchemy_1_4
-+    stack-data
-+    terminaltables
-+    tinycss2
-+    traitlets
-+    translitcodec
-+    typing-extensions
-+    typing-inspect
-+    tzdata
-+    ua-parser
-+    urllib3
-+    vine
-+    wcwidth
-+    weasyprint
-+    webargs
-+    webencodings
-+    werkzeug
-+    wrapt
-+    wtforms
-+    wtforms-dateutil
-+    wtforms-sqlalchemy
-+    xlsxwriter
-+    zipp
-+    zopfli
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "cachelib"
-+    "celery"
-+    "email-validator"
-+    "lxml"
-+    "pycountry"
-+    "pyphen"
-+    "reportlab"
-+    "urllib3"
-+  ];
-+
-+  pythonImportsCheck = [ "indico" ];
-+
-+  meta = {
-+    description = "Indico - A feature-rich event management system, made @ CERN, the place where the Web was born";
-+    homepage = "https://github.com/indico/indico";
-+    changelog = "https://github.com/indico/indico/blob/${src.rev}/CHANGES.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ thubrecht ];
-+    mainProgram = "indico";
-+  };
-+}
+Would have caught the build regression introduced by 1a56b3515b84 ("ostree: version bump and removing old patches") and fixed by 966f79bea66d ("pkgsMusl.ostree: fix build").
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309072
+base-commit: 8d4fe289c11a548ba3e744114d56e51453769701

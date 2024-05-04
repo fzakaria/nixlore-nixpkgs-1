@@ -1,39 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python312Packages.roadtx: 1.7.0 -> 1.8.1
-Date: Sat, 04 May 2024 00:44:24 +0000
-Message-ID: <308928.patch.2313c67fcf0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python312Packages.roadtx: format with nixfmt
+Date: Sat, 04 May 2024 00:44:25 +0000
+Message-ID: <308928.patch.f9e7b448127a@nixpkgs.nixlore.dev>
 In-Reply-To: <308928@nixpkgs.nixlore.dev>
 References: <308928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/2313c67fcf0fa924652c73957240d2644abef9ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308928/commits/f9e7b448127ad8ebe962190f8527d2324c49ede0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/roadtx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/roadtx/default.nix         | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/roadtx/default.nix b/pkgs/development/python-modules/roadtx/default.nix
-index 6c67dc83fda5..1187e7e82340 100644
+index 1187e7e82340..eca756a0f033 100644
 --- a/pkgs/development/python-modules/roadtx/default.nix
 +++ b/pkgs/development/python-modules/roadtx/default.nix
-@@ -14,14 +14,14 @@
+@@ -1,15 +1,16 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pycryptodomex
+-, pyotp
+-, pythonOlder
+-, requests
+-, roadlib
+-, selenium
+-, selenium-wire
+-, setuptools
+-, signxml
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pycryptodomex,
++  pyotp,
++  pythonOlder,
++  requests,
++  roadlib,
++  selenium,
++  selenium-wire,
++  setuptools,
++  signxml,
+ }:
  
  buildPythonPackage rec {
-   pname = "roadtx";
--  version = "1.7.0";
-+  version = "1.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qnumJbuBH+ajzfG+bLTrYPvB5uNnL8dJsTZoT2vo6g0=";
-+    hash = "sha256-hhxmwD1+mZtU/VmB8yXeQESh0AGtjhdpDXRG3+mYfEk=";
+@@ -24,9 +25,7 @@ buildPythonPackage rec {
+     hash = "sha256-hhxmwD1+mZtU/VmB8yXeQESh0AGtjhdpDXRG3+mYfEk=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     pycryptodomex
+@@ -38,9 +37,7 @@ buildPythonPackage rec {
+     signxml
+   ];
+ 
+-  pythonImportsCheck = [
+-    "roadtools.roadtx"
+-  ];
++  pythonImportsCheck = [ "roadtools.roadtx" ];
+ 
+   meta = with lib; {
+     description = "ROADtools Token eXchange";

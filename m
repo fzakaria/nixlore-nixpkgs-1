@@ -1,31 +1,17 @@
-From: "trevg22" <trevg22@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: WowUp
-Date: Sat, 04 May 2024 22:32:32 +0000
-Message-ID: <309135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.2.13 -> 0.2.14
+Date: Sat, 04 May 2024 22:32:54 +0000
+Message-ID: <309114.r2039556573@nixpkgs.nixlore.dev>
+In-Reply-To: <309114@nixpkgs.nixlore.dev>
+References: <309114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309135
-X-GitHub-Login: trevg22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309114#pullrequestreview-2039556573
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Open source addon manager for world of warcraft
+Changes requested.
 
-**Metadata**
-
-* homepage URL: https://wowup.io/
-* source URL:https://github.com/WowUp/WowUp
-* license: GPL V3
-* platforms: unix, linux, darwin,
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309135
+Missing hashes for darwin dmgs

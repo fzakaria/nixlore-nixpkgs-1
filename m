@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Pizmovc" <Pizmovc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zephyr-sdk: init at 0.16.5-1
-Date: Thu, 02 May 2024 21:53:21 +0000
-Message-ID: <294092.c2091808461@nixpkgs.nixlore.dev>
-In-Reply-To: <294092@nixpkgs.nixlore.dev>
-References: <294092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgmatic: add enableApprise attr and package option
+Date: Sat, 04 May 2024 11:03:59 +0000
+Message-ID: <294442.c2094121451@nixpkgs.nixlore.dev>
+In-Reply-To: <294442@nixpkgs.nixlore.dev>
+References: <294442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294092#issuecomment-2091808461
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294442#issuecomment-2094121451
+X-GitHub-Login: Pizmovc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sent update to https://github.com/adisbladis/zephyr-nix/pull/6
+Any progress on this one?

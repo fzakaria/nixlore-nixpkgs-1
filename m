@@ -1,49 +1,91 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ascii-draw: 0.3.0 -> 0.3.2
-Date: Sat, 04 May 2024 02:10:13 +0000
-Message-ID: <308943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ascii-draw: 0.3.0 -> 0.3.2
+Date: Sat, 04 May 2024 02:10:14 +0000
+Message-ID: <308943.patch.77122cb8586f@nixpkgs.nixlore.dev>
+In-Reply-To: <308943@nixpkgs.nixlore.dev>
+References: <308943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308943/commits/77122cb8586f5cd68aec1430b140e2b9751152d8
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../as/ascii-draw/fix_palette_data_dir.patch  | 38 -------------------
+ pkgs/by-name/as/ascii-draw/package.nix        |  8 +---
+ 2 files changed, 2 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/as/ascii-draw/fix_palette_data_dir.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/308943
-base-commit: c67f3c42880bc4e0c9e0ee9183f03a3dd79b84f1
+diff --git a/pkgs/by-name/as/ascii-draw/fix_palette_data_dir.patch b/pkgs/by-name/as/ascii-draw/fix_palette_data_dir.patch
+deleted file mode 100644
+index 64cf5af6d9b3..000000000000
+--- a/pkgs/by-name/as/ascii-draw/fix_palette_data_dir.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff --git a/src/window.py b/src/window.py
+-index adc6d6d..1cb6bec 100644
+---- a/src/window.py
+-+++ b/src/window.py
+-@@ -34,6 +34,15 @@ import unicodedata
+- import emoji
+- import os
+- 
+-+def get_data_dir():
+-+    xdg_data_home = os.environ.get('XDG_DATA_HOME')
+-+    if xdg_data_home and xdg_data_home.strip():
+-+        data_dir = os.path.join(xdg_data_home, 'ascii-draw', 'data')
+-+    else:
+-+        home = os.path.expanduser("~")
+-+        data_dir = os.path.join(home, '.local', 'share', 'ascii-draw', 'data')
+-+    return data_dir
+-+
+- @Gtk.Template(resource_path='/io/github/nokse22/asciidraw/ui/window.ui')
+- class AsciiDrawWindow(Adw.ApplicationWindow):
+-     __gtype_name__ = 'AsciiDrawWindow'
+-@@ -266,7 +275,7 @@ class AsciiDrawWindow(Adw.ApplicationWindow):
+- 
+-         self.palettes = []
+- 
+--        directory_path = "/var/data/palettes"
+-+        directory_path = f"{get_data_dir()}/palettes"
+-         os.makedirs(directory_path, exist_ok=True)
+- 
+-         for filename in os.listdir(directory_path):
+-@@ -316,7 +325,7 @@ class AsciiDrawWindow(Adw.ApplicationWindow):
+-             self.char_carousel_go_next.set_sensitive(True)
+- 
+-     def save_new_palette(self, palette):
+--        with open(f"/var/data/palettes/{palette.name}.txt", 'w') as file:
+-+        with open(f"{get_data_dir()}/palettes/{palette.name}.txt", 'w') as file:
+-             file.write(palette.chars)
+- 
+-     @Gtk.Template.Callback("char_pages_go_back")
+diff --git a/pkgs/by-name/as/ascii-draw/package.nix b/pkgs/by-name/as/ascii-draw/package.nix
+index 838eb0118371..801ec0da0d56 100644
+--- a/pkgs/by-name/as/ascii-draw/package.nix
++++ b/pkgs/by-name/as/ascii-draw/package.nix
+@@ -12,20 +12,16 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "ascii-draw";
+-  version = "0.3.0";
++  version = "0.3.2";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "Nokse22";
+     repo = "ascii-draw";
+     rev = "v${version}";
+-    hash = "sha256-vI+j8OuQ3b6La0+7wWeoUtBal24dazlN/T0Bng5TgMo=";
++    hash = "sha256-opjYgLfHfKSbipB1HRxfBkgp+9c4yqIL1fiUOcFmCMc=";
+   };
+ 
+-  # Temporary fix for autosaving to flatpak directory
+-  # https://github.com/Nokse22/ascii-draw/issues/31
+-  patches = [ ./fix_palette_data_dir.patch ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja

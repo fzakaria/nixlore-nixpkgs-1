@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `programs.hyprland.envVars.enable` breaks SDDM and X11 sessions
-Date: Sat, 04 May 2024 22:45:51 +0000
-Message-ID: <308287.closed.1714862751@nixpkgs.nixlore.dev>
-In-Reply-To: <308287@nixpkgs.nixlore.dev>
-References: <308287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Sat, 04 May 2024 22:50:05 +0000
+Message-ID: <308426.rc1590175577@nixpkgs.nixlore.dev>
+In-Reply-To: <308426.patch.78d7178372df@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev> <308426.patch.78d7178372df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308287
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#discussion_r1590175577
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ne/nextcloud-client-bin/package.nix b/pkgs/by-name/ne/nextcloud-client-bin/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    p7zip
+> +    libarchive
+> +  ];
+> +
+> +  installPhase =
+> +    ''
+
+```suggestion
+  installPhase = ''
+```

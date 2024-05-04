@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] popcorntime: 0.5.0 -> 0.5.1
-Date: Sat, 04 May 2024 16:51:04 +0000
-Message-ID: <304692.closed.1714841464@nixpkgs.nixlore.dev>
-In-Reply-To: <304692@nixpkgs.nixlore.dev>
-References: <304692@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bareos
+Date: Sat, 04 May 2024 18:09:36 +0000
+Message-ID: <304748.c2094334786@nixpkgs.nixlore.dev>
+In-Reply-To: <304748@nixpkgs.nixlore.dev>
+References: <304748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304692
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304748#issuecomment-2094334786
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi.  
+corrected metadata:  
+- homepage URL: https://www.bareos.com/ 
+- source URL: https://github.com/bareos/bareos 
+- license: AGPLv3 
+- platforms: unix

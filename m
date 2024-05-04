@@ -1,31 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.4.2 -> 0.4.3
-Date: Sat, 04 May 2024 20:17:19 +0000
-Message-ID: <308977.c2094367568@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 20:20:05 +0000
+Message-ID: <308977.c2094368523@nixpkgs.nixlore.dev>
 In-Reply-To: <308977@nixpkgs.nixlore.dev>
 References: <308977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977#issuecomment-2094367568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977#issuecomment-2094368523
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308977` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308977` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 
-  54 packages failed to build:
+  56 packages failed to build:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
 - emacsPackages.lsp-bridge
 - maigret
 - maigret.dist
+- nbqa
+- nbqa.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.instructor
@@ -76,10 +78,8 @@ Result of `nixpkgs-review pr 308977` run on aarch64-darwin [1](https://github.co
 - vunnel
 - vunnel.dist
 
-  11 packages built:
+  9 packages built:
 
-- nbqa
-- nbqa.dist
 - python311Packages.python-lsp-ruff
 - python311Packages.python-lsp-ruff.dist
 - python311Packages.xsdata

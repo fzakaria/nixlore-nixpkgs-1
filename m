@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.influxdb: 5.3.1 -> 5.3.2
-Date: Sat, 04 May 2024 15:25:39 +0000
-Message-ID: <306107.merged.1714836339@nixpkgs.nixlore.dev>
-In-Reply-To: <306107@nixpkgs.nixlore.dev>
-References: <306107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.parametrize-from-file: 0.19.0 -> 0.20.0
+Date: Sat, 04 May 2024 15:32:08 +0000
+Message-ID: <306201.merged.1714836728@nixpkgs.nixlore.dev>
+In-Reply-To: <306201@nixpkgs.nixlore.dev>
+References: <306201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306201
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68496e4101f2e4c50bb451078bc03f6e18951d54.
+Merged into master as 6cdcf61648fefda70ef8892ce5c3546de4eb8cd6.

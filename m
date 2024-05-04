@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novops: 0.13.0 -> 0.14.0
-Date: Sat, 04 May 2024 17:05:04 +0000
-Message-ID: <309043.merged.1714842304@nixpkgs.nixlore.dev>
-In-Reply-To: <309043@nixpkgs.nixlore.dev>
-References: <309043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cve-util-bin: restructure build inputs
+Date: Sat, 04 May 2024 17:11:06 +0000
+Message-ID: <309019.merged.1714842666@nixpkgs.nixlore.dev>
+In-Reply-To: <309019@nixpkgs.nixlore.dev>
+References: <309019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309043
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309019
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faa2ea4743a4eccc02692cb3a687cee68b61d6b5.
+Merged into master as b63c3d4ffb5492afad08936e8e8784d9e6fe6a46.

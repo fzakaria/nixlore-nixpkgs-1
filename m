@@ -1,16 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilikefrogs101" <ilikefrogs101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Thu, 02 May 2024 14:25:07 +0000
-Message-ID: <285941.r2035907508@nixpkgs.nixlore.dev>
+Date: Sat, 04 May 2024 08:32:54 +0000
+Message-ID: <285941.c2094078617@nixpkgs.nixlore.dev>
 In-Reply-To: <285941@nixpkgs.nixlore.dev>
 References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#pullrequestreview-2035907508
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2094078617
+X-GitHub-Login: ilikefrogs101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Please move to `pkgs/by-name`. See README.md in that path on how to create packages there. Other paths need a toplevel or package set registry, e.g. `pkgs/top-level/all-packages.nix`
-2. We have .NET derivation function. See https://nixos.org/manual/nixpkgs/unstable/#dotnet
+Alright, I will take a look at these asap

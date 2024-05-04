@@ -1,39 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] home-assistant: pin aiolyric at 1.1.1
-Date: Sat, 04 May 2024 22:10:30 +0000
-Message-ID: <309131.patch.bb53109fc9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] python312Packages.zha: relax bellows constraint
+Date: Sat, 04 May 2024 22:10:31 +0000
+Message-ID: <309131.patch.f619045a24ee@nixpkgs.nixlore.dev>
 In-Reply-To: <309131@nixpkgs.nixlore.dev>
 References: <309131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/bb53109fc9bdde96ef52ea8eeff7d18bfabf993c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309131/commits/f619045a24eeead19e351f9ac629c8990aab71b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/zha/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 18bcd3fff746..d48e775ce011 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -52,6 +52,16 @@ let
-         ];
-       });
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index d6d23f46611a..0987ddfab283 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   '';
  
-+      aiolyric = super.aiolyric.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.1.1";
-+        src = fetchFromGitHub {
-+          owner = "timmo001";
-+          repo = "aiolyric";
-+          rev = "refs/tags/${version}";
-+          hash = "sha256-FZhLjVrLzLv6CZz/ROlvbtBK9XnpO8pG48aSIoBxhCo=";
-+        };
-+      });
-+
-       aiopurpleair = super.aiopurpleair.overridePythonAttrs (oldAttrs: rec {
-         version = "2022.12.1";
-         src = fetchFromGitHub {
+   pythonRelaxDeps = [
++    "bellows"
+     "universal-silabs-flasher"
+     "zha-quirks"
+   ];

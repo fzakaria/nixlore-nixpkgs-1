@@ -1,18 +1,36 @@
-From: "qkqsb" <qkqsb@users.noreply.github.com>
+From: "Dustin Smith" <omg.qkqsb@aleeas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add qkqsb
-Date: Sat, 04 May 2024 17:41:40 +0000
-Message-ID: <309081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add qkqsb
+Date: Sat, 04 May 2024 17:41:41 +0000
+Message-ID: <309081.patch.733eb9b64d34@nixpkgs.nixlore.dev>
+In-Reply-To: <309081@nixpkgs.nixlore.dev>
+References: <309081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309081/commits/733eb9b64d34277e3244628fcd7c8c9e78301ef4
 X-GitHub-Login: qkqsb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added myself to maintainers list in anticipation of future work on nixpkgs
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/309081
-base-commit: 9ed858272138349b73d22a9c513b3672b4e68ffb
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ff48ec64b1ed..f914d02d670e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16483,6 +16483,13 @@
+     githubId = 137406;
+     name = "Joachim Schiele";
+   };
++  qkqsb = {
++    email = "omg.qkqsb@aleeas.com";
++    github = "qkqsb";
++    githubId = 90565973;
++    name = "Dustin Smith";
++
++  };
+   qoelet = {
+     email = "kenny@machinesung.com";
+     github = "qoelet";

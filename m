@@ -1,31 +1,23 @@
-From: "Jakob Beckmann" <f4z3r-github@pm.me>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fix: remove link to git repo on luatext luarock
-Date: Sat, 04 May 2024 12:36:56 +0000
-Message-ID: <309030.patch.88369ef55bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <309030@nixpkgs.nixlore.dev>
-References: <309030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: add "wpa2" to authentication.mode enum
+Date: Sat, 04 May 2024 12:38:01 +0000
+Message-ID: <309028.rc1589979106@nixpkgs.nixlore.dev>
+In-Reply-To: <309028.patch.29027e25b5a4@nixpkgs.nixlore.dev>
+References: <309028@nixpkgs.nixlore.dev> <309028.patch.29027e25b5a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309030/commits/88369ef55bd6cd77a6aaf68a2ed3071bac272257
-X-GitHub-Login: f4z3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309028#discussion_r1589979106
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/luarocks-packages.csv | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+> @@ -687,14 +687,16 @@ in {
+>                    authentication = {
+>                      mode = mkOption {
+>                        default = "wpa3-sae";
+> -                      type = types.enum ["none" "wpa2-sha256" "wpa3-sae-transition" "wpa3-sae"];
+> +                      type = types.enum ["none" "wpa2" "wpa2-sha256" "wpa3-sae-transition" "wpa3-sae"];
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index b3d958ef7d36..0091e93b7d58 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -85,7 +85,7 @@ luasocket,,,,,,
- luasql-sqlite3,,,,,,vyp
- luassert,,,,,,
- luasystem,,,,,,
--luatext,https://github.com/f4z3r/luatext,,,,,
-+luatext,,,,,,
- luaunbound,,,,,,
- luaunit,,,,,,lockejan
- luautf8,,,,,,pstn
+Maybe rename to "wpa2-psk"?

@@ -1,17 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyradio: Disable update check
-Date: Sat, 04 May 2024 13:44:36 +0000
-Message-ID: <305537.r2039355471@nixpkgs.nixlore.dev>
-In-Reply-To: <305537@nixpkgs.nixlore.dev>
-References: <305537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stirling-pdf: init module
+Date: Sat, 04 May 2024 14:21:39 +0000
+Message-ID: <305307.rc1589995318@nixpkgs.nixlore.dev>
+In-Reply-To: <305307.patch.c372b264eadd@nixpkgs.nixlore.dev>
+References: <305307@nixpkgs.nixlore.dev> <305307.patch.c372b264eadd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305537#pullrequestreview-2039355471
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305307#discussion_r1589995318
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
+> @@ -0,0 +1,179 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = cfg.nginx != { } -> cfg.domain != null;
+> +        message = "A domain is required to setup nginx.";
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+the message here isn't technically correct, since a virtualhost's name may also be set inside its config via [services.nginx.virtualHosts.<name>.serverName](https://search.nixos.org/options?channel=23.11&show=services.nginx.virtualHosts.%3Cname%3E.serverName&from=0&size=50&sort=relevance&type=packages&query=services.nginx.virtualHosts.%3Cname%3E.serverName), it just defaults to the block's attribute name (but i'm not sure if it's a big deal here).

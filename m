@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: move storage.settings default into config
-Date: Fri, 03 May 2024 20:31:06 +0000
-Message-ID: <307498.merged.1714768266@nixpkgs.nixlore.dev>
-In-Reply-To: <307498@nixpkgs.nixlore.dev>
-References: <307498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] invidious: 0.20.1-unstable-2024-04-10 -> 2.20240427
+Date: Sat, 04 May 2024 07:43:49 +0000
+Message-ID: <307083.merged.1714808629@nixpkgs.nixlore.dev>
+In-Reply-To: <307083@nixpkgs.nixlore.dev>
+References: <307083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307498
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307083
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9bdb87f7d3846b432aef0baa634535c34a359cf.
+Merged into master as e11ca48735f331fee6e95b915b910ea3087d2f7d.

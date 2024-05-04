@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchexec: 2.0.0 -> 2.1.1
-Date: Sat, 04 May 2024 13:36:25 +0000
-Message-ID: <308586.merged.1714829785@nixpkgs.nixlore.dev>
-In-Reply-To: <308586@nixpkgs.nixlore.dev>
-References: <308586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.pyscard: refactor
+Date: Sat, 04 May 2024 13:36:53 +0000
+Message-ID: <309007.merged.1714829813@nixpkgs.nixlore.dev>
+In-Reply-To: <309007@nixpkgs.nixlore.dev>
+References: <309007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308586
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9987d18471d1ca5691da2c50ca29bd924df0703.
+Merged into master as 1e402de502723a5778426aefde85a0e03a957d89.

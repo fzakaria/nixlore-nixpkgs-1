@@ -1,21 +1,91 @@
-From: "thomascft" <thomascft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Luau: installs libraries + headers
-Date: Sat, 04 May 2024 19:00:37 +0000
-Message-ID: <308906.c2094347910@nixpkgs.nixlore.dev>
-In-Reply-To: <308906@nixpkgs.nixlore.dev>
-References: <308906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.4.2 -> 0.4.3
+Date: Sat, 04 May 2024 19:19:49 +0000
+Message-ID: <308977.c2094353002@nixpkgs.nixlore.dev>
+In-Reply-To: <308977@nixpkgs.nixlore.dev>
+References: <308977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308906#issuecomment-2094347910
-X-GitHub-Login: thomascft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977#issuecomment-2094353002
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could you check the difference in closure size with `nix path-info -Sh <DRV>` ? headers or libraries sometimes come out into different outputs to minimize closure size.
+Result of `nixpkgs-review pr 308977` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The libraries and headers now output to `$dev`.
-Here's the new `nix path-info -Sh .#luau`
-`evaluating derivation 'git+file:///home/thomas/Documents/code/nixpkgs#luau'/nix/store/1qk8rzpmvyyj35zshg8h320kzhp22vcp-luau-0.621	 53.0M`
+  2 packages marked as broken and skipped:
 
-Anything else I should do?
+- khoj
+- khoj.dist
+
+  6 packages failed to build:
+
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  59 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- nbqa
+- nbqa.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist
+- shell-gpt
+- shell-gpt.dist
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vunnel
+- vunnel.dist

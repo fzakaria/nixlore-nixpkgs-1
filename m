@@ -1,15 +1,23 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_remote-tracking_branch_'upstream/master'_into?= =?utf-8?q?_auto-patchelf-hoo=E2=80=A6?=
-Date: Sat, 04 May 2024 06:31:20 +0000
-Message-ID: <308994.patch.62d1467d182c@nixpkgs.nixlore.dev>
-In-Reply-To: <308994@nixpkgs.nixlore.dev>
-References: <308994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 6.2.4 -> 6.2.8
+Date: Sat, 04 May 2024 06:35:02 +0000
+Message-ID: <308918.rc1589910649@nixpkgs.nixlore.dev>
+In-Reply-To: <308918.patch.227a81c1b231@nixpkgs.nixlore.dev>
+References: <308918@nixpkgs.nixlore.dev> <308918.patch.227a81c1b231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308994/commits/62d1467d182c9159e5e57bbdef3b5ff109ca8b2a
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308918#discussion_r1589910649
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 62d1467d182c9159e5e57bbdef3b5ff109ca8b2a is a merge and has no patch of its own.]
+> diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+> @@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://eternalterminal.dev/";
+>      changelog = "https://github.com/MisterTea/EternalTerminal/releases/tag/et-v${version}";
+>      license = licenses.asl20;
+> -    maintainers = with maintainers; [ dezgeg ];
+> +    maintainers = with maintainers; [ dezgeg jshort ];
+
+It seems that you haven't add yourself to the maintainer list. Please refer to <https://github.com/NixOS/nixpkgs/tree/master/maintainers> and make a separate commit that updates the list before making changes.

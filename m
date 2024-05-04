@@ -1,17 +1,15 @@
-From: "akhilmhdh" <akhilmhdh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] infisical: set official infisical team as maintainers
-Date: Fri, 03 May 2024 17:12:13 +0000
-Message-ID: <305931.c2093436114@nixpkgs.nixlore.dev>
-In-Reply-To: <305931@nixpkgs.nixlore.dev>
-References: <305931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove discouraged enablePHP config from abstractions example
+Date: Sat, 04 May 2024 00:05:38 +0000
+Message-ID: <305966.merged.1714781138@nixpkgs.nixlore.dev>
+In-Reply-To: <305966@nixpkgs.nixlore.dev>
+References: <305966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931#issuecomment-2093436114
-X-GitHub-Login: akhilmhdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305966
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Aleksanaa We don't mind that but if possible some kinda of comment regarding whose the main stakeholder / primary contact point something of those sort would be helpful. 
-
-Like we don't want our customers to ping a person who has no direct relation. Not a biggie but still a concern, that's all
+Merged into master as 4da0f532ba46f8af133f7554ebc4c18e6939af8a.

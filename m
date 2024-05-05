@@ -1,20 +1,49 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.58.0 -> 2.60.0
-Date: Sun, 05 May 2024 21:45:17 +0000
-Message-ID: <309384.c2094961539@nixpkgs.nixlore.dev>
-In-Reply-To: <309384@nixpkgs.nixlore.dev>
-References: <309384@nixpkgs.nixlore.dev>
+Subject: Build failure: streamlink
+Date: Sun, 05 May 2024 21:46:30 +0000
+Message-ID: <309389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309384#issuecomment-2094961539
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309389
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  2 packages built:
+Steps to reproduce the behavior:
+1. build *streamlink* on unstable
 
-- azure-cli
-- azure-cli.dist
+### Build log
+
+https://gist.github.com/l0b0/be3d0afcce541df261adc086d1a069fa
+
+### Additional context
+
+This broke in the last few days.
+
+### Notify maintainers
+
+@dezgeg @zraexy @DeeUnderscore
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.29, NixOS, 24.05 (Uakari), 24.05pre619660.63c3a29ca824`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(username): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309389

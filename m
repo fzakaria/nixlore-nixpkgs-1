@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.quantile-forest: 1.3.4 -> 1.3.5
-Date: Sun, 05 May 2024 11:43:58 +0000
-Message-ID: <309251.patch.f37e00d0f782@nixpkgs.nixlore.dev>
-In-Reply-To: <309251@nixpkgs.nixlore.dev>
-References: <309251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils: add `meta.mainProgram`
+Date: Sun, 05 May 2024 11:44:34 +0000
+Message-ID: <309195.c2094773272@nixpkgs.nixlore.dev>
+In-Reply-To: <309195@nixpkgs.nixlore.dev>
+References: <309195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309251/commits/f37e00d0f7827488c8853d182b84707c2269f44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309195#issuecomment-2094773272
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantile-forest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The recursion should be removed in favour of `finalAttrs`.
 
-diff --git a/pkgs/development/python-modules/quantile-forest/default.nix b/pkgs/development/python-modules/quantile-forest/default.nix
-index 3b6bd12cd4c8..0b6d5df933b1 100644
---- a/pkgs/development/python-modules/quantile-forest/default.nix
-+++ b/pkgs/development/python-modules/quantile-forest/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "quantile-forest";
--  version = "1.3.4";
-+  version = "1.3.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "zillow";
-     repo = "quantile-forest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hzLJq0y+qjc48PfHW3i73x9safGOy0V1HEQ5WR8IXpI=";
-+    hash = "sha256-0zlj9nks5KsgsLSflRW+4uiYlYVQsF0HMkZ3zG3if2E=";
-   };
- 
-   build-system = [
+Surely that's best, but a bit too much scope creep. May be better to addressed in some other PR.

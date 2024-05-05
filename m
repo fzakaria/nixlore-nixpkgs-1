@@ -1,17 +1,20 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "chermnyx" <chermnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Merge_request:_vmagent_=E2=86=92_victoriametrics?=
-Date: Sun, 05 May 2024 17:37:11 +0000
-Message-ID: <306253.c2094889028@nixpkgs.nixlore.dev>
-In-Reply-To: <306253@nixpkgs.nixlore.dev>
-References: <306253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: add qtimageformats to the requiredPackages
+Date: Sun, 05 May 2024 20:14:27 +0000
+Message-ID: <306227.c2094934767@nixpkgs.nixlore.dev>
+In-Reply-To: <306227@nixpkgs.nixlore.dev>
+References: <306227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306253#issuecomment-2094889028
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306227#issuecomment-2094934767
+X-GitHub-Login: chermnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, that looks like a reasonable solution! :)
+Result of `nixpkgs-review pr 306227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll leave this issue open to be closed by merging the PR.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test

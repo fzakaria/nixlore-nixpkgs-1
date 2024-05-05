@@ -1,33 +1,33 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron: Bump default version to v30
-Date: Sun, 05 May 2024 10:59:34 +0000
-Message-ID: <309248.patch.5291f652e406@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] breitbandmessung: pin to electron_29
+Date: Sun, 05 May 2024 10:59:35 +0000
+Message-ID: <309248.patch.50aa4a55c6d6@nixpkgs.nixlore.dev>
 In-Reply-To: <309248@nixpkgs.nixlore.dev>
 References: <309248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309248/commits/5291f652e406cbc569670bd077cc88535469280e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309248/commits/50aa4a55c6d6460118d4b840860ccbcb908b9264
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5827f3b246f2..62412bc13f08 100644
+index 62412bc13f08..a0afb1b14606 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18102,8 +18102,8 @@ with pkgs;
-   electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
-   electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
-   electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
--  electron = electron_29;
--  electron-bin = electron_29-bin;
-+  electron = electron_30;
-+  electron-bin = electron_30-bin;
+@@ -2177,7 +2177,9 @@ with pkgs;
  
-   autobuild = callPackage ../development/tools/misc/autobuild { };
+   archi = callPackage ../tools/misc/archi { };
+ 
+-  breitbandmessung = callPackage ../applications/networking/breitbandmessung { };
++  breitbandmessung = callPackage ../applications/networking/breitbandmessung {
++    electron = electron_29;
++  };
+ 
+   ### APPLICATIONS/VERSION-MANAGEMENT
  

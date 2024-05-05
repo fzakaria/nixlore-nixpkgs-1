@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Hobr" <Hobr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Skip df/total-verify test
-Date: Sun, 05 May 2024 06:47:39 +0000
-Message-ID: <304323.merged.1714891659@nixpkgs.nixlore.dev>
-In-Reply-To: <304323@nixpkgs.nixlore.dev>
-References: <304323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisub: 3.3.3 -> feature_11
+Date: Sun, 05 May 2024 09:18:43 +0000
+Message-ID: <304476.c2094701505@nixpkgs.nixlore.dev>
+In-Reply-To: <304476@nixpkgs.nixlore.dev>
+References: <304476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304323
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304476#issuecomment-2094701505
+X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0af966f241b470cbc9ccf6bec2ee9785336f0bc6.
+In MacOS build successful now!

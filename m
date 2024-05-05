@@ -1,49 +1,103 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant-custom-lovelace-modules: add a bunch of stuff
-Date: Sun, 05 May 2024 19:08:14 +0000
-Message-ID: <309353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] home-assistant-custom-lovelace-modules.android-tv-card: init at 3.6.1
+Date: Sun, 05 May 2024 19:08:15 +0000
+Message-ID: <309353.patch.34ea6b8c2e02@nixpkgs.nixlore.dev>
+In-Reply-To: <309353@nixpkgs.nixlore.dev>
+References: <309353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309353/commits/34ea6b8c2e02daa6d6a0b07baf1398db26765996
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is just random stuff I use.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../android-tv-card/default.nix               | 39 +++++++++++++++++++
+ .../android-tv-card/dont-call-git.patch       | 17 ++++++++
+ .../custom-lovelace-modules/default.nix       |  2 +
+ 3 files changed, 58 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309353
-base-commit: 66ae2791db3f7b457fa69b3b6f26064690e4af56
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
+new file mode 100644
+index 000000000000..5382a0655f96
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++}:
++
++buildNpmPackage rec {
++  pname = "android-tv-card";
++  version = "3.6.1";
++
++  src = fetchFromGitHub {
++    owner = "Nerwyn";
++    repo = "android-tv-card";
++    rev = version;
++    hash = "sha256-bVfaB5s4b0bu8RiPGoyuPzhe2otCPugldmoVQuYX3P8=";
++  };
++
++  patches = [ ./dont-call-git.patch ];
++
++  npmDepsHash = "sha256-yLIf+VXrNF81pq8dbPa+JplNZqhrRnXHEdEk6wJN98A=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp dist/android-tv-card.min.js $out
++
++    runHook postInstall
++  '';
++
++  passthru.entrypoint = "android-tv-card.min.js";
++
++  meta = with lib; {
++    description = "Universal Customizable TV Remote Card, with HA actions, super configurable touchpad, slider, haptics, and keyboard";
++    homepage = "https://github.com/Nerwyn/android-tv-card";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ k900 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
+new file mode 100644
+index 000000000000..ad409a30dc26
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
+@@ -0,0 +1,17 @@
++diff --git a/webpack.config.js b/webpack.config.js
++index 469ffe1..3233c4b 100644
++--- a/webpack.config.js
+++++ b/webpack.config.js
++@@ -1,11 +1,7 @@
++ const path = require('path');
++ const { execSync } = require('child_process');
++ 
++-let env =
++-	execSync('git branch --show-current').toString().trim() == 'main'
++-		? 'production'
++-		: 'development';
++-env = 'production';
+++let env = 'production';
++ 
++ module.exports = {
++ 	mode: env,
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index f7dbc32c8e93..7821191b59a3 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -2,6 +2,8 @@
+ }:
+ 
+ {
++  android-tv-card = callPackage ./android-tv-card { };
++
+   light-entity-card = callPackage ./light-entity-card { };
+ 
+   mini-graph-card = callPackage ./mini-graph-card {};

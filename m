@@ -1,51 +1,65 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patroni: 2.1.3 -> 3.3.0
-Date: Sun, 05 May 2024 20:02:52 +0000
-Message-ID: <309363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patroni: 2.1.3 -> 3.3.0
+Date: Sun, 05 May 2024 20:02:53 +0000
+Message-ID: <309363.patch.3d20a75e9a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <309363@nixpkgs.nixlore.dev>
+References: <309363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309363/commits/3d20a75e9a6d0e67d185d173d1860414da51db4c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/zalando/patroni/blob/v3.3.0/docs/releases.rst#version-330
-
-This also fixes the build, as patroni is failing on master.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/patroni.nix              |  2 +-
+ pkgs/servers/sql/patroni/default.nix | 13 +++----------
+ 2 files changed, 4 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309363
-base-commit: 15bbcaa57505f6c97a756ef2b7c06f1c3fb147f7
+diff --git a/nixos/tests/patroni.nix b/nixos/tests/patroni.nix
+index 1f15cd59677a..68fce4051553 100644
+--- a/nixos/tests/patroni.nix
++++ b/nixos/tests/patroni.nix
+@@ -155,7 +155,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }:
+               print(node.succeed("patronictl list cluster1"))
+               node.wait_until_succeeds(f"[ $(patronictl list -f json cluster1 | jq 'length') == {expected_replicas + 1} ]")
+               node.wait_until_succeeds("[ $(patronictl list -f json cluster1 | jq 'map(select(.Role | test(\"^Leader$\"))) | map(select(.State | test(\"^running$\"))) | length') == 1 ]")
+-              node.wait_until_succeeds(f"[ $(patronictl list -f json cluster1 | jq 'map(select(.Role | test(\"^Replica$\"))) | map(select(.State | test(\"^running$\"))) | length') == {expected_replicas} ]")
++              node.wait_until_succeeds(f"[ $(patronictl list -f json cluster1 | jq 'map(select(.Role | test(\"^Replica$\"))) | map(select(.State | test(\"^streaming$\"))) | length') == {expected_replicas} ]")
+               print(node.succeed("patronictl list cluster1"))
+           client.wait_until_succeeds("psql -h 127.0.0.1 -U postgres --command='select 1;'")
+ 
+diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
+index 23c165ab545f..abf1ecbac053 100644
+--- a/pkgs/servers/sql/patroni/default.nix
++++ b/pkgs/servers/sql/patroni/default.nix
+@@ -6,24 +6,17 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "patroni";
+-  version = "2.1.3";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zalando";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-cBkiBrty/6A3rIv9A1oh8GvPjwxhHwYEKuDIsNzHw1g=";
++    sha256 = "sha256-gOjjE++hf3GOimvCxBR0jqqi3JNpbejLcWbLHpz2H4Q=";
+   };
+ 
+-  # cdiff renamed to ydiff; remove when patroni source reflects this.
+-  postPatch = ''
+-    for i in requirements.txt patroni/ctl.py tests/test_ctl.py; do
+-      substituteInPlace $i --replace cdiff ydiff
+-    done
+-  '';
+-
+   propagatedBuildInputs = with pythonPackages; [
+-    boto
++    boto3
+     click
+     consul
+     dnspython

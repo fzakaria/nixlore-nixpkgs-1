@@ -1,19 +1,32 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundsource: 5.6.0 -> 5.6.3
-Date: Sun, 05 May 2024 00:45:58 +0000
-Message-ID: <309147.c2094526875@nixpkgs.nixlore.dev>
-In-Reply-To: <309147@nixpkgs.nixlore.dev>
-References: <309147@nixpkgs.nixlore.dev>
+Subject: Package request: prometheus-frr-exporter
+Date: Sun, 05 May 2024 00:47:20 +0000
+Message-ID: <309155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309147#issuecomment-2094526875
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309155
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309147` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Prometheus exporter for Free Range Routing
 
-- soundsource
+**Metadata**
+
+* homepage URL: https://github.com/tynany/frr_exporter
+* source URL:  https://github.com/tynany/frr_exporter
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309155

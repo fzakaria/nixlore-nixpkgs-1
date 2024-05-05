@@ -1,34 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "llvmPackages.lldb: combine `out` and `lib` outputs on Darwin"
-Date: Sun, 05 May 2024 17:40:45 +0000
-Message-ID: <309332.patch.7d9ac4d1c30c@nixpkgs.nixlore.dev>
-In-Reply-To: <309332@nixpkgs.nixlore.dev>
-References: <309332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crosvm: 123.0 -> 124.0
+Date: Sun, 05 May 2024 17:40:49 +0000
+Message-ID: <309333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309332/commits/7d9ac4d1c30cceefd60e79d6819a1e47fbf2a313
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309333
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 210ebc21235624e55f234dc2306fb1f4981923e2.
----
- pkgs/development/compilers/llvm/common/lldb.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-index c582ac863941..59e427e846c4 100644
---- a/pkgs/development/compilers/llvm/common/lldb.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb.nix
-@@ -50,9 +50,7 @@ stdenv.mkDerivation (rec {
-   src = src';
-   inherit patches;
- 
--  # LLDB expects to find the path to `bin` relative to `lib` on Darwin. It can’t be patched with the location of
--  # the `lib` output because that would create a cycle between it and the `out` output.
--  outputs = [ "out" "dev" ] ++ lib.optionals (!stdenv.isDarwin) [ "lib" ];
-+  outputs = [ "out" "lib" "dev" ];
- 
-   sourceRoot = lib.optional (lib.versionAtLeast release_version "13") "${src.name}/${pname}";
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309333
+base-commit: 0810c18b22f5e12f05bc61d48590173b99850c1d

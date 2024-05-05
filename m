@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] po4a: 0.62 -> 0.71
-Date: Sun, 05 May 2024 21:20:54 +0000
-Message-ID: <309008.r2039804515@nixpkgs.nixlore.dev>
-In-Reply-To: <309008@nixpkgs.nixlore.dev>
-References: <309008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.57.2 -> 1.58.0
+Date: Sun, 05 May 2024 21:21:10 +0000
+Message-ID: <308921.merged.1714944070@nixpkgs.nixlore.dev>
+In-Reply-To: <308921@nixpkgs.nixlore.dev>
+References: <308921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309008#pullrequestreview-2039804515
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Merged into master as a98839273377c02d4c79bb9baeaad03489ae4730.

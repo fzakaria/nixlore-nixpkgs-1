@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.casa-formats-io: refactor
-Date: Sun, 05 May 2024 08:45:51 +0000
-Message-ID: <309039.rc1590250998@nixpkgs.nixlore.dev>
-In-Reply-To: <309039.rc1590143113@nixpkgs.nixlore.dev>
-References: <309039@nixpkgs.nixlore.dev> <309039.rc1590143113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnomeExtensions.gsconnect:_56_=E2=86=92_57?=
+Date: Sun, 05 May 2024 09:06:10 +0000
+Message-ID: <308853.r2039631254@nixpkgs.nixlore.dev>
+In-Reply-To: <308853@nixpkgs.nixlore.dev>
+References: <308853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309039#discussion_r1590250998
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308853#pullrequestreview-2039631254
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
-> @@ -32,18 +32,21 @@ buildPythonPackage rec {
->  
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace "cython==" "cython>="
-> +      --replace "numpy>=2.0.0rc1" "numpy"
+Approved.
 
-I removed the changes to `reproject` for now. I guess that it would be better to take it step by step.
+This update is required to enable GSConnect on GNOME 46. Works for me.
+
+Reviewed-by: SamLukeYes <SamLukeYes@users.noreply.github.com>

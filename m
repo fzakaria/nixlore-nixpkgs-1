@@ -1,17 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser services can not access dbus since systemd 255
-Date: Sat, 04 May 2024 04:06:46 +0000
-Message-ID: <297756.c2093997998@nixpkgs.nixlore.dev>
-In-Reply-To: <297756@nixpkgs.nixlore.dev>
-References: <297756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: add updateScript
+Date: Sun, 05 May 2024 03:09:38 +0000
+Message-ID: <297627.c2094564260@nixpkgs.nixlore.dev>
+In-Reply-To: <297627@nixpkgs.nixlore.dev>
+References: <297627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297756#issuecomment-2093997998
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627#issuecomment-2094564260
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apparently there's other regressions with the switch to dbus-broker too, I opened a PR with a revert for now in #307731.
-
-Given the other comments here (particularly https://github.com/NixOS/nixpkgs/issues/297756#issuecomment-2013726099) and from testing on my system, this is actually *fixed* by dbus-broker.
+Oops, just realized I must have messed up switching between computers and didnt push up the corrected changes such as removing `yq`. Updating now 😄

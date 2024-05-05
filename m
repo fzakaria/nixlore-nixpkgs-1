@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: port all make/native-bignum GHCs to common expr
-Date: Sun, 05 May 2024 16:12:20 +0000
-Message-ID: <308776.c2094864279@nixpkgs.nixlore.dev>
-In-Reply-To: <308776@nixpkgs.nixlore.dev>
-References: <308776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] electron_29: 29.3.0 -> 29.3.2; electron_30: init at 30.0.2
+Date: Sun, 05 May 2024 16:12:57 +0000
+Message-ID: <309041.c2094864449@nixpkgs.nixlore.dev>
+In-Reply-To: <309041@nixpkgs.nixlore.dev>
+References: <309041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308776#issuecomment-2094864279
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309041#issuecomment-2094864449
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AlexandreTunstall Indeed, without renaming the file right away, rebasing works fine, so I'll keep it like this until we've merged all outstanding GHC changes.
+@emilylange It seems that you're right. Some applications like vesktop work on sway with electron 30 with options (`--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime`), others like drawio, freetube with `--enable-features=UseOzonePlatform --ozone-platform=wayland` don't work

@@ -1,15 +1,15 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
-Date: Sun, 05 May 2024 13:55:19 +0000
-Message-ID: <309050.r2039701786@nixpkgs.nixlore.dev>
-In-Reply-To: <309050@nixpkgs.nixlore.dev>
-References: <309050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.casa-formats-io: refactor
+Date: Sun, 05 May 2024 14:04:28 +0000
+Message-ID: <309039.merged.1714917868@nixpkgs.nixlore.dev>
+In-Reply-To: <309039@nixpkgs.nixlore.dev>
+References: <309039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#pullrequestreview-2039701786
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309039
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there is a very similar PR #301511 by @roblabla (apart from the rename and removal of radicle-upstream). It probably makes sense to avoid duplicated work and join forces to modernize radicle.
+Merged into master as 51919717d33e739f9a88d9c247ed31ca269bd43b.

@@ -1,49 +1,71 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging-next] Python updates & fixes
-Date: Sun, 05 May 2024 09:57:43 +0000
-Message-ID: <309235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pdm-backend: 2.2.1 -> 2.3.0
+Date: Sun, 05 May 2024 09:57:44 +0000
+Message-ID: <309235.patch.b2332fb2b4df@nixpkgs.nixlore.dev>
+In-Reply-To: <309235@nixpkgs.nixlore.dev>
+References: <309235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309235/commits/b2332fb2b4dfe9b37ccf41084fb4c97ff8f52b51
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some last minute python touch ups and fixes.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/pdm-project/pdm-backend/releases/tag/2.3.0
 ---
+ .../python-modules/pdm-backend/default.nix           | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309235
-base-commit: 93947b281226d5d89a39073b10caaf6c906070aa
+diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
+index 8c199ffd8e8b..d2d77f67fc25 100644
+--- a/pkgs/development/python-modules/pdm-backend/default.nix
++++ b/pkgs/development/python-modules/pdm-backend/default.nix
+@@ -9,25 +9,26 @@
+ # tests
+ , editables
+ , git
++, mercurial
+ , pytestCheckHook
+ , setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pdm-backend";
+-  version = "2.2.1";
++  version = "2.3.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pdm-project";
+     repo = "pdm-backend";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-WvRpZD486yGP9qqxZyiErfEuIyrULDbzKAoFwroV1KE=";
++    hash = "sha256-V+NESf7NavR6L6ko4Oh4KhAR2iIN5GiHZPELwvkpr4c=";
+   };
+ 
+   env.PDM_BUILD_SCM_VERSION = version;
+ 
+-  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
++  dependencies = lib.optionals (pythonOlder "3.10") [
+     importlib-metadata
+   ];
+ 
+@@ -38,12 +39,17 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     editables
+     git
++    mercurial
+     pytestCheckHook
+     setuptools
+   ];
+ 
+   preCheck = ''
+     unset PDM_BUILD_SCM_VERSION
++
++    # tests require a configured git identity
++    export HOME=$TMPDIR
++    git config --global user.email nixbld@localhost
+   '';
+ 
+   setupHook = ./setup-hook.sh;

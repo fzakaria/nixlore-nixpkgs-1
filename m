@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.57.2 -> 1.58.0
-Date: Sun, 05 May 2024 21:21:10 +0000
-Message-ID: <308921.merged.1714944070@nixpkgs.nixlore.dev>
-In-Reply-To: <308921@nixpkgs.nixlore.dev>
-References: <308921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openrazer: properly rename mouseBatteryNotifier option
+Date: Sun, 05 May 2024 21:21:39 +0000
+Message-ID: <308904.rc1590417407@nixpkgs.nixlore.dev>
+In-Reply-To: <308904.patch.b2fd3016038c@nixpkgs.nixlore.dev>
+References: <308904@nixpkgs.nixlore.dev> <308904.patch.b2fd3016038c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308904#discussion_r1590417407
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a98839273377c02d4c79bb9baeaad03489ae4730.
+> diff --git a/nixos/modules/hardware/openrazer.nix b/nixos/modules/hardware/openrazer.nix
+> @@ -143,14 +135,11 @@ in
+> [...]
+> -    warnings = flatten [
+> -      (optional cfg.mouseBatteryNotifier ''
+> -        The option openrazer.mouseBatteryNotifier is deprecated.
+> -        Please use openrazer.batteryNotifier instead to enable and configure battery notifications.
+> -      '')
+> -    ];
+> +  imports = [
+> +    (mkRenamedOptionModule [ "hardware" "openrazer" "mouseBatteryNotifier" ] [ "hardware" "openrazer" "batteryNotifier" ])
+
+```suggestion
+    (mkRenamedOptionModule [ "hardware" "openrazer" "mouseBatteryNotifier" ] [ "hardware" "openrazer" "batteryNotifier" "enable" ])
+```

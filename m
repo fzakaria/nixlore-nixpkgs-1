@@ -1,17 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytr: init at 0.1.9-unstable-2024-04-01
-Date: Sun, 05 May 2024 21:50:02 +0000
-Message-ID: <309342.r2039809591@nixpkgs.nixlore.dev>
-In-Reply-To: <309342@nixpkgs.nixlore.dev>
-References: <309342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
+Date: Sun, 05 May 2024 21:51:00 +0000
+Message-ID: <309327.c2094962878@nixpkgs.nixlore.dev>
+In-Reply-To: <309327@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309342#pullrequestreview-2039809591
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#issuecomment-2094962878
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Just cherry picked the commits from https://github.com/NixOS/nixpkgs/pull/309026/commits to make the package cleaner
+Edit: Commits have been removed as they have been merged.

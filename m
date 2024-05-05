@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] po4a: 0.62 -> 0.71
-Date: Sun, 05 May 2024 17:57:49 +0000
-Message-ID: <309008.c2094894412@nixpkgs.nixlore.dev>
-In-Reply-To: <309008@nixpkgs.nixlore.dev>
-References: <309008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: fix loading of libpcsclite_real.so.1
+Date: Sun, 05 May 2024 18:09:06 +0000
+Message-ID: <308884.merged.1714932546@nixpkgs.nixlore.dev>
+In-Reply-To: <308884@nixpkgs.nixlore.dev>
+References: <308884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309008#issuecomment-2094894412
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308884
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'll rebase it to the staging branch.
+Merged into staging-next as 117ce6c90322ffed38b6be95ebd2f095e273a203.

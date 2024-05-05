@@ -1,15 +1,18 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] craftos-pc: reduce closure size, install `.desktop` and icons
-Date: Sun, 05 May 2024 22:56:00 +0000
-Message-ID: <309113.merged.1714949760@nixpkgs.nixlore.dev>
-In-Reply-To: <309113@nixpkgs.nixlore.dev>
-References: <309113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpvScripts.evafast: init at 0-unstable-2024-02-09
+Date: Sun, 05 May 2024 22:58:55 +0000
+Message-ID: <309061.c2094984740@nixpkgs.nixlore.dev>
+In-Reply-To: <309061@nixpkgs.nixlore.dev>
+References: <309061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309061#issuecomment-2094984740
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cc9c6db518f241705a808cff38ed34bf4a57e2a.
+> Why does GitHub complain about "Fix grammar error"?
+
+I believe that's because @ofborg cancelled the builds for that commit when you pushed a new commit to the PR branch.
+It's a bit weird it shows a ❌ for cancelled CI tasks though.

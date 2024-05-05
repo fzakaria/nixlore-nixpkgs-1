@@ -1,72 +1,76 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] magic-wormhole-transit-relay: adopt, switch to pyproject, disable for Python 3.12
-Date: Sun, 05 May 2024 12:40:56 +0000
-Message-ID: <309258.patch.262a33eddea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.iterable-io: init at 1.0.0
+Date: Sun, 05 May 2024 12:40:57 +0000
+Message-ID: <309258.patch.df9398d40584@nixpkgs.nixlore.dev>
 In-Reply-To: <309258@nixpkgs.nixlore.dev>
 References: <309258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/262a33eddea4b9ed925f30672860b1d7360c9522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/df9398d405848fa4ed9b3927eb0b17087532d2a2
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../magic-wormhole-transit-relay/default.nix  | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ .../python-modules/iterable-io/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iterable-io/default.nix
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-index 463b3560457d..d98080545d35 100644
---- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-@@ -1,33 +1,40 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- , autobahn
- , mock
- , twisted
-+, pythonOlder
-+, pythonAtLeast
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "magic-wormhole-transit-relay";
-   version = "0.2.1";
--  format = "setuptools";
+diff --git a/pkgs/development/python-modules/iterable-io/default.nix b/pkgs/development/python-modules/iterable-io/default.nix
+new file mode 100644
+index 000000000000..81799c7aec4f
+--- /dev/null
++++ b/pkgs/development/python-modules/iterable-io/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "iterable-io";
++  version = "1.0.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ppsx2s1ysikns1h053x67z2zmficbn3y3kf52bzzslhd2s02j6b";
-+    hash = "sha256-y0gBtGiQ6v+XKG4OP+xi0dUv/jF9FACDtjNqH7To+l4=";
-   };
- 
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pR0Ps";
++    repo = "iterable-io";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-+PSINKS7/FeGHYvkOASA5m+1pBpKfURfylZ8CwKijgA=";
++  };
++
 +  nativeBuildInputs = [ setuptools ];
 +
-   propagatedBuildInputs = [ autobahn twisted ];
- 
--  nativeCheckInputs = [ mock twisted ];
-+  pythonImportsCheck = [ "wormhole_transit_relay" ];
- 
--  checkPhase = ''
--    trial -j$NIX_BUILD_CORES wormhole_transit_relay
--  '';
-+  nativeCheckInputs = [ pytestCheckHook mock twisted ];
- 
--  meta = with lib; {
++  pythonImportsCheck = [ "iterableio" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
 +  meta = {
-     description = "Transit Relay server for Magic-Wormhole";
-     homepage = "https://github.com/magic-wormhole/magic-wormhole-transit-relay";
--    license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    changelog = "https://github.com/magic-wormhole/magic-wormhole-transit-relay/blob/${version}/NEWS.md";
-+    license = lib.licenses.mit;
++    description = "Library to adapt iterables to a file-like interface";
++    homepage = "https://github.com/pR0Ps/iterable-io";
++    changelog = "https://github.com/pR0Ps/iterable-io/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = [ lib.maintainers.mjoerg ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 739e2c577792..fce4c64f83dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5941,6 +5941,8 @@ self: super: with self; {
+ 
+   itemloaders = callPackage ../development/python-modules/itemloaders { };
+ 
++  iterable-io = callPackage ../development/python-modules/iterable-io { };
++
+   iteration-utilities = callPackage ../development/python-modules/iteration-utilities { };
+ 
+   iterative-telemetry = callPackage ../development/python-modules/iterative-telemetry { };

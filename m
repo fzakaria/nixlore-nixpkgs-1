@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240425-1 -> 20240504
-Date: Sun, 05 May 2024 14:11:34 +0000
-Message-ID: <309174.merged.1714918294@nixpkgs.nixlore.dev>
-In-Reply-To: <309174@nixpkgs.nixlore.dev>
-References: <309174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pkgs/by-name: Fix some unstableGitUpdater users
+Date: Sun, 05 May 2024 14:11:54 +0000
+Message-ID: <309129.rc1590323597@nixpkgs.nixlore.dev>
+In-Reply-To: <309129.rc1590184127@nixpkgs.nixlore.dev>
+References: <309129@nixpkgs.nixlore.dev> <309129.rc1590184127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309174
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309129#discussion_r1590323597
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c789c9efdfba1b83bbef54d9b7cb51d498b2cd1b.
+> diff --git a/pkgs/by-name/li/libui-ng/package.nix b/pkgs/by-name/li/libui-ng/package.nix
+> @@ -47,7 +47,9 @@ stdenv.mkDerivation rec {
+>      (lib.mesonBool "examples" (!stdenv.isDarwin))
+>    ];
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = unstableGitUpdater {
+> +    tagPrefix = "alpha";
+
+Okay, let's leave as-is, then.

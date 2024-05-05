@@ -1,47 +1,108 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/alist: init module
-Date: Sun, 05 May 2024 00:52:48 +0000
-Message-ID: <309156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alist: init at 3.35.0
+Date: Sun, 05 May 2024 00:52:49 +0000
+Message-ID: <309156.patch.9a9388239df3@nixpkgs.nixlore.dev>
+In-Reply-To: <309156@nixpkgs.nixlore.dev>
+References: <309156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156/commits/9a9388239df3acbf061f1c2642dbe1cdb5db2865
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alist/package.nix | 83 +++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/al/alist/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309156
-base-commit: 7b75a79581cfa1cfd676b5b85d6a8ed772635c13
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+new file mode 100644
+index 000000000000..91bb5ece200b
+--- /dev/null
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  alist,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchurl,
++  fuse,
++  go,
++  stdenv,
++  installShellFiles,
++  testers,
++}:
++buildGoModule rec {
++  pname = "alist";
++  version = "3.35.0";
++
++  src = fetchFromGitHub {
++    owner = "alist-org";
++    repo = "alist";
++    rev = "v${version}";
++    hash = "sha256-N9WgaPzc8cuDN7N0Ny3t6ARGla0lCluzF2Mut3Pg880=";
++  };
++
++  CGO_ENABLED = 1;
++
++  vendorHash = "sha256-lZIM1Cy3JmcrnxC+HN9Ni7P70yVR1LtHVKe3nOhA4fg=";
++
++  web = fetchurl {
++    url = "https://github.com/alist-org/alist-web/releases/download/${version}/dist.tar.gz";
++    hash = "sha256-lAYIwrn2TPWFrU0kFUXl8eWeX25U746iycOimZgxP8c=";
++  };
++
++  buildInputs = [ fuse ];
++  tags = [ "jsoniter" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X \"github.com/alist-org/alist/v3/internal/conf.GitAuthor=Xhofe <i@nn.ci>\""
++    # time should not be used as the input for nix, instead use "Nix" as a placeholder.
++    "-X github.com/alist-org/alist/v3/internal/conf.BuiltAt=Nix"
++    "-X github.com/alist-org/alist/v3/internal/conf.GoVersion=${go.version}"
++    "-X github.com/alist-org/alist/v3/internal/conf.GitCommit=${version}"
++    "-X github.com/alist-org/alist/v3/internal/conf.Version=${version}"
++    "-X github.com/alist-org/alist/v3/internal/conf.WebVersion=${version}"
++  ];
++
++  preConfigure = ''
++    # build sandbox do not provide network
++    rm pkg/aria2/rpc/client_test.go pkg/aria2/rpc/call_test.go
++
++    # use matched web files
++    rm -rf public/dist
++    cp ${web} dist.tar.gz
++    tar -xzf dist.tar.gz
++    mv -f dist public
++  '';
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd alist \
++      --bash <($out/bin/alist completion bash) \
++      --fish <($out/bin/alist completion fish) \
++      --zsh <($out/bin/alist completion zsh)
++  '';
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = alist;
++      command = "${lib.getExe alist} version";
++    };
++  };
++
++  meta = {
++    description = "A file list/WebDAV program that supports multiple storages";
++    homepage = "https://github.com/alist-org/alist";
++    changelog = "https://github.com/alist-org/alist/releases/tag/v${version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "alist";
++  };
++}

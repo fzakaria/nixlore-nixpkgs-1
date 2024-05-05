@@ -1,76 +1,67 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.iterable-io: init at 1.0.0
-Date: Sun, 05 May 2024 12:40:57 +0000
-Message-ID: <309258.patch.df9398d40584@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] magic-wormhole: adopt, add new dependencies required for 0.14.0
+Date: Sun, 05 May 2024 12:40:58 +0000
+Message-ID: <309258.patch.8825417285d7@nixpkgs.nixlore.dev>
 In-Reply-To: <309258@nixpkgs.nixlore.dev>
 References: <309258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/df9398d405848fa4ed9b3927eb0b17087532d2a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/8825417285d72910369d0a6a3c424ac585929f29
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iterable-io/default.nix    | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/iterable-io/default.nix
+ .../python-modules/magic-wormhole/default.nix        | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iterable-io/default.nix b/pkgs/development/python-modules/iterable-io/default.nix
-new file mode 100644
-index 000000000000..81799c7aec4f
---- /dev/null
-+++ b/pkgs/development/python-modules/iterable-io/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "iterable-io";
-+  version = "1.0.0";
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index 7b89f29b76e2..d1bf85f0530a 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -17,7 +17,9 @@
+ , tqdm
+ , click
+ , humanize
++, iterable-io
+ , txtorcon
++, zipstream-ng
+ 
+ # optional-dependencies
+ , noiseprotocol
+@@ -34,7 +36,7 @@
+ buildPythonPackage rec {
+   pname = "magic-wormhole";
+   version = "0.14.0";
+-  format = "pyproject";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pR0Ps";
-+    repo = "iterable-io";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-+PSINKS7/FeGHYvkOASA5m+1pBpKfURfylZ8CwKijgA=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  pythonImportsCheck = [ "iterableio" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -56,7 +58,9 @@ buildPythonPackage rec {
+     tqdm
+     click
+     humanize
++    iterable-io
+     txtorcon
++    zipstream-ng
+   ]
+   ++ autobahn.optional-dependencies.twisted
+   ++ twisted.optional-dependencies.tls;
+@@ -111,12 +115,12 @@ buildPythonPackage rec {
+     install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1
+   '';
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Library to adapt iterables to a file-like interface";
-+    homepage = "https://github.com/pR0Ps/iterable-io";
-+    changelog = "https://github.com/pR0Ps/iterable-io/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.lgpl3Only;
+     changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/${version}/NEWS.md";
+     description = "Securely transfer data between computers";
+     homepage = "https://github.com/magic-wormhole/magic-wormhole";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ asymmetric ];
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.mjoerg ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 739e2c577792..fce4c64f83dc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5941,6 +5941,8 @@ self: super: with self; {
- 
-   itemloaders = callPackage ../development/python-modules/itemloaders { };
- 
-+  iterable-io = callPackage ../development/python-modules/iterable-io { };
-+
-   iteration-utilities = callPackage ../development/python-modules/iteration-utilities { };
- 
-   iterative-telemetry = callPackage ../development/python-modules/iterative-telemetry { };
+     mainProgram = "wormhole";
+   };
+ }

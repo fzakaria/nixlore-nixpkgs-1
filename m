@@ -1,25 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages: fix pip build on python that does not ship with tomllib
-Date: Sun, 05 May 2024 12:25:14 +0000
-Message-ID: <309124.c2094787404@nixpkgs.nixlore.dev>
-In-Reply-To: <309124@nixpkgs.nixlore.dev>
-References: <309124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 3.02 -> 3.04
+Date: Sun, 05 May 2024 12:27:12 +0000
+Message-ID: <309092.merged.1714912032@nixpkgs.nixlore.dev>
+In-Reply-To: <309092@nixpkgs.nixlore.dev>
+References: <309092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309124#issuecomment-2094787404
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309092
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- stig
-- stig.dist
-
-  2 packages built:
-
-- pytrainer
-- pytrainer.dist
+Merged into master as ee4a6e0f566fe5ec79968c57a9c2c3c25f2cf41d.

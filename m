@@ -1,19 +1,39 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sphinxcontrib-ditaa: init at 1.0.2
-Date: Sun, 05 May 2024 21:17:45 +0000
-Message-ID: <309307.c2094953953@nixpkgs.nixlore.dev>
-In-Reply-To: <309307@nixpkgs.nixlore.dev>
-References: <309307@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 21:20:28 +0000
+Message-ID: <309307.rc1590417290@nixpkgs.nixlore.dev>
+In-Reply-To: <309307.patch.2df67b65a050@nixpkgs.nixlore.dev>
+References: <309307@nixpkgs.nixlore.dev> <309307.patch.2df67b65a050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309307#issuecomment-2094953953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309307#discussion_r1590417290
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your commits are breaking [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) please rebase.
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  pythonNamespaces = [ "sphinxcontrib" ];
+> +
+> +  meta = with lib; {
+> +    description = "Sphinx ditaa extension";
+> +    homepage = "https://pypi.org/project/sphinxcontrib-ditaa";
+> +    maintainers = with maintainers; [ ];
+> +    license = licenses.bsd0;
 
-In your case reword 0ad26116451959411b9db22acf5cef3c0f766c9b to `maintainers: add rconybea` and squash 2df67b65a0502ede639d177e77f0ba715db2a69c into 18ec38b2ca3b1a108d1b07f803ede00a9a0a789a and reword 18ec38b2ca3b1a108d1b07f803ede00a9a0a789a to `sphinxcontrib-ditaa: init at 1.0.2`
+```suggestion
+  meta = {
+    description = "Sphinx ditaa extension";
+    homepage = "https://pypi.org/project/sphinxcontrib-ditaa";
+    maintainers = with lib.maintainers; [ ];
+    license = lib.licenses.bsd0;
+```
 
-Please also change your PR title to: `sphinxcontrib-ditaa: init at 1.0.2` as well.
+If you would like to be maintainer for this package please add your self like this:
+
+```nix
+maintainers = with lib.maintainers; [ rconybea ];
+```

@@ -1,45 +1,56 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-errorlint: 1.4.5 -> 1.5.1
-Date: Sun, 05 May 2024 15:25:42 +0000
-Message-ID: <309294.patch.7f2849087e32@nixpkgs.nixlore.dev>
-In-Reply-To: <309294@nixpkgs.nixlore.dev>
-References: <309294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hieroglypic: fix darwin build
+Date: Sun, 05 May 2024 15:31:22 +0000
+Message-ID: <309295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309294/commits/7f2849087e32e584017530bb5b6d2e71882306d2
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309295
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/polyfloyd/go-errorlint/compare/v1.4.5...v1.5.1
+## Description of changes
 
-Changelog: https://github.com/polyfloyd/go-errorlint/blob/v1.5.1/CHANGELOG.md
+ZHF: #309482
+
+Looks like I forgot about the darwin build when I added this package, this PR addresses this.
+
+Firstly, I needed to set `GETTEXT_DIR`, because one of the rust dependencies could only deduce it by default on linux.
+Then, I needed to add the required SDK frameworks.
+
+According to OfBorg, it compiles fine.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/go/go-errorlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/go-errorlint/package.nix b/pkgs/by-name/go/go-errorlint/package.nix
-index 5c67519c4ea5..239c10a47af5 100644
---- a/pkgs/by-name/go/go-errorlint/package.nix
-+++ b/pkgs/by-name/go/go-errorlint/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go-errorlint";
--  version = "1.4.5";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "polyfloyd";
-     repo = "go-errorlint";
-     rev = "v${version}";
--    hash = "sha256-BU+3sLUGBCFA1JYFxTEyIan+iWB7Y7SaMFVomfNObMg=";
-+    hash = "sha256-xO9AC1z3JNTRVEpM/FF8x+AMfmspU64kUywvpMb2yxM=";
-   };
- 
--  vendorHash = "sha256-xn7Ou4l8vbPD44rsN0mdFjTzOvkfv6QN6i5XR1XPxTE=";
-+  vendorHash = "sha256-pSajd2wyefHgxMvhDKs+qwre4BMRBv97v/tZOjiT3LE=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309295
+base-commit: 0810c18b22f5e12f05bc61d48590173b99850c1d

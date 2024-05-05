@@ -1,31 +1,23 @@
-From: "Roland Conybeare" <rconybeare@gmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sphinxcontrib-ditaa: fix trailing whitespace
-Date: Sun, 05 May 2024 16:35:47 +0000
-Message-ID: <309307.patch.2df67b65a050@nixpkgs.nixlore.dev>
-In-Reply-To: <309307@nixpkgs.nixlore.dev>
-References: <309307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dbus: fix switching from dbus-broker to dbus
+Date: Sun, 05 May 2024 16:37:04 +0000
+Message-ID: <309068.c2094870745@nixpkgs.nixlore.dev>
+In-Reply-To: <309068@nixpkgs.nixlore.dev>
+References: <309068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309307/commits/2df67b65a0502ede639d177e77f0ba715db2a69c
-X-GitHub-Login: Rconybea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309068#issuecomment-2094870745
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No, let me clarify accurately.
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
-index f7cb5746d9e3..56b0830739d0 100644
---- a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   buildInputs = [ mock sphinx-testing ];
-   propagatedBuildInputs = [ sphinx ditaa ];
- 
--  # no tests provided 
-+  # no tests provided
-   doCheck = false;
- 
-   nativeCheckInputs = [ unittestCheckHook ];
+I have a mixture of machines, some 23.11, some 23.05 and some unstable. In a desparation to try and get the systems working again, I set `services.dbus.implementation = "broker"`, believing that reverting the revert would fix things. But setting the dbus implementation to broker on 23.11 and earlier, simply introduces this bug to all of them, with no way out.
+
+Now,  I just reintroduced the issue into a machine, and this PR did not fix the issue on running machines. The below log is what happens when getting an effected machine to use this PR
+
+```
+ '/nix/store/ibjsvc6fj9mlwss5x7fxb3b43spnmhm4-system-path/bin/busctl --json=short call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager ListUnitsByPatterns asas 0 0' exited with value 1 at /nix/var/nix/profiles/system/bin/switch-to-configuration line 145.
+```

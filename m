@@ -1,27 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ppsspp: refactor
-Date: Sun, 05 May 2024 16:23:18 +0000
-Message-ID: <304863.rc1590350684@nixpkgs.nixlore.dev>
-In-Reply-To: <304863.rc1590278824@nixpkgs.nixlore.dev>
-References: <304863@nixpkgs.nixlore.dev> <304863.rc1590278824@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 16:24:38 +0000
+Message-ID: <304863.r2039732372@nixpkgs.nixlore.dev>
+In-Reply-To: <304863@nixpkgs.nixlore.dev>
+References: <304863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304863#discussion_r1590350684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304863#pullrequestreview-2039732372
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
-> @@ -1,25 +1,29 @@
-> [...]
-> +  vulkan-loader,
-> +  wayland,
-> +  zlib,
-> +
-> +  enableQt ? false,
-> +  enableVulkan ? true,
-> +  forceWayland ? false,
-> +  useSystemFfmpeg? false,
+Approved.
 
-Oh ok sorry, I was sure this flag was set to default.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,33 +1,46 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd-stage-1: Fix fsck.xfs needing bash's sh symlink
-Date: Sun, 05 May 2024 10:08:52 +0000
-Message-ID: <309236.patch.4871a4e0daaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd-stage-1: Enable LVM installer test
+Date: Sun, 05 May 2024 10:08:53 +0000
+Message-ID: <309236.patch.da635f35de3f@nixpkgs.nixlore.dev>
 In-Reply-To: <309236@nixpkgs.nixlore.dev>
 References: <309236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309236/commits/4871a4e0daaaedfac0b8a5685f35605a67ac07e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309236/commits/da635f35de3f9a471112a63f49fcb3c00e5bd334
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/installer-systemd-stage-1.nix | 2 +-
+ nixos/tests/installer.nix                 | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index cc32b2a15e7c..6107a2594baf 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -473,8 +473,8 @@ in {
-         "${cfg.package.util-linux}/bin/umount"
-         "${cfg.package.util-linux}/bin/sulogin"
+diff --git a/nixos/tests/installer-systemd-stage-1.nix b/nixos/tests/installer-systemd-stage-1.nix
+index 1dd55dada042..00205f941771 100644
+--- a/nixos/tests/installer-systemd-stage-1.nix
++++ b/nixos/tests/installer-systemd-stage-1.nix
+@@ -19,7 +19,7 @@
+     luksroot
+     luksroot-format1
+     luksroot-format2
+-    # lvm
++    lvm
+     separateBoot
+     separateBootFat
+     separateBootZfs
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 7e835041eb39..fce2a11b5bf1 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -975,6 +975,9 @@ in {
+           "mount LABEL=nixos /mnt",
+       )
+     '';
++    extraConfig = optionalString systemdStage1 ''
++      boot.initrd.services.lvm.enable = true;
++    '';
+   };
  
--        # required for script services
--        "${pkgs.runtimeShell}"
-+        # required for script services, and some tools like xfs still want the sh symlink
-+        "${pkgs.bash}/bin"
- 
-         # so NSS can look up usernames
-         "${pkgs.glibc}/lib/libnss_files.so.2"
+   # Boot off an encrypted root partition with the default LUKS header format

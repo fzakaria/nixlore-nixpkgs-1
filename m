@@ -1,48 +1,45 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pcre: Fetch patch for powerpc64-linux
-Date: Sun, 05 May 2024 15:34:52 +0000
-Message-ID: <309297.patch.54e79c5ac502@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] buildGoModule: announce removal of `buildFlags` and `buildFlagsArray`
+Date: Sun, 05 May 2024 15:34:53 +0000
+Message-ID: <309297.patch.dd540970e215@nixpkgs.nixlore.dev>
 In-Reply-To: <309297@nixpkgs.nixlore.dev>
 References: <309297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309297/commits/54e79c5ac502836527b33a14bad8b5e2b7c85526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309297/commits/dd540970e215516c6682bd5f7c7eb9f4bb666c62
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pcre/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/build-support/go/module.nix  | 2 +-
+ pkgs/build-support/go/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index 52219152845b..e488ebe1f464 100644
---- a/pkgs/development/libraries/pcre/default.nix
-+++ b/pkgs/development/libraries/pcre/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl
-+{ lib, stdenv, fetchurl, fetchpatch
- , pcre, windows ? null
- , variant ? null
- }:
-@@ -25,8 +25,17 @@ stdenv.mkDerivation rec {
-   ]
-     ++ lib.optional (variant != null) "--enable-${variant}";
- 
--  # https://bugs.exim.org/show_bug.cgi?id=2173
--  patches = [ ./stacksize-detection.patch ];
-+  patches = [
-+    # https://bugs.exim.org/show_bug.cgi?id=2173
-+    ./stacksize-detection.patch
-+
-+    # Fix segfaults & tests on powerpc64
-+    (fetchpatch {
-+      name = "sljit-ppc-icache-flush.patch";
-+      url = "https://github.com/void-linux/void-packages/raw/d286e231ee680875ad8e80f90ea62e46f5edd812/srcpkgs/pcre/patches/ppc-icache-flush.patch";
-+      hash = "sha256-pttmKwihLzKrAV6O4qVLp2pu4NwNJEFS/9Id8/b3nAU=";
-+    })
-+  ];
- 
-   preCheck = ''
-     patchShebangs RunGrepTest
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index ab8491da34cd..0e3fad45ff4b 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -313,7 +313,7 @@ let
+   });
+ in
+ lib.warnIf (buildFlags != "" || buildFlagsArray != "")
+-  "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
++  "`buildFlags`/`buildFlagsArray` are deprecated and will be removed in the 24.11 release. Use the `ldflags` and/or `tags` attributes instead"
+ lib.warnIf (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
+ lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
+ lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS) "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
+diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
+index 94a459c267f3..58a242a2535c 100644
+--- a/pkgs/build-support/go/package.nix
++++ b/pkgs/build-support/go/package.nix
+@@ -286,7 +286,7 @@ let
+   });
+ in
+ lib.warnIf (buildFlags != "" || buildFlagsArray != "")
+-  "Use the `ldflags` and/or `tags` attributes instead of `buildFlags`/`buildFlagsArray`"
++  "`buildFlags`/`buildFlagsArray` are deprecated and will be removed in the 24.11 release. Use the `ldflags` and/or `tags` attributes instead"
+ lib.warnIf (builtins.elem "-buildid=" ldflags) "`-buildid=` is set by default as ldflag by buildGoModule"
+ lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
+   package

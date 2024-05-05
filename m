@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanata: 1.6.0 -> 1.6.1
-Date: Sun, 05 May 2024 05:18:20 +0000
-Message-ID: <309149.c2094636410@nixpkgs.nixlore.dev>
-In-Reply-To: <309149@nixpkgs.nixlore.dev>
-References: <309149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-23.11] typos-lsp: init at 0.1.12, 0.1.12 -> 0.1.18
+Date: Sun, 05 May 2024 05:20:46 +0000
+Message-ID: <309139.c2094637302@nixpkgs.nixlore.dev>
+In-Reply-To: <309139@nixpkgs.nixlore.dev>
+References: <309139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309149#issuecomment-2094636410
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309139#issuecomment-2094637302
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it on my Linux system.  It is broken on darwin systems since https://github.com/NixOS/nixpkgs/pull/306546.
+Require rustc 1.74 :(

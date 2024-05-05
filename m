@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroku: 8.11.4 -> 8.11.5
-Date: Sun, 05 May 2024 05:24:58 +0000
-Message-ID: <309193.patch.852439a6ca87@nixpkgs.nixlore.dev>
-In-Reply-To: <309193@nixpkgs.nixlore.dev>
-References: <309193@nixpkgs.nixlore.dev>
+Subject: direct links to tarballs from www.kernel.org are broken (e.g. keyutils-1.6.3.tar.gz)
+Date: Sun, 05 May 2024 05:27:42 +0000
+Message-ID: <309194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309193/commits/852439a6ca870b9840ee25919cef04cb45740cc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309194
+X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/heroku/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I mistakenly ran a `nix build --offline` on one of my flakes today, which tried to build a bunch of packages (to be expected), but the process failed when keyutils failed to download it's source tarball from https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz .
 
-diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-index ab8d2b6cd053..43be538a612e 100644
---- a/pkgs/development/tools/heroku/default.nix
-+++ b/pkgs/development/tools/heroku/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation {
-   pname = "heroku";
--  version = "8.11.4";
-+  version = "8.11.5";
- 
-   src = fetchzip {
--    url = "https://cli-assets.heroku.com/versions/8.11.4/501330b/heroku-v8.11.4-501330b-linux-x64.tar.xz";
--    hash = "sha256-Q8kXXsk2VGNLv4LyUqnN3Rapozac/jgkyhSnkBOcDmo=";
-+    url = "https://cli-assets.heroku.com/versions/8.11.5/df5cd30/heroku-v8.11.5-df5cd30-linux-x64.tar.xz";
-+    hash = "sha256-in6VuJmoItXGL85XqN1oItGPkUmDb4n+LzxE5q4ycYc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Attempts to visit the download link with a web browser complain that the archive format is unsupported.  I can only assume upstream reconfigured the snapshots in their cgit.
+
+The obvious work-around is to remove the `--offline` and pull substitutions from the cache, but I figured we might want to find a working url for this package at some point.
+
+### Expected behavior
+I expected the source to download and build without error.
+
+### Notify maintainers
+None listed.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309194

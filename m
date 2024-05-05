@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-displays: 0.3.16 -> 0.3.18
-Date: Sun, 05 May 2024 10:13:40 +0000
-Message-ID: <309239.patch.b0636f549c26@nixpkgs.nixlore.dev>
-In-Reply-To: <309239@nixpkgs.nixlore.dev>
-References: <309239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: use systemd notify and watchdog
+Date: Sun, 05 May 2024 10:18:35 +0000
+Message-ID: <309115.rc1590271577@nixpkgs.nixlore.dev>
+In-Reply-To: <309115.rc1590235580@nixpkgs.nixlore.dev>
+References: <309115@nixpkgs.nixlore.dev> <309115.rc1590235580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309239/commits/b0636f549c264992c991613d2cc504e36be5dd12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309115#discussion_r1590271577
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-displays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -96,12 +96,18 @@ in
+> [...]
+> +        ExecStart = lib.getExe cfg.package;
+>          User = "miniflux";
+>          DynamicUser = true;
+>          RuntimeDirectory = "miniflux";
+>          RuntimeDirectoryMode = "0750";
+>          EnvironmentFile = cfg.adminCredentialsFile;
+> +        WatchdogSec = 60;
+> +        WatchdogSignal = "SIGKILL";
 
-diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
-index e014100f45c5..bedc06bd333c 100644
---- a/pkgs/applications/misc/nwg-displays/default.nix
-+++ b/pkgs/applications/misc/nwg-displays/default.nix
-@@ -14,13 +14,13 @@
- 
- python310Packages.buildPythonApplication rec {
-   pname = "nwg-displays";
--  version = "0.3.16";
-+  version = "0.3.18";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-displays";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rnaBYDGEsc8oGw4yZ60NQFbNf+L0tmHYDYf+UDoDmSI=";
-+    hash = "sha256-wf72x3lXNAJ6Y4zJmYgwJrL1gWJBvTYUcXasT5zlXCM=";
-   };
- 
-   nativeBuildInputs = [
+The go runtime prints the stack trace of all goroutines and dumps registers.
+Looks like it works fine when using SIGABRT.

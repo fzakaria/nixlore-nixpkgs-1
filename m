@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: mark broken
-Date: Sun, 05 May 2024 14:32:31 +0000
-Message-ID: <299645.c2094832698@nixpkgs.nixlore.dev>
-In-Reply-To: <299645@nixpkgs.nixlore.dev>
-References: <299645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: add avxSupport override
+Date: Sun, 05 May 2024 15:13:41 +0000
+Message-ID: <299603.c2094846596@nixpkgs.nixlore.dev>
+In-Reply-To: <299603@nixpkgs.nixlore.dev>
+References: <299603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299645#issuecomment-2094832698
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299603#issuecomment-2094846596
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a broad issue in Nixpkgs - that we lack a robust way to describe why packages are broken, besides writing a comment above the `broken = true;` line. I suggest to not insist on inventing a solution to this issue here, and skip to the common approach of simply `broken = true;` along with a comment.
+I've been running this for a few weeks without any obvious issues. Officially upstream doesn't support this, but there will probably be a few users who will run into this upon 24.05's release.

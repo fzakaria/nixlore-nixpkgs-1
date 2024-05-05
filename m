@@ -1,54 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/nextcloud: add trailing slashes to carddav/caldav redirect
-Date: Sun, 05 May 2024 16:25:15 +0000
-Message-ID: <309304.patch.c7a1616be777@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rl-2405: document that in some cases no photos are shown in Nextcloud
+Date: Sun, 05 May 2024 16:25:16 +0000
+Message-ID: <309304.patch.a26cbf4cdf67@nixpkgs.nixlore.dev>
 In-Reply-To: <309304@nixpkgs.nixlore.dev>
 References: <309304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309304/commits/c7a1616be77793c4af33d2b98a5db6ee203e514f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309304/commits/a26cbf4cdf670f66309bdf02c2056eb62ce8a3b8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to solve the problem with the warning about carddav/caldav
-redirects being broken.
 ---
- nixos/modules/services/web-apps/nextcloud.md  | 5 -----
- nixos/modules/services/web-apps/nextcloud.nix | 4 ++--
- 2 files changed, 2 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
-index ec860d307b38..0b615deae44b 100644
---- a/nixos/modules/services/web-apps/nextcloud.md
-+++ b/nixos/modules/services/web-apps/nextcloud.md
-@@ -205,11 +205,6 @@ it complains loudly now. So nothing actionable here by default. Alternatively yo
- * set [](#opt-services.nextcloud.settings.log_type) to "file" to be able to view logs
-   from the admin panel.
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index af8714f47d34..70473f4a9b41 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -370,7 +370,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   - If [`system.stateVersion`](#opt-system.stateVersion) is >=24.05, `pkgs.nextcloud29` will be installed by default.
+   - If [`system.stateVersion`](#opt-system.stateVersion) is >=23.11, `pkgs.nextcloud27` will be installed by default.
+   - Please note that an upgrade from v27 (or older) to v29 directly is not possible. Please upgrade to `nextcloud28` (or earlier) first. Nextcloud prohibits skipping major versions while upgrading. You can upgrade by declaring [`services.nextcloud.package = pkgs.nextcloud28;`](options.html#opt-services.nextcloud.package).
+-  - Known warnings after the upgrade are documented in [](#module-services-nextcloud-known-warnings).
++  - Known warnings after the upgrade are documented in [](#module-services-nextcloud-known-warnings) from now on.
++  - The "Photos" app only displays Media from inside the `Photos` directory. This can be changed manually in the "Photos" tab below "Photos settings".
  
--### Your web server is not properly set up to resolve `.well-known` URLs, failed on: `/.well-known/caldav` {#module-services-nextcloud-warning-wellknown-caldav}
--
--This warning appearing seems to be an upstream issue and is being sorted out
--in [nextcloud/server#45033](https://github.com/nextcloud/server/issues/45033).
--
- ## Maintainer information {#module-services-nextcloud-maintainer-info}
+ - The vendored third party libraries have been mostly removed from `cudaPackages.nsight_systems`, which we now only ship for `cudaPackages_11_8` and later due to outdated dependencies. Users comfortable with the vendored dependencies may use `overrideAttrs` to amend the `postPatch` phase and the `meta.broken` correspondingly. Alternatively, one could package the deprecated `boost170` locally, as required for `cudaPackages_11_4.nsight_systems`.
  
- As stated in the previous paragraph, we must provide a clean upgrade-path for Nextcloud
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 21f76938f20c..f313a1c91224 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1105,10 +1105,10 @@ in {
-             extraConfig = ''
-               absolute_redirect off;
-               location = /.well-known/carddav {
--                return 301 /remote.php/dav;
-+                return 301 /remote.php/dav/;
-               }
-               location = /.well-known/caldav {
--                return 301 /remote.php/dav;
-+                return 301 /remote.php/dav/;
-               }
-               location ~ ^/\.well-known/(?!acme-challenge|pki-validation) {
-                 return 301 /index.php$request_uri;

@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron_29: 29.3.0 -> 29.3.2; electron_30: init at 30.0.2
-Date: Sun, 05 May 2024 21:44:30 +0000
-Message-ID: <309041.c2094961347@nixpkgs.nixlore.dev>
-In-Reply-To: <309041@nixpkgs.nixlore.dev>
-References: <309041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdk-pixbuf: enable other loaders, disable ani loader
+Date: Sun, 05 May 2024 21:45:53 +0000
+Message-ID: <308976.c2094961682@nixpkgs.nixlore.dev>
+In-Reply-To: <308976@nixpkgs.nixlore.dev>
+References: <308976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309041#issuecomment-2094961347
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308976#issuecomment-2094961682
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tried running `electron_30` under wayland by any chance?
-
-only on xorg :(
+I also noticed that `claws-mail` fails to load any icons with `(claws-mail:6551): GdkPixbuf-WARNING **: 22:41:22.928: Error loading XPM image loader: Image type “xpm” is not supported` errors.

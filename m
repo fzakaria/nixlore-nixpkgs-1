@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
-Date: Sun, 05 May 2024 09:16:11 +0000
-Message-ID: <309099.c2094700784@nixpkgs.nixlore.dev>
-In-Reply-To: <309099@nixpkgs.nixlore.dev>
-References: <309099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers: fix assertion
+Date: Sun, 05 May 2024 09:17:49 +0000
+Message-ID: <309095.merged.1714900669@nixpkgs.nixlore.dev>
+In-Reply-To: <309095@nixpkgs.nixlore.dev>
+References: <309095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#issuecomment-2094700784
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309095
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that there are leftover containerd units by running `systemctl list-units|grep containerd` after running the killall script. This is different to a regular installation on ubuntu. I'll look into this and convert this PR to draft in the meantime.
+Merged into master as 06643a08b2c4b4cec877f625cc8cf4d416e3722c.

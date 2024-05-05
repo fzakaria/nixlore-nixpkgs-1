@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
-Date: Sun, 05 May 2024 20:10:34 +0000
-Message-ID: <309100.c2094933638@nixpkgs.nixlore.dev>
-In-Reply-To: <309100@nixpkgs.nixlore.dev>
-References: <309100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: 0.6.0 -> 0.7.0
+Date: Sun, 05 May 2024 20:11:06 +0000
+Message-ID: <309255.rc1590401901@nixpkgs.nixlore.dev>
+In-Reply-To: <309255.rc1590397451@nixpkgs.nixlore.dev>
+References: <309255@nixpkgs.nixlore.dev> <309255.rc1590397451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#issuecomment-2094933638
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309255#discussion_r1590401901
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI isn't green BTW - hash mismatch.
+> diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
+> @@ -2,28 +2,39 @@
+> [...]
+> +, pcre
+> +, pcre2
+>  , pkg-config
+> +, util-linux
+>  , wayland
+>  , wayland-protocols
+>  , wayland-scanner
+> +, debug ? false
+
+Makes sense, I'll remove it then.

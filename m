@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lub-dub" <lub-dub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron_29: 29.3.0 -> 29.3.2; electron_30: init at 30.0.2
-Date: Sun, 05 May 2024 10:42:54 +0000
-Message-ID: <309041.merged.1714905774@nixpkgs.nixlore.dev>
-In-Reply-To: <309041@nixpkgs.nixlore.dev>
-References: <309041@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: htcondor
+Date: Sun, 05 May 2024 11:34:23 +0000
+Message-ID: <309035.c2094770002@nixpkgs.nixlore.dev>
+In-Reply-To: <309035@nixpkgs.nixlore.dev>
+References: <309035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309041
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309035#issuecomment-2094770002
+X-GitHub-Login: lub-dub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d74e81202e4afc012b4558ac5f51fc5eb400b9dc.
+Fix is pending in upcomming release of htcondor 23.7, that is scheduled for  2024-05-09 .

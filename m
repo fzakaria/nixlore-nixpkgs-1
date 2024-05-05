@@ -1,50 +1,132 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] s0ix-selftest-tool: unstable-2022-11-04 -> 0-unstable-2024-02-07
-Date: Sun, 05 May 2024 22:47:38 +0000
-Message-ID: <309396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] s0ix-selftest-tool: unstable-2022-11-04 -> 0-unstable-2024-02-07
+Date: Sun, 05 May 2024 22:47:39 +0000
+Message-ID: <309396.patch.693393d3aae3@nixpkgs.nixlore.dev>
+In-Reply-To: <309396@nixpkgs.nixlore.dev>
+References: <309396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309396/commits/693393d3aae314433b24f4a610f8d4c8a397b27c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **s0ix-selftest-tool: unstable-2022-11-04 -> 0-unstable-2024-02-07**
-- **s0ix-selftest-tool: move to by-name**
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+switched from resholve to a wrapper. the tool has had many
+improvements since last updated, so can be handled with wrapProgram
+now. resholve is also apparently incompatible with unstableGitUpdater.
 ---
+ .../system/s0ix-selftest-tool/default.nix     | 63 +++++++++----------
+ 1 file changed, 28 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309396
-base-commit: 614d4b0abbcc78acc950fa8fbca375cb341834e4
+diff --git a/pkgs/tools/system/s0ix-selftest-tool/default.nix b/pkgs/tools/system/s0ix-selftest-tool/default.nix
+index 535a68f6ff75..89b5c104aa98 100644
+--- a/pkgs/tools/system/s0ix-selftest-tool/default.nix
++++ b/pkgs/tools/system/s0ix-selftest-tool/default.nix
+@@ -1,6 +1,5 @@
+ {
+   acpica-tools,
+-  bash,
+   bc,
+   coreutils,
+   fetchFromGitHub,
+@@ -11,71 +10,65 @@
+   lib,
+   pciutils,
+   powertop,
+-  resholve,
++  makeWrapper,
++  stdenv,
++  unstableGitUpdater,
+   util-linux,
+   xorg,
+   xxd,
+ }:
+-resholve.mkDerivation {
++
++let
++  deps = [
++    acpica-tools
++    bc
++    coreutils
++    gawk
++    gnugrep
++    gnused
++    linuxPackages.turbostat
++    pciutils
++    powertop
++    util-linux
++    xorg.xset
++    xxd
++  ];
++in
++stdenv.mkDerivation {
+   pname = "s0ix-selftest-tool";
+-  version = "unstable-2022-11-04";
++  version = "0-unstable-2024-02-07";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "S0ixSelftestTool";
+-    rev = "1b6db3c3470a3a74b052cb728a544199661d18ec";
+-    hash = "sha256-w97jfdppW8kC8K8XvBntmkfntIctXDQCWmvug+H1hKA=";
++    rev = "c12ae3ea611812547e09bb755dd015dd969b664c";
++    hash = "sha256-9O72TxlLrkQbt80izWdbLQt9OW/4Aq1p4RuQoD2yQ5E=";
+   };
+ 
+   # don't use the bundled turbostat binary
+   postPatch = ''
+     substituteInPlace s0ix-selftest-tool.sh --replace '"$DIR"/turbostat' 'turbostat'
+-    substituteInPlace s0ix-selftest-tool.sh --replace 'sudo ' ""
+-
+   '';
+ 
++  nativeBuildInputs = [ makeWrapper ];
+   dontConfigure = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
+     install -Dm555 s0ix-selftest-tool.sh "$out/bin/s0ix-selftest-tool"
++    wrapProgram "$out/bin/s0ix-selftest-tool" --prefix PATH : ${lib.escapeShellArg deps}
+     runHook postInstall
+   '';
+ 
+-  solutions = {
+-    default = {
+-      scripts = ["bin/s0ix-selftest-tool"];
+-      interpreter = lib.getExe bash;
+-      inputs = [
+-        acpica-tools
+-        bc
+-        coreutils
+-        gawk
+-        gnugrep
+-        gnused
+-        linuxPackages.turbostat
+-        pciutils
+-        powertop
+-        util-linux
+-        xorg.xset
+-        xxd
+-      ];
+-      execer = [
+-        "cannot:${util-linux}/bin/dmesg"
+-        "cannot:${powertop}/bin/powertop"
+-        "cannot:${util-linux}/bin/rtcwake"
+-        "cannot:${linuxPackages.turbostat}/bin/turbostat"
+-      ];
+-    };
+-  };
++  passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = with lib; {
+     homepage = "https://github.com/intel/S0ixSelftestTool";
+     description = "A tool for testing the S2idle path CPU Package C-state and S0ix failures";
+     license = licenses.gpl2Only;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [adamcstephens];
++    maintainers = with maintainers; [ adamcstephens ];
+     mainProgram = "s0ix-selftest-tool";
+   };
+ }

@@ -1,15 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
-Date: Sun, 05 May 2024 14:07:45 +0000
-Message-ID: <309050.c2094823274@nixpkgs.nixlore.dev>
-In-Reply-To: <309050@nixpkgs.nixlore.dev>
-References: <309050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnomeExtensions.gsconnect:_56_=E2=86=92_57?=
+Date: Sun, 05 May 2024 14:53:05 +0000
+Message-ID: <308853.r2039715966@nixpkgs.nixlore.dev>
+In-Reply-To: <308853@nixpkgs.nixlore.dev>
+References: <308853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2094823274
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308853#pullrequestreview-2039715966
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, my bad that I missed the other PR. Both PRs package the same version. This PR also has tests (not all of them), and does cleanup. No offense to @roblabla, and I still acknowledge that the duplicate effort was unnecessary, but I think this PR is objectively better. What can be discussed still is the rename to `radicle-node`.
+Approved.
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

@@ -1,27 +1,53 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] magic-wormhole: fix build
-Date: Sun, 05 May 2024 15:23:14 +0000
-Message-ID: <309258.rc1590339519@nixpkgs.nixlore.dev>
-In-Reply-To: <309258.rc1590322884@nixpkgs.nixlore.dev>
-References: <309258@nixpkgs.nixlore.dev> <309258.rc1590322884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-errorlint: 1.4.5 -> 1.5.1
+Date: Sun, 05 May 2024 15:25:41 +0000
+Message-ID: <309294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258#discussion_r1590339519
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309294
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-> @@ -111,12 +115,12 @@ buildPythonPackage rec {
-> [...]
-> +  meta = {
->      changelog = "https://github.com/magic-wormhole/magic-wormhole/blob/${version}/NEWS.md";
->      description = "Securely transfer data between computers";
->      homepage = "https://github.com/magic-wormhole/magic-wormhole";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ asymmetric ];
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ asymmetric ];
+Diff: https://github.com/polyfloyd/go-errorlint/compare/v1.4.5...v1.5.1
 
-Yes, I will also adopt it.
+Changelog: https://github.com/polyfloyd/go-errorlint/blob/v1.5.1/CHANGELOG.md
+
+## Description of changes
+
+Fixes: https://hydra.nixos.org/build/257167432/nixlog/1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309294
+base-commit: 818f65922cf7bdc4f67395a171416382777e8bce

@@ -1,17 +1,15 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
-Date: Sun, 05 May 2024 16:39:41 +0000
-Message-ID: <308951.r2039735243@nixpkgs.nixlore.dev>
-In-Reply-To: <308951@nixpkgs.nixlore.dev>
-References: <308951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5.{qtquick3d,qtpurchasing}: init
+Date: Sun, 05 May 2024 16:40:27 +0000
+Message-ID: <308874.merged.1714927227@nixpkgs.nixlore.dev>
+In-Reply-To: <308874@nixpkgs.nixlore.dev>
+References: <308874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#pullrequestreview-2039735243
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308874
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
+Merged into master as 6c2d986176e8f6545263fa1467012ebf51880c0f.

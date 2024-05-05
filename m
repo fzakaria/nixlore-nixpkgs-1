@@ -1,38 +1,27 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix build of gargoyle libs
-Date: Sun, 05 May 2024 01:23:21 +0000
-Message-ID: <308934.rc1590189490@nixpkgs.nixlore.dev>
-In-Reply-To: <308934.rc1589845790@nixpkgs.nixlore.dev>
-References: <308934@nixpkgs.nixlore.dev> <308934.rc1589845790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
+Date: Sun, 05 May 2024 01:26:34 +0000
+Message-ID: <308725.rc1590189844@nixpkgs.nixlore.dev>
+In-Reply-To: <308725.patch.bab0370ccaa9@nixpkgs.nixlore.dev>
+References: <308725@nixpkgs.nixlore.dev> <308725.patch.bab0370ccaa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308934#discussion_r1590189490
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725#discussion_r1590189844
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1366,6 +1366,12 @@ self: super: {
->      pkgs.postgresqlTestHook
->    ] super.users-postgresql-simple;
->  
-> +  # Need https://github.com/obsidiansystems/gargoyle/pull/45
+> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+> @@ -38,10 +38,13 @@ symlinkJoin {
+> [...]
+>      rm $out/$autostart
+> +    rm $out/$dbus
+>      cp ${fcitx5}/$desktop $out/$desktop
+> -    sed -i $out/$desktop -e "s|^Exec=.*|Exec=$out/bin/fcitx5|g"
+> +    cp ${fcitx5}/$dbus $out/$dbus
+> +    substituteInPlace $out/$desktop $out/$dbus --replace-fail ${fcitx5} $out
+>      ln -s $out/$desktop $out/$autostart
+>    '';
 
-Hmm that seems to require manually specifying a hash for each subpatch, so when there's N patches and M libs that's N*M hashes.
-I don't see that being used often or even feasible for something like the libs from the servant repo, let alone amazonka/gogol.
-
-What I had in mind would be something more like a "relative" parameter but for `applyPatch`/`appendPatch`, e.g.
-
-```nix
-let 
-  applyPatchRelative = ???;
-  mainpatch = fetchPatch { ... };
-  subpatch = applyPatchRelative mainpatch;
-in {
-  gargoyle = subpatch "gargoyle" super.gargoyle;
-  gargoyle-postgresql = subpatch "gargoyle-postgresql" super.gargoyle-postgresql;
-  gargoyle-postgresql-nix = subpatch "gargoyle-postgresql-nix" super.gargoyle-postgresql-nix;
-  gargoyle-postgresql-connect = subpatch "gargoyle-postgresql-connect" super.gargoyle-postgresql-connect;
-}
-```
+Would you like to update other desktop files to addons one as well, though they are the same thing now?

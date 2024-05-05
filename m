@@ -1,38 +1,50 @@
-From: "17314642" <17314642@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hashcat benchmark hangs on Intel GPU on 6.6+ kernels
-Date: Sun, 05 May 2024 17:49:35 +0000
-Message-ID: <309335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/activation-script: do less when usrbinenv is null
+Date: Sun, 05 May 2024 17:50:23 +0000
+Message-ID: <309336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309335
-X-GitHub-Login: 17314642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309336
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`hashcat -b -m 0` hangs on 6.8 and 6.6 kernels on Intel ARC A770 with these messages in dmesg:
-```
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:79c!
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:79a!
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:79a!
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:79e!
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:79c!
-May 05 19:56:31 ms-7d48 kernel: Fence expiration time out i915-0000:03:00.0:hashcat[3446]:7a6!
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have intel gpu
-2. Use 6.8 or 6.6 linux kernel
-3. nix-shell -p hashcat --run "hashcat -b -m 0" (also needs opencl stuff installed)
-4. observe hang?
 
-### Expected behavior
-No hangs :)
+## Description of changes
 
-### Additional context
-I tried using 6.3 and 6.5 kernels on NixOS and it worked perfectly.
-On Debian 12 using Linux kernel 6.6 installed from backports everything works perfectly, so I doubt it's i915 regression, maybe it has something to do with i915 compilation options. I'll try to further test it myself.
+Setting `environment.usrbinenv` to null should remove responsibility from the activation script for managing the existence (or lack thereof) of /usr/bin/env. This allows for users to manager this path via some other method.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309335
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309336
+base-commit: 0810c18b22f5e12f05bc61d48590173b99850c1d

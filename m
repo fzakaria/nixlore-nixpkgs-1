@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree.tests.musl: init
-Date: Sun, 05 May 2024 13:16:29 +0000
-Message-ID: <309072.merged.1714914989@nixpkgs.nixlore.dev>
-In-Reply-To: <309072@nixpkgs.nixlore.dev>
-References: <309072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dillo: 3.0.5-unstable-2021-02-09 -> 3.1.0
+Date: Sun, 05 May 2024 13:18:09 +0000
+Message-ID: <309188.r2039692464@nixpkgs.nixlore.dev>
+In-Reply-To: <309188@nixpkgs.nixlore.dev>
+References: <309188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309072
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309188#pullrequestreview-2039692464
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f4274d85a8fc4ca379774d252b4ed1d19f98385.
+Approved.
+
+It seems to be working as expected.
+
+Most sites can't be properly used and the CSS works buggy but no crashes or weird errors.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

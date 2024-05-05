@@ -1,49 +1,51 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: fix build with newer vala
-Date: Sun, 05 May 2024 16:32:51 +0000
-Message-ID: <309306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: fix build with newer vala
+Date: Sun, 05 May 2024 16:32:52 +0000
+Message-ID: <309306.patch.cd5501725729@nixpkgs.nixlore.dev>
+In-Reply-To: <309306@nixpkgs.nixlore.dev>
+References: <309306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309306/commits/cd5501725729e298c53fd7add81603c584a34ff2
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #309206.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/dino/default.nix           | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309306
-base-commit: 5ce18327518fd06633bf4b9add6e982bb1a5f610
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 19e84a5f3079..6a4374d3ecf8 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -21,6 +21,7 @@
+ , gst-plugins-bad
+ , gst-vaapi
+ , webrtc-audio-processing
++, fetchpatch2
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,6 +35,20 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-smy/t6wTCnG0kuRFKwyeLENKqOQDhL0fZTtj3BHo6kw=";
+   };
+ 
++  patches = [
++    # see https://github.com/dino/dino/issues/1576
++    # remove after next release
++    (fetchpatch2 {
++      name = "fix-build-with-newer-vala.patch";
++      url = "https://github.com/dino/dino/commit/657502955567dd538e56f300e075c7db52e25d74.patch";
++      # plugin was moved from plugins/gpgme-vala/vapi/gpgme_public.vapi to plugins/openpgp/vapi/gpgme.vapi
++      # hence, move the patch back so it applies properly
++      # also, unindent patch by 4 spaces
++      decode = "sed -e 's|        |    |g' -e 's|plugins/openpgp/vapi/gpgme.vapi|plugins/gpgme-vala/vapi/gpgme_public.vapi|g'";
++      hash = "sha256-WFKgAvtg9jACujwFz60hMBNdp29HSgz0JZWcWKaeJeo=";
++    })
++  ];
++
+   postPatch = ''
+     # don't overwrite manually set version information
+     substituteInPlace CMakeLists.txt \

@@ -1,19 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockerTools.streamLayeredImage: add includeNixDB argument, expose conf and streamScript
-Date: Sun, 05 May 2024 20:17:12 +0000
-Message-ID: <308822.r2039786434@nixpkgs.nixlore.dev>
-In-Reply-To: <308822@nixpkgs.nixlore.dev>
-References: <308822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: add wrapGAppsHook3 to fix file dialog
+Date: Sun, 05 May 2024 20:30:56 +0000
+Message-ID: <308757.c2094938771@nixpkgs.nixlore.dev>
+In-Reply-To: <308757@nixpkgs.nixlore.dev>
+References: <308757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308822#pullrequestreview-2039786434
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308757#issuecomment-2094938771
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Implementation lgtm, but please
-- move docs to user manual
-- add tests in `nixos/tests/docker-tools.nix`
+Any other issues now?

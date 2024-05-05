@@ -1,15 +1,17 @@
-From: "PrimaMateria" <PrimaMateria@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mockoon: 6.1.0 -> 8.1.1
-Date: Sun, 05 May 2024 20:41:12 +0000
-Message-ID: <306091.c2094943313@nixpkgs.nixlore.dev>
-In-Reply-To: <306091@nixpkgs.nixlore.dev>
-References: <306091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tailscale-derper: init
+Date: Sun, 05 May 2024 21:23:55 +0000
+Message-ID: <306533.c2094955777@nixpkgs.nixlore.dev>
+In-Reply-To: <306533@nixpkgs.nixlore.dev>
+References: <306533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306091#issuecomment-2094943313
-X-GitHub-Login: PrimaMateria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306533#issuecomment-2094955777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya Anything else left before it can be merged?
+> Also worth noting that tailscale doesn't provide any support for running custom derp, unless you're paying enterprise kind of money. I'm not sure if that's worth mentioning in the nixos module or not, I can't tell how many people would use this and how many would try to file support tickets. I'm ok with it either way.
+
+It works with headscale :)

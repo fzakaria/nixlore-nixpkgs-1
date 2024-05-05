@@ -1,19 +1,32 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: 1.4.33 -> 1.4.35
-Date: Sun, 05 May 2024 15:31:54 +0000
-Message-ID: <308922.r2039723090@nixpkgs.nixlore.dev>
-In-Reply-To: <308922@nixpkgs.nixlore.dev>
-References: <308922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
+Date: Sun, 05 May 2024 15:54:17 +0000
+Message-ID: <308951.rc1590346242@nixpkgs.nixlore.dev>
+In-Reply-To: <308951.rc1590014164@nixpkgs.nixlore.dev>
+References: <308951@nixpkgs.nixlore.dev> <308951.rc1590014164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308922#pullrequestreview-2039723090
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#discussion_r1590346242
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/criterion/package.nix b/pkgs/by-name/cr/criterion/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    sha256 = "sha256-5GH7AYjrnBnqiSmp28BoaM1Xmy8sPs1atfqJkGy3Yf0=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    meson
+> +    ninja
+> +    cmake
 
-Builds and runs fine, thanks!
+> Why is cmake being used?
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+cmake is used to resolve some of the packages, removing it results in:
+```
+Run-time dependency nanopb found: NO (tried cmake)
+```

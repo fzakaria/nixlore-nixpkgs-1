@@ -1,17 +1,22 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.quantile-forest: 1.3.4 -> 1.3.5
-Date: Sun, 05 May 2024 12:12:39 +0000
-Message-ID: <309251.r2039674396@nixpkgs.nixlore.dev>
-In-Reply-To: <309251@nixpkgs.nixlore.dev>
-References: <309251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update all versions, fix patches
+Date: Sun, 05 May 2024 12:13:58 +0000
+Message-ID: <309110.c2094783704@nixpkgs.nixlore.dev>
+In-Reply-To: <309110@nixpkgs.nixlore.dev>
+References: <309110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309251#pullrequestreview-2039674396
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309110#issuecomment-2094783704
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309110` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>
+  4 packages built:
+
+- k3s (k3s_1_29)
+- k3s_1_26
+- k3s_1_27
+- k3s_1_28

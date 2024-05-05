@@ -1,17 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-viewer: 3.02 -> 3.04
-Date: Sun, 05 May 2024 12:14:32 +0000
-Message-ID: <309092.r2039674755@nixpkgs.nixlore.dev>
-In-Reply-To: <309092@nixpkgs.nixlore.dev>
-References: <309092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livi: 0.0.6 -> 0.1.0
+Date: Sun, 05 May 2024 12:15:03 +0000
+Message-ID: <309087.c2094784021@nixpkgs.nixlore.dev>
+In-Reply-To: <309087@nixpkgs.nixlore.dev>
+References: <309087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309092#pullrequestreview-2039674755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309087#issuecomment-2094784021
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309087` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  1 package built:
+
+- livi

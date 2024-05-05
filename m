@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pymc: 5.10.4 -> 5.13.0
-Date: Tue, 30 Apr 2024 14:30:37 +0000
-Message-ID: <296665.c2085488808@nixpkgs.nixlore.dev>
-In-Reply-To: <296665@nixpkgs.nixlore.dev>
-References: <296665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-zhooks: init at 0-unstable-10-31-2021
+Date: Sun, 05 May 2024 22:15:31 +0000
+Message-ID: <296562.c2094970678@nixpkgs.nixlore.dev>
+In-Reply-To: <296562@nixpkgs.nixlore.dev>
+References: <296562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296665#issuecomment-2085488808
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296562#issuecomment-2094970678
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see, we'll need to wait for bambi, they are planing to cut a release quite soon to fully support pymc 5.13
+Your commit is breaking [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). Please rebase.
 
-Already broken on master https://hydra.nixos.org/build/257771465, hence not a blocker here. Looking forward to the update
+In your case reword 215bad7cd9ad6cadff14e2d01fe6aab9827ae6e2 to `zhook: init at 0-unstable-10-31-2021` and squash 883e162c441601905d45bc37a6fd27f32c9c5db6 5cb02ebb8ac4ee6eb5fe37e4998c1b93cd2cb918 into 215bad7cd9ad6cadff14e2d01fe6aab9827ae6e2

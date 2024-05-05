@@ -1,19 +1,17 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 1.5.06 -> 1.6.00
-Date: Sun, 05 May 2024 10:40:00 +0000
-Message-ID: <308442.r2039649699@nixpkgs.nixlore.dev>
-In-Reply-To: <308442@nixpkgs.nixlore.dev>
-References: <308442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruffle: reformat, refactor, nightly-2024-03-25 -> nightly-2024-05-01
+Date: Sun, 05 May 2024 12:11:18 +0000
+Message-ID: <308399.c2094782852@nixpkgs.nixlore.dev>
+In-Reply-To: <308399@nixpkgs.nixlore.dev>
+References: <308399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308442#pullrequestreview-2039649699
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308399#issuecomment-2094782852
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-lgtm. tested a bit and didn't run into any issues.
-
-Reviewed-by: mibmo <mibmo@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1619

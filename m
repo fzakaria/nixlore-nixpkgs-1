@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pkgs/by-name: Fix some unstableGitUpdater users
-Date: Sun, 05 May 2024 14:15:04 +0000
-Message-ID: <309129.merged.1714918504@nixpkgs.nixlore.dev>
-In-Reply-To: <309129@nixpkgs.nixlore.dev>
-References: <309129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 2.16.0 -> 2.17.0
+Date: Sun, 05 May 2024 14:15:13 +0000
+Message-ID: <309159.r2039705947@nixpkgs.nixlore.dev>
+In-Reply-To: <309159@nixpkgs.nixlore.dev>
+References: <309159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309129
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309159#pullrequestreview-2039705947
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10f13e3a32140893d584b5a42d340004045d3d83.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

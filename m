@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: 1.4.6 -> 1.4.8
-Date: Sun, 05 May 2024 20:10:04 +0000
-Message-ID: <309203.merged.1714939804@nixpkgs.nixlore.dev>
-In-Reply-To: <309203@nixpkgs.nixlore.dev>
-References: <309203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
+Date: Sun, 05 May 2024 20:10:09 +0000
+Message-ID: <309100.c2094933491@nixpkgs.nixlore.dev>
+In-Reply-To: <309100@nixpkgs.nixlore.dev>
+References: <309100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309203
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#issuecomment-2094933491
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae308a637c0b3d33999f1966a50a32d94c159be.
+I think it'll take time for #290715 :).

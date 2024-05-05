@@ -1,15 +1,19 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix local dependencies; help needed to add rquickshare
-Date: Sun, 05 May 2024 03:30:45 +0000
-Message-ID: <307840.c2094567391@nixpkgs.nixlore.dev>
-In-Reply-To: <307840@nixpkgs.nixlore.dev>
-References: <307840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.3.1 -> 0.3.2
+Date: Sun, 05 May 2024 04:20:45 +0000
+Message-ID: <307793.r2039579280@nixpkgs.nixlore.dev>
+In-Reply-To: <307793@nixpkgs.nixlore.dev>
+References: <307793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307840#issuecomment-2094567391
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307793#pullrequestreview-2039579280
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized..is there a reason you're using the yarn tooling? The project uses pnpm, which there is currently no tooling for. In that case, you should probably try to use the normal npm tooling.
+Approved.
+
+Builds and runs fine, thanks!
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>

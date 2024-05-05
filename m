@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] risor: 1.5.2 -> 1.6.0
-Date: Sun, 05 May 2024 17:26:48 +0000
-Message-ID: <307900.merged.1714930008@nixpkgs.nixlore.dev>
-In-Reply-To: <307900@nixpkgs.nixlore.dev>
-References: <307900@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix local dependencies; help needed to add rquickshare
+Date: Sun, 05 May 2024 18:08:42 +0000
+Message-ID: <307840.c2094899146@nixpkgs.nixlore.dev>
+In-Reply-To: <307840@nixpkgs.nixlore.dev>
+References: <307840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307900
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307840#issuecomment-2094899146
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9d779e6929a35cb7b5ac26d3f571196d5d20ea3.
+> I just realized..is there a reason you're using the yarn tooling? The project uses pnpm, which there is currently no tooling for. In that case, you should probably try to use the normal npm tooling.
+
+Well, yarn and pnpm are quick drop-in replacements for npm. All I need is bit-exact reproducible dependency fetching for the dependencies needed by the project. I opted for yarn, as the produced yarn.lock is precise enough to always fetch the exact same dependency and therefor already implemented in nixpkgs with yarn2nix
+Idk if package-lock produced by (p)npm suffices for that use case, and even if it does it's harder, as I haven't find a solution that provides me all the fetched dependencies in a derivation like yarn2nix does.
+
+But if anyone can tell me how to build a FOD (fixed output derivation) that has all the dependencies needed by the project **including the local, relative path one** I am happy, no matter if it uses pnpm, yarn or whatever. Sure it would even be better if it's pnpm as the project maintainer of rquickshare is already using that, but that's not necessary I'd say.

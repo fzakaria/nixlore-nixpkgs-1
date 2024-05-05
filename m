@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ets: 0.2.1 -> 0.3.0; swapped to maintained fork; clean up
-Date: Sun, 05 May 2024 14:08:55 +0000
-Message-ID: <309177.r2039704657@nixpkgs.nixlore.dev>
-In-Reply-To: <309177@nixpkgs.nixlore.dev>
-References: <309177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextdns: 1.43.0 -> 1.43.3
+Date: Sun, 05 May 2024 14:09:25 +0000
+Message-ID: <309176.r2039704778@nixpkgs.nixlore.dev>
+In-Reply-To: <309176@nixpkgs.nixlore.dev>
+References: <309176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309177#pullrequestreview-2039704657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309176#pullrequestreview-2039704778
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.homepage` also needs an update.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

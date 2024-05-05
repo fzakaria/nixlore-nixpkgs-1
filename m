@@ -1,104 +1,71 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] magic-wormhole-mailbox-server: adopt, switch to pyproject, disable for Python 3.12
-Date: Sun, 05 May 2024 12:40:55 +0000
-Message-ID: <309258.patch.849dc914c00b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] magic-wormhole-transit-relay: adopt, switch to pyproject, disable for Python 3.12
+Date: Sun, 05 May 2024 12:40:56 +0000
+Message-ID: <309258.patch.262a33eddea4@nixpkgs.nixlore.dev>
 In-Reply-To: <309258@nixpkgs.nixlore.dev>
 References: <309258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/849dc914c00b5fd8e8f91b76dd0b10fbddf5a8b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309258/commits/262a33eddea4b9ed925f30672860b1d7360c9522
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../magic-wormhole-mailbox-server/default.nix | 39 ++++++++++---------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+ .../magic-wormhole-transit-relay/default.nix  | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-index fc9636c351a0..d74be9e45f93 100644
---- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-@@ -3,27 +3,29 @@
+diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+index 463b3560457d..d98080545d35 100644
+--- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
+@@ -1,33 +1,40 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , fetchpatch
 +, setuptools
- , six
- , attrs
- , twisted
--, pyopenssl
--, service-identity
  , autobahn
- , treq
  , mock
- , pythonOlder
+ , twisted
++, pythonOlder
 +, pythonAtLeast
 +, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "magic-wormhole-mailbox-server";
-   version = "0.4.1";
+   pname = "magic-wormhole-transit-relay";
+   version = "0.2.1";
 -  format = "setuptools";
 +  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  # python 3.12 support: https://github.com/magic-wormhole/magic-wormhole-mailbox-server/issues/41
++
 +  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1af10592909caaf519c00e706eac842c5e77f8d4356215fe9c61c7b2258a88fb";
-+    hash = "sha256-GvEFkpCcqvUZwA5wbqyELF53+NQ1YhX+nGHHsiWKiPs=";
+-    sha256 = "0ppsx2s1ysikns1h053x67z2zmficbn3y3kf52bzzslhd2s02j6b";
++    hash = "sha256-y0gBtGiQ6v+XKG4OP+xi0dUv/jF9FACDtjNqH7To+l4=";
    };
- 
-   patches = [
-@@ -35,6 +37,8 @@ buildPythonPackage rec {
-     })
-   ];
  
 +  nativeBuildInputs = [ setuptools ];
 +
-   propagatedBuildInputs = [
-     attrs
-     six
-@@ -43,27 +47,24 @@ buildPythonPackage rec {
-   ] ++ autobahn.optional-dependencies.twisted
-   ++ twisted.optional-dependencies.tls;
+   propagatedBuildInputs = [ autobahn twisted ];
  
-+  pythonImportsCheck = [ "wormhole_mailbox_server" ];
-+
-   nativeCheckInputs = [
-+    pytestCheckHook
-     treq
-     mock
--    twisted
-   ];
+-  nativeCheckInputs = [ mock twisted ];
++  pythonImportsCheck = [ "wormhole_transit_relay" ];
  
--  # Fails in Darwin's sandbox
--  postPatch = lib.optionalString stdenv.isDarwin ''
--    echo 'LogRequests.skip = "Operation not permitted"' >> src/wormhole_mailbox_server/test/test_web.py
--    echo 'WebSocketAPI.skip = "Operation not permitted"' >> src/wormhole_mailbox_server/test/test_web.py
--  '';
--
 -  checkPhase = ''
--    trial -j$NIX_BUILD_CORES wormhole_mailbox_server
+-    trial -j$NIX_BUILD_CORES wormhole_transit_relay
 -  '';
-+  disabledTestPaths = lib.optionals stdenv.isDarwin [
-+    # these tests fail in Darwin's sandbox
-+    "src/wormhole_mailbox_server/test/test_web.py"
-+  ];
++  nativeCheckInputs = [ pytestCheckHook mock twisted ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Securely transfer data between computers";
--    homepage = "https://github.com/warner/magic-wormhole-mailbox-server";
-+    homepage = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server";
-     changelog = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server/blob/${version}/NEWS.md";
+     description = "Transit Relay server for Magic-Wormhole";
+     homepage = "https://github.com/magic-wormhole/magic-wormhole-transit-relay";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ ];
++    changelog = "https://github.com/magic-wormhole/magic-wormhole-transit-relay/blob/${version}/NEWS.md";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.mjoerg ];
    };

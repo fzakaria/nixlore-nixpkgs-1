@@ -1,50 +1,48 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue for Darwin stdenv LLVM update: LLVM 16 -> LLVM 18
-Date: Sun, 05 May 2024 20:21:54 +0000
-Message-ID: <309365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fasole: init at 1.2.3
+Date: Sun, 05 May 2024 20:22:07 +0000
+Message-ID: <309366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309365
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309366
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the tracking issue for this year’s LLVM update for Darwin. Linux is already on LLVM 17, but both will be going to LLVM 18. My goal with this issue is to document common problems as well as their fixes. I’ve encountered a few breaking changes so far that have common solutions. Unlike last year’s update, the Darwin stdenv is in pretty good shape. It’s other packages that need fixed.
+## Description of changes
+Add fasole - minimalist's todo-list with md file format
 
-The target is to do the update early after the release of 24.05, so there is time to fix problems.
+## Things done
 
-Previous tracking issue: https://github.com/NixOS/nixpkgs/issues/234710
-
-### error: non-private labels cannot appear between .cfi_startproc / .cfi_endproc pairs
-
-This is due to https://github.com/llvm/llvm-project/commit/d506aa4edfa66074db3dc1fa84da9d9c80d71500. It affects GCC and compiler-rt versions from LLVM 17 and earlier.
-
-- [ ] https://github.com/NixOS/nixpkgs/pull/309405
-
-### error: '\_\_abi_tag\_\_' attribute only applies to structs, variables, functions, and namespaces
-
-This is a GCC bug when bootstrapping against newer versions of libc++. It is fixed upstream, but the patches are not yet available on a released version of GCC 6 through GCC 13.
-
-### undefined symbol: `__availability_version_check`
-
-LLVM 17 weakly links `_availability_verison_check`, but it is not available in the SDK until 10.15. This error shouldn’t happen because it has been fixed, but if it does, the fix is to revert back to finding the symbol at runtime using `dlsym`.
-
-- [ ] https://github.com/NixOS/nixpkgs/pull/309385
-
-### C23 attributes expose bugs in attribute macros
-
-Clang 18 adds support for C23 attributes, which gnulib will use preferentially. Unfortunately, older versions of gnulib either don’t try or don’t detect correctly whether the compiler supports `inline` in headers. This results in trying to use `static [[__maybe_unused__]]`, which is not valid C23.
-
-Packages that use gettext with autoreconfHook will have `m4/extern-inline.m4` clobbered. If running `autoreconf` is not strictly necessary, the issue can be fixed by dropping the hook. Otherwise, the update to gettext should fix the issue.
-
-- [ ] https://github.com/NixOS/nixpkgs/pull/299647
-
-Another example is darwin.system_cmds, which attempts to use `static [[noreturn]]`. Even though `static _Noreturn` is valid in C11, `_Noreturn` is deprecated in C23, and `[[noreturn]]` is intended to replace `_Noreturn`, `static [[noreturn]]` is not valid C23. The fix is to use `[[noreturn]] static` instead.
-
-### Incompatible vendored dependencies
-
-Some vendored dependencies are incompatible with clang 18. If the issue has been fixed upstream (and in nixpkgs) and the package supports it, switch the vendored dependency to the fixed package in nixpkgs. Otherwise, you’ll have to patch the vendored dependency to fix the issue.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309365
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309366
+base-commit: b27272acf79c1485892f6e0a81c8cae75ddf64cd

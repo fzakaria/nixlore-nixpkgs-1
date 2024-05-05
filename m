@@ -1,30 +1,62 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] build-support/php: composer, add `meta.mainProgram`
-Date: Sun, 05 May 2024 16:47:36 +0000
-Message-ID: <309314.patch.d8f509a47062@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] build-support/php: add missing binding
+Date: Sun, 05 May 2024 16:47:37 +0000
+Message-ID: <309314.patch.31bdcac6a000@nixpkgs.nixlore.dev>
 In-Reply-To: <309314@nixpkgs.nixlore.dev>
 References: <309314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309314/commits/d8f509a4706287a973cd37398ea683076b241650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309314/commits/31bdcac6a000b97719aa3de19ae554ba31655ea6
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/php/pkgs/composer-phar.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../php/build-composer-project.nix            | 33 ++++++++++---------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/build-support/php/pkgs/composer-phar.nix b/pkgs/build-support/php/pkgs/composer-phar.nix
-index f0f66fba24bf..d278810091ef 100644
---- a/pkgs/build-support/php/pkgs/composer-phar.nix
-+++ b/pkgs/build-support/php/pkgs/composer-phar.nix
-@@ -53,6 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Dependency Manager for PHP, shipped from the PHAR file";
-     homepage = "https://getcomposer.org/";
-     license = lib.licenses.mit;
-+    mainProgram = "composer";
-     maintainers = with lib.maintainers; [ drupol ];
-     platforms = lib.platforms.all;
-   };
+diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+index 4a8a94591cc0..4129c2715f68 100644
+--- a/pkgs/build-support/php/build-composer-project.nix
++++ b/pkgs/build-support/php/build-composer-project.nix
+@@ -72,22 +72,23 @@ let
+           runHook postInstallCheck
+         '';
+ 
+-      composerRepository = phpDrv.mkComposerRepository {
+-        inherit composer composer-local-repo-plugin;
+-        inherit (finalAttrs)
+-          patches
+-          pname
+-          src
+-          vendorHash
+-          version
+-          ;
+-
+-        composerLock = previousAttrs.composerLock or null;
+-        composerNoDev = previousAttrs.composerNoDev or true;
+-        composerNoPlugins = previousAttrs.composerNoPlugins or true;
+-        composerNoScripts = previousAttrs.composerNoScripts or true;
+-        composerStrictValidation = previousAttrs.composerStrictValidation or true;
+-      };
++      composerRepository =
++        previousAttrs.composerRepository or (phpDrv.mkComposerRepository {
++          inherit composer composer-local-repo-plugin;
++          inherit (finalAttrs)
++            patches
++            pname
++            src
++            vendorHash
++            version
++            ;
++
++          composerLock = previousAttrs.composerLock or null;
++          composerNoDev = previousAttrs.composerNoDev or true;
++          composerNoPlugins = previousAttrs.composerNoPlugins or true;
++          composerNoScripts = previousAttrs.composerNoScripts or true;
++          composerStrictValidation = previousAttrs.composerStrictValidation or true;
++        });
+ 
+       env = {
+         COMPOSER_CACHE_DIR = "/dev/null";

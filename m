@@ -1,102 +1,176 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] home-assistant-custom-lovelace-modules.android-tv-card: init at 3.6.1
-Date: Sun, 05 May 2024 19:08:15 +0000
-Message-ID: <309353.patch.34ea6b8c2e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] home-assistant-custom-lovelace-modules.button-card: init at 4.1.2
+Date: Sun, 05 May 2024 19:08:16 +0000
+Message-ID: <309353.patch.7b2f33ff4544@nixpkgs.nixlore.dev>
 In-Reply-To: <309353@nixpkgs.nixlore.dev>
 References: <309353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309353/commits/34ea6b8c2e02daa6d6a0b07baf1398db26765996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309353/commits/7b2f33ff4544061079dd35e196715471af2b4b1f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../android-tv-card/default.nix               | 39 +++++++++++++++++++
- .../android-tv-card/dont-call-git.patch       | 17 ++++++++
+ .../button-card/default.nix                   | 52 +++++++++++++
+ .../button-card/package.json                  | 78 +++++++++++++++++++
  .../custom-lovelace-modules/default.nix       |  2 +
- 3 files changed, 58 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
- create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
+ 3 files changed, 132 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.json
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix
 new file mode 100644
-index 000000000000..5382a0655f96
+index 000000000000..d6ec293f31de
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, buildNpmPackage
++, mkYarnPackage
++, fetchYarnDeps
 +, fetchFromGitHub
 +}:
 +
-+buildNpmPackage rec {
-+  pname = "android-tv-card";
-+  version = "3.6.1";
++mkYarnPackage rec {
++  pname = "button-card";
++  version = "4.1.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "Nerwyn";
-+    repo = "android-tv-card";
-+    rev = version;
-+    hash = "sha256-bVfaB5s4b0bu8RiPGoyuPzhe2otCPugldmoVQuYX3P8=";
++    owner = "custom-cards";
++    repo = "button-card";
++    rev = "v${version}";
++    hash = "sha256-Ntg1sNgAehcL2fT0rP0YHzV5q6rB5p1TyFXtbZyB3Vo=";
 +  };
 +
-+  patches = [ ./dont-call-git.patch ];
++  packageJSON = ./package.json;
 +
-+  npmDepsHash = "sha256-yLIf+VXrNF81pq8dbPa+JplNZqhrRnXHEdEk6wJN98A=";
++  offlineCache = fetchYarnDeps {
++    yarnLock = src + "/yarn.lock";
++    hash = "sha256-OFnsRR9zA9D22xBdh4XfLueGVA2ERXmGEp54x0OFDFY=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn build
++
++    runHook postBuild
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    mkdir $out
-+    cp dist/android-tv-card.min.js $out
++    cp ./deps/button-card/dist/button-card.js $out
 +
 +    runHook postInstall
 +  '';
 +
-+  passthru.entrypoint = "android-tv-card.min.js";
++  doDist = false;
 +
 +  meta = with lib; {
-+    description = "Universal Customizable TV Remote Card, with HA actions, super configurable touchpad, slider, haptics, and keyboard";
-+    homepage = "https://github.com/Nerwyn/android-tv-card";
-+    license = licenses.asl20;
++    description = "Lovelace button-card for home assistant";
++    homepage = "https://github.com/custom-cards/button-card";
++    changelog = "https://github.com/custom-cards/button-card/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ k900 ];
 +    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.json b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.json
 new file mode 100644
-index 000000000000..ad409a30dc26
+index 000000000000..55bf12512470
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/android-tv-card/dont-call-git.patch
-@@ -0,0 +1,17 @@
-+diff --git a/webpack.config.js b/webpack.config.js
-+index 469ffe1..3233c4b 100644
-+--- a/webpack.config.js
-++++ b/webpack.config.js
-+@@ -1,11 +1,7 @@
-+ const path = require('path');
-+ const { execSync } = require('child_process');
-+ 
-+-let env =
-+-	execSync('git branch --show-current').toString().trim() == 'main'
-+-		? 'production'
-+-		: 'development';
-+-env = 'production';
-++let env = 'production';
-+ 
-+ module.exports = {
-+ 	mode: env,
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/button-card/package.json
+@@ -0,0 +1,78 @@
++{
++  "name": "button-card",
++  "version": "4.1.2",
++  "description": "Button card for lovelace",
++  "main": "dist/button-card.js",
++  "scripts": {
++    "build": "npm run lint && npm run rollup",
++    "rollup": "rollup -c",
++    "babel": "babel dist/button-card.js --out-file dist/button-card.js",
++    "lint": "eslint src/*.ts",
++    "watch": "rollup -c --watch",
++    "postversion": "npm run build",
++    "audit-fix": "npx yarn-audit-fix"
++  },
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/custom-cards/button-card.git"
++  },
++  "keywords": [
++    "lovelace"
++  ],
++  "author": "kuuji",
++  "contributors": [
++    "Ian Richardson (https://github.com/iantrich)",
++    "Jérôme Wiedemann (https://github.com/RomRider)"
++  ],
++  "license": "MIT",
++  "bugs": {
++    "url": "https://github.com/custom-cards/button-card/issues"
++  },
++  "homepage": "https://github.com/custom-cards/button-card#readme",
++  "devDependencies": {
++    "@babel/core": "^7.12.3",
++    "@babel/plugin-proposal-class-properties": "^7.12.1",
++    "@babel/plugin-proposal-decorators": "^7.12.1",
++    "@rollup/plugin-babel": "^5.2.1",
++    "@rollup/plugin-commonjs": "^16.0.0",
++    "@rollup/plugin-json": "^4.0.2",
++    "@rollup/plugin-node-resolve": "^10.0.0",
++    "@semantic-release/changelog": "^5.0.1",
++    "@semantic-release/commit-analyzer": "^8.0.1",
++    "@semantic-release/exec": "^5.0.0",
++    "@semantic-release/git": "^9.0.0",
++    "@semantic-release/npm": "^7.0.10",
++    "@semantic-release/release-notes-generator": "^9.0.1",
++    "@typescript-eslint/eslint-plugin": "^6.1.0",
++    "@typescript-eslint/parser": "^6.1.0",
++    "conventional-changelog-conventionalcommits": "^4.5.0",
++    "eslint": "7.12.1",
++    "eslint-config-airbnb-base": "^14.1.0",
++    "eslint-config-prettier": "^6.15.0",
++    "eslint-plugin-import": "^2.22.1",
++    "eslint-plugin-prettier": "^3.1.2",
++    "npm": "^6.14.3",
++    "prettier": "^2.1.2",
++    "prettier-eslint": "^11.0.0",
++    "rollup": "^2.33.1",
++    "rollup-plugin-cleanup": "^3.2.1",
++    "rollup-plugin-serve": "^1.1.0",
++    "rollup-plugin-terser": "^7.0.2",
++    "rollup-plugin-typescript2": "^0.29.0",
++    "semantic-release": "^17.3.8",
++    "ts-lit-plugin": "^1.1.10",
++    "typescript": "^4.0.5",
++    "typescript-styled-plugin": "^0.15.0",
++    "yarn-audit-fix": "^9.3.10"
++  },
++  "dependencies": {
++    "@ctrl/tinycolor": "^3.1.6",
++    "@material/mwc-ripple": "^0.19.1",
++    "fast-copy": "^2.1.0",
++    "home-assistant-js-websocket": "^8.2.0",
++    "lit": "^2.7.6",
++    "lit-element": "^3.3.2",
++    "lit-html": "^2.7.5",
++    "memoize-one": "^6.0.0"
++  }
++}
 diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-index f7dbc32c8e93..7821191b59a3 100644
+index 7821191b59a3..ca864701fdd8 100644
 --- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
 +++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
-@@ -2,6 +2,8 @@
- }:
- 
+@@ -4,6 +4,8 @@
  {
-+  android-tv-card = callPackage ./android-tv-card { };
+   android-tv-card = callPackage ./android-tv-card { };
+ 
++  button-card = callPackage ./button-card { };
 +
    light-entity-card = callPackage ./light-entity-card { };
  

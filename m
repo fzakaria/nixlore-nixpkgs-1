@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddnet 18.1 -> 18.2 (plus one patch to workaround a libcurl problem)
-Date: Sun, 05 May 2024 20:07:39 +0000
-Message-ID: <309360.c2094932728@nixpkgs.nixlore.dev>
-In-Reply-To: <309360@nixpkgs.nixlore.dev>
-References: <309360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: 1.70.0 -> 1.71.0
+Date: Sun, 05 May 2024 20:08:47 +0000
+Message-ID: <309247.merged.1714939727@nixpkgs.nixlore.dev>
+In-Reply-To: <309247@nixpkgs.nixlore.dev>
+References: <309247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309360#issuecomment-2094932728
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309247
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered the same problem. Should we maybe directly patch curl? This commit is enough https://github.com/curl/curl/commit/b30d694a027eb771c02a3db0dee0ca03ccab7377
+Merged into master as aa5301c1f7cec99f7346416ceeab094470b2dce8.

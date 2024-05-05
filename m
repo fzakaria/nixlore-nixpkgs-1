@@ -1,32 +1,20 @@
-From: "t56k" <t56k@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: verus
-Date: Sun, 05 May 2024 22:17:32 +0000
-Message-ID: <309393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.58.0 -> 2.60.0
+Date: Sun, 05 May 2024 22:20:24 +0000
+Message-ID: <309384.c2094971903@nixpkgs.nixlore.dev>
+In-Reply-To: <309384@nixpkgs.nixlore.dev>
+References: <309384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309393
-X-GitHub-Login: t56k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309384#issuecomment-2094971903
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-** Verified Rust for low-level systems code**
+Result of `nixpkgs-review pr 309384` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Verus is a tool for verifying the correctness of code written in Rust. Developers write specifications of what their code should do, and Verus statically checks that the executable Rust code will always satisfy the specifications for all possible executions of the code. Rather than adding run-time checks, Verus instead relies on powerful solvers to prove the code is correct. Verus currently supports a subset of Rust (which we are working to expand), and in some cases, it allows developers to go beyond the standard Rust type system and statically check the correctness of code that, for example, manipulates raw pointers.
+  2 packages built:
 
-**Metadata**
-
-* homepage URL: https://github.com/verus-lang/verus
-* source URL: https://github.com/verus-lang/verus
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309393
+- azure-cli
+- azure-cli.dist

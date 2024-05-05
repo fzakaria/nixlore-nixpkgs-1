@@ -1,56 +1,59 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ets: 0.2.1 -> 0.3.0; swapped to maintained fork; clean up
-Date: Sun, 05 May 2024 03:34:47 +0000
-Message-ID: <309177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ets: 0.2.1 -> 0.3.0
+Date: Sun, 05 May 2024 03:34:48 +0000
+Message-ID: <309177.patch.dbc2ce50b5ca@nixpkgs.nixlore.dev>
+In-Reply-To: <309177@nixpkgs.nixlore.dev>
+References: <309177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309177/commits/dbc2ce50b5ca9cd6c70caa57859ed0e3af8aa2be
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/308789
-
-https://github.com/zmwangx/ets hasn't seen a commit in 4 years
-https://github.com/gdubicki/ets has stepped up and added some QOL fixes and dependency updates
-
-removed a patch that is no longer needed
-fixed usage of `pname` in the `src` `repo` field
-updated src fields accordingly with the new fork
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ets/default.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309177
-base-commit: 9f5a6d72fa3985e4cd8fca3926d14ae8b54bcf75
+diff --git a/pkgs/tools/misc/ets/default.nix b/pkgs/tools/misc/ets/default.nix
+index 7d9103e7b350..874c57ccaa89 100644
+--- a/pkgs/tools/misc/ets/default.nix
++++ b/pkgs/tools/misc/ets/default.nix
+@@ -2,22 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "ets";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "zmwangx";
+-    repo = pname;
++    owner = "gdubicki";
++    repo = "ets";
+     rev = "v${version}";
+-    sha256 = "sha256-XWIDo5msTMTLr60x1R9cwsiZIDG6G+uHWx8idt4F2iA=";
++    hash = "sha256-PowJ3ig8TfGx9P/PJPVBL8GsMh+gGZVt9l4Rf7Mqk00=";
+   };
+ 
+-  # https://github.com/zmwangx/ets/pull/18/
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/zmwangx/ets/commit/600ec17a9c86ca63cd022d00439cdc4978e2afa9.patch";
+-    sha256 = "sha256-SGCISHkWNFubgKkQYx8Vf5/fknNDfPNYkSuw1mMhZaE=";
+-  }) ];
+-
+-  vendorHash = "sha256-+8dXfqOu8XTw2uEx3GAynQSHtzifejZtddr1CdxrupA=";
++  vendorHash = "sha256-XHgdiXdp9aNEAc/Apvb64ExnpywjddWOw1scNKy+ico=";
+ 
+   ldflags = [ "-s" "-w" "-X main.version=v${version}-nixpkgs" ];
+ 
+@@ -35,7 +29,7 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "Command output timestamper";
+-    homepage = "https://github.com/zmwangx/ets/";
++    homepage = "https://github.com/gdubicki/ets/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cameronfyfe ];
+     mainProgram = "ets";

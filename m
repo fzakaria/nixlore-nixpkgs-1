@@ -1,97 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.gcs-oauth2-boto-plugin: format with nixfmt
-Date: Sun, 05 May 2024 09:08:09 +0000
-Message-ID: <309225.patch.ed60f846d4a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.boto: refactor
+Date: Sun, 05 May 2024 09:08:10 +0000
+Message-ID: <309225.patch.353e0697a812@nixpkgs.nixlore.dev>
 In-Reply-To: <309225@nixpkgs.nixlore.dev>
 References: <309225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309225/commits/ed60f846d4a20366dcd4cb2d5e8d8b5cf7edf25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309225/commits/353e0697a812365241c5e8ca04978dbff0ccb5b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gcs-oauth2-boto-plugin/default.nix        | 55 ++++++++-----------
- 1 file changed, 24 insertions(+), 31 deletions(-)
+ .../python-modules/boto/default.nix           | 46 +++++++++++++------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix b/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
-index 157c7572a4ca..20357895dbee 100644
---- a/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
-+++ b/pkgs/development/python-modules/gcs-oauth2-boto-plugin/default.nix
+diff --git a/pkgs/development/python-modules/boto/default.nix b/pkgs/development/python-modules/boto/default.nix
+index b31d6d13c527..1b13c6c96109 100644
+--- a/pkgs/development/python-modules/boto/default.nix
++++ b/pkgs/development/python-modules/boto/default.nix
 @@ -1,22 +1,23 @@
--{ lib
--, boto
--, buildPythonPackage
--, fasteners
--, fetchFromGitHub
--, freezegun
--, google-auth
--, google-auth-httplib2
--, google-reauth
--, httplib2
--, oauth2client
--, pyopenssl
--, pytestCheckHook
--, pythonOlder
--, pythonRelaxDepsHook
--, retry-decorator
--, rsa
--, setuptools
--, six
-+{
-+  lib,
-+  boto,
-+  buildPythonPackage,
-+  fasteners,
-+  fetchFromGitHub,
-+  freezegun,
-+  google-auth,
-+  google-auth-httplib2,
-+  google-reauth,
-+  httplib2,
-+  oauth2client,
-+  pyopenssl,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  retry-decorator,
-+  rsa,
-+  setuptools,
-+  six,
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pythonAtLeast
+-, python
+-, nose
++, httpretty
+ , mock
++, nose
++, python
++, pythonAtLeast
+ , requests
+-, httpretty
++, setuptools
  }:
  
  buildPythonPackage rec {
-@@ -38,13 +39,9 @@ buildPythonPackage rec {
-     "rsa"
-   ];
+   pname = "boto";
+   version = "2.49.0";
+-  format = "setuptools";
++  pyproject = true;
  
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ea0d3b40a2d852767be77ca343b58a9e3a4b00d9db440efb8da74b4e58025e5a";
++    hash = "sha256-6g07QKLYUnZ753yjQ7WKnjpLANnbRA77jadLTlgCXlo=";
+   };
  
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
+   patches = [
+@@ -32,26 +33,43 @@ buildPythonPackage rec {
+   # this patch is a bit simpler than https://github.com/boto/boto/pull/3898
+   # as we don't have to take care of pythonOlder "3.3".
+   postPatch = ''
+-    substituteInPlace boto/dynamodb/types.py --replace 'from collections import Mapping' 'from collections.abc import Mapping'
+-    substituteInPlace boto/mws/connection.py --replace 'import collections' 'import collections.abc as collections'
++    substituteInPlace boto/dynamodb/types.py \
++      --replace-fail 'from collections import Mapping' 'from collections.abc import Mapping'
++    substituteInPlace boto/mws/connection.py \
++      --replace-fail 'import collections' 'import collections.abc as collections'
+   '';
  
-   dependencies = [
-     boto
-@@ -60,13 +57,9 @@ buildPythonPackage rec {
-     six
-   ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    requests
++    httpretty
++  ];
++
++  nativeCheckInputs = [
++    mock
++    nose
++  ];
++
+   checkPhase = ''
+     ${python.interpreter} tests/test.py default
+   '';
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "gcs_oauth2_boto_plugin"
--  ];
-+  pythonImportsCheck = [ "gcs_oauth2_boto_plugin" ];
+-  nativeCheckInputs = [ nose mock ];
+-  propagatedBuildInputs = [ requests httpretty ];
++  pythonImportsCheck = [
++    "boto"
++  ];
  
    meta = with lib; {
-     description = "Auth plugin allowing use the use of OAuth 2.0 credentials for Google Cloud Storage";
+-    homepage = "https://github.com/boto/boto";
+-    license = licenses.mit;
+     description = "Python interface to Amazon Web Services";
+     longDescription = ''
+       The boto module is an integrated interface to current and
+       future infrastructural services offered by Amazon Web
+-      Services.  This includes S3, SQS, EC2, among others.
++      Services. This includes S3, SQS, EC2, among others.
+     '';
+-    maintainers = [ ];
++    homepage = "https://github.com/boto/boto";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }

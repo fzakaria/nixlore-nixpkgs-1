@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
-Date: Sun, 05 May 2024 11:31:17 +0000
-Message-ID: <277368.rc1590284526@nixpkgs.nixlore.dev>
-In-Reply-To: <277368.patch.346d23fdf267@nixpkgs.nixlore.dev>
-References: <277368@nixpkgs.nixlore.dev> <277368.patch.346d23fdf267@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 11:58:48 +0000
+Message-ID: <277368.rc1590292417@nixpkgs.nixlore.dev>
+In-Reply-To: <277368.rc1590284526@nixpkgs.nixlore.dev>
+References: <277368@nixpkgs.nixlore.dev> <277368.rc1590284526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1590284526
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1590292417
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        in which secret tokens can be specified securely by optionally defining a value for
 > +        `MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET`.
 
-```suggestion
-        File containing environment variables to be passed to the mautrix-signal service.
-        If an environment variable `MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET` is set, then its value will be used in the configuration file for the option `login_shared_secret_map` without leaking it to the store. See [here](https://github.com/mautrix/signal/blob/main/example-config.yaml) for the documentation of `login_shared_secret_map`.
-```
+Applied your suggestion and added a hint that the `homeserver.domain` will be used as key inside the shared secret map in this case. Thanks!

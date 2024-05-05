@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.3 -> 0.7.4
-Date: Sun, 05 May 2024 20:01:22 +0000
-Message-ID: <309350.merged.1714939282@nixpkgs.nixlore.dev>
-In-Reply-To: <309350@nixpkgs.nixlore.dev>
-References: <309350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vencord: 1.7.9 -> 1.8.0
+Date: Sun, 05 May 2024 20:02:20 +0000
+Message-ID: <309348.merged.1714939340@nixpkgs.nixlore.dev>
+In-Reply-To: <309348@nixpkgs.nixlore.dev>
+References: <309348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309348
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e02da765e920be690c512b14969ddfea1df6f95e.
+Merged into release-23.11 as d2a91fbf05f9c01ff61ea29046c5f85f12ca71de.

@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.11] typos-lsp: init at 0.1.12, 0.1.12 -> 0.1.18
-Date: Sun, 05 May 2024 05:54:44 +0000
-Message-ID: <309139.c2094643831@nixpkgs.nixlore.dev>
-In-Reply-To: <309139@nixpkgs.nixlore.dev>
-References: <309139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/check-nix-format: enforce for PHP
+Date: Sun, 05 May 2024 05:55:29 +0000
+Message-ID: <309112.merged.1714888529@nixpkgs.nixlore.dev>
+In-Reply-To: <309112@nixpkgs.nixlore.dev>
+References: <309112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309139#issuecomment-2094643831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309112
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange Can you quickly help me on this? I would like to backport this to `release-23.11` but it requires `rust >= 1.74`, how am I supposed to use it in 23.11 ?
+Merged into master as b8fb460d5b2a6d2efdd40b5c4ec7035f64b89a4a.

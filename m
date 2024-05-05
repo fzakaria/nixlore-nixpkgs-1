@@ -1,22 +1,20 @@
-From: "JuxGD" <JuxGD@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TETR.IO (PLUS) - "WebGL crashes" when showing tooltips
-Date: Sun, 05 May 2024 21:10:41 +0000
-Message-ID: <309293.c2094951793@nixpkgs.nixlore.dev>
-In-Reply-To: <309293@nixpkgs.nixlore.dev>
-References: <309293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.12.2 -> 1.14.0
+Date: Sun, 05 May 2024 21:10:50 +0000
+Message-ID: <309343.c2094951850@nixpkgs.nixlore.dev>
+In-Reply-To: <309343@nixpkgs.nixlore.dev>
+References: <309343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309293#issuecomment-2094951793
-X-GitHub-Login: JuxGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309343#issuecomment-2094951850
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also happening on X11. https://files.catbox.moe/0z09ix.mp4
-###### i also tried with `NIXOS_OZONE_WL=true` for some reason, don't really know why lmao
+Result of `nixpkgs-review pr 309343` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As it turns out, I was already using Wayland in my Ubuntu VM. Forgot that was the default now. Just to make sure I wasn't missing anything I wanted to try with the "Ubuntu on Xorg" option as well, but it wouldn't let me log into my user. I don't think it's necessary tho
+  2 packages built:
 
-Most definitely a problem with my NixOS config, given the fact that @qubitnano can't reproduce on the same setup. If there's anything specific anyone needs to know about my config, HMU, I'll regularly reload this page.
-
-Is it still worth it opening an issue on [tetrio/issues](https://github.com/tetrio/issues)?
+- zerotierone
+- zerotierone.man

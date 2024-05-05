@@ -1,71 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.pdm-backend: 2.2.1 -> 2.3.0
-Date: Sun, 05 May 2024 09:57:44 +0000
-Message-ID: <309235.patch.b2332fb2b4df@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.hatchling: 1.24.1 -> 1.24.2
+Date: Sun, 05 May 2024 09:57:45 +0000
+Message-ID: <309235.patch.87e623980ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <309235@nixpkgs.nixlore.dev>
 References: <309235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309235/commits/b2332fb2b4dfe9b37ccf41084fb4c97ff8f52b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309235/commits/87e623980ae267d921791cee209224b63980ad1e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.3.0
+https://github.com/pypa/hatch/releases/tag/hatchling-v1.24.2
 ---
- .../python-modules/pdm-backend/default.nix           | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hatchling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 8c199ffd8e8b..d2d77f67fc25 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -9,25 +9,26 @@
- # tests
- , editables
- , git
-+, mercurial
- , pytestCheckHook
- , setuptools
- }:
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 9f8ca78a96ae..fa5f239acacc 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -20,13 +20,13 @@
  
  buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.2.1";
-+  version = "2.3.0";
+   pname = "hatchling";
+-  version = "1.24.1";
++  version = "1.24.2";
    format = "pyproject";
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WvRpZD486yGP9qqxZyiErfEuIyrULDbzKAoFwroV1KE=";
-+    hash = "sha256-V+NESf7NavR6L6ko4Oh4KhAR2iIN5GiHZPELwvkpr4c=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UfhhiR6YxAROtFUWOnN+XSMo16p0iQsYLbLYD+4ipJc=";
++    hash = "sha256-Qd3CfNsl2573tovvB1+CnITLNJqhv/gkB5fQElEFR7A=";
    };
  
-   env.PDM_BUILD_SCM_VERSION = version;
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
-+  dependencies = lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
-   ];
- 
-@@ -38,12 +39,17 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     editables
-     git
-+    mercurial
-     pytestCheckHook
-     setuptools
-   ];
- 
-   preCheck = ''
-     unset PDM_BUILD_SCM_VERSION
-+
-+    # tests require a configured git identity
-+    export HOME=$TMPDIR
-+    git config --global user.email nixbld@localhost
-   '';
- 
-   setupHook = ./setup-hook.sh;
+   # listed in backend/pyproject.toml

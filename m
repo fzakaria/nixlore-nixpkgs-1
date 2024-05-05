@@ -1,17 +1,25 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanata: 1.6.0 -> 1.6.1
-Date: Sun, 05 May 2024 15:12:26 +0000
-Message-ID: <309149.r2039718915@nixpkgs.nixlore.dev>
-In-Reply-To: <309149@nixpkgs.nixlore.dev>
-References: <309149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages: fix pip build on python that does not ship with tomllib
+Date: Sun, 05 May 2024 15:13:16 +0000
+Message-ID: <309124.c2094846476@nixpkgs.nixlore.dev>
+In-Reply-To: <309124@nixpkgs.nixlore.dev>
+References: <309124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309149#pullrequestreview-2039718915
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309124#issuecomment-2094846476
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- stig
+- stig.dist
+
+  2 packages built:
+
+- pytrainer
+- pytrainer.dist

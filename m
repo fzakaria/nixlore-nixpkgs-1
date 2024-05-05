@@ -1,27 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/backport: Add checkboxes for acceptable and unacceptable changes
-Date: Sun, 05 May 2024 19:43:29 +0000
-Message-ID: <309032.rc1590397271@nixpkgs.nixlore.dev>
-In-Reply-To: <309032.rc1590207716@nixpkgs.nixlore.dev>
-References: <309032@nixpkgs.nixlore.dev> <309032.rc1590207716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dockerTools.streamLayeredImage: add includeNixDB argument, expose conf and streamScript
+Date: Sun, 05 May 2024 20:12:44 +0000
+Message-ID: <308822.rc1590402192@nixpkgs.nixlore.dev>
+In-Reply-To: <308822.patch.62e9e0f963af@nixpkgs.nixlore.dev>
+References: <308822@nixpkgs.nixlore.dev> <308822.patch.62e9e0f963af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309032#discussion_r1590397271
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308822#discussion_r1590402192
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -31,5 +31,26 @@ jobs:
-> [...]
-> +
-> +            * [ ] The PR contains major version updates
-> +            * [ ] The PR changes or removes existing functionality
-> +            * [ ] The PR contains backward-incompatible changes to the `.override*` interface of a derivation
-> +            * [ ] The PR deserves an addition to the release notes
-> +            * [ ] The PR will cause a state migration which risks the loss of user data
-> +
-> +            Reasons why a breaking change still needs to be backported:
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -911,6 +911,8 @@ rec {
+>      , fakeRootCommands ? ""
+>      , enableFakechroot ? false
+>      , includeStorePaths ? true
+> +      # Generate a Nix DB inside the image. The same caveats as `buildImageWithNixDb` apply.
 
-I think of it as a "yes i'm aware we break expectation on x, y, z", i.e. due diligence
+```suggestion
+```
+
+Please move this to user documentation at `doc/build-helpers/images/dockertools.section.md`.

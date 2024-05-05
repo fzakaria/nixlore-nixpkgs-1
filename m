@@ -1,23 +1,61 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dillo: 3.0.5-unstable-2021-02-09 -> 3.1.0
-Date: Sun, 05 May 2024 07:15:18 +0000
-Message-ID: <309188.c2094661866@nixpkgs.nixlore.dev>
-In-Reply-To: <309188@nixpkgs.nixlore.dev>
-References: <309188@nixpkgs.nixlore.dev>
+Subject: Build failure: dino
+Date: Sun, 05 May 2024 07:15:25 +0000
+Message-ID: <309206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309188#issuecomment-2094661866
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309206
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I looked into this a few months ago and reached the same conclusion, here's a note from my wiki:
+### Steps To Reproduce
 
-> add/replace dillo forks
-> * dillo → https://github.com/dillo-browser/dillo 
-> * dillong → https://github.com/crossbowerbt/dillo-plus
+Steps to reproduce the behavior:
+1. build `dino` on NixOS unstable
 
-so go ahead with the dillong → dillo-plus pr.
+### Build log
+Goes on & on then fails
+```
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types' may have been intended to silence earlier diagnostics
+cc1: note: unrecognized command-line option '-Wno-incompatible-function-pointer-types
+```
+### Additional context
 
-Unfortunately it seems like the dillo-browser fork [did not receive the original authors' blessing to use the same name](https://github.com/dillo-browser/dillo/issues/53), but original dillo is long dead so I feel like switching to this fork is ok.
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix shell nixpkgs#nix-info --command nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.8, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.0`
+ - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309206

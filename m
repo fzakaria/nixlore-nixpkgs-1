@@ -1,15 +1,15 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
-Date: Sun, 05 May 2024 17:32:14 +0000
-Message-ID: <302570.c2094887781@nixpkgs.nixlore.dev>
-In-Reply-To: <302570@nixpkgs.nixlore.dev>
-References: <302570@nixpkgs.nixlore.dev>
+Subject: Re: Fix GTK4 apps relying on gtk-update-icon-cache
+Date: Sun, 05 May 2024 21:45:16 +0000
+Message-ID: <302605.c2094961536@nixpkgs.nixlore.dev>
+In-Reply-To: <302605@nixpkgs.nixlore.dev>
+References: <302605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#issuecomment-2094887781
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302605#issuecomment-2094961536
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moonlight-Angel Thanks! Opened https://github.com/NixOS/nixpkgs/pull/309324.
+@jtojnar The patch to `parlatype` (https://github.com/gkarsay/parlatype/pull/113) has been accepted. Upstream releases are usually infrequent—I guess we could ask for one if needed.

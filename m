@@ -1,21 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Sun, 05 May 2024 11:01:20 +0000
-Message-ID: <290715.c2094758860@nixpkgs.nixlore.dev>
-In-Reply-To: <290715@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 11:03:31 +0000
+Message-ID: <290715.rc1590279553@nixpkgs.nixlore.dev>
+In-Reply-To: <290715.patch.b69250022976@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev> <290715.patch.b69250022976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2094758860
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1590279553
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated all derivations that used a custom pnpm fetcher to use `fetchPnpmDeps` instead. They all build and run fine in my own testing.
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -24,54 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    dontFixup = true;
+> -    outputHashMode = "recursive";
+> -    outputHash = {
+> -      x86_64-linux = "sha256-bujlQxP6Lr3qPUDxYXKyb702ZJY/xbuCsu3wVDhcb+8=";
+> -      aarch64-linux = "sha256-0kyjjttpXpFVhdza5NAjGrRn++qc/N5/u2dQl7VufLE=";
+> -      x86_64-darwin = "sha256-Q37QJt/mhfpSguOlkJGKFTCrIOrpbG3OBwaD/Bg09Us=";
+> -      aarch64-darwin = "sha256-wbfjzoGa/6vIlOOVX3bKNQ2uxzph3WSofo3MGXqA6yQ=";
+> -    }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
 
-Additionally, I have refactored `fetchPnpmDeps` itself. For one, it is now versioned for the latest supported lockfile. `pnpmConfigHook` is also versioned (accessible as an attribute under the versioned function). `pnpmConfigHook` now supports `pnpmRoot` for situations where the Node project is not stored in `sourceRoot`.
-
-It remains to be seen if this versioning is a good way to go. Perhaps the versioning should just start at 1 and increase each time there is a pnpm update that changes the store output.
-
-For pinning pnpm, I also had to change the way `nodeEnv.buildNodePackage` used derivation args, as previously it was not possible to override the `src` attribute of a derivation in `pkgs.nodePackages`.
+We should check that there is no hash mismatch for different systems, now when `fetchPnpmDeps` is used.

@@ -1,33 +1,24 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gate: init at 0.36.7
-Date: Sun, 05 May 2024 12:47:07 +0000
-Message-ID: <309073.rc1590304705@nixpkgs.nixlore.dev>
-In-Reply-To: <309073.patch.615655491933@nixpkgs.nixlore.dev>
-References: <309073@nixpkgs.nixlore.dev> <309073.patch.615655491933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dillo: 3.0.5-unstable-2021-02-09 -> 3.1.0
+Date: Sun, 05 May 2024 12:47:48 +0000
+Message-ID: <309188.c2094795204@nixpkgs.nixlore.dev>
+In-Reply-To: <309188@nixpkgs.nixlore.dev>
+References: <309188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309073#discussion_r1590304705
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309188#issuecomment-2094795204
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
-> @@ -0,0 +1,28 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule rec {
+Result of `nixpkgs-review pr 309188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Avoid `rec` if possible. Instead, you can use a `let in` block
-```nix
-let
-	pname = "gate";
-  version = "0.36.7";
-in buildGoModule {
-	inherit pname version;
-	# ...
-}
-```
+  6 packages built:
+
+- dillo
+- dillo.doc
+- dillo.man
+- dillong
+- dillong.doc
+- dillong.man

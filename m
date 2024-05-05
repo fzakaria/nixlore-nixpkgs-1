@@ -1,49 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python312Packages.faster-fifo: pin to gcc12 on linux
-Date: Sun, 05 May 2024 21:55:23 +0000
-Message-ID: <309391.patch.923517acd6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python312Packages.paypalhttp: fix tests
+Date: Sun, 05 May 2024 21:55:24 +0000
+Message-ID: <309391.patch.28ebb58c192a@nixpkgs.nixlore.dev>
 In-Reply-To: <309391@nixpkgs.nixlore.dev>
 References: <309391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309391/commits/923517acd6b73d13f28283aae05ad9e696af9020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309391/commits/28ebb58c192ae051f465e877ac6bc5fb2e3f5dff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/faster-fifo/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/paypalhttp/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/faster-fifo/default.nix b/pkgs/development/python-modules/faster-fifo/default.nix
-index 1d77707b6aa5..a3b8f491a9da 100644
---- a/pkgs/development/python-modules/faster-fifo/default.nix
-+++ b/pkgs/development/python-modules/faster-fifo/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, stdenv
-+, gcc12Stdenv
+diff --git a/pkgs/development/python-modules/paypalhttp/default.nix b/pkgs/development/python-modules/paypalhttp/default.nix
+index 25c6aa1ba878..ab0228ef06ab 100644
+--- a/pkgs/development/python-modules/paypalhttp/default.nix
++++ b/pkgs/development/python-modules/paypalhttp/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-3ihcpYtpcejPkiyf4g4jveyNU6flQB2sv9EZ5Pd7tUc=";
+   };
  
- # build-system
- , cython
-@@ -11,11 +13,17 @@
- , unittestCheckHook
- }:
- 
-+let
-+  stdenv' = if stdenv.isLinux then gcc12Stdenv else stdenv;
-+in
- buildPythonPackage rec {
-   pname = "faster-fifo";
-   version = "1.4.5";
-   format = "pyproject";
- 
-+  # https://github.com/alex-petrenko/faster-fifo/issues/47\
-+  stdenv = stdenv';
++  postPatch = ''
++    substituteInPlace tests/http_response_test.py \
++      --replace-fail assertEquals assertEqual
++  '';
 +
-   src = fetchFromGitHub {
-     owner = "alex-petrenko";
-     repo = "faster-fifo";
+   propagatedBuildInputs = [
+     requests
+     six

@@ -1,27 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprpaper: 0.6.0 -> 0.7.0
-Date: Sun, 05 May 2024 20:11:06 +0000
-Message-ID: <309255.rc1590401901@nixpkgs.nixlore.dev>
-In-Reply-To: <309255.rc1590397451@nixpkgs.nixlore.dev>
-References: <309255@nixpkgs.nixlore.dev> <309255.rc1590397451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytr: init at 0.1.9-unstable-2024-04-01
+Date: Sun, 05 May 2024 20:15:44 +0000
+Message-ID: <309342.c2094935061@nixpkgs.nixlore.dev>
+In-Reply-To: <309342@nixpkgs.nixlore.dev>
+References: <309342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309255#discussion_r1590401901
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309342#issuecomment-2094935061
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-> @@ -2,28 +2,39 @@
-> [...]
-> +, pcre
-> +, pcre2
->  , pkg-config
-> +, util-linux
->  , wayland
->  , wayland-protocols
->  , wayland-scanner
-> +, debug ? false
+Thank you for the swift and thorough review. :)
 
-Makes sense, I'll remove it then.
+I hope to have taken care of all of your suggestions.

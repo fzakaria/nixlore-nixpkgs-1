@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.panel: 1.4.1 -> 1.4.3
-Date: Sun, 05 May 2024 14:36:38 +0000
-Message-ID: <309284.patch.6033cd12606f@nixpkgs.nixlore.dev>
-In-Reply-To: <309284@nixpkgs.nixlore.dev>
-References: <309284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-23.11] typos-lsp: init at 0.1.12, 0.1.12 -> 0.1.18
+Date: Sun, 05 May 2024 14:37:45 +0000
+Message-ID: <309139.c2094834615@nixpkgs.nixlore.dev>
+In-Reply-To: <309139@nixpkgs.nixlore.dev>
+References: <309139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309284/commits/6033cd12606fab23a30539bf2da7d98ed6d82506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309139#issuecomment-2094834615
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@drupol sure :)
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index 30c6c52c6780..b497d6de4cd7 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -17,7 +17,7 @@
+```diff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a58502126fbe..0f35c07c2acf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14248,6 +14248,11 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "panel";
--  version = "1.4.1";
-+  version = "1.4.3";
+   typos = callPackage ../development/tools/typos { };
  
-   format = "wheel";
++  # Requires rustc 1.75 or newer
++  typos-lsp = callPackage ../by-name/ty/typos-lsp/package.nix {
++    inherit (rustPackages_1_76) rustPlatform;
++  };
++
+   typst = callPackage ../tools/typesetting/typst { };
  
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   # tries to fetch even more artifacts
-   src = fetchPypi {
-     inherit pname version format;
--    hash = "sha256-x7ywbO2uY1r06bDXV/+X/7cs9f6jFawyDHeo8pLWZVE=";
-+    hash = "sha256-iIBQ9UEcmO6q3bS2faFK7tY4mPVaoIWS7bMzKLzkfWw=";
-     dist = "py3";
-     python = "py3";
-   };
+   typstfmt = callPackage ../tools/typesetting/typstfmt { };
+```
+
+```shell
+# nix-build -A typos-lsp
+/nix/store/fyh87av1gc3wispwb5sv0zr4292cl5r3-typos-lsp-0.1.18
+
+# file result/bin/typos-lsp
+result/bin/typos-lsp: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/anlf335xlh41yjhm114swi87406mq5pw-glibc-2.38-44/lib/ld-linux-x86-64.so.2, for GNU/Linux 3.10.0, not stripped
+```

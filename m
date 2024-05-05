@@ -1,15 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: pass --verbose to starting keycloak
-Date: Sun, 05 May 2024 00:50:36 +0000
-Message-ID: <298508.merged.1714870236@nixpkgs.nixlore.dev>
-In-Reply-To: <298508@nixpkgs.nixlore.dev>
-References: <298508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-6_0: 6.0.13 -> 6.0.15
+Date: Sun, 05 May 2024 11:06:15 +0000
+Message-ID: <298513.r2039655325@nixpkgs.nixlore.dev>
+In-Reply-To: <298513@nixpkgs.nixlore.dev>
+References: <298513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298508
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298513#pullrequestreview-2039655325
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35995a8d7daab63238e6fed3279eca869955aca.
+Approved.
+
+Simple version bump.
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

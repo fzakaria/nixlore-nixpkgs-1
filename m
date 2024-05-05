@@ -1,31 +1,20 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulsemixer: fix darwin
-Date: Sun, 05 May 2024 00:35:39 +0000
-Message-ID: <309150.patch.0cf7ac70fd08@nixpkgs.nixlore.dev>
-In-Reply-To: <309150@nixpkgs.nixlore.dev>
-References: <309150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] telegram-desktop: 5.0.0 -> 5.0.1
+Date: Sun, 05 May 2024 00:42:55 +0000
+Message-ID: <309151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309150/commits/0cf7ac70fd08856a3f0db06322e82723ab0c5b2d
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309151
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/pulsemixer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #309086.
 
-diff --git a/pkgs/tools/audio/pulsemixer/default.nix b/pkgs/tools/audio/pulsemixer/default.nix
-index e4204321bc4d..f38a741b6682 100644
---- a/pkgs/tools/audio/pulsemixer/default.nix
-+++ b/pkgs/tools/audio/pulsemixer/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     substituteInPlace "$out/bin/pulsemixer" \
--      --replace "libpulse.so.0" "$libpulseaudio/lib/libpulse.so.0"
-+      --replace-fail "libpulse.so.0" "$libpulseaudio/lib/libpulse${stdenv.hostPlatform.extensions.sharedLibrary}"
-   '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309151
+base-commit: b980b91038fc4b09067ef97bbe5ad07eecca1e76

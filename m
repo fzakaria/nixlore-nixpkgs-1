@@ -1,27 +1,24 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pnpm.fetchDeps: init
-Date: Sun, 05 May 2024 15:44:15 +0000
-Message-ID: <290715.rc1590344121@nixpkgs.nixlore.dev>
-In-Reply-To: <290715.rc1590332425@nixpkgs.nixlore.dev>
-References: <290715@nixpkgs.nixlore.dev> <290715.rc1590332425@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 16:10:24 +0000
+Message-ID: <290715.c2094863792@nixpkgs.nixlore.dev>
+In-Reply-To: <290715@nixpkgs.nixlore.dev>
+References: <290715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#discussion_r1590344121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290715#issuecomment-2094863792
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-> @@ -0,0 +1,44 @@
-> [...]
-> +    if [ -n "${pnpmRoot-}" ]; then
-> +      popd
-> +    fi
-> +
-> +    echo "Finished pnpmConfigHook"
-> +}
-> +
-> +postConfigureHooks+=(pnpmConfigHook)
+Result of `nixpkgs-review pr 290715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I personally felt like the configuration step is more fitting, but I am not sure tbh.
+  6 packages built:
+
+- geph.gui
+- kiwitalk
+- pot
+- vesktop
+- vikunja
+- youtube-music

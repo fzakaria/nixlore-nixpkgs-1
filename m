@@ -1,64 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python311Packages.django-extensions: refactor, disable on 3.12
-Date: Sun, 05 May 2024 17:56:40 +0000
-Message-ID: <309338.patch.954b9b38b2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python311Packages.django-hierarkey: 1.1.0 -> 1.2.0
+Date: Sun, 05 May 2024 17:56:41 +0000
+Message-ID: <309338.patch.92ac7761923b@nixpkgs.nixlore.dev>
 In-Reply-To: <309338@nixpkgs.nixlore.dev>
 References: <309338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309338/commits/954b9b38b2da400bc99855b4fa5ce8d095cd0229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309338/commits/92ac7761923bd57efd027e8f2c31e8750c16c0ce
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/raphaelm/django-hierarkey/compare/c81ace02ca404a8756e2931bb6faf55b6365e140...1.2.0
 ---
- .../django-extensions/default.nix             | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ .../django-hierarkey/default.nix               | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-index 5e77c5bfc590..6581fcfbb8d6 100644
---- a/pkgs/development/python-modules/django-extensions/default.nix
-+++ b/pkgs/development/python-modules/django-extensions/default.nix
-@@ -1,13 +1,21 @@
- { lib
+diff --git a/pkgs/development/python-modules/django-hierarkey/default.nix b/pkgs/development/python-modules/django-hierarkey/default.nix
+index 77f33f0b526c..7f78dd604047 100644
+--- a/pkgs/development/python-modules/django-hierarkey/default.nix
++++ b/pkgs/development/python-modules/django-hierarkey/default.nix
+@@ -2,6 +2,9 @@
  , buildPythonPackage
  , fetchFromGitHub
-+, pythonAtLeast
-+
+ 
 +# build-system
 +, setuptools
 +
-+# dependencies
- , django
-+
-+# tests
- , factory-boy
- , mock
- , pip
- , pygments
--, pytest-django
- , pytestCheckHook
-+, pytest-django
- , shortuuid
- , vobject
- , werkzeug
-@@ -16,7 +24,11 @@
+ # propagates
+ , python-dateutil
+ 
+@@ -13,18 +16,21 @@
+ 
  buildPythonPackage rec {
-   pname = "django-extensions";
-   version = "3.2.3";
+   pname = "django-hierarkey";
+-  version = "1.1.0";
 -  format = "setuptools";
++  version = "1.2.0";
 +  pyproject = true;
-+
-+  # https://github.com/django-extensions/django-extensions/issues/1831
-+  # Requires asyncore, which was dropped in 3.12
-+  disabled = pythonAtLeast "3.12";
  
    src = fetchFromGitHub {
-     owner = pname;
-@@ -30,7 +42,11 @@ buildPythonPackage rec {
-       --replace "--cov=django_extensions --cov-report html --cov-report term" ""
-   '';
+     owner = "raphaelm";
+     repo = "django-hierarkey";
+-    # https://github.com/raphaelm/django-hierarkey/commit/c81ace02ca404a8756e2931bb6faf55b6365e140
+-    rev = "c81ace02ca404a8756e2931bb6faf55b6365e140";
+-    hash = "sha256-sCARyTjuuAUptlOsFmApnsQpcksP+uYnq0lukXDMcuk=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-1LSH9GwoNF3NrDVNUIHDAVsktyKIprDgB5XlIHeM3fM=";
+   };
  
 -  propagatedBuildInputs = [
 +  build-system = [
@@ -66,6 +56,6 @@ index 5e77c5bfc590..6581fcfbb8d6 100644
 +  ];
 +
 +  dependencies = [
-     django
+     python-dateutil
    ];
  

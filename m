@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] primecount, primesieve: refactor
-Date: Sun, 05 May 2024 16:47:55 +0000
-Message-ID: <294869.rc1590355167@nixpkgs.nixlore.dev>
-In-Reply-To: <294869.patch.8bc529842155@nixpkgs.nixlore.dev>
-References: <294869@nixpkgs.nixlore.dev> <294869.patch.8bc529842155@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 18:51:50 +0000
+Message-ID: <294869.rc1590388637@nixpkgs.nixlore.dev>
+In-Reply-To: <294869.rc1590355167@nixpkgs.nixlore.dev>
+References: <294869@nixpkgs.nixlore.dev> <294869.rc1590355167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294869#discussion_r1590355167
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294869#discussion_r1590388637
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  outputs = [ "out" "dev" "lib" "man" ];
 
-I guess this breaks openturns: https://hydra.nixos.org/job/nixpkgs/trunk/openturns.x86_64-linux
+@wegank 
 
-@AndersonTorres Could you have a look?
+https://github.com/NixOS/nixpkgs/pull/309351

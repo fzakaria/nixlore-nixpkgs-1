@@ -1,15 +1,24 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TETR.IO (PLUS) - "WebGL crashes" when showing tooltips
-Date: Sun, 05 May 2024 21:33:44 +0000
-Message-ID: <309293.c2094958653@nixpkgs.nixlore.dev>
-In-Reply-To: <309293@nixpkgs.nixlore.dev>
-References: <309293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] giac: fix build on darwin
+Date: Sun, 05 May 2024 21:35:46 +0000
+Message-ID: <309356.c2094959168@nixpkgs.nixlore.dev>
+In-Reply-To: <309356@nixpkgs.nixlore.dev>
+References: <309356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309293#issuecomment-2094958653
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309356#issuecomment-2094959168
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this now on another machine with gnome and an intel igpu.
+Result of `nixpkgs-review pr 309356` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- labplot
+
+  2 packages failed to build:
+
+- giac
+- giac.doc

@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpvScripts.evafast: init at 0-unstable-2024-02-09
-Date: Sun, 05 May 2024 23:00:20 +0000
-Message-ID: <309061.merged.1714950020@nixpkgs.nixlore.dev>
-In-Reply-To: <309061@nixpkgs.nixlore.dev>
-References: <309061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.okta: 2.9.5 -> 2.9.6
+Date: Sun, 05 May 2024 23:03:37 +0000
+Message-ID: <309373.r2039829949@nixpkgs.nixlore.dev>
+In-Reply-To: <309373@nixpkgs.nixlore.dev>
+References: <309373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309061
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309373#pullrequestreview-2039829949
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faf60aab495ed7c8649ca9909d38b08743fd92a9.
+Approved.
+
+Reviewed-by: jbgosselin <jbgosselin@users.noreply.github.com>

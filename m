@@ -1,15 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: streamlink
-Date: Sun, 05 May 2024 22:00:58 +0000
-Message-ID: <309389.c2094966277@nixpkgs.nixlore.dev>
-In-Reply-To: <309389@nixpkgs.nixlore.dev>
-References: <309389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: add missing dependency
+Date: Sun, 05 May 2024 22:03:48 +0000
+Message-ID: <309326.r2039815536@nixpkgs.nixlore.dev>
+In-Reply-To: <309326@nixpkgs.nixlore.dev>
+References: <309326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309389#issuecomment-2094966277
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309326#pullrequestreview-2039815536
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be addressed by #309326
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

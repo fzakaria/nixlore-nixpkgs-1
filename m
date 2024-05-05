@@ -1,27 +1,15 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
-Date: Sun, 05 May 2024 15:24:52 +0000
-Message-ID: <308725.rc1590339755@nixpkgs.nixlore.dev>
-In-Reply-To: <308725.rc1590189844@nixpkgs.nixlore.dev>
-References: <308725@nixpkgs.nixlore.dev> <308725.rc1590189844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
+Date: Sun, 05 May 2024 15:26:35 +0000
+Message-ID: <309050.c2094850789@nixpkgs.nixlore.dev>
+In-Reply-To: <309050@nixpkgs.nixlore.dev>
+References: <309050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725#discussion_r1590339755
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2094850789
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -38,10 +38,13 @@ symlinkJoin {
-> [...]
->      rm $out/$autostart
-> +    rm $out/$dbus
->      cp ${fcitx5}/$desktop $out/$desktop
-> -    sed -i $out/$desktop -e "s|^Exec=.*|Exec=$out/bin/fcitx5|g"
-> +    cp ${fcitx5}/$dbus $out/$dbus
-> +    substituteInPlace $out/$desktop $out/$dbus --replace-fail ${fcitx5} $out
->      ln -s $out/$desktop $out/$autostart
->    '';
-
-Absolutely. Updated.
+@roblabla great! Could you please review and/or test this PR (if and when you have time) and report back? :)

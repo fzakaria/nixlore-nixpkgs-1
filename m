@@ -1,60 +1,143 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dtv-scan-tables: update and migrate to by-name and finalAttrs
-Date: Sun, 05 May 2024 17:40:23 +0000
-Message-ID: <309331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dtv-scan-tables: migrate to `pkgs/by-name` overlay
+Date: Sun, 05 May 2024 17:40:24 +0000
+Message-ID: <309331.patch.f683106052bd@nixpkgs.nixlore.dev>
+In-Reply-To: <309331@nixpkgs.nixlore.dev>
+References: <309331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309331/commits/f683106052bdd3f4c0d9e630ab8253027a6374ac
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* update to newest release 2024-03-24
-* move package to `pkgs/by-name`
-* replace `rec` with `finalAttrs` pattern
-* push `with lib;` down into `meta`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- dtv-scan-tables
-- tvheadend
-- tvheadend.man
-
 ---
+ pkgs/by-name/dt/dtv-scan-tables/package.nix | 48 +++++++++++++++++++++
+ pkgs/data/misc/dtv-scan-tables/default.nix  | 48 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/dt/dtv-scan-tables/package.nix
+ delete mode 100644 pkgs/data/misc/dtv-scan-tables/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309331
-base-commit: c6c60cca656555449c8c9c7f4fbd04a9906fe89b
+diff --git a/pkgs/by-name/dt/dtv-scan-tables/package.nix b/pkgs/by-name/dt/dtv-scan-tables/package.nix
+new file mode 100644
+index 000000000000..fdd18cec8df4
+--- /dev/null
++++ b/pkgs/by-name/dt/dtv-scan-tables/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, fetchurl
++, v4l-utils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "dtv-scan-tables";
++  version = "2022-04-30-57ed29822750";
++
++  src = fetchurl {
++    url = "https://linuxtv.org/downloads/${pname}/${pname}-${version}.tar.bz2";
++    hash = "sha256-amJoqjkkWTePo6E5IvwBWj+mP/gi9LDWTTPXE1Cm7J4=";
++  };
++
++  nativeBuildInputs = [
++    v4l-utils
++  ];
++
++  sourceRoot = "usr/share/dvb";
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  allowedReferences = [ ];
++
++  meta = with lib; {
++    # git repo with current revision is here:
++    #downloadPage = "https://git.linuxtv.org/dtv-scan-tables.git";
++    # Weekly releases are supposed to be here
++    downloadPage = "https://linuxtv.org/downloads/dtv-scan-tables/";
++    # but sometimes they lag behind several weeks or even months.
++    description = "Digital TV (DVB) channel/transponder scan tables";
++    homepage = "https://www.linuxtv.org/wiki/index.php/Dtv-scan-tables";
++    license = with licenses; [ gpl2Only lgpl21Only ];
++    longDescription = ''
++      When scanning for dvb channels,
++      most applications require an initial set of
++      transponder coordinates (frequencies etc.).
++      These coordinates differ, depending of the
++      receiver's location or on the satellite.
++      The package delivers a collection of transponder
++      tables ready to be used by software like "dvbv5-scan".
++    '';
++    maintainers = with maintainers; [ yarny ];
++  };
++}
+diff --git a/pkgs/data/misc/dtv-scan-tables/default.nix b/pkgs/data/misc/dtv-scan-tables/default.nix
+deleted file mode 100644
+index fdd18cec8df4..000000000000
+--- a/pkgs/data/misc/dtv-scan-tables/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, v4l-utils
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dtv-scan-tables";
+-  version = "2022-04-30-57ed29822750";
+-
+-  src = fetchurl {
+-    url = "https://linuxtv.org/downloads/${pname}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-amJoqjkkWTePo6E5IvwBWj+mP/gi9LDWTTPXE1Cm7J4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    v4l-utils
+-  ];
+-
+-  sourceRoot = "usr/share/dvb";
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-  ];
+-
+-  allowedReferences = [ ];
+-
+-  meta = with lib; {
+-    # git repo with current revision is here:
+-    #downloadPage = "https://git.linuxtv.org/dtv-scan-tables.git";
+-    # Weekly releases are supposed to be here
+-    downloadPage = "https://linuxtv.org/downloads/dtv-scan-tables/";
+-    # but sometimes they lag behind several weeks or even months.
+-    description = "Digital TV (DVB) channel/transponder scan tables";
+-    homepage = "https://www.linuxtv.org/wiki/index.php/Dtv-scan-tables";
+-    license = with licenses; [ gpl2Only lgpl21Only ];
+-    longDescription = ''
+-      When scanning for dvb channels,
+-      most applications require an initial set of
+-      transponder coordinates (frequencies etc.).
+-      These coordinates differ, depending of the
+-      receiver's location or on the satellite.
+-      The package delivers a collection of transponder
+-      tables ready to be used by software like "dvbv5-scan".
+-    '';
+-    maintainers = with maintainers; [ yarny ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f798e32202bd..6b7ec2a141ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -597,8 +597,6 @@ with pkgs;
+ 
+   dt = callPackage ../tools/text/dt { };
+ 
+-  dtv-scan-tables = callPackage ../data/misc/dtv-scan-tables { };
+-
+   dufs = callPackage ../servers/http/dufs { };
+ 
+   dynein = callPackage ../development/tools/database/dynein {

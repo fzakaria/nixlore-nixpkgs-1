@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] 2024/03/07 - major updates
-Date: Sat, 04 May 2024 13:09:51 +0000
-Message-ID: <294305.c2094168019@nixpkgs.nixlore.dev>
-In-Reply-To: <294305@nixpkgs.nixlore.dev>
-References: <294305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Sun, 05 May 2024 16:01:56 +0000
+Message-ID: <294504.c2094861045@nixpkgs.nixlore.dev>
+In-Reply-To: <294504@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294305#issuecomment-2094168019
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2094861045
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #291917
+> Removing the `-flto` flag fixes the linker issue for me (#19098)
+
+There is #307880, which mentions that it will make LTO work for darwin, so maybe that will help.

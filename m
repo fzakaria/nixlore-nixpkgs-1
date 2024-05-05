@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.4.2 -> 0.4.3
-Date: Sun, 05 May 2024 19:01:29 +0000
-Message-ID: <308977.merged.1714935689@nixpkgs.nixlore.dev>
-In-Reply-To: <308977@nixpkgs.nixlore.dev>
-References: <308977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/backport: Add checkboxes for acceptable and unacceptable changes
+Date: Sun, 05 May 2024 19:43:29 +0000
+Message-ID: <309032.rc1590397271@nixpkgs.nixlore.dev>
+In-Reply-To: <309032.rc1590207716@nixpkgs.nixlore.dev>
+References: <309032@nixpkgs.nixlore.dev> <309032.rc1590207716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308977
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309032#discussion_r1590397271
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ae2791db3f7b457fa69b3b6f26064690e4af56.
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -31,5 +31,26 @@ jobs:
+> [...]
+> +
+> +            * [ ] The PR contains major version updates
+> +            * [ ] The PR changes or removes existing functionality
+> +            * [ ] The PR contains backward-incompatible changes to the `.override*` interface of a derivation
+> +            * [ ] The PR deserves an addition to the release notes
+> +            * [ ] The PR will cause a state migration which risks the loss of user data
+> +
+> +            Reasons why a breaking change still needs to be backported:
+
+I think of it as a "yes i'm aware we break expectation on x, y, z", i.e. due diligence

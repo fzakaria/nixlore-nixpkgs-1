@@ -1,63 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.govee-local-api: 1.4.4 -> 1.4.5
-Date: Sun, 05 May 2024 10:32:55 +0000
-Message-ID: <309244.patch.d1943d73c21c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.pynws: 1.6.0 -> 1.7.0
+Date: Sun, 05 May 2024 10:32:56 +0000
+Message-ID: <309244.patch.7c3fd739ff2a@nixpkgs.nixlore.dev>
 In-Reply-To: <309244@nixpkgs.nixlore.dev>
 References: <309244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309244/commits/d1943d73c21c8648911748874dfab0561cecab26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309244/commits/7c3fd739ff2a026afe3981f0697deb9bf1627e66
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Galorhallen/govee-local-api/releases/tag/v1.4.5
+https://github.com/MatthewFlamm/pynws/compare/refs/tags/v1.6.0...v1.7.0
 ---
- .../python-modules/govee-local-api/default.nix    | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../python-modules/pynws/default.nix          | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/govee-local-api/default.nix b/pkgs/development/python-modules/govee-local-api/default.nix
-index 6cf2fa9b29c2..1b1d8fcde5ca 100644
---- a/pkgs/development/python-modules/govee-local-api/default.nix
-+++ b/pkgs/development/python-modules/govee-local-api/default.nix
-@@ -2,15 +2,15 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   poetry-core,
--  poetry-dynamic-versioning,
-   pytestCheckHook,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/pynws/default.nix b/pkgs/development/python-modules/pynws/default.nix
+index 5c3b5c7c49a2..8a28d85b06d4 100644
+--- a/pkgs/development/python-modules/pynws/default.nix
++++ b/pkgs/development/python-modules/pynws/default.nix
+@@ -9,33 +9,46 @@
+ , pytest-cov
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
++, setuptools-scm
++, tenacity
  }:
  
  buildPythonPackage rec {
-   pname = "govee-local-api";
--  version = "1.4.4";
-+  version = "1.4.5";
-   pyproject = true;
+   pname = "pynws";
+-  version = "1.6.0";
+-  format = "setuptools";
++  version = "1.7.0";
++  pyproject = true;
++
+   disabled = pythonOlder "3.6";
  
-   disabled = pythonOlder "3.10";
-@@ -19,12 +19,19 @@ buildPythonPackage rec {
-     owner = "Galorhallen";
-     repo = "govee-local-api";
+   src = fetchFromGitHub {
+     owner = "MatthewFlamm";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-J4SG4n6LIZ/G6pEXAzliV7uTWzqsH7rtFe3Y7BJ2dWE=";
-+    hash = "sha256-kmIuo/e3eLJTgmI+2Oq9Y0jov/133jXwgoBayGv33r4=";
+-    hash = "sha256-x56kfnmdVV0Fc7XSI60rrtEl4k3uzpIdZxTofUbkUHU=";
++    hash = "sha256-JjXGDjLITzJxEmCIv7RPvb+Jqe9hm++ptpJOryuK9M0=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      # configure pep517 build-backend
-+      url = "https://github.com/Galorhallen/govee-local-api/commit/897a21ae723ff94343bbf4ba1541e3a1d3e03c94.patch";
-+      hash = "sha256-/d5jGKGME768Ar+WWWQUByHJPGB31OHShI4oLjcMUIU=";
-+    })
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-   build-system = [
-     poetry-core
--    poetry-dynamic-versioning
++  dependencies = [
+     aiohttp
+     metar
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies.retry = [
++    tenacity
++  ];
++
+   nativeCheckInputs = [
+     freezegun
+     pytest-aiohttp
+     pytest-asyncio
+     pytest-cov
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [ "pynws" ];
+ 

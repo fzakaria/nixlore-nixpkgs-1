@@ -1,36 +1,64 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] wofi-emoji: update homepage
-Date: Sun, 05 May 2024 08:43:00 +0000
-Message-ID: <309222.patch.815159a356e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] wofi-emoji: unstable-2023-12-22 -> 1.0.0
+Date: Sun, 05 May 2024 08:43:01 +0000
+Message-ID: <309222.patch.bff6d3ff17d0@nixpkgs.nixlore.dev>
 In-Reply-To: <309222@nixpkgs.nixlore.dev>
 References: <309222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309222/commits/815159a356e2a6b774b5f4b8e889e376ce9337ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309222/commits/bff6d3ff17d0ed6db376534381795741eb84d411
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous homepage displays:
-
-> 📢 wofi-moji is now kindly maintained by ✨@Zeioth✨. Head on over
-> to [Zeioth/wofi-emoji](https://github.com/Zeioth/wofi-emoji) for all
-> your emoji selection needs! 🚀
 ---
- pkgs/applications/misc/wofi-emoji/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/wofi-emoji/default.nix | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/applications/misc/wofi-emoji/default.nix b/pkgs/applications/misc/wofi-emoji/default.nix
-index bf58b9195658..eb82982412ac 100644
+index eb82982412ac..5584ae7ac3b4 100644
 --- a/pkgs/applications/misc/wofi-emoji/default.nix
 +++ b/pkgs/applications/misc/wofi-emoji/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+@@ -1,18 +1,18 @@
+ { stdenv, lib, fetchurl, fetchFromGitHub, jq, wofi, wtype, wl-clipboard }:
  
-   meta = with lib; {
+ let emojiJSON = fetchurl {
+-  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.10/dist/emoji-en-US.json";
+-  hash = "sha256-UhAB5hVp5vV2d1FjIb2TBd2FJ6OPBbiP31HGAEDQFnA=";};
++  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.12/dist/emoji-en-US.json";
++  hash = "sha256-q6YcO8Fd1RuQe9rgY25Ga+cD7OULdDRC8Ck4or9h9oQ="; };
+ in
+ stdenv.mkDerivation rec {
+   pname = "wofi-emoji";
+-  version = "unstable-2023-12-22";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Zeioth";
+-    repo = pname;
+-    rev = "2cc95880848134a3bbe0675bcb62a0dae1d0f572";
+-    hash = "sha256-t9M8z8JxuvBDzNs98L7YTNUfTK23W1DYGdHDiXNQOgk=";
++    repo = "wofi-emoji";
++    rev = "v${version}";
++    hash = "sha256-wLZK7RcDxxlYuu27WNj+SoRoBiCqk9whp4Fyg0SOoPA=";
+   };
+ 
+   nativeBuildInputs = [ jq ];
+@@ -44,11 +44,12 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
      description = "Simple emoji selector for Wayland using wofi and wl-clipboard";
--    homepage = "https://github.com/dln/wofi-emoji";
-+    homepage = "https://github.com/Zeioth/wofi-emoji";
-     license = licenses.mit;
-     maintainers = [ maintainers.ymarkus ];
-     platforms = platforms.all;
+     homepage = "https://github.com/Zeioth/wofi-emoji";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.ymarkus ];
+-    platforms = platforms.all;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ymarkus ];
++    platforms = lib.platforms.all;
++    mainProgram = "wofi-emoji";
+   };
+ }

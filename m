@@ -1,15 +1,19 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: add updateScript
-Date: Sun, 05 May 2024 03:09:38 +0000
-Message-ID: <297627.c2094564260@nixpkgs.nixlore.dev>
-In-Reply-To: <297627@nixpkgs.nixlore.dev>
-References: <297627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starsector: fix some issues related to the app cli arguments
+Date: Sun, 05 May 2024 04:28:20 +0000
+Message-ID: <297898.r2039579844@nixpkgs.nixlore.dev>
+In-Reply-To: <297898@nixpkgs.nixlore.dev>
+References: <297898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627#issuecomment-2094564260
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297898#pullrequestreview-2039579844
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, just realized I must have messed up switching between computers and didnt push up the corrected changes such as removing `yq`. Updating now 😄
+Approved.
+
+Builds and runs fine, thanks!
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>

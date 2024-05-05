@@ -1,38 +1,31 @@
 From: "Roland Conybeare" <rconybeare@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] add to nix maintainer-list
-Date: Sun, 05 May 2024 16:35:46 +0000
-Message-ID: <309307.patch.0ad261164519@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sphinxcontrib-ditaa: fix trailing whitespace
+Date: Sun, 05 May 2024 16:35:47 +0000
+Message-ID: <309307.patch.2df67b65a050@nixpkgs.nixlore.dev>
 In-Reply-To: <309307@nixpkgs.nixlore.dev>
 References: <309307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309307/commits/0ad26116451959411b9db22acf5cef3c0f766c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309307/commits/2df67b65a0502ede639d177e77f0ba715db2a69c
 X-GitHub-Login: Rconybea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ff48ec64b1ed..7459acf2db95 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16835,6 +16835,15 @@
-     githubId = 52847440;
-     name = "Ryan Burns";
-   };
-+  rconybea = {
-+    email = "n1xpkgs@hushmail.com";
-+    github = "rconybea";
-+    githubId = 8570969;
-+    name = "Roland Conybeare";
-+    keys = [{
-+      fingerprint = "bw5Cr/4ul1C2UvxopphbZbFI1i5PCSnOmPID7mJ/Ogo";
-+    }];
-+  };
-   rdnetto = {
-     email = "rdnetto@gmail.com";
-     github = "rdnetto";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+index f7cb5746d9e3..56b0830739d0 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   buildInputs = [ mock sphinx-testing ];
+   propagatedBuildInputs = [ sphinx ditaa ];
+ 
+-  # no tests provided 
++  # no tests provided
+   doCheck = false;
+ 
+   nativeCheckInputs = [ unittestCheckHook ];

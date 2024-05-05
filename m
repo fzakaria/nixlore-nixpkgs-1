@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.langchain-core: 0.1.48 -> 0.1.50
-Date: Sun, 05 May 2024 07:59:19 +0000
-Message-ID: <309212.patch.e1b6467854f8@nixpkgs.nixlore.dev>
-In-Reply-To: <309212@nixpkgs.nixlore.dev>
-References: <309212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zx: 7.2.3 -> 8.1.2
+Date: Sun, 05 May 2024 07:59:54 +0000
+Message-ID: <309121.rc1590240358@nixpkgs.nixlore.dev>
+In-Reply-To: <309121.patch.f555d4ca3cd5@nixpkgs.nixlore.dev>
+References: <309121@nixpkgs.nixlore.dev> <309121.patch.f555d4ca3cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309212/commits/e1b6467854f837be4b0c2453e70619acda87b096
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309121#discussion_r1590240358
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/zx/default.nix b/pkgs/tools/system/zx/default.nix
+> @@ -1,20 +1,24 @@
+> [...]
+> -    hash = "sha256-YMfecNazmL8J+f80FdIRvr2upQ7VgXSkQQnm8z0Swhw=";
+> +    hash = "sha256-ubf9D8teROF+Hn0EVlpJI4U8QCdhs1fZSDfzF9zrppE=";
+>    };
+>  
+> -  npmDepsHash = "sha256-ywNd2LGjM35ecW4dnj0oNwdSX2CRy8i9OGKPIdI0UEQ=";
+> +  npmDepsHash = "sha256-nE+Fo6uQnFsAJmqW/gDS/kr2llhxMgTVHZUomK5CS/s=";
+> +
+> +  ESBUILD_BINARY_PATH = "${lib.getExe esbuild}";
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 3c0b42156449..63f1e502a7db 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.1.48";
-+  version = "0.1.50";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_core";
-     inherit version;
--    hash = "sha256-8KmwqPIvIZ72/YTisdkqgBToRRTAobVTNw/UApaBPBY=";
-+    hash = "sha256-oB4xSaEX7QDvCGzHTY0blDfWUKCjyAyKN4b03LuNHvk=";
-   };
- 
-   pythonRelaxDeps = [
+```suggestion
+  ESBUILD_BINARY_PATH = lib.getExe esbuild;
+```

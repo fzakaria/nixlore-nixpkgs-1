@@ -1,15 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Sun, 05 May 2024 05:47:27 +0000
-Message-ID: <262124.c2094642615@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 09:39:48 +0000
+Message-ID: <262124.rc1590264651@nixpkgs.nixlore.dev>
 In-Reply-To: <262124@nixpkgs.nixlore.dev>
 References: <262124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#issuecomment-2094642615
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1590264651
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I think it’s been enough time and upstream Node.js maintainers seem to be ignoring the PR, unfortunately. Let’s copy the patch for now so that sandboxed build on macOS is fixed for 24.05 release.
+> diff --git a/pkgs/development/web/nodejs/darwin-sandbox.patch b/pkgs/development/web/nodejs/darwin-sandbox.patch
+> @@ -0,0 +1,207 @@
+> [...]
+> + LINK_COMMANDS_ANDROID = """\
+> + quiet_cmd_alink = AR($(TOOLSET)) $@
+> +@@ -600,14 +601,14 @@ def CalculateGeneratorInputInfo(params):
+> + # Use $(4) for the command, since $(2) and $(3) are used as flag by do_cmd
+> + # already.
+> + quiet_cmd_mac_tool = MACTOOL $(4) $<
+> +-cmd_mac_tool = ./gyp-mac-tool $(4) $< "$@"
+> ++cmd_mac_tool = %(python)s gyp-mac-tool $(4) $< "$@"
+
+Looks like doing `patchShebangs` could also work?

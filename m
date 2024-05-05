@@ -1,27 +1,19 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcontrolcenter: init at 0.4.1
-Date: Sun, 05 May 2024 16:00:19 +0000
-Message-ID: <306216.rc1590347367@nixpkgs.nixlore.dev>
-In-Reply-To: <306216.patch.cf77d47c8327@nixpkgs.nixlore.dev>
-References: <306216@nixpkgs.nixlore.dev> <306216.patch.cf77d47c8327@nixpkgs.nixlore.dev>
+Date: Sun, 05 May 2024 16:01:22 +0000
+Message-ID: <306216.r2039728459@nixpkgs.nixlore.dev>
+In-Reply-To: <306216@nixpkgs.nixlore.dev>
+References: <306216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#discussion_r1590347367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306216#pullrequestreview-2039728459
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcontrolcenter/package.nix b/pkgs/by-name/mc/mcontrolcenter/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 mcontrolcenter $out/bin/mcontrolcenter
-> +    install -Dm755 helper/mcontrolcenter-helper $out/libexec/mcontrolcenter-helper
-> +    install -Dm644 $src/resources/mcontrolcenter.svg $out/share/icons/hicolor/32x32/apps/mcontrolcenter.svg
-> +    install -Dm644 $src/src/helper/mcontrolcenter-helper.conf $out/share/dbus-1/system.d/mcontrolcenter-helper.conf
-> +    install -Dm644 $src/src/helper/mcontrolcenter.helper.service $out/share/dbus-1/system-services/mcontrolcenter.helper.service
-> +    substituteInPlace $out/share/dbus-1/system-services/mcontrolcenter.helper.service --replace-fail "/usr" "$out"
+Approved.
 
-this looks like a patch to me, so if this could go with the other `substituteInPlace` inside `postPatch`, it would be even better I guess.
+Good ! I still have another nit suggestion, but feel free to ignore it if you are tired of those changes 😅
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

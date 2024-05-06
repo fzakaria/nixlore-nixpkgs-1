@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mainsail: 2.11.0 -> 2.11.2
-Date: Mon, 06 May 2024 14:43:59 +0000
-Message-ID: <309465.merged.1715006639@nixpkgs.nixlore.dev>
-In-Reply-To: <309465@nixpkgs.nixlore.dev>
-References: <309465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: refactor runpath resolution
+Date: Mon, 06 May 2024 14:44:02 +0000
+Message-ID: <309518.c2096206041@nixpkgs.nixlore.dev>
+In-Reply-To: <309518@nixpkgs.nixlore.dev>
+References: <309518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309465
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309518#issuecomment-2096206041
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 210f96f46caa951a45c4d58991849cd067be218b.
+@hexchen if you want, I can put it in draft to make sure no one merges it accidentally, until I get the all clear from you.

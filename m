@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins.auto-save-nvim: switch to maintained fork, vimPlugins: update on 2024-04-28
-Date: Mon, 06 May 2024 07:00:06 +0000
-Message-ID: <307546.c2095314864@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 07:14:43 +0000
+Message-ID: <307546.c2095334807@nixpkgs.nixlore.dev>
 In-Reply-To: <307546@nixpkgs.nixlore.dev>
 References: <307546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307546#issuecomment-2095314864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307546#issuecomment-2095334807
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 307546` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 

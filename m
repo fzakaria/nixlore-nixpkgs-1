@@ -1,29 +1,100 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-auto-snapshot: init at 2.0.4
-Date: Mon, 06 May 2024 03:43:46 +0000
-Message-ID: <309449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-auto-snapshot: init at 2.0.4
+Date: Mon, 06 May 2024 03:43:47 +0000
+Message-ID: <309449.patch.d448017963ea@nixpkgs.nixlore.dev>
+In-Reply-To: <309449@nixpkgs.nixlore.dev>
+References: <309449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309449/commits/d448017963eaf0e27bc170edeca3282b483da6f9
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Init [btrfs-auto-snapshot](https://github.com/hunleyd/btrfs-auto-snapshot).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/309449
-base-commit: 6ff120a5ca35080f0cb6c1101e7219802b089574
+ .../bt/btrfs-auto-snapshot/package.nix        | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
+
+diff --git a/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
+new file mode 100644
+index 000000000000..7392a0c5809d
+--- /dev/null
++++ b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  coreutils,
++  getopt,
++  gnugrep,
++  gnused,
++  gawk,
++  btrfs-progs,
++  syslogSupport ? true,
++  util-linux ? null,
++}:
++assert syslogSupport -> util-linux != null;
++stdenv.mkDerivation rec {
++  version = "2.0.4";
++  pname = "btrfs-auto-snapshot";
++
++  src = fetchFromGitHub {
++    owner = "hunleyd";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-QpuwkGaYAkpu5hYyb360Mr5tHsZc2LzMlKtpS8CyyhI=";
++  };
++
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    install -Dm755 btrfs-auto-snapshot $out/bin/btrfs-auto-snapshot
++  '';
++
++  wrapperPath =
++    with lib;
++    makeBinPath (
++      [
++        coreutils
++        getopt
++        gnugrep
++        gnused
++        gawk
++        btrfs-progs
++      ]
++      ++ optional syslogSupport util-linux
++    );
++
++  postFixup = ''
++    wrapProgram $out/bin/btrfs-auto-snapshot \
++      --prefix PATH : "${wrapperPath}"
++  '';
++
++  meta = with lib; {
++    description = "BTRFS Automatic Snapshot Service for Linux";
++    homepage = "https://github.com/hunleyd/btrfs-auto-snapshot";
++    license = licenses.gpl2;
++    mainProgram = "btrfs-auto-snapshot";
++    maintainers = with maintainers; [ motiejus ];
++    platforms = platforms.linux;
++
++    longDescription = ''
++      btrfs-auto-snapshot is a Bash script designed to bring as much of the
++      functionality of the wonderful ZFS snapshot tool zfs-auto-snapshot to
++      BTRFS as possible. Designed to run from cron (using
++      /etc/cron.{daily,hourly,weekly}) it automatically creates a snapshot of
++      the specified BTRFS filesystem (or, optionally, all of them) and then
++      automatically purges the oldest snapshots of that type (hourly, daily, et
++      al) based on a user-defined retention policy.
++
++      Snapshots are stored in a '.btrfs' directory at the root of the BTRFS
++      filesystem being snapped and are read-only by default.
++    '';
++  };
++}

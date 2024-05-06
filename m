@@ -1,49 +1,53 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.scalene: fix build
-Date: Mon, 06 May 2024 11:20:24 +0000
-Message-ID: <309533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.scalene: fix build
+Date: Mon, 06 May 2024 11:20:25 +0000
+Message-ID: <309533.patch.59d3022abed7@nixpkgs.nixlore.dev>
+In-Reply-To: <309533@nixpkgs.nixlore.dev>
+References: <309533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309533/commits/59d3022abed7d709c6ad585356d744397688aa52
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Removes some items that were intended to be removed on the last version update
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/scalene/default.nix          | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309533
-base-commit: 48833103ac1d5d8fff697201d7d48751bbbf7151
+diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
+index 18eebe07cc19..f8684a16cbf2 100644
+--- a/pkgs/development/python-modules/scalene/default.nix
++++ b/pkgs/development/python-modules/scalene/default.nix
+@@ -27,15 +27,6 @@ buildPythonPackage rec {
+     hash = "sha256-B4pDLP3+56toQZyvh6+6NimCKv0cpcO0ydcqV1tJZkg=";
+   };
+ 
+-  patches = [
+-    # fix scalene_config import. remove on next update
+-    (fetchpatch {
+-      name = "scalene_config-import-fix.patch";
+-      url = "https://github.com/plasma-umass/scalene/commit/cd437be11f600ac0925ce77efa516e6d83934200.patch";
+-      hash = "sha256-YjFh+mu5jyIJYUQFhmGqLXhec6lgQAdj4tWxij3NkwU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cython
+     setuptools
+@@ -61,14 +52,6 @@ buildPythonPackage rec {
+     numpy
+   ];
+ 
+-  disabledTestPaths = [
+-    # remove on next update
+-    # Failing Darwin-specific tests that were subsequently removed from the source repo.
+-    "tests/test_coverup_35.py"
+-    "tests/test_coverup_42.py"
+-    "tests/test_coverup_43.py"
+-  ];
+-
+   # remove scalene directory to prevent pytest import confusion
+   preCheck = ''
+     rm -rf scalene

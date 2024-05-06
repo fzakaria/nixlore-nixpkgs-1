@@ -1,43 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.goodwe: 0.3.3 -> 0.3.4
-Date: Mon, 06 May 2024 08:35:13 +0000
-Message-ID: <309501.patch.60eb15ecd4ec@nixpkgs.nixlore.dev>
-In-Reply-To: <309501@nixpkgs.nixlore.dev>
-References: <309501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.3 -> 2.6.4
+Date: Mon, 06 May 2024 08:37:39 +0000
+Message-ID: <309489.c2095461586@nixpkgs.nixlore.dev>
+In-Reply-To: <309489@nixpkgs.nixlore.dev>
+References: <309489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309501/commits/60eb15ecd4ec646286c08cf5a6d3f0af29bc5f7a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489#issuecomment-2095461586
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marcelblijleven/goodwe/compare/refs/tags/v0.3.3...v0.3.4
+Result of `nixpkgs-review pr 309489` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.3.4
----
- pkgs/development/python-modules/goodwe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  26 packages built:
 
-diff --git a/pkgs/development/python-modules/goodwe/default.nix b/pkgs/development/python-modules/goodwe/default.nix
-index 8e4eb71a97dc..41028b942bd1 100644
---- a/pkgs/development/python-modules/goodwe/default.nix
-+++ b/pkgs/development/python-modules/goodwe/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "goodwe";
--  version = "0.3.3";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "marcelblijleven";
-     repo = "goodwe";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CIEv3srjyVWQ1UGKVRwPXpzrND/8hTbw6HSlko9+AIk=";
-+    hash = "sha256-RIiJs2drXOb4irs3kTDelP+Cuv94SJ+nwBrkHbqI/Jc=";
-   };
- 
-   postPatch = ''
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

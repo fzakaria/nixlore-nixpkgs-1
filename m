@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
-Date: Mon, 06 May 2024 21:55:24 +0000
-Message-ID: <309099.c2096990298@nixpkgs.nixlore.dev>
-In-Reply-To: <309099@nixpkgs.nixlore.dev>
-References: <309099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flowtime: 6.1 -> 6.5
+Date: Mon, 06 May 2024 22:02:25 +0000
+Message-ID: <309408.merged.1715032945@nixpkgs.nixlore.dev>
+In-Reply-To: <309408@nixpkgs.nixlore.dev>
+References: <309408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#issuecomment-2096990298
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309408
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, I'm happy to file a follow-up about hooking this into the systemd lifecycle.
+Merged into master as 94c9b786ed75b20a84293b3228cfaadf27a96902.

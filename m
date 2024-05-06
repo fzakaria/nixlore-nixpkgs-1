@@ -1,26 +1,19 @@
-From: "CyberPingU" <CyberPingU@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libbit4xpki-idemia
-Date: Mon, 06 May 2024 10:35:37 +0000
-Message-ID: <309529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve: propagate desktop file & set `mainProgram` for studio version
+Date: Mon, 06 May 2024 10:36:34 +0000
+Message-ID: <309514.rc1590823661@nixpkgs.nixlore.dev>
+In-Reply-To: <309514.rc1590817400@nixpkgs.nixlore.dev>
+References: <309514@nixpkgs.nixlore.dev> <309514.rc1590817400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309529
-X-GitHub-Login: CyberPingU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309514#discussion_r1590823661
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+> @@ -165,8 +167,8 @@ let
+>            name = "davinci-resolve";
 
-**Metadata**
-
-* homepage URL: https://sistemats1.sanita.finanze.it/portale/elenco-driver-cittadini-modalita-accesso  // https://swdownload1.agenziaentrate.gov.it/pub/sanita/libbit4xpki-idemia-i386.1.4.10-647.deb
-* source URL:  NA
-* license: mit, bsd, gpl2+ , ...
-* platforms: linux
----
-
-As italian Citizens, we do need this package (that is only released as RPM and DEB) to use our citizens' TAXID smartcard to access tons of government sites.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309529
+You're right; also edited `desktopName` to distinguish the two.

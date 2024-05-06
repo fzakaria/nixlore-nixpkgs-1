@@ -1,50 +1,139 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "mksafavi" <mksafavi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] carburetor: init at 5.0.0
-Date: Mon, 06 May 2024 20:29:35 +0000
-Message-ID: <309642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tractor: init at 5.0.0
+Date: Mon, 06 May 2024 20:29:36 +0000
+Message-ID: <309642.patch.c0ed93298053@nixpkgs.nixlore.dev>
+In-Reply-To: <309642@nixpkgs.nixlore.dev>
+References: <309642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309642/commits/c0ed93298053b3bf28b8a834dd8c4730c9bf523d
 X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds carburetor and it's dependency tractor
-Closes https://github.com/NixOS/nixpkgs/issues/308739
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tr/tractor/fix-gsettings-schema.patch     | 13 +++
+ pkgs/by-name/tr/tractor/package.nix           | 93 +++++++++++++++++++
+ 2 files changed, 106 insertions(+)
+ create mode 100644 pkgs/by-name/tr/tractor/fix-gsettings-schema.patch
+ create mode 100644 pkgs/by-name/tr/tractor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309642
-base-commit: 95e145c44b51ad89c8f93c1fa84e021bb67b86d8
+diff --git a/pkgs/by-name/tr/tractor/fix-gsettings-schema.patch b/pkgs/by-name/tr/tractor/fix-gsettings-schema.patch
+new file mode 100644
+index 000000000000..a6e5d056b812
+--- /dev/null
++++ b/pkgs/by-name/tr/tractor/fix-gsettings-schema.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/tractor/db.py b/src/tractor/db.py
++index 6f39bc4..22fbdd2 100644
++--- a/src/tractor/db.py
+++++ b/src/tractor/db.py
++@@ -15,7 +15,7 @@ def dconf() -> Gio.Settings:
++     """
++     schema = "org.tractor"
++     schemas = Gio.SettingsSchemaSource.get_default()
++-    if not Gio.SettingsSchemaSource.lookup(schemas, schema, False):
+++    if not Gio.SettingsSchemaSource.lookup(schemas, schema, recursive=True):
++         gschema_dir = "/usr/share/glib-2.0/schemas/"
++         for directory in GLib.get_system_data_dirs():
++             gdir = f"{directory}/glib-2.0/schemas/"
+diff --git a/pkgs/by-name/tr/tractor/package.nix b/pkgs/by-name/tr/tractor/package.nix
+new file mode 100644
+index 000000000000..71f0c8bfb47b
+--- /dev/null
++++ b/pkgs/by-name/tr/tractor/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  fetchFromGitLab,
++  glib,
++  python3Packages,
++  gobject-introspection,
++  gsettings-desktop-schemas,
++  tor,
++  obfs4,
++  snowflake,
++  conjure-tor,
++  wrapGAppsHook4,
++  withObfs4 ? true,
++  withSnowflake ? true,
++  withConjure ? true,
++}:
++
++let
++  # This package should be updated together with pkgs/by-name/ca/carburetor/package.nix
++  version = "5.0.0";
++in
++python3Packages.buildPythonApplication {
++  pname = "tractor";
++  inherit version;
++
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    domain = "framagit.org";
++    owner = "tractor";
++    repo = "tractor";
++    tag = version;
++    hash = "sha256-KyVL3dFofoi2TRtZo557X9P/RD16v94VuWdtdAskZk4=";
++  };
++
++  patches = [ ./fix-gsettings-schema.patch ];
++
++  nativeBuildInputs = [
++    glib
++    gobject-introspection
++    gsettings-desktop-schemas
++    wrapGAppsHook4
++  ];
++
++  propagatedBuildInputs =
++    [
++      tor
++    ]
++    ++ lib.optional withObfs4 obfs4
++    ++ lib.optional withSnowflake snowflake
++    ++ lib.optional withConjure conjure-tor;
++
++  dependencies = [
++    python3Packages.setuptools
++    python3Packages.fire
++    python3Packages.pygobject3
++    python3Packages.pysocks
++    python3Packages.stem
++  ];
++
++  postInstall =
++    ''
++      mkdir -p "$out/share/glib-2.0/schemas"
++      cp "$src/src/tractor/tractor.gschema.xml" "$out/share/glib-2.0/schemas"
++    ''
++    + lib.optionalString withObfs4 ''
++      substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/obfs4proxy' '${obfs4}/bin/lyrebird'
++    ''
++    + lib.optionalString withSnowflake ''
++      substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/snowflake-client' '${snowflake}/bin/client'
++    ''
++    + lib.optionalString withConjure ''
++      substituteInPlace "$out/share/glib-2.0/schemas/tractor.gschema.xml" --replace-fail '/usr/bin/conjure-client' '${conjure-tor}/bin/client'
++    ''
++    + ''
++      glib-compile-schemas "$out/share/glib-2.0/schemas"
++    '';
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    homepage = "https://framagit.org/tractor/tractor";
++    description = "Setup a proxy with Onion Routing via TOR and optionally obfs4proxy";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "tractor";
++    maintainers = with lib.maintainers; [ mksafavi ];
++  };
++}

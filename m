@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-record-update: 0.3.3 -> 0.3.4
-Date: Mon, 06 May 2024 12:15:24 +0000
-Message-ID: <309261.merged.1714997724@nixpkgs.nixlore.dev>
-In-Reply-To: <309261@nixpkgs.nixlore.dev>
-References: <309261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jiwer: 3.0.3 -> 3.04
+Date: Mon, 06 May 2024 12:15:34 +0000
+Message-ID: <309544.c2095880398@nixpkgs.nixlore.dev>
+In-Reply-To: <309544@nixpkgs.nixlore.dev>
+References: <309544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309261
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309544#issuecomment-2095880398
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e9759cb3731963f7007cce49dfa6ff1f412ea0c.
+Result of `nixpkgs-review pr 309544` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python312Packages.jiwer
+- python312Packages.jiwer.dist

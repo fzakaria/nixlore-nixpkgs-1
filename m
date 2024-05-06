@@ -1,42 +1,31 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] crossguid: unstable-2019-05-29 -> 0.2.2-unstable-2019-05-29
-Date: Mon, 06 May 2024 22:10:31 +0000
-Message-ID: <309659.patch.53ff5df1b9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gl3w: unstable-2023-10-10 -> 0-unstable-2023-10-10
+Date: Mon, 06 May 2024 22:10:32 +0000
+Message-ID: <309659.patch.935882c621d7@nixpkgs.nixlore.dev>
 In-Reply-To: <309659@nixpkgs.nixlore.dev>
 References: <309659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309659/commits/53ff5df1b9ea27c9d778f8e3856be6fad217572e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309659/commits/935882c621d7a4a0b695defe489e31da5f25b82e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/crossguid/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gl3w/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/crossguid/default.nix b/pkgs/development/libraries/crossguid/default.nix
-index e8d85ec23dd5..2b98aca1d66d 100644
---- a/pkgs/development/libraries/crossguid/default.nix
-+++ b/pkgs/development/libraries/crossguid/default.nix
+diff --git a/pkgs/development/libraries/gl3w/default.nix b/pkgs/development/libraries/gl3w/default.nix
+index fdfb203ba12b..c0934e7d18f9 100644
+--- a/pkgs/development/libraries/gl3w/default.nix
++++ b/pkgs/development/libraries/gl3w/default.nix
 @@ -2,7 +2,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "crossguid";
--  version = "unstable-2019-05-29";
-+  version = "0.2.2-unstable-2019-05-29";
+   pname = "gl3w";
+-  version = "unstable-2023-10-10";
++  version = "0-unstable-2023-10-10";
  
    src = fetchFromGitHub {
-     owner = "graeme-hill";
-@@ -24,7 +24,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = lib.optional stdenv.isLinux libuuid;
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = unstableGitUpdater {
-+    tagPrefix = "v";
-+  };
- 
-   meta = with lib; {
-     description = "Lightweight cross platform C++ GUID/UUID library";
+     owner = "skaslev";

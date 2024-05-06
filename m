@@ -1,51 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.torchmetrics: 1.3.2 -> 1.4.0
-Date: Mon, 06 May 2024 12:35:17 +0000
-Message-ID: <309553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.pretty-errors: init at 1.2.25
+Date: Mon, 06 May 2024 12:35:18 +0000
+Message-ID: <309553.patch.217e6434c1be@nixpkgs.nixlore.dev>
+In-Reply-To: <309553@nixpkgs.nixlore.dev>
+References: <309553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309553/commits/217e6434c1bed9e8c2adf7b0078e2635d0325453
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.4.0
-
-cc @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pretty-errors/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pretty-errors/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309553
-base-commit: da7ad4f4ab13ea3d7fa7101eab9b6eeb5157c2cc
+diff --git a/pkgs/development/python-modules/pretty-errors/default.nix b/pkgs/development/python-modules/pretty-errors/default.nix
+new file mode 100644
+index 000000000000..ce9b646a543c
+--- /dev/null
++++ b/pkgs/development/python-modules/pretty-errors/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, wheel
++, colorama
++}:
++
++buildPythonPackage rec {
++  pname = "pretty-errors";
++  version = "1.2.25";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "pretty_errors";
++    inherit version;
++    hash = "sha256-oWulx1LIfCY7+S+LS1hiTjseKScak5H1ZPErhuk8Z1U=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    colorama
++  ];
++
++  pythonImportsCheck = [ "pretty_errors" ];
++
++  # No test
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Prettifies Python exception output to make it legible";
++    homepage = "https://pypi.org/project/pretty-errors/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 36783fd443f8..7a1e63302d94 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10312,6 +10312,8 @@ self: super: with self; {
+ 
+   pretend = callPackage ../development/python-modules/pretend { };
+ 
++  pretty-errors = callPackage ../development/python-modules/pretty-errors { };
++
+   prettytable = callPackage ../development/python-modules/prettytable { };
+ 
+   primecountpy = callPackage ../development/python-modules/primecountpy { };

@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
-Date: Mon, 06 May 2024 22:04:02 +0000
-Message-ID: <309025.c2097000742@nixpkgs.nixlore.dev>
-In-Reply-To: <309025@nixpkgs.nixlore.dev>
-References: <309025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apostrophe: 2.6.3 -> 3.0
+Date: Mon, 06 May 2024 22:23:57 +0000
+Message-ID: <309031.rc1591615972@nixpkgs.nixlore.dev>
+In-Reply-To: <309031.patch.ca30363956b0@nixpkgs.nixlore.dev>
+References: <309031@nixpkgs.nixlore.dev> <309031.patch.ca30363956b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2097000742
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309031#discussion_r1591615972
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i assume including https://github.com/NixOS/nixpkgs/pull/309368 is a mistake, but the sshd and release note diff LGTM!
+> diff --git a/pkgs/by-name/ap/apostrophe/package.nix b/pkgs/by-name/ap/apostrophe/package.nix
+> @@ -1,101 +1,115 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  inherit version src;
+> +  pname = "apostrophe";
+> +  pyproject = false;
+> +
+> +  postPatch =
+> +    ''
+> +      substituteInPlace build-aux/meson_post_install.py \
+
+https://github.com/NixOS/nixpkgs/issues/302605

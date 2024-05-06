@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rootlesskit: 2.0.2 -> 2.1.0
-Date: Mon, 06 May 2024 20:21:56 +0000
-Message-ID: <309640.patch.0d2ce06cf5a1@nixpkgs.nixlore.dev>
-In-Reply-To: <309640@nixpkgs.nixlore.dev>
-References: <309640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysbench: Use vendored statically linked libck
+Date: Mon, 06 May 2024 20:22:13 +0000
+Message-ID: <309564.rc1591514376@nixpkgs.nixlore.dev>
+In-Reply-To: <309564.patch.2df7707d2b0d@nixpkgs.nixlore.dev>
+References: <309564@nixpkgs.nixlore.dev> <309564.patch.2df7707d2b0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309640/commits/0d2ce06cf5a144a32fdce411fc0d8ba4d7cc132a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309564#discussion_r1591514376
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/rootlesskit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+> @@ -33,11 +32,28 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # Vendored libck version require more hacks than regular nixpkgs' one.
+> +  # Sysbench related on statically linked vendored libck.
+> +  postPatch = ''
+> +    substituteInPlace \
+> +      third_party/concurrency_kit/ck/configure \
+> +        --replace \
+> +          'COMPILER=`./.1 2> /dev/null`' \
+> +          "COMPILER=gcc" \
 
-diff --git a/pkgs/tools/virtualization/rootlesskit/default.nix b/pkgs/tools/virtualization/rootlesskit/default.nix
-index 4dea9b153d85..9a00c7d163dc 100644
---- a/pkgs/tools/virtualization/rootlesskit/default.nix
-+++ b/pkgs/tools/virtualization/rootlesskit/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "rootlesskit";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "rootless-containers";
-     repo = "rootlesskit";
-     rev = "v${version}";
--    hash = "sha256-L8UdT3hQO4IrXkpOL0bjpy6OwNJQR8EG0+MgXVXzoBU=";
-+    hash = "sha256-SWLXY7SsoeJFr2RLOtVSnt5Knx44+9hNIy50NzN602k=";
-   };
- 
--  vendorHash = "sha256-TGLxcH6wg8fObLsSKKdBgIbb7t4YBP+pUWNNHlEZtaw=";
-+  vendorHash = "sha256-74El20C7kE0lLAng9wQL7MnfcJLtPR2cAk00CuO4NlY=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+I'm maybe missing something here; is there a reason `COMPILER` is being set to `gcc` instead of something like `${stdenv.cc.cc.pname}`?
+
+EDIT: Seems like [the program that's run](https://github.com/akopytov/sysbench/blob/ba9b4553796d375f07088629e8e33976db53bbc0/third_party/concurrency_kit/ck/configure#L581-L607) (`.1`) will return `clang`, `mingw64`, etc. though only `mingw64` (and `suncc` but I don't think that's relevant for us?) has special handling.

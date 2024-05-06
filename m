@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Inky editor
-Date: Mon, 06 May 2024 02:06:07 +0000
-Message-ID: <309024.closed.1714961167@nixpkgs.nixlore.dev>
-In-Reply-To: <309024@nixpkgs.nixlore.dev>
-References: <309024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnomeExtensions.gsconnect:_56_=E2=86=92_57?=
+Date: Mon, 06 May 2024 03:05:17 +0000
+Message-ID: <308853.c2095116241@nixpkgs.nixlore.dev>
+In-Reply-To: <308853@nixpkgs.nixlore.dev>
+References: <308853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309024
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308853#issuecomment-2095116241
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Thanks for the reviews! UwU

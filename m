@@ -1,18 +1,17 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add a way to add/modify devices in libratbag
-Date: Mon, 06 May 2024 04:01:58 +0000
-Message-ID: <309453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.streamlit: 1.33.0 -> 1.34.0
+Date: Mon, 06 May 2024 04:03:39 +0000
+Message-ID: <309372.r2039929743@nixpkgs.nixlore.dev>
+In-Reply-To: <309372@nixpkgs.nixlore.dev>
+References: <309372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309453
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309372#pullrequestreview-2039929743
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently libratbag hasn't made a new release in a while and I have a Logitech mouse that is supported but isn't in the list (libratbag/libratbag#1389) so it would be nice to have a way to add devices manually
+Approved.
 
-I guess the diy alternative would be to `overrideAttrs` of the package and make a new one and manually add it to systemd as the `service.ratbagd` doesn't add a way to modify the package used and just lets you enable it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309453
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

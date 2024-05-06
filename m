@@ -1,30 +1,19 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: include `pulseaudio` in fhs
-Date: Mon, 06 May 2024 07:36:58 +0000
-Message-ID: <309485.patch.5428b80fa138@nixpkgs.nixlore.dev>
-In-Reply-To: <309485@nixpkgs.nixlore.dev>
-References: <309485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 1.0.1 -> 1.0.2
+Date: Mon, 06 May 2024 07:37:30 +0000
+Message-ID: <309481.c2095366788@nixpkgs.nixlore.dev>
+In-Reply-To: <309481@nixpkgs.nixlore.dev>
+References: <309481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309485/commits/5428b80fa1380c17029e1221891cfa23f3c3f79f
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309481#issuecomment-2095366788
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/davinci-resolve/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 309481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index bb631909872c..72d03e840595 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -184,6 +184,7 @@ buildFHSEnv {
- 
-   targetPkgs = pkgs: with pkgs; [
-     alsa-lib
-+    pulseaudio
-     aprutil
-     bzip2
-     davinci
+  1 package built:
+
+- carapace

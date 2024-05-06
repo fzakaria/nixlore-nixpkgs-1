@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.18 -> 0.19, update dependencies
-Date: Mon, 06 May 2024 08:27:42 +0000
-Message-ID: <307968.c2095445562@nixpkgs.nixlore.dev>
-In-Reply-To: <307968@nixpkgs.nixlore.dev>
-References: <307968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radiance: init at 5.4
+Date: Mon, 06 May 2024 09:15:37 +0000
+Message-ID: <307683.c2095528844@nixpkgs.nixlore.dev>
+In-Reply-To: <307683@nixpkgs.nixlore.dev>
+References: <307683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307968#issuecomment-2095445562
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683#issuecomment-2095528844
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Turns out `csh` (C shell) was used for some scripting. The package itself is not available in nixpkgs. The closest we have is `tcsh` which is
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3887
+> An enhanced, but completely compatible version of the Berkeley UNIX C shell (csh)
+
+adding `tcsh` alone doesn't do the trick so I added a small extra derivation via `runCommand` which just puts the `tcsh` in another path and renames it to `csh`. It might be a good idea to provide the `tcsh` binary under this alternative name with the package in the first place.
+
+Anyways. After adding this and a few other deps (which showed up in cmake errors) it should compile now under version 5.4.

@@ -1,17 +1,58 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.7 -> 0.21.8
-Date: Mon, 06 May 2024 07:13:31 +0000
-Message-ID: <309428.r2040135614@nixpkgs.nixlore.dev>
-In-Reply-To: <309428@nixpkgs.nixlore.dev>
-References: <309428@nixpkgs.nixlore.dev>
+Subject: Re: GDM + GNOME crashes after 20 seconds with autologin, systemd initrd, and plymouth enabled.
+Date: Mon, 06 May 2024 07:17:16 +0000
+Message-ID: <309190.c2095338211@nixpkgs.nixlore.dev>
+In-Reply-To: <309190@nixpkgs.nixlore.dev>
+References: <309190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309428#pullrequestreview-2040135614
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309190#issuecomment-2095338211
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This GDM patch fixes the bug:
+```diff
+diff --git a/daemon/gdm-session-worker.c b/daemon/gdm-session-worker.c
+index de3944149..c472ae180 100644
+--- a/daemon/gdm-session-worker.c
++++ b/daemon/gdm-session-worker.c
+@@ -2243,7 +2243,7 @@ gdm_session_worker_start_session (GdmSessionWorker  *worker,
+ static gboolean
+ set_up_for_new_vt (GdmSessionWorker *worker)
+ {
+-        int initial_vt_fd;
++        int initial_vt_fd, vt_0_fd;
+         char vt_string[256], tty_string[256];
+         int session_vt = 0;
+ 
+@@ -2256,6 +2256,7 @@ set_up_for_new_vt (GdmSessionWorker *worker)
+          * */
+         g_snprintf (tty_string, sizeof (tty_string), "/dev/tty%d", GDM_INITIAL_VT);
+         initial_vt_fd = open (tty_string, O_RDWR | O_NOCTTY);
++        vt_0_fd = open ("/dev/tty0", O_RDWR | O_NOCTTY);
+ 
+         if (initial_vt_fd < 0) {
+                 g_debug ("GdmSessionWorker: couldn't open console of initial fd: %m");
+@@ -2275,6 +2276,8 @@ set_up_for_new_vt (GdmSessionWorker *worker)
+                 }
+         }
+ 
++        close (vt_0_fd);
++
+         worker->session_vt = session_vt;
+ 
+         g_assert (session_vt > 0);
+@@ -2303,6 +2306,7 @@ set_up_for_new_vt (GdmSessionWorker *worker)
+ 
+ fail:
+         close (initial_vt_fd);
++        close (vt_0_fd);
+         return FALSE;
+ }
+ 
+```
+***Why?*** I have absolutely no idea.
 
-Reviewed-by: mimame <mimame@users.noreply.github.com>
+Why does this not happen with scripted initrd? I have absolutely no idea.

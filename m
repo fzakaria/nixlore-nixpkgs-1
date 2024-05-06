@@ -1,52 +1,56 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kanata: check the config file at build time
-Date: Mon, 06 May 2024 12:27:53 +0000
-Message-ID: <309550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kanata: check the config file at build time
+Date: Mon, 06 May 2024 12:27:54 +0000
+Message-ID: <309550.patch.1d93534ec437@nixpkgs.nixlore.dev>
+In-Reply-To: <309550@nixpkgs.nixlore.dev>
+References: <309550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309550/commits/1d93534ec437450ac9a7afdfadfb603b2c3be512
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Before this patch, checking the config file is done at runtime. Doing so at build time shortens the feedback loop[1][2].
+Before this patch, checking the config file is done at runtime.
+Doing so at build time shortens the feedback loop[1][2].
 
 [1]: https://github.com/NixOS/nixpkgs/issues/278135
 [2]: https://github.com/jtroo/kanata/issues/689
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/kanata.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309550
-base-commit: ed7d3328509e4f5c393fba519e403e9b89867b07
+diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+index 333b2d2a88a5..a88c993bf091 100644
+--- a/nixos/modules/services/hardware/kanata.nix
++++ b/nixos/modules/services/hardware/kanata.nix
+@@ -86,14 +86,20 @@ let
+     in
+     optionalString ((length devices) > 0) "linux-dev (${devicesString})";
+ 
+-  mkConfig = name: keyboard: pkgs.writeText "${mkName name}-config.kdb" ''
+-    (defcfg
+-      ${keyboard.extraDefCfg}
+-      ${mkDevices keyboard.devices}
+-      linux-continue-if-no-devs-found yes)
+-
+-    ${keyboard.config}
+-  '';
++  mkConfig = name: keyboard: pkgs.writeTextFile {
++    name = "${mkName name}-config.kdb";
++    text = ''
++      (defcfg
++        ${keyboard.extraDefCfg}
++        ${mkDevices keyboard.devices}
++        linux-continue-if-no-devs-found yes)
++
++      ${keyboard.config}
++    '';
++    checkPhase = ''
++      ${getExe cfg.package} --cfg "$target" --check --debug
++    '';
++  };
+ 
+   mkService = name: keyboard: nameValuePair (mkName name) {
+     wantedBy = [ "multi-user.target" ];

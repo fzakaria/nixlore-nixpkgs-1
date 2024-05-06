@@ -1,52 +1,74 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysbench: Use vendored statically linked libck
-Date: Mon, 06 May 2024 13:39:25 +0000
-Message-ID: <309564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysbench: Use vendored statically linked libck
+Date: Mon, 06 May 2024 13:39:26 +0000
+Message-ID: <309564.patch.2df7707d2b0d@nixpkgs.nixlore.dev>
+In-Reply-To: <309564@nixpkgs.nixlore.dev>
+References: <309564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309564/commits/2df7707d2b0d6d63c5d905eea3e2ba513cff69a0
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: use shared version of libck in sysbench affect on measurement results too much
-
-## Description of changes
-
 This partially revert and redo 4af13554542ef24b20acb3a023c3f7a34f845cff
-Vendored version of concurrency kit (aka libck) require little more patching to support cross-compilation
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Vendored version of concurrency kit (aka libck) require little more
+patching to support cross-compilation
 ---
+ .../tools/misc/sysbench/default.nix           | 24 ++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309564
-base-commit: 930e7d253a0810cc92e2b703ac5ffc08d73b61a2
+diff --git a/pkgs/development/tools/misc/sysbench/default.nix b/pkgs/development/tools/misc/sysbench/default.nix
+index 6bba1ebfd611..fa39c310a269 100644
+--- a/pkgs/development/tools/misc/sysbench/default.nix
++++ b/pkgs/development/tools/misc/sysbench/default.nix
+@@ -5,7 +5,6 @@
+ , pkg-config
+ , libmysqlclient
+ , libaio
+-, libck
+ , luajit
+ # For testing:
+ , testers
+@@ -17,7 +16,7 @@ stdenv.mkDerivation rec {
+   version = "1.0.20";
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ libmysqlclient luajit libck ] ++ lib.optionals stdenv.isLinux [ libaio ];
++  buildInputs = [ libmysqlclient luajit ] ++ lib.optionals stdenv.isLinux [ libaio ];
+   depsBuildBuild = [ pkg-config ];
+ 
+   src = fetchFromGitHub {
+@@ -33,11 +32,30 @@ stdenv.mkDerivation rec {
+     # The bundled version does not build on aarch64-darwin:
+     # https://github.com/akopytov/sysbench/issues/416
+     "--with-system-luajit"
+-    "--with-system-ck"
+     "--with-mysql-includes=${lib.getDev libmysqlclient}/include/mysql"
+     "--with-mysql-libs=${libmysqlclient}/lib/mysql"
+   ];
+ 
++  # We cannot use the regular nixpkgs ck here, since it has very
++  # different performance characteristics than the vendored one.
++  # On the downside the vendored libck version require more fixes for cross-compilation.
++  # Sysbench related on statically linked vendored libck.
++  postPatch = ''
++    substituteInPlace \
++      third_party/concurrency_kit/ck/configure \
++        --replace-fail \
++          'COMPILER=`./.1 2> /dev/null`' \
++          "COMPILER=${if stdenv.cc.isGNU then "gcc" else if stdenv.cc.isClang then "clang" else throw "Unsupported compiler"}" \
++        --replace-fail \
++          'PLATFORM=`uname -m 2> /dev/null`' \
++          "PLATFORM=${stdenv.hostPlatform.parsed.cpu.name}"
++    substituteInPlace \
++      third_party/concurrency_kit/ck/src/Makefile.in \
++        --replace-fail \
++          "ar rcs" \
++          "${stdenv.cc.targetPrefix}ar rcs"
++  '';
++
+   passthru.tests = {
+     versionTest = testers.testVersion {
+       package = sysbench;

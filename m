@@ -1,44 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.3 -> 2.6.4
-Date: Mon, 06 May 2024 08:34:15 +0000
-Message-ID: <309489.c2095456026@nixpkgs.nixlore.dev>
-In-Reply-To: <309489@nixpkgs.nixlore.dev>
-References: <309489@nixpkgs.nixlore.dev>
+Subject: Re: apgdiff: seems to have wrong version (should be 2.7.0, reports 2.4.1-SNAPSHOT)
+Date: Mon, 06 May 2024 08:35:08 +0000
+Message-ID: <309487.c2095457408@nixpkgs.nixlore.dev>
+In-Reply-To: <309487@nixpkgs.nixlore.dev>
+References: <309487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489#issuecomment-2095456026
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309487#issuecomment-2095457408
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  26 packages built:
-
-- python311Packages.awkward
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.awkward.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.awkward
-- python312Packages.awkward-cpp
-- python312Packages.awkward-cpp.dist
-- python312Packages.awkward.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+Update: I built it from source with Apache Ant. It was easy to build after incorporating the patch from https://github.com/fordfrog/apgdiff/pull/296/files. Indeed, the resulting jar has an old version string baked in for some reason.

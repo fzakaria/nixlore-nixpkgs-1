@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.phunspell: init at 0.1.6
-Date: Mon, 06 May 2024 04:06:13 +0000
-Message-ID: <308344.merged.1714968373@nixpkgs.nixlore.dev>
-In-Reply-To: <308344@nixpkgs.nixlore.dev>
-References: <308344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastahack: init at 1.0.0
+Date: Mon, 06 May 2024 04:07:28 +0000
+Message-ID: <308495.c2095163733@nixpkgs.nixlore.dev>
+In-Reply-To: <308495@nixpkgs.nixlore.dev>
+References: <308495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308495#issuecomment-2095163733
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63593818f4e1493841b1b13044d71e258f062d67.
+Thanks for your review!

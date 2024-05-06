@@ -1,177 +1,203 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildMozillaMach: add patches for LLVM 18 and Rust 1.78
-Date: Mon, 06 May 2024 14:58:46 +0000
-Message-ID: <309580.patch.0cee134634ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cargo,clippy,rustc,rustfmt: 1.77.2 -> 1.78.0
+Date: Mon, 06 May 2024 14:58:47 +0000
+Message-ID: <309580.patch.23d4f834536b@nixpkgs.nixlore.dev>
 In-Reply-To: <309580@nixpkgs.nixlore.dev>
 References: <309580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309580/commits/0cee134634cef06e17e88f3999243b2d89f17264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309580/commits/23d4f834536bbc48503051d3dcd1984bcc67f734
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../firefox/bindgen-0.64-clang-18.patch       | 39 ++++++++++
- .../networking/browsers/firefox/common.nix    | 13 ++++
- .../browsers/firefox/rust-1.78.patch          | 77 +++++++++++++++++++
- 3 files changed, 129 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/firefox/bindgen-0.64-clang-18.patch
- create mode 100644 pkgs/applications/networking/browsers/firefox/rust-1.78.patch
+ pkgs/development/compilers/rust/1_77.nix | 59 ------------------------
+ pkgs/development/compilers/rust/1_78.nix | 59 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          | 10 ++--
+ pkgs/top-level/linux-kernels.nix         |  2 +
+ 4 files changed, 66 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/development/compilers/rust/1_77.nix
+ create mode 100644 pkgs/development/compilers/rust/1_78.nix
 
-diff --git a/pkgs/applications/networking/browsers/firefox/bindgen-0.64-clang-18.patch b/pkgs/applications/networking/browsers/firefox/bindgen-0.64-clang-18.patch
+diff --git a/pkgs/development/compilers/rust/1_77.nix b/pkgs/development/compilers/rust/1_77.nix
+deleted file mode 100644
+index ab501aba8ffb..000000000000
+--- a/pkgs/development/compilers/rust/1_77.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-# New rust versions should first go to staging.
+-# Things to check after updating:
+-# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
+-#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
+-#    This testing can be also done by other volunteers as part of the pull
+-#    request review, in case platforms cannot be covered.
+-# 2. The LLVM version used for building should match with rust upstream.
+-#    Check the version number in the src/llvm-project git submodule in:
+-#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
+-# 3. Firefox and Thunderbird should still build on x86_64-linux.
+-
+-{ stdenv, lib
+-, newScope, callPackage
+-, CoreFoundation, Security, SystemConfiguration
+-, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost, pkgsTargetTarget
+-, makeRustPlatform
+-, wrapRustcWith
+-, llvmPackages_17, llvm_17
+-} @ args:
+-
+-import ./default.nix {
+-  rustcVersion = "1.77.2";
+-  rustcSha256 = "xhRX749ZZjj928dxZ3iy9rmf8SUTo7DxOZTDvFIWOMM=";
+-
+-  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_17.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForHost = pkgsBuildHost.llvmPackages_17.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_17.libllvm.override { enableSharedLibraries = true; };
+-
+-  # For use at runtime
+-  llvmShared = llvm_17.override { enableSharedLibraries = true; };
+-
+-  # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
+-  llvmPackages = llvmPackages_17;
+-
+-  # Note: the version MUST be one version prior to the version we're
+-  # building
+-  bootstrapVersion = "1.76.0";
+-
+-  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
+-  bootstrapHashes = {
+-    i686-unknown-linux-gnu = "4c3eefc9341b8809235e6c4fbcbc19ab52a5cbe771292c400df068c12984fa3e";
+-    x86_64-unknown-linux-gnu = "9d589d2036b503cc45ecc94992d616fb3deec074deb36cacc2f5c212408f7399";
+-    x86_64-unknown-linux-musl = "aa8568f4d262468aaf4f622bd421c5435b24454d8fbcdae48da1162962205384";
+-    arm-unknown-linux-gnueabihf = "7d1da067362fc64bcad198d90a61e024d5712aed76e17b28e1cd7e8ba263cc6f";
+-    armv7-unknown-linux-gnueabihf = "c03346d56d4a860cd3a8d2d2a7ea75c510b68204e3ad97b3770076595261c913";
+-    aarch64-unknown-linux-gnu = "2e8313421e8fb673efdf356cdfdd4bc16516f2610d4f6faa01327983104c05a0";
+-    aarch64-unknown-linux-musl = "a1d1c8ccb8ea00cfa2b79d80411b8eb22b2bef5214f86536825361e98d7c617a";
+-    x86_64-apple-darwin = "7bdbe085695df8e46389115e99eda7beed37a9494f6b961b45554c658e53b8e7";
+-    aarch64-apple-darwin = "17496f15c3cb6ff73d5c36f5b54cc110f1ac31fa09521a7991c0d7ddd890dceb";
+-    powerpc64le-unknown-linux-gnu = "44b3494675284d26b04747a824dc974e32fd8fd46fc0aa06a7c8ebe851332d2c";
+-    riscv64gc-unknown-linux-gnu = "4a9db321874fc441235b71eb8aa295fc50251305e461540b25b4eef89fb56255";
+-  };
+-
+-  selectRustPackage = pkgs: pkgs.rust_1_77;
+-
+-  rustcPatches = [ ];
+-}
+-
+-(builtins.removeAttrs args [ "llvmPackages_17" "llvm_17"])
+diff --git a/pkgs/development/compilers/rust/1_78.nix b/pkgs/development/compilers/rust/1_78.nix
 new file mode 100644
-index 000000000000..ee0b916bdcd9
+index 000000000000..3ce368e8d99f
 --- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/bindgen-0.64-clang-18.patch
-@@ -0,0 +1,39 @@
-+From 043ab6ab28df63fd1b3459df5c52fd8c87c0ba21 Mon Sep 17 00:00:00 2001
-+From: David Tolnay <dtolnay@gmail.com>
-+Date: Tue, 28 Nov 2023 11:21:18 -0800
-+Subject: [PATCH] Handle CXCursor_LinkageSpec in Clang 18+
++++ b/pkgs/development/compilers/rust/1_78.nix
+@@ -0,0 +1,59 @@
++# New rust versions should first go to staging.
++# Things to check after updating:
++# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
++#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
++#    This testing can be also done by other volunteers as part of the pull
++#    request review, in case platforms cannot be covered.
++# 2. The LLVM version used for building should match with rust upstream.
++#    Check the version number in the src/llvm-project git submodule in:
++#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
++# 3. Firefox and Thunderbird should still build on x86_64-linux.
 +
-+(cherry picked from commit 86f3dbe846020e2ba573d6eb38d1434d0cbcbb40)
-+---
-+ third_party/rust/bindgen/.cargo-checksum.json | 2 +-
-+ third_party/rust/bindgen/ir/item.rs           | 5 +++--
-+ 2 files changed, 4 insertions(+), 3 deletions(-)
++{ stdenv, lib
++, newScope, callPackage
++, CoreFoundation, Security, SystemConfiguration
++, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost, pkgsTargetTarget
++, makeRustPlatform
++, wrapRustcWith
++, llvmPackages_18, llvm_18
++} @ args:
 +
-+diff --git a/third_party/rust/bindgen/.cargo-checksum.json b/third_party/rust/bindgen/.cargo-checksum.json
-+index 2242180..88718bd 100644
-+--- a/third_party/rust/bindgen/.cargo-checksum.json
-++++ b/third_party/rust/bindgen/.cargo-checksum.json
-+@@ -1 +1 @@
-+-{"files":{"Cargo.toml":"ae6de5b309f8bf07c259436b1113ccf405b2d7dd862e1b289bfef47a550956d1","LICENSE":"c23953d9deb0a3312dbeaf6c128a657f3591acee45067612fa68405eaa4525db","build.rs":"4a9c4ac3759572e17de312a9d3f4ced3b6fd3c71811729e5a8d06bfbd1ac8f82","callbacks.rs":"9cbda648159897f93a07dbe90a1ee9ba92e2b020a02bc9725b87db4d025df3b6","clang.rs":"a38d153516c6685b46723010793b2f4e8b16468f3cd3296781dea6e485cd66da","codegen/bitfield_unit.rs":"fddeaeab5859f4e82081865595b7705f5c0774d997df95fa5c655b81b9cae125","codegen/bitfield_unit_tests.rs":"9df86490de5e9d66ccea583dcb686dd440375dc1a3c3cf89a89d5de3883bf28a","codegen/dyngen.rs":"7d727a737c616f7f2d3a07d825be8baad9078b3f35ad96277904559b4534ffcc","codegen/error.rs":"5e308b8c54b68511fc8ea2ad15ddac510172c4ff460a80a265336440b0c9653d","codegen/helpers.rs":"5f24007a09e50db7bd2b49b07100cfed649c7b22232558e28c99c759d5d14152","codegen/impl_debug.rs":"71d8e28873ba2de466f2637a824746963702f0511728037d72ee5670c51194cb","codegen/impl_partialeq.rs":"f4599e32c66179ae515a6518a3e94b686689cf59f7dd9ab618c3fb69f17d2c77","codegen/mod.rs":"25ef86b9dd894b40724d78b99e2743654f09bb427a23ccf5940a620c6408688e","codegen/postprocessing/merge_extern_blocks.rs":"be5c5ff6d3d3d4e940814c4dc77f8d687aa6b053dcfbd2185c09616ba9022bf2","codegen/postprocessing/mod.rs":"d1e8c2864d5194a4cb2f6731c0ef582a55b363df9c4f888c26942ff37f728e1c","codegen/postprocessing/sort_semantically.rs":"3071dd509f2e5d3dfd99cafa6ee19bbacb9fec1c61a0b3f6e284a75c1f2c3db6","codegen/serialize.rs":"b1d8fff0bd9717ee7ca883fd3f376cf7b93adb65dc5bb89ede467b087e985a5f","codegen/struct_layout.rs":"7dfc814d3c914a0c53d8ed031baf543dab1def5959e8ab85220cad69a506383a","deps.rs":"5ee2332fdb10325f3b0a0c6d9ba94e13eb631ef39e955fa958afc3625bdb5448","extra_assertions.rs":"494534bd4f18b80d89b180c8a93733e6617edcf7deac413e9a73fd6e7bc9ced7","features.rs":"af20bd617cce27f6716ab3d61a1c8ddfaa46227f4a0d435b08a19d5f277cf8ba","ir/analysis/derive.rs":"ec514585eb40f0e3306bf3302aec0152a2e95e8dce13a67c36b5f00c0cbb76ef","ir/analysis/has_destructor.rs":"7a82f01e7e0595a31b56f7c398fa3019b3fe9100a2a73b56768f7e6943dcc3ce","ir/analysis/has_float.rs":"58ea1e38a59ef208400fd65d426cb5b288949df2d383b3a194fa01b99d2a87fa","ir/analysis/has_type_param_in_array.rs":"d1b9eb119dc14f662eb9bd1394c859f485479e4912589709cdd33f6752094e22","ir/analysis/has_vtable.rs":"368cf30fbe3fab7190fab48718b948caac5da8c9e797b709488716b919315636","ir/analysis/mod.rs":"0c10d8eeb26d7e6f4ce18e9dfb74ea1f9deff5cd350298aca3dc1041b17c20c4","ir/analysis/sizedness.rs":"944443d6aab35d2dd80e4f5e59176ac1e1c463ba2f0eb25d33f1d95dfac1a6d0","ir/analysis/template_params.rs":"d3cc41041b1c45e0b5be2c9f3f1cc0c2341481b9ff51589cba2428df4e6a1ea9","ir/annotations.rs":"f79de09803a3f3ccb33e366a10a707da98cd00a56ba18312ea927d6c977220a4","ir/comment.rs":"5dcfab0095d967daad9b2927093fce3786b1a2146171580afbf526ba56855e36","ir/comp.rs":"b7b28b96e4206b3215881d814661c63c5dd182f34b1163d54bcedbe85998cb06","ir/context.rs":"a7608f7d3dd607647f2af5f45fc7c09483d2a694f91265bba353a71652e2d419","ir/derive.rs":"e5581852eec87918901a129284b4965aefc8a19394187a8095779a084f28fabe","ir/dot.rs":"2d79d698e6ac59ce032840e62ff11103abed1d5e9e700cf383b492333eeebe1f","ir/enum_ty.rs":"0b612e0b57112068455eee519f894016d0a8f425d6a67b98c56b858f57d99f4a","ir/function.rs":"60407267473d785ea33ac854a70c8ca34749bc868024270992deca68a951f74c","ir/int.rs":"68a86182743ec338d58e42203364dc7c8970cb7ec3550433ca92f0c9489b4442","ir/item.rs":"880c982df0843cbdff38b9f9c3829a2d863a224e4de2260c41c3ac69e9148ad4","ir/item_kind.rs":"7666a1ff1b8260978b790a08b4139ab56b5c65714a5652bbcec7faa7443adc36","ir/layout.rs":"61a0e4250ceab889606973f930f4d692837a13a69ae2579738ff09843fed3d65","ir/mod.rs":"713cd537434567003197a123cbae679602c715e976d22f7b23dafd0826ea4c70","ir/module.rs":"7cae5561bcf84a5c3b1ee8f1c3336a33b7f44f0d5ffe885fb108289983fe763e","ir/objc.rs":"4eecdb754542d78acea27d2f547d18d49164047e6efaff8a8d283d6c2dc9875b","ir/template.rs":"4f0e3736558aa8ec359cd9749dc48f87bfff494dd195a67b39cfee7d8a7542ef","ir/traversal.rs":"0c37a0898801ad39bffc8dddd1ee8baa61bb7cf4f3fdc25c8fdd56b6c96ada65","ir/ty.rs":"ba0d7b16a1080caf4960cc7dea0d0800365da0dd5c6e735d508ec448e87b1d40","ir/var.rs":"ced3496cf0683fef91ce94aa09b0ee37255db8425ea8634d52bd73b1b5c160f6","lib.rs":"0bed6f10b2dd25753a40e6e7fa11239f08c05be414ad264c6d7e2f7a8b71f1b2","log_stubs.rs":"9f974e041e35c8c7e29985d27ae5cd0858d68f8676d1dc005c6388d7d011707f","parse.rs":"ccb2c506f08123708ae673b8216404fb22b4c951330662f9b7140b412b063260","regex_set.rs":"7dcc1ad52194f057ea00e8ebc9c23c465ffa6761eed6ba41560d2d02e03c43a6","time.rs":"8efe317e7c6b5ba8e0865ce7b49ca775ee8a02590f4241ef62f647fa3c22b68e"},"package":"c4243e6031260db77ede97ad86c27e501d646a27ab57b59a574f725d98ab1fb4"}
-+\ No newline at end of file
-++{"files":{"Cargo.toml":"ae6de5b309f8bf07c259436b1113ccf405b2d7dd862e1b289bfef47a550956d1","LICENSE":"c23953d9deb0a3312dbeaf6c128a657f3591acee45067612fa68405eaa4525db","build.rs":"4a9c4ac3759572e17de312a9d3f4ced3b6fd3c71811729e5a8d06bfbd1ac8f82","callbacks.rs":"9cbda648159897f93a07dbe90a1ee9ba92e2b020a02bc9725b87db4d025df3b6","clang.rs":"a38d153516c6685b46723010793b2f4e8b16468f3cd3296781dea6e485cd66da","codegen/bitfield_unit.rs":"fddeaeab5859f4e82081865595b7705f5c0774d997df95fa5c655b81b9cae125","codegen/bitfield_unit_tests.rs":"9df86490de5e9d66ccea583dcb686dd440375dc1a3c3cf89a89d5de3883bf28a","codegen/dyngen.rs":"7d727a737c616f7f2d3a07d825be8baad9078b3f35ad96277904559b4534ffcc","codegen/error.rs":"5e308b8c54b68511fc8ea2ad15ddac510172c4ff460a80a265336440b0c9653d","codegen/helpers.rs":"5f24007a09e50db7bd2b49b07100cfed649c7b22232558e28c99c759d5d14152","codegen/impl_debug.rs":"71d8e28873ba2de466f2637a824746963702f0511728037d72ee5670c51194cb","codegen/impl_partialeq.rs":"f4599e32c66179ae515a6518a3e94b686689cf59f7dd9ab618c3fb69f17d2c77","codegen/mod.rs":"25ef86b9dd894b40724d78b99e2743654f09bb427a23ccf5940a620c6408688e","codegen/postprocessing/merge_extern_blocks.rs":"be5c5ff6d3d3d4e940814c4dc77f8d687aa6b053dcfbd2185c09616ba9022bf2","codegen/postprocessing/mod.rs":"d1e8c2864d5194a4cb2f6731c0ef582a55b363df9c4f888c26942ff37f728e1c","codegen/postprocessing/sort_semantically.rs":"3071dd509f2e5d3dfd99cafa6ee19bbacb9fec1c61a0b3f6e284a75c1f2c3db6","codegen/serialize.rs":"b1d8fff0bd9717ee7ca883fd3f376cf7b93adb65dc5bb89ede467b087e985a5f","codegen/struct_layout.rs":"7dfc814d3c914a0c53d8ed031baf543dab1def5959e8ab85220cad69a506383a","deps.rs":"5ee2332fdb10325f3b0a0c6d9ba94e13eb631ef39e955fa958afc3625bdb5448","extra_assertions.rs":"494534bd4f18b80d89b180c8a93733e6617edcf7deac413e9a73fd6e7bc9ced7","features.rs":"af20bd617cce27f6716ab3d61a1c8ddfaa46227f4a0d435b08a19d5f277cf8ba","ir/analysis/derive.rs":"ec514585eb40f0e3306bf3302aec0152a2e95e8dce13a67c36b5f00c0cbb76ef","ir/analysis/has_destructor.rs":"7a82f01e7e0595a31b56f7c398fa3019b3fe9100a2a73b56768f7e6943dcc3ce","ir/analysis/has_float.rs":"58ea1e38a59ef208400fd65d426cb5b288949df2d383b3a194fa01b99d2a87fa","ir/analysis/has_type_param_in_array.rs":"d1b9eb119dc14f662eb9bd1394c859f485479e4912589709cdd33f6752094e22","ir/analysis/has_vtable.rs":"368cf30fbe3fab7190fab48718b948caac5da8c9e797b709488716b919315636","ir/analysis/mod.rs":"0c10d8eeb26d7e6f4ce18e9dfb74ea1f9deff5cd350298aca3dc1041b17c20c4","ir/analysis/sizedness.rs":"944443d6aab35d2dd80e4f5e59176ac1e1c463ba2f0eb25d33f1d95dfac1a6d0","ir/analysis/template_params.rs":"d3cc41041b1c45e0b5be2c9f3f1cc0c2341481b9ff51589cba2428df4e6a1ea9","ir/annotations.rs":"f79de09803a3f3ccb33e366a10a707da98cd00a56ba18312ea927d6c977220a4","ir/comment.rs":"5dcfab0095d967daad9b2927093fce3786b1a2146171580afbf526ba56855e36","ir/comp.rs":"b7b28b96e4206b3215881d814661c63c5dd182f34b1163d54bcedbe85998cb06","ir/context.rs":"a7608f7d3dd607647f2af5f45fc7c09483d2a694f91265bba353a71652e2d419","ir/derive.rs":"e5581852eec87918901a129284b4965aefc8a19394187a8095779a084f28fabe","ir/dot.rs":"2d79d698e6ac59ce032840e62ff11103abed1d5e9e700cf383b492333eeebe1f","ir/enum_ty.rs":"0b612e0b57112068455eee519f894016d0a8f425d6a67b98c56b858f57d99f4a","ir/function.rs":"60407267473d785ea33ac854a70c8ca34749bc868024270992deca68a951f74c","ir/int.rs":"68a86182743ec338d58e42203364dc7c8970cb7ec3550433ca92f0c9489b4442","ir/item.rs":"f215cc40c013cdd6151149dd92b73e13a635a1056f5724174c0f0ff7da9286f8","ir/item_kind.rs":"7666a1ff1b8260978b790a08b4139ab56b5c65714a5652bbcec7faa7443adc36","ir/layout.rs":"61a0e4250ceab889606973f930f4d692837a13a69ae2579738ff09843fed3d65","ir/mod.rs":"713cd537434567003197a123cbae679602c715e976d22f7b23dafd0826ea4c70","ir/module.rs":"7cae5561bcf84a5c3b1ee8f1c3336a33b7f44f0d5ffe885fb108289983fe763e","ir/objc.rs":"4eecdb754542d78acea27d2f547d18d49164047e6efaff8a8d283d6c2dc9875b","ir/template.rs":"4f0e3736558aa8ec359cd9749dc48f87bfff494dd195a67b39cfee7d8a7542ef","ir/traversal.rs":"0c37a0898801ad39bffc8dddd1ee8baa61bb7cf4f3fdc25c8fdd56b6c96ada65","ir/ty.rs":"ba0d7b16a1080caf4960cc7dea0d0800365da0dd5c6e735d508ec448e87b1d40","ir/var.rs":"ced3496cf0683fef91ce94aa09b0ee37255db8425ea8634d52bd73b1b5c160f6","lib.rs":"0bed6f10b2dd25753a40e6e7fa11239f08c05be414ad264c6d7e2f7a8b71f1b2","log_stubs.rs":"9f974e041e35c8c7e29985d27ae5cd0858d68f8676d1dc005c6388d7d011707f","parse.rs":"ccb2c506f08123708ae673b8216404fb22b4c951330662f9b7140b412b063260","regex_set.rs":"7dcc1ad52194f057ea00e8ebc9c23c465ffa6761eed6ba41560d2d02e03c43a6","time.rs":"8efe317e7c6b5ba8e0865ce7b49ca775ee8a02590f4241ef62f647fa3c22b68e"},"package":"c4243e6031260db77ede97ad86c27e501d646a27ab57b59a574f725d98ab1fb4"}
-+\ No newline at end of file
-+diff --git a/third_party/rust/bindgen/ir/item.rs b/third_party/rust/bindgen/ir/item.rs
-+index 40f6f7d..d443bda 100644
-+--- a/third_party/rust/bindgen/ir/item.rs
-++++ b/third_party/rust/bindgen/ir/item.rs
-+@@ -1427,8 +1427,9 @@ impl Item {
-+             }
-+         }
-+ 
-+-        // Guess how does clang treat extern "C" blocks?
-+-        if cursor.kind() == CXCursor_UnexposedDecl {
-++        // On Clang 18+, extern "C" is reported accurately as a LinkageSpec.
-++        // Older LLVM treat it as UnexposedDecl.
-++        if cursor.kind() == CXCursor_LinkageSpec || cursor.kind() == CXCursor_UnexposedDecl {
-+             Err(ParseError::Recurse)
-+         } else {
-+             // We allowlist cursors here known to be unhandled, to prevent being
-+-- 
-+2.44.0
++import ./default.nix {
++  rustcVersion = "1.78.0";
++  rustcSha256 = "/1RII6XLJ/JzgShXfx5+AO6PTIPyo0h4GuT8NV6R1ak=";
 +
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 56dda27e54c9..d518aeec23fe 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -254,9 +254,22 @@ buildStdenv.mkDerivation {
-       hash = "sha256-cWOyvjIPUU1tavPRqg61xJ53XE4EJTdsFzadfVxyTyM=";
-     })
-   ]
-+  ++ lib.optionals (lib.versionOlder version "122") [
-+    ./bindgen-0.64-clang-18.patch
-+  ]
-   ++ lib.optionals (lib.versionAtLeast version "122" && lib.versionOlder version "123") [
-     ./122.0-libvpx-mozbz1875201.patch
-   ]
-+  ++ lib.optionals (lib.versionOlder version "123") [
-+    (fetchpatch {
-+      name = "clang-18.patch";
-+      url = "https://hg.mozilla.org/mozilla-central/raw-rev/ba6abbd36b496501cea141e17b61af674a18e279";
-+      hash = "sha256-2IpdSyye3VT4VB95WurnyRFtdN1lfVtYpgEiUVhfNjw=";
-+    })
-+  ]
-+  ++ lib.optionals (lib.versionOlder version "125") [
-+    ./rust-1.78.patch
-+  ]
-   ++ extraPatches;
++  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_18.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForHost = pkgsBuildHost.llvmPackages_18.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_18.libllvm.override { enableSharedLibraries = true; };
++
++  # For use at runtime
++  llvmShared = llvm_18.override { enableSharedLibraries = true; };
++
++  # Expose llvmPackages used for rustc from rustc via passthru for LTO in Firefox
++  llvmPackages = llvmPackages_18;
++
++  # Note: the version MUST be one version prior to the version we're
++  # building
++  bootstrapVersion = "1.77.2";
++
++  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
++  bootstrapHashes = {
++    i686-unknown-linux-gnu = "168e653fbc30b3a80801bc7735a79ff644651618434234959925f669bf77d1a2";
++    x86_64-unknown-linux-gnu = "b7d12b1b162c36c1fd5234b4b16856aa7eafca91d17c49787f6487cb26f4062d";
++    x86_64-unknown-linux-musl = "2e08fe23c4837a780a40ebfac601760cd6297581d21eae2f88cb59060243a375";
++    arm-unknown-linux-gnueabihf = "9f14a31dbef0153c0a7463a79cf8f9e8295b355354de41aa054953027beb70d7";
++    armv7-unknown-linux-gnueabihf = "b37649399081228244b3ff3acc6047f6c138e602c721cd500efe43715d043c5e";
++    aarch64-unknown-linux-gnu = "297c6201edd42e580f242fcd75b521b0392f6f3be02cf03ca76690fece4a74da";
++    aarch64-unknown-linux-musl = "fdd9c485f93c73a085c113b4f0fbad0989f79153079d394ec4bbac2b3804f71b";
++    x86_64-apple-darwin = "16bbbfcf0c982b35271d8904977d80fda1bb7caa7f898abceed3569a867d9cea";
++    aarch64-apple-darwin = "415bb2bc198feb0f2d8329e33c57d0890bbd57977d1ae48b17f6c7e1f632eaa7";
++    powerpc64le-unknown-linux-gnu = "79582acb339bd2d79fef095b977049049ffa04616011f1af1793fb8e98194b19";
++    riscv64gc-unknown-linux-gnu = "300fe4861e2d1f6e4c4f5e36ae7997beca8a979343a7f661237ab78a37a54648";
++  };
++
++  selectRustPackage = pkgs: pkgs.rust_1_78;
++
++  rustcPatches = [ ];
++}
++
++(builtins.removeAttrs args [ "llvmPackages_18" "llvm_18"])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea16bca2f498..db5621f88fa6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16621,11 +16621,11 @@ with pkgs;
+   wrapRustcWith = { rustc-unwrapped, ... } @ args: callPackage ../build-support/rust/rustc-wrapper args;
+   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
  
-   postPatch = ''
-diff --git a/pkgs/applications/networking/browsers/firefox/rust-1.78.patch b/pkgs/applications/networking/browsers/firefox/rust-1.78.patch
-new file mode 100644
-index 000000000000..8484109d5b08
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox/rust-1.78.patch
-@@ -0,0 +1,77 @@
-+From 9dd8048e28b65da0b904dfbace482f70ae768fd8 Mon Sep 17 00:00:00 2001
-+From: Jeff Muizelaar <jmuizelaar@mozilla.com>
-+Date: Tue, 5 Mar 2024 04:12:28 +0100
-+Subject: [PATCH] Bug 1882291. Switch to stdarch_arm_neon_intrinsics feature on
-+ rust >=1.78. r=glandium
-+
-+We only need this on ARM32 because the ARM64 intrinsics are stable.
-+
-+stdarch_arm_neon_intrinsics was split out from stdsimd here:
-+https://github.com/rust-lang/stdarch/pull/1486
-+
-+Differential Revision: https://phabricator.services.mozilla.com/D203039
-+---
-+ Cargo.lock          | 1 +
-+ gfx/qcms/Cargo.toml | 3 +++
-+ gfx/qcms/build.rs   | 7 +++++++
-+ gfx/qcms/src/lib.rs | 6 ++++--
-+ 4 files changed, 15 insertions(+), 2 deletions(-)
-+ create mode 100644 gfx/qcms/build.rs
-+
-+diff --git a/Cargo.lock b/Cargo.lock
-+index aba397832e..8f0a879a87 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -4276,6 +4276,7 @@ name = "qcms"
-+ version = "0.2.0"
-+ dependencies = [
-+  "libc",
-++ "version_check",
-+ ]
-+ 
-+ [[package]]
-+diff --git a/gfx/qcms/Cargo.toml b/gfx/qcms/Cargo.toml
-+index e976054a7b..f50d6623a1 100644
-+--- a/gfx/qcms/Cargo.toml
-++++ b/gfx/qcms/Cargo.toml
-+@@ -20,3 +20,6 @@ cmyk = []
-+ 
-+ [dependencies]
-+ libc = {version = "0.2", optional = true }
-++
-++[build-dependencies]
-++version_check = "0.9"
-+diff --git a/gfx/qcms/build.rs b/gfx/qcms/build.rs
-+new file mode 100644
-+index 0000000000..6810a8828e
-+--- /dev/null
-++++ b/gfx/qcms/build.rs
-+@@ -0,0 +1,7 @@
-++extern crate version_check as rustc;
-++
-++fn main() {
-++    if rustc::is_min_version("1.78.0").unwrap_or(false) {
-++        println!("cargo:rustc-cfg=stdsimd_split");
-++    }
-++}
-+diff --git a/gfx/qcms/src/lib.rs b/gfx/qcms/src/lib.rs
-+index c311964ee3..fc496816a8 100644
-+--- a/gfx/qcms/src/lib.rs
-++++ b/gfx/qcms/src/lib.rs
-+@@ -7,9 +7,11 @@
-+ #![allow(non_upper_case_globals)]
-+ // These are needed for the neon SIMD code and can be removed once the MSRV supports the
-+ // instrinsics we use
-+-#![cfg_attr(feature = "neon", feature(stdsimd))]
-++#![cfg_attr(all(stdsimd_split, target_arch = "arm", feature = "neon"), feature(stdarch_arm_neon_intrinsics))]
-++#![cfg_attr(all(stdsimd_split, target_arch = "arm", feature = "neon"), feature(stdarch_arm_feature_detection))]
-++#![cfg_attr(all(not(stdsimd_split), target_arch = "arm", feature = "neon"), feature(stdsimd))]
-+ #![cfg_attr(
-+-    feature = "neon",
-++    all(target_arch = "arm", feature = "neon"),
-+     feature(arm_target_feature, raw_ref_op)
-+ 
-+ )]
-+-- 
-+2.44.0
-+
+-  rust_1_77 = callPackage ../development/compilers/rust/1_77.nix {
++  rust_1_78 = callPackage ../development/compilers/rust/1_78.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+-    llvm_17 = llvmPackages_17.libllvm;
++    llvm_18 = llvmPackages_18.libllvm;
+   };
+-  rust = rust_1_77;
++  rust = rust_1_78;
+ 
+   mrustc = callPackage ../development/compilers/mrustc { };
+   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
+@@ -16633,8 +16633,8 @@ with pkgs;
+     openssl = openssl_1_1;
+   };
+ 
+-  rustPackages_1_77 = rust_1_77.packages.stable;
+-  rustPackages = rustPackages_1_77;
++  rustPackages_1_78 = rust_1_78.packages.stable;
++  rustPackages = rustPackages_1_78;
+ 
+   inherit (rustPackages) cargo cargo-auditable cargo-auditable-cargo-wrapper clippy rustc rustPlatform;
+ 
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 91a8c2f53926..80913cf16253 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -193,6 +193,7 @@ in {
+         kernelPatches.rust_1_75
+         kernelPatches.rust_1_76
+         kernelPatches.rust_1_77-6_8
++        kernelPatches.rust_1_78
+       ];
+     };
+ 
+@@ -205,6 +206,7 @@ in {
+           kernelPatches.bridge_stp_helper
+           kernelPatches.request_key_helper
+           kernelPatches.rust_1_77-6_9
++          kernelPatches.rust_1_78
+         ];
+       };
+       latest = packageAliases.linux_latest.kernel;

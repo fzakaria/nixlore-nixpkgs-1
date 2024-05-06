@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
-Date: Mon, 06 May 2024 22:24:28 +0000
-Message-ID: <309424.c2097030431@nixpkgs.nixlore.dev>
-In-Reply-To: <309424@nixpkgs.nixlore.dev>
-References: <309424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update on 2024-05-06
+Date: Mon, 06 May 2024 22:24:38 +0000
+Message-ID: <309539.r2041773973@nixpkgs.nixlore.dev>
+In-Reply-To: <309539@nixpkgs.nixlore.dev>
+References: <309539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#issuecomment-2097030431
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309539#pullrequestreview-2041773973
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome. Thanks @nh2 for this PR, and @emilylange for your review of it :)
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

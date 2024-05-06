@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.tensorflow
-Date: Sun, 05 May 2024 18:53:35 +0000
-Message-ID: <305827.c2094911686@nixpkgs.nixlore.dev>
-In-Reply-To: <305827@nixpkgs.nixlore.dev>
-References: <305827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] infisical: set official infisical team as maintainers
+Date: Mon, 06 May 2024 09:14:04 +0000
+Message-ID: <305931.c2095525949@nixpkgs.nixlore.dev>
+In-Reply-To: <305931@nixpkgs.nixlore.dev>
+References: <305931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305827#issuecomment-2094911686
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305931#issuecomment-2095525949
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has the same issue as #303325, where distutils has been removed from python 3.12, and we're waiting on upstream to remove their usages of it to fix this error. There's a tracking issue on tensorflow's repo here to follow progress: https://github.com/tensorflow/tensorflow/issues/58073
+> Like we don't want our customers to ping a person who has no direct relation.
+
+In most cases, a drv's maintainers aren't its upstream maintainers anyhow, so there shouldn't be any expectation from nixpkgs users that `infisical.meta.maintainers` contains infisical staff: this is only a point of contact for packaging issues (like when someone changes a package and ofborg requests reviews from its maintainers)

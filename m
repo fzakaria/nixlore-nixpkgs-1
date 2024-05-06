@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.47 -> 0.48
-Date: Mon, 06 May 2024 19:33:10 +0000
-Message-ID: <309627.c2096761924@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 19:34:51 +0000
+Message-ID: <309627.c2096765248@nixpkgs.nixlore.dev>
 In-Reply-To: <309627@nixpkgs.nixlore.dev>
 References: <309627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309627#issuecomment-2096761924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309627#issuecomment-2096765248
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

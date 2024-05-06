@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "afresquet" <afresquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Mon, 06 May 2024 10:24:48 +0000
-Message-ID: <308854.rc1590813541@nixpkgs.nixlore.dev>
-In-Reply-To: <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
-References: <308854@nixpkgs.nixlore.dev> <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 10:29:28 +0000
+Message-ID: <308854.rc1590817739@nixpkgs.nixlore.dev>
+In-Reply-To: <308854.rc1590813541@nixpkgs.nixlore.dev>
+References: <308854@nixpkgs.nixlore.dev> <308854.rc1590813541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1590813541
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1590817739
+X-GitHub-Login: afresquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,14 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +,
 > +}:
 
-```suggestion
-{
-  lib,
-  stdenv,
-  undmg,
-  fetchurl,
-  makeDesktopItem,
-  appimageTools,
-}:
-```
-Just a small nit, we should format this as per RFC 0166; we can use `nixfmt-rfc-style` from nixpkgs to automatically do this.
+oh, I have that as my default formatter, I was running `nixpkgs-fmt` because I thought that's what it's used for nixpkgs, I'll fix that right up

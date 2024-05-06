@@ -1,106 +1,29 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Mon, 06 May 2024 00:08:03 +0000
-Message-ID: <308854.rc1590452747@nixpkgs.nixlore.dev>
-In-Reply-To: <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
-References: <308854@nixpkgs.nixlore.dev> <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: add "wpa2" to authentication.mode enum
+Date: Mon, 06 May 2024 00:26:11 +0000
+Message-ID: <309028.c2095017574@nixpkgs.nixlore.dev>
+In-Reply-To: <309028@nixpkgs.nixlore.dev>
+References: <309028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1590452747
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309028#issuecomment-2095017574
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/creality-print/package.nix b/pkgs/by-name/cr/creality-print/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    homepage = "https://www.creality.com";
-> +    changelog = "https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v${releaseNotesVersion}";
-> +    license = licenses.gpl3Only;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ afresquet ];
-> +    mainProgram = "creality-print";
-> +  };
-> +}
+> If possible, users should choose the (arguably) more secure SHA256 based method, and avoid the SHA1 based variant. And I would generally like the upstream module to provide good defaults.
 
-Test out on `x86_64-linux` and `aarch64-darwin`
+This PR doesn't change the default. It just adds a new value to the enum. I think the default should be kept as `wpa3-sae`.
 
-```suggestion
-{
-  lib,
-  stdenv,
-  undmg,
-  fetchurl,
-  makeDesktopItem,
-  appimageTools,
-}:
-let
-  pname = "creality-print";
-  version = if stdenv.isLinux then "4.3.7.6627" else "4.3.8.6984";
-  versionChangelog = lib.concatStringsSep "." (lib.take 3 (lib.splitString "." version));
+"WPA-PSK" uses HMAC-SHA1 (as opposed to "WPA-PSK-SHA256", which uses HMAC-SHA256).
 
-  src = fetchurl {
-    url =
-      let
-        basePart = "https://file2-cdn.creality.com/file";
-        fileHash =
-          if stdenv.isLinux then "05a4538e0c7222ce547eb8d58ef0251e" else "8dcd085c64cc389dacd21cd851593d42";
-        suffix = if stdenv.isLinux then "x86_64-Release.AppImage" else "macx-Release.dmg";
-      in
-      "${basePart}/${fileHash}/Creality_Print-v${version}-${suffix}";
+Per https://crypto.stackexchange.com/questions/26510/why-is-hmac-sha1-still-considered-secure , the weaknesses of SHA1 don't impact the security of HMAC-SHA1. This is likely why HMAC-SHA1 ("WPA-PSK") is still enabled by default in openwrt: https://github.com/openwrt/openwrt/blob/3f28c422ba7ca06efd41686fd2f9e664f7e8a12e/package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh#L66C3-L67
 
-    hash =
-      if stdenv.isLinux then
-        "sha256-WUsL7UbxSY94H4F1Ww8vLsfRyeg2/DZ+V4B6eH3M6+M="
-      else
-        "sha256-0v6/aNzgEf+jF4N+XmPWcpzdJUiUujQSmlcRiGm1z5E=";
-  };
+Supporting such devices (which aren't necessarily old, my printer is a 2021 model) is an important part of making hostapd work well for users out-the-box.
 
-  desktopItem = makeDesktopItem {
-    name = pname;
-    exec = pname;
-    terminal = false;
-    desktopName = "Creality Print";
-    comment = meta.description;
-    categories = [ "Utility" ];
-  };
+That said, it sounds like WPA-PSK-SHA256 is preferable, so we should be encouraging users to use that.
 
-  linuxDerivation = appimageTools.wrapType2 {
-    inherit pname version src;
+How about I rename "wpa2" to "wpa2-sha1", and document it as being less preferred than "wpa2-sha256"?
 
-    desktopItems = [ desktopItem ];
-
-    meta = meta;
-  };
-
-  darwinDerivation = stdenv.mkDerivation {
-    inherit pname version src;
-
-    nativeBuildInputs = [ undmg ];
-
-    sourceRoot = "Creality Print.app";
-
-    installPhase = ''
-      runHook preInstall
-
-      mkdir -p "$out/Applications/Creality Print.app"
-      cp -R . "$out/Applications/Creality Print.app"
-
-      runHook postInstall
-    '';
-
-    meta = meta;
-  };
-
-  meta = {
-    changelog = "https://github.com/CrealityOfficial/CrealityPrint/blob/${versionChangelog}/README.md";
-    description = "Creality 3D Printing Slicing Software";
-    homepage = "https://www.creality.com";
-    license = lib.licenses.gpl3Only;
-    platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ afresquet ];
-  };
-in
-if stdenv.isLinux then linuxDerivation else darwinDerivation
-```
+Separately, we could consider changing `authentication.mode` to be a list of strings, rather than a string, to support multiple algorithms, as hostapd supports, and as openwrt configures.

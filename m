@@ -1,19 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: booting with bcachefs compression on is broken
-Date: Mon, 06 May 2024 02:13:41 +0000
-Message-ID: <309388.c2095083644@nixpkgs.nixlore.dev>
-In-Reply-To: <309388@nixpkgs.nixlore.dev>
-References: <309388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Date: Mon, 06 May 2024 02:13:45 +0000
+Message-ID: <309424.r2039880414@nixpkgs.nixlore.dev>
+In-Reply-To: <309424@nixpkgs.nixlore.dev>
+References: <309424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309388#issuecomment-2095083644
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#pullrequestreview-2039880414
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using systemd in initrd? (`boot.initrd.systemd.enable`)
+Approved.
 
-Bcachefs as root won't boot with that. 
+LGTM. Does this need to be added to the changelog?
 
-Please provide logs so we can help further.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

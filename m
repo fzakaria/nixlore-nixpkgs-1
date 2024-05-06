@@ -1,15 +1,19 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_zx_7.2.3_=E2=86=92_8.1.2?=
-Date: Mon, 06 May 2024 10:19:55 +0000
-Message-ID: <309047.c2095646359@nixpkgs.nixlore.dev>
-In-Reply-To: <309047@nixpkgs.nixlore.dev>
-References: <309047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.8.0 -> 4.9.1
+Date: Mon, 06 May 2024 10:19:56 +0000
+Message-ID: <308970.r2040440135@nixpkgs.nixlore.dev>
+In-Reply-To: <308970@nixpkgs.nixlore.dev>
+References: <308970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309047#issuecomment-2095646359
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308970#pullrequestreview-2040440135
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hlolli I use `zx` regularly, don't mind replacing you as a maintainer.
+Approved.
+
+ofborg what the heck
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

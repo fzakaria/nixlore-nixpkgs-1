@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goperf: 0-unstable-2023-11-08 -> 0-unstable-2024-05-10
-Date: Mon, 06 May 2024 11:10:31 +0000
-Message-ID: <309476.r2040545108@nixpkgs.nixlore.dev>
-In-Reply-To: <309476@nixpkgs.nixlore.dev>
-References: <309476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: refactor runpath resolution
+Date: Mon, 06 May 2024 11:11:12 +0000
+Message-ID: <309518.c2095765938@nixpkgs.nixlore.dev>
+In-Reply-To: <309518@nixpkgs.nixlore.dev>
+References: <309518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309476#pullrequestreview-2040545108
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309518#issuecomment-2095765938
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+I think that it's likely to have unwanted side-effects. My current solution is to manually override OBS to set decklinkSupport to true (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/obs-studio/default.nix#L51 for implementation details), but i agree that it might be nicer for something like that to be set automatically when you turn on the module.

@@ -1,39 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pywbem: 1.7.1 -> 1.7.2
-Date: Mon, 06 May 2024 19:58:31 +0000
-Message-ID: <309634.patch.c33c0efc801b@nixpkgs.nixlore.dev>
-In-Reply-To: <309634@nixpkgs.nixlore.dev>
-References: <309634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.40.1 -> 4.40.2
+Date: Mon, 06 May 2024 19:58:42 +0000
+Message-ID: <309632.c2096803456@nixpkgs.nixlore.dev>
+In-Reply-To: <309632@nixpkgs.nixlore.dev>
+References: <309632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309634/commits/c33c0efc801b10b07a9d8b0ba026adbc0e0e1fd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309632#issuecomment-2096803456
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 309632` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index c298c1e51209..4f06262c59d2 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.7.1";
-+  version = "1.7.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6jx5H4FtM93JToXQwq9ihiPfMw7nX4KwFFQzHkAgnP4=";
-+    hash = "sha256-3Dt4WEABf1/LY4HFZoJZjOu/yEUYUXaPheIxioTga2g=";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+
+  34 packages failed to build:
+
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  34 packages built:
+
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- rclip
+- rclip.dist

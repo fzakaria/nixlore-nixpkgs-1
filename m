@@ -1,27 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Refactor postPatch in handheld-daemon and hidapi
-Date: Mon, 06 May 2024 18:13:09 +0000
-Message-ID: <309530.rc1591384206@nixpkgs.nixlore.dev>
-In-Reply-To: <309530.patch.5a4e1aa2f8ab@nixpkgs.nixlore.dev>
-References: <309530@nixpkgs.nixlore.dev> <309530.patch.5a4e1aa2f8ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: 1.1.13 -> 1.1.14
+Date: Mon, 06 May 2024 18:13:19 +0000
+Message-ID: <309160.c2096631254@nixpkgs.nixlore.dev>
+In-Reply-To: <309160@nixpkgs.nixlore.dev>
+References: <309160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309530#discussion_r1591384206
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309160#issuecomment-2096631254
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -34,15 +34,17 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +      --replace-fail /bin/chmod ${toybox}/bin/chmod
-> +
->      # handheld-daemon contains a fork of the python module `hid`, so this hook
->      # is borrowed from the `hid` derivation.
-> +    substituteInPlace src/hhd/controller/lib/hid.py \
-> +      --replace-fail libhidapi ${hidapi}/lib/libhidapi
-> +
->      hidapi=${hidapi}/lib/
-
-Why isn't the `substituteInPlace` using this variable?
+@NixOS/nixpkgs-merge-bot merge

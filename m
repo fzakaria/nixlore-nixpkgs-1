@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mdformat-mkdocs: 2.0.10 -> 2.0.11
-Date: Mon, 06 May 2024 16:57:16 +0000
-Message-ID: <309358.r2041250856@nixpkgs.nixlore.dev>
-In-Reply-To: <309358@nixpkgs.nixlore.dev>
-References: <309358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-cursors: fix version, do small cleanup
+Date: Mon, 06 May 2024 16:57:22 +0000
+Message-ID: <309298.rc1591299089@nixpkgs.nixlore.dev>
+In-Reply-To: <309298.rc1591169864@nixpkgs.nixlore.dev>
+References: <309298@nixpkgs.nixlore.dev> <309298.rc1591169864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309358#pullrequestreview-2041250856
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591299089
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/icons/whitesur-cursors/default.nix b/pkgs/data/icons/whitesur-cursors/default.nix
+> @@ -1,22 +1,23 @@
+> [...]
+> -    sha256 = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
+> +    hash = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
+>    };
+>  
+>    installPhase = ''
+>      runHook preInstall
+> -    install -dm 755 $out/share/icons/WhiteSur-cursors
+> +    mkdir -p $out/share/icons/WhiteSur-cursors
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Just personal preference
+(I never use `install -d` in any of my other packages, why here? (I just copied it from somewhere when I first wrote this))

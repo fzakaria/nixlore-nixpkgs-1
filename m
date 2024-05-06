@@ -1,15 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
-Date: Mon, 06 May 2024 17:35:39 +0000
-Message-ID: <308317.c2096565962@nixpkgs.nixlore.dev>
-In-Reply-To: <308317@nixpkgs.nixlore.dev>
-References: <308317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.1 -> 2024.1.1; plugins update
+Date: Mon, 06 May 2024 17:52:48 +0000
+Message-ID: <308106.r2041356007@nixpkgs.nixlore.dev>
+In-Reply-To: <308106@nixpkgs.nixlore.dev>
+References: <308106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#issuecomment-2096565962
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308106#pullrequestreview-2041356007
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just E2E tested. It works!
+Approved.
+
+Tested, things seem good to me.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>

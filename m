@@ -1,29 +1,30 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] git-blame-ignore-revs: Add BSD reformatting
-Date: Mon, 06 May 2024 14:55:42 +0000
-Message-ID: <309577.patch.49bf0587cca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] workflows: Add `pkgs/os-specific/bsd` to formatter whitelist
+Date: Mon, 06 May 2024 14:55:43 +0000
+Message-ID: <309577.patch.d51697124627@nixpkgs.nixlore.dev>
 In-Reply-To: <309577@nixpkgs.nixlore.dev>
 References: <309577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309577/commits/49bf0587cca566876431f5f44fa87955247aa3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309577/commits/d51697124627278b1b4d1bc27abbbbd2d5733482
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+ .github/workflows/check-nix-format.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 432191b92de4..c6e1c1da6942 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -108,3 +108,6 @@ fb0e5be84331188a69b3edd31679ca6576edb75a
- 
- # postgresql: move packages.nix to ext/default.nix
- 719034f6f6749d624faa28dff259309fc0e3e730
-+
-+# pkgs/os-specific/bsd: Reformat with nixfmt-rfc-style 2024-03-01
-+3fe3b055adfc020e6a923c466b6bcd978a13069a
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 7bbe36373c68..eca090186062 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -32,6 +32,7 @@ jobs:
+         # Each environment variable beginning with NIX_FMT_PATHS_ is a list of
+         # paths to check with nixfmt.
+         env:
++          NIX_FMT_PATHS_BSD: pkgs/os-specific/bsd
+           NIX_FMT_PATHS_MPVSCRIPTS: pkgs/applications/video/mpv/scripts
+           # Format paths related to the Nixpkgs CUDA ecosystem.
+           NIX_FMT_PATHS_CUDA: |

@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.faster-whisper: 1.0.1 -> 1.0.2
-Date: Mon, 06 May 2024 14:16:05 +0000
-Message-ID: <309554.merged.1715004965@nixpkgs.nixlore.dev>
-In-Reply-To: <309554@nixpkgs.nixlore.dev>
-References: <309554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPackages.committed: init at 1.0.20
+Date: Mon, 06 May 2024 14:17:10 +0000
+Message-ID: <309555.c2096133605@nixpkgs.nixlore.dev>
+In-Reply-To: <309555@nixpkgs.nixlore.dev>
+References: <309555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309554
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309555#issuecomment-2096133605
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b01d1310ab05d158ef79527e5ecae50f5ba35b4.
+Result of `nixpkgs-review pr 309555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- committed

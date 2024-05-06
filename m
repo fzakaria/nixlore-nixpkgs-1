@@ -1,17 +1,15 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
-Date: Mon, 06 May 2024 18:03:33 +0000
-Message-ID: <308951.r2041373333@nixpkgs.nixlore.dev>
-In-Reply-To: <308951@nixpkgs.nixlore.dev>
-References: <308951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdbplus: remove
+Date: Mon, 06 May 2024 18:46:06 +0000
+Message-ID: <308615.c2096684382@nixpkgs.nixlore.dev>
+In-Reply-To: <308615@nixpkgs.nixlore.dev>
+References: <308615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#pullrequestreview-2041373333
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308615#issuecomment-2096684382
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
+@thoughtpolice thanks. I expected something like this.

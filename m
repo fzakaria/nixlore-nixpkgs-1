@@ -1,15 +1,15 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.rsyncd.port` doesn't change the port
-Date: Mon, 06 May 2024 05:47:11 +0000
-Message-ID: <304293.c2095237000@nixpkgs.nixlore.dev>
-In-Reply-To: <304293@nixpkgs.nixlore.dev>
-References: <304293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jcef: 675 -> 766
+Date: Mon, 06 May 2024 13:55:49 +0000
+Message-ID: <304250.c2096078497@nixpkgs.nixlore.dev>
+In-Reply-To: <304250@nixpkgs.nixlore.dev>
+References: <304250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304293#issuecomment-2095237000
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304250#issuecomment-2096078497
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is low priority for me, feel free to take over.
+Closing in favour of #309447

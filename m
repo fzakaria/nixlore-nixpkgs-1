@@ -1,100 +1,51 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-auto-snapshot: init at 2.0.4
-Date: Mon, 06 May 2024 03:43:47 +0000
-Message-ID: <309449.patch.d448017963ea@nixpkgs.nixlore.dev>
-In-Reply-To: <309449@nixpkgs.nixlore.dev>
-References: <309449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost: 9.5.3 -> 9.5.4
+Date: Mon, 06 May 2024 03:45:03 +0000
+Message-ID: <309450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309449/commits/d448017963eaf0e27bc170edeca3282b483da6f9
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309450
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bt/btrfs-auto-snapshot/package.nix        | 75 +++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
-new file mode 100644
-index 000000000000..7392a0c5809d
---- /dev/null
-+++ b/pkgs/by-name/bt/btrfs-auto-snapshot/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  coreutils,
-+  getopt,
-+  gnugrep,
-+  gnused,
-+  gawk,
-+  btrfs-progs,
-+  syslogSupport ? true,
-+  util-linux ? null,
-+}:
-+assert syslogSupport -> util-linux != null;
-+stdenv.mkDerivation rec {
-+  version = "2.0.4";
-+  pname = "btrfs-auto-snapshot";
-+
-+  src = fetchFromGitHub {
-+    owner = "hunleyd";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-QpuwkGaYAkpu5hYyb360Mr5tHsZc2LzMlKtpS8CyyhI=";
-+  };
-+
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    install -Dm755 btrfs-auto-snapshot $out/bin/btrfs-auto-snapshot
-+  '';
-+
-+  wrapperPath =
-+    with lib;
-+    makeBinPath (
-+      [
-+        coreutils
-+        getopt
-+        gnugrep
-+        gnused
-+        gawk
-+        btrfs-progs
-+      ]
-+      ++ optional syslogSupport util-linux
-+    );
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/btrfs-auto-snapshot \
-+      --prefix PATH : "${wrapperPath}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "BTRFS Automatic Snapshot Service for Linux";
-+    homepage = "https://github.com/hunleyd/btrfs-auto-snapshot";
-+    license = licenses.gpl2;
-+    mainProgram = "btrfs-auto-snapshot";
-+    maintainers = with maintainers; [ motiejus ];
-+    platforms = platforms.linux;
-+
-+    longDescription = ''
-+      btrfs-auto-snapshot is a Bash script designed to bring as much of the
-+      functionality of the wonderful ZFS snapshot tool zfs-auto-snapshot to
-+      BTRFS as possible. Designed to run from cron (using
-+      /etc/cron.{daily,hourly,weekly}) it automatically creates a snapshot of
-+      the specified BTRFS filesystem (or, optionally, all of them) and then
-+      automatically purges the oldest snapshots of that type (hourly, daily, et
-+      al) based on a user-defined retention policy.
-+
-+      Snapshots are stored in a '.btrfs' directory at the root of the BTRFS
-+      filesystem being snapped and are read-only by default.
-+    '';
-+  };
-+}
+Security update to Mattermost.
+
+https://docs.mattermost.com/deploy/mattermost-changelog.html#release-v9-5-extended-support-release
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309450
+base-commit: 6ff120a5ca35080f0cb6c1101e7219802b089574

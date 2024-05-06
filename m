@@ -1,54 +1,93 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hyprlock: 0.3.0 -> 0.3.0-unstable-2024-04-24
-Date: Mon, 06 May 2024 10:00:42 +0000
-Message-ID: <309521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hyprlock: 0.3.0 -> 0.3.0-unstable-2024-04-24 this adds support for jpeg and webp wallpapers remove cmake.patch as it is no longer needed add dependencies as per https://github.com/hyprwm/hyprlock/commit/415262065fff0a04b229cd00165f346a86a0a73a
+Date: Mon, 06 May 2024 10:00:43 +0000
+Message-ID: <309521.patch.a6bd31fa2c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <309521@nixpkgs.nixlore.dev>
+References: <309521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309521/commits/a6bd31fa2c5f26fc37e255de36265e309698529e
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This adds support for jpeg and webp background images and wallpapers.
-- Remove cmake.patch as it is no longer needed
-- Add dependencies as per https://github.com/hyprwm/hyprlock/commit/415262065fff0a04b229cd00165f346a86a0a73a
-- Changelog: https://github.com/hyprwm/hyprlock/compare/v0.3.0...415262065fff0a04b229cd00165f346a86a0a73a
-- format using nixfmt-rfc-style
-
-While this [particular patch](https://github.com/hyprwm/hyprlock/pull/286) could have been fetched using `fetchpatch`, the commits before that also fix some serious bugs and crashes. So moved to unstable.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyprlock/cmake.patch | 15 ---------------
+ pkgs/by-name/hy/hyprlock/package.nix | 18 ++++++++++--------
+ 2 files changed, 10 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/by-name/hy/hyprlock/cmake.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309521
-base-commit: c26eaa26503b86ff48ab29c8cd4e4546255893d4
+diff --git a/pkgs/by-name/hy/hyprlock/cmake.patch b/pkgs/by-name/hy/hyprlock/cmake.patch
+deleted file mode 100644
+index 92c21d643c0f..000000000000
+--- a/pkgs/by-name/hy/hyprlock/cmake.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 07e2338..720810b 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -83,9 +83,4 @@ protocol("unstable/linux-dmabuf/linux-dmabuf-unstable-v1.xml" "linux-dmabuf-unst
+- # Installation
+- install(TARGETS hyprlock)
+- 
+--install(CODE "
+--    if (NOT EXISTS \"${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d/hyprlock\")
+--        install(FILES \"${CMAKE_SOURCE_DIR}/pam/hyprlock\" DESTINATION \"${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d\")
+--    endif()
+--")
+--
+-+install(FILES "${CMAKE_SOURCE_DIR}/pam/hyprlock" DESTINATION "${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d")
+diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
+index fb59a96321a0..5bf1649b86c3 100644
+--- a/pkgs/by-name/hy/hyprlock/package.nix
++++ b/pkgs/by-name/hy/hyprlock/package.nix
+@@ -10,6 +10,9 @@
+ , wayland
+ , wayland-protocols
+ , cairo
++, file
++, libjpeg
++, libwebp
+ , pango
+ , libdrm
+ , mesa
+@@ -18,20 +21,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprlock";
+-  version = "0.3.0";
++  version = "0.3.0-unstable-2024-04-24";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "hyprlock";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-rbzVe2WNdHynJrnyJsKOOrV8yuuJ7QIuah3ZHWERSnA=";
++    # FIXME: Change to a stable release once available
++    rev = "415262065fff0a04b229cd00165f346a86a0a73a";
++    hash = "sha256-jla5Wo0Qt3NEnD0OjNj85BGw0pR4Zlz5uy8AqHH7tuE=";
+   };
+ 
+-  patches = [
+-    # remove PAM file install check
+-    ./cmake.patch
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -41,9 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     cairo
++    file
+     hyprlang
+     libdrm
+     libGL
++    libjpeg
++    libwebp
+     libxkbcommon
+     mesa
+     pam

@@ -1,27 +1,19 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
-Date: Mon, 06 May 2024 11:22:20 +0000
-Message-ID: <301730.rc1590880574@nixpkgs.nixlore.dev>
-In-Reply-To: <301730.rc1590785610@nixpkgs.nixlore.dev>
-References: <301730@nixpkgs.nixlore.dev> <301730.rc1590785610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypseus-singe: init at 2.11.3
+Date: Mon, 06 May 2024 13:13:48 +0000
+Message-ID: <301821.r2040756543@nixpkgs.nixlore.dev>
+In-Reply-To: <301821@nixpkgs.nixlore.dev>
+References: <301821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1590880574
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301821#pullrequestreview-2040756543
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spectral-language-server/package.nix b/pkgs/by-name/sp/spectral-language-server/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    hash = "sha256-VD2aAzlCnJ6mxPUSbNRfMOlslM8kLPqrAI2ah6sX9cU=";
-> +  };
-> +
-> +  npmDepsHash = "sha256-/SvVDX3CSPKs6FVANVzXcrxhXrpBA2WE2bGdg5yYjK0=";
-> +
-> +  postPatch = ''
-> +    cp ${./package-lock.json} ./package-lock.json
-> +  '';
+Approved.
 
-I have applied this patch and removed package-lock.json. Should I force-push because I accidentally pushed 14 commits in this pr?
+No further things have caught my eye. Thank you for all your work on this!
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

@@ -1,75 +1,27 @@
-From: "David Whiting" <david@davidwhiting.me.uk>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfstudio: added 2024.0.0
-Date: Mon, 06 May 2024 10:14:10 +0000
-Message-ID: <309526.patch.2ec46d71212e@nixpkgs.nixlore.dev>
-In-Reply-To: <309526@nixpkgs.nixlore.dev>
-References: <309526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mdtraj: fix runtime error and support python3.12
+Date: Mon, 06 May 2024 10:15:47 +0000
+Message-ID: <309076.c2095639272@nixpkgs.nixlore.dev>
+In-Reply-To: <309076@nixpkgs.nixlore.dev>
+References: <309076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309526/commits/2ec46d71212e0b74c9616f13c9482d9093cc2b65
-X-GitHub-Login: daudi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309076#issuecomment-2095639272
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also modified how it is called in all-packages.nix to pass the by-name check.
----
- pkgs/applications/misc/pdfstudio/default.nix | 14 +++++++++++++
- pkgs/top-level/all-packages.nix              | 21 +++++++++++++-------
- 2 files changed, 28 insertions(+), 7 deletions(-)
+Yes, I have a problem with SIMD. For some reason, only Python 3.12 cannot detect it.
+But I'm able to build on Debian without any problems.
 
-diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-index 21874519a7c7..8ba5610222af 100644
---- a/pkgs/applications/misc/pdfstudio/default.nix
-+++ b/pkgs/applications/misc/pdfstudio/default.nix
-@@ -77,4 +77,18 @@ in
-     };
-     jdk = jdk17;
-   };
-+
-+  pdfstudio2024 = callPackage ./common.nix rec {
-+    inherit desktopName longDescription pname program year;
-+    version = "${year}.0.0";
-+    src = fetchurl {
-+      url = "https://download.qoppa.com/pdfstudio/v${year}/PDFStudio_v${dot2dash version}_linux64.deb";
-+      sha256 = "sha256-9TMSKtBE0+T7wRnBgtUjRr/JUmCaYdyD/7y0ML37wCM=";
-+    };
-+    extraBuildInputs = [
-+      (lib.getLib stdenv.cc.cc)  # for libstdc++.so.6 and libgomp.so.1
-+    ];
-+    jdk = jdk17;
-+  };
-+
- }.${pname}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0069567d1fb2..048421b2aaff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29659,13 +29659,20 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
--  pdfstudio2021 = callPackage ../applications/misc/pdfstudio { year = "2021"; };
--
--  pdfstudio2022 = callPackage ../applications/misc/pdfstudio { year = "2022"; };
--
--  pdfstudio2023 = callPackage ../applications/misc/pdfstudio { year = "2023"; };
--
--  pdfstudioviewer = callPackage ../applications/misc/pdfstudio { program = "pdfstudioviewer"; };
-+  inherit
-+    ({
-+       pdfstudio2021 = callPackage ../applications/misc/pdfstudio { year = "2021"; };
-+       pdfstudio2022 = callPackage ../applications/misc/pdfstudio { year = "2022"; };
-+       pdfstudio2023 = callPackage ../applications/misc/pdfstudio { year = "2023"; };
-+       pdfstudio2024 = callPackage ../applications/misc/pdfstudio { year = "2024"; };
-+       pdfstudioviewer = callPackage ../applications/misc/pdfstudio { program = "pdfstudioviewer"; };
-+    })
-+    pdfstudio2021
-+    pdfstudio2022
-+    pdfstudio2023
-+    pdfstudio2024
-+    pdfstudioviewer
-+    ;
- 
-   abaddon = callPackage ../applications/networking/instant-messengers/abaddon { };
- 
+Is it correct that this patch is meant to allow the build to pass without SIMD, and not to enable it?
+I think it would be better to accept this patch now, merge this PR, and postpone the SIMD issue.
+
+```
+mdtraj> Attempting to autodetect OpenMP support... Did not detect OpenMP support
+mdtraj> Attempting to autodetect SSE2   support... Did not detect SSE2 support
+mdtraj> Attempting to autodetect SSE3   support... Did not detect SSE3 support
+mdtraj> Attempting to autodetect SSE4.1 support... Did not detect SSE4.1 support
+mdtraj> Attempting to autodetect NEON   support... Did not detect NEON support
+```

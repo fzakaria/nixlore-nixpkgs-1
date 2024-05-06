@@ -1,47 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.3 -> 2.6.4
-Date: Mon, 06 May 2024 08:30:58 +0000
-Message-ID: <309489.c2095450875@nixpkgs.nixlore.dev>
-In-Reply-To: <309489@nixpkgs.nixlore.dev>
-References: <309489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
+Date: Mon, 06 May 2024 08:31:28 +0000
+Message-ID: <309099.c2095451650@nixpkgs.nixlore.dev>
+In-Reply-To: <309099@nixpkgs.nixlore.dev>
+References: <309099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489#issuecomment-2095450875
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#issuecomment-2095451650
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309489` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Hmm, the k3s docs say that containers continue running when the service is stopped "to allow high availability during upgrades."
 
-  4 packages failed to build:
+For the NixOS scenario, is there some way we can keep the containers running while you're updating to a new version of the k3s service, but also kill everything when the system is transitioning to a `services.k3s.enable=false` state? 
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
+I feel it's important for a declarative system like NixOS that if I enable k3s, and then go back to disabling it, my system shouldn't end up in a different state with lots of extra containerd processes running (and these might even persist after a reboot?).
 
-  22 packages built:
+> won't work as killall also stops the k3s service
 
-- python311Packages.awkward
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.awkward.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.awkward
-- python312Packages.awkward-cpp
-- python312Packages.awkward-cpp.dist
-- python312Packages.awkward.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+FWIW when I was experimenting with purging a k3s cluster from my system, I found that I needed to tweak it. It seems likely that we'd want to check in a slightly modified version of k3s-killall.sh in any case.

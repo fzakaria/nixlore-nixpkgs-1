@@ -1,51 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.python-ecobee-api: 0.2.17 -> 0.2.18
-Date: Mon, 06 May 2024 21:14:10 +0000
-Message-ID: <309653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.python-ecobee-api: refactor
+Date: Mon, 06 May 2024 21:14:11 +0000
+Message-ID: <309653.patch.0357a40b865b@nixpkgs.nixlore.dev>
+In-Reply-To: <309653@nixpkgs.nixlore.dev>
+References: <309653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309653/commits/0357a40b865bc29936f0b098ccd0c04c5006db10
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nkgilley/python-ecobee-api/compare/refs/tags/0.2.17...0.2.18
-
-Changelog: https://github.com/nkgilley/python-ecobee-api/releases/tag/0.2.18
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-ecobee-api/default.nix             | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309653
-base-commit: 39c6c3428f160e47beb7915d5a12ba301831692a
+diff --git a/pkgs/development/python-modules/python-ecobee-api/default.nix b/pkgs/development/python-modules/python-ecobee-api/default.nix
+index 4d12ee0c99d7..789cbe264550 100644
+--- a/pkgs/development/python-modules/python-ecobee-api/default.nix
++++ b/pkgs/development/python-modules/python-ecobee-api/default.nix
+@@ -1,20 +1,30 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, pythonOlder
+ , requests
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-ecobee-api";
+   version = "0.2.17";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-lJCbNOQJ8xmMa4V+tSFZx4QasK8ZLfsFavMP9Zge4K4=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "nkgilley";
++    repo = "python-ecobee-api";
++    rev = "refs/tags/${version}";
++    hash = "sha256-1+UEzdl+sFUfY7MySs9KOfmR122okAzPKePPfcurdDk=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     requests
+   ];
+ 
+@@ -26,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python API for talking to Ecobee thermostats";
+     homepage = "https://github.com/nkgilley/python-ecobee-api";
++    changelog = "https://github.com/nkgilley/python-ecobee-api/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];
+   };

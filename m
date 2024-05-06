@@ -1,22 +1,19 @@
-From: "suntropez" <suntropez@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.pip from `master` fails due to `tomli` missing for `sphinx`
-Date: Mon, 06 May 2024 15:07:56 +0000
-Message-ID: <308864.c2096260184@nixpkgs.nixlore.dev>
-In-Reply-To: <308864@nixpkgs.nixlore.dev>
-References: <308864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/intel-gpu-tools: init basic security wrapper
+Date: Mon, 06 May 2024 15:25:09 +0000
+Message-ID: <309052.r2041047596@nixpkgs.nixlore.dev>
+In-Reply-To: <309052@nixpkgs.nixlore.dev>
+References: <309052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308864#issuecomment-2096260184
-X-GitHub-Login: suntropez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309052#pullrequestreview-2041047596
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm this now works:
-```
-nix build 'nixpkgs/staging-next#python310Packages.pip' --print-out-paths
-/nix/store/g5hm4vnbvpkwydxaz7ks5n393815ci3c-python3.10-pip-24.0-man
-/nix/store/sdjrnwkyzsf90hzxijphk0bsj4pyz1vl-python3.10-pip-24.0
-```
+Approved.
 
-and that `master` does not.
+I know I don't have any permissions here, but LGTM.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

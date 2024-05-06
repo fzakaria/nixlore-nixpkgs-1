@@ -1,78 +1,51 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "c-leri" <c-leri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zfs_2_2: 2.2.3 -> 2.2.4
-Date: Mon, 06 May 2024 04:11:09 +0000
-Message-ID: <309454.patch.8bc38074951c@nixpkgs.nixlore.dev>
-In-Reply-To: <309454@nixpkgs.nixlore.dev>
-References: <309454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/thermald: improve doc and code about configFile and adaptive
+Date: Mon, 06 May 2024 04:14:37 +0000
+Message-ID: <309455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309454/commits/8bc38074951cfc642f4ff0b8b77998a5eb07bd8f
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309455
+X-GitHub-Login: c-leri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now compatible with Linux 6.8.
+## Description of changes
 
-https://github.com/openzfs/zfs/releases/tag/zfs-2.2.4
+Fix the nixos thermald services ignoring the config file because of the "--adaptative" flag (see #201402).
 
-Need to patch py-libzfs to support incompatible API change.
+Tested locally on my laptop by replacing the nixpkgs input in my nixos config flake by my fork with the fix.
 
-(cherry picked from commit a1dcb54257af49396329dc8467a465b21d7746b9)
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/py-libzfs/default.nix | 8 ++++++++
- pkgs/os-specific/linux/zfs/stable.nix                 | 8 ++++----
- 2 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-libzfs/default.nix b/pkgs/development/python-modules/py-libzfs/default.nix
-index d148e539d3ff..941315f1c354 100644
---- a/pkgs/development/python-modules/py-libzfs/default.nix
-+++ b/pkgs/development/python-modules/py-libzfs/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , cython
-+, fetchpatch2
- , zfs
- }:
- 
-@@ -17,6 +18,13 @@ buildPythonPackage rec {
-     hash = "sha256-vBLbjP1gQEQNsTLc2W6uRzCFHQXZp+jGiwE0Pe8VTuw=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/truenas/py-libzfs/commit/b5ffe1f1d6097df6e2f5cc6dd3c968872ec60804.patch";
-+      hash = "sha256-6r5hQ/o7c4vq4Tfh0l1WbeK3AuPvi+1wzkwkIn1qEes=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cython ];
-   buildInputs = [ zfs ];
- 
-diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-index 5b5084511a51..171dceb45956 100644
---- a/pkgs/os-specific/linux/zfs/stable.nix
-+++ b/pkgs/os-specific/linux/zfs/stable.nix
-@@ -14,17 +14,17 @@ callPackage ./generic.nix args {
-   # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs";
-   # check the release notes for compatible kernels
--  kernelCompatible = kernel.kernelOlder "6.8";
-+  kernelCompatible = kernel.kernelOlder "6.9";
- 
--  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
-+  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_8;
- 
-   # this package should point to the latest release.
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   tests = [
-     nixosTests.zfs.installer
-     nixosTests.zfs.stable
-   ];
- 
--  hash = "sha256-Bzkow15OitUUQ+mTYhCXgTrQl+ao/B4feleHY/rSSjg=";
-+  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309455
+base-commit: a657d5777ac6c523bcb5c75c34b7df78576f7acc

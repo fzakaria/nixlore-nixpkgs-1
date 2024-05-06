@@ -1,17 +1,27 @@
-From: "FintanH" <FintanH@users.noreply.github.com>
+From: "afresquet" <afresquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
-Date: Mon, 06 May 2024 08:36:05 +0000
-Message-ID: <309050.c2095459016@nixpkgs.nixlore.dev>
-In-Reply-To: <309050@nixpkgs.nixlore.dev>
-References: <309050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
+Date: Mon, 06 May 2024 09:00:39 +0000
+Message-ID: <308854.rc1590728603@nixpkgs.nixlore.dev>
+In-Reply-To: <308854.rc1590452747@nixpkgs.nixlore.dev>
+References: <308854@nixpkgs.nixlore.dev> <308854.rc1590452747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2095459016
-X-GitHub-Login: FintanH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1590728603
+X-GitHub-Login: afresquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing that seems to be missing is the `rad web` command, used to login with the radicle frontend. This seems to happen because `rad-web` is not being built/distributed for some reason.
+> diff --git a/pkgs/by-name/cr/creality-print/package.nix b/pkgs/by-name/cr/creality-print/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    homepage = "https://www.creality.com";
+> +    changelog = "https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v${releaseNotesVersion}";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ afresquet ];
+> +    mainProgram = "creality-print";
+> +  };
+> +}
 
-I'll also note that the Radicle team has deemed `rad web` as experimental for the time being. So it might be worth waiting until it's more stable anyway :)
+Thank you!

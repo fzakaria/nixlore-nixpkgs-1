@@ -1,27 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ProggerX" <ProggerX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-cursors: fix version, do small cleanup
-Date: Mon, 06 May 2024 17:05:52 +0000
-Message-ID: <309298.rc1591312180@nixpkgs.nixlore.dev>
-In-Reply-To: <309298.rc1591169864@nixpkgs.nixlore.dev>
-References: <309298@nixpkgs.nixlore.dev> <309298.rc1591169864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fasole: init at 1.2.3
+Date: Mon, 06 May 2024 17:20:50 +0000
+Message-ID: <309366.c2096538725@nixpkgs.nixlore.dev>
+In-Reply-To: <309366@nixpkgs.nixlore.dev>
+References: <309366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591312180
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309366#issuecomment-2096538725
+X-GitHub-Login: ProggerX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/whitesur-cursors/default.nix b/pkgs/data/icons/whitesur-cursors/default.nix
-> @@ -1,22 +1,23 @@
-> [...]
-> -    sha256 = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
-> +    hash = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
->    };
->  
->    installPhase = ''
->      runHook preInstall
-> -    install -dm 755 $out/share/icons/WhiteSur-cursors
-> +    mkdir -p $out/share/icons/WhiteSur-cursors
-
-Okay, I think we won't really agree on this, so I'll revert this change, it's not that important.
+merge pls

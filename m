@@ -1,19 +1,19 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.inform: 1.28 -> 1.29
-Date: Mon, 06 May 2024 23:36:51 +0000
-Message-ID: <308123.r2041831189@nixpkgs.nixlore.dev>
-In-Reply-To: <308123@nixpkgs.nixlore.dev>
-References: <308123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeclarity: fix Darwin build
+Date: Mon, 06 May 2024 23:46:19 +0000
+Message-ID: <308153.c2097105761@nixpkgs.nixlore.dev>
+In-Reply-To: <308153@nixpkgs.nixlore.dev>
+References: <308153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308123#pullrequestreview-2041831189
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308153#issuecomment-2097105761
+X-GitHub-Login: JayRovacsek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 308153` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: jeremyschlatter <jeremyschlatter@users.noreply.github.com>
+- kubeclarity

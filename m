@@ -1,15 +1,23 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Mon, 06 May 2024 18:38:01 +0000
-Message-ID: <309585.c2096671535@nixpkgs.nixlore.dev>
-In-Reply-To: <309585@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: reorganize files
+Date: Mon, 06 May 2024 18:42:54 +0000
+Message-ID: <309605.rc1591414610@nixpkgs.nixlore.dev>
+In-Reply-To: <309605.rc1591326538@nixpkgs.nixlore.dev>
+References: <309605@nixpkgs.nixlore.dev> <309605.rc1591326538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2096671535
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605#discussion_r1591414610
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. @Atemu what do you think now that it has become an issue? Creating a module for everything that relies on it would be tedious both for me and the user, I think a global variable is the way.
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -46,15 +46,15 @@
+>  , fetchpatch
+>  }:
+>  
+> +let
+> +  builders = callPackages ../build-support/php/builders { };
+
+Indeed. In addition to auto-wiring, the point of `callPackage{s,}` is to set up `.override`. That will not really work here anyway due to the nested structure.

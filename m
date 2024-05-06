@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hyshka" <hyshka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: move storage.settings default into config
-Date: Mon, 06 May 2024 14:34:49 +0000
-Message-ID: <307498.c2096186582@nixpkgs.nixlore.dev>
-In-Reply-To: <307498@nixpkgs.nixlore.dev>
-References: <307498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psitransfer: 2.1.2 -> 2.2.0
+Date: Mon, 06 May 2024 14:43:56 +0000
+Message-ID: <307185.c2096205830@nixpkgs.nixlore.dev>
+In-Reply-To: <307185@nixpkgs.nixlore.dev>
+References: <307185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307498#issuecomment-2096186582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307185#issuecomment-2096205830
+X-GitHub-Login: hyshka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, adjusted in #309572
+@risicle I think you just need to set the `PSITRANSFER_UPLOAD_DIR` environment variable when starting the service locally. Otherwise, I think it's trying to create a folder in `/nix`.

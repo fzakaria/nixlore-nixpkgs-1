@@ -1,46 +1,52 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-23.11] grafana-loki,promtail: 2.9.6 -> 2.9.8
-Date: Mon, 06 May 2024 16:43:10 +0000
-Message-ID: <309600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana-loki,promtail: 2.9.6 -> 2.9.7
+Date: Mon, 06 May 2024 16:43:11 +0000
+Message-ID: <309600.patch.b1a79b0dee58@nixpkgs.nixlore.dev>
+In-Reply-To: <309600@nixpkgs.nixlore.dev>
+References: <309600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309600/commits/b1a79b0dee581fb5d6e01a65628b03e45df2da53
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This release bumps the go version upstream uses in their CI.
 
-https://github.com/grafana/loki/releases/tag/v2.9.8
-diff: https://github.com/grafana/loki/compare/v2.9.7...2.9.8
-    
+Meaning from nixpkgs' perspective, this is more or less an empty no-op
+release.
+
+Which is why I initially did not intend to bump to this version.
+
+But there is 2.9.8 now, containing a security related golang.org/x/net
+bump, so...
+
 https://github.com/grafana/loki/releases/tag/v2.9.7
+
 diff: https://github.com/grafana/loki/compare/v2.9.6...v2.9.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/309600
-base-commit: e13f3602fb31a0985f212ae75d4aadda17ad8c85
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 7aabe209538e..7af00a0aa0b1 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ buildGoModule rec {
+-  version = "2.9.6";
++  version = "2.9.7";
+   pname = "grafana-loki";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "loki";
+     rev = "v${version}";
+-    hash = "sha256-79hK7axHf6soku5DvdXkE/0K4WKc4pnS9VMbVc1FS2I=";
++    hash = "sha256-6FCO9FvhWhQzPYLSPU2Zv5Zgw+I0VE6AmAZb9WZohYI=";
+   };
+ 
+   vendorHash = null;

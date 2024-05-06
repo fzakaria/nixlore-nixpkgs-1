@@ -1,64 +1,15 @@
-From: "Kyungrok Chung" <acadx0@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Mon, 06 May 2024 12:30:28 +0000
-Message-ID: <309551.patch.81a58be20b46@nixpkgs.nixlore.dev>
-In-Reply-To: <309551@nixpkgs.nixlore.dev>
-References: <309551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirula: 1.0.0 -> 1.0.0-unstable-2023-09-02
+Date: Mon, 06 May 2024 12:30:41 +0000
+Message-ID: <309535.merged.1714998641@nixpkgs.nixlore.dev>
+In-Reply-To: <309535@nixpkgs.nixlore.dev>
+References: <309535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551/commits/81a58be20b4634615d17df3466ba65714a24d626
-X-GitHub-Login: aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309535
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/tailscale.nix | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index a79e47d8491b..a690dc610e82 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -61,12 +61,21 @@ in {
-     };
- 
-     extraUpFlags = mkOption {
--      description = "Extra flags to pass to {command}`tailscale up`.";
-+      description = ''
-+        Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
-+      '';
-       type = types.listOf types.str;
-       default = [];
-       example = ["--ssh"];
-     };
- 
-+    extraSetFlags = mkOption {
-+      description = "Extra flags to pass to {command}`tailscale set`.";
-+      type = types.listOf types.str;
-+      default = [];
-+      example = ["--advertise-exit-node"];
-+    };
-+
-     extraDaemonFlags = mkOption {
-       description = "Extra flags to pass to {command}`tailscaled`.";
-       type = types.listOf types.str;
-@@ -120,6 +129,18 @@ in {
-       '';
-     };
- 
-+    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
-+      after = ["tailscaled.service"];
-+      wants = ["tailscaled.service"];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+      };
-+      script = ''
-+        ${cfg.package}/bin/tailscale set ${escapeShellArgs cfg.extraSetFlags}
-+      '';
-+    };
-+
-     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
-       "net.ipv6.conf.all.forwarding" = mkOverride 97 true;
+Merged into master as ff66b79bd78a180e36381c83e2b9c63f54f45a19.

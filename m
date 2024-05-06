@@ -1,84 +1,49 @@
-From: "diniamo" <diniamo53@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/steam: add protontricks submodule
-Date: Mon, 06 May 2024 15:15:14 +0000
-Message-ID: <309585.patch.fcaec6bdf72d@nixpkgs.nixlore.dev>
-In-Reply-To: <309585@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.scikit-bio: unbreak, refactor, run tests, adopt
+Date: Mon, 06 May 2024 15:17:51 +0000
+Message-ID: <309586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585/commits/fcaec6bdf72d92645313340c44ccfddf6cdea0e6
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309586
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix                     | 12 ++++++++++--
- .../package-management/protontricks/default.nix      |  3 ++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index d317398495f5..26faf40d5ce1 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -4,6 +4,8 @@ let
-   cfg = config.programs.steam;
-   gamescopeCfg = config.programs.gamescope;
- 
-+  extraCompatPaths = lib.makeSearchPathOutput "steamcompattool" "" cfg.extraCompatPackages;
-+
-   steam-gamescope = let
-     exports = builtins.attrValues (builtins.mapAttrs (n: v: "export ${n}=${v}") cfg.gamescopeSession.env);
-   in
-@@ -42,7 +44,7 @@ in {
-       '';
-       apply = steam: steam.override (prev: {
-         extraEnv = (lib.optionalAttrs (cfg.extraCompatPackages != [ ]) {
--          STEAM_EXTRA_COMPAT_TOOLS_PATHS = lib.makeSearchPathOutput "steamcompattool" "" cfg.extraCompatPackages;
-+          STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
-         }) // (lib.optionalAttrs cfg.extest.enable {
-           LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
-         }) // (prev.extraEnv or {});
-@@ -139,6 +141,11 @@ in {
-       Load the extest library into Steam, to translate X11 input events to
-       uinput events (e.g. for using Steam Input on Wayland)
-     '';
-+
-+    protontricks = {
-+      enable = lib.mkEnableOption "protontricks, a simple wrapper for running Winetricks commands for Proton-enabled games";
-+      package = lib.mkPackageOption pkgs "protontricks" { };
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-@@ -169,7 +176,8 @@ in {
-     environment.systemPackages = [
-       cfg.package
-       cfg.package.run
--    ] ++ lib.optional cfg.gamescopeSession.enable steam-gamescope;
-+    ] ++ lib.optional cfg.gamescopeSession.enable steam-gamescope
-+    ++ lib.optional cfg.protontricks.enable (cfg.protontricks.package.override { inherit extraCompatPaths; });
- 
-     networking.firewall = lib.mkMerge [
-       (lib.mkIf (cfg.remotePlay.openFirewall || cfg.localNetworkGameTransfers.openFirewall) {
-diff --git a/pkgs/tools/package-management/protontricks/default.nix b/pkgs/tools/package-management/protontricks/default.nix
-index c3c43163c671..a3ba1f112fb8 100644
---- a/pkgs/tools/package-management/protontricks/default.nix
-+++ b/pkgs/tools/package-management/protontricks/default.nix
-@@ -12,6 +12,7 @@
- , yad
- , pytestCheckHook
- , nix-update-script
-+, extraCompatPaths ? ""
- }:
- 
- buildPythonApplication rec {
-@@ -51,7 +52,7 @@ buildPythonApplication rec {
-     ]}"
-     # Steam Runtime does not work outside of steam-run, so don't use it
-     "--set STEAM_RUNTIME 0"
--  ];
-+  ] ++ lib.optional (extraCompatPaths != "") "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPaths}";
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+Last version bump broke the `scikit-bio` package, some dependencies were missing. This PR adds the missing dependency (`bio-format`), and refactors a lot of the code of the `scikit-bio` package.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309586
+base-commit: 95269ee8dbc9daacad586e8ad87567369a7e1042

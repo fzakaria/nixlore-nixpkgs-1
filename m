@@ -1,156 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: fix aot compilation
-Date: Mon, 06 May 2024 19:27:53 +0000
-Message-ID: <309409.c2096752123@nixpkgs.nixlore.dev>
-In-Reply-To: <309409@nixpkgs.nixlore.dev>
-References: <309409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Date: Mon, 06 May 2024 19:28:23 +0000
+Message-ID: <309424.rc1591462088@nixpkgs.nixlore.dev>
+In-Reply-To: <309424.rc1591384218@nixpkgs.nixlore.dev>
+References: <309424@nixpkgs.nixlore.dev> <309424.rc1591384218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309409#issuecomment-2096752123
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#discussion_r1591462088
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -360,14 +360,15 @@ in
+> [...]
+>          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
+>          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
+>          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
+>          ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
+>          User = cfg.user;
+>          Group = cfg.group;
+> -        ReadWriteDirectories = cfg.dataDir;
+> +        ReadWritePaths = [ cfg.dataDir ];
 
-  138 packages built:
-
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- am2rlauncher
-- audiobookshelf
-- avalonia-ilspy
-- azure-functions-core-tools
-- bicep
-- bililiverecorder
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
-- dotnet-aspnetcore_7 (dotnetCorePackages.aspnetcore_7_0)
-- dotnet-aspnetcore_8 (dotnetCorePackages.aspnetcore_8_0)
-- dotnet-outdated
-- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
-- dotnet-runtime_7 (dotnetCorePackages.runtime_7_0)
-- dotnet-runtime_8 (dotnetCorePackages.runtime_8_0)
-- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0 ,dotnetCorePackages.sdk_6_0_4xx)
-- dotnet-sdk_7 (dotnetCorePackages.sdk_7_0 ,dotnetCorePackages.sdk_7_0_4xx)
-- dotnet-sdk_8 (dotnetCorePackages.sdk_8_0 ,dotnetCorePackages.sdk_8_0_2xx)
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_9_0 (dotnetCorePackages.sdk_9_0_1xx)
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- git-credential-manager
-- github-runner
-- gitversion
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- kavita
-- knossosnet
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- technitium-dns-server
-- tests.dotnet.project-references
-- tests.writers.simple.fsharp
-- tests.writers.simple.fsharpNoNugetDeps
-- tone
-- torrentstream
-- vintagestory
-- wasabibackend
-- xivlauncher
+Because it is a list of paths, and if I'm not mistaken, merges as such. Most usages of `ReadWritePaths` in nixpkgs use the proper type, only a few use the fact that a single element is also assignable for systemd units. (Of course this is a minor thing as both work, but I think it helps readability to understand that such things merge with list semantics, not string concatenation semantics.)

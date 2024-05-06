@@ -1,29 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.scikit-bio: unbreak, refactor, run tests, adopt
-Date: Mon, 06 May 2024 15:44:58 +0000
-Message-ID: <309586.rc1591197772@nixpkgs.nixlore.dev>
-In-Reply-To: <309586.patch.a23b904c8b72@nixpkgs.nixlore.dev>
-References: <309586@nixpkgs.nixlore.dev> <309586.patch.a23b904c8b72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matugen: init at 2.2.0
+Date: Mon, 06 May 2024 15:45:35 +0000
+Message-ID: <309592.rc1591198410@nixpkgs.nixlore.dev>
+In-Reply-To: <309592.patch.2a66d0227262@nixpkgs.nixlore.dev>
+References: <309592@nixpkgs.nixlore.dev> <309592.patch.2a66d0227262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309586#discussion_r1591197772
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309592#discussion_r1591198410
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
-> @@ -1,53 +1,75 @@
+> diff --git a/pkgs/by-name/ma/matugen/package.nix b/pkgs/by-name/ma/matugen/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> -    license = licenses.bsd3;
-> -    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-> -    maintainers = [ ];
-> +    license = lib.licenses.bsd3;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "x86_64-darwin"
-> +    ];
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A material you color generation tool";
+> +    homepage = "git@github.com:InioX/matugen.git";
+> +    changelog = "https://github.com/InioX/matugen/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ ];
 
-```suggestion
-```
-I think we can remove this restriction. It seems to be able to build on aarch64.
+any reason there's no maintainer?

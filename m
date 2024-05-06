@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-duplicates: 0.5.1 -> 0.6.0
-Date: Mon, 06 May 2024 13:19:17 +0000
-Message-ID: <309411.r2040767641@nixpkgs.nixlore.dev>
-In-Reply-To: <309411@nixpkgs.nixlore.dev>
-References: <309411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-yubikey: fix loading libpcsclite_real.so.1
+Date: Mon, 06 May 2024 13:20:23 +0000
+Message-ID: <309552.c2096006006@nixpkgs.nixlore.dev>
+In-Reply-To: <309552@nixpkgs.nixlore.dev>
+References: <309552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309411#pullrequestreview-2040767641
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309552#issuecomment-2096006006
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+See https://github.com/NixOS/nixpkgs/pull/309560

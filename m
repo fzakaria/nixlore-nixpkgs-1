@@ -1,27 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-cursors: fix version, do small cleanup
-Date: Mon, 06 May 2024 15:21:26 +0000
-Message-ID: <309298.rc1591169864@nixpkgs.nixlore.dev>
-In-Reply-To: <309298.patch.9adc1f18f17e@nixpkgs.nixlore.dev>
-References: <309298@nixpkgs.nixlore.dev> <309298.patch.9adc1f18f17e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.29.4 -> 1.30.0
+Date: Mon, 06 May 2024 15:23:42 +0000
+Message-ID: <309479.c2096293478@nixpkgs.nixlore.dev>
+In-Reply-To: <309479@nixpkgs.nixlore.dev>
+References: <309479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591169864
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309479#issuecomment-2096293478
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/whitesur-cursors/default.nix b/pkgs/data/icons/whitesur-cursors/default.nix
-> @@ -1,22 +1,23 @@
-> [...]
-> -    sha256 = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
-> +    hash = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
->    };
->  
->    installPhase = ''
->      runHook preInstall
-> -    install -dm 755 $out/share/icons/WhiteSur-cursors
-> +    mkdir -p $out/share/icons/WhiteSur-cursors
+Result of `nixpkgs-review pr 309479` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why is this?
+  4 packages built:
+
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man

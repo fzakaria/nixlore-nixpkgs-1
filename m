@@ -1,15 +1,21 @@
-From: "AAGaming00" <AAGaming00@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ringracers: init at 2.3
-Date: Mon, 06 May 2024 18:12:30 +0000
-Message-ID: <306820.c2096629962@nixpkgs.nixlore.dev>
-In-Reply-To: <306820@nixpkgs.nixlore.dev>
-References: <306820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-source-releases: always use python3Minimal
+Date: Mon, 06 May 2024 18:17:07 +0000
+Message-ID: <306697.r2041395321@nixpkgs.nixlore.dev>
+In-Reply-To: <306697@nixpkgs.nixlore.dev>
+References: <306697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306820#issuecomment-2096629962
-X-GitHub-Login: AAGaming00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306697#pullrequestreview-2041395321
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is at 2.2 now.
+Approved.
+
+LGTM, tested a couple things still build fine on both Darwins.
+
+Not my favorite solution but it shouldn't be blocked on my account if it'll allow further progress.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

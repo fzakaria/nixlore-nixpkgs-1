@@ -1,15 +1,17 @@
-From: "iamcult" <iamcult@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM does not inherit XKB layout
-Date: Mon, 06 May 2024 16:33:15 +0000
-Message-ID: <307882.c2096450257@nixpkgs.nixlore.dev>
-In-Reply-To: <307882@nixpkgs.nixlore.dev>
-References: <307882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horcrux: init at unstable-2023-09-19
+Date: Mon, 06 May 2024 18:14:46 +0000
+Message-ID: <307856.r2041391469@nixpkgs.nixlore.dev>
+In-Reply-To: <307856@nixpkgs.nixlore.dev>
+References: <307856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307882#issuecomment-2096450257
-X-GitHub-Login: iamcult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307856#pullrequestreview-2041391469
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It worked for me (I had confused layout with variant) to choose the variant, I don't see why the layout would act differently.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

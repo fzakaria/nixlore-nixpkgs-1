@@ -1,50 +1,59 @@
-From: "meierw" <meierw@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nodePackages.pnpm: 8.15.5 -> 9.1.0
-Date: Mon, 06 May 2024 12:23:56 +0000
-Message-ID: <305026.c2095897469@nixpkgs.nixlore.dev>
-In-Reply-To: <305026@nixpkgs.nixlore.dev>
-References: <305026@nixpkgs.nixlore.dev>
+Subject: Re: Jetbrains Rider profiler fails to start
+Date: Mon, 06 May 2024 17:49:32 +0000
+Message-ID: <304769.c2096592658@nixpkgs.nixlore.dev>
+In-Reply-To: <304769@nixpkgs.nixlore.dev>
+References: <304769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305026#issuecomment-2095897469
-X-GitHub-Login: meierw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304769#issuecomment-2096592658
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those that may be waiting on this update.
-
-You have an alternative of using `corepack`, and control your `pnpm` version from the `packageManager` property in `package.json`.
-
-Minimal example using `flake.nix`
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, flake-utils, ... }: flake-utils.lib.eachDefaultSystem (
-    system:
-    let
-      pkgs = import nixpkgs { inherit system; };
-    in
-    {
-      devShells.default = pkgs.mkShell {
-        buildInputs = [
-          pkgs.nodejs-slim_20
-          pkgs.corepack_20
-        ];
-      };
-    }
-  );
-}
+Had to patch another binary inside of a jar. Here is my working overlay: 
 ```
-
-And then in in your `nix develop` shell.
-
-```shell
-corepack use pnpm@latest
+ jetbrains =
+                 
+                  let extraLdPath = with final; with xorg; [ 
+                                icu 
+                                udev 
+                                libX11
+                                libICE
+                                libSM
+                                mesa
+                                fontconfig
+                                gtk3
+                                libGL
+                                libglvnd
+                                libGLU
+                                final.stdenv.cc.cc 
+                                ]; in
+                  prev.jetbrains // {
+                            rider = prev.jetbrains.rider.overrideAttrs (oldAttrs: rec {
+                              inherit extraLdPath;
+                              # look at nixpkgs derivation for explanations
+                              postInstall =  
+                                oldAttrs.postInstall + 
+                                ''
+                                  extra="${final.lib.makeLibraryPath extraLdPath}"
+                                  echo "extra: $extra"
+                                  IFS=':' 
+                                  for libpath in $extra; do 
+                                    ln -sf "$libpath"/* $out/rider/plugins/dotTrace.dotMemory/DotFiles/ 
+                                  done
+                                  unset IFS 
+                                  
+                                  interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
+                                  patchelf --set-rpath ${final.lib.makeLibraryPath extraLdPath} $out/rider/plugins/dotTrace.dotMemory/DotFiles/linux-x64/libSkiaSharp.so
+                                  patchelf --set-interpreter $interp $out/rider/plugins/dotTrace.dotMemory/DotFiles/linux-x64/JetBrains.Profilers.Rider
+                                  
+                                  jar=$(find $out -name "skiko-awt-runtime-linux-x64*.jar")
+                                  ${final.jdk}/bin/jar xvf $jar libskiko-linux-x64.so
+                                  patchelf --set-rpath ${final.lib.makeLibraryPath extraLdPath} libskiko-linux-x64.so
+                                  ${final.jdk}/bin/jar uvf $jar libskiko-linux-x64.so
+                                  rm -f libskiko-linux-x64.so
+                                  
+                                '';
 ```
-
-More info here: https://nodejs.org/api/corepack.html

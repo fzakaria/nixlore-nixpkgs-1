@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libdevil (affects ffmpeg-full)
-Date: Mon, 06 May 2024 09:19:03 +0000
-Message-ID: <309417.c2095534660@nixpkgs.nixlore.dev>
-In-Reply-To: <309417@nixpkgs.nixlore.dev>
-References: <309417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-05-02 -> 2024-05-05
+Date: Mon, 06 May 2024 09:19:17 +0000
+Message-ID: <309494.r2040341227@nixpkgs.nixlore.dev>
+In-Reply-To: <309494@nixpkgs.nixlore.dev>
+References: <309494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309417#issuecomment-2095534660
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309494#pullrequestreview-2040341227
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `env.NIX_CFLAGS_COMPILE="-Wno-register";` in the mkDerivation call of the package should do it.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>

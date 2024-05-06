@@ -1,19 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20231112 -> 20240317
-Date: Sun, 05 May 2024 11:08:07 +0000
-Message-ID: <298255.r2039655703@nixpkgs.nixlore.dev>
-In-Reply-To: <298255@nixpkgs.nixlore.dev>
-References: <298255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2023.Q4.2 -> 2024.Q2.1
+Date: Mon, 06 May 2024 12:11:28 +0000
+Message-ID: <298096.c2095871908@nixpkgs.nixlore.dev>
+In-Reply-To: <298096@nixpkgs.nixlore.dev>
+References: <298096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298255#pullrequestreview-2039655703
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298096#issuecomment-2095871908
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Rebased and updated to 2024.Q1.3

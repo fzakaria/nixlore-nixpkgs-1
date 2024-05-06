@@ -1,55 +1,48 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] zfs_2_2: 2.2.3 -> 2.2.4; zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4
-Date: Mon, 06 May 2024 04:11:07 +0000
-Message-ID: <309454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs_unstable: 2.2.3-unstable-2024-04-09 -> 2.2.4
+Date: Mon, 06 May 2024 04:11:08 +0000
+Message-ID: <309454.patch.9231b3f2802d@nixpkgs.nixlore.dev>
+In-Reply-To: <309454@nixpkgs.nixlore.dev>
+References: <309454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309454/commits/9231b3f2802d0f53eb2a8e805febb83053650c15
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+No pre-release version at this moment, so use now-released 2.2.4.
 
-Manual backport of #308642 to 23.11 since Linux 6.8 was backported too.
-
-## Things done
-
-`nix-build zfsUnstable.passthru.tests -A zfs.passthru.tests`
-
-`nix-build -A python3Packages.py-libzfs`
-
-More tests pending.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 2cbe0633194e987048207cd79a662ce761f56457)
 ---
+ pkgs/os-specific/linux/zfs/unstable.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309454
-base-commit: 621d06a9a2b0cc566f57590c6e1b6c2617f9e648
+diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+index a9ad7a218207..df0ffd3c3c42 100644
+--- a/pkgs/os-specific/linux/zfs/unstable.nix
++++ b/pkgs/os-specific/linux/zfs/unstable.nix
+@@ -17,18 +17,19 @@ callPackage ./generic.nix args {
+   # check the release notes for compatible kernels
+   kernelCompatible = kernel.kernelOlder "6.9";
+ 
+-  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
++  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_8;
+ 
+   # this package should point to a version / git revision compatible with the latest kernel release
+   # IMPORTANT: Always use a tagged release candidate or commits from the
+   # zfs-<version>-staging branch, because this is tested by the OpenZFS
+   # maintainers.
+-  version = "2.2.2";
++  version = "2.2.4";
++  # rev = "";
+ 
+   isUnstable = true;
+   tests = [
+     nixosTests.zfs.unstable
+   ];
+ 
+-  hash = "sha256-CqhETAwhWMhbld5ib3Rz1dxms+GQbLwjEZw/V7U/2nE=";
++  hash = "sha256-SSp/1Tu1iGx5UDcG4j0k2fnYxK05cdE8gzfSn8DU5Z4=";
+ }

@@ -1,17 +1,17 @@
-From: "sedbytes" <sedbytes@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi could not find the Qt platform plugin "xcb" in ""
-Date: Mon, 06 May 2024 14:00:26 +0000
-Message-ID: <309056.c2096088266@nixpkgs.nixlore.dev>
-In-Reply-To: <309056@nixpkgs.nixlore.dev>
-References: <309056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: refactor runpath resolution
+Date: Mon, 06 May 2024 14:01:34 +0000
+Message-ID: <309518.c2096090664@nixpkgs.nixlore.dev>
+In-Reply-To: <309518@nixpkgs.nixlore.dev>
+References: <309518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309056#issuecomment-2096088266
-X-GitHub-Login: sedbytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309518#issuecomment-2096090664
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the response, I wasn't aware of that issue and had no idea how deep this problem really is.
+Yeah, might be a more reasonable approach.
 
-I was almost about to send a PR adding in `qt5.wrapQtAppsHook` but now I guess I shouldn't. Although I'm happy I got it running locally with the wrapping.
+FTR: I marked this PR as "needs human intervention" cause I'd like to test that this works fine on hardware (though I am almost certain it will)

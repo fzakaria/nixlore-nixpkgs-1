@@ -1,77 +1,84 @@
-From: "Lyle Hanson" <lyle2.0@gmail.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siril: 1.2.0 -> 1.2.1
-Date: Mon, 06 May 2024 16:49:12 +0000
-Message-ID: <309602.patch.76fe809b595b@nixpkgs.nixlore.dev>
-In-Reply-To: <309602@nixpkgs.nixlore.dev>
-References: <309602@nixpkgs.nixlore.dev>
+Subject: `nix-shell -p python39Packages.debugpy` fails
+Date: Mon, 06 May 2024 16:51:24 +0000
+Message-ID: <309603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309602/commits/76fe809b595b408206f910c4c23e19e6191a6662
-X-GitHub-Login: lhanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309603
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to latest upstream release.
+### Describe the bug
 
-Add support for libcurl to enable features such as photometric color
-calibration.
+Trying to use `nix-shell -p python39Packages.debugpy`
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Execute `nix-shell -p python39Packages.debugpy`
+2. the command exits with status 1 with the following error:
+
+```
+error:
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'shell'
+         whose name attribute is located at /nix/store/1ylv48nraiwhapyslv898sr6j8flvqia-nixos-23.11.6207.b2cf36f43f9e/nixos/pkgs/stdenv/generic/make-derivation.nix:348:7
+
+       … while evaluating attribute 'buildInputs' of derivation 'shell'
+
+         at /nix/store/1ylv48nraiwhapyslv898sr6j8flvqia-nixos-23.11.6207.b2cf36f43f9e/nixos/pkgs/stdenv/generic/make-derivation.nix:395:7:
+
+          394|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
+          395|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
+             |       ^
+          396|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: Django-4.2.11 not supported for interpreter python3.9
+
+```
+
+### Expected behavior
+
+A shell is opened. In this shell, ` python -c "import debugpy"` returns a 0 exit code, like it is with python3.10.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+ping @kira-bruneau 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+~ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.87, NixOS, 23.11 (Tapir), 23.11.20240424.dd37924`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
 ---
- .../science/astronomy/siril/default.nix       | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/siril/default.nix b/pkgs/applications/science/astronomy/siril/default.nix
-index f039d056ec67..569d53717254 100644
---- a/pkgs/applications/science/astronomy/siril/default.nix
-+++ b/pkgs/applications/science/astronomy/siril/default.nix
-@@ -1,28 +1,21 @@
--{ lib, stdenv, fetchFromGitLab, fetchpatch, pkg-config, meson, ninja, cmake
-+{ lib, stdenv, fetchFromGitLab, pkg-config, meson, ninja, cmake
- , git, criterion, gtk3, libconfig, gnuplot, opencv, json-glib
- , fftwFloat, cfitsio, gsl, exiv2, librtprocess, wcslib, ffmpeg
- , libraw, libtiff, libpng, libjpeg, libheif, ffms, wrapGAppsHook3
-+, curl
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "siril";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitLab {
-     owner = "free-astro";
-     repo = "siril";
-     rev = version;
--    hash = "sha256-lCoFQ7z6cZbyNPEm5s40DNdvTwFonHK3KCd8RniqQWs=";
-+    hash = "sha256-njvByA8nbG3qHKfv8eX20TrIhngVI0nzIHmhYIN6htE=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "siril-1.2-exiv2-0.28.patch";
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sci-astronomy/siril/files/siril-1.2-exiv2-0.28.patch?id=002882203ad6a2b08ce035a18b95844a9f4b85d0";
--      hash = "sha256-R1yslW6hzvJHKo0/IqBxkCuqcX6VrdRSz68gpAExxVE=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     meson ninja cmake pkg-config git criterion wrapGAppsHook3
-   ];
-@@ -30,14 +23,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gtk3 cfitsio gsl exiv2 gnuplot opencv fftwFloat librtprocess wcslib
-     libconfig libraw libtiff libpng libjpeg libheif ffms ffmpeg json-glib
-+    curl
-   ];
- 
-   # Necessary because project uses default build dir for flatpaks/snaps
-   dontUseMesonConfigure = true;
-   dontUseCmakeConfigure = true;
- 
-+  # Meson fails to find libcurl unless the option is specifically enabled
-   configureScript = ''
--    ${meson}/bin/meson --buildtype release nixbld .
-+    ${meson}/bin/meson setup -Denable-libcurl=yes --buildtype release nixbld .
-   '';
- 
-   postConfigure = ''
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309603

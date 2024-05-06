@@ -1,15 +1,17 @@
-From: "tcheronneau" <tcheronneau@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/quickwit: init
-Date: Sun, 05 May 2024 20:16:31 +0000
-Message-ID: <307808.c2094935282@nixpkgs.nixlore.dev>
-In-Reply-To: <307808@nixpkgs.nixlore.dev>
-References: <307808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: add `meta.mainProgram` to new-package checklist template
+Date: Mon, 06 May 2024 00:21:27 +0000
+Message-ID: <307587.r2039847151@nixpkgs.nixlore.dev>
+In-Reply-To: <307587@nixpkgs.nixlore.dev>
+References: <307587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307808#issuecomment-2094935282
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307587#pullrequestreview-2039847151
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're good now or is there something still to fix ?
+Approved.
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

@@ -1,19 +1,19 @@
-From: "javaes" <javaes@users.noreply.github.com>
+From: "peterldowns" <peterldowns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slumber: 1.0.1 -> 1.1.0
-Date: Mon, 06 May 2024 01:31:56 +0000
-Message-ID: <309288.r2039866668@nixpkgs.nixlore.dev>
-In-Reply-To: <309288@nixpkgs.nixlore.dev>
-References: <309288@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libdevil (affects ffmpeg-full)
+Date: Mon, 06 May 2024 01:33:07 +0000
+Message-ID: <309417.c2095054931@nixpkgs.nixlore.dev>
+In-Reply-To: <309417@nixpkgs.nixlore.dev>
+References: <309417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309288#pullrequestreview-2039866668
-X-GitHub-Login: javaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309417#issuecomment-2095054931
+X-GitHub-Login: peterldowns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Apologies for mislabeling the report, and thank you for (a) correcting it, (b) the quick response. 
 
-Looks good to me! Tested locally and it runs fine.
+> The offending package should be a rather easy workaround via `-Wno-register` but I currently do not have access to a mac.
 
-Reviewed-by: javaes <javaes@users.noreply.github.com>
+If you give me a command to run, I can help by running it and telling you if it works!

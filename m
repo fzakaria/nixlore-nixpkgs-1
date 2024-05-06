@@ -1,48 +1,51 @@
-From: "mmalter" <mmalter@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gitea service would not boot because of a missing certificate.
-Date: Mon, 06 May 2024 05:25:49 +0000
-Message-ID: <309461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxgw-wenkai-tc: init at version 1.330
+Date: Mon, 06 May 2024 05:32:11 +0000
+Message-ID: <309462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309461
-X-GitHub-Login: mmalter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309462
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-journalctl | grep gitea
-mai 06 07:16:25 menuiserie gitea[1217]: 2024/05/06 07:16:25 routers/init.go:60:mustInit() [F] code.gitea.io/gitea/services/auth/source/oauth2.Init failed: Error while loading or creating JWT key: no valid PEM data found in /var/lib/gitea/data/jwt/private.pem
-mai 06 07:16:25 menuiserie systemd[1]: gitea.service: Main process exited, code=exited, status=1/FAILURE
-mai 06 07:16:25 menuiserie systemd[1]: gitea.service: Failed with result 'exit-code'.
-mai 06 07:16:26 menuiserie systemd[1]: gitea.service: Scheduled restart job, restart counter is at 6.
-mai 06 07:16:26 menuiserie systemd[1]: gitea.service: Start request repeated too quickly.
-mai 06 07:16:26 menuiserie systemd[1]: gitea.service: Failed with result 'exit-code'.
-mai 06 07:16:26 menuiserie systemd[1]: Failed to start gitea.
-```
+## Description of changes
 
-### Steps To Reproduce
-Enabled the gitea service from nixpkgs, built a vm, booted the vm, ssh into the vm, check the service status.
+Added [`lxgw-wenkai-tc`](https://github.com/lxgw/LxgwWenkaiTC), a Traditional Chinese font variation of the existing package [`lxgw-wenkai`](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=lxgw).
 
-### Expected behavior
-gitea.service should boot up with the default options.
+closes #307034
 
-### Notify maintainers
-@srhb @ma27 @pyrox0 
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.5987.d272ca50d1f7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, release-23.11.tar.gz-23.11.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309461
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309462
+base-commit: dd4070b45f7c18fba29ce00ff979c19b389350ae

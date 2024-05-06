@@ -1,15 +1,17 @@
-From: "tensor5" <tensor5@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape aborted while exporting multiple PNG in parallel
-Date: Mon, 06 May 2024 17:31:33 +0000
-Message-ID: <308577.c2096559295@nixpkgs.nixlore.dev>
-In-Reply-To: <308577@nixpkgs.nixlore.dev>
-References: <308577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] criterion: 2.4.1 -> 2.4.2, add maintainer, migrate by-name, add version check
+Date: Mon, 06 May 2024 18:03:33 +0000
+Message-ID: <308951.r2041373333@nixpkgs.nixlore.dev>
+In-Reply-To: <308951@nixpkgs.nixlore.dev>
+References: <308951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308577#issuecomment-2096559295
-X-GitHub-Login: tensor5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308951#pullrequestreview-2041373333
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/inkscape/inkscape/-/issues/4716
+Approved.
+
+Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>

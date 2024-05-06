@@ -1,19 +1,29 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: add options for registering services
-Date: Mon, 06 May 2024 19:53:50 +0000
-Message-ID: <309084.c2096795540@nixpkgs.nixlore.dev>
-In-Reply-To: <309084@nixpkgs.nixlore.dev>
-References: <309084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Date: Mon, 06 May 2024 20:02:25 +0000
+Message-ID: <309424.rc1591494318@nixpkgs.nixlore.dev>
+In-Reply-To: <309424.rc1591384218@nixpkgs.nixlore.dev>
+References: <309424@nixpkgs.nixlore.dev> <309424.rc1591384218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309084#issuecomment-2096795540
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#discussion_r1591494318
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a small amount of special behavior here. This option allows specifying services as an attrset, which is a little bit nicer and avoids having to explicitly write `name = "foo"`. And the `id` for each service has a default value based on the service name and the hostname. It's not huge but I find it very nice to use.
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -360,14 +360,15 @@ in
+> [...]
+>          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
+>          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
+>          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
+>          ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
+>          User = cfg.user;
+>          Group = cfg.group;
+> -        ReadWriteDirectories = cfg.dataDir;
+> +        ReadWritePaths = [ cfg.dataDir ];
 
-I wouldn't mind an option for config that triggers a reload instead of a restart. Any thoughts on what to call such an option?
+Makes sense. I am just usually a bit cautious when changing a type, but this should be perfectly fine here.
 
-The `services` option could be built on top of that. But if you don't think that's worth having in NixOS, I can keep that part in my own configs.
+Thanks for responding :)

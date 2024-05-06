@@ -1,17 +1,30 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart-mail: 0.6.0 -> 0.8.0; rocksdb_8_11: init at 8.11.4
-Date: Sun, 05 May 2024 18:11:16 +0000
-Message-ID: <304812.c2094900053@nixpkgs.nixlore.dev>
-In-Reply-To: <304812@nixpkgs.nixlore.dev>
-References: <304812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] committed: init at 1.0.20
+Date: Mon, 06 May 2024 11:04:50 +0000
+Message-ID: <305037.rc1590861232@nixpkgs.nixlore.dev>
+In-Reply-To: <305037.patch.b171ecfe9750@nixpkgs.nixlore.dev>
+References: <305037@nixpkgs.nixlore.dev> <305037.patch.b171ecfe9750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304812#issuecomment-2094900053
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305037#discussion_r1590861232
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fyi: i have a package at https://github.com/Shawn8901/nix-configuration/blob/main/packages/stalwart-mail/default.nix and a module at https://github.com/Shawn8901/nix-configuration/blob/main/modules/nixos/stalwart-mail/default.nix which seem to run fine on first view on my server. Possibly thats a good starting/continuation point. The module is initially based of the work from [#303156 (comment)](https://github.com/NixOS/nixpkgs/issues/303156#issuecomment-2066739787)
+> diff --git a/pkgs/by-name/co/committed/package.nix b/pkgs/by-name/co/committed/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  };
+> +  cargoHash = "sha256-AmAEGVWq6KxLtiHDGIFVcoP1Wck8z+P9mnDy0SSSJNM=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion { package = committed; };
+> +    updateScript = nix-update-script { };
 
-feel free to create a new pull request so we can work on improving it if needed :)
+Never seen this in all the packages I've upstreamed so far.
+Even without it, projects of mine such as `ttfb`, get [updated automatically](https://github.com/NixOS/nixpkgs/pull/308691).
+
+What's your intention here?

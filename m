@@ -1,15 +1,15 @@
-From: "Magicloud" <Magicloud@users.noreply.github.com>
+From: "NixHelp" <NixHelp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virtualbox
-Date: Sun, 05 May 2024 05:57:26 +0000
-Message-ID: <300483.c2094644316@nixpkgs.nixlore.dev>
-In-Reply-To: <300483@nixpkgs.nixlore.dev>
-References: <300483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp: broken on Darwin
+Date: Mon, 06 May 2024 14:23:10 +0000
+Message-ID: <300508.c2096161618@nixpkgs.nixlore.dev>
+In-Reply-To: <300508@nixpkgs.nixlore.dev>
+References: <300508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300483#issuecomment-2094644316
-X-GitHub-Login: Magicloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300508#issuecomment-2096161618
+X-GitHub-Login: NixHelp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blitz Sorry for the delay. The PR worked, I can `nixos-rebuild build --upgrade` with the configuration above. Thanks for the work.
+I think this package should show in [https://zh.fail/failed/all.html](https://github.com/NixOS/nixpkgs/issues/309482)

@@ -1,15 +1,44 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jiwer: 3.0.3 -> 3.04
-Date: Mon, 06 May 2024 12:42:05 +0000
-Message-ID: <309544.merged.1714999325@nixpkgs.nixlore.dev>
-In-Reply-To: <309544@nixpkgs.nixlore.dev>
-References: <309544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.torchmetrics: 1.3.2 -> 1.4.0
+Date: Mon, 06 May 2024 12:43:04 +0000
+Message-ID: <309553.c2095932715@nixpkgs.nixlore.dev>
+In-Reply-To: <309553@nixpkgs.nixlore.dev>
+References: <309553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309544
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309553#issuecomment-2095932715
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3b01c628cb55c871772997ea74efb00648f5e7f.
+Result of `nixpkgs-review pr 309553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  4 packages failed to build:
+
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+
+  10 packages built:
+
+- python311Packages.pretty-errors
+- python311Packages.pretty-errors.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.pretty-errors
+- python312Packages.pretty-errors.dist

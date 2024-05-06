@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlang_nox: 25.3.2.11 -> 25.3.2.12
+Subject: [PATCH 1/1] erlang_odbc: 25.3.2.11 -> 25.3.2.12
 Date: Mon, 06 May 2024 19:08:08 +0000
-Message-ID: <309620.patch.28d90a0096e3@nixpkgs.nixlore.dev>
-In-Reply-To: <309620@nixpkgs.nixlore.dev>
-References: <309620@nixpkgs.nixlore.dev>
+Message-ID: <309621.patch.651bb9c61db8@nixpkgs.nixlore.dev>
+In-Reply-To: <309621@nixpkgs.nixlore.dev>
+References: <309621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309620/commits/28d90a0096e3087a3f0e0d8497bed5c427e3f42e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309621/commits/651bb9c61db8fcd943edca8dd9de63128aeccfee
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

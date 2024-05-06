@@ -1,71 +1,53 @@
-From: "Zenithal" <i@zenithal.me>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxychains-ng: 4.16 -> 4.17
-Date: Mon, 06 May 2024 08:54:38 +0000
-Message-ID: <309506.patch.30c6e15c2b8a@nixpkgs.nixlore.dev>
-In-Reply-To: <309506@nixpkgs.nixlore.dev>
-References: <309506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maker-panel: bump dependency to fix compilation error
+Date: Mon, 06 May 2024 08:56:40 +0000
+Message-ID: <309507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309506/commits/30c6e15c2b8af47bc6d845d0145ebc8ecd522c75
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309507
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rofl0r/proxychains-ng/compare/v4.16...v4.17
----
- .../networking/proxychains-ng/default.nix     | 21 +++----------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/proxychains-ng/default.nix b/pkgs/tools/networking/proxychains-ng/default.nix
-index b94dcaf9518c..bdc5622f2d50 100644
---- a/pkgs/tools/networking/proxychains-ng/default.nix
-+++ b/pkgs/tools/networking/proxychains-ng/default.nix
-@@ -1,44 +1,29 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "proxychains-ng";
--  version = "4.16";
-+  version = "4.17";
- 
-   src = fetchFromGitHub {
-     owner = "rofl0r";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uu/zN6W0ue526/3a9QeYg6J4HLaovZJVOYXksjouYok=";
-+    sha256 = "sha256-cHRWPQm6aXsror0z+S2Ddm7w14c1OvEruDublWsvnXs=";
-   };
- 
-   patches = [
--    # zsh completion
--    (fetchpatch {
--      url = "https://github.com/rofl0r/proxychains-ng/commit/04023d3811d8ee34b498b429bac7a871045de59c.patch";
--      sha256 = "sha256-Xcg2kmAhj/OJn/RKJAxb9MOJNJQY7FXmxEIzQ5dvabo=";
--    })
--    (fetchpatch {
--      url = "https://github.com/rofl0r/proxychains-ng/commit/9b42da71f4df7b783cf07a58ffa095e293c43380.patch";
--      sha256 = "sha256-tYv9XP51WtsjaoklwQk3D/MQceoOvtdMwBraECt6AXQ=";
--    })
-     # https://github.com/NixOS/nixpkgs/issues/136093
-     ./swap-priority-4-and-5-in-get_config_path.patch
-   ];
- 
-   installFlags = [
-     "install-config"
--    # TODO: check on next update if that works and remove postInstall
--    # "install-zsh-completion"
-+    "install-zsh-completion"
-   ];
- 
--  postInstall = ''
--    ./tools/install.sh -D -m 644 completions/_proxychains $out/share/zsh/site_functions/_proxychains4
--  '';
--
-   meta = with lib; {
-     description = "A preloader which hooks calls to sockets in dynamically linked programs and redirects it through one or more socks/http proxies";
-     homepage = "https://github.com/rofl0r/proxychains-ng";
+One of the dependencies of this crate, `num-bigint`, fails to compile on Rust versions >=1.73 due to a name conflict (see rust-num/num-bigint#219).
+
+This commit fixes the compilation failure by bumping the `gerber-types` dependency to 0.3, which includes a newer version of `num-bigint` that compiles with the latest `rustc`.
+
+This is part of [the ongoing ZHF campaign for 24.05](https://github.com/NixOS/nixpkgs/issues/309482).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309507
+base-commit: d134ec1ad324337bb1285ee862a9d536ad4db8ec

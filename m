@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPackages.committed: init at 1.0.20
-Date: Mon, 06 May 2024 13:18:43 +0000
-Message-ID: <309555.r2040753790@nixpkgs.nixlore.dev>
-In-Reply-To: <309555@nixpkgs.nixlore.dev>
-References: <309555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-duplicates: 0.5.1 -> 0.6.0
+Date: Mon, 06 May 2024 13:19:17 +0000
+Message-ID: <309411.r2040767641@nixpkgs.nixlore.dev>
+In-Reply-To: <309411@nixpkgs.nixlore.dev>
+References: <309411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309555#pullrequestreview-2040753790
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309411#pullrequestreview-2040767641
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

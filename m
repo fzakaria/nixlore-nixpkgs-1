@@ -1,32 +1,24 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckstation: 0.1-6292 -> 0.1-6658
-Date: Mon, 06 May 2024 19:23:13 +0000
-Message-ID: <309064.rc1591457055@nixpkgs.nixlore.dev>
-In-Reply-To: <309064.rc1591018554@nixpkgs.nixlore.dev>
-References: <309064@nixpkgs.nixlore.dev> <309064.rc1591018554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Date: Mon, 06 May 2024 19:24:39 +0000
+Message-ID: <309424.rc1591458343@nixpkgs.nixlore.dev>
+In-Reply-To: <309424.rc1591381367@nixpkgs.nixlore.dev>
+References: <309424@nixpkgs.nixlore.dev> <309424.rc1591381367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309064#discussion_r1591457055
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#discussion_r1591458343
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -41186,4 +41184,22 @@ with pkgs;
->    insulator2 = callPackage ../applications/misc/insulator2 {};
->  
->    animdl = python3Packages.callPackage ../applications/video/animdl { };
-> +
-> +  ### BY-NAME
-> +
-> +  duckstation = callPackage ../by-name/du/duckstation/package.nix {
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -360,14 +360,15 @@ in
+>        serviceConfig = let
+>          runOptions = ''--config ${configPath} ${optionalString (cfg.adapter != null) "--adapter ${cfg.adapter}"}'';
+>        in {
+> +        # Override the `ExecStart` line from upstream's systemd unit file by our own:
 
-There's a pro to modifying `shaderc` in the package.
+@emilylange Because the code and existing comment are unclear to anybody who didn't write them. They explain how one can reset a unit's `ExecStart`, but not _why_ we want to do that.
 
-Let's say someone wants to override Duckstation's input packages (including `shaderc`), maybe because they want to compile them with some optimizations or something.
-
-If the `shaderc` override is done in `all-packages`, then the user must also manually re-add the patches.
-
-If instead it's done in the package, there's no such problem.
-(The problem is in case they wanted to _remove_ the patches.)
+The info the reader needs is that we re-use upstream's unit file. That is not obvious. It is implicit by `systemd.packages = [ cfg.package ];`. It should be obvious on first read.

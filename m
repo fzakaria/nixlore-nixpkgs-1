@@ -1,15 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: add avxSupport override
-Date: Sun, 05 May 2024 15:13:41 +0000
-Message-ID: <299603.c2094846596@nixpkgs.nixlore.dev>
-In-Reply-To: <299603@nixpkgs.nixlore.dev>
-References: <299603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gettext: adopt and update
+Date: Mon, 06 May 2024 00:49:32 +0000
+Message-ID: <299647.c2095027963@nixpkgs.nixlore.dev>
+In-Reply-To: <299647@nixpkgs.nixlore.dev>
+References: <299647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299603#issuecomment-2094846596
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299647#issuecomment-2095027963
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this for a few weeks without any obvious issues. Officially upstream doesn't support this, but there will probably be a few users who will run into this upon 24.05's release.
+I’m pretty sure this will be needed for the clang 18 update on Darwin. The current version of gettext is replacing `m4/extern-inline.m4` from gnulib with a version from 2013 that doesn’t work with clang 18. According to recent changelogs, gettext has fixed for building on macOS. Hopefully that’s referring to the issue I’m encountering with GNU stuff and clang 18.

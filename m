@@ -1,22 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle: reinit at 1.0.0-rc.8
-Date: Mon, 06 May 2024 14:57:53 +0000
-Message-ID: <309050.c2096237712@nixpkgs.nixlore.dev>
-In-Reply-To: <309050@nixpkgs.nixlore.dev>
-References: <309050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 1.6.0 -> 1.6.1
+Date: Mon, 06 May 2024 14:58:36 +0000
+Message-ID: <308986.merged.1715007516@nixpkgs.nixlore.dev>
+In-Reply-To: <308986@nixpkgs.nixlore.dev>
+References: <308986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309050#issuecomment-2096237712
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308986
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll also note that the Radicle team has deemed rad web as experimental for the time being. So it might be worth waiting until it's more stable anyway :)
-
-While that's true, `rad web` is:
-
-- part of the default radicle distribution
-- One of the first call to action when you end up on the radicle webapp landing page (connect on the top right)
-
-I don't think it makes sense to deviate from the standard distribution too much, as it will probably surprise people.
+Merged into master as 3455a7b2728ad19ed1ef9eef06e33f330a18f8ca.

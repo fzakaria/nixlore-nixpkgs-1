@@ -1,19 +1,32 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "ishaanpathak" <ishaanpathak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar: 0.10.2 -> 0.10.3
-Date: Mon, 06 May 2024 10:01:00 +0000
-Message-ID: <309516.c2095610958@nixpkgs.nixlore.dev>
-In-Reply-To: <309516@nixpkgs.nixlore.dev>
-References: <309516@nixpkgs.nixlore.dev>
+Subject: Package request: picom-pijulius
+Date: Mon, 06 May 2024 10:02:50 +0000
+Message-ID: <309522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309516#issuecomment-2095610958
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309522
+X-GitHub-Login: ishaanpathak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project Description**
 
-  1 package built:
+An actively maintained picom fork that adds extended animation support.
 
-- waybar
+**Metadata**
+
+* homepage URL: https://github.com/pijulius/picom
+* source URL: https://github.com/pijulius/picom
+* license: mit, mpl-2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309522

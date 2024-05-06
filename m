@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.myriad-dreamin.tinymist: 0.11.6 -> 0.11.7
-Date: Mon, 06 May 2024 03:05:25 +0000
-Message-ID: <309446.patch.bd860c27e2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <309446@nixpkgs.nixlore.dev>
-References: <309446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rst2pdf: Fix postInstall build
+Date: Mon, 06 May 2024 03:13:26 +0000
+Message-ID: <309438.rc1590496251@nixpkgs.nixlore.dev>
+In-Reply-To: <309438.patch.c5f0dbd9dc75@nixpkgs.nixlore.dev>
+References: <309438@nixpkgs.nixlore.dev> <309438.patch.c5f0dbd9dc75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309446/commits/bd860c27e2e63987c9ae45fdfa10d2c1f1ad964f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309438#discussion_r1590496251
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/myriad-dreamin.tinymist/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rst2pdf/default.nix b/pkgs/development/python-modules/rst2pdf/default.nix
+> @@ -63,7 +63,7 @@ buildPythonPackage rec {
+>  
+>    postInstall = ''
+>      mkdir -p $man/share/man/man1/
+> -    ${docutils}/bin/rst2man.py doc/rst2pdf.rst $man/share/man/man1/rst2pdf.1
+> +    ${docutils}/bin/rst2man doc/rst2pdf.rst $man/share/man/man1/rst2pdf.1
 
-diff --git a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-index 3a6d84b24b8a..b3f9d1916835 100644
---- a/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/myriad-dreamin.tinymist/default.nix
-@@ -12,8 +12,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     publisher = "myriad-dreamin";
-     # Please update the corresponding binary (tinymist) when updating
-     # this extension.
--    version = "0.11.6";
--    hash = "sha256-qS+QY9RmJYXWRcohMcorF3SxoniBPE8SFcg0Ka1vvOE=";
-+    version = "0.11.7";
-+    hash = "sha256-pL61pu8xTsjOOn4vYBwrWc6JKhrzRyNjQmJmrezUcyk=";
-   };
- 
-   nativeBuildInputs = [
+I would suggest a more Nixpkgs way to do this:
+
+```bash
+${lib.getExe' docutils "rst2man"} doc/rst2pdf.rst rst2pdf.1
+installManPage rst2pdf.1
+```

@@ -1,47 +1,74 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "Patrick Chilton" <chpatrick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anyk: 3.26.0 -> 3.33.0
-Date: Mon, 06 May 2024 15:59:25 +0000
-Message-ID: <309594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.waybackpy: init at 3.0.6
+Date: Mon, 06 May 2024 15:59:26 +0000
+Message-ID: <309594.patch.d95cd83e5bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <309594@nixpkgs.nixlore.dev>
+References: <309594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309594/commits/d95cd83e5bf0fc1b65a511d69e032a9421c52978
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: seth <getchoo@tuta.io>
 ---
+ .../python-modules/waybackpy/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/waybackpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309594
-base-commit: 687875db531d0a0bc0ee92cf9cb74de81c0f2935
+diff --git a/pkgs/development/python-modules/waybackpy/default.nix b/pkgs/development/python-modules/waybackpy/default.nix
+new file mode 100644
+index 000000000000..1faa3beaef8f
+--- /dev/null
++++ b/pkgs/development/python-modules/waybackpy/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, click
++, urllib3
++, requests
++, pytest
++}:
++buildPythonPackage rec {
++  pname = "waybackpy";
++  version = "3.0.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-SXo3F1arp2ROt62g69TtsVy4xTvBNMyXO/AjoSyv+D8=";
++  };
++
++  dependencies = [
++    click
++    urllib3
++    requests
++  ];
++
++  nativeBuildInputs = [ pytest ];
++
++  pythonImportsCheck = [ "waybackpy" ];
++
++  meta = with lib; {
++    homepage = "https://akamhy.github.io/waybackpy/";
++    description = "Wayback Machine API interface & a command-line tool";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chpatrick ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 309eeda10315..133b6e636271 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16818,6 +16818,8 @@ self: super: with self; {
+ 
+   wavinsentio = callPackage ../development/python-modules/wavinsentio { };
+ 
++  waybackpy = callPackage ../development/python-modules/waybackpy {};
++
+   wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
+ 
+   wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };

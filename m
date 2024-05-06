@@ -1,32 +1,44 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.40.1 -> 4.40.2
-Date: Mon, 06 May 2024 21:19:10 +0000
-Message-ID: <309632.c2096941853@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 21:19:35 +0000
+Message-ID: <309632.c2096942656@nixpkgs.nixlore.dev>
 In-Reply-To: <309632@nixpkgs.nixlore.dev>
 References: <309632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309632#issuecomment-2096941853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309632#issuecomment-2096942656
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309632` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309632` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  8 packages marked as broken and skipped:
 
+- libretranslate
+- libretranslate.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
 - python312Packages.farm-haystack
 - python312Packages.farm-haystack.dist
 
-  34 packages failed to build:
+  48 packages failed to build:
 
 - python311Packages.accelerate
 - python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
 - python311Packages.diffusers
 - python311Packages.diffusers.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.gradio
 - python311Packages.gradio-client
 - python311Packages.gradio-client.dist
@@ -45,6 +57,8 @@ Result of `nixpkgs-review pr 309632` run on aarch64-darwin [1](https://github.co
 - python311Packages.stanza.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python312Packages.diffusers
 - python312Packages.diffusers.dist
 - python312Packages.gradio
@@ -57,6 +71,10 @@ Result of `nixpkgs-review pr 309632` run on aarch64-darwin [1](https://github.co
 - python312Packages.tinygrad.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
   46 packages built:
 

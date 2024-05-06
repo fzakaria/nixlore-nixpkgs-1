@@ -1,23 +1,26 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Mon, 06 May 2024 11:05:36 +0000
-Message-ID: <308854.rc1590861833@nixpkgs.nixlore.dev>
-In-Reply-To: <308854.patch.693cbc763889@nixpkgs.nixlore.dev>
-References: <308854@nixpkgs.nixlore.dev> <308854.patch.693cbc763889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 97.0.352 -> 98.2.365
+Date: Mon, 06 May 2024 11:26:32 +0000
+Message-ID: <308815.rc1590886128@nixpkgs.nixlore.dev>
+In-Reply-To: <308815.rc1590771226@nixpkgs.nixlore.dev>
+References: <308815@nixpkgs.nixlore.dev> <308815.rc1590771226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1590861833
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308815#discussion_r1590886128
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -619,6 +619,12 @@
->      githubId = 4296804;
->      name = "Alex Franchuk";
->    };
-> +  afresquet = {
-> +    email = "29437693+afresquet@users.noreply.github.com";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37516,11 +37516,6 @@ with pkgs;
+>  
+>    tcl2048 = callPackage ../games/tcl2048 { };
+>  
+> -  the-powder-toy = callPackage ../games/the-powder-toy {
+> -    lua = lua5_1;
+> -    inherit (darwin.apple_sdk.frameworks) Cocoa;
+> -  };
+> -
 
-I'm not too sure about this, but I don't think GitHub's noreply emails are allowed. It seems like [Ofborg](https://gist.github.com/GrahamcOfBorg/0fbdb21923752d8e82076b6a58b94206#file-ofborg-eval-lib-tests-L86) isn't happy about this either, so I think it would be best to provide a normal email or just omit the email if you don't want to share your email.
+Why is this? The line at https://github.com/NixOS/nixpkgs/blob/9863d8c74a959d73df0c495a55097f804f7b379d/pkgs/by-name/th/the-powder-toy/package.nix#L2 means the package behaves identical after the update as it did before (in regards to .override which as far as i understood is the motivation) even without listing in all-packages.nix, so why should it still be listed in all-packages.nix?

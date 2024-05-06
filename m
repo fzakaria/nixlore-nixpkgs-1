@@ -1,50 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.airthings-ble: 0.8.0 -> 0.9.0
-Date: Mon, 06 May 2024 20:03:49 +0000
-Message-ID: <309636.patch.4f3bbb2c2d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.bluetooth-adapters: 0.19.1 -> 0.19.2
+Date: Mon, 06 May 2024 20:03:50 +0000
+Message-ID: <309636.patch.bf2ccd8a063e@nixpkgs.nixlore.dev>
 In-Reply-To: <309636@nixpkgs.nixlore.dev>
 References: <309636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309636/commits/4f3bbb2c2d2a3822a23cf7824522f2ed51de3b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309636/commits/bf2ccd8a063e29121df37b88ed64b9775368df13
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vincegio/airthings-ble/releases/tag/0.9.0
+https://github.com/bluetooth-devices/bluetooth-adapters/blob/v0.19.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/airthings-ble/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/bluetooth-adapters/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airthings-ble/default.nix b/pkgs/development/python-modules/airthings-ble/default.nix
-index 9fc7d0e68049..9e84b10802f9 100644
---- a/pkgs/development/python-modules/airthings-ble/default.nix
-+++ b/pkgs/development/python-modules/airthings-ble/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+index b9ca27e563ed..c41d87173529 100644
+--- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
++++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "airthings-ble";
--  version = "0.8.0";
-+  version = "0.9.0";
+   pname = "bluetooth-adapters";
+-  version = "0.19.1";
++  version = "0.19.2";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "vincegio";
-     repo = "airthings-ble";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BgjfvKrVpw/cP93JCloZKq+PIyS/w7/v6+obfgDT64A=";
-+    hash = "sha256-920Vgk8kY5NsjYrOGYoRtcdHl4KKO7ytieH8cJ0S3RE=";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "bluetooth-adapters";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-r+Ll9ODFal+I2MwrwHakPFWD3GiE/n0f/dYs69jmmpU=";
++    hash = "sha256-hPs6YnmndJ2Z5RotcIRIYWPdvMyX56ul84l1Cs8kqH0=";
    };
  
    postPatch = ''
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for Airthings BLE devices";
-     homepage = "https://github.com/vincegio/airthings-ble";
--    changelog = "https://github.com/vincegio/airthings-ble/releases/tag/v${version}";
-+    changelog = "https://github.com/vincegio/airthings-ble/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };

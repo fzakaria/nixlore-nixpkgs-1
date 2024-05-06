@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add trailing slashes to carddav/caldav redirect
-Date: Mon, 06 May 2024 12:15:49 +0000
-Message-ID: <309304.c2095880911@nixpkgs.nixlore.dev>
-In-Reply-To: <309304@nixpkgs.nixlore.dev>
-References: <309304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jiwer: 3.0.3 -> 3.04
+Date: Mon, 06 May 2024 12:15:50 +0000
+Message-ID: <309544.c2095880975@nixpkgs.nixlore.dev>
+In-Reply-To: <309544@nixpkgs.nixlore.dev>
+References: <309544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309304#issuecomment-2095880911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309544#issuecomment-2095880975
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-28 is also happy with the change.
+Result of `nixpkgs-review pr 309544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python312Packages.jiwer
+- python312Packages.jiwer.dist

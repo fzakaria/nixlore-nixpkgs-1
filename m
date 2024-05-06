@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages: update on 2024-05-06
-Date: Mon, 06 May 2024 22:55:52 +0000
-Message-ID: <309539.c2097062704@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 22:57:29 +0000
+Message-ID: <309539.c2097064289@nixpkgs.nixlore.dev>
 In-Reply-To: <309539@nixpkgs.nixlore.dev>
 References: <309539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309539#issuecomment-2097062704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309539#issuecomment-2097064289
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309539` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309539` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   18 packages marked as broken and skipped:
 
@@ -35,7 +35,7 @@ Result of `nixpkgs-review pr 309539` run on aarch64-darwin [1](https://github.co
 - lua54Packages.telescope-manix
 - lua54Packages.telescope-nvim
 
-  25 packages failed to build:
+  26 packages failed to build:
 
 - lua51Packages.rocks-config-nvim
 - lua51Packages.rocks-dev-nvim
@@ -61,9 +61,10 @@ Result of `nixpkgs-review pr 309539` run on aarch64-darwin [1](https://github.co
 - luajitPackages.rocks-git-nvim
 - luajitPackages.rocks-nvim
 - luajitPackages.sqlite
+- neovide
 - vimacs
 
-  1961 packages built:
+  1960 packages built:
 
 - gnvim
 - lua51Packages.argparse
@@ -237,7 +238,6 @@ Result of `nixpkgs-review pr 309539` run on aarch64-darwin [1](https://github.co
 - lunarvim
 - mpvScripts.mpv-webm
 - nelua
-- neovide
 - neovim
 - neovim-qt
 - neovim-qt-unwrapped

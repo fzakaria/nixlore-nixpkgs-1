@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.5.2 -> 0.5.3
-Date: Mon, 06 May 2024 14:41:25 +0000
-Message-ID: <309399.merged.1715006485@nixpkgs.nixlore.dev>
-In-Reply-To: <309399@nixpkgs.nixlore.dev>
-References: <309399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: refactor runpath resolution
+Date: Mon, 06 May 2024 14:42:11 +0000
+Message-ID: <309518.c2096202193@nixpkgs.nixlore.dev>
+In-Reply-To: <309518@nixpkgs.nixlore.dev>
+References: <309518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309399
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309518#issuecomment-2096202193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a99c300115beda09e02cb1547a8eb3edbf208527.
+That label is meant for the package upgrade bot when it created PRs which are not fully correct and need human attention before they can be merged.

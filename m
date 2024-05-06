@@ -1,30 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.scikit-bio: unbreak, refactor, run tests, adopt
-Date: Mon, 06 May 2024 15:23:09 +0000
-Message-ID: <309586.rc1591171997@nixpkgs.nixlore.dev>
-In-Reply-To: <309586.patch.a23b904c8b72@nixpkgs.nixlore.dev>
-References: <309586@nixpkgs.nixlore.dev> <309586.patch.a23b904c8b72@nixpkgs.nixlore.dev>
+Subject: Package request: tyro
+Date: Mon, 06 May 2024 15:23:12 +0000
+Message-ID: <309587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309586#discussion_r1591171997
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309587
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
-> @@ -1,70 +1,75 @@
-> [...]
-> +    biom-format
->    ];
->  
-> -  # cython package not included for tests
-> -  doCheck = false;
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    coverage
+**Project description**
+Zero-effort CLI interfaces & config objects, from types 
 
-```suggestion
-```
-Could you please remove `coverage` and patch if necessary?
-We don't need to check the coverage.
+**Metadata**
+
+* homepage URL: https://brentyi.github.io/tyro
+* source URL: https://github.com/brentyi/tyro
+* license: mit
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309587

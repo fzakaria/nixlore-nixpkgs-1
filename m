@@ -1,19 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diebahn: 2.4.0 -> 2.5.0
-Date: Mon, 06 May 2024 15:21:02 +0000
-Message-ID: <309229.c2096288360@nixpkgs.nixlore.dev>
-In-Reply-To: <309229@nixpkgs.nixlore.dev>
-References: <309229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-cursors: fix version, do small cleanup
+Date: Mon, 06 May 2024 15:21:26 +0000
+Message-ID: <309298.rc1591169864@nixpkgs.nixlore.dev>
+In-Reply-To: <309298.patch.9adc1f18f17e@nixpkgs.nixlore.dev>
+References: <309298@nixpkgs.nixlore.dev> <309298.patch.9adc1f18f17e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309229#issuecomment-2096288360
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591169864
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/icons/whitesur-cursors/default.nix b/pkgs/data/icons/whitesur-cursors/default.nix
+> @@ -1,22 +1,23 @@
+> [...]
+> -    sha256 = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
+> +    hash = "sha256-CFse0XZzJu+PWDcqmvIXvue+3cKX47oavZU9HYRDAg0=";
+>    };
+>  
+>    installPhase = ''
+>      runHook preInstall
+> -    install -dm 755 $out/share/icons/WhiteSur-cursors
+> +    mkdir -p $out/share/icons/WhiteSur-cursors
 
-  1 package built:
-
-- diebahn
+Why is this?

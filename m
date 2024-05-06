@@ -1,32 +1,19 @@
-From: "oomfiee" <oomfiee@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mpvScripts.smartcopypaste-2
-Date: Mon, 06 May 2024 10:18:36 +0000
-Message-ID: <309528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: refactor runpath resolution
+Date: Mon, 06 May 2024 10:23:33 +0000
+Message-ID: <309518.r2040444981@nixpkgs.nixlore.dev>
+In-Reply-To: <309518@nixpkgs.nixlore.dev>
+References: <309518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309528
-X-GitHub-Login: oomfiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309518#pullrequestreview-2040444981
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Just like SmartCopyPaste but logs your clipboard and makes use of it...
+Looks good to me, but please do not merge this yet; I want to test it on hardware to make sure this doesn't subtly break somehow.
 
-**Metadata**
-
-* homepage URL: https://github.com/Eisa01/mpv-scripts
-* source URL: https://github.com/Eisa01/mpv-scripts?tab=readme-ov-file#smartcopypaste_ii
-* license: BSD 2-Clause License
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309528
+Reviewed-by: hexchen <hexchen@users.noreply.github.com>

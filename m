@@ -1,47 +1,42 @@
-From: "celeri" <celestin.bouchet@gmail.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/thermald: improve doc and code about configFile and adaptive
-Date: Mon, 06 May 2024 04:14:38 +0000
-Message-ID: <309455.patch.12e2e82939dc@nixpkgs.nixlore.dev>
-In-Reply-To: <309455@nixpkgs.nixlore.dev>
-References: <309455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.5.2 -> 0.5.3
+Date: Mon, 06 May 2024 04:18:26 +0000
+Message-ID: <309399.r2039959433@nixpkgs.nixlore.dev>
+In-Reply-To: <309399@nixpkgs.nixlore.dev>
+References: <309399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309455/commits/12e2e82939dc3fbece87cf79ba4a2548a4cef98d
-X-GitHub-Login: c-leri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309399#pullrequestreview-2039959433
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/thermald.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-index 25cfd9701628..fb7cf3735a7e 100644
---- a/nixos/modules/services/hardware/thermald.nix
-+++ b/nixos/modules/services/hardware/thermald.nix
-@@ -28,7 +28,13 @@ in
-       configFile = mkOption {
-         type = types.nullOr types.path;
-         default = null;
--        description = "the thermald manual configuration file.";
-+        description = ''
-+          The thermald manual configuration file.
-+
-+          Leave unspecified to run with the `--adaptive` flag instead which will have thermald use your computer's DPTF adaptive tables.
-+
-+          See `man thermald` for more information.
-+        '';
-       };
- 
-       package = mkPackageOption pkgs "thermald" { };
-@@ -49,8 +55,7 @@ in
-             --no-daemon \
-             ${optionalString cfg.debug "--loglevel=debug"} \
-             ${optionalString cfg.ignoreCpuidCheck "--ignore-cpuid-check"} \
--            ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
--            ${optionalString (cfg.configFile == null) "--adaptive"} \
-+            ${if cfg.configFile != null then "--config-file ${cfg.configFile}" else "--adaptive"} \
-             --dbus-enable
-         '';
-       };
+- [x] builds on NixOS unstable
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-309399]$ ./results/mpris-scrobbler/bin/mpris-scrobbler --help
+MPRIS scrobbler daemon, version 0.5.3
+Usage:
+  mpris-scrobbler		Start daemon
+Options:
+	--help			Display this help.
+	-h
+	--quiet			Do not output debugging messages.
+	-q
+	--verbose[=1-3]		Increase output verbosity to level:
+	-v			1 - Info messages.
+	-vv			2 - Debug messages.
+	-vvv			3 - Tracing messages.
+
+[nix-shell:~/.cache/nixpkgs-review/pr-309399]$ ./results/mpris-scrobbler/bin/mpris-scrobbler -vvv
+DEBUG   main::loading_config: ok
+DEBUG   main::loading_credentials: ok
+DEBUG   events::add_event:queue: skipping, track is invalid
+DEBUG   events::add_event:queue: skipping, track is invalid
+INFO    main::signal_received: SIGINT
+```
+- [x] binaries work in so far that `--help` section is output and credentials are loaded
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>

@@ -1,52 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.awkward-cpp: 32 -> 33
-Date: Mon, 06 May 2024 08:07:25 +0000
-Message-ID: <309489.patch.79e15fca8e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.awkward: 2.6.3 -> 2.6.4
+Date: Mon, 06 May 2024 08:07:26 +0000
+Message-ID: <309489.patch.681e0d87ad5d@nixpkgs.nixlore.dev>
 In-Reply-To: <309489@nixpkgs.nixlore.dev>
 References: <309489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489/commits/79e15fca8e76cf18fd0c7f58c9b268712712c052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489/commits/681e0d87ad5d222dbdfe144ebed31c75f0c2db37
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v33
+Diff: https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.3...v2.6.4
+
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.6.4
 ---
- pkgs/development/python-modules/awkward-cpp/default.nix | 8 ++++----
+ pkgs/development/python-modules/awkward/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index bd5c3197a097..e7d43e5cfae3 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,24 +11,24 @@
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index d347b623d407..31e92178427a 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -24,7 +24,7 @@
  
  buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "32";
-+  version = "33";
+   pname = "awkward";
+-  version = "2.6.3";
++  version = "2.6.4";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rYxa+GIG+w9DSxZ0nMXMppoVqI4WykPpHlbFzKd0IfA=";
-+    hash = "sha256-VQrevM0ynRjQLpUibQuJaYGI/TPkTwdFCULGkogZJ9g=";
+@@ -33,15 +33,15 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = "awkward";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zII5TZ0bzVEo5hTrLr45N7oL3lYhkCyNfZif+0vkEo4=";
++    hash = "sha256-hoNxNxWfoSlBg6CsKvgEknM4vd+rN/9EFD5nC2y45OA=";
    };
  
 -  nativeBuildInputs = [
 +  build-system = [
-     cmake
-     ninja
-     pybind11
-     scikit-build-core
-   ] ++ scikit-build-core.optional-dependencies.pyproject;
+     hatch-fancy-pypi-readme
+     hatchling
+   ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     numpy
-   ];
- 
+     awkward-cpp
+     fsspec
+     importlib-metadata

@@ -1,24 +1,45 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: add options for registering services
-Date: Mon, 06 May 2024 20:19:03 +0000
-Message-ID: <309084.c2096835231@nixpkgs.nixlore.dev>
-In-Reply-To: <309084@nixpkgs.nixlore.dev>
-References: <309084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.{astropy-healpix,reproject}: relax numpy deps, fix filterwarnings marker error
+Date: Mon, 06 May 2024 20:21:22 +0000
+Message-ID: <309523.c2096838808@nixpkgs.nixlore.dev>
+In-Reply-To: <309523@nixpkgs.nixlore.dev>
+References: <309523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309084#issuecomment-2096835231
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309523#issuecomment-2096838808
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I see.
+`python312Packages.spectral-cube` fails due to distutils and `python312Packages.pvextractor` fails because it depends on `spectral-cube`.
 
-I have an internal/private abstraction/module that also has static consul service registration and additionally spawns envoy sidecars if needed, so I might be a bit out of touch here.
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But I am also in the progress of migrating away from consul, so uhmm
+  4 packages failed to build:
 
-I am afraid I shouldn't review this because of that.
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
 
-Pinging the consul (package) maintainers, in hope they have time for the consul module:
-@adamcstephens @pradeepchhetri @vdemeester @nh2 @techknowlogick
+  18 packages built:
+
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.astropy-healpix
+- python311Packages.astropy-healpix.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.reproject
+- python311Packages.reproject.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.astropy-healpix
+- python312Packages.astropy-healpix.dist
+- python312Packages.reproject
+- python312Packages.reproject.dist

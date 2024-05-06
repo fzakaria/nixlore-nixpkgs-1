@@ -1,43 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.python-ecobee-api: 0.2.17 -> 0.2.18
-Date: Mon, 06 May 2024 21:14:12 +0000
-Message-ID: <309653.patch.af190e4d5781@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.python-ecobee-api: forma twith nixfmt
+Date: Mon, 06 May 2024 21:14:13 +0000
+Message-ID: <309653.patch.d6a01b6fa550@nixpkgs.nixlore.dev>
 In-Reply-To: <309653@nixpkgs.nixlore.dev>
 References: <309653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309653/commits/af190e4d57818f335d17d525d0fa9b8fba78baed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309653/commits/d6a01b6fa5502da23928b91e4adc21b9c4b00618
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nkgilley/python-ecobee-api/compare/refs/tags/0.2.17...0.2.18
-
-Changelog: https://github.com/nkgilley/python-ecobee-api/releases/tag/0.2.18
 ---
- pkgs/development/python-modules/python-ecobee-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-ecobee-api/default.nix             | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-ecobee-api/default.nix b/pkgs/development/python-modules/python-ecobee-api/default.nix
-index 789cbe264550..c91ae6ef2fde 100644
+index c91ae6ef2fde..ad51ef12d5c9 100644
 --- a/pkgs/development/python-modules/python-ecobee-api/default.nix
 +++ b/pkgs/development/python-modules/python-ecobee-api/default.nix
-@@ -8,7 +8,7 @@
+@@ -1,9 +1,10 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, requests
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  requests,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-ecobee-api";
--  version = "0.2.17";
-+  version = "0.2.18";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "nkgilley";
-     repo = "python-ecobee-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1+UEzdl+sFUfY7MySs9KOfmR122okAzPKePPfcurdDk=";
-+    hash = "sha256-WBVHlA7cAQGCFRNSANX6PqPQYMRw74GEAlTFwSBxVQU=";
+@@ -20,13 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-WBVHlA7cAQGCFRNSANX6PqPQYMRw74GEAlTFwSBxVQU=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    requests
+-  ];
++  dependencies = [ requests ];
+ 
+   # no tests implemented
+   doCheck = false;

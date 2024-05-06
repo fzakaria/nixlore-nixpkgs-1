@@ -1,17 +1,29 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.7 -> 0.21.8
-Date: Mon, 06 May 2024 03:33:53 +0000
-Message-ID: <309428.r2039913298@nixpkgs.nixlore.dev>
-In-Reply-To: <309428@nixpkgs.nixlore.dev>
-References: <309428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-auto-snapshot: init at 2.0.4
+Date: Mon, 06 May 2024 03:43:46 +0000
+Message-ID: <309449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309428#pullrequestreview-2039913298
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309449
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Init [btrfs-auto-snapshot](https://github.com/hunleyd/btrfs-auto-snapshot).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309449
+base-commit: 6ff120a5ca35080f0cb6c1101e7219802b089574

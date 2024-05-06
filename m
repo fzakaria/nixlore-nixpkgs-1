@@ -1,114 +1,87 @@
-From: "Patka" <69802930+patka-123@users.noreply.github.com>
+From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "maintainers: remove patka"
-Date: Mon, 06 May 2024 12:09:04 +0000
-Message-ID: <309545.patch.f1732f8c79c0@nixpkgs.nixlore.dev>
-In-Reply-To: <309545@nixpkgs.nixlore.dev>
-References: <309545@nixpkgs.nixlore.dev>
+Subject: Re: Flutter can't detect built-in Android Studio JDK (JBR) and connected device
+Date: Mon, 06 May 2024 12:09:23 +0000
+Message-ID: <309467.c2095867801@nixpkgs.nixlore.dev>
+In-Reply-To: <309467@nixpkgs.nixlore.dev>
+References: <309467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309545/commits/f1732f8c79c011a77d06978cee0ff2407ca878e0
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309467#issuecomment-2095867801
+X-GitHub-Login: RemcoSchrijver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                       | 6 ++++++
- pkgs/applications/networking/trayscale/default.nix    | 2 +-
- pkgs/by-name/pa/paratest/package.nix                  | 2 +-
- pkgs/by-name/pe/pest/package.nix                      | 2 +-
- pkgs/by-name/ph/phpactor/package.nix                  | 2 +-
- pkgs/by-name/ph/phpunit/package.nix                   | 2 +-
- pkgs/development/php-packages/phpinsights/default.nix | 2 +-
- 7 files changed, 12 insertions(+), 6 deletions(-)
+Can you provide a flake or nix file that allows for replicating your environment, because using my dev environments I cannot replicate this issue.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cd2b6eaacac0..76cfc3821275 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15394,6 +15394,12 @@
-     githubId = 72527881;
-     name = "PassiveLemon";
-   };
-+  patka = {
-+    email = "patka@patka.dev";
-+    github = "patka-123";
-+    githubId = 69802930;
-+    name = "patka";
-+  };
-   patricksjackson = {
-     email = "patrick@jackson.dev";
-     github = "patricksjackson";
-diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
-index 26e767ef9069..4571c91b77f2 100644
---- a/pkgs/applications/networking/trayscale/default.nix
-+++ b/pkgs/applications/networking/trayscale/default.nix
-@@ -50,7 +50,7 @@ buildGoModule rec {
-     description = "An unofficial GUI wrapper around the Tailscale CLI client";
-     homepage = "https://github.com/DeedleFake/trayscale";
-     license = licenses.mit;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ patka ];
-     mainProgram = "trayscale";
-   };
- }
-diff --git a/pkgs/by-name/pa/paratest/package.nix b/pkgs/by-name/pa/paratest/package.nix
-index 855db7c079d6..8961c70f551c 100644
---- a/pkgs/by-name/pa/paratest/package.nix
-+++ b/pkgs/by-name/pa/paratest/package.nix
-@@ -23,6 +23,6 @@
-     homepage = "https://github.com/paratestphp/paratest";
-     license = lib.licenses.mit;
-     mainProgram = "paratest";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ patka ];
-   };
- })
-diff --git a/pkgs/by-name/pe/pest/package.nix b/pkgs/by-name/pe/pest/package.nix
-index 7431914a48ee..6b7231ec8f8e 100644
---- a/pkgs/by-name/pe/pest/package.nix
-+++ b/pkgs/by-name/pe/pest/package.nix
-@@ -21,6 +21,6 @@ php.buildComposerProject (finalAttrs: {
-     homepage = "https://pestphp.com";
-     license = lib.licenses.mit;
-     mainProgram = "pest";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ patka ];
-   };
- })
-diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
-index 6e22a98ce2ec..80dc6f2e6f89 100644
---- a/pkgs/by-name/ph/phpactor/package.nix
-+++ b/pkgs/by-name/ph/phpactor/package.nix
-@@ -30,6 +30,6 @@ php.buildComposerProject (finalAttrs: {
-     homepage = "https://github.com/phpactor/phpactor";
-     license = lib.licenses.mit;
-     mainProgram = "phpactor";
--    maintainers = lib.teams.php.members;
-+    maintainers = [ lib.maintainers.patka ] ++ lib.teams.php.members;
-   };
- })
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index ef614ce0849c..e11c6812c4bf 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -22,6 +22,6 @@ php.buildComposerProject (finalAttrs: {
-     homepage = "https://phpunit.de";
-     license = lib.licenses.bsd3;
-     mainProgram = "phpunit";
--    maintainers = [ lib.maintainers.onny ] ++ lib.teams.php.members;
-+    maintainers = [ lib.maintainers.onny lib.maintainers.patka ] ++ lib.teams.php.members;
-   };
- })
-diff --git a/pkgs/development/php-packages/phpinsights/default.nix b/pkgs/development/php-packages/phpinsights/default.nix
-index 36b877d2413d..21d258a85391 100644
---- a/pkgs/development/php-packages/phpinsights/default.nix
-+++ b/pkgs/development/php-packages/phpinsights/default.nix
-@@ -25,6 +25,6 @@ php.buildComposerProject (finalAttrs: {
-     homepage = "https://phpinsights.com/";
-     license = lib.licenses.mit;
-     mainProgram = "phpinsights";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ patka ];
-   };
- })
+```
+[✓] Flutter (Channel stable, 3.19.4, on NixOS 24.05 (Uakari) 6.6.24, locale en_US.UTF-8)
+    • Flutter version 3.19.4 on channel stable at /nix/store/wiwqsx1cl7p5hqnxjdfj83fxiwav6xbj-flutter-wrapped-3.19.4-sdk-links
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision nixpkgs000 (), 1970-01-01 00:00:00
+    • Engine revision a5c24f538d
+    • Dart version 3.3.2
+    • DevTools version 2.31.1
+
+[✓] Android toolchain - develop for Android devices (Android SDK version 33.0.2)
+    • Android SDK at /nix/store/b9998grlb835879syniymh5g0v7h3c2y-android-sdk-env/share/android-sdk
+    • Platform android-33, build-tools 33.0.2
+    • ANDROID_HOME = /nix/store/b9998grlb835879syniymh5g0v7h3c2y-android-sdk-env/share/android-sdk
+    • ANDROID_SDK_ROOT = /nix/store/b9998grlb835879syniymh5g0v7h3c2y-android-sdk-env/share/android-sdk
+    • Java binary at: /nix/store/wllh79pkkw8l8b06jrv63y9rgvnvndhm-android-studio-stable-2023.2.1.24-unwrapped/jbr/bin/java
+    • Java version OpenJDK Runtime Environment (build 17.0.9+0-17.0.9b1087.7-11185874)
+    • All Android licenses accepted.
+
+[✓] Chrome - develop for the web
+    • CHROME_EXECUTABLE = /home/remco/.nix-profile/bin/chromium
+
+[✓] Linux toolchain - develop for Linux desktop
+    • clang version 17.0.6
+    • cmake version 3.29.2
+    • ninja version 1.11.1
+    • pkg-config version 0.29.2
+
+[✓] Android Studio (version 2023.1)
+    • Android Studio at /nix/store/51qj1qsns3arj8lj3izngkb7vxk1zcnw-android-studio-stable-2023.1.1.26-unwrapped
+    • Flutter plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/9212-flutter
+    • Dart plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/6351-dart
+    • Java version OpenJDK Runtime Environment (build 17.0.7+0-17.0.7b1000.6-10550314)
+
+[✓] Android Studio (version 2023.2)
+    • Android Studio at /nix/store/wllh79pkkw8l8b06jrv63y9rgvnvndhm-android-studio-stable-2023.2.1.24-unwrapped
+    • Flutter plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/9212-flutter
+    • Dart plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/6351-dart
+    • Java version OpenJDK Runtime Environment (build 17.0.9+0-17.0.9b1087.7-11185874)
+
+[✓] IntelliJ IDEA Ultimate Edition (version 2023.3)
+    • IntelliJ at /nix/store/zqmd2kcmk2pzz0z5lj1n37fplciq7p74-idea-ultimate-2023.3.1/idea-ultimate
+    • Flutter plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/9212-flutter
+    • Dart plugin can be installed from:
+      🔨 https://plugins.jetbrains.com/plugin/6351-dart
+
+[✓] Connected device (2 available)
+    • Linux (desktop) • linux  • linux-x64      • NixOS 24.05 (Uakari) 6.6.24
+    • Chrome (web)    • chrome • web-javascript • Chromium 123.0.6312.86
+
+[✓] Network resources
+    • All expected network resources are available.
+
+• No issues found!
+```
+
+With nix-info:
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.24, NixOS, 24.05 (Uakari), 24.05.20240403.fd281bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/n2g5cqwv8qf5p6vjxny6pg3blbdij12k-source`
+```

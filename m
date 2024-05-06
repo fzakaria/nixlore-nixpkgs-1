@@ -1,31 +1,22 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: code-cursor
-Date: Mon, 06 May 2024 11:56:25 +0000
-Message-ID: <309541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jiwer: 3.0.3 -> 3.04
+Date: Mon, 06 May 2024 11:56:55 +0000
+Message-ID: <309471.c2095842386@nixpkgs.nixlore.dev>
+In-Reply-To: <309471@nixpkgs.nixlore.dev>
+References: <309471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309541
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309471#issuecomment-2095842386
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-This is Code OSS fork with builtin AI code generator
+Result of `nixpkgs-review pr 309471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  4 packages built:
 
-* homepage URL: https://cursor.sh/
-* source URL: https://github.com/getcursor/cursor (I haven't idea how to get direct link from it)
-* license: mit, unfree (I guess)
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309541
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python312Packages.jiwer
+- python312Packages.jiwer.dist

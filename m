@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.11 -> 0.0.12
-Date: Mon, 06 May 2024 14:24:21 +0000
-Message-ID: <309546.merged.1715005461@nixpkgs.nixlore.dev>
-In-Reply-To: <309546@nixpkgs.nixlore.dev>
-References: <309546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.6 -> 1.1.7
+Date: Mon, 06 May 2024 14:25:47 +0000
+Message-ID: <309515.r2040917365@nixpkgs.nixlore.dev>
+In-Reply-To: <309515@nixpkgs.nixlore.dev>
+References: <309515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309546
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309515#pullrequestreview-2040917365
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34b9c051c30286724191843e32eaf961ca29e181.
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

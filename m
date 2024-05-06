@@ -1,31 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Subject: Re: [PATCH 0/6] Refactor postPatch in handheld-daemon and hidapi
 Date: Mon, 06 May 2024 18:13:09 +0000
-Message-ID: <309424.rc1591384218@nixpkgs.nixlore.dev>
-In-Reply-To: <309424.patch.9d7a729277d7@nixpkgs.nixlore.dev>
-References: <309424@nixpkgs.nixlore.dev> <309424.patch.9d7a729277d7@nixpkgs.nixlore.dev>
+Message-ID: <309530.rc1591384206@nixpkgs.nixlore.dev>
+In-Reply-To: <309530.patch.5a4e1aa2f8ab@nixpkgs.nixlore.dev>
+References: <309530@nixpkgs.nixlore.dev> <309530.patch.5a4e1aa2f8ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#discussion_r1591384218
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309530#discussion_r1591384206
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -360,14 +360,15 @@ in
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -34,15 +34,17 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
->          # If the empty string is assigned to this option, the list of commands to start is reset, prior assignments of this option will have no effect.
->          ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
->          # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
->          ExecReload = [ "" ''${cfg.package}/bin/caddy reload ${runOptions} --force'' ];
->          User = cfg.user;
->          Group = cfg.group;
-> -        ReadWriteDirectories = cfg.dataDir;
-> +        ReadWritePaths = [ cfg.dataDir ];
+> +      --replace-fail /bin/chmod ${toybox}/bin/chmod
+> +
+>      # handheld-daemon contains a fork of the python module `hid`, so this hook
+>      # is borrowed from the `hid` derivation.
+> +    substituteInPlace src/hhd/controller/lib/hid.py \
+> +      --replace-fail libhidapi ${hidapi}/lib/libhidapi
+> +
+>      hidapi=${hidapi}/lib/
 
-```suggestion
-        ReadWritePaths = cfg.dataDir;
-```
-
-Why did you make this a list?
+Why isn't the `substituteInPlace` using this variable?

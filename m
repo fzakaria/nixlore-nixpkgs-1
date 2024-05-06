@@ -1,19 +1,22 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: include `pulseaudio` in fhs
-Date: Mon, 06 May 2024 08:24:56 +0000
-Message-ID: <309485.r2040249123@nixpkgs.nixlore.dev>
-In-Reply-To: <309485@nixpkgs.nixlore.dev>
-References: <309485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.peaqevcore: 19.9.2 -> 19.9.4
+Date: Mon, 06 May 2024 08:25:31 +0000
+Message-ID: <309495.c2095441867@nixpkgs.nixlore.dev>
+In-Reply-To: <309495@nixpkgs.nixlore.dev>
+References: <309495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309485#pullrequestreview-2040249123
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309495#issuecomment-2095441867
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Makes sense! Thanks for the links too 🔥
+  4 packages built:
 
-Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist
+- python312Packages.peaqevcore
+- python312Packages.peaqevcore.dist

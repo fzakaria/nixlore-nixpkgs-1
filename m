@@ -1,45 +1,39 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "lhanson" <lhanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greetd.tuigreet: 0.8.0 -> 0.9.0
-Date: Mon, 06 May 2024 16:44:35 +0000
-Message-ID: <309601.patch.b3b44121d5d7@nixpkgs.nixlore.dev>
-In-Reply-To: <309601@nixpkgs.nixlore.dev>
-References: <309601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siril: 1.2.0 -> 1.2.1
+Date: Mon, 06 May 2024 16:49:11 +0000
+Message-ID: <309602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309601/commits/b3b44121d5d7753c6bc79065c07878c0041d2994
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309602
+X-GitHub-Login: lhanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apognu/tuigreet/releases/tag/0.9.0
+## Description of changes
 
-Diff: https://github.com/apognu/tuigreet/compare/0.8.0...0.9.0
+Upgrade to latest upstream release: https://siril.org/download/2024-01-26-siril-1.2.1/
+
+Add support for libcurl to enable features such as [photometric color calibration](https://siril.readthedocs.io/en/stable/processing/colors.html#photometric-color-calibration).
+
+Remove exiv patch which has since been [merged](https://gitlab.com/free-astro/siril/-/commit/713b1d9c6edd9c7e0e00bd4ed05101cede6590bf) upstream.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/display-managers/greetd/tuigreet.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/greetd/tuigreet.nix b/pkgs/applications/display-managers/greetd/tuigreet.nix
-index 2a6a4c6ef782..d0aebc5921b9 100644
---- a/pkgs/applications/display-managers/greetd/tuigreet.nix
-+++ b/pkgs/applications/display-managers/greetd/tuigreet.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tuigreet";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "apognu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-8/2I6bk29/GqZ1ACuN9RgBiGAy7yt0iw2fagHfu4/BI=";
-+    sha256 = "sha256-o1NPwZ2gvFxq988RhLz/6ucL4qb2dGtMdhNvAbQzIvg=";
-   };
- 
--  cargoSha256 = "sha256-fOs9a0/1c8Kh4JA5up3XSQ+km/FwSYzl0w4UDL4yU4M=";
-+  cargoSha256 = "sha256-dfzNRs3NOtHoWBq6tx3DjL2knNwsdxBmjqJbPzQJifQ=";
- 
-   meta = with lib; {
-     description = "Graphical console greeter for greetd";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309602
+base-commit: e577daf8ba32782c5ef85b5635733902bbf85e53

@@ -1,40 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.torchmetrics: 1.3.2 -> 1.4.0
-Date: Mon, 06 May 2024 12:50:35 +0000
-Message-ID: <309553.c2095946567@nixpkgs.nixlore.dev>
-In-Reply-To: <309553@nixpkgs.nixlore.dev>
-References: <309553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
+Date: Mon, 06 May 2024 12:54:35 +0000
+Message-ID: <309130.c2095954173@nixpkgs.nixlore.dev>
+In-Reply-To: <309130@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309553#issuecomment-2095946567
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#issuecomment-2095954173
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309553` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-
-  4 packages failed to build:
-
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-
-  10 packages built:
-
-- python311Packages.pretty-errors
-- python311Packages.pretty-errors.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.pretty-errors
-- python312Packages.pretty-errors.dist
+You can apply the formatting suggestions by running `nix run nixpkgs#nixfmt-rfc-style -- pkgs/applications/misc/ideamaker/default.nix` that way you will automatically comply with RFC 0166

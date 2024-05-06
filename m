@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Mon, 06 May 2024 14:51:08 +0000
-Message-ID: <306447.rc1591130272@nixpkgs.nixlore.dev>
-In-Reply-To: <306447.rc1579904139@nixpkgs.nixlore.dev>
-References: <306447@nixpkgs.nixlore.dev> <306447.rc1579904139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.customtkinter: init at 5.2.2
+Date: Mon, 06 May 2024 15:20:39 +0000
+Message-ID: <306344.c2096287620@nixpkgs.nixlore.dev>
+In-Reply-To: <306344@nixpkgs.nixlore.dev>
+References: <306344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306447#discussion_r1591130272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306344#issuecomment-2096287620
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +      }
-> +      # FIXME: Fails due to weird Gio.file_parse_name() behavior.
-> +      sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
-> +    ''
-> +    + lib.optionalString (!faacSupport) ''
-> +      substituteInPlace tests/testcases/gui_integration.py --replace-warn \
-> +        "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
-> +        "for encoder in ['fdkaacenc', 'avenc_aac']:"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think you missed this by accident
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3892

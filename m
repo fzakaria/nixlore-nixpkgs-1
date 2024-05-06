@@ -1,15 +1,108 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.47 -> 0.48
-Date: Mon, 06 May 2024 21:16:13 +0000
-Message-ID: <309627.merged.1715030173@nixpkgs.nixlore.dev>
-In-Reply-To: <309627@nixpkgs.nixlore.dev>
-References: <309627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.40.1 -> 4.40.2
+Date: Mon, 06 May 2024 21:19:10 +0000
+Message-ID: <309632.c2096941853@nixpkgs.nixlore.dev>
+In-Reply-To: <309632@nixpkgs.nixlore.dev>
+References: <309632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309627
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309632#issuecomment-2096941853
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb52d2830c296f9bf5948c555d8e8cf84be20eb.
+Result of `nixpkgs-review pr 309632` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+
+  34 packages failed to build:
+
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  46 packages built:
+
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- rclip
+- rclip.dist

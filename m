@@ -1,13 +1,13 @@
-From: "zvolin" <zvolin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tiny-dfr: init at 0.2.0
-Date: Sun, 05 May 2024 18:13:07 +0000
-Message-ID: <277549.rc1590378117@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 16:04:27 +0000
+Message-ID: <277549.rc1591226494@nixpkgs.nixlore.dev>
 In-Reply-To: <277549.rc1569228300@nixpkgs.nixlore.dev>
 References: <277549@nixpkgs.nixlore.dev> <277549.rc1569228300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277549#discussion_r1590378117
-X-GitHub-Login: zvolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277549#discussion_r1591226494
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  postConfigure = ''
 
-is this blocking an addition of this pkg? I would personally go with patch phase since there is no real support for configuration upstream, however I don't think it's really essential
+There's no real support for patching upstream either, but the fact is that we have a configure phase, and replacing placeholder paths with environment-specific ones is exactly what the configure phase is for.  I don't intend to change it.

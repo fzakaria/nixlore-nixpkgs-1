@@ -1,15 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: direct links to tarballs from www.kernel.org are broken (e.g. keyutils-1.6.3.tar.gz)
-Date: Mon, 06 May 2024 15:20:18 +0000
-Message-ID: <309194.closed.1715008818@nixpkgs.nixlore.dev>
-In-Reply-To: <309194@nixpkgs.nixlore.dev>
-References: <309194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diebahn: 2.4.0 -> 2.5.0
+Date: Mon, 06 May 2024 15:21:02 +0000
+Message-ID: <309229.c2096288360@nixpkgs.nixlore.dev>
+In-Reply-To: <309229@nixpkgs.nixlore.dev>
+References: <309229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309194
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309229#issuecomment-2096288360
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 309229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- diebahn

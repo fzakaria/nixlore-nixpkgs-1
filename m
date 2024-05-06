@@ -1,32 +1,41 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-full: disable avisynth on Darwin
-Date: Mon, 06 May 2024 01:23:46 +0000
-Message-ID: <309423.patch.b72561a39469@nixpkgs.nixlore.dev>
-In-Reply-To: <309423@nixpkgs.nixlore.dev>
-References: <309423@nixpkgs.nixlore.dev>
+Subject: Re: TETR.IO (PLUS) - "WebGL crashes" when showing tooltips
+Date: Mon, 06 May 2024 01:24:32 +0000
+Message-ID: <309293.c2095049110@nixpkgs.nixlore.dev>
+In-Reply-To: <309293@nixpkgs.nixlore.dev>
+References: <309293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309423/commits/b72561a394695ef56f06ff169d693594c172daa3
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309293#issuecomment-2095049110
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/309417
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Perhaps this is a bug with electron 29? Does this happen with any other electron app?
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 92a28d8a7705..c8d62f2917dc 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -40,7 +40,7 @@
- , withAss ? withHeadlessDeps && stdenv.hostPlatform == stdenv.buildPlatform # (Advanced) SubStation Alpha subtitle rendering
- , withAudioToolbox ? withHeadlessDeps && stdenv.isDarwin # Apple AudioToolbox
- , withAvFoundation ? withHeadlessDeps && stdenv.isDarwin # Apple AVFoundation framework
--, withAvisynth ? withFullDeps # AviSynth script files reading
-+, withAvisynth ? withFullDeps && !stdenv.isDarwin # AviSynth script files reading; Darwin currently broken because libdevil fails to build
- , withBluray ? withFullDeps # BluRay reading
- , withBs2b ? withFullDeps # bs2b DSP library
- , withBzlib ? withHeadlessDeps
+It's electron 29. 30 doesn't work, and reverting to 28 fixes the crash on one of my machines, and the wayland lag on another.
+
+```diff
+diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
+index f07299b37cc3..9d805c513d05 100644
+--- a/pkgs/by-name/te/tetrio-desktop/package.nix
++++ b/pkgs/by-name/te/tetrio-desktop/package.nix
+@@ -5,11 +5,15 @@
+ , makeWrapper
+ , callPackage
+ , addOpenGLRunpath
+-, electron
++, electron_28
+ , withTetrioPlus ? false
+ , tetrio-plus ? null
+ }:
+ 
++let
++  electron = electron_28;
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tetrio-desktop";
+   version = "9.0.0";
+```

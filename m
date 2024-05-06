@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whitesur-cursors: fix version, do small cleanup
-Date: Mon, 06 May 2024 16:51:57 +0000
-Message-ID: <309298.rc1591291451@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 16:53:37 +0000
+Message-ID: <309298.rc1591294491@nixpkgs.nixlore.dev>
 In-Reply-To: <309298.rc1591169864@nixpkgs.nixlore.dev>
 References: <309298@nixpkgs.nixlore.dev> <309298.rc1591169864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591291451
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309298#discussion_r1591294491
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    install -dm 755 $out/share/icons/WhiteSur-cursors
 > +    mkdir -p $out/share/icons/WhiteSur-cursors
 
-Note that this is not `install -D`, but `install -d`, which, AFAIK is just directory creation.
-Sadly, `install -D` doesn't support moving nested directories, that's why I had to use `cp`.
+So since there is nothing wrong with it, why do you want to change it?

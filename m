@@ -1,19 +1,25 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: propagate desktop file & set `mainProgram` for studio version
-Date: Mon, 06 May 2024 10:32:54 +0000
-Message-ID: <309514.c2095674419@nixpkgs.nixlore.dev>
-In-Reply-To: <309514@nixpkgs.nixlore.dev>
-References: <309514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zx: 7.2.3 -> 8.1.2
+Date: Mon, 06 May 2024 10:33:17 +0000
+Message-ID: <309121.rc1590820886@nixpkgs.nixlore.dev>
+In-Reply-To: <309121@nixpkgs.nixlore.dev>
+References: <309121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309514#issuecomment-2095674419
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309121#discussion_r1590820886
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please drop the first commit, we don't use nixpkgs-fmt in nixpkgs. Also, isn't there some overlap with #278164? (Though maybe that doesn't matter since there's not much activity on the other PR)
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -238,6 +238,13 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `unrar` was updated to v7. See [changelog](https://www.rarlab.com/unrar7notes.htm) for more information.
+>  
+> +- `zx` was updated to v8, which introduces several breaking changes, namely:
+> +  `$.verbose` now defaults to `false` (but errors are still printed to `stderr`);
+> +  `ssh` API was dropped in favor of using the [webpod](https://github.com/webpod/webpod) package;
+> +  `powershell` is not automatically setup on Windows by default anymore;
 
-Yeah, it's basically the same thing, but the other PR seems abandoned :(
-
-Will drop the fmt commit
+is this relevant, since nixpkgs doesn't support windows ?

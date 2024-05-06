@@ -1,19 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabird: 0.2.2 -> 0.3.2
-Date: Mon, 06 May 2024 11:51:25 +0000
-Message-ID: <309525.c2095832332@nixpkgs.nixlore.dev>
-In-Reply-To: <309525@nixpkgs.nixlore.dev>
-References: <309525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonDS: 0.9.5-unstable-2024-04-18 -> 0.9.5-unstable-2024-05-05
+Date: Mon, 06 May 2024 11:53:07 +0000
+Message-ID: <309445.c2095835190@nixpkgs.nixlore.dev>
+In-Reply-To: <309445@nixpkgs.nixlore.dev>
+References: <309445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309525#issuecomment-2095832332
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309445#issuecomment-2095835190
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- seabird
+@ofborg build pkgsCross.mingwW64.melonDS

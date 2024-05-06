@@ -1,53 +1,64 @@
-From: "aca" <aca@users.noreply.github.com>
+From: "Kyungrok Chung" <acadx0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Mon, 06 May 2024 12:30:27 +0000
-Message-ID: <309551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: add extraSetFlags to configure daemon
+Date: Mon, 06 May 2024 12:30:28 +0000
+Message-ID: <309551.patch.81a58be20b46@nixpkgs.nixlore.dev>
+In-Reply-To: <309551@nixpkgs.nixlore.dev>
+References: <309551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551/commits/81a58be20b4634615d17df3466ba65714a24d626
 X-GitHub-Login: aca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`services.tailscale.extraUpFlags` is valid only when `services.tailscale.authKeyFile` is set.
-This change makes `extraUpFlags` work without `authKeyFile`.
-`extraUpFlags` can be used to configure tailscale daemon and `authKey` is not an required option.
-
-Fix https://github.com/nixos/nixpkgs/issues/276912
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/tailscale.nix | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309551
-base-commit: 2e31c3a7e9825ec1ef087b5db2b801e1a9fb6f3b
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index a79e47d8491b..a690dc610e82 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -61,12 +61,21 @@ in {
+     };
+ 
+     extraUpFlags = mkOption {
+-      description = "Extra flags to pass to {command}`tailscale up`.";
++      description = ''
++        Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
++      '';
+       type = types.listOf types.str;
+       default = [];
+       example = ["--ssh"];
+     };
+ 
++    extraSetFlags = mkOption {
++      description = "Extra flags to pass to {command}`tailscale set`.";
++      type = types.listOf types.str;
++      default = [];
++      example = ["--advertise-exit-node"];
++    };
++
+     extraDaemonFlags = mkOption {
+       description = "Extra flags to pass to {command}`tailscaled`.";
+       type = types.listOf types.str;
+@@ -120,6 +129,18 @@ in {
+       '';
+     };
+ 
++    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
++      after = ["tailscaled.service"];
++      wants = ["tailscaled.service"];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++      };
++      script = ''
++        ${cfg.package}/bin/tailscale set ${escapeShellArgs cfg.extraSetFlags}
++      '';
++    };
++
+     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
+       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
+       "net.ipv6.conf.all.forwarding" = mkOverride 97 true;

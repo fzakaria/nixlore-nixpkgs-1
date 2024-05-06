@@ -1,15 +1,22 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: Add as passthru.tests to critical dependencies
-Date: Mon, 06 May 2024 12:19:05 +0000
-Message-ID: <309548.c2095887636@nixpkgs.nixlore.dev>
-In-Reply-To: <309548@nixpkgs.nixlore.dev>
-References: <309548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jiwer: 3.0.3 -> 3.04
+Date: Mon, 06 May 2024 12:20:36 +0000
+Message-ID: <309544.c2095890539@nixpkgs.nixlore.dev>
+In-Reply-To: <309544@nixpkgs.nixlore.dev>
+References: <309544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309548#issuecomment-2095887636
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309544#issuecomment-2095890539
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @timokau @omasanori @collares @7c6f434c
+Result of `nixpkgs-review pr 309544` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python312Packages.jiwer
+- python312Packages.jiwer.dist

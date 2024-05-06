@@ -1,30 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.rns: 0.7.3 -> 0.7.4
-Date: Mon, 06 May 2024 08:32:09 +0000
-Message-ID: <309498.c2095452772@nixpkgs.nixlore.dev>
-In-Reply-To: <309498@nixpkgs.nixlore.dev>
-References: <309498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.3 -> 2.6.4
+Date: Mon, 06 May 2024 08:33:03 +0000
+Message-ID: <309489.c2095454166@nixpkgs.nixlore.dev>
+In-Reply-To: <309489@nixpkgs.nixlore.dev>
+References: <309489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309498#issuecomment-2095452772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489#issuecomment-2095454166
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309489` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages built:
+  4 packages failed to build:
 
-- python311Packages.lxmf
-- python311Packages.lxmf.dist
-- python311Packages.nomadnet
-- python311Packages.nomadnet.dist
-- python311Packages.rns
-- python311Packages.rns.dist
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- python312Packages.rns
-- python312Packages.rns.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+
+  22 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist

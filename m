@@ -1,44 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.torchmetrics: 1.3.2 -> 1.4.0
-Date: Mon, 06 May 2024 12:43:04 +0000
-Message-ID: <309553.c2095932715@nixpkgs.nixlore.dev>
-In-Reply-To: <309553@nixpkgs.nixlore.dev>
-References: <309553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
+Date: Mon, 06 May 2024 12:45:58 +0000
+Message-ID: <309130.rc1590966455@nixpkgs.nixlore.dev>
+In-Reply-To: <309130.r2040703275@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev> <309130.r2040703275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309553#issuecomment-2095932715
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#discussion_r1590966455
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.raise3d.com/ideamaker/";
+> +    description = "Raise3D's 3D slicer software";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
+> +    maintainers = with maintainers; [ cjshearer ];
 
-  6 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  4 packages failed to build:
-
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
-
-  10 packages built:
-
-- python311Packages.pretty-errors
-- python311Packages.pretty-errors.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.pretty-errors
-- python312Packages.pretty-errors.dist
+```suggestion
+  meta = {
+    homepage = "https://www.raise3d.com/ideamaker/";
+    description = "Raise3D's 3D slicer software";
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    license = lib.licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    maintainers = with lib.maintainers; [ cjshearer ];
+```

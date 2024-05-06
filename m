@@ -1,44 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.awkward: 2.6.3 -> 2.6.4
-Date: Mon, 06 May 2024 08:37:39 +0000
-Message-ID: <309489.c2095461586@nixpkgs.nixlore.dev>
-In-Reply-To: <309489@nixpkgs.nixlore.dev>
-References: <309489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 0.10.0.20240502 -> 0.10.0.20240506
+Date: Mon, 06 May 2024 08:38:31 +0000
+Message-ID: <309497.c2095463001@nixpkgs.nixlore.dev>
+In-Reply-To: <309497@nixpkgs.nixlore.dev>
+References: <309497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309489#issuecomment-2095461586
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309497#issuecomment-2095463001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309489` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages built:
+  2 packages marked as broken and skipped:
 
-- python311Packages.awkward
-- python311Packages.awkward-cpp
-- python311Packages.awkward-cpp.dist
-- python311Packages.awkward.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.awkward
-- python312Packages.awkward-cpp
-- python312Packages.awkward-cpp.dist
-- python312Packages.awkward.dist
-- python312Packages.correctionlib
-- python312Packages.correctionlib.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+
+  13 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

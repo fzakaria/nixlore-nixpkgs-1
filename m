@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teamspeak_client: add ts3Plugins support, ts3-crosstalk: init at 1.6.3.111601-unstable-2024-04-22
-Date: Mon, 06 May 2024 09:48:37 +0000
-Message-ID: <305852.c2095588811@nixpkgs.nixlore.dev>
-In-Reply-To: <305852@nixpkgs.nixlore.dev>
-References: <305852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-dnsmasq-exporter: 0.2.0 -> unstable-2024-04-22
+Date: Mon, 06 May 2024 19:35:07 +0000
+Message-ID: <305960.r2041533260@nixpkgs.nixlore.dev>
+In-Reply-To: <305960@nixpkgs.nixlore.dev>
+References: <305960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852#issuecomment-2095588811
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305960#pullrequestreview-2041533260
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to get at least one plugin packaged before I merge this.
+Approved.
 
-I have crosstalk packaged but it requires quite a bit of patching to build with modern compilers and also a bump to a new SDK. I have proposed them upstream but the maintainer has been unresponsive unfortunately.
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

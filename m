@@ -1,206 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.1.13 -> 1.1.14
-Date: Mon, 06 May 2024 18:13:27 +0000
-Message-ID: <309160.c2096631428@nixpkgs.nixlore.dev>
-In-Reply-To: <309160@nixpkgs.nixlore.dev>
-References: <309160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: ReadWriteDirectories -> ReadWritePaths
+Date: Mon, 06 May 2024 18:13:50 +0000
+Message-ID: <309424.rc1591384812@nixpkgs.nixlore.dev>
+In-Reply-To: <309424.patch.9d7a729277d7@nixpkgs.nixlore.dev>
+References: <309424@nixpkgs.nixlore.dev> <309424.patch.9d7a729277d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309160#issuecomment-2096631428
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309424#discussion_r1591384812
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@
-A
-n
-d
-e
-r
-s
-o
-n
-T
-o
-r
-r
-e
-s
- 
-m
-e
-r
-g
-e
- 
-f
-a
-i
-l
-e
-d
-:
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -170,7 +170,7 @@ in {
+>          PrivateDevices = true;
+>          ProtectHome = true;
+>          ProtectSystem = "full";
+> -        ReadWriteDirectories = cfg.dataDir;
+> +        ReadWritePaths = [ cfg.dataDir ];
 
+```suggestion
+        ReadWritePaths = cfg.dataDir;
+```
 
-`
-`
-`
-
-
-4
-0
-3
- 
-F
-o
-r
-b
-i
-d
-d
-e
-n
-:
- 
-{
-"
-m
-e
-s
-s
-a
-g
-e
-"
-:
-"
-R
-e
-s
-o
-u
-r
-c
-e
- 
-n
-o
-t
- 
-a
-c
-c
-e
-s
-s
-i
-b
-l
-e
- 
-b
-y
- 
-i
-n
-t
-e
-g
-r
-a
-t
-i
-o
-n
-"
-,
-"
-d
-o
-c
-u
-m
-e
-n
-t
-a
-t
-i
-o
-n
-_
-u
-r
-l
-"
-:
-"
-h
-t
-t
-p
-s
-:
-/
-/
-d
-o
-c
-s
-.
-g
-i
-t
-h
-u
-b
-.
-c
-o
-m
-/
-r
-e
-s
-t
-/
-p
-u
-l
-l
-s
-/
-p
-u
-l
-l
-s
-#
-m
-e
-r
-g
-e
--
-a
--
-p
-u
-l
-l
--
-r
-e
-q
-u
-e
-s
-t
-"
-}
-
-
-`
-`
-`
+Same as above.

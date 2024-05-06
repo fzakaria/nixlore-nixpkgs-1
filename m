@@ -1,20 +1,15 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "iamcult" <iamcult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn2nix local dependencies; help needed to add rquickshare
-Date: Mon, 06 May 2024 16:28:11 +0000
-Message-ID: <307840.c2096442061@nixpkgs.nixlore.dev>
-In-Reply-To: <307840@nixpkgs.nixlore.dev>
-References: <307840@nixpkgs.nixlore.dev>
+Subject: Re: SDDM does not inherit XKB layout
+Date: Mon, 06 May 2024 16:33:15 +0000
+Message-ID: <307882.c2096450257@nixpkgs.nixlore.dev>
+In-Reply-To: <307882@nixpkgs.nixlore.dev>
+References: <307882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307840#issuecomment-2096442061
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307882#issuecomment-2096450257
+X-GitHub-Login: iamcult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there is but yarn2nix is the only thing that supports it.
-
-https://github.com/NixOS/nixpkgs/blob/master/doc%2Flanguages-frameworks%2Fjavascript.section.md
-There's an example for how the pkgConfig property is used in there, but I *think* you can just replace it with the new derivation.
-
-pkgConfig.core_libs = derivation
+It worked for me (I had confused layout with variant) to choose the variant, I don't see why the layout would act differently.

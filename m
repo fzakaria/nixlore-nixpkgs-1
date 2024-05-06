@@ -1,21 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support/php: reorganize files
-Date: Mon, 06 May 2024 20:59:23 +0000
-Message-ID: <309605.rc1591550152@nixpkgs.nixlore.dev>
+Date: Mon, 06 May 2024 21:00:14 +0000
+Message-ID: <309605.rc1591550933@nixpkgs.nixlore.dev>
 In-Reply-To: <309605.patch.3d155494e45d@nixpkgs.nixlore.dev>
 References: <309605@nixpkgs.nixlore.dev> <309605.patch.3d155494e45d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605#discussion_r1591550152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605#discussion_r1591550933
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -1,5 +1,6 @@
->  { stdenv
->  , config
-> +, callPackage
+> @@ -46,15 +47,16 @@
+>  , fetchpatch
+>  }:
+>  
+> -lib.makeScope pkgs.newScope (self: with self; {
+> +lib.makeScope pkgs.newScope (self: with self; let
 
-You need to use `callPackage` from the scope (`self`). It should be brought in by the `with` statement.
+Maybe we should replace `with self;` with `let inherit (self) callPackage mkExtension …; in` to avoid accidental shadowing by the top-level arguments.

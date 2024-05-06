@@ -1,54 +1,39 @@
-From: "guzz46" <guzz46@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix package manager segmentation faults on linux_lqx
-Date: Mon, 06 May 2024 08:58:15 +0000
-Message-ID: <309508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.evafast: Specify upstream branch in `updateScript`
+Date: Mon, 06 May 2024 08:58:48 +0000
+Message-ID: <309509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309508
-X-GitHub-Login: guzz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309509
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The nix package manager segmentation faults when running the liquorix kernel
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install linux_lqx
-2. Reboot into linux_lqx
-3. Open a terminal and run any nix command
+Specified `mpvScripts.evafast.updateScript`'s `branch` argument.
 
-### Expected behavior
-The nix package manager to function
+The upstream repo's `HEAD` points to branch `master`,
+whereas the currently-packaged version comes from branch `rewrite`
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+@purrpurrn This will need updating once upstream merges `rewrite` into `master`.
 
-### Additional context
-Add any other context about the problem here.
 
-### Notify maintainers
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.9, NixOS, 24.05 (Uakari), 24.05pre621993.25865a40d14b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Ran `nix-shell maintainers/scripts/update.nix --argstr package mpvScripts.evafast`
+  confirmed the `updateScript` now behaves as desired
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309508
+GitHub: https://github.com/NixOS/nixpkgs/pull/309509
+base-commit: d134ec1ad324337bb1285ee862a9d536ad4db8ec

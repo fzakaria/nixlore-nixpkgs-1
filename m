@@ -1,19 +1,26 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jaxlib-bin: mark as broken on x86_64-darwin
-Date: Tue, 07 May 2024 23:08:27 +0000
-Message-ID: <309965.r2044343950@nixpkgs.nixlore.dev>
-In-Reply-To: <309965@nixpkgs.nixlore.dev>
-References: <309965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aioautomower: 2024.4.4 -> 2024.5.0
+Date: Tue, 07 May 2024 23:08:31 +0000
+Message-ID: <309638.c2099454604@nixpkgs.nixlore.dev>
+In-Reply-To: <309638@nixpkgs.nixlore.dev>
+References: <309638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309965#pullrequestreview-2044343950
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309638#issuecomment-2099454604
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309638` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-fine by me. i'm not aware of anyone maintaining the x86_64-darwin version of this anymore
+  1 package failed to build:
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+- home-assistant-component-tests.husqvarna_automower
+
+  4 packages built:
+
+- python311Packages.aioautomower
+- python311Packages.aioautomower.dist
+- python312Packages.aioautomower
+- python312Packages.aioautomower.dist

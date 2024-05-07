@@ -1,31 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/70] python312Packages.dissect-target: remove whitespace
-Date: Tue, 07 May 2024 22:20:42 +0000
-Message-ID: <309958.patch.ad05b7bed344@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/70] python311Packages.flow-record: refactor
+Date: Tue, 07 May 2024 22:20:43 +0000
+Message-ID: <309958.patch.0676b7aea3fc@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/ad05b7bed344c82e098c35762b99a6628f6b2487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/0676b7aea3fc7c7df66887264da7b715b80b9a49
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect-target/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/flow-record/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-target/default.nix b/pkgs/development/python-modules/dissect-target/default.nix
-index f5a70b531835..a8fdd93b879f 100644
---- a/pkgs/development/python-modules/dissect-target/default.nix
-+++ b/pkgs/development/python-modules/dissect-target/default.nix
-@@ -151,7 +151,7 @@ buildPythonPackage rec {
-   lib.optional stdenv.hostPlatform.isDarwin "test_fs_attrs_no_os_listxattr";
+diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
+index fa28bedafaaa..730842f880cf 100644
+--- a/pkgs/development/python-modules/flow-record/default.nix
++++ b/pkgs/development/python-modules/flow-record/default.nix
+@@ -9,7 +9,6 @@
+ , pythonOlder
+ , setuptools
+ , setuptools-scm
+-, wheel
+ , zstandard
+ }:
  
-   disabledTestPaths = [
--    # Tests are using Windows paths, missing test files 
-+    # Tests are using Windows paths, missing test files
-     "tests/plugins/apps/"
-     # ValueError: Invalid Locate file magic. Expected /x00LOCATE02/x00
-     "tests/plugins/os/unix/locate/"
+@@ -27,13 +26,12 @@ buildPythonPackage rec {
+     hash = "sha256-j5N66p7feB9Ae+Fu5RhVzh8XCHiq55jJMg0Fe+C6Jvg=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     msgpack
+   ];
+ 

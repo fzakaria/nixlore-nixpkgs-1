@@ -1,67 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/70] python311Packages.dissect-hypervisor: format with nixfmt
-Date: Tue, 07 May 2024 22:21:04 +0000
-Message-ID: <309958.patch.5ecb8bae52b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/70] python311Packages.dissect-ffs: refactor
+Date: Tue, 07 May 2024 22:21:05 +0000
+Message-ID: <309958.patch.9313ea843140@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/5ecb8bae52b23c3c96f05102ed35a27e72b5c6d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/9313ea84314000b927671f03f9c4a1550429e04b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dissect-hypervisor/default.nix            | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/dissect-ffs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-index 07067a327d81..b24f1e69f867 100644
---- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
-+++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, buildPythonPackage
--, defusedxml
--, dissect-cstruct
--, dissect-util
--, fetchFromGitHub
--, pycryptodome
--, pytestCheckHook
--, pythonOlder
--, rich
--, setuptools
--, setuptools-scm
-+{
-+  lib,
-+  buildPythonPackage,
-+  defusedxml,
-+  dissect-cstruct,
-+  dissect-util,
-+  fetchFromGitHub,
-+  pycryptodome,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rich,
-+  setuptools,
-+  setuptools-scm,
- }:
- 
+diff --git a/pkgs/development/python-modules/dissect-ffs/default.nix b/pkgs/development/python-modules/dissect-ffs/default.nix
+index c1a061d6e331..04a38d81b0c7 100644
+--- a/pkgs/development/python-modules/dissect-ffs/default.nix
++++ b/pkgs/development/python-modules/dissect-ffs/default.nix
+@@ -12,7 +12,7 @@
  buildPythonPackage rec {
-@@ -44,13 +45,9 @@ buildPythonPackage rec {
-     ];
+   pname = "dissect-ffs";
+   version = "3.8";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -23,12 +23,12 @@ buildPythonPackage rec {
+     hash = "sha256-L2LL+Er5nSYpRBW5CO9EBkYY85vnDkuvaOP0kbkH2T4=";
    };
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
  
--  pythonImportsCheck = [
--    "dissect.hypervisor"
--  ];
-+  pythonImportsCheck = [ "dissect.hypervisor" ];
- 
-   meta = with lib; {
-     description = "Dissect module implementing parsers for various hypervisor disk, backup and configuration files";
+-  propagatedBuildInputs = [
++  dependencies = [
+     dissect-cstruct
+     dissect-util
+   ];

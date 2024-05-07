@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retool: 2.3.7 -> 2.3.8
-Date: Tue, 07 May 2024 21:15:59 +0000
-Message-ID: <309924.merged.1715116559@nixpkgs.nixlore.dev>
-In-Reply-To: <309924@nixpkgs.nixlore.dev>
-References: <309924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-keycloak: 2.6.0 -> 4.0.0
+Date: Tue, 07 May 2024 21:17:31 +0000
+Message-ID: <309942.r2044220110@nixpkgs.nixlore.dev>
+In-Reply-To: <309942@nixpkgs.nixlore.dev>
+References: <309942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309924
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309942#pullrequestreview-2044220110
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e102977f9b253c578a5f9f9255df216fd9d2b1.
+Approved.
+
+I approve this, even though this is a breaking change as it the package was broken before and no package depends on this (and this is only a python module).
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

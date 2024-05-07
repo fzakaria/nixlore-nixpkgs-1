@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 1.164.1 -> 1.166.2
-Date: Tue, 07 May 2024 21:44:05 +0000
-Message-ID: <309949.patch.1fe57eb30e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <309949@nixpkgs.nixlore.dev>
-References: <309949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.1.4 -> 3.1.5
+Date: Tue, 07 May 2024 21:44:45 +0000
+Message-ID: <309947.c2099361074@nixpkgs.nixlore.dev>
+In-Reply-To: <309947@nixpkgs.nixlore.dev>
+References: <309947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309949/commits/1fe57eb30e5bcdead559572613895c0468201846
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309947#issuecomment-2099361074
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/supabase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 309947` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
-index cd2f0bacc96e..0ffe6d98e6d7 100644
---- a/pkgs/development/tools/supabase-cli/default.nix
-+++ b/pkgs/development/tools/supabase-cli/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "1.164.1";
-+  version = "1.166.2";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-VbJ/A+ohPCVf2DxODK79Va8coHMGlJBkQoSEcUvlr6Q=";
-+    hash = "sha256-QytOsrFSRHyYX9nq3pttKwjH7XbRHrzoLO3pJnd0U5Q=";
-   };
- 
--  vendorHash = "sha256-mD0EmYwxCOrKcudJLr56p/bmM0uufNn4MgFTHTSa/ec=";
-+  vendorHash = "sha256-6dDI3zFZgjDbbvaAEmjzurJ1obFoxMfakmrOewR4qdo=";
- 
-   ldflags = [
-     "-s"
+  9 packages marked as broken and skipped:
+
+- mujoco
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bdffont: 0.0.20 -> 0.0.24
-Date: Tue, 07 May 2024 10:56:15 +0000
-Message-ID: <309804.patch.4787ce67c87d@nixpkgs.nixlore.dev>
-In-Reply-To: <309804@nixpkgs.nixlore.dev>
-References: <309804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.3.0 -> 0.4.0
+Date: Tue, 07 May 2024 10:56:25 +0000
+Message-ID: <309767.r2042840616@nixpkgs.nixlore.dev>
+In-Reply-To: <309767@nixpkgs.nixlore.dev>
+References: <309767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309804/commits/4787ce67c87df1c598c7b232875585fd909eb518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309767#pullrequestreview-2042840616
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bdffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index f5cd8f943121..29cbe658db4d 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "bdffont";
--  version = "0.0.20";
-+  version = "0.0.24";
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-T0gTtudsZmL0VZ3a3+C/v+dWAwbXUgf0PEdNtkxWROw=";
-+    hash = "sha256-3HJwtBV78zsMUlmwJrPj74Vd5cru1zflvies5mNGcy4=";
-   };
- 
-   format = "pyproject";
+Reviewed-by: DerRockWolf <DerRockWolf@users.noreply.github.com>

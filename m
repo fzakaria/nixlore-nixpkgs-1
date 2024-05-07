@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greetd.tuigreet: 0.8.0 -> 0.9.0
-Date: Tue, 07 May 2024 14:27:55 +0000
-Message-ID: <309601.c2098541717@nixpkgs.nixlore.dev>
-In-Reply-To: <309601@nixpkgs.nixlore.dev>
-References: <309601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb-zed: 0.18.0 -> 0.18.1
+Date: Tue, 07 May 2024 14:28:02 +0000
+Message-ID: <309736.r2043373695@nixpkgs.nixlore.dev>
+In-Reply-To: <309736@nixpkgs.nixlore.dev>
+References: <309736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309601#issuecomment-2098541717
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309736#pullrequestreview-2043373695
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- greetd.tuigreet
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

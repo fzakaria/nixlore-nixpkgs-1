@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-deny: 0.14.22 -> 0.14.23
-Date: Tue, 07 May 2024 12:34:52 +0000
-Message-ID: <309604.merged.1715085292@nixpkgs.nixlore.dev>
-In-Reply-To: <309604@nixpkgs.nixlore.dev>
-References: <309604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-llvm-lines: 0.4.37 -> 0.4.38
+Date: Tue, 07 May 2024 12:35:19 +0000
+Message-ID: <309820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309604
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309820
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 58d2c7486c9f1caca49676c33288977b5d3b24e6.
+Bot-based backport to `release-23.11`, triggered by a label in #309676.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309820
+base-commit: 58d2c7486c9f1caca49676c33288977b5d3b24e6

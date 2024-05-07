@@ -1,51 +1,32 @@
 From: "Trent Steel" <trsteel88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Update hashes
-Date: Tue, 07 May 2024 00:49:38 +0000
-Message-ID: <309681.patch.0f0f013bd1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Update pkgs/by-name/pl/platformsh/package.nix
+Date: Tue, 07 May 2024 00:49:39 +0000
+Message-ID: <309681.patch.9dc8e17e9702@nixpkgs.nixlore.dev>
 In-Reply-To: <309681@nixpkgs.nixlore.dev>
 References: <309681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309681/commits/0f0f013bd1d87f17813625c44c7f2acc4d302679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309681/commits/9dc8e17e97026dab0803014f9ef5eedb9425c6ad
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
- pkgs/by-name/pl/platformsh/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/pl/platformsh/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pl/platformsh/package.nix b/pkgs/by-name/pl/platformsh/package.nix
-index 30aa0e1e0bf5..8e3f1a902d80 100644
+index 8e3f1a902d80..eb4c12e88b8b 100644
 --- a/pkgs/by-name/pl/platformsh/package.nix
 +++ b/pkgs/by-name/pl/platformsh/package.nix
-@@ -13,20 +13,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src =
-     {
-       x86_64-darwin = fetchurl {
--        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platformsh-cli_${finalAttrs.version}_darwin_all.tar.gz";
--        hash = "sha256-ABnfxLMtY8E5KqJkrtIlPB4ML7CSFvjizCabv7i7SbU=";
-+        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platform_${finalAttrs.version}_darwin_all.tar.gz";
-+        hash = "sha256-dCo5+de+9hXxrv+uPn0UoAh4UfSv+PyR2z/ytpfby0g=";
-       };
-       aarch64-darwin = fetchurl {
--        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platformsh-cli_${finalAttrs.version}_darwin_all.tar.gz";
--        hash = "sha256-ABnfxLMtY8E5KqJkrtIlPB4ML7CSFvjizCabv7i7SbU=";
-+        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platform_${finalAttrs.version}_darwin_all.tar.gz";
-+        hash = "sha256-dCo5+de+9hXxrv+uPn0UoAh4UfSv+PyR2z/ytpfby0g=";
-       };
-       x86_64-linux = fetchurl {
--        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platformsh-cli_${finalAttrs.version}_linux_amd64.tar.gz";
--        hash = "sha256-ABnfxLMtY8E5KqJkrtIlPB4ML7CSFvjizCabv7i7SbU=";
-+        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platform_${finalAttrs.version}_linux_amd64.tar.gz";
-+        hash = "sha256-JP0RCqNQ8V4sFP3645MW+Pd9QfPFRAuTbVPIK6WD6PQ=";
-       };
-       aarch64-linux = fetchurl {
--        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platformsh-cli_${finalAttrs.version}_linux_arm64.tar.gz";
--        hash = "sha256-ABnfxLMtY8E5KqJkrtIlPB4ML7CSFvjizCabv7i7SbU=";
-+        url = "https://github.com/platformsh/cli/releases/download/${finalAttrs.version}/platform_${finalAttrs.version}_linux_arm64.tar.gz";
-+        hash = "sha256-vpk093kpGAmMevd4SVr3KSIjUXUqt3yWDZFHOVxu9rw=";
-       };
-     }
-     .${stdenvNoCC.system}
+@@ -52,7 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "The unified tool for managing your Platform.sh services from the command line.";
++    description = "The unified tool for managing your Platform.sh services from the command line";
+     homepage = "https://github.com/platformsh/cli";
+     license = lib.licenses.mit;
+     mainProgram = "platform";

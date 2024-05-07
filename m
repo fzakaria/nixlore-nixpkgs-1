@@ -1,17 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.1.13 -> 1.1.14
-Date: Tue, 07 May 2024 00:39:40 +0000
-Message-ID: <309160.r2041874038@nixpkgs.nixlore.dev>
-In-Reply-To: <309160@nixpkgs.nixlore.dev>
-References: <309160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
+Date: Tue, 07 May 2024 00:44:46 +0000
+Message-ID: <309130.c2097156171@nixpkgs.nixlore.dev>
+In-Reply-To: <309130@nixpkgs.nixlore.dev>
+References: <309130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309160#pullrequestreview-2041874038
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#issuecomment-2097156171
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+With `NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1` I get:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Result of `nixpkgs-review pr 309130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ideamaker

@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: remove mesonEmulatorHook
-Date: Tue, 07 May 2024 13:05:41 +0000
-Message-ID: <309828.r2043134065@nixpkgs.nixlore.dev>
-In-Reply-To: <309828@nixpkgs.nixlore.dev>
-References: <309828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
+Date: Tue, 07 May 2024 13:05:52 +0000
+Message-ID: <309585.c2098362654@nixpkgs.nixlore.dev>
+In-Reply-To: <309585@nixpkgs.nixlore.dev>
+References: <309585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309828#pullrequestreview-2043134065
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2098362654
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested, how is this?
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Also, please point out formatting mistakes, not sure about this one.

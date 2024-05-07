@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mcnesium" <mcnesium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs-cluster: 1.0.8 -> 1.1.0
-Date: Tue, 07 May 2024 14:11:24 +0000
-Message-ID: <309691.merged.1715091084@nixpkgs.nixlore.dev>
-In-Reply-To: <309691@nixpkgs.nixlore.dev>
-References: <309691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-commander: 7.2.0 -> 7.6.2
+Date: Tue, 07 May 2024 14:12:01 +0000
+Message-ID: <309848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309691
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309848
+X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4556914f87ed394598378bf42c0fc904908412de.
+## Description of changes
+
+[release: v7.6.2](https://github.com/8go/matrix-commander/releases/tag/v7.6.2)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309848
+base-commit: 4556914f87ed394598378bf42c0fc904908412de

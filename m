@@ -1,42 +1,117 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/70] python312Packages.dissect: refactor
-Date: Tue, 07 May 2024 22:21:19 +0000
-Message-ID: <309958.patch.a7cc477aff1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/70] python312Packages.dissect: format with nixfmt
+Date: Tue, 07 May 2024 22:21:20 +0000
+Message-ID: <309958.patch.3063c3206912@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/a7cc477aff1aa755d6cd8cf6a15134c7ec636f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/3063c3206912c8f349984a3a303e5ac5025dc9ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dissect/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/dissect/default.nix        | 77 +++++++++----------
+ 1 file changed, 37 insertions(+), 40 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index a239e377e89e..0ee19d70ad8a 100644
+index 0ee19d70ad8a..73f022e97eaa 100644
 --- a/pkgs/development/python-modules/dissect/default.nix
 +++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -50,13 +50,16 @@ buildPythonPackage rec {
+@@ -1,37 +1,38 @@
+-{ lib
+-, buildPythonPackage
+-, dissect-archive
+-, dissect-btrfs
+-, dissect-cim
+-, dissect-clfs
+-, dissect-cobaltstrike
+-, dissect-cstruct
+-, dissect-esedb
+-, dissect-etl
+-, dissect-eventlog
+-, dissect-evidence
+-, dissect-executable
+-, dissect-extfs
+-, dissect-fat
+-, dissect-ffs
+-, dissect-hypervisor
+-, dissect-jffs
+-, dissect-ntfs
+-, dissect-ole
+-, dissect-regf
+-, dissect-shellitem
+-, dissect-sql
+-, dissect-squashfs
+-, dissect-target
+-, dissect-util
+-, dissect-vmfs
+-, dissect-volume
+-, dissect-xfs
+-, fetchFromGitHub
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, setuptools
+-, setuptools-scm
++{
++  lib,
++  buildPythonPackage,
++  dissect-archive,
++  dissect-btrfs,
++  dissect-cim,
++  dissect-clfs,
++  dissect-cobaltstrike,
++  dissect-cstruct,
++  dissect-esedb,
++  dissect-etl,
++  dissect-eventlog,
++  dissect-evidence,
++  dissect-executable,
++  dissect-extfs,
++  dissect-fat,
++  dissect-ffs,
++  dissect-hypervisor,
++  dissect-jffs,
++  dissect-ntfs,
++  dissect-ole,
++  dissect-regf,
++  dissect-shellitem,
++  dissect-sql,
++  dissect-squashfs,
++  dissect-target,
++  dissect-util,
++  dissect-vmfs,
++  dissect-volume,
++  dissect-xfs,
++  fetchFromGitHub,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  setuptools,
++  setuptools-scm,
+ }:
  
-   pythonRelaxDeps = true;
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
-+  build-system = [
-     setuptools
+ buildPythonPackage rec {
+@@ -55,9 +56,7 @@ buildPythonPackage rec {
      setuptools-scm
    ];
  
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  dependencies = [
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+   dependencies = [
      dissect-archive
-     dissect-btrfs
-     dissect-cim
+@@ -92,9 +91,7 @@ buildPythonPackage rec {
+   # Module has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "dissect"
+-  ];
++  pythonImportsCheck = [ "dissect" ];
+ 
+   meta = with lib; {
+     description = "Dissect meta module";

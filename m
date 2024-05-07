@@ -1,21 +1,19 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ideamaker: init at 4.3.3
-Date: Tue, 07 May 2024 00:44:46 +0000
-Message-ID: <309130.c2097156171@nixpkgs.nixlore.dev>
-In-Reply-To: <309130@nixpkgs.nixlore.dev>
-References: <309130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-cover-treemap: init at 1.4.2
+Date: Tue, 07 May 2024 00:47:43 +0000
+Message-ID: <309272.r2041879696@nixpkgs.nixlore.dev>
+In-Reply-To: <309272@nixpkgs.nixlore.dev>
+References: <309272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309130#issuecomment-2097156171
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309272#pullrequestreview-2041879696
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `NIXPKGS_ALLOW_INSECURE=1 NIXPKGS_ALLOW_UNFREE=1` I get:
+Approved.
 
-Result of `nixpkgs-review pr 309130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM :)
 
-  1 package built:
-
-- ideamaker
+Reviewed-by: momeemt <momeemt@users.noreply.github.com>

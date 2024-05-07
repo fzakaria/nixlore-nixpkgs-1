@@ -1,33 +1,17 @@
-From: "andrew222651" <andrew222651@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Mackup
-Date: Tue, 07 May 2024 21:55:59 +0000
-Message-ID: <309951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvme: 1.7.1 -> 1.9; nvme-cli: 2.7.1 -> 2.9.1
+Date: Tue, 07 May 2024 21:56:18 +0000
+Message-ID: <309932.r2044267513@nixpkgs.nixlore.dev>
+In-Reply-To: <309932@nixpkgs.nixlore.dev>
+References: <309932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309951
-X-GitHub-Login: andrew222651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309932#pullrequestreview-2044267513
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Dotfile manager supporting Dropbox and other storage backends
-
-Python application
-
-**Metadata**
-
-* source URL: https://github.com/lra/mackup
-* license: GPL-3.0 license
-* platforms: OS X and Linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309951
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>

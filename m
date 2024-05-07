@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tatsu: 5.12.0 -> 5.12.1
-Date: Tue, 07 May 2024 08:12:30 +0000
-Message-ID: <309776.patch.c87b7e076b47@nixpkgs.nixlore.dev>
-In-Reply-To: <309776@nixpkgs.nixlore.dev>
-References: <309776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet: 0.8.0 -> 0.9.0
+Date: Tue, 07 May 2024 08:13:05 +0000
+Message-ID: <309601.c2097710276@nixpkgs.nixlore.dev>
+In-Reply-To: <309601@nixpkgs.nixlore.dev>
+References: <309601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309776/commits/c87b7e076b4775a29df95da3b312094a16f423ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309601#issuecomment-2097710276
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tatsu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 309601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tatsu/default.nix b/pkgs/development/python-modules/tatsu/default.nix
-index 69b17a826fb5..180e824d322d 100644
---- a/pkgs/development/python-modules/tatsu/default.nix
-+++ b/pkgs/development/python-modules/tatsu/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tatsu";
--  version = "5.12.0";
-+  version = "5.12.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "neogeny";
-     repo = "TatSu";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-55sTUqNwfWg5h9msByq2RuVx/z23ST7p7pA/ZsIeYr8=";
-+    hash = "sha256-dY+hvNwYrkKko9A5yRT0EWYlvVu3OrhJMzk/8cjzuUo=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- greetd.tuigreet

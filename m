@@ -1,29 +1,27 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Refactor postPatch in handheld-daemon and hidapi
-Date: Tue, 07 May 2024 15:27:07 +0000
-Message-ID: <309530.rc1592683247@nixpkgs.nixlore.dev>
-In-Reply-To: <309530.rc1591384206@nixpkgs.nixlore.dev>
-References: <309530@nixpkgs.nixlore.dev> <309530.rc1591384206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gate: init at 0.36.7
+Date: Tue, 07 May 2024 15:39:16 +0000
+Message-ID: <309073.rc1592699880@nixpkgs.nixlore.dev>
+In-Reply-To: <309073.rc1592672970@nixpkgs.nixlore.dev>
+References: <309073@nixpkgs.nixlore.dev> <309073.rc1592672970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309530#discussion_r1592683247
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309073#discussion_r1592699880
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -34,15 +34,17 @@ python3.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/ga/gate/package.nix b/pkgs/by-name/ga/gate/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +      --replace-fail /bin/chmod ${toybox}/bin/chmod
 > +
->      # handheld-daemon contains a fork of the python module `hid`, so this hook
->      # is borrowed from the `hid` derivation.
-> +    substituteInPlace src/hhd/controller/lib/hid.py \
-> +      --replace-fail libhidapi ${hidapi}/lib/libhidapi
+> +  vendorHash = "sha256-dswNJQWqN+u/mnpbj9se2j9uEi0ewNTXVlN3WnNbcyg=";
 > +
->      hidapi=${hidapi}/lib/
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  meta = {
+> +    description = "High-Performance, Low-Memory, Lightweight, Extensible Minecraft Reverse Proxy";
+> +    longDescription = "Gate is an extensible, high performant & paralleled Minecraft proxy server with scalability, flexibility & excellent server version support - written in Go and ready for the cloud!";
 
-Except that it's duplicating the path now.  If that path ever changed, you could change one and not the other - it would break and you might not realize it.
-
-In some senses, this is just cargo-culted over from `hid`; however, as long as the variable is there, it should be used in both places.  Moreover, since this does mirror the `hid` build rule, it should keep symmetry with the `hid` derivation (which does the test before calling `subInPlace`).
+Is there a suggested maximum line length? I couldn't find any, but adjusted it to your suggestion now. I guess something around 100?

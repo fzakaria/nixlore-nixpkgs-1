@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aioautomower: 2024.4.4 -> 2024.5.0
-Date: Tue, 07 May 2024 23:08:39 +0000
-Message-ID: <309638.r2044344253@nixpkgs.nixlore.dev>
-In-Reply-To: <309638@nixpkgs.nixlore.dev>
-References: <309638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jaxlib-bin: mark as broken on x86_64-darwin
+Date: Tue, 07 May 2024 23:08:42 +0000
+Message-ID: <309965.merged.1715123322@nixpkgs.nixlore.dev>
+In-Reply-To: <309965@nixpkgs.nixlore.dev>
+References: <309965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309638#pullrequestreview-2044344253
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309965
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as da7ad4f4ab13ea3d7fa7101eab9b6eeb5157c2cc.

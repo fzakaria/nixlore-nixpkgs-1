@@ -1,53 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.bthome-ble: refactor
-Date: Tue, 07 May 2024 19:52:43 +0000
-Message-ID: <309925.patch.7b2440ca6ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.bthome-ble: format with nixfmt
+Date: Tue, 07 May 2024 19:52:44 +0000
+Message-ID: <309925.patch.0d94a8820b48@nixpkgs.nixlore.dev>
 In-Reply-To: <309925@nixpkgs.nixlore.dev>
 References: <309925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309925/commits/7b2440ca6ca56c1747b560265f5b8beb7c393bfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309925/commits/0d94a8820b485ac3df97b36974b3b1e4ee2d504c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bthome-ble/default.nix          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/bthome-ble/default.nix     | 35 ++++++++-----------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 14c96aaefd36..cfd222c9fcef 100644
+index cfd222c9fcef..f0f92ec11904 100644
 --- a/pkgs/development/python-modules/bthome-ble/default.nix
 +++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -25,11 +25,16 @@ buildPythonPackage rec {
-     hash = "sha256-umRPB0eUdFL4kIvqSfbw/Jzh7NZMY6WR4dK+1cyK3EI=";
-   };
+@@ -1,14 +1,15 @@
+-{ lib
+-, bluetooth-data-tools
+-, bluetooth-sensor-state-data
+-, buildPythonPackage
+-, cryptography
+-, fetchFromGitHub
+-, poetry-core
+-, pytestCheckHook
+-, pythonOlder
+-, pytz
+-, sensor-state-data
++{
++  lib,
++  bluetooth-data-tools,
++  bluetooth-sensor-state-data,
++  buildPythonPackage,
++  cryptography,
++  fetchFromGitHub,
++  poetry-core,
++  pytestCheckHook,
++  pythonOlder,
++  pytz,
++  sensor-state-data,
+ }:
  
--  nativeBuildInputs = [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail " --cov=bthome_ble --cov-report=term-missing:skip-covered" ""
-+  '';
-+
-+  build-system = [
-     poetry-core
-   ];
+ buildPythonPackage rec {
+@@ -30,9 +31,7 @@ buildPythonPackage rec {
+       --replace-fail " --cov=bthome_ble --cov-report=term-missing:skip-covered" ""
+   '';
  
--  propagatedBuildInputs = [
-+  dependencies = [
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
      bluetooth-data-tools
-     bluetooth-sensor-state-data
-     cryptography
-@@ -41,11 +46,6 @@ buildPythonPackage rec {
-     pytestCheckHook
+@@ -42,13 +41,9 @@ buildPythonPackage rec {
+     pytz
    ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=bthome_ble --cov-report=term-missing:skip-covered" ""
--  '';
--
-   pythonImportsCheck = [
-     "bthome_ble"
-   ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "bthome_ble"
+-  ];
++  pythonImportsCheck = [ "bthome_ble" ];
+ 
+   meta = with lib; {
+     description = "Library for BThome BLE devices";

@@ -1,64 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python311Packages.jupytext: 1.16.1 -> 1.16.2
-Date: Tue, 07 May 2024 15:38:38 +0000
-Message-ID: <309869.patch.c0c9f29f1237@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python311Packages.nbconvert: 7.16.3 -> 7.16.4
+Date: Tue, 07 May 2024 15:38:39 +0000
+Message-ID: <309869.patch.adca35e0657e@nixpkgs.nixlore.dev>
 In-Reply-To: <309869@nixpkgs.nixlore.dev>
 References: <309869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/c0c9f29f1237d1b1118ab49587eba1e9d7174cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/adca35e0657eb31e0791f22d938eba8999c1a1e9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mwouts/jupytext/releases/tag/v1.16.2
+Changelog: https://github.com/jupyter/nbconvert/blob/v7.16.4/CHANGELOG.md
 ---
- .../development/python-modules/jupytext/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/nbconvert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index 699cb58e6c38..6935fd46ce7e 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -14,33 +14,34 @@
- , pytestCheckHook
- , pythonOlder
- , pyyaml
--, toml
-+, tomli
- }:
- 
- buildPythonPackage rec {
-   pname = "jupytext";
--  version = "1.16.1";
-+  version = "1.16.2";
+diff --git a/pkgs/development/python-modules/nbconvert/default.nix b/pkgs/development/python-modules/nbconvert/default.nix
+index b80f75dc4549..4375b18486d2 100644
+--- a/pkgs/development/python-modules/nbconvert/default.nix
++++ b/pkgs/development/python-modules/nbconvert/default.nix
+@@ -33,14 +33,14 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "nbconvert";
+-  version = "7.16.3";
++  version = "7.16.4";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-aMe2hoXocOgOYP2oKG+9Ymnpx03B30MW32/kbqvJTJk=";
-+    hash = "sha256-hifdm+y769ecxKTtRyfYnXjmBrS0ZOq3I1ezsCkCOhQ=";
+-    hash = "sha256-pnM7eM49R8P4XlBJmElbB+bqnPm/bsHJjdpj7GrRkUI=";
++    hash = "sha256-hsqRuiZrCkSNyW+mxbnZiv+r3ihns2MlhwNTaAf59/Q=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-jupyter-builder
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     markdown-it-py
-     mdit-py-plugins
-     nbformat
-     packaging
-     pyyaml
--    toml
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-   ];
- 
-   nativeCheckInputs = [
+   # Add $out/share/jupyter to the list of paths that are used to search for

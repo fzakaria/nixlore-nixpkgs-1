@@ -1,50 +1,64 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python311Packages.jupyter-collaboration: 2.0.11 -> 2.1.0
-Date: Tue, 07 May 2024 15:38:37 +0000
-Message-ID: <309869.patch.080b36c04c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python311Packages.jupytext: 1.16.1 -> 1.16.2
+Date: Tue, 07 May 2024 15:38:38 +0000
+Message-ID: <309869.patch.c0c9f29f1237@nixpkgs.nixlore.dev>
 In-Reply-To: <309869@nixpkgs.nixlore.dev>
 References: <309869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/080b36c04c8c3b3fe5a44bc9f2ba8cfc250ec9e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/c0c9f29f1237d1b1118ab49587eba1e9d7174cbe
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v2.1.0/CHANGELOG.md
+Changelog: https://github.com/mwouts/jupytext/releases/tag/v1.16.2
 ---
- .../python-modules/jupyter-collaboration/default.nix        | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../development/python-modules/jupytext/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 1c01c6d4d1d6..fb7ee63b8e16 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
+index 699cb58e6c38..6935fd46ce7e 100644
+--- a/pkgs/development/python-modules/jupytext/default.nix
++++ b/pkgs/development/python-modules/jupytext/default.nix
+@@ -14,33 +14,34 @@
+ , pytestCheckHook
+ , pythonOlder
+ , pyyaml
+-, toml
++, tomli
+ }:
  
  buildPythonPackage rec {
-   pname = "jupyter-collaboration";
--  version = "2.0.11";
-+  version = "2.1.0";
+   pname = "jupytext";
+-  version = "1.16.1";
++  version = "1.16.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
-     pname = "jupyter_collaboration";
-     inherit version;
--    hash = "sha256-K7HN5yzadY5Sb6Sfn/K/QCzu14AcDEGHq+TSHkLhgTY=";
-+    hash = "sha256-rqZT4ag7W/YtbD909MfknboDzHa2Z6OOHhN/cdww4gw=";
+     inherit pname version;
+-    hash = "sha256-aMe2hoXocOgOYP2oKG+9Ymnpx03B30MW32/kbqvJTJk=";
++    hash = "sha256-hifdm+y769ecxKTtRyfYnXjmBrS0ZOq3I1ezsCkCOhQ=";
    };
  
-   postPatch = ''
-@@ -71,6 +71,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-     "test_dirty"
-+    # causes a hang
-+    "test_rooms"
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-jupyter-builder
+     hatchling
    ];
  
-   __darwinAllowLocalNetworking = true;
+-  propagatedBuildInputs = [
++  dependencies = [
+     markdown-it-py
+     mdit-py-plugins
+     nbformat
+     packaging
+     pyyaml
+-    toml
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
+   nativeCheckInputs = [

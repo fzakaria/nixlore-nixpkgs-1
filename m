@@ -1,52 +1,31 @@
 From: "Andrew Morgan" <andrew@amorgan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] mealie: 1.2.0 -> 1.6.0
-Date: Tue, 07 May 2024 00:14:16 +0000
-Message-ID: <309671.patch.1bfeb7079b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] doc: note default value breaking change
+Date: Tue, 07 May 2024 00:14:17 +0000
+Message-ID: <309671.patch.64490e7d4d71@nixpkgs.nixlore.dev>
 In-Reply-To: <309671@nixpkgs.nixlore.dev>
 References: <309671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309671/commits/1bfeb7079b1e88008e2ca7ebc1f97209470ae751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309671/commits/64490e7d4d71c71c7db4e60c9061bdbee08e11ed
 X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mealie-recipes/mealie/releases/tag/v1.6.0
 ---
- pkgs/by-name/me/mealie/mealie-frontend.nix | 2 +-
- pkgs/by-name/me/mealie/package.nix         | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
-index a98d22761e71..477dcd993abc 100644
---- a/pkgs/by-name/me/mealie/mealie-frontend.nix
-+++ b/pkgs/by-name/me/mealie/mealie-frontend.nix
-@@ -6,7 +6,7 @@ src: version:
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index e545bda2fba3..7a96781c7372 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -265,6 +265,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
  
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/frontend/yarn.lock";
--    hash = "sha256-zQUD/PQWzp2Q6fiVmLicvSusXffu6s9q3x/aAUnCN38=";
-+    hash = "sha256-a2kIOQHaMzaMWId6+SSYN+SPQM2Ipa+F1ztFZgo3R6A=";
-   };
+ - `services.neo4j.allowUpgrade` was removed and no longer has any effect. Neo4j 5 supports automatic rolling upgrades.
  
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index bc12adc093df..407b3b7d99ac 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -9,12 +9,12 @@
- }:
++- The `mealie` package has had the default value of the `ALLOW_SIGNUPS` environment variable changed from `true` to `false` for improved security.
++
+ - `unifiLTS`, `unifi5` and `unifi6` have been removed, as they require MongoDB versions which are end-of-life. All these versions can be upgraded to `unifi7` directly.
  
- let
--  version = "1.2.0";
-+  version = "1.6.0";
-   src = fetchFromGitHub {
-     owner = "mealie-recipes";
-     repo = "mealie";
-     rev = "v${version}";
--    sha256 = "sha256-Kc49XDWcZLeJaYgiAO2/mHeVSOLMeiPr3U32e0IYfdU=";
-+    sha256 = "sha256-T7rLlfkXvg5quRSKyNW9G/bf+LK6DCXgiddS1qteu80=";
-   };
- 
-   frontend = callPackage (import ./mealie-frontend.nix src version) { };
+ - `mongodb-4_4` has been removed as it has reached end of life. Consequently, `unifi7` and `unifi8` now use MongoDB 5.0 by default.

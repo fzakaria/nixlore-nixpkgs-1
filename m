@@ -1,54 +1,91 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cwebbin: -std=c++14 due to register keyword
-Date: Tue, 07 May 2024 10:56:08 +0000
-Message-ID: <309803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cwebbin: -std=c++14 due to register keyword
+Date: Tue, 07 May 2024 10:56:09 +0000
+Message-ID: <309803.patch.629e81236df0@nixpkgs.nixlore.dev>
+In-Reply-To: <309803@nixpkgs.nixlore.dev>
+References: <309803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309803/commits/629e81236df08421219cee154061678392e3ebaa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-companion to https://github.com/NixOS/nixpkgs/pull/309749#issuecomment-2097859511. now that `tie` is fixed fix cwebbin.
-
 - fix build with clang
 - refactor to use default buildPhase and installPhase
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/cwebbin/default.nix            | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309803
-base-commit: b8b3be70984bad0390d447530f421f61dd2638ec
+diff --git a/pkgs/development/tools/misc/cwebbin/default.nix b/pkgs/development/tools/misc/cwebbin/default.nix
+index 055a24f3fe0a..a5ed3e222aaa 100644
+--- a/pkgs/development/tools/misc/cwebbin/default.nix
++++ b/pkgs/development/tools/misc/cwebbin/default.nix
+@@ -1,9 +1,17 @@
+ { lib, stdenv, fetchFromGitHub, fetchurl, tie }:
+ 
++let
++  cweb = fetchurl {
++    url = "https://www.ctan.org/tex-archive/web/c_cpp/cweb/cweb-3.64ah.tgz";
++    sha256 = "1hdzxfzaibnjxjzgp6d2zay8nsarnfy9hfq55hz1bxzzl23n35aj";
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "cwebbin";
+   version = "22p";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "ascherer";
+     repo = "cwebbin";
+@@ -11,10 +19,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0zf93016hm9i74i2v384rwzcw16y3hg5vc2mibzkx1rzvqa50yfr";
+   };
+ 
+-  cweb = fetchurl {
+-    url = "https://www.ctan.org/tex-archive/web/c_cpp/cweb/cweb-3.64ah.tgz";
+-    sha256 = "1hdzxfzaibnjxjzgp6d2zay8nsarnfy9hfq55hz1bxzzl23n35aj";
+-  };
++  prePatch = ''
++    tar xf ${cweb}
++  '';
+ 
+   # Remove references to __DATE__ and __TIME__
+   postPatch = ''
+@@ -26,6 +33,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ tie ];
+ 
++  makefile = "Makefile.unix";
++
+   makeFlags = [
+     "MACROSDIR=$(out)/share/texmf/tex/generic/cweb"
+     "CWEBINPUTS=$(out)/lib/cweb"
+@@ -35,18 +44,17 @@ stdenv.mkDerivation rec {
+     "CP=cp"
+     "RM=rm"
+     "PDFTEX=echo"
+-    "CC=${stdenv.cc.targetPrefix}c++"
++    # requires __structuredAttrs = true
++    "CC=$(CXX) -std=c++14"
+   ];
+ 
+-  buildPhase = ''
+-    zcat ${cweb} | tar -xvpf -
+-    make -f Makefile.unix boot $makeFlags
+-    make -f Makefile.unix cautiously $makeFlags
+-  '';
++  buildFlags = [
++    "boot"
++    "cautiously"
++  ];
+ 
+-  installPhase = ''
++  preInstall = ''
+     mkdir -p $out/share/man/man1 $out/share/texmf/tex/generic $out/share/emacs $out/lib
+-    make -f Makefile.unix install $makeFlags
+   '';
+ 
+   meta = with lib; {

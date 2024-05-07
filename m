@@ -1,52 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.gensim: unbreak with upstream patch
-Date: Tue, 07 May 2024 04:43:54 +0000
-Message-ID: <309734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.gensim: unbreak with upstream patch
+Date: Tue, 07 May 2024 04:43:55 +0000
+Message-ID: <309734.patch.ee6feee51838@nixpkgs.nixlore.dev>
+In-Reply-To: <309734@nixpkgs.nixlore.dev>
+References: <309734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309734/commits/ee6feee518381c6c45fe15988ef0588f9fd046a1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Import deprecated scipy.linalg.triu from numpy.triu instead https://github.com/piskvorky/gensim/commit/ad68ee3f105fc37cf8db333bfb837fe889ff74ac
-
-https://hydra.nixos.org/build/258358635
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Import deprecated scipy.linalg.triu from numpy.triu instead
+https://github.com/piskvorky/gensim/commit/ad68ee3f105fc37cf8db333bfb837fe889ff74ac
 ---
+ pkgs/development/python-modules/gensim/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309734
-base-commit: 9fb582619d1397a8cb64cfe28896a064fa1b33cb
+diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
+index f43bfb518cfb..171c0faabf92 100644
+--- a/pkgs/development/python-modules/gensim/default.nix
++++ b/pkgs/development/python-modules/gensim/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , cython
+ , fetchPypi
++, fetchpatch
+ , mock
+ , numpy
+ , scipy
+@@ -24,6 +25,16 @@ buildPythonPackage rec {
+     hash = "sha256-maxq9v/UBoLnAVXtn5Lsv0OE1Z+1CvEg00PqXuGzCKs=";
+   };
+ 
++  patches = [
++    # https://github.com/piskvorky/gensim/pull/3524
++    # Import deprecated scipy.linalg.triu from numpy.triu. remove on next update
++    (fetchpatch {
++      name = "scipi-linalg-triu-fix.patch";
++      url = "https://github.com/piskvorky/gensim/commit/ad68ee3f105fc37cf8db333bfb837fe889ff74ac.patch";
++      hash = "sha256-Ij6HvVD8M2amzcjihu5bo8Lk0iCPl3iIq0lcOnI6G2s=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cython
+   ];

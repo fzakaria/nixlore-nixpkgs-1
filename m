@@ -1,21 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zx: 7.2.3 -> 8.1.2
-Date: Tue, 07 May 2024 20:08:54 +0000
-Message-ID: <309121.c2099215657@nixpkgs.nixlore.dev>
-In-Reply-To: <309121@nixpkgs.nixlore.dev>
-References: <309121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
+Date: Tue, 07 May 2024 20:10:00 +0000
+Message-ID: <309100.rc1593011131@nixpkgs.nixlore.dev>
+In-Reply-To: <309100.rc1590401527@nixpkgs.nixlore.dev>
+References: <309100@nixpkgs.nixlore.dev> <309100.rc1590401527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309121#issuecomment-2099215657
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#discussion_r1593011131
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will not and must not reach the nixos-24.05, not even via a backport (as it would introduce breaking changes)
+> diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +
+> +    mv $out/bin/nodeServer.js $out/bin/astro-ls
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "The Astro language server.";
 
-correct
-
->  Just ensuring this doesn't get merged by mistake
-
-set PR to draft
+Fixed

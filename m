@@ -1,46 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/70] python311Packages.flow-record: refactor
-Date: Tue, 07 May 2024 22:20:43 +0000
-Message-ID: <309958.patch.0676b7aea3fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/70] python311Packages.flow-record: format with nixfmt
+Date: Tue, 07 May 2024 22:20:44 +0000
+Message-ID: <309958.patch.6457221e8840@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/0676b7aea3fc7c7df66887264da7b715b80b9a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/6457221e8840e2f05a9b9aa3fe3fd821778f105c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flow-record/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/flow-record/default.nix    | 45 ++++++++-----------
+ 1 file changed, 18 insertions(+), 27 deletions(-)
 
 diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
-index fa28bedafaaa..730842f880cf 100644
+index 730842f880cf..d9c61a791615 100644
 --- a/pkgs/development/python-modules/flow-record/default.nix
 +++ b/pkgs/development/python-modules/flow-record/default.nix
-@@ -9,7 +9,6 @@
- , pythonOlder
- , setuptools
- , setuptools-scm
--, wheel
- , zstandard
+@@ -1,15 +1,16 @@
+-{ lib
+-, buildPythonPackage
+-, elasticsearch
+-, fastavro
+-, fetchFromGitHub
+-, lz4
+-, msgpack
+-, pytest7CheckHook
+-, pythonOlder
+-, setuptools
+-, setuptools-scm
+-, zstandard
++{
++  lib,
++  buildPythonPackage,
++  elasticsearch,
++  fastavro,
++  fetchFromGitHub,
++  lz4,
++  msgpack,
++  pytest7CheckHook,
++  pythonOlder,
++  setuptools,
++  setuptools-scm,
++  zstandard,
  }:
  
-@@ -27,13 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-j5N66p7feB9Ae+Fu5RhVzh8XCHiq55jJMg0Fe+C6Jvg=";
+ buildPythonPackage rec {
+@@ -31,39 +32,29 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
+-  dependencies = [
+-    msgpack
+-  ];
++  dependencies = [ msgpack ];
+ 
+   passthru.optional-dependencies = {
+     compression = [
+       lz4
+       zstandard
+     ];
+-    elastic = [
+-      elasticsearch
+-    ];
+-    avro = [
+-      fastavro
+-    ] ++ fastavro.optional-dependencies.snappy;
++    elastic = [ elasticsearch ];
++    avro = [ fastavro ] ++ fastavro.optional-dependencies.snappy;
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
--    wheel
+   nativeCheckInputs = [
+     pytest7CheckHook
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+-  pythonImportsCheck = [
+-    "flow.record"
+-  ];
++  pythonImportsCheck = [ "flow.record" ];
+ 
+   disabledTestPaths = [
+     # Test requires rdump
+     "tests/test_rdump.py"
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     msgpack
-   ];
+-  disabledTests = [
+-    "test_rdump_fieldtype_path_json"
+-  ];
++  disabledTests = [ "test_rdump_fieldtype_path_json" ];
  
+   meta = with lib; {
+     description = "Library for defining and creating structured data";

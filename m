@@ -1,55 +1,41 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] python312Packages.aioamqp: use pyproject = true
-Date: Tue, 07 May 2024 00:45:46 +0000
-Message-ID: <309680.patch.f26b1f4dec99@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] python312Packages.audiotools: use pyproject = true
+Date: Tue, 07 May 2024 00:45:47 +0000
+Message-ID: <309680.patch.7b091662e3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/f26b1f4dec992668763f40bb44a3aded4e8ab2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/7b091662e3e4387ce55ba21f3472452c7b1edd50
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioamqp/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/audiotools/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aioamqp/default.nix b/pkgs/development/python-modules/aioamqp/default.nix
-index 8bdc72a019ed..a23d248bbd41 100644
---- a/pkgs/development/python-modules/aioamqp/default.nix
-+++ b/pkgs/development/python-modules/aioamqp/default.nix
-@@ -3,23 +3,28 @@
+diff --git a/pkgs/development/python-modules/audiotools/default.nix b/pkgs/development/python-modules/audiotools/default.nix
+index 427faa4fe37b..6d85e2b18483 100644
+--- a/pkgs/development/python-modules/audiotools/default.nix
++++ b/pkgs/development/python-modules/audiotools/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
  , fetchFromGitHub
- , pamqp
- , pythonOlder
 +, setuptools
- }:
- 
+ , stdenv
+ , AudioToolbox
+ , AudioUnit
+@@ -10,7 +11,9 @@
  buildPythonPackage rec {
-   pname = "aioamqp";
-   version = "0.15.0";
+   pname = "audiotools";
+   version = "3.1.1";
 -  format = "setuptools";
 +  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "Polyconseil";
--    repo = pname;
--    rev = "${pname}-${version}";
-+    repo = "aioamqp";
-+    rev = "aioamqp-${version}";
-     hash = "sha256-fssPknJn1tLtzb+2SFyZjfdhUdD8jqkwlInoi5uaplk=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
 +
-+  dependencies = [
-     pamqp
-   ];
++  build-system = [ setuptools ];
  
+   buildInputs = lib.optionals stdenv.isDarwin [
+     AudioToolbox

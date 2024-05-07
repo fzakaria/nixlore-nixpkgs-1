@@ -1,15 +1,23 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2: 1.7.5587 -> 1.7.5779
-Date: Tue, 07 May 2024 10:01:20 +0000
-Message-ID: <305509.c2097922207@nixpkgs.nixlore.dev>
-In-Reply-To: <305509@nixpkgs.nixlore.dev>
-References: <305509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlpui: init at 1.6.5
+Date: Tue, 07 May 2024 10:05:13 +0000
+Message-ID: <305278.c2097929637@nixpkgs.nixlore.dev>
+In-Reply-To: <305278@nixpkgs.nixlore.dev>
+References: <305278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305509#issuecomment-2097922207
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305278#issuecomment-2097929637
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting to know whether it's better to patch `shaderc` inside the package or in `all-packages`. (#309064)
+> currently, it outright crashes if /etc/tlp.d does not yet exist as a directory.
+
+This is logically correct, but it is better to mention it in `longDescription`.
+
+> the changes made in tlpui do persist even after uninstalling tlpui
+
+This is also acceptable.
+
+By the way, I'd recommend always adding new module after package, in two separate PRs, to improve the efficiency of reviewing.

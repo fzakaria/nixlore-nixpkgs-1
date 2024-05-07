@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: run tests again
-Date: Tue, 07 May 2024 18:55:40 +0000
-Message-ID: <309898.rc1592931001@nixpkgs.nixlore.dev>
-In-Reply-To: <309898.rc1592927155@nixpkgs.nixlore.dev>
-References: <309898@nixpkgs.nixlore.dev> <309898.rc1592927155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
+Date: Tue, 07 May 2024 18:56:53 +0000
+Message-ID: <309788.c2099103595@nixpkgs.nixlore.dev>
+In-Reply-To: <309788@nixpkgs.nixlore.dev>
+References: <309788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309898#discussion_r1592931001
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2099103595
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-> @@ -89,14 +89,18 @@ stdenv.mkDerivation rec {
-> [...]
->    doInstallCheck = true;
-> -  preInstallCheck = ''
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
->      export G_TEST_DBUS_DAEMON="${dbus}/bin/dbus-daemon"
->      patchShebangs tools/tests/test-wrapper.sh
-> +    substituteInPlace tools/tests/test-wrapper.sh \
-> +      --replace-fail GI_TYPELIB_PATH= GI_TYPELIB_PATH=$GI_TYPELIB_PATH:
+I think I'll leave x86_64-darwin support as an exercise for ZHF, or if @reckenrode has an idea?
 
-Or at least add a comment that this is to find GLib.
+(By the way, `gnat{11,12,13}` also fails on x86_64-darwin on master)

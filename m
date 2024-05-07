@@ -1,22 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "andrew222651" <andrew222651@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Tue, 07 May 2024 21:52:02 +0000
-Message-ID: <309911.c2099375436@nixpkgs.nixlore.dev>
-In-Reply-To: <309911@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev>
+Subject: Package request: Mackup
+Date: Tue, 07 May 2024 21:55:59 +0000
+Message-ID: <309951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-2099375436
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309951
+X-GitHub-Login: andrew222651
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neat follow-up; now that `soft-reboot` can be used as an alternative to `switch-to-configuration switch`
+**Project description**
 
-Make a version of `switch-to-configuration.pl` that is:
+Dotfile manager supporting Dropbox and other storage backends
 
-1. **Not** perl
-2.  Only sets `/nix/var/nix/profiles/system` and `/run/next-system` and nothing else
-3. installs bootloader entries
-4.  throws away all the  systemd service start/stopping code as it's not needed anymore
+Python application
+
+**Metadata**
+
+* source URL: https://github.com/lra/mackup
+* license: GPL-3.0 license
+* platforms: OS X and Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309951

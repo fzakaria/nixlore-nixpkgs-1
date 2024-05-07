@@ -1,17 +1,17 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferdium: 6.7.2 -> 6.7.3
-Date: Tue, 07 May 2024 15:36:32 +0000
-Message-ID: <309807.r2043548598@nixpkgs.nixlore.dev>
-In-Reply-To: <309807@nixpkgs.nixlore.dev>
-References: <309807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.98.2 -> 0.99
+Date: Tue, 07 May 2024 15:36:55 +0000
+Message-ID: <309822.r2043549454@nixpkgs.nixlore.dev>
+In-Reply-To: <309822@nixpkgs.nixlore.dev>
+References: <309822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309807#pullrequestreview-2043548598
-X-GitHub-Login: magnouvean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309822#pullrequestreview-2043549454
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: magnouvean <magnouvean@users.noreply.github.com>
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>

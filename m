@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mailbun" <mailbun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circt: 1.73 -> 1.74
-Date: Tue, 07 May 2024 14:37:12 +0000
-Message-ID: <308512.merged.1715092632@nixpkgs.nixlore.dev>
-In-Reply-To: <308512@nixpkgs.nixlore.dev>
-References: <308512@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin (Plasma 6) cannot compress files using context menu
+Date: Tue, 07 May 2024 15:44:25 +0000
+Message-ID: <308540.c2098769585@nixpkgs.nixlore.dev>
+In-Reply-To: <308540@nixpkgs.nixlore.dev>
+References: <308540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308512
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308540#issuecomment-2098769585
+X-GitHub-Login: mailbun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beb40906b84c9f4accc7e54485e712bc07b5bba2.
+I can confirm that not adding ark at all also works, thank you!

@@ -1,77 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.python-keycloak: refactor
-Date: Tue, 07 May 2024 20:58:51 +0000
-Message-ID: <309942.patch.ccbc62189a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.python-keycloak: format with nixfmt
+Date: Tue, 07 May 2024 20:58:52 +0000
+Message-ID: <309942.patch.8ec4b563b1c0@nixpkgs.nixlore.dev>
 In-Reply-To: <309942@nixpkgs.nixlore.dev>
 References: <309942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309942/commits/ccbc62189a64a303670c884404572c130cd8c62f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309942/commits/8ec4b563b1c0413ba79acccc0c60d384ead7b1fb
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-keycloak/default.nix               | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ .../python-keycloak/default.nix               | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-keycloak/default.nix b/pkgs/development/python-modules/python-keycloak/default.nix
-index ca4f56cfd248..cb3ff339beda 100644
+index cb3ff339beda..9150b1a24036 100644
 --- a/pkgs/development/python-modules/python-keycloak/default.nix
 +++ b/pkgs/development/python-modules/python-keycloak/default.nix
-@@ -1,33 +1,39 @@
- { lib
- , buildPythonPackage
-+, deprecation
- , fetchFromGitHub
-+, jwcrypto
- , poetry-core
- , pythonOlder
- , requests
- , requests-toolbelt
+@@ -1,12 +1,13 @@
+-{ lib
+-, buildPythonPackage
 -, deprecation
+-, fetchFromGitHub
 -, jwcrypto
+-, poetry-core
+-, pythonOlder
+-, requests
+-, requests-toolbelt
++{
++  lib,
++  buildPythonPackage,
++  deprecation,
++  fetchFromGitHub,
++  jwcrypto,
++  poetry-core,
++  pythonOlder,
++  requests,
++  requests-toolbelt,
  }:
  
  buildPythonPackage rec {
-   pname = "python-keycloak";
-   version = "4.0.0";
--  format = "pyproject";
-+  pyproject = true;
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+       --replace-fail 'version = "0.0.0"' 'version = "${version}"'
+   '';
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
-   src = fetchFromGitHub {
-     owner = "marcospereirampj";
-     repo = "python-keycloak";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-ZXS29bND4GsJNhTGiUsLo+4FYd8Tubvg/+PJ33tqovY=";
-   };
- 
--  buildInputs = [
-+  postPatch = ''
-+    # Upstream doesn't set version
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-+  '';
-+
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      deprecation
-     jwcrypto
-     requests
-@@ -44,6 +50,7 @@ buildPythonPackage rec {
+@@ -43,9 +42,7 @@ buildPythonPackage rec {
+   # Test fixtures require a running keycloak instance
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "keycloak"
+-  ];
++  pythonImportsCheck = [ "keycloak" ];
+ 
    meta = with lib; {
      description = "Provides access to the Keycloak API";
-     homepage = "https://github.com/marcospereirampj/python-keycloak";
-+    changelog = "https://github.com/marcospereirampj/python-keycloak/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };

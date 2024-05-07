@@ -1,35 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.safety: fix build, disabled tests
-Date: Tue, 07 May 2024 23:36:41 +0000
-Message-ID: <309973.c2099476946@nixpkgs.nixlore.dev>
-In-Reply-To: <309973@nixpkgs.nixlore.dev>
-References: <309973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.164.1 -> 1.166.2
+Date: Tue, 07 May 2024 23:39:21 +0000
+Message-ID: <309949.r2044367670@nixpkgs.nixlore.dev>
+In-Reply-To: <309949@nixpkgs.nixlore.dev>
+References: <309949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309973#issuecomment-2099476946
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309949#pullrequestreview-2044367670
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309973` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- safety-cli (python311Packages.safety)
-- safety-cli.dist (python311Packages.safety.dist)
-- python312Packages.safety
-- python312Packages.safety.dist
-
-Result of `nixpkgs-review pr 309973` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- safety-cli (python311Packages.safety)
-- safety-cli.dist (python311Packages.safety.dist)
-- python312Packages.safety
-- python312Packages.safety.dist
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

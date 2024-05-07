@@ -1,22 +1,41 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.98.2 -> 0.99
-Date: Tue, 07 May 2024 12:46:52 +0000
-Message-ID: <309822.rc1592423497@nixpkgs.nixlore.dev>
-In-Reply-To: <309822.patch.ea960350b353@nixpkgs.nixlore.dev>
-References: <309822@nixpkgs.nixlore.dev> <309822.patch.ea960350b353@nixpkgs.nixlore.dev>
+Subject: zfs passphrase caching between zpools
+Date: Tue, 07 May 2024 12:48:04 +0000
+Message-ID: <309823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309822#discussion_r1592423497
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309823
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
-> @@ -30,8 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [ libressl libbsd libevent libuuid libmd zlib ncurses ]
->      ++ lib.optionals stdenv.isDarwin [ libossp_uuid ];
->  
-> -  configureFlags = [ "--enable-gotd" ];
+Right now, encrypted pools in `boot.zfs.extraPools` all have separate prompts for passphrase even if all of them use the same passphrase.
 
-ℹ️ _"The `--enable-gotd` ./configure flag has been removed; gotd is now built unconitionally [sic]."_ — [got 0.99 changelog](https://gameoftrees.org/releases/portable/CHANGELOG)
+### Expected behavior
+If all zpools have the same passphrase then it should be enough to enter it just once during boot.
+
+### Additional context
+`zfs load-key -a` already does that.
+`systemd-ask-password` has password caching between multiple executions, I guess this would be the preferred choice.
+
+As a workaround in old NixOS stage1, I've been doing
+```
+zpool import -a
+zfs load-key -a
+```
+in `postBootCommands`.
+
+I've noticed [this](https://github.com/NixOS/nixpkgs/blob/93b671be0f654063b3aaf811f8b8132ed733f174/nixos/modules/tasks/filesystems/zfs.nix#L614) but I think it runs between imports so it's aware of only one encrypted pool per run.
+
+### Notify maintainers
+
+@raitobezarius @ElvishJerricco
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309823

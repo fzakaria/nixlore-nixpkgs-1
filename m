@@ -1,31 +1,31 @@
 From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] fix a small eval error
-Date: Tue, 07 May 2024 17:20:19 +0000
-Message-ID: <309896.patch.250aabd0bec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] fix ld.so on rv32nommu
+Date: Tue, 07 May 2024 17:20:20 +0000
+Message-ID: <309896.patch.ad2219814dac@nixpkgs.nixlore.dev>
 In-Reply-To: <309896@nixpkgs.nixlore.dev>
 References: <309896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/250aabd0bec61c0e6e744001c36e597e691b9b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/ad2219814dacbb10d028d2a747b3197e7871b3f2
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 2 +-
+ lib/systems/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 22f4f2117689..49c3b8fd12ec 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -56,7 +56,7 @@
-     #    - static armv7l, where compilation fails.
-     && !(targetPlatform.isAarch && targetPlatform.isStatic)
-   ) "pie"
--  ++ lib.optional (targetPlatform.libc != "uclibc") "stackprotector"
-+  ++ lib.optional (stdenvNoCC.targetPlatform.libc != "uclibc") "stackprotector"
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index bd639d9b4db4..74ef03e859e2 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -184,7 +184,7 @@ let
+       # don't support dynamic linking, but don't get the `staticMarker`.
+       # `pkgsStatic` sets `isStatic=true`, so `pkgsStatic.hostPlatform` always
+       # has the `staticMarker`.
+-      isStatic = final.isWasm || final.isRedox || final.isUClibc;
++      isStatic = final.isWasm || final.isRedox;# || final.isUClibc; rv32nommu uclibc is static, but also needs an ld.so
  
- # Darwin code signing support utilities
- , postLinkSignHook ? null, signingUtils ? null
+       # Just a guess, based on `system`
+       inherit

@@ -1,25 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_asusctl_5.0.10_=E2=86=92_6.0.0?=
-Date: Tue, 07 May 2024 13:54:51 +0000
-Message-ID: <309474.c2098468944@nixpkgs.nixlore.dev>
-In-Reply-To: <309474@nixpkgs.nixlore.dev>
-References: <309474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
+Date: Tue, 07 May 2024 14:01:40 +0000
+Message-ID: <309099.r2043287830@nixpkgs.nixlore.dev>
+In-Reply-To: <309099@nixpkgs.nixlore.dev>
+References: <309099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309474#issuecomment-2098468944
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#pullrequestreview-2043287830
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating this too, and encountered the same problem with 6.0.1.
+Approved.
 
-Here's what I tried https://github.com/JohnRTitor/nixpkgs/commit/86c0a4e21ce6a581169d914f4af51b5ca9fff7a6, can be helpful for other users.
+LGTM.
 
-I tried using this from this thread: https://discourse.nixos.org/t/cargo-wants-to-update-lock-file-even-when-all-git-dependencies-have-provided-hashes/25405
-```
-  preConfigure = ''
-    sed -zi 's;"env_logger",\n "futures-lite 1.13.0",;  "env_logger",\n "futures-lite 2.3.0",;' Cargo.lock
-  '';
-```
-But that too, does not work. Perhaps it's time to ask upstream to update their lockfile.
+@rorosen Thanks for the contribution.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

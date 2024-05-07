@@ -1,64 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/70] python311Packages.dissect-clfs: format with nixfmt
-Date: Tue, 07 May 2024 22:20:48 +0000
-Message-ID: <309958.patch.557f5eaf7fd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/70] python311Packages.dissect-cstruct: refactor
+Date: Tue, 07 May 2024 22:20:49 +0000
+Message-ID: <309958.patch.fabbc7b417ba@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/557f5eaf7fd5d6534c2f7da2ae2d045bf35843d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/fabbc7b417bae2b04d8e0f892dbef5faecc40239
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-clfs/default.nix   | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/dissect-cstruct/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
-index c81ba85cf089..287896b2448d 100644
---- a/pkgs/development/python-modules/dissect-clfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-clfs/default.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildPythonPackage
--, dissect-cstruct
--, fetchFromGitHub
--, setuptools
--, setuptools-scm
--, pytestCheckHook
--, pythonOlder
-+{
-+  lib,
-+  buildPythonPackage,
-+  dissect-cstruct,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  pytestCheckHook,
-+  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/dissect-cstruct/default.nix b/pkgs/development/python-modules/dissect-cstruct/default.nix
+index a0c88fecfadf..ba494a06031d 100644
+--- a/pkgs/development/python-modules/dissect-cstruct/default.nix
++++ b/pkgs/development/python-modules/dissect-cstruct/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     hash = "sha256-Et6Pb7iRVlxcrR4gZf+5h7mVikf7CyDd7N+q4TH18vg=";
+   };
  
- buildPythonPackage rec {
-@@ -27,17 +28,11 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
      setuptools-scm
    ];
- 
--  dependencies = [
--    dissect-cstruct
--  ];
-+  dependencies = [ dissect-cstruct ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "dissect.clfs"
--  ];
-+  pythonImportsCheck = [ "dissect.clfs" ];
- 
-   meta = with lib; {
-     description = "Dissect module implementing a parser for the CLFS (Common Log File System) file system";

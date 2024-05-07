@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchsnapshot: init at 0.1.0
-Date: Tue, 07 May 2024 12:59:56 +0000
-Message-ID: <309779.merged.1715086796@nixpkgs.nixlore.dev>
-In-Reply-To: <309779@nixpkgs.nixlore.dev>
-References: <309779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: reorganize files
+Date: Tue, 07 May 2024 13:00:10 +0000
+Message-ID: <309605.merged.1715086810@nixpkgs.nixlore.dev>
+In-Reply-To: <309605@nixpkgs.nixlore.dev>
+References: <309605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e977840194cdb243e32f76e147555a757b71a596.
+Merged into master as d582c5fe727f33a63f526587604e33e439e98566.

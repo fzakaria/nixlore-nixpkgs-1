@@ -1,29 +1,18 @@
-From: "Goorzhel" <Goorzhel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add `registries` option
-Date: Tue, 07 May 2024 03:22:24 +0000
-Message-ID: <292023.rc1591764832@nixpkgs.nixlore.dev>
-In-Reply-To: <292023.rc1590676903@nixpkgs.nixlore.dev>
-References: <292023@nixpkgs.nixlore.dev> <292023.rc1590676903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
+Date: Tue, 07 May 2024 07:46:27 +0000
+Message-ID: <291705.c2097662611@nixpkgs.nixlore.dev>
+In-Reply-To: <291705@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292023#discussion_r1591764832
-X-GitHub-Login: Goorzhel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2097662611
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -114,6 +115,26 @@ in
-> [...]
-> +      type = types.nullOr yaml.type;
-> +      default = null;
-> +      example = {
-> +        mirrors."docker.io".endpoint = ["https://registry.example.com:5000"];
-> +        configs."registry.example.com:5000" = {
-> +          auth = {
-> +            username = "";
-> +            password = "";
+> Looking at hydra, it seems this PR would cause a number of breakages: blackjax, dalle-mini, flax, dm-haiku, for example
 
-D'oh.
-
-I'll need time to come up with a solution for this. It will likely involve a layer of indirection—e.g. [a shell script](https://github.com/NixOS/nixpkgs/blob/27c13997bf450a01219899f5a83bd6ffbfc70d3c/nixos/modules/services/matrix/mjolnir.nix#L60-L62)—and decomposition of this option into its constituent parts, `configs`, `mirrors`, `configs.*.auth`, `configs.*.auth.passwordFile`, and so on.
+Those packages now build fine ! It took a while but I finally did it...
+Any other request @samuela ?

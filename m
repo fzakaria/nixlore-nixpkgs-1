@@ -1,76 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.bthome-ble: format with nixfmt
-Date: Tue, 07 May 2024 19:52:44 +0000
-Message-ID: <309925.patch.0d94a8820b48@nixpkgs.nixlore.dev>
-In-Reply-To: <309925@nixpkgs.nixlore.dev>
-References: <309925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python312Packages.angr: 9.2.101 -> 9.2.102
+Date: Tue, 07 May 2024 19:53:10 +0000
+Message-ID: <309926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309925/commits/0d94a8820b485ac3df97b36974b3b1e4ee2d504c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309926
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bthome-ble/default.nix     | 35 ++++++++-----------
- 1 file changed, 15 insertions(+), 20 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index cfd222c9fcef..f0f92ec11904 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, bluetooth-data-tools
--, bluetooth-sensor-state-data
--, buildPythonPackage
--, cryptography
--, fetchFromGitHub
--, poetry-core
--, pytestCheckHook
--, pythonOlder
--, pytz
--, sensor-state-data
-+{
-+  lib,
-+  bluetooth-data-tools,
-+  bluetooth-sensor-state-data,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pytz,
-+  sensor-state-data,
- }:
- 
- buildPythonPackage rec {
-@@ -30,9 +31,7 @@ buildPythonPackage rec {
-       --replace-fail " --cov=bthome_ble --cov-report=term-missing:skip-covered" ""
-   '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     bluetooth-data-tools
-@@ -42,13 +41,9 @@ buildPythonPackage rec {
-     pytz
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "bthome_ble"
--  ];
-+  pythonImportsCheck = [ "bthome_ble" ];
- 
-   meta = with lib; {
-     description = "Library for BThome BLE devices";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309926
+base-commit: 403d5963cc5ca2de87bc891dd9090c9995dc7a97

@@ -1,49 +1,63 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luasnip: 2.2.0-1 -> 2.3.0-1
-Date: Tue, 07 May 2024 07:26:50 +0000
-Message-ID: <309762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luasnip: 2.2.0-1 -> 2.3.0-1
+Date: Tue, 07 May 2024 07:26:51 +0000
+Message-ID: <309762.patch.23e470c352f2@nixpkgs.nixlore.dev>
+In-Reply-To: <309762@nixpkgs.nixlore.dev>
+References: <309762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309762/commits/23e470c352f25b6a41c83b4c48d15062a2fad029
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/L3MON4D3/LuaSnip/releases/tag/v2.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ pkgs/development/lua-modules/overrides.nix          |  8 --------
+ 2 files changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309762
-base-commit: 8a70e154855b743fc67bff3c44aa3b1fb28ba0b0
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 8200381b5994..0f8348827dd4 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2368,14 +2368,14 @@ buildLuarocksPackage {
+ luasnip = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, jsregexp, lua, luaOlder }:
+ buildLuarocksPackage {
+   pname = "luasnip";
+-  version = "2.2.0-1";
++  version = "2.3.0-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/luasnip-2.2.0-1.rockspec";
+-    sha256 = "08q98dficqzrq0jd8iqbpij9ywv2q4bm2k8l3s3spfvwqhm93zrp";
++    url    = "mirror://luarocks/luasnip-2.3.0-1.rockspec";
++    sha256 = "022srpvwwbms8i97mdhkwq0yg0pfjm7a6673iyf7cr1xj15pq23v";
+   }).outPath;
+   src = fetchzip {
+-    url    = "https://github.com/L3MON4D3/LuaSnip/archive/v2.2.0.zip";
+-    sha256 = "05d5ks3g6a9dl3bmap8m60hnx3hc4acvcp2jzkw85r4anaawl45b";
++    url    = "https://github.com/L3MON4D3/LuaSnip/archive/v2.3.0.zip";
++    sha256 = "0bbackpym8k11gm32iwwzqjnqanpralanfjkl4lrs33xl7lsylqk";
+   };
+ 
+   disabled = (luaOlder "5.1");
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index b4b2bfe4af6a..d5605e12dfbd 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -377,14 +377,6 @@ in
+     ];
+   });
+ 
+-  luasnip = prev.luasnip.overrideAttrs (_: {
+-    # Until https://github.com/L3MON4D3/LuaSnip/issues/1139 is solved
+-    postConfigure = ''
+-      substituteInPlace ''${rockspecFilename} \
+-        --replace "'jsregexp >= 0.0.5, <= 0.0.6'" "'jsregexp >= 0.0.5'"
+-    '';
+-  });
+-
+   luaossl = prev.luaossl.overrideAttrs (_: {
+     externalDeps = [
+       { name = "CRYPTO"; dep = openssl; }

@@ -1,22 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.filedate: init at 3.0
-Date: Tue, 07 May 2024 18:25:59 +0000
-Message-ID: <309885.c2099050500@nixpkgs.nixlore.dev>
-In-Reply-To: <309885@nixpkgs.nixlore.dev>
-References: <309885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.libgudev: fix build
+Date: Tue, 07 May 2024 18:28:50 +0000
+Message-ID: <309837.r2043890331@nixpkgs.nixlore.dev>
+In-Reply-To: <309837@nixpkgs.nixlore.dev>
+References: <309837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309885#issuecomment-2099050500
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309837#pullrequestreview-2043890331
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.filedate
-- python311Packages.filedate.dist
-- python312Packages.filedate
-- python312Packages.filedate.dist
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

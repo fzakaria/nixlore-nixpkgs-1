@@ -1,15 +1,32 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Tue, 07 May 2024 07:48:49 +0000
-Message-ID: <291705.c2097666782@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 22:26:59 +0000
+Message-ID: <291705.c2099415935@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2097666782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2099415935
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My plan is to have this merged first and then the [torch update PR](https://github.com/NixOS/nixpkgs/pull/306749).
+Result of `nixpkgs-review pr 291705` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.jax
+- python311Packages.jax.dist
+
+  9 packages built:
+
+- cudaPackages_11.backendStdenv
+- cudaPackages_11.markForCudatoolkitRootHook
+- cudaPackages_11.setupCudaHook
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist

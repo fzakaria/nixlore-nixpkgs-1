@@ -1,78 +1,137 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.nose-xunitmp: init at 0.4.1
-Date: Tue, 07 May 2024 23:53:52 +0000
-Message-ID: <309980.patch.7c347711216a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.dm-control: init at 1.0.19
+Date: Tue, 07 May 2024 23:53:53 +0000
+Message-ID: <309980.patch.d540e673f785@nixpkgs.nixlore.dev>
 In-Reply-To: <309980@nixpkgs.nixlore.dev>
 References: <309980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980/commits/7c347711216afcf7674b714f6cc4a07cf04146b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980/commits/d540e673f785421227cd6155d2da99e271d7e802
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nose-xunitmp/default.nix   | 39 +++++++++++++++++++
+ .../python-modules/dm-control/default.nix     | 98 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/nose-xunitmp/default.nix
+ 2 files changed, 100 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dm-control/default.nix
 
-diff --git a/pkgs/development/python-modules/nose-xunitmp/default.nix b/pkgs/development/python-modules/nose-xunitmp/default.nix
+diff --git a/pkgs/development/python-modules/dm-control/default.nix b/pkgs/development/python-modules/dm-control/default.nix
 new file mode 100644
-index 000000000000..ee344b2e07ca
+index 000000000000..6418163b6bc7
 --- /dev/null
-+++ b/pkgs/development/python-modules/nose-xunitmp/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/dm-control/default.nix
+@@ -0,0 +1,98 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, pythonOlder
++, fetchFromGitHub
++, absl-py
++, mujoco
++, pyparsing
++, pythonRelaxDepsHook
 +, setuptools
 +, wheel
++, dm-env
++, dm-tree
++, fsspec
++, glfw
++, h5py
++, lxml
++, mock
 +, nose
++, nose-xunitmp
++, numpy
++, pillow
++, protobuf
++, pyopengl
++, requests
++, scipy
++, tqdm
++, etils
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nose-xunitmp";
-+  version = "0.4.1";
++  pname = "dm-control";
++  version = "1.0.19";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "nose_xunitmp";
-+    inherit version;
-+    hash = "sha256-wt9y9HYHUdMBU9Rzgiqr8afD1GL2ZKp/f9uNxibcfEA=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "google-deepmind";
++    repo = "dm_control";
++    rev = "refs/tags/${version}";
++    hash = "sha256-q9hY/icvc1tPI0xBYxExc2a+gv0i6utaB4GBnJwQPCw=";
 +  };
 +
 +  build-system = [
++    absl-py
++    mujoco
++    pyparsing
++    pythonRelaxDepsHook
 +    setuptools
 +    wheel
 +  ];
 +
-+  dependencies = [
-+    nose
++  pythonRemoveDeps = [
++    # Unpackaged
++    "labmaze"
 +  ];
++
++  dependencies = [
++    absl-py
++    dm-env
++    dm-tree
++    fsspec
++    glfw
++    h5py
++    lxml
++    mock
++    mujoco
++    nose
++    nose-xunitmp
++    numpy
++    pillow
++    protobuf
++    pyopengl
++    pyparsing
++    requests
++    scipy
++    setuptools
++    tqdm
++  ] ++ etils.optional-dependencies.epath;
 +
 +  pythonImportsCheck = [
-+    "nose_xunitmp"
++    "dm_control"
 +  ];
 +
++  # The installed library clashes with the `dm_control` directory remaining in the source path.
++  # Usually, we get around this by `rm -rf` the python source files to ensure that the installed package is used.
++  # Here, we cannot do that as it would also remove the tests which are also in the `dm_control` directory.
++  # See https://github.com/google-deepmind/dm_control/issues/6
++  doCheck = false;
++
 +  meta = {
-+    description = "Xunit output when running multiprocess tests using nose";
-+    homepage = "https://pypi.org/project/nose_xunitmp/";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/google-deepmind/dm_control/releases/tag/${version}";
++    description = "Google DeepMind's software stack for physics-based simulation and Reinforcement Learning environments, using MuJoCo";
++    homepage = "https://github.com/google-deepmind/dm_control";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eaf6f19ae2fb..dfc9862cb738 100644
+index dfc9862cb738..a1f37bca56d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8860,6 +8860,8 @@ self: super: with self; {
+@@ -3420,6 +3420,8 @@ self: super: with self; {
  
-   nose-warnings-filters = callPackage ../development/python-modules/nose-warnings-filters { };
+   dmenu-python = callPackage ../development/python-modules/dmenu { };
  
-+  nose-xunitmp = callPackage ../development/python-modules/nose-xunitmp { };
++  dm-control = callPackage ../development/python-modules/dm-control { };
 +
-   nosexcover = callPackage ../development/python-modules/nosexcover { };
+   dm-env = callPackage ../development/python-modules/dm-env { };
  
-   notebook = callPackage ../development/python-modules/notebook { };
+   dm-haiku = callPackage ../development/python-modules/dm-haiku { };

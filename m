@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdcm: 3.0.23 -> 3.0.24
-Date: Tue, 07 May 2024 03:15:39 +0000
-Message-ID: <308953.r2041986851@nixpkgs.nixlore.dev>
-In-Reply-To: <308953@nixpkgs.nixlore.dev>
-References: <308953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: 0.6.5 -> 0.6.6
+Date: Tue, 07 May 2024 06:59:57 +0000
+Message-ID: <308975.closed.1715065197@nixpkgs.nixlore.dev>
+In-Reply-To: <308975@nixpkgs.nixlore.dev>
+References: <308975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308953#pullrequestreview-2041986851
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308975
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM; ~didn't run a full nixpkgs-review but immediate reverse deps build fine.~ [see below]
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Closed without merging.

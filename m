@@ -1,85 +1,51 @@
-From: "angaz" <angaz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mongodb
-Date: Tue, 07 May 2024 07:45:08 +0000
-Message-ID: <309769@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ocp-index:_1.3.5_=E2=86=92_1.3.6?=
+Date: Tue, 07 May 2024 07:46:36 +0000
+Message-ID: <309770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309769
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309770
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build mongo-5_0
+Support for OCaml 5.2
+https://raw.githubusercontent.com/OCamlPro/ocp-index/1.3.6/CHANGES.md
 
-### Build log
+## Things done
 
-```
-trying https://fastdl.mongodb.org/src/mongodb-src-r5.0.24.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (56) The requested URL returned error: 403
-error: cannot download mongodb-src-r5.0.24.tar.gz from any mirror
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-
-Curl and trying to download from the browser also fails. We should probably be using the GitHub tarballs anyway.
-
-I have an override which seems to be working:
-```nix
-      mongodb-5_0 = final.mongodb-5_0.overrideAttrs ({
-        src = final.fetchFromGitHub {
-          owner = "mongodb";
-          repo = "mongo";
-          rev = "r5.0.24";
-          hash = "sha256-SZ62OJD6L3aP6LsTswpuXaayqYbOaSQTgEmV89Si7Xc=";
-        };
-
-        sconsFlags = [
-          "--release"
-          "--ssl"
-          #"--rocksdb" # Don't have this packaged yet
-          "--wiredtiger=on"
-          "--js-engine=mozjs"
-          "--use-sasl-client"
-          "--disable-warnings-as-errors"
-          "VARIANT_DIR=nixos" # Needed so we don't produce argument lists that are too long for gcc / ld
-          "MONGO_VERSION=5.0.24" # For some reason, scons can't figure out the version in the tarball from GH
-        ];
-      });
-
-```
-
-### Notify maintainers
-
-@bluescreen303 @offline @f2k1de 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.0-rc4, NixOS, 24.05 (Uakari), 24.05.20240425.7bb2ccd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/370qy3d3wg9zhbn5a3dcv6k1q1iigfh4-source`
-```
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/309769
+GitHub: https://github.com/NixOS/nixpkgs/pull/309770
+base-commit: fa4bb2cdd20012e1484691d9cbc527f8bc330e0e

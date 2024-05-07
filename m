@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
-Date: Tue, 07 May 2024 19:16:48 +0000
-Message-ID: <309788.c2099133224@nixpkgs.nixlore.dev>
-In-Reply-To: <309788@nixpkgs.nixlore.dev>
-References: <309788@nixpkgs.nixlore.dev>
+Subject: Re: Defining variables with default values in package arguments can lead to problems
+Date: Tue, 07 May 2024 19:16:49 +0000
+Message-ID: <309892.c2099133248@nixpkgs.nixlore.dev>
+In-Reply-To: <309892@nixpkgs.nixlore.dev>
+References: <309892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2099133224
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309892#issuecomment-2099133248
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll try it on my ld64 update branch when I get home. It may be that GCC 14 is broken until the linker can be updated.
-
-I’m pretty sure GNAT should build with it as well. It has a bit of a weird setup with dual assemblers.
+An example for when I've encountered this unexpected default populating logic was when taking in an `src` value (it turns out it's also the name of a VCS package)

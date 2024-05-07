@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/darkhttpd: fails to bind to ipv4 because of --ipv6 argument
-Date: Fri, 03 May 2024 19:57:22 +0000
-Message-ID: <297010.c2093677433@nixpkgs.nixlore.dev>
-In-Reply-To: <297010@nixpkgs.nixlore.dev>
-References: <297010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
+Date: Tue, 07 May 2024 09:08:39 +0000
+Message-ID: <296846.c2097815346@nixpkgs.nixlore.dev>
+In-Reply-To: <296846@nixpkgs.nixlore.dev>
+References: <296846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297010#issuecomment-2093677433
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2097815346
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@3JlOy-PYCCKUi are you able to open a PR for this please?
+@jfvillablanca let's revive this PR. I'm using it successfully for more than a month already. Tested with wayland and Xwayland.

@@ -1,45 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/70] python311Packages.dissect-cim: 3.8 -> 3.9
-Date: Tue, 07 May 2024 22:20:12 +0000
-Message-ID: <309958.patch.af2568d58427@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/70] python311Packages.dissect-clfs: 1.7 -> 1.8
+Date: Tue, 07 May 2024 22:20:13 +0000
+Message-ID: <309958.patch.fdee48a597f4@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/af2568d58427e1df624a2c658aa84cff30399f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/fdee48a597f4eee9c9badd5571206c84a58c984b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.cim/compare/refs/tags/3.8...3.9
+Diff: https://github.com/fox-it/dissect.clfs/compare/refs/tags/1.7...1.8
 
-Changelog: https://github.com/fox-it/dissect.cim/releases/tag/3.9
+Changelog: https://github.com/fox-it/dissect.clfs/releases/tag/1.8
 ---
- pkgs/development/python-modules/dissect-cim/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-cim/default.nix b/pkgs/development/python-modules/dissect-cim/default.nix
-index c9aef3e961ec..e2bb621b8775 100644
---- a/pkgs/development/python-modules/dissect-cim/default.nix
-+++ b/pkgs/development/python-modules/dissect-cim/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
+index 1007dcc07c62..f11eb800bc10 100644
+--- a/pkgs/development/python-modules/dissect-clfs/default.nix
++++ b/pkgs/development/python-modules/dissect-clfs/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-cim";
--  version = "3.8";
-+  version = "3.9";
-   format = "pyproject";
+   pname = "dissect-clfs";
+-  version = "1.7";
++  version = "1.8";
+   pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.cim";
+     repo = "dissect.clfs";
      rev = "refs/tags/${version}";
--    hash = "sha256-NbGI6d1C3X7PbTsbDSCS4AUK6ueCBOuQDTNhkULrLYc=";
-+    hash = "sha256-UZ4mlshaKqZKoysvnGfcaoMOrMwfsN/qOJ8hrpMcQL0=";
+-    hash = "sha256-DBnZlyk7rjuTpOjgFUmSNxqvIZk8OxACNqyFDcENFHM=";
++    hash = "sha256-C1a85OLMkj0vjnRpenfC/xyxJ1TjYSlHPOq0jIrA/Ng=";
    };
  
    nativeBuildInputs = [

@@ -1,20 +1,17 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Blender darwin
-Date: Tue, 07 May 2024 07:02:16 +0000
-Message-ID: <307833.r2042203300@nixpkgs.nixlore.dev>
-In-Reply-To: <307833@nixpkgs.nixlore.dev>
-References: <307833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphin-emu: 5.0-21088 -> 5.0-21460
+Date: Tue, 07 May 2024 10:16:18 +0000
+Message-ID: <307975.c2097956024@nixpkgs.nixlore.dev>
+In-Reply-To: <307975@nixpkgs.nixlore.dev>
+References: <307975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307833#pullrequestreview-2042203300
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307975#issuecomment-2097956024
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Sorry to drop by again so late with these minor points. I might have missed a spot where something wasn't inserted in order. The openusd changes still look good to me and worked fine. The rest looks fine to me, but I haven't tested it and am not familiar with the details.
-Thank you for your work!
-
-Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1620

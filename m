@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscontrol: 4.9.0 -> 4.10.0
-Date: Tue, 07 May 2024 20:15:37 +0000
-Message-ID: <309679.merged.1715112937@nixpkgs.nixlore.dev>
-In-Reply-To: <309679@nixpkgs.nixlore.dev>
-References: <309679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.bthome-ble: 3.8.1 -> 3.9.0
+Date: Tue, 07 May 2024 20:17:42 +0000
+Message-ID: <309925.c2099229415@nixpkgs.nixlore.dev>
+In-Reply-To: <309925@nixpkgs.nixlore.dev>
+References: <309925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309925#issuecomment-2099229415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 233593c1e574293d57398e044666bc7c713d979d.
+Result of `nixpkgs-review pr 309925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.bthome
+- python311Packages.bthome-ble
+- python311Packages.bthome-ble.dist
+- python312Packages.bthome-ble
+- python312Packages.bthome-ble.dist

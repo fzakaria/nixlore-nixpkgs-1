@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] wazuh-agent: init at 4.7.3
-Date: Tue, 07 May 2024 19:42:58 +0000
-Message-ID: <309573.c2099171199@nixpkgs.nixlore.dev>
-In-Reply-To: <309573@nixpkgs.nixlore.dev>
-References: <309573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Tue, 07 May 2024 19:47:19 +0000
+Message-ID: <309911.c2099177165@nixpkgs.nixlore.dev>
+In-Reply-To: <309911@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309573#issuecomment-2099171199
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-2099177165
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+So the `ExecStartPre` here will not log anything to journal as per
 
-https://discourse.nixos.org/t/wazuh-agent-xdr-edr-on-nixos/23648/4
+https://github.com/systemd/systemd/pull/30220
+
+`systemd-journald` will be stopped before `soft-reboot.target` is reached.   So i will have to do something with unit dependencies instead

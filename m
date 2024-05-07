@@ -1,49 +1,53 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkit: update homepage and source
-Date: Tue, 07 May 2024 13:52:38 +0000
-Message-ID: <309841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkit: update homepage and source
+Date: Tue, 07 May 2024 13:52:39 +0000
+Message-ID: <309841.patch.3c1b659fb453@nixpkgs.nixlore.dev>
+In-Reply-To: <309841@nixpkgs.nixlore.dev>
+References: <309841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309841/commits/3c1b659fb453fce5ffff198ae2faea8f49713843
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old repository now contains a migration notice pointing to this one.  Tested source hash remains the same.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The old repository now contains a migration notice pointing to this
+one.
 ---
+ pkgs/development/libraries/polkit/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309841
-base-commit: 31be9134a28b5efb4a3a5258db21e758ba46bb4d
+diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
+index dabba056b487..5758132044ae 100644
+--- a/pkgs/development/libraries/polkit/default.nix
++++ b/pkgs/development/libraries/polkit/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchFromGitLab
++, fetchFromGitHub
+ , pkg-config
+ , glib
+ , expat
+@@ -43,9 +43,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "bin" "dev" "out" ]; # small man pages in $bin
+ 
+   # Tarballs do not contain subprojects.
+-  src = fetchFromGitLab {
+-    domain = "gitlab.freedesktop.org";
+-    owner = "polkit";
++  src = fetchFromGitHub {
++    owner = "polkit-org";
+     repo = "polkit";
+     rev = version;
+     hash = "sha256-/kjWkh6w2FYgtYWzw3g3GlWJKKpkJ3cqwfE0iDqJctw=";
+@@ -175,7 +174,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://gitlab.freedesktop.org/polkit/polkit/";
++    homepage = "https://github.com/polkit-org/polkit";
+     description = "A toolkit for defining and handling the policy that allows unprivileged processes to speak to privileged processes";
+     license = licenses.lgpl2Plus;
+     platforms = platforms.linux;

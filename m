@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.rlcard: init at 1.0.7
-Date: Tue, 07 May 2024 10:23:42 +0000
-Message-ID: <309798.c2097990687@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 10:24:11 +0000
+Message-ID: <309798.c2097993087@nixpkgs.nixlore.dev>
 In-Reply-To: <309798@nixpkgs.nixlore.dev>
 References: <309798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309798#issuecomment-2097990687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309798#issuecomment-2097993087
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309798` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.piep: fix enable for python3
-Date: Mon, 06 May 2024 19:03:51 +0000
-Message-ID: <286797.merged.1715022231@nixpkgs.nixlore.dev>
-In-Reply-To: <286797@nixpkgs.nixlore.dev>
-References: <286797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextflow: 22.10.6 -> 23.10.1
+Date: Tue, 07 May 2024 16:51:04 +0000
+Message-ID: <286701.c2098894115@nixpkgs.nixlore.dev>
+In-Reply-To: <286701@nixpkgs.nixlore.dev>
+References: <286701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286797
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286701#issuecomment-2098894115
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90f2c158ab86635954fd84536da0bb29598396fa.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/94

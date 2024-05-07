@@ -1,71 +1,49 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.51.0 -> 0.52.0
-Date: Tue, 07 May 2024 17:32:27 +0000
-Message-ID: <309882.c2098962578@nixpkgs.nixlore.dev>
-In-Reply-To: <309882@nixpkgs.nixlore.dev>
-References: <309882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modemmanager: run tests again
+Date: Tue, 07 May 2024 17:38:19 +0000
+Message-ID: <309898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309882#issuecomment-2098962578
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309898
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  53 packages built:
+When we [switched](https://github.com/alyssais/nixpkgs/commit/233dac2934f685e87e3f9a6480c3b66027c069b2) modemmanager from autotools to meson, this wasn't updated, so it no longer found a Makefile and silently stopped running the tests.
 
-- adl
-- ani-cli
-- arsenal
-- arsenal.dist
-- catcli
-- catcli.dist
-- clerk
-- dra-cla
-- felix-fm
-- fishPlugins.fzf-fish
-- fontpreview
-- fzf
-- fzf-git-sh
-- fzf-zsh
-- fzf.man
-- gh-f
-- gh-notify
-- kakounePlugins.fzf-kak
-- kns
-- license-cli
-- lunarvim
-- mov-cli
-- mov-cli.dist
-- navi
-- ocamlPackages.fzf
-- ocamlPackages.magic-trace
-- python311Packages.pyfzf
-- python311Packages.pyfzf.dist
-- python312Packages.pyfzf
-- python312Packages.pyfzf.dist
-- ripgrep-all
-- spacevim
-- sway-launcher-desktop
-- sysz
-- tmuxPlugins.extrakto
-- tmuxPlugins.fuzzback
-- tmuxPlugins.session-wizard
-- tmuxPlugins.t-smart-tmux-session-manager
-- tmuxPlugins.tmux-fzf
-- unipicker
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.fzfWrapper
-- vimPlugins.telescope-zoxide
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-zettel
-- vimPlugins.zoxide-vim
-- xmloscopy
-- yazi
-- ytfzf
-- zoxide
-- zsh-forgit
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309898
+base-commit: 927d94f8dc3a9e3da82fbe0a3895170e567addc3

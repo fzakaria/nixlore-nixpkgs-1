@@ -1,19 +1,17 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict-ng: 24.01.22 -> 24.05.05
-Date: Tue, 07 May 2024 19:45:47 +0000
-Message-ID: <309394.r2044029420@nixpkgs.nixlore.dev>
-In-Reply-To: <309394@nixpkgs.nixlore.dev>
-References: <309394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
+Date: Tue, 07 May 2024 19:57:14 +0000
+Message-ID: <309100.c2099199289@nixpkgs.nixlore.dev>
+In-Reply-To: <309100@nixpkgs.nixlore.dev>
+References: <309100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309394#pullrequestreview-2044029420
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#issuecomment-2099199289
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> CI isn't green BTW - hash mismatch.
 
-Tested on 23.11 with `nixpkgs-review pr 309394` on Gnome with wayland with `GOLDENDICT_FORCE_WAYLAND=1` exported. Works for me.
-
-Reviewed-by: michojel <michojel@users.noreply.github.com>
+Confirmed the error and fixed.

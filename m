@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] build-support/php: reorganize files
-Date: Tue, 07 May 2024 09:20:56 +0000
-Message-ID: <309605.rc1592103513@nixpkgs.nixlore.dev>
-In-Reply-To: <309605.rc1592084533@nixpkgs.nixlore.dev>
-References: <309605@nixpkgs.nixlore.dev> <309605.rc1592084533@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 09:21:12 +0000
+Message-ID: <309605.c2097841009@nixpkgs.nixlore.dev>
+In-Reply-To: <309605@nixpkgs.nixlore.dev>
+References: <309605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605#discussion_r1592103513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309605#issuecomment-2097841009
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -46,15 +46,19 @@
-> [...]
-> +    inherit (self) callPackage;
-> +  };
-> +in {
-> +  inherit buildPecl;
->  
-> -  mkComposerRepository = callPackage ../build-support/php/build-composer-repository.nix { };
-> -  buildComposerProject = callPackage ../build-support/php/build-composer-project.nix { };
-> +  inherit (builders.v1) buildComposerProject composerHooks mkComposerRepository;
-
-Yep, did that and `nixd` helped me in the IDE to find the missing bindings.
+@ofborg build php php.packages.psalm phpunit php.extensions.dom

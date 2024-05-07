@@ -1,49 +1,53 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/31] python311Packages.ansible-kernel: use pyproject = true
-Date: Tue, 07 May 2024 00:45:55 +0000
-Message-ID: <309680.patch.db707c934190@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/31] python311Packages.ansible-runner: use pyproject = true
+Date: Tue, 07 May 2024 00:45:56 +0000
+Message-ID: <309680.patch.1bc2235243d9@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/db707c934190e0440de2918d998df7966820bc17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/1bc2235243d9fd23880d52c67b0691cf66355c00
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-kernel/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../development/python-modules/ansible-runner/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-kernel/default.nix b/pkgs/development/python-modules/ansible-kernel/default.nix
-index dda1fe09fad4..4bc9f89aec35 100644
---- a/pkgs/development/python-modules/ansible-kernel/default.nix
-+++ b/pkgs/development/python-modules/ansible-kernel/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , writeText
+diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+index e4cb4c205d25..ae77ab3594be 100644
+--- a/pkgs/development/python-modules/ansible-runner/default.nix
++++ b/pkgs/development/python-modules/ansible-runner/default.nix
+@@ -18,13 +18,14 @@
+ , pythonOlder
+ , python-daemon
+ , pyyaml
 +, setuptools
- , ipywidgets
  , six
- , docopt
-@@ -25,14 +26,16 @@ in
+ }:
+ 
  buildPythonPackage rec {
-   pname = "ansible-kernel";
-   version = "1.0.0";
+   pname = "ansible-runner";
+   version = "2.3.6";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-UJjm9FpmXSznXtaIR2rVv5YJS/H83FvRkNz09vwoe0c=";
-   };
+   disabled = pythonOlder "3.8";
  
--  propagatedBuildInputs = [ ipywidgets six docopt tqdm jupyter psutil pyyaml ansible-runner ansible ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ ipywidgets six docopt tqdm jupyter psutil pyyaml ansible-runner ansible ];
+@@ -42,11 +43,12 @@ buildPythonPackage rec {
+     })
+   ];
  
-   postPatch = ''
-    # remove when merged
+-  nativeBuildInputs = [
++  build-system = [
++    setuptools
+     pbr
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     ansible-core
+     psutil
+     pexpect

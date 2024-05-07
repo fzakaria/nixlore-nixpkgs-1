@@ -1,45 +1,33 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] k3s: update update-script for nixfmt-rfc-style
-Date: Tue, 07 May 2024 18:03:03 +0000
-Message-ID: <309904.patch.4b3a28ff52ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] github/workflows: add k3s to check-nix-format
+Date: Tue, 07 May 2024 18:03:04 +0000
+Message-ID: <309904.patch.01f3bdb2483a@nixpkgs.nixlore.dev>
 In-Reply-To: <309904@nixpkgs.nixlore.dev>
 References: <309904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309904/commits/4b3a28ff52adb184facac1998ae4a091ba55ec29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309904/commits/01f3bdb2483a8d010ddf47f40c245b93769cdb21
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/k3s/update-script.sh      | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .github/workflows/check-nix-format.yml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-index 9f534f4d179a..a5961824a4c2 100755
---- a/pkgs/applications/networking/cluster/k3s/update-script.sh
-+++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
-@@ -57,14 +57,14 @@ CHARTS_URL=https://k3s.io/k3s-charts/assets
- rm -f chart-versions.nix.update
- cat > chart-versions.nix.update <<EOF
- {
--    traefik-crd  = {
--        url = "${CHARTS_URL}/traefik-crd/${CHART_FILES[0]}";
--        sha256 = "$(nix-prefetch-url --quiet "${CHARTS_URL}/traefik-crd/${CHART_FILES[0]}")";
--    };
--    traefik = {
--        url = "${CHARTS_URL}/traefik/${CHART_FILES[1]}";
--        sha256 = "$(nix-prefetch-url --quiet "${CHARTS_URL}/traefik/${CHART_FILES[1]}")";
--    };
-+  traefik-crd  = {
-+    url = "${CHARTS_URL}/traefik-crd/${CHART_FILES[0]}";
-+    sha256 = "$(nix-prefetch-url --quiet "${CHARTS_URL}/traefik-crd/${CHART_FILES[0]}")";
-+  };
-+  traefik = {
-+    url = "${CHARTS_URL}/traefik/${CHART_FILES[1]}";
-+    sha256 = "$(nix-prefetch-url --quiet "${CHARTS_URL}/traefik/${CHART_FILES[1]}")";
-+  };
- }
- EOF
- mv chart-versions.nix.update chart-versions.nix
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 87fe5d5464f0..1d51c973be93 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -39,6 +39,10 @@ jobs:
+             pkgs/development/cuda-modules
+             pkgs/test/cuda
+             pkgs/top-level/cuda-packages.nix
++          NIX_FMT_PATHS_K3S: |
++            nixos/modules/services/cluster/k3s
++            nixos/tests/k3s
++            pkgs/applications/networking/cluster/k3s
+           NIX_FMT_PATHS_VSCODE_EXTS: pkgs/applications/editors/vscode/extensions
+           NIX_FMT_PATHS_PHP_PACKAGES: pkgs/development/php-packages
+           NIX_FMT_PATHS_BUILD_SUPPORT_PHP: pkgs/build-support/php

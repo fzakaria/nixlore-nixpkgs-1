@@ -1,19 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "fmckeogh" <fmckeogh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.2.0 -> 11.3.0
-Date: Tue, 07 May 2024 15:48:01 +0000
-Message-ID: <309872.r2043574329@nixpkgs.nixlore.dev>
-In-Reply-To: <309872@nixpkgs.nixlore.dev>
-References: <309872@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mongodb
+Date: Tue, 07 May 2024 15:48:12 +0000
+Message-ID: <309769.c2098777226@nixpkgs.nixlore.dev>
+In-Reply-To: <309769@nixpkgs.nixlore.dev>
+References: <309769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309872#pullrequestreview-2043574329
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309769#issuecomment-2098777226
+X-GitHub-Login: fmckeogh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+@angaz Hi, I'm new to Nix/NixOS. How do you apply the override you supplied? Can it go in `configuration.nix`?

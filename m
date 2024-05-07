@@ -1,15 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.2.0 -> 11.3.0
-Date: Tue, 07 May 2024 21:28:00 +0000
-Message-ID: <309872.closed.1715117280@nixpkgs.nixlore.dev>
-In-Reply-To: <309872@nixpkgs.nixlore.dev>
-References: <309872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fsautocomplete_0.71.0_=E2=86=92_0.72.3?=
+Date: Tue, 07 May 2024 21:29:27 +0000
+Message-ID: <309944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309944
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- Package name: fsautocomplete
+- Latest released version: [0.72.3](https://github.com/ionide/FsAutoComplete/releases/tag/v0.72.3)
+
+- Current version on the unstable channel: [0.68.0](https://search.nixos.org/packages?channel=23.11&from=0&size=50&sort=relevance&type=packages&query=fsautocomplete)
+- Current version on the stable/release channel: [0.71.0](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=fsautocomplete)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@mdarocha, @gbtb
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309944

@@ -1,20 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcehut: Fix werkzueg dependency build
-Date: Tue, 07 May 2024 18:40:26 +0000
-Message-ID: <309325.r2043914914@nixpkgs.nixlore.dev>
-In-Reply-To: <309325@nixpkgs.nixlore.dev>
-References: <309325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jcef-jetbrains: 675 ->767
+Date: Tue, 07 May 2024 19:23:18 +0000
+Message-ID: <309447.r2043985374@nixpkgs.nixlore.dev>
+In-Reply-To: <309447@nixpkgs.nixlore.dev>
+References: <309447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309325#pullrequestreview-2043914914
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309447#pullrequestreview-2043985374
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-https://hydra.nixos.org/build/257827262
+Works for me too, tested with Rust Rover.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: liff <liff@users.noreply.github.com>

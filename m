@@ -1,145 +1,43 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildFHSEnv: Add capability support
-Date: Tue, 07 May 2024 18:37:13 +0000
-Message-ID: <309906.patch.a1f42aea47e4@nixpkgs.nixlore.dev>
-In-Reply-To: <309906@nixpkgs.nixlore.dev>
-References: <309906@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: "your c++ library is too old to run venmic"
+Date: Tue, 07 May 2024 18:38:33 +0000
+Message-ID: <309897.c2099074131@nixpkgs.nixlore.dev>
+In-Reply-To: <309897@nixpkgs.nixlore.dev>
+References: <309897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309906/commits/a1f42aea47e4c9238a7a869d2e049a4d7ac02276
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309897#issuecomment-2099074131
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-fhsenv-bubblewrap/default.nix       |  8 +-
- .../disable_setuid_sandbox.patch              | 93 +++++++++++++++++++
- 2 files changed, 100 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/build-fhsenv-bubblewrap/disable_setuid_sandbox.patch
+What is the output of `ldd /nix/store/4ywdc50cffx7wby1hh5iaqkllmdlid0p-vesktop-1.5.2/opt/Vesktop/resources/app.asar.unpacked/static/dist/venmic-x64.node`?
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-index 398a99e80e8c..6cc22f2a3dd8 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
-@@ -123,6 +123,12 @@ let
-     exec ${run} "$@"
-   '';
- 
-+  bwrap-patched = if lib.isDerivation bubblewrap then bubblewrap.overrideAttrs (oldAttrs: {
-+    patches = (oldAttrs.patches or []) ++ [
-+      ./disable_setuid_sandbox.patch
-+    ];
-+  }) else bubblewrap;
-+
-   indentLines = str: concatLines (map (s: "  " + s) (filter (s: s != "") (splitString "\n" str)));
-   bwrapCmd = { initArgs ? "" }: ''
-     ${extraPreBwrapCmds}
-@@ -225,7 +231,7 @@ let
-     ''}
- 
-     cmd=(
--      ${bubblewrap}/bin/bwrap
-+      ${bwrap-patched}/bin/bwrap
-       --dev-bind /dev /dev
-       --proc /proc
-       --chdir "$(pwd)"
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/disable_setuid_sandbox.patch b/pkgs/build-support/build-fhsenv-bubblewrap/disable_setuid_sandbox.patch
-new file mode 100644
-index 000000000000..b87226ab41b3
---- /dev/null
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/disable_setuid_sandbox.patch
-@@ -0,0 +1,93 @@
-+diff --git a/bubblewrap.c b/bubblewrap.c
-+index c414bb0..56db2cb 100644
-+--- a/bubblewrap.c
-++++ b/bubblewrap.c
-+@@ -812,8 +812,6 @@ drop_cap_bounding_set (bool drop_all)
-+ static void
-+ set_ambient_capabilities (void)
-+ {
-+-  if (is_privileged)
-+-    return;
-+   prctl_caps (requested_caps, FALSE, TRUE);
-+ }
-+ 
-+@@ -870,14 +868,7 @@ acquire_privs (void)
-+       /* Keep only the required capabilities for setup */
-+       set_required_caps ();
-+     }
-+-  else if (real_uid != 0 && has_caps ())
-+-    {
-+-      /* We have some capabilities in the non-setuid case, which should not happen.
-+-         Probably caused by the binary being setcap instead of setuid which we
-+-         don't support anymore */
-+-      die ("Unexpected capabilities but not setuid, old file caps config?");
-+-    }
-+-  else if (real_uid == 0)
-++  else if (real_uid == 0 || has_caps ())
-+     {
-+       /* If our uid is 0, default to inheriting all caps; the caller
-+        * can drop them via --cap-drop.  This is used by at least rpm-ostree.
-+@@ -2466,9 +2457,6 @@ parse_args_recurse (int          *argcp,
-+           unsigned long long size;
-+           char *endptr = NULL;
-+ 
-+-          if (is_privileged)
-+-            die ("The --size option is not permitted in setuid mode");
-+-
-+           if (argc < 2)
-+             die ("--size takes an argument");
-+ 
-+@@ -2707,9 +2695,6 @@ main (int    argc,
-+   args_data = opt_args_data;
-+   opt_args_data = NULL;
-+ 
-+-  if ((requested_caps[0] || requested_caps[1]) && is_privileged)
-+-    die ("--cap-add in setuid mode can be used only by root");
-+-
-+   if (opt_userns_block_fd != -1 && !opt_unshare_user)
-+     die ("--userns-block-fd requires --unshare-user");
-+ 
-+@@ -2728,24 +2713,6 @@ main (int    argc,
-+   if (opt_disable_userns && opt_userns_block_fd != -1)
-+     die ("--disable-userns is not compatible with  --userns-block-fd");
-+ 
-+-  /* Technically using setns() is probably safe even in the privileged
-+-   * case, because we got passed in a file descriptor to the
-+-   * namespace, and that can only be gotten if you have ptrace
-+-   * permissions against the target, and then you could do whatever to
-+-   * the namespace anyway.
-+-   *
-+-   * However, for practical reasons this isn't possible to use,
-+-   * because (as described in acquire_privs()) setuid bwrap causes
-+-   * root to own the namespaces that it creates, so you will not be
-+-   * able to access these namespaces anyway. So, best just not support
-+-   * it anyway.
-+-   */
-+-  if (opt_userns_fd != -1 && is_privileged)
-+-    die ("--userns doesn't work in setuid mode");
-+-
-+-  if (opt_userns2_fd != -1 && is_privileged)
-+-    die ("--userns2 doesn't work in setuid mode");
-+-
-+   /* We have to do this if we weren't installed setuid (and we're not
-+    * root), so let's just DWIM */
-+   if (!is_privileged && getuid () != 0 && opt_userns_fd == -1)
-+@@ -3256,7 +3223,7 @@ main (int    argc,
-+     }
-+ 
-+   /* All privileged ops are done now, so drop caps we don't need */
-+-  drop_privs (!is_privileged, TRUE);
-++  drop_privs (TRUE, TRUE);
-+ 
-+   if (opt_block_fd != -1)
-+     {
-+@@ -3361,8 +3328,7 @@ main (int    argc,
-+   /* Optionally bind our lifecycle */
-+   handle_die_with_parent ();
-+ 
-+-  if (!is_privileged)
-+-    set_ambient_capabilities ();
-++  set_ambient_capabilities ();
-+ 
-+   /* Should be the last thing before execve() so that filters don't
-+    * need to handle anything above */
+On my end I get this:
+```
+ldd: warning: you do not have execution permission for `./venmic-x64.node'
+	linux-vdso.so.1 (0x00007ffe50dbd000)
+	libpipewire-0.3.so.0 => /nix/store/wjxawc5kg90ijr011i8r1br5wpxx10ky-pipewire-1.0.5/lib/libpipewire-0.3.so.0 (0x0000746bac92b000)
+	libpulse.so.0 => /nix/store/qhg3n4ld2aw0fyr5a1bb03bk8yyfnn3c-libpulseaudio-17.0/lib/libpulse.so.0 (0x0000746bac8d5000)
+	libstdc++.so.6 => /nix/store/p3ffjixpnfgkqh20nsrc13vrj3yfi0nj-gcc-13.2.0-lib/lib/libstdc++.so.6 (0x0000746bac600000)
+	libm.so.6 => /nix/store/apab5i73dqa09wx0q27b6fbhd1r18ihl-glibc-2.39-31/lib/libm.so.6 (0x0000746bac51d000)
+	libgcc_s.so.1 => /nix/store/p3ffjixpnfgkqh20nsrc13vrj3yfi0nj-gcc-13.2.0-lib/lib/libgcc_s.so.1 (0x0000746bac8ae000)
+	libc.so.6 => /nix/store/apab5i73dqa09wx0q27b6fbhd1r18ihl-glibc-2.39-31/lib/libc.so.6 (0x0000746bac330000)
+	/nix/store/apab5i73dqa09wx0q27b6fbhd1r18ihl-glibc-2.39-31/lib64/ld-linux-x86-64.so.2 (0x0000746bacbb0000)
+	libpulsecommon-17.0.so => /nix/store/qhg3n4ld2aw0fyr5a1bb03bk8yyfnn3c-libpulseaudio-17.0/lib/pulseaudio/libpulsecommon-17.0.so (0x0000746bac2aa000)
+	libdbus-1.so.3 => /nix/store/asgpvq2q0fl49w1c65fggpzqkkiw0ch3-dbus-1.14.10-lib/lib/libdbus-1.so.3 (0x0000746bac253000)
+	libsndfile.so.1 => /nix/store/bdd4409zqdxdp82rq7p8z5yxdqjqb56c-libsndfile-1.2.2/lib/libsndfile.so.1 (0x0000746bac1c9000)
+	libsystemd.so.0 => /nix/store/ppf4k669sbm1kyggr7pbi34ycb62j6gp-systemd-minimal-255.4/lib/libsystemd.so.0 (0x0000746bac0ba000)
+	libFLAC.so.12 => /nix/store/4n40harx8nqp2lsiqmfpn3w99si3f1ny-flac-1.4.3/lib/libFLAC.so.12 (0x0000746bac03a000)
+	libvorbis.so.0 => /nix/store/5mp95b920k7djj6ip4ha4sgm9df9xx3g-libvorbis-1.3.7/lib/libvorbis.so.0 (0x0000746bac870000)
+	libvorbisenc.so.2 => /nix/store/5mp95b920k7djj6ip4ha4sgm9df9xx3g-libvorbis-1.3.7/lib/libvorbisenc.so.2 (0x0000746babf8e000)
+	libopus.so.0 => /nix/store/6j95x0gf0w6dr5zh7nc4rwbmr5qxf2kk-libopus-1.5.2/lib/libopus.so.0 (0x0000746babf27000)
+	libogg.so.0 => /nix/store/gdkfgqbq27d88hbiqqjxpv68rljjnw15-libogg-1.3.5/lib/libogg.so.0 (0x0000746bac866000)
+	libmpg123.so.0 => /nix/store/61cdki944hc7p8mgry2s68zk649qmz9b-libmpg123-1.32.6/lib/libmpg123.so.0 (0x0000746babeca000)
+	libmp3lame.so.0 => /nix/store/nd5wjm6p4il5jcyb1nd1ljk3a0rfx95k-lame-3.100-lib/lib/libmp3lame.so.0 (0x0000746babe52000)
+	libcap.so.2 => /nix/store/01xhvvrfkpfghp6r9iywahl9vd1ypgm0-libcap-2.69-lib/lib/libcap.so.2 (0x0000746babe46000)
+	libmvec.so.1 => /nix/store/apab5i73dqa09wx0q27b6fbhd1r18ihl-glibc-2.39-31/lib/libmvec.so.1 (0x0000746babd4d000)
+```
+
+Notably `libstdc++.so.6` is linked as `/nix/store/p3ffjixpnfgkqh20nsrc13vrj3yfi0nj-gcc-13.2.0-lib/lib/libstdc++.so.6`.

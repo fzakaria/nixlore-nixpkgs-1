@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.2.0 -> 11.3.0
-Date: Tue, 07 May 2024 15:41:52 +0000
-Message-ID: <309872.patch.739681c7267e@nixpkgs.nixlore.dev>
-In-Reply-To: <309872@nixpkgs.nixlore.dev>
-References: <309872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
+Date: Tue, 07 May 2024 15:42:45 +0000
+Message-ID: <309585.rc1592704565@nixpkgs.nixlore.dev>
+In-Reply-To: <309585.patch.fcaec6bdf72d@nixpkgs.nixlore.dev>
+References: <309585@nixpkgs.nixlore.dev> <309585.patch.fcaec6bdf72d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309872/commits/739681c7267ef5e1ec5b1f53bf4fafb63d3f138c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#discussion_r1592704565
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -141,6 +143,28 @@ in {
+> [...]
+> +          package = mkOption {
+> +            type = types.package;
+> +            default = pkgs.protontricks;
+> +            defaultText = literalExpression "pkgs.protontricks";
+> +            apply = protontricks: protontricks.overrideAttrs (prev: {
+> +              makeWrapperArgs = prev.makeWrapperArgs ++ (lib.optional (cfg.extraCompatPackages != [ ])
+> +                "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPath}");
+> +            });
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 1c221457a06e..4156a4509d86 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.2.0";
-+  version = "11.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KjF1tVeASK+psbcf/ND+SRCXYJog74O3Qm2yRGLN6LI=";
-+    hash = "sha256-Xq5kOyIKCfTkzyQQQf/krgcKi78JInAFT5oNgjOlINo=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-HKqUBtr6qidBx4SoiWkCdwri3dCrxXMPMSb/X7h+WBs=";
-+  vendorHash = "sha256-a0TjKpoS2NwvYeJhb2YIxX5XI/HdKjYPnZkfTKII/DY=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+Move this to the implementation. `apply` is for when you to do some change so that it's visible to Nix code reading the same config option.

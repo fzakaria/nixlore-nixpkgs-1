@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-backup: 0.45.1 -> 0.45.2
-Date: Tue, 07 May 2024 14:24:27 +0000
-Message-ID: <309772.merged.1715091867@nixpkgs.nixlore.dev>
-In-Reply-To: <309772@nixpkgs.nixlore.dev>
-References: <309772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.21.3 -> 0.21.4
+Date: Tue, 07 May 2024 14:25:19 +0000
+Message-ID: <309761.r2043366689@nixpkgs.nixlore.dev>
+In-Reply-To: <309761@nixpkgs.nixlore.dev>
+References: <309761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309761#pullrequestreview-2043366689
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f152ff99296fc3e94dafb3a4291065645619a90.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

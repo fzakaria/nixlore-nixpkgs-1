@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: run tests again
-Date: Tue, 07 May 2024 19:06:08 +0000
-Message-ID: <309898.rc1592941570@nixpkgs.nixlore.dev>
-In-Reply-To: <309898.rc1592927155@nixpkgs.nixlore.dev>
-References: <309898@nixpkgs.nixlore.dev> <309898.rc1592927155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustpython: 0.3.0 -> 0.3.1
+Date: Tue, 07 May 2024 19:07:31 +0000
+Message-ID: <309854.merged.1715108851@nixpkgs.nixlore.dev>
+In-Reply-To: <309854@nixpkgs.nixlore.dev>
+References: <309854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309898#discussion_r1592941570
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309854
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
-> @@ -89,14 +89,18 @@ stdenv.mkDerivation rec {
-> [...]
->    doInstallCheck = true;
-> -  preInstallCheck = ''
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
->      export G_TEST_DBUS_DAEMON="${dbus}/bin/dbus-daemon"
->      patchShebangs tools/tests/test-wrapper.sh
-> +    substituteInPlace tools/tests/test-wrapper.sh \
-> +      --replace-fail GI_TYPELIB_PATH= GI_TYPELIB_PATH=$GI_TYPELIB_PATH:
-
-Good point, looks like it is not space safe upstream:
-
-https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/blob/218d6d2c5879e97d5f564aff8fa2546212decdfa/tools/tests/test-wrapper.sh.in#L5
+Merged into master as 403d5963cc5ca2de87bc891dd9090c9995dc7a97.

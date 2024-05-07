@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catch2_3: fix build on riscv
-Date: Tue, 07 May 2024 08:06:06 +0000
-Message-ID: <295243.merged.1715069166@nixpkgs.nixlore.dev>
-In-Reply-To: <295243@nixpkgs.nixlore.dev>
-References: <295243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polkit: 123 -> 124
+Date: Tue, 07 May 2024 15:49:07 +0000
+Message-ID: <295087.r2043576736@nixpkgs.nixlore.dev>
+In-Reply-To: <295087@nixpkgs.nixlore.dev>
+References: <295087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295243
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295087#pullrequestreview-2043576736
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4b6ee7b3f77e4f356e48459158413842cea6d34.
+Approved.
+
+Sorry this fell through the cracks, LGTM.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

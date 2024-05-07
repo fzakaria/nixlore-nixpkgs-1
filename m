@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: fix build with failing werkzeug dependency
-Date: Tue, 07 May 2024 15:08:25 +0000
-Message-ID: <309728.merged.1715094505@nixpkgs.nixlore.dev>
-In-Reply-To: <309728@nixpkgs.nixlore.dev>
-References: <309728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.minari: init at 0.4.3
+Date: Tue, 07 May 2024 15:08:53 +0000
+Message-ID: <309833.rc1592656350@nixpkgs.nixlore.dev>
+In-Reply-To: <309833.rc1592646096@nixpkgs.nixlore.dev>
+References: <309833@nixpkgs.nixlore.dev> <309833.rc1592646096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309728
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309833#discussion_r1592656350
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da271c52ead2604976529860e9c58a497baae78b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31399,6 +31399,8 @@ with pkgs;
+>  
+>    manuskript = libsForQt5.callPackage ../applications/editors/manuskript { };
+>  
+> +  minari = python3Packages.toPythonApplication python3Packages.minari;
+
+Right, let's leave it like this, it's fine now.

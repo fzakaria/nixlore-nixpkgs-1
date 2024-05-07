@@ -1,31 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-cim: fix build on LLVM
-Date: Tue, 07 May 2024 22:34:43 +0000
-Message-ID: <309961.patch.eae68dc97a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <309961@nixpkgs.nixlore.dev>
-References: <309961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] signal-desktop-beta: 7.6.0-beta.3 -> 7.7.0-beta.1
+Date: Tue, 07 May 2024 22:34:48 +0000
+Message-ID: <309962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309961/commits/eae68dc97a6bfd6fefb611f1de8f20b134b0ac38
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309962
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gnu-cim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #308274.
 
-diff --git a/pkgs/development/compilers/gnu-cim/default.nix b/pkgs/development/compilers/gnu-cim/default.nix
-index 54ba6cffff13..f689517196a1 100644
---- a/pkgs/development/compilers/gnu-cim/default.nix
-+++ b/pkgs/development/compilers/gnu-cim/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  CFLAGS = lib.optionalString stdenv.cc.isClang "-Wno-return-type";
-+  env.CFLAGS = lib.optionalString stdenv.cc.isClang "-Wno-return-type -Wno-error=implicit-function-declaration -Wno-error=implicit-int";
- 
-   doCheck = true;
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309962
+base-commit: 1c16d72feecb30a28d029b988d4e365ff530155a

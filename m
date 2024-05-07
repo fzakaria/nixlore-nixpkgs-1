@@ -1,112 +1,58 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.torchrl: 0.3.1 -> 0.4.0
-Date: Tue, 07 May 2024 19:33:07 +0000
-Message-ID: <309919.patch.b53d93de90e3@nixpkgs.nixlore.dev>
-In-Reply-To: <309919@nixpkgs.nixlore.dev>
-References: <309919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
+Date: Tue, 07 May 2024 19:33:58 +0000
+Message-ID: <309886.rc1592968389@nixpkgs.nixlore.dev>
+In-Reply-To: <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
+References: <309886@nixpkgs.nixlore.dev> <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309919/commits/b53d93de90e3d9b15a66ca8c3cbd0ce802f13980
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1592968389
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/rl/compare/refs/tags/v0.3.1...v0.4.0
+> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +      };
+> +      aarch-64-linux = {
+> +        name = "BombSquad_Linux_Arm64";
+> +        sha1 = "7ba2266da8482b4609f3e1f7f37aa12de58fcf66";
+> +      };
+> +    }
+> +    .${stdenv.system}
+> +    or (throw "${stdenv.system} is unsupported.");
 
-Changelog: https://github.com/pytorch/rl/releases/tag/v0.4.0
----
- .../python-modules/torchrl/default.nix        | 34 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 5 deletions(-)
+```suggestion
+  stdenv,
+  targetPlatform,
+  fetchurl,
+  python312,
+  SDL2,
+  libvorbis,
+  openal,
+  libgcc,
+  commandLineArgs ? "",
+  makeWrapper,
+  makeDesktopItem,
+  autoPatchelfHook,
+}: let
+  archive =
+    {
+      x86_64-linux = {
+        name = "BombSquad_Linux_x86_64";
+        sha1 = "047df21e523e4929e89a5e1836b3b8a57f7779ba";
+      };
+      aarch-64-linux = {
+        name = "BombSquad_Linux_Arm64";
+        sha1 = "7ba2266da8482b4609f3e1f7f37aa12de58fcf66";
+      };
+    }
+    .${targetPlatform.system}
+    or (throw "${targetPlatform.system} is unsupported.");
+```
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 591e59302ea6..6378b0c4f70a 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -12,13 +12,22 @@
- , ale-py
- , gym
- , pygame
-+, torchsnapshot
- , gymnasium
- , mujoco
-+, h5py
-+, huggingface-hub
-+, minari
-+, pandas
-+, pillow
-+, requests
-+, scikit-learn
-+, torchvision
-+, tqdm
- , moviepy
- , git
- , hydra-core
- , tensorboard
--, tqdm
- , wandb
- , packaging
- , tensordict
-@@ -31,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "torchrl";
--  version = "0.3.1";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,17 +49,17 @@ buildPythonPackage rec {
-     owner = "pytorch";
-     repo = "rl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lETW996IKPUGgZpe+cyzrXvVmDSwj5G4XFreFmGxReQ=";
-+    hash = "sha256-8wSyyErqveP9zZS/UGvWVBYyylu9BuA447GEjXIzBIk=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     ninja
-     setuptools
-     wheel
-     which
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cloudpickle
-     numpy
-     packaging
-@@ -64,10 +73,24 @@ buildPythonPackage rec {
-       gym
-       pygame
-     ];
-+    checkpointing = [
-+      torchsnapshot
-+    ];
-     gym-continuous = [
-       gymnasium
-       mujoco
-     ];
-+    offline-data = [
-+      h5py
-+      huggingface-hub
-+      minari
-+      pandas
-+      pillow
-+      requests
-+      scikit-learn
-+      torchvision
-+      tqdm
-+    ];
-     rendering = [
-       moviepy
-     ];
-@@ -103,6 +126,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pyyaml
-     scipy
-+    torchvision
-   ]
-   ++ passthru.optional-dependencies.atari
-   ++ passthru.optional-dependencies.gym-continuous
+Please use `targetPlatform.system` 
+
+`stdenv.system` refers only to the build system's architecture, while `targetPlatform.system` specifies the architecture the package will run on

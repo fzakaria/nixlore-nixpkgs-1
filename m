@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
-Date: Tue, 07 May 2024 09:52:54 +0000
-Message-ID: <309650.rc1592150178@nixpkgs.nixlore.dev>
-In-Reply-To: <309650.rc1591549852@nixpkgs.nixlore.dev>
-References: <309650@nixpkgs.nixlore.dev> <309650.rc1591549852@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 09:53:55 +0000
+Message-ID: <309650.rc1592151865@nixpkgs.nixlore.dev>
+In-Reply-To: <309650.rc1591551001@nixpkgs.nixlore.dev>
+References: <309650@nixpkgs.nixlore.dev> <309650.rc1591551001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r1592150178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r1592151865
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,47 @@
 > [...]
 > +
-> +  (self: super: {
-> +    ghcjs-base = super.ghcjs-base_0_8_0_0;
+> +    aeson = disableLibraryProfiling super.aeson;
+> +    ghcjs-base = disableLibraryProfiling super.ghcjs-base;
+> +    ghcjs-dom = disableLibraryProfiling super.ghcjs-dom;
+> +    ghcjs-dom-javascript = disableLibraryProfiling super.ghcjs-dom-javascript;
+> +    jsaddle = disableLibraryProfiling super.jsaddle;
+> +    jsaddle-dom = disableLibraryProfiling super.jsaddle-dom;
 > +  })
-> +
-> +  (self: super: {
-> +    ghcjs-dom-javascript = unmarkBroken super.ghcjs-dom-javascript;
-> +    ghcjs-dom-jsffi = unmarkBroken super.ghcjs-dom-jsffi;
 
-This “just” needs a fix in distribution-nixpkgs. The relevant code there was written before GHC upstream/Cabal forced us to adopt the javascript arch prefix and I forgot to change it there, too.
+Globally disabling library profiling for the js backend would also be a possibility…

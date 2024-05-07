@@ -1,17 +1,29 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luasnip: 2.2.0-1 -> 2.3.0-1
-Date: Tue, 07 May 2024 12:16:25 +0000
-Message-ID: <309762.r2043023076@nixpkgs.nixlore.dev>
-In-Reply-To: <309762@nixpkgs.nixlore.dev>
-References: <309762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pettingzoo: init at 1.24.3
+Date: Tue, 07 May 2024 12:16:46 +0000
+Message-ID: <309813.c2098271442@nixpkgs.nixlore.dev>
+In-Reply-To: <309813@nixpkgs.nixlore.dev>
+References: <309813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309762#pullrequestreview-2043023076
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309813#issuecomment-2098271442
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309813` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+
+  6 packages built:
+
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pytest-markdown-docs
+- python311Packages.pytest-markdown-docs.dist
+- python312Packages.pytest-markdown-docs
+- python312Packages.pytest-markdown-docs.dist

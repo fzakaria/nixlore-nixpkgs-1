@@ -1,21 +1,51 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Tue, 07 May 2024 21:40:07 +0000
-Message-ID: <309937.c2099355336@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.ddcci-driver: fix build with Linux >= 6.8
+Date: Tue, 07 May 2024 21:41:19 +0000
+Message-ID: <309948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2099355336
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309948
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making a PR! You will need to rebase so you can comply with the [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+## Description of changes
 
-In your case please squash d49b7d30f35aeabdb6bc0617a09a7bf29d50ecbe 7fed93b6e68f92ede655b9bb8319b9fdb8ac1376 9d16a5fb3c26655257d84b53b3bf0a05894878ae into bb280d1bc87504ad13b77d434abe62af3996023c and reword bb280d1bc87504ad13b77d434abe62af3996023c to `brickstore: init at 0-unstable-2024-05-02`
+Fix build on Linux versions greater than 6.8 and add myself as maintainer, as I use this package daily. Built on 6.6 and 6.8. Part of ZHF: https://github.com/NixOS/nixpkgs/issues/309482.
 
-As well adding yourself as maintainer should be separate commit and in your case should be titled `maintainers: add legojames`
+## Things done
 
-EDIT: Please move your package to `pkgs/by-name` (https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md) and reword your PR title to `brickstore: init at 0-unstable-2024-05-02`
+Integrated patch from upstream.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309948
+base-commit: b641bba3d7309d0c5019ed334db62f64acbb2fd8

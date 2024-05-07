@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plausible: fix unit start script
-Date: Tue, 07 May 2024 13:46:50 +0000
-Message-ID: <309836.merged.1715089610@nixpkgs.nixlore.dev>
-In-Reply-To: <309836@nixpkgs.nixlore.dev>
-References: <309836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimme-aws-creds: 2.8.0 -> 2.8.1.1
+Date: Tue, 07 May 2024 13:48:01 +0000
+Message-ID: <309795.r2043252335@nixpkgs.nixlore.dev>
+In-Reply-To: <309795@nixpkgs.nixlore.dev>
+References: <309795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309836
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309795#pullrequestreview-2043252335
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31be9134a28b5efb4a3a5258db21e758ba46bb4d.
+Approved.
+
+Reviewed-by: jbgosselin <jbgosselin@users.noreply.github.com>

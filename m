@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticity: 1.4.20 -> 24.1.5
-Date: Tue, 07 May 2024 00:51:57 +0000
-Message-ID: <309684.patch.ae1cbfc2dfaf@nixpkgs.nixlore.dev>
-In-Reply-To: <309684@nixpkgs.nixlore.dev>
-References: <309684@nixpkgs.nixlore.dev>
+Subject: nixos/ccache: stateful behavior when packages are added to `programs.ccache.packageNames`
+Date: Tue, 07 May 2024 00:52:30 +0000
+Message-ID: <309685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309684/commits/ae1cbfc2dfaf6c202037869edc8ae0e77ad68303
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309685
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Building NixOS from a clean slate with `nixos-install` fails if `programs.ccache` is enabled and packages are within the list in `programs.ccache.packageNames`. This is due to there being stateful behavior that requires `programs.ccache` to be enabled first, so that it creates the `ccache` cache folder (in `/var/cache/ccache` by default) that those packages need for compilation. I'm wondering if there's a Nixy way to make this not stateful.
 
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index 0c7128724e28..895b8a604b56 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -33,11 +33,11 @@
- }:
- stdenv.mkDerivation rec  {
-   pname = "plasticity";
--  version = "1.4.20";
-+  version = "24.1.5";
- 
-   src = fetchurl {
-     url = "https://github.com/nkallen/plasticity/releases/download/v${version}/Plasticity-${version}-1.x86_64.rpm";
--    hash = "sha256-i2n35UmRSEtkaPvJDPC2imYqgIx+qKu4bOaarYl9qQQ=";
-+    hash = "sha256-1oneFWWgMYsh12knn+Atp8ttSnTdaV+5TWwp2htZsvE=";
-   };
- 
-   passthru.updateScript = ./update.sh;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use `nixos-install` on a fresh system with `programs.ccache` enabled and one or more packages added to `programs.ccache.packageNames`.
+2. The build of the package will fail.
+3. Experience sadness.
+
+### Expected behavior
+Stateless compilation of the packages compiled with ccache.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309685

@@ -1,32 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.torchrl: 0.3.1 -> 0.4.0
-Date: Tue, 07 May 2024 20:09:23 +0000
-Message-ID: <309919.c2099216328@nixpkgs.nixlore.dev>
-In-Reply-To: <309919@nixpkgs.nixlore.dev>
-References: <309919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.dtc: fix build
+Date: Tue, 07 May 2024 20:10:48 +0000
+Message-ID: <309929.rc1593012209@nixpkgs.nixlore.dev>
+In-Reply-To: <309929.patch.13efe012c484@nixpkgs.nixlore.dev>
+References: <309929@nixpkgs.nixlore.dev> <309929.patch.13efe012c484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309919#issuecomment-2099216328
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309929#discussion_r1593012209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309919` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+> @@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git/patch/?id=3fbfdd08afd2a7a25b27433f6f5678c0fe694721";
+>        hash = "sha256-skK8m1s4xkK6x9AqzxiEK+1uMEmS27dBI1CdEXNFTfU=";
+>      })
+> -  ];
+> +  ] ++ (lib.optional stdenv.hostPlatform.isStatic ./fixstatic.patch);
 
-  4 packages marked as broken and skipped:
-
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  2 packages failed to build:
-
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-
-  2 packages built:
-
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
+```suggestion
+  ] ++ lib.optional stdenv.hostPlatform.isStatic ./fixstatic.patch;
+```

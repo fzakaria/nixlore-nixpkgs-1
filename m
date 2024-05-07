@@ -1,17 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "dbus: Switch default implementation to broker"
-Date: Tue, 07 May 2024 14:17:02 +0000
-Message-ID: <307731.c2098518106@nixpkgs.nixlore.dev>
-In-Reply-To: <307731@nixpkgs.nixlore.dev>
-References: <307731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.4.8 -> 0.4.10
+Date: Tue, 07 May 2024 15:09:55 +0000
+Message-ID: <308025.merged.1715094595@nixpkgs.nixlore.dev>
+In-Reply-To: <308025@nixpkgs.nixlore.dev>
+References: <308025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307731#issuecomment-2098518106
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308025
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most likely yes. Do your problems persist across reboot? If so then this is probably another issue.
-
-Persists across reboot, I will see if #308884 fixes it. I see the same errors when running sudo or in the journal whenever polkit is attempted.
+Merged into master as 9ffb87977a85331e133c0d11b3cdf5b2c1060359.

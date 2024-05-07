@@ -1,51 +1,50 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.jackmacwindows.vscode-computercraft: init at 1.1.1
-Date: Tue, 07 May 2024 23:17:31 +0000
-Message-ID: <309971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.jackmacwindows.vscode-computercraft: init at 1.1.1
+Date: Tue, 07 May 2024 23:17:32 +0000
+Message-ID: <309971.patch.c3bcd14096ce@nixpkgs.nixlore.dev>
+In-Reply-To: <309971@nixpkgs.nixlore.dev>
+References: <309971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309971/commits/c3bcd14096ce642aa52ff39917fd221aba6aad87
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Homepage: https://github.com/MCJack123/vscode-computercraft
-
-Description: Adds autocompletion for ComputerCraft/CC: Tweaked APIs to Visual Studio Code
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309971
-base-commit: f046955e70dff0dde5247fec85e4bb450af39c59
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 854eb94ad0a5..64c7a67c2860 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2234,6 +2234,27 @@ let
+         };
+       };
+ 
++      jackmacwindows.vscode-computercraft = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-computercraft";
++          publisher = "jackmacwindows";
++          version = "1.1.1";
++          hash = "sha256-ec1I3oQ06iMdSUcqf8yA3GjE7Aqa0PiLzRQLwFcL0KU=";
++        };
++        postInstall = ''
++          # Remove superflouous images to reduce closure size
++          rm $out/$installPrefix/images/*.gif
++        '';
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/jackmacwindows.vscode-computercraft/changelog";
++          description = "A Visual Studio Code extension for ComputerCraft and CC: Tweaked auto-completion";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=jackmacwindows.vscode-computercraft";
++          homepage = "https://github.com/MCJack123/vscode-computercraft";
++          license = lib.licenses.mit;
++          maintainers = with lib.maintainers; [ tomodachi94 ];
++        };
++      };
++
+       jackmacwindows.craftos-pc = callPackage ./jackmacwindows.craftos-pc { };
+ 
+       james-yu.latex-workshop = buildVscodeMarketplaceExtension {

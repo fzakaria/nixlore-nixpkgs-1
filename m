@@ -1,53 +1,71 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] python311Packages.ansible-runner: use pyproject = true
-Date: Tue, 07 May 2024 00:45:56 +0000
-Message-ID: <309680.patch.1bc2235243d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] python311Packages.ansiwrap: use pyproject = true
+Date: Tue, 07 May 2024 00:45:57 +0000
+Message-ID: <309680.patch.c383e21d79ec@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/1bc2235243d9fd23880d52c67b0691cf66355c00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/c383e21d79ec59bf96f1eaf2d01b015fe5151527
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/ansible-runner/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/ansiwrap/default.nix       | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
-index e4cb4c205d25..ae77ab3594be 100644
---- a/pkgs/development/python-modules/ansible-runner/default.nix
-+++ b/pkgs/development/python-modules/ansible-runner/default.nix
-@@ -18,13 +18,14 @@
+diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
+index 8dbfa99687c8..66ff581b9ba5 100644
+--- a/pkgs/development/python-modules/ansiwrap/default.nix
++++ b/pkgs/development/python-modules/ansiwrap/default.nix
+@@ -5,38 +5,39 @@
+ , pytestCheckHook
+ , pythonAtLeast
  , pythonOlder
- , python-daemon
- , pyyaml
 +, setuptools
- , six
+ , textwrap3
  }:
  
  buildPythonPackage rec {
-   pname = "ansible-runner";
-   version = "2.3.6";
+   pname = "ansiwrap";
+   version = "0.8.4";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
  
-@@ -42,11 +43,12 @@ buildPythonPackage rec {
-     })
-   ];
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "ca0c740734cde59bf919f8ff2c386f74f9a369818cdc60efe94893d01ea8d9b7";
++    hash = "sha256-ygx0BzTN5Zv5Gfj/LDhvdPmjaYGM3GDv6UiT0B6o2bc=";
+   };
  
--  nativeBuildInputs = [
-+  build-system = [
-+    setuptools
-     pbr
+   postPatch = ''
+     # https://github.com/jonathaneunice/ansiwrap/issues/18
+     substituteInPlace test/test_ansiwrap.py \
+-      --replace "set(range(20, 120)).difference(LINE_LENGTHS)" "sorted(set(range(20, 120)).difference(LINE_LENGTHS))" \
+-      --replace "set(range(120, 400)).difference(LINE_LENGTHS)" "sorted(set(range(120, 400)).difference(LINE_LENGTHS))"
++      --replace-fail "set(range(20, 120)).difference(LINE_LENGTHS)" "sorted(set(range(20, 120)).difference(LINE_LENGTHS))" \
++      --replace-fail "set(range(120, 400)).difference(LINE_LENGTHS)" "sorted(set(range(120, 400)).difference(LINE_LENGTHS))"
+   '';
+ 
+-  checkInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [ textwrap3 ];
++
++  nativeCheckInputs = [
+     ansicolors
+     pytestCheckHook
    ];
  
 -  propagatedBuildInputs = [
-+  dependencies = [
-     ansible-core
-     psutil
-     pexpect
+-    textwrap3
+-  ];
+-
+   pythonImportsCheck = [
+     "ansiwrap"
+   ];

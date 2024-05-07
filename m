@@ -1,48 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
-Date: Tue, 07 May 2024 23:11:20 +0000
-Message-ID: <291705.c2099456849@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 23:13:58 +0000
+Message-ID: <291705.r2044348693@nixpkgs.nixlore.dev>
 In-Reply-To: <291705@nixpkgs.nixlore.dev>
 References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2099456849
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#pullrequestreview-2044348693
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 291705` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  30 packages marked as broken and skipped:
+LGTM thanks so much @GaetanLepage !
 
-- libretranslate
-- libretranslate.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib-bin
-- python311Packages.jaxlib-bin.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python312Packages.jax
-- python312Packages.jax.dist
-- python312Packages.jaxlib-bin
-- python312Packages.jaxlib-bin.dist
-- tts
-- tts.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+any objections to merging?
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

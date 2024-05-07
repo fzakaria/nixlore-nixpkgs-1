@@ -1,32 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipetools: init at 1.1.0
-Date: Tue, 07 May 2024 03:05:13 +0000
-Message-ID: <309716.rc1591756269@nixpkgs.nixlore.dev>
-In-Reply-To: <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
-References: <309716@nixpkgs.nixlore.dev> <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kanata: improve doc
+Date: Tue, 07 May 2024 03:05:26 +0000
+Message-ID: <309609.merged.1715051126@nixpkgs.nixlore.dev>
+In-Reply-To: <309609@nixpkgs.nixlore.dev>
+References: <309609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309716#discussion_r1591756269
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309609
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipetools/default.nix b/pkgs/development/python-modules/pipetools/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, pytestCheckHook
-> +, setuptools
-> +}:
-
-```suggestion
-{
-  lib,
-  buildPythonPackage,
-  fetchFromGitHub,
-  pytestCheckHook,
-  setuptools,
-}:
-```
+Merged into master as 50f535b0671fc32d9206c5156823b88cdca6e345.

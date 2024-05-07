@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] granted: 0.24.0 -> 0.25.0
-Date: Tue, 07 May 2024 00:51:29 +0000
-Message-ID: <309682.patch.2920fdbdb7c6@nixpkgs.nixlore.dev>
-In-Reply-To: <309682@nixpkgs.nixlore.dev>
-References: <309682@nixpkgs.nixlore.dev>
+Subject: beeper is not in the user's timezone
+Date: Tue, 07 May 2024 00:51:41 +0000
+Message-ID: <309683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309682/commits/2920fdbdb7c6b03963391b08329e4951552dbf3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309683
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/granted/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Messages have a timestamp for when they were sent, but this time is not displayed in the user's local time but in UTC instead.
 
-diff --git a/pkgs/tools/admin/granted/default.nix b/pkgs/tools/admin/granted/default.nix
-index 6624ae3eca27..ba4088cc2968 100644
---- a/pkgs/tools/admin/granted/default.nix
-+++ b/pkgs/tools/admin/granted/default.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "granted";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "common-fate";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wZP7QEFzPdDXL00/+jiVghwrObWYcy+Nf9DuOWBwrlQ=";
-+    sha256 = "sha256-oXwBVtkHy0bIs/5iHUvxO2gxccgBC0/+7EV09LIsROo=";
-   };
- 
--  vendorHash = "sha256-XzoN8gOQTU8LMInsV6gVetUp1xlPOxedF1ksQ0V1ynY=";
-+  vendorHash = "sha256-EtS0cSDFWrR2rkKtNihBCZGBZC0TXruEuP2fqw0ZuIQ=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run beeper
+2. Check a message's timestamp
+3. Do the same using the AppImage and see that they are different
+
+### Expected behavior
+Timestamps inside the app should be in the user's local timezone.
+
+### Notify maintainers
+@jshcmpbll
+@mjm
+@edmundmiller
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.0-28-generic, Ubuntu, 23.10 (Mantic Minotaur), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.20.4`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309683

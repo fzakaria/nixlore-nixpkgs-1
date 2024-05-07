@@ -1,71 +1,78 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/31] python311Packages.ansiwrap: use pyproject = true
-Date: Tue, 07 May 2024 00:45:57 +0000
-Message-ID: <309680.patch.c383e21d79ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/31] python312Packages.autobahn: use pyproject = true
+Date: Tue, 07 May 2024 00:45:58 +0000
+Message-ID: <309680.patch.19b3a48056fe@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/c383e21d79ec59bf96f1eaf2d01b015fe5151527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/19b3a48056feb99a2cdd9f12554853a7aca3bf98
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansiwrap/default.nix       | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/autobahn/default.nix       | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansiwrap/default.nix b/pkgs/development/python-modules/ansiwrap/default.nix
-index 8dbfa99687c8..66ff581b9ba5 100644
---- a/pkgs/development/python-modules/ansiwrap/default.nix
-+++ b/pkgs/development/python-modules/ansiwrap/default.nix
-@@ -5,38 +5,39 @@
- , pytestCheckHook
- , pythonAtLeast
- , pythonOlder
+diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+index 2bfbc16e8f91..238dbd8bba95 100644
+--- a/pkgs/development/python-modules/autobahn/default.nix
++++ b/pkgs/development/python-modules/autobahn/default.nix
+@@ -34,6 +34,7 @@
+   # , pytrie
+ , rlp
+ , service-identity
 +, setuptools
- , textwrap3
- }:
- 
+ , spake2
+ , twisted
+ , txaio
+@@ -49,7 +50,7 @@
  buildPythonPackage rec {
-   pname = "ansiwrap";
-   version = "0.8.4";
+   pname = "autobahn";
+   version = "23.6.2";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
+   disabled = pythonOlder "3.9";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "ca0c740734cde59bf919f8ff2c386f74f9a369818cdc60efe94893d01ea8d9b7";
-+    hash = "sha256-ygx0BzTN5Zv5Gfj/LDhvdPmjaYGM3GDv6UiT0B6o2bc=";
-   };
+@@ -60,10 +61,14 @@ buildPythonPackage rec {
  
    postPatch = ''
-     # https://github.com/jonathaneunice/ansiwrap/issues/18
-     substituteInPlace test/test_ansiwrap.py \
--      --replace "set(range(20, 120)).difference(LINE_LENGTHS)" "sorted(set(range(20, 120)).difference(LINE_LENGTHS))" \
--      --replace "set(range(120, 400)).difference(LINE_LENGTHS)" "sorted(set(range(120, 400)).difference(LINE_LENGTHS))"
-+      --replace-fail "set(range(20, 120)).difference(LINE_LENGTHS)" "sorted(set(range(20, 120)).difference(LINE_LENGTHS))" \
-+      --replace-fail "set(range(120, 400)).difference(LINE_LENGTHS)" "sorted(set(range(120, 400)).difference(LINE_LENGTHS))"
+     substituteInPlace setup.py \
+-      --replace "pytest>=2.8.6,<3.3.0" "pytest"
++      --replace-fail "pytest>=2.8.6,<3.3.0" "pytest"
    '';
  
--  checkInputs = [
-+  build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
 +
-+  dependencies = [ textwrap3 ];
-+
-+  nativeCheckInputs = [
-     ansicolors
++  dependencies = [
+     cryptography
+     hyperlink
+     pynacl
+@@ -74,9 +79,9 @@ buildPythonPackage rec {
+     mock
+     pytest-asyncio_0_21
      pytestCheckHook
+-  ] ++ passthru.optional-dependencies.scram
+-  ++ passthru.optional-dependencies.serialization
+-  ++ passthru.optional-dependencies.xbr;
++  ] ++ optional-dependencies.scram
++  ++ optional-dependencies.serialization
++  ++ optional-dependencies.xbr;
+ 
+   preCheck = ''
+     # Run asyncio tests (requires twisted)
+@@ -91,7 +96,7 @@ buildPythonPackage rec {
+     "autobahn"
    ];
  
--  propagatedBuildInputs = [
--    textwrap3
--  ];
--
-   pythonImportsCheck = [
-     "ansiwrap"
-   ];
+-  passthru.optional-dependencies = rec {
++  optional-dependencies = rec {
+     all = accelerate ++ compress ++ encryption ++ nvx ++ serialization ++ scram ++ twisted ++ ui ++ xbr;
+     accelerate = [ /* wsaccel */ ];
+     compress = [ python-snappy ];

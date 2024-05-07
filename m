@@ -1,31 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/alist: init module
-Date: Tue, 07 May 2024 12:22:24 +0000
-Message-ID: <309156.rc1592391269@nixpkgs.nixlore.dev>
-In-Reply-To: <309156.patch.cd6a977aee83@nixpkgs.nixlore.dev>
-References: <309156@nixpkgs.nixlore.dev> <309156.patch.cd6a977aee83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zx: 7.2.3 -> 8.1.2
+Date: Tue, 07 May 2024 12:28:14 +0000
+Message-ID: <309121.c2098291756@nixpkgs.nixlore.dev>
+In-Reply-To: <309121@nixpkgs.nixlore.dev>
+References: <309121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156#discussion_r1592391269
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309121#issuecomment-2098291756
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
-> @@ -0,0 +1,438 @@
-> [...]
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ moraxyc ];
-> +  };
-> +
-> +  options = {
-> +    services.alist = {
-> +      enable = lib.mkEnableOption "alist, a file list program";
-> +      debug = lib.mkEnableOption "start alist with debug mode";
+> renewing my approval, but as mentioned above we should wait until 24.05
 
-```suggestion
-      debug = lib.mkEnableOption "debug mode of alist";
-```
+@getchoo Thank you.
 
-Keep in mind `mkEnableOption` is "Whether to enable"
+Can you confirm, however, that this should **not be merged as-is** after 24.05 is released, given it would modify the wrong release notes? (I'm validating whether I understood the release cycle "rules")
+Putting in in another way: did I understand correctly this package will not and must not reach the `nixos-24.05`, not even via a backport (as it would introduce breaking changes)? Just ensuring this doesn't get merged by mistake, given it's already approved. (couldn't find an appropriate label for this situation)

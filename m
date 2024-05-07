@@ -1,13 +1,13 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pixivfe: init
-Date: Tue, 07 May 2024 11:03:40 +0000
-Message-ID: <308720.rc1592287035@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 11:25:37 +0000
+Message-ID: <308720.rc1592316405@nixpkgs.nixlore.dev>
 In-Reply-To: <308720.rc1592196674@nixpkgs.nixlore.dev>
 References: <308720@nixpkgs.nixlore.dev> <308720.rc1592196674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1592287035
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308720#discussion_r1592316405
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/pixivfe \
 > +      --chdir ${src}
 
-Hmm, what benefits does it give?
-
-I think the wrapper is fine in this case.
+I don't know. I just feel it's weird to rely on the src package.

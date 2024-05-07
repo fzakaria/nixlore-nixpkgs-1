@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ErinaInit" <ErinaInit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-clip-persist: 0.4.1 -> 0.4.3
-Date: Tue, 07 May 2024 04:56:17 +0000
-Message-ID: <309737.patch.b14ef3562c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <309737@nixpkgs.nixlore.dev>
-References: <309737@nixpkgs.nixlore.dev>
+Subject: Build failure: sagelib
+Date: Tue, 07 May 2024 04:59:57 +0000
+Message-ID: <309738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309737/commits/b14ef3562c5bc8d4e8852a7b55e195458ed92ecb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309738
+X-GitHub-Login: ErinaInit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-clip-persist/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/wl/wl-clip-persist/package.nix b/pkgs/by-name/wl/wl-clip-persist/package.nix
-index fbce56b3e4eb..3b31f14f8c20 100644
---- a/pkgs/by-name/wl/wl-clip-persist/package.nix
-+++ b/pkgs/by-name/wl/wl-clip-persist/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wl-clip-persist";
--  version = "0.4.1";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "Linus789";
-     repo = "wl-clip-persist";
-     rev = "v${version}";
--    hash = "sha256-gUi4Htui7IwldeK30C7SGTNc+0VHuzDZfJdaL8FmkGs=";
-+    hash = "sha256-dFhHsBazBHVWgPxoRDNwh8Yctt4w64E0RyFaHEC4mvk=";
-   };
- 
--  cargoHash = "sha256-Kt/XTcwclZENtw4vw2BntndqxvojEizCc2Oa0w+c1D0=";
-+  cargoHash = "sha256-rhXVjXhRPCjt7ur7fQviGFXVtQneuFKWZcDNkhM9tkY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Steps to reproduce the behavior:
+1. build sagelib
+
+### Build log
+
+The core logs:
+```
+removing build/bdist.linux-x86_64/wheel
+Successfully built sagemath_standard-10.3-cp311-cp311-linux_x86_64.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+buildPhase completed in 36 minutes 14 seconds
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for sagemath_standard-10.3-cp311-cp311-linux_x86_64.whl
+  - networkx<3.3,>=2.4 not satisfied by version 3.3
+```
+The full log is very long and I don't consider it very useful in this case......
+
+We may need to change the dependencies or patch this.
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.29, NixOS, 24.05 (Uakari), 24.05.20240502.63c3a29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/p69bcs7ma6ijj8v9xsrg3nq3nn8ryn95-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309738

@@ -1,35 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix linking with `lld` 17+
-Date: Tue, 07 May 2024 19:11:26 +0000
-Message-ID: <309884.rc1592946900@nixpkgs.nixlore.dev>
-In-Reply-To: <309884.patch.647ac0a0d87b@nixpkgs.nixlore.dev>
-References: <309884@nixpkgs.nixlore.dev> <309884.patch.647ac0a0d87b@nixpkgs.nixlore.dev>
+Subject: Re: nixos/samba-wsdd: openFirewall option does not allow multicast traffic
+Date: Tue, 07 May 2024 19:11:49 +0000
+Message-ID: <309910.c2099126175@nixpkgs.nixlore.dev>
+In-Reply-To: <309910@nixpkgs.nixlore.dev>
+References: <309910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309884#discussion_r1592946900
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309910#issuecomment-2099126175
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-> @@ -28,6 +28,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  # script unconditionally lists legacy compatibility symbols, even when they're
-> +  # not exported: https://github.com/besser82/libxcrypt/issues/181
-> +  env = let
-> +    lld17Plus = stdenv.cc.bintools.isLLVM
-> +      && lib.versionAtLeast stdenv.cc.bintools.version "17";
-> +  in {
-> +    NIX_LDFLAGS = lib.optionalString lld17Plus "--undefined-version";
-> +  };
+On my home server I use this variant:
+```
+      iptables -t filter -N SAMBA-WSDD
+      iptables -t filter -A SAMBA-WSDD -p udp -m state --state NEW -m udp --dport 3702 -s 192.168.0.0/24 -j ACCEPT
+      iptables -t filter -A SAMBA-WSDD -p udp -m state --state NEW -m udp --sport 3702 -s 192.168.0.0/24 -j ACCEPT
+      iptables -t filter -A SAMBA-WSDD -p tcp -m state --state NEW -m tcp --dport 5357 -s 192.168.0.0/24 -j ACCEPT
+      iptables -t filter -A SAMBA-WSDD -p tcp -m state --state NEW -m tcp --sport 5357 -s 192.168.0.0/24 -j ACCEPT
+      iptables -t filter -A SAMBA-WSDD -p igmp -m state --state NEW -m pkttype --pkt-type multicast -d 239.255.255.250 -j ACCEPT
+      iptables -t filter -A SAMBA-WSDD -j RETURN
 
-nit: using optonalAttrs to env will not cause rebuilds. as would conditionally adding `LDFLAGS` to the configureFlags i think.
-```suggestion
-  env = let
-    lld17Plus = stdenv.cc.bintools.isLLVM
-      && lib.versionAtLeast stdenv.cc.bintools.version "17";
-  in lib.optionalAttrs lld17Plus {
-    NIX_LDFLAGS = "--undefined-version";
-  };
 ```

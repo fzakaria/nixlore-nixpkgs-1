@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quodlibet-full
-Date: Tue, 07 May 2024 20:42:17 +0000
-Message-ID: <309588.c2099273654@nixpkgs.nixlore.dev>
-In-Reply-To: <309588@nixpkgs.nixlore.dev>
-References: <309588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: fix build on x86_64-darwin
+Date: Tue, 07 May 2024 20:42:46 +0000
+Message-ID: <309866.merged.1715114566@nixpkgs.nixlore.dev>
+In-Reply-To: <309866@nixpkgs.nixlore.dev>
+References: <309866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309588#issuecomment-2099273654
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309866
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to 676ca4e68f512dadba80fb87893ea6e1e4d3e116 (gdk-pixbuf: 2.42.10 -> 2.42.11), currently rebuilding with https://github.com/NixOS/nixpkgs/pull/308976 to see if that fixes this issue as well.
+Merged into master as ef81dcac1b1b8bdd454e4c787117b6a5c7ac900a.

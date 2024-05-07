@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dummyhttp: init at 1.0.3
-Date: Tue, 07 May 2024 00:38:36 +0000
-Message-ID: <308567.c2097151624@nixpkgs.nixlore.dev>
-In-Reply-To: <308567@nixpkgs.nixlore.dev>
-References: <308567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: 0.6.5 -> 0.6.6
+Date: Tue, 07 May 2024 00:40:30 +0000
+Message-ID: <308975.c2097153067@nixpkgs.nixlore.dev>
+In-Reply-To: <308975@nixpkgs.nixlore.dev>
+References: <308975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308567#issuecomment-2097151624
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308975#issuecomment-2097153067
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3894
+@NixOS/nixpkgs-merge-bot merge

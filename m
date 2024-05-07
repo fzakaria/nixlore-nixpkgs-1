@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "moontoaster" <moontoaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 7.6.0 -> 7.7.0
-Date: Tue, 07 May 2024 20:53:59 +0000
-Message-ID: <309940.patch.9c039e6beb36@nixpkgs.nixlore.dev>
-In-Reply-To: <309940@nixpkgs.nixlore.dev>
-References: <309940@nixpkgs.nixlore.dev>
+Subject: Re: Grub configuration contains incorrect paths if the /nix directory is a bind mount
+Date: Tue, 07 May 2024 20:54:53 +0000
+Message-ID: <309912.c2099295510@nixpkgs.nixlore.dev>
+In-Reply-To: <309912@nixpkgs.nixlore.dev>
+References: <309912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309940/commits/9c039e6beb36ee46893ea5a65b7d88a81693c39d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309912#issuecomment-2099295510
+X-GitHub-Login: moontoaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 883a2f45b1ef97d8e56bcece3a21afc19b9242e5)
----
- .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-index 0b1f3b034cce..c4e40432fbb2 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.6.0";
-+  version = "7.7.0";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--  hash = "sha256-sGOWsFZTO9VQDkCqhsOkW5aY+sh0fLH7kPPe/bAzGvg=";
-+  hash = "sha256-UESpbYZ4oRhhQF8GYrbKnNkqmefCfTE1jfCCK7ctIKk=";
- }
+This issue can be completely bypassed through two options: `boot.loader.grub.mirroredBoots` and `boot.loader.grub.storePath`. They allow setting the path to /boot and /nix/store directly, bypassing the bind mounts. Setup 1 can be fixed with the following configuration:
+```nix
+{
+  boot.loader.grub.mirroredBoots = [
+    {
+      devices = [ "/dev/sda" ];
+      path = "/os/boot";
+    }
+  ];
+  
+  boot.loader.grub.storePath = "/os/nix/store"; # /nix/store by default
+}
+```
+What's even better is that technically the `/boot` bind mount is no longer required, since you can set the `/boot` location directly.

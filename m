@@ -1,19 +1,17 @@
 From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ast-grep: 0.21.3 -> 0.21.4
-Date: Tue, 07 May 2024 13:40:26 +0000
-Message-ID: <309761.c2098437405@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 13:40:32 +0000
+Message-ID: <309761.r2043228454@nixpkgs.nixlore.dev>
 In-Reply-To: <309761@nixpkgs.nixlore.dev>
 References: <309761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309761#issuecomment-2098437405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309761#pullrequestreview-2043228454
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ast-grep
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

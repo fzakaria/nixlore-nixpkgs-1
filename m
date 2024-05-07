@@ -1,52 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.scrapy: unbreak tests with upstream patch
-Date: Tue, 07 May 2024 04:33:27 +0000
-Message-ID: <309729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.scrapy: unbreak tests with upstream patch
+Date: Tue, 07 May 2024 04:33:28 +0000
+Message-ID: <309729.patch.c34639625749@nixpkgs.nixlore.dev>
+In-Reply-To: <309729@nixpkgs.nixlore.dev>
+References: <309729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309729/commits/c346396257496014da9fb5a931113609b2c2b356
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scrapy/scrapy/commit/b1fe97dc6c8509d58b29c61cf7801eeee1b409a9 fixes test test_get_func_args
-
-https://hydra.nixos.org/build/257501178
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/scrapy/scrapy/commit/b1fe97dc6c8509d58b29c61cf7801eeee1b409a9
+fixes test test_get_func_args
 ---
+ pkgs/development/python-modules/scrapy/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309729
-base-commit: 9fb582619d1397a8cb64cfe28896a064fa1b33cb
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index 68bb9460c14f..058f1f8f5607 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -5,6 +5,7 @@
+ , cryptography
+ , cssselect
+ , fetchPypi
++, fetchpatch
+ , glibcLocales
+ , installShellFiles
+ , itemadapter
+@@ -43,6 +44,16 @@ buildPythonPackage rec {
+     hash = "sha256-czoDnHQj5StpvygQtTMgk9TkKoSEYDWcB7Auz/j3Pr4=";
+   };
+ 
++  patches = [
++    # https://github.com/scrapy/scrapy/pull/6316
++    # fix test_get_func_args. remove on next update
++    (fetchpatch {
++      name = "test_get_func_args.patch";
++      url = "https://github.com/scrapy/scrapy/commit/b1fe97dc6c8509d58b29c61cf7801eeee1b409a9.patch";
++      hash = "sha256-POlmsuW4SD9baKwZieKfmlp2vtdlb7aKQ62VOmNXsr0=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     installShellFiles
+     setuptools

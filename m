@@ -1,61 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/70] python311Packages.dissect-sql: format with nixfmt
-Date: Tue, 07 May 2024 22:21:00 +0000
-Message-ID: <309958.patch.45ac46487218@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/70] python311Packages.dissect-ole: refactor
+Date: Tue, 07 May 2024 22:21:01 +0000
+Message-ID: <309958.patch.94cbed3d4fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/45ac464872180577e1973507f7e841e1129c9d0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/94cbed3d4fb06deb95530125ff970f5ab44e8175
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-sql/default.nix    | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/dissect-ole/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
-index a46d6cb8e505..6c61796409ec 100644
---- a/pkgs/development/python-modules/dissect-sql/default.nix
-+++ b/pkgs/development/python-modules/dissect-sql/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, buildPythonPackage
--, dissect-cstruct
--, dissect-util
--, fetchFromGitHub
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, setuptools-scm
-+{
-+  lib,
-+  buildPythonPackage,
-+  dissect-cstruct,
-+  dissect-util,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+  setuptools-scm,
- }:
- 
+diff --git a/pkgs/development/python-modules/dissect-ole/default.nix b/pkgs/development/python-modules/dissect-ole/default.nix
+index c77725a89244..8a6e23bbadd5 100644
+--- a/pkgs/development/python-modules/dissect-ole/default.nix
++++ b/pkgs/development/python-modules/dissect-ole/default.nix
+@@ -11,7 +11,7 @@
  buildPythonPackage rec {
-@@ -33,13 +34,9 @@ buildPythonPackage rec {
-     dissect-util
+   pname = "dissect-ole";
+   version = "3.8";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -22,12 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-VWbgQhKV1vJBRQROrJXbJ7qDIVOfZwvjsRwUbm7q7OQ=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
    ];
  
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "dissect.sql"
--  ];
-+  pythonImportsCheck = [ "dissect.sql" ];
- 
-   meta = with lib; {
-     description = "Dissect module implementing a parsers for the SQLite database file format";
+-  propagatedBuildInputs = [
++  dependencies = [
+     dissect-cstruct
+     dissect-util
+   ];

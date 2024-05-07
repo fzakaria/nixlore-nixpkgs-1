@@ -1,56 +1,50 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python311Packages.ipyvue: 1.11.0 -> 1.11.1
-Date: Tue, 07 May 2024 15:38:36 +0000
-Message-ID: <309869.patch.81fa1bceb417@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python311Packages.jupyter-collaboration: 2.0.11 -> 2.1.0
+Date: Tue, 07 May 2024 15:38:37 +0000
+Message-ID: <309869.patch.080b36c04c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <309869@nixpkgs.nixlore.dev>
 References: <309869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/81fa1bceb417e537a7c094123eb24caa6d7004d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/080b36c04c8c3b3fe5a44bc9f2ba8cfc250ec9e0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v2.1.0/CHANGELOG.md
 ---
- .../python-modules/ipyvue/default.nix            | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../python-modules/jupyter-collaboration/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyvue/default.nix b/pkgs/development/python-modules/ipyvue/default.nix
-index 2be0ddfe8075..a7a49a8d906e 100644
---- a/pkgs/development/python-modules/ipyvue/default.nix
-+++ b/pkgs/development/python-modules/ipyvue/default.nix
-@@ -1,24 +1,26 @@
- { lib
--, isPy27
- , buildPythonPackage
- , fetchPypi
-   # Python Inputs
-+, setuptools
- , ipywidgets
- }:
+diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+index 1c01c6d4d1d6..fb7ee63b8e16 100644
+--- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
++++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "ipyvue";
--  version = "1.11.0";
--  format = "setuptools";
--
--  disabled = isPy27;
-+  version = "1.11.1";
-+  pyproject = true;
+   pname = "jupyter-collaboration";
+-  version = "2.0.11";
++  version = "2.1.0";
+   pyproject = true;
  
+   disabled = pythonOlder "3.8";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ez2ygBvgU12FX/+qDkARlizq50rEgZYp4UH5Sx4E2QA=";
-+    hash = "sha256-AwgE/5GgRK0/oHrjTjlSo9IxmDdnhDSqqZrkiLp0mls=";
+     pname = "jupyter_collaboration";
+     inherit version;
+-    hash = "sha256-K7HN5yzadY5Sb6Sfn/K/QCzu14AcDEGHq+TSHkLhgTY=";
++    hash = "sha256-rqZT4ag7W/YtbD909MfknboDzHa2Z6OOHhN/cdww4gw=";
    };
  
--  propagatedBuildInputs = [ ipywidgets ];
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [ ipywidgets ];
+   postPatch = ''
+@@ -71,6 +71,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+     "test_dirty"
++    # causes a hang
++    "test_rooms"
+   ];
  
-   doCheck = false;  # No tests in package or GitHub
-   pythonImportsCheck = [ "ipyvue" ];
+   __darwinAllowLocalNetworking = true;

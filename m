@@ -1,45 +1,54 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/31] python312Packages.alembic: use pyproject = true
-Date: Tue, 07 May 2024 00:46:06 +0000
-Message-ID: <309680.patch.edafbdd05a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/31] python312Packages.aiomysql: use pyproject = true
+Date: Tue, 07 May 2024 00:46:07 +0000
+Message-ID: <309680.patch.047ab026fc79@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/edafbdd05a01c43c04e0204ed08639f8b0a4c39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/047ab026fc794f13fc3ed488ad1ce108e0259091
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/alembic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiomysql/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
-index cd7b0696afd4..47c6a22ea181 100644
---- a/pkgs/development/python-modules/alembic/default.nix
-+++ b/pkgs/development/python-modules/alembic/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
+index acd3cc56e4a8..140ddfd0e517 100644
+--- a/pkgs/development/python-modules/aiomysql/default.nix
++++ b/pkgs/development/python-modules/aiomysql/default.nix
+@@ -4,6 +4,7 @@
+ , fetchpatch
+ , pymysql
+ , pythonOlder
++, setuptools
+ , setuptools-scm
+ , wheel
+ }:
+@@ -11,13 +12,13 @@
  buildPythonPackage rec {
-   pname = "alembic";
-   version = "1.13.1";
--  format = "setuptools";
+   pname = "aiomysql";
+   version = "0.2.0";
+-  format = "pyproject";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
-@@ -31,11 +31,11 @@ buildPythonPackage rec {
-     hash = "sha256-STLIVYv2jy7pK5u8uCGGccYnBk1bCJOUN69td9wF5ZU=";
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+-    repo = pname;
++    repo = "aiomysql";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-m/EgoBU3e+s3soXyYtACMDSjJfMLBOk/00qPtgawwQ8=";
    };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     mako
-     sqlalchemy
-     typing-extensions
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
+     wheel
+   ];

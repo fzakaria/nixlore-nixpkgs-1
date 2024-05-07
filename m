@@ -1,34 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lix
-Date: Tue, 07 May 2024 19:16:43 +0000
-Message-ID: <309915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc14, gfortran14, gnat14, gccgo14: init at 14.1.0
+Date: Tue, 07 May 2024 19:16:48 +0000
+Message-ID: <309788.c2099133224@nixpkgs.nixlore.dev>
+In-Reply-To: <309788@nixpkgs.nixlore.dev>
+References: <309788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309788#issuecomment-2099133224
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+I’ll try it on my ld64 update branch when I get home. It may be that GCC 14 is broken until the linker can be updated.
 
-Lix is an implementation of Nix, a powerful package management system for Linux and other Unix systems that makes package management reliable and reproducible.
-
-Read more about Lix at https://lix.systems/.
-
-**Metadata**
-
-* homepage URL: https://lix.systems
-* source URL: https://git.lix.systems/lix-project/lix
-* license: lgpl21+
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/309915
+I’m pretty sure GNAT should build with it as well. It has a bit of a weird setup with dual assemblers.

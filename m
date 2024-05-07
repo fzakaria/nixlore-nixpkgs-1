@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnvme: 1.7.1 -> 1.9; nvme-cli: 2.7.1 -> 2.9.1
-Date: Tue, 07 May 2024 21:27:13 +0000
-Message-ID: <309932.r2044232155@nixpkgs.nixlore.dev>
-In-Reply-To: <309932@nixpkgs.nixlore.dev>
-References: <309932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.2.0 -> 11.3.0
+Date: Tue, 07 May 2024 21:28:00 +0000
+Message-ID: <309872.closed.1715117280@nixpkgs.nixlore.dev>
+In-Reply-To: <309872@nixpkgs.nixlore.dev>
+References: <309872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309932#pullrequestreview-2044232155
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309872
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Closed without merging.

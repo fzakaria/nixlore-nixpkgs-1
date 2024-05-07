@@ -1,38 +1,64 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "akho" <akho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] disko: 1.6.0 -> 1.6.1
-Date: Tue, 07 May 2024 15:19:28 +0000
-Message-ID: <309862.patch.e92141bfa6b8@nixpkgs.nixlore.dev>
-In-Reply-To: <309862@nixpkgs.nixlore.dev>
-References: <309862@nixpkgs.nixlore.dev>
+Subject: Build failure: magic-wormhole
+Date: Tue, 07 May 2024 15:21:42 +0000
+Message-ID: <309863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309862/commits/e92141bfa6b85991f4c29b5a1636222b48169a99
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309863
+X-GitHub-Login: akho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/disko/compare/v1.6.0...v1.6.1
----
- pkgs/by-name/di/disko/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/di/disko/package.nix b/pkgs/by-name/di/disko/package.nix
-index 8585876ee001..cc493065f3d1 100644
---- a/pkgs/by-name/di/disko/package.nix
-+++ b/pkgs/by-name/di/disko/package.nix
-@@ -9,12 +9,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   name = "disko";
--  version = "1.6.0";
-+  version = "1.6.1";
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "disko";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-h3pOvHCXkSdp1KOZqtkQmHgkR7VaOJXDhqhumk7sZLY=";
-+    hash = "sha256-5CNvkH0Nf7yMwgKhjUNg/lUK40C7DXB4zKOuA2jVO90=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ bash ];
+Steps to reproduce the behavior:
+1. build magic-wormhole
+
+### Build log
+
+Relevant bit at the end:
+```
+Successfully built magic_wormhole-0.14.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for magic_wormhole-0.14.0-py3-none-any.whl
+  - zipstream-ng not installed
+  - iterable-io not installed
+```
+### Additional context
+
+Upstream added two dependencies, which were missed in 7eae7147a005b128c730afe87ce2509991ba9dbe
+
+### Notify maintainers
+
+@asymmetric
+
+@mweinelt (as author of breaking commit)
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.7, NixOS, 24.05 (Uakari), 24.05.20240427.58a1abd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos, nixos-hardware"`
+ - channels(akho): `"home-manager"`
+ - nixpkgs: `/nix/store/06789jrmrdmsvnp65qasq58i01x990x2-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309863

@@ -1,17 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "TheHans255" <TheHans255@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.34 -> 0.2.35
-Date: Tue, 07 May 2024 12:54:50 +0000
-Message-ID: <309816.r2043105852@nixpkgs.nixlore.dev>
-In-Reply-To: <309816@nixpkgs.nixlore.dev>
-References: <309816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Dr Robotnik'ss Ring Racers
+Date: Tue, 07 May 2024 12:58:28 +0000
+Message-ID: <309723.c2098348424@nixpkgs.nixlore.dev>
+In-Reply-To: <309723@nixpkgs.nixlore.dev>
+References: <309723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309816#pullrequestreview-2043105852
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309723#issuecomment-2098348424
+X-GitHub-Login: TheHans255
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Already made a PR here: #306820
+> 
+> Can we continue discussion in the original PR? Let me know if you want me to add you as a maintainer!
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Oh, cool! Apologies, I forgot to check if there was already an existing PR for this game - we can definitely continue there. 
+
+Yes, I'd love to be added as a maintainer! We'll also need to add my credentials to the maintainers file.

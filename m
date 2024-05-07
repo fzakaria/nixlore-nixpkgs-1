@@ -1,23 +1,44 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.bthome-ble: 3.8.1 -> 3.9.0
-Date: Tue, 07 May 2024 20:17:42 +0000
-Message-ID: <309925.c2099229415@nixpkgs.nixlore.dev>
-In-Reply-To: <309925@nixpkgs.nixlore.dev>
-References: <309925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.angr: 9.2.101 -> 9.2.102
+Date: Tue, 07 May 2024 20:17:51 +0000
+Message-ID: <309926.c2099229738@nixpkgs.nixlore.dev>
+In-Reply-To: <309926@nixpkgs.nixlore.dev>
+References: <309926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309925#issuecomment-2099229415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309926#issuecomment-2099229738
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  26 packages built:
 
-- home-assistant-component-tests.bthome
-- python311Packages.bthome-ble
-- python311Packages.bthome-ble.dist
-- python312Packages.bthome-ble
-- python312Packages.bthome-ble.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

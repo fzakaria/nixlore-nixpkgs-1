@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.linknlink: 0.2.2 -> 0.2.3
-Date: Tue, 07 May 2024 20:52:26 +0000
-Message-ID: <309933.c2099290413@nixpkgs.nixlore.dev>
-In-Reply-To: <309933@nixpkgs.nixlore.dev>
-References: <309933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.6.0 -> 7.7.0
+Date: Tue, 07 May 2024 20:53:58 +0000
+Message-ID: <309940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309933#issuecomment-2099290413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309940
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #309144.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.linknlink
-- python311Packages.linknlink.dist
-- python312Packages.linknlink
-- python312Packages.linknlink.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309940
+base-commit: 8be0d8a1ed4f96d99b09aa616e2afd47acc3da89

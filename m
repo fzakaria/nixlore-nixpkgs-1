@@ -1,43 +1,48 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "birkb" <birk@batchworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] drbd: 9.27.0 -> 9.28.0
-Date: Tue, 07 May 2024 08:16:37 +0000
-Message-ID: <309777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] drbd: 9.27.0 -> 9.28.0
+Date: Tue, 07 May 2024 08:16:38 +0000
+Message-ID: <309777.patch.bea1e70f2670@nixpkgs.nixlore.dev>
+In-Reply-To: <309777@nixpkgs.nixlore.dev>
+References: <309777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309777/commits/bea1e70f2670ce2be6ce0f687564dd262a8f10a4
 X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- version bumped
-- fetchurl updated to use `hash` instead of `sha256`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: birkb <birk@batchworks.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/309777
-base-commit: f4b6ee7b3f77e4f356e48459158413842cea6d34
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ pkgs/os-specific/linux/drbd/utils.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index e545bda2fba3..6cfe02a81ede 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -694,3 +694,5 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   This enables mandoc to find manual pages in Nix profiles. To set the manual search paths via the `mandoc.conf` configuration file like before, use `documentation.man.mandoc.settings.manpath` instead.
+ 
+ - `grafana-loki` package was updated to 3.0.0 which includes [breaking changes](https://github.com/grafana/loki/releases/tag/v3.0.0)
++
++- `drbd` utils have been bumped to version 9.28.0
+diff --git a/pkgs/os-specific/linux/drbd/utils.nix b/pkgs/os-specific/linux/drbd/utils.nix
+index ad50c2c3e50a..6d57cc351f3b 100644
+--- a/pkgs/os-specific/linux/drbd/utils.nix
++++ b/pkgs/os-specific/linux/drbd/utils.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drbd";
+-  version = "9.27.0";
++  version = "9.28.0";
+ 
+   src = fetchurl {
+     url = "https://pkg.linbit.com/downloads/drbd/utils/${pname}-utils-${version}.tar.gz";
+-    sha256 = "1qwdrjrgas8z8vc6c85xcrqaczjwyqd61yig01n44wa5z0j3v4aq";
++    hash = "sha256-YJEaFK+aogOa3GUg8CWAR+Ujw/37heRLkckKAUq15oM=";
+   };
+ 
+   nativeBuildInputs = [

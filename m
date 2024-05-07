@@ -1,58 +1,59 @@
-From: "jacobi petrucciani" <j@cobi.dev>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.gamble: fix build to use poetry
-Date: Tue, 07 May 2024 03:20:47 +0000
-Message-ID: <309717.patch.c443d4016e96@nixpkgs.nixlore.dev>
-In-Reply-To: <309717@nixpkgs.nixlore.dev>
-References: <309717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
+Date: Tue, 07 May 2024 03:37:19 +0000
+Message-ID: <309718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309717/commits/c443d4016e968ea94ed0c189d1204769e8772af5
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gamble/default.nix         | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+## Description of change
 
-diff --git a/pkgs/development/python-modules/gamble/default.nix b/pkgs/development/python-modules/gamble/default.nix
-index c4bb32027102..171eb03a7529 100644
---- a/pkgs/development/python-modules/gamble/default.nix
-+++ b/pkgs/development/python-modules/gamble/default.nix
-@@ -1,22 +1,29 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, poetry-core
- }:
- 
- buildPythonPackage rec {
-   pname = "gamble";
-   version = "0.13";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-P0w1Q1Kus742Yu/MpqheEbp1+Pt21f163JWZfKJj3SA=";
-+  src = fetchFromGitHub {
-+    owner = "jpetrucciani";
-+    repo = "gamble";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-eHosY/JfJr317S7WI8phy7DNHf3cZzs6c5MMfw7yzAE=";
-   };
- 
-+  build-system = [
-+    poetry-core
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+- adopt the package
+- migrate to `by-name`
+- reformat to `nixfmt-rfc-style`
+- introduce major modernization refactor
+- change source to the github repo
+- update: `2.5` -> `2.5-unstable-2024-05-07`
+- add check phase
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482
+
+- https://hydra.nixos.org/build/258310078
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309718
+base-commit: 2726f38dcde4ccacf0531938b444a776b7b39de6

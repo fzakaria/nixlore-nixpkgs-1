@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pettingzoo: init at 1.24.3
-Date: Tue, 07 May 2024 12:19:28 +0000
-Message-ID: <309813.c2098276299@nixpkgs.nixlore.dev>
-In-Reply-To: <309813@nixpkgs.nixlore.dev>
-References: <309813@nixpkgs.nixlore.dev>
+Subject: Re: `nix-shell -p python39Packages.debugpy` fails
+Date: Tue, 07 May 2024 12:22:23 +0000
+Message-ID: <309603.c2098281261@nixpkgs.nixlore.dev>
+In-Reply-To: <309603@nixpkgs.nixlore.dev>
+References: <309603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309813#issuecomment-2098276299
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309603#issuecomment-2098281261
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-
-  6 packages built:
-
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pytest-markdown-docs
-- python311Packages.pytest-markdown-docs.dist
-- python312Packages.pytest-markdown-docs
-- python312Packages.pytest-markdown-docs.dist
+You can use https://lazamar.co.uk/nix-versions/ or git history to find a suitable nixpkgs commit from which to base the shell

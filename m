@@ -1,27 +1,28 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: init at 0.3.1
-Date: Tue, 07 May 2024 12:04:44 +0000
-Message-ID: <304480.rc1592368776@nixpkgs.nixlore.dev>
-In-Reply-To: <304480.rc1591162076@nixpkgs.nixlore.dev>
-References: <304480@nixpkgs.nixlore.dev> <304480.rc1591162076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yubico-piv-tool: add meta.pkgConfigModules, passthru.tests.pkg-config
+Date: Tue, 07 May 2024 13:47:15 +0000
+Message-ID: <304303.rc1592517203@nixpkgs.nixlore.dev>
+In-Reply-To: <304303.rc1591177804@nixpkgs.nixlore.dev>
+References: <304303@nixpkgs.nixlore.dev> <304303.rc1591177804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304480#discussion_r1592368776
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304303#discussion_r1592517203
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-passbolt-cli/package.nix b/pkgs/by-name/go/go-passbolt-cli/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
+> @@ -41,32 +41,37 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D $GOPATH/bin/go-passbolt-cli $out/bin/passbolt
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
+> -    "-DCMAKE_INSTALL_MANDIR=share/man"
+> -    "-DCMAKE_INSTALL_LIBDIR=lib"
+> +    (lib.cmakeBool "GENERATE_MAN_PAGES" true)
+> +    (lib.cmakeFeature "BACKEND" (if withApplePCSC then "macscard" else "pcsc"))
+> +    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "${placeholder "out"}/bin")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "${placeholder "out"}/include")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "${placeholder "out"}/lib")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_MANDIR" "${placeholder "out"}/man")
 
-Thank you very much! I fixed that now!
+@Aleksanaa Thanks for the review!
+Oops I didn't realise I'd broken the manpage path.

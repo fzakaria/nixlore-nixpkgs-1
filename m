@@ -1,16 +1,18 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxcrypt: fix linking with `lld` 17+
-Date: Tue, 07 May 2024 16:32:23 +0000
-Message-ID: <309884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxcrypt: fix linking with `lld` 17+
+Date: Tue, 07 May 2024 16:32:24 +0000
+Message-ID: <309884.patch.647ac0a0d87b@nixpkgs.nixlore.dev>
+In-Reply-To: <309884@nixpkgs.nixlore.dev>
+References: <309884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309884/commits/647ac0a0d87bcceb81385c6445d0ae1c5d20e1e7
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+---
 
 As detailed in #299849, `pkgsLLVM.libxcrypt` fails to build.
 
@@ -22,17 +24,8 @@ $ nix-instantiate . -A libxcrypt # gcc
 $ nix-instantiate . -A pkgsLLVM.libxcrypt # LLVM 17
 /nix/store/wybil0v9j55681w8vwz5751j6kfaccc9-libxcrypt-x86_64-unknown-linux-gnu-4.4.36.drv
 ```
-This is the error we get when building the latter:
-```
-x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'crypt_gensalt_r' failed: symbol not defined
-x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt' failed: symbol not defined
-x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt' failed: symbol not defined
-x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt_r' failed: symbol not defined
-x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_r' failed: symbol not defined
-```
-And here's the linker invocation:
 
- Click to expand
+This is the error we get when building the latter:
 ```console
 libtool: link: x86_64-unknown-linux-gnu-clang -shared \
     -fPIC -DPIC \
@@ -76,10 +69,17 @@ libtool: link: x86_64-unknown-linux-gnu-clang -shared \
     -Wl,-z -Wl,now \
     -Wl,-soname -Wl,libcrypt.so.2 \
     -o .libs/libcrypt.so.2.0.0
-```
-Here's the corresponding linker invocation for `libcrypt.so.2.0.0` w/gcc:
 
- Click to expand
+x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'crypt_gensalt_r' failed: symbol not defined
+x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt' failed: symbol not defined
+x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt' failed: symbol not defined
+x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt_r' failed: symbol not defined
+x86_64-unknown-linux-gnu-ld: error: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_r' failed: symbol not defined
+```
+
+Comparing the gcc build and the LLVM build:
+
+Here's the link invocation for `libcrypt.so.2.0.0` w/gcc:
 ```console
 libtool: link: gcc -shared \
     -fPIC -DPIC \
@@ -124,6 +124,7 @@ libtool: link: gcc -shared \
     -Wl,-soname -Wl,libcrypt.so.2 \
     -o .libs/libcrypt.so.2.0.0
 ```
+
 (i.e. they're identical, modulo the compiler name:
 ```diff
 *** gcc-link-invocation 2024-05-07 07:17:46.034713173 -0700
@@ -141,8 +142,6 @@ libtool: link: gcc -shared \
 )
 
 `libcrypt.map` is also identical for the two builds:
-
- Click to expand
 ```ld
 /* Generated from libcrypt.map.in by gen-libcrypt-map.  DO NOT EDIT.  */
 XCRYPT_2.0 {
@@ -171,12 +170,42 @@ XCRYPT_4.4 {
     crypt_preferred_method;
 } XCRYPT_4.3;
 ```
-Comparing the defined exported symbols in the `.o` files linked in across the two builds yields no differences:
+
+Comparing the defined exported symbols in the `.o` files linked in across the two builds:
 ```bash
 objs=(
-    alg-des-tables.o alg-des.o alg-gost3411-2012-core.o alg-gost3411-2012-hmac.o alg-hmac-sha1.o alg-md4.o alg-md5.o alg-sha1.o alg-sha256.o alg-sha512.o alg-yescrypt-common.o alg-yescrypt-opt.o
-    crypt-bcrypt.o crypt-des.o crypt-gensalt-static.o crypt-gost-yescrypt.o crypt-md5.o crypt-nthash.o crypt-pbkdf1-sha1.o crypt-scrypt.o crypt-sha256.o crypt-sha512.o crypt-static.o crypt-sunmd5.o crypt-yescrypt.o crypt.o
-    util-base64.o util-gensalt-sha.o util-get-random-bytes.o util-make-failure-token.o util-xbzero.o util-xstrcpy.o
+    alg-des-tables.o
+    alg-des.o
+    alg-gost3411-2012-core.o
+    alg-gost3411-2012-hmac.o
+    alg-hmac-sha1.o
+    alg-md4.o
+    alg-md5.o
+    alg-sha1.o
+    alg-sha256.o
+    alg-sha512.o
+    alg-yescrypt-common.o
+    alg-yescrypt-opt.o
+    crypt-bcrypt.o
+    crypt-des.o
+    crypt-gensalt-static.o
+    crypt-gost-yescrypt.o
+    crypt-md5.o
+    crypt-nthash.o
+    crypt-pbkdf1-sha1.o
+    crypt-scrypt.o
+    crypt-sha256.o
+    crypt-sha512.o
+    crypt-static.o
+    crypt-sunmd5.o
+    crypt-yescrypt.o
+    crypt.o
+    util-base64.o
+    util-gensalt-sha.o
+    util-get-random-bytes.o
+    util-make-failure-token.o
+    util-xbzero.o
+    util-xstrcpy.o
 )
 
 for build_dir in gcc llvm; do
@@ -188,9 +217,9 @@ done
 
 diff {gcc,llvm}_syms.txt
 ```
-Here's the full list of symbols:
+... yields no differences.
 
- Click to expand
+Here's the full list:
 ```txt
 _crypt_GOST34112012_Cleanup
 _crypt_GOST34112012_Final
@@ -263,7 +292,8 @@ _crypt_get_random_bytes
 _crypt_make_failure_token
 _crypt_strcpy_or_abort
 ```
-All of the symbols `lld` was complaining about actually _are_ missing:
+
+All of the symbols `lld` was complaining about actually are missing:
 ```
 crypt_gensalt_r
 xcrypt
@@ -271,9 +301,14 @@ xcrypt_gensalt
 xcrypt_gensalt_r
 xcrypt_r
 ```
+
 ---
 
-Some bisecting shows that this is really a regression caused by the [`llvmPackages` 16 -> 17 bump on Linux](https://github.com/NixOS/nixpkgs/pull/285333); digging a little further reveals that this is ultimately caused by a change in `lld`:
+Poking around a bit reveals that this is really a regression caused by the
+[`llvmPackages` 16 -> 17 bump on Linux](https://github.com/NixOS/nixpkgs/pull/285333);
+digging a little further reveals that this is ultimately caused by a
+change in `lld`:
+
 ```console
 // in the nix repl
 > np = import ./. {}
@@ -292,7 +327,9 @@ Some bisecting shows that this is really a regression caused by the [`llvmPackag
 
 > :b bad # yields the version script linker error
 ```
-Note that with the `gcc` + `lld` 16 build above we get the following output as part of the build:
+
+Note that with the `gcc` + `lld` 16 build above we get the following
+output as part of the build:
 ```
 ld: warning: version script assignment of 'XCRYPT_2.0' to symbol 'crypt_gensalt_r' failed: symbol not defined
 ld: warning: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt' failed: symbol not defined
@@ -300,6 +337,7 @@ ld: warning: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt
 ld: warning: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_gensalt_r' failed: symbol not defined
 ld: warning: version script assignment of 'XCRYPT_2.0' to symbol 'xcrypt_r' failed: symbol not defined
 ```
+
 This is because in 16 `--no-undefined-version` is enabled by default:
   - [commit](https://github.com/llvm/llvm-project/commit/241dbd310599e3c1a0f1b0c9ced14c8b8760539e)
   - [phabricator](https://reviews.llvm.org/D135402)
@@ -309,46 +347,42 @@ Errors were ultimately demoted to warnings for the LLVM 16 release:
   - [PR](https://github.com/llvm/llvm-project-release-prs/pull/347)
   - [commit](https://github.com/llvm/llvm-project/commit/c1949c6a310ae965be4995f46e9b47c56dc5f05f)
 
----
+As a workaround, this PR adds in `--undefined-version` as a linker flag
+when building `libxcrypt` with `lld` 17 and newer.
 
-As a workaround, this PR adds in `--undefined-version` as a linker flag when building `libxcrypt` with `lld` 17 and newer.
-
-Ultimately, the "right" long-term solution is probably for upstream to update `libcrypt.map` to not reference these symbols when they're not present in `libcrypt.so`; see: https://github.com/besser82/libxcrypt/issues/181
+Ultimately, the "right" solution is probably for upstream to update
+`libcrypt.map` to not reference these symbols when they're not present
+in `libcrypt.so`; see: https://github.com/besser82/libxcrypt/issues/181
 
 ---
 
 Closes #299849.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxcrypt/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309884
-base-commit: 5fab32dab3a968def8b51cd2b8eb18157ecf5516
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index 067141883977..d71cb7027570 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -28,8 +28,18 @@ stdenv.mkDerivation (finalAttrs: {
+     "--disable-werror"
+   ];
+ 
+-  # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
+-  makeFlags = lib.optionals stdenv.hostPlatform.isWindows [ "LDFLAGS=-no-undefined"] ;
++  makeFlags = let
++    lld17Plus = stdenv.cc.bintools.isLLVM
++      && lib.versionAtLeast stdenv.cc.bintools.version "17";
++  in []
++    # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
++    ++ lib.optionals stdenv.hostPlatform.isWindows [ "LDFLAGS+=-no-undefined" ]
++
++    # lld 17 sets `--no-undefined-version` by default and `libxcrypt`'s
++    # version script unconditionally lists legacy compatibility symbols, even
++    # when not exported: https://github.com/besser82/libxcrypt/issues/181
++    ++ lib.optionals lld17Plus [ "LDFLAGS+=-Wl,--undefined-version" ]
++  ;
+ 
+   nativeBuildInputs = [
+     perl

@@ -1,58 +1,119 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <galkowskikasper@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Lisp modules - removal of previous variants
-Date: Tue, 07 May 2024 01:42:55 +0000
-Message-ID: <309696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lisp-modules: move deprecated lisp attributes to aliases
+Date: Tue, 07 May 2024 01:42:56 +0000
+Message-ID: <309696.patch.6fb52f832cc3@nixpkgs.nixlore.dev>
+In-Reply-To: <309696@nixpkgs.nixlore.dev>
+References: <309696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309696/commits/6fb52f832cc3a42eab731d7f9ece71e7fb0fee4c
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After discussion in thread #304656 there is some agreement to put a throw/error in place of "old" lisp attributes. The remaining references to them that I was able to find (libuv, clfswm) were switched to use the "new" attributes.
-
-There are separate commits for easier verification of changes.
-
-- 78accd78c7c9807474f76dfc9f34305a0bb5be7f removed pkgs/development/lisp-modules-obsolete
-- 3f8cc149afc5890fdca5129dfc676a40e26edc31 removed pkgs/development/lisp-modules-new-obsolete
-- e37426954b3caf01e5318fdccb8749ab69b70077 mentioned common-lisp.sh API removal in release notes
-- 2bf38dbe3a0d1a3eeab19d73b090d23fd54b0d4c moved deprecated lisp attributes to aliases
-- 603ccbfcaa5792a3fa6b373cf78d53db2f2bef7e switched to "new" attribute in libuv
-- fc5b715e1aa751b654e11e6d7a1c418ff9a5f8bc switched to "new" attribute in clfswm module
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/aliases.nix         | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix    | 30 ------------------------------
+ pkgs/top-level/packages-config.nix |  2 --
+ 3 files changed, 13 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309696
-base-commit: f969f5fa62b5c745ad473d04cab7c74b51dc5a4a
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f3fa9f35b9e6..bc61e38b973f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -181,6 +181,7 @@ mapAliases ({
+   clang-ocl = throw "'clang-ocl' has been replaced with 'rocmPackages.clang-ocl'"; # Added 2023-10-08
+   inherit (libsForQt5.mauiPackages) clip; # added 2022-05-17
+   clpm = throw "'clpm' has been removed from nixpkgs"; # Added 2024-04-01
++  clwrapperFunction = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   collada-dom = opencollada; # added 2024-02-21
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
+   cope = throw "'cope' has been removed, as it is broken in nixpkgs since it was added, and fixing it is not trivial"; # Added 2024-04-12
+@@ -657,6 +658,9 @@ mapAliases ({
+   libxkbcommon_7 = throw "libxkbcommon_7 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libxkbcommon'"; # Added 2023-01-03
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+   lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
++  lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  lispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   llama = walk; # Added 2023-01-23
+ 
+   # Linux kernels
+@@ -1062,6 +1066,14 @@ mapAliases ({
+   qtcurve = libsForQt5.qtcurve; # Added 2020-11-07
+   qtile-unwrapped = python3.pkgs.qtile; # Added 2023-05-12
+   quantum-espresso-mpi = quantum-espresso; # Added 2023-11-23
++  quicklispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesABCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesCCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesClisp = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesECL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesFor = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesGCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
++  quicklispPackagesSBCL = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   qutebrowser-qt6 = throw "'qutebrowser-qt6' has been replaced by 'qutebrowser', since the the qt5 version has been removed"; # Added 2023-08-19
+   quvi = throw "'quvi' has been removed, as it was broken and unmaintained"; # Added 2023-11-25
+ 
+@@ -1330,6 +1342,7 @@ mapAliases ({
+   wordpress6_1 = throw "'wordpress6_1' has been removed in favor of the latest version"; # Added 2023-10-10
+   wordpress6_2 = throw "'wordpress6_2' has been removed in favor of the latest version"; # Added 2023-10-10
+   wormhole-rs = magic-wormhole-rs; # Added 2022-05-30. preserve, reason: Arch package name, main binary name
++  wrapLisp_old = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   wmii_hg = wmii;
+   wrapGAppsHook = wrapGAppsHook3; # Added 2024-03-26
+   wxGTK30 = throw "wxGTK30 has been removed from nixpkgs as it has reached end of life"; # Added 2023-03-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 445ae1120707..150051279ad3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25313,36 +25313,6 @@ with pkgs;
+     texLive = null;
+   };
+ 
+-  ## DEPRECATED, will be removed in a future release
+-
+-  clwrapperFunction = callPackage ../development/lisp-modules-obsolete/clwrapper;
+-
+-  wrapLisp_old = lisp: clwrapperFunction { inherit lisp; };
+-
+-  lispPackagesFor = clwrapper: callPackage ../development/lisp-modules-obsolete/lisp-packages.nix {
+-    inherit clwrapper;
+-  };
+-
+-  lispPackages = quicklispPackages //
+-    (lispPackagesFor (wrapLisp_old sbcl)) // { __attrsFailEvaluation = true; };
+-
+-  quicklispPackagesFor = clwrapper: callPackage ../development/lisp-modules-obsolete/quicklisp-to-nix.nix {
+-    inherit clwrapper;
+-  } // { __attrsFailEvaluation = true; };
+-  quicklispPackagesClisp = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old clisp));
+-  quicklispPackagesSBCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old sbcl));
+-  quicklispPackagesECL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old ecl));
+-  quicklispPackagesCCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old ccl));
+-  quicklispPackagesABCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old abcl));
+-  quicklispPackagesGCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp_old gcl));
+-  quicklispPackages = quicklispPackagesSBCL;
+-
+-  # Alternative lisp-modules implementation
+-  lispPackages_new = callPackage ../development/lisp-modules-new-obsolete/lisp-packages.nix {}
+-  // { __attrsFailEvaluation = true; };
+-
+-  ## End of DEPRECATED
+-
+   wrapLisp = callPackage ../development/lisp-modules/nix-cl.nix {};
+ 
+   # Armed Bear Common Lisp
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index cd148cd6df10..bd88c98df960 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -18,8 +18,6 @@
+       nodePackages
+       nodePackages_latest
+       platformioPackages
+-      quicklispPackagesClisp
+-      quicklispPackagesSBCL
+       rPackages
+       roundcubePlugins
+       sourceHanPackages

@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2024-04-28T17-53-50Z -> 2024-05-01T01-11-10Z
-Date: Tue, 07 May 2024 20:17:58 +0000
-Message-ID: <309725.merged.1715113078@nixpkgs.nixlore.dev>
-In-Reply-To: <309725@nixpkgs.nixlore.dev>
-References: <309725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: use github instead of broken mirror
+Date: Tue, 07 May 2024 20:17:59 +0000
+Message-ID: <309900.r2044105237@nixpkgs.nixlore.dev>
+In-Reply-To: <309900@nixpkgs.nixlore.dev>
+References: <309900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309725
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309900#pullrequestreview-2044105237
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f27694cd5810931a7697349874b0477db165d8e.
+Approved.
+
+Reviewed-by: angaz <angaz@users.noreply.github.com>

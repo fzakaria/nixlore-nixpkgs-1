@@ -1,58 +1,47 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "laaksonel" <laaksonel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
-Date: Tue, 07 May 2024 19:33:58 +0000
-Message-ID: <309886.rc1592968389@nixpkgs.nixlore.dev>
-In-Reply-To: <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
-References: <309886@nixpkgs.nixlore.dev> <309886.patch.022ab91f56c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beam-migrate: jailbreak because of too strict upper bound on pqueue
+Date: Tue, 07 May 2024 19:34:49 +0000
+Message-ID: <309920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1592968389
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309920
+X-GitHub-Login: laaksonel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +      };
-> +      aarch-64-linux = {
-> +        name = "BombSquad_Linux_Arm64";
-> +        sha1 = "7ba2266da8482b4609f3e1f7f37aa12de58fcf66";
-> +      };
-> +    }
-> +    .${stdenv.system}
-> +    or (throw "${stdenv.system} is unsupported.");
+## Description of changes
 
-```suggestion
-  stdenv,
-  targetPlatform,
-  fetchurl,
-  python312,
-  SDL2,
-  libvorbis,
-  openal,
-  libgcc,
-  commandLineArgs ? "",
-  makeWrapper,
-  makeDesktopItem,
-  autoPatchelfHook,
-}: let
-  archive =
-    {
-      x86_64-linux = {
-        name = "BombSquad_Linux_x86_64";
-        sha1 = "047df21e523e4929e89a5e1836b3b8a57f7779ba";
-      };
-      aarch-64-linux = {
-        name = "BombSquad_Linux_Arm64";
-        sha1 = "7ba2266da8482b4609f3e1f7f37aa12de58fcf66";
-      };
-    }
-    .${targetPlatform.system}
-    or (throw "${targetPlatform.system} is unsupported.");
-```
+## Things done
 
-Please use `targetPlatform.system` 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`stdenv.system` refers only to the build system's architecture, while `targetPlatform.system` specifies the architecture the package will run on
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309920
+base-commit: cb21dbcf55cba413fd4939a696c7b2b6b4425ac5

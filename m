@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changedetection-io: 0.45.21 -> 0.45.22
-Date: Tue, 07 May 2024 19:05:32 +0000
-Message-ID: <309913.patch.cb372e92c85e@nixpkgs.nixlore.dev>
-In-Reply-To: <309913@nixpkgs.nixlore.dev>
-References: <309913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: run tests again
+Date: Tue, 07 May 2024 19:06:08 +0000
+Message-ID: <309898.rc1592941570@nixpkgs.nixlore.dev>
+In-Reply-To: <309898.rc1592927155@nixpkgs.nixlore.dev>
+References: <309898@nixpkgs.nixlore.dev> <309898.rc1592927155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309913/commits/cb372e92c85e1b5908e2a1bb192407db0b8cd245
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309898#discussion_r1592941570
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/changedetection-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+> @@ -89,14 +89,18 @@ stdenv.mkDerivation rec {
+> [...]
+>    doInstallCheck = true;
+> -  preInstallCheck = ''
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+>      export G_TEST_DBUS_DAEMON="${dbus}/bin/dbus-daemon"
+>      patchShebangs tools/tests/test-wrapper.sh
+> +    substituteInPlace tools/tests/test-wrapper.sh \
+> +      --replace-fail GI_TYPELIB_PATH= GI_TYPELIB_PATH=$GI_TYPELIB_PATH:
 
-diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
-index c5bac2fa3d90..4aa7455aa209 100644
---- a/pkgs/servers/web-apps/changedetection-io/default.nix
-+++ b/pkgs/servers/web-apps/changedetection-io/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.45.21";
-+  version = "0.45.22";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     rev = "refs/tags/${version}";
--    hash = "sha256-v+bjGIwJlHcim29BRR+5kZABnmtLYSS/U3pbPnCvAhU=";
-+    hash = "sha256-q8Cflu5rYmV//l0MGM4LOep5v/tEHYm2u0A1E5k9kLk=";
-   };
- 
-   postPatch = ''
+Good point, looks like it is not space safe upstream:
+
+https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/blob/218d6d2c5879e97d5f564aff8fa2546212decdfa/tools/tests/test-wrapper.sh.in#L5

@@ -1,43 +1,29 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.11.30 -> 3.11.31
-Date: Tue, 07 May 2024 22:14:39 +0000
-Message-ID: <309956.patch.587390b067d0@nixpkgs.nixlore.dev>
-In-Reply-To: <309956@nixpkgs.nixlore.dev>
-References: <309956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.kasa-crypt: 0.4.1 -> 0.4.2
+Date: Tue, 07 May 2024 22:15:03 +0000
+Message-ID: <309954.c2099404291@nixpkgs.nixlore.dev>
+In-Reply-To: <309954@nixpkgs.nixlore.dev>
+References: <309954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309956/commits/587390b067d0a1b40e66bd19b8294639bac81b9e
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309954#issuecomment-2099404291
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.30...v3.11.31
+Result of `nixpkgs-review pr 309954` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.31
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  11 packages built:
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 75a64404db93..089a1e6e71b2 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.11.30";
-+  version = "3.11.31";
-   pyproject = true;
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-msvNZ3kE48dNnhtUWLGxulb2iZ78hhyg7fVL2OSOdyY=";
-+    hash = "sha256-lTAC33mw2iHY9Xj4WRgO+Fh+xfjs5vRw6xAZcEaJKhM=";
-   };
- 
-   postPatch = ''
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.sense
+- home-assistant-component-tests.tplink
+- python311Packages.kasa-crypt
+- python311Packages.kasa-crypt.dist
+- python311Packages.sense-energy
+- python311Packages.sense-energy.dist
+- python312Packages.kasa-crypt
+- python312Packages.kasa-crypt.dist
+- python312Packages.sense-energy
+- python312Packages.sense-energy.dist

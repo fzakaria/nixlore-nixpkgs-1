@@ -1,21 +1,30 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: package k3s-killall script
-Date: Tue, 07 May 2024 05:43:36 +0000
-Message-ID: <309099.r2042113976@nixpkgs.nixlore.dev>
-In-Reply-To: <309099@nixpkgs.nixlore.dev>
-References: <309099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPackages.committed: init at 1.0.20
+Date: Tue, 07 May 2024 06:06:27 +0000
+Message-ID: <309555.rc1591858015@nixpkgs.nixlore.dev>
+In-Reply-To: <309555.patch.89bf810b12c0@nixpkgs.nixlore.dev>
+References: <309555@nixpkgs.nixlore.dev> <309555.patch.89bf810b12c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309099#pullrequestreview-2042113976
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309555#discussion_r1591858015
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/committed/package.nix b/pkgs/by-name/co/committed/package.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "crate-ci";
+> +    repo = pname;
+> +    rev = "e0a4ba358ac0e6292e750f61b74f77a347eb10ad";
+> +    hash = "sha256-HqZYxV2YjnK7Q3A7B6yVFXME0oc3DZ4RfMkDGa2IQxA=";
+> +  };
+> +  cargoSha256 = "sha256-AmAEGVWq6KxLtiHDGIFVcoP1Wck8z+P9mnDy0SSSJNM=";
 
-Thanks for doing this!
+```suggestion
 
-One optional piece of feedback: I agree with @euank that the `sed` stuff looks fragile. I think it would be cleaner to just inline the script with the necessary changes for NixOS, for two reasons: 1) it's not very long, and 2) as previously mentioned, it makes some sweeping changes to the system so it might be better for maintainers to have the contents front and center so they can see what they're dealing with.
-
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+  cargoHash = "sha256-AmAEGVWq6KxLtiHDGIFVcoP1Wck8z+P9mnDy0SSSJNM=";
+```

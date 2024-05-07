@@ -1,15 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-30 -> 7.1.1-32
-Date: Mon, 06 May 2024 21:20:02 +0000
-Message-ID: <307309.c2096943275@nixpkgs.nixlore.dev>
-In-Reply-To: <307309@nixpkgs.nixlore.dev>
-References: <307309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxStable: 1.24.0 -> 1.26.0
+Date: Tue, 07 May 2024 07:15:44 +0000
+Message-ID: <307066.r2042265985@nixpkgs.nixlore.dev>
+In-Reply-To: <307066@nixpkgs.nixlore.dev>
+References: <307066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307309#issuecomment-2096943275
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307066#pullrequestreview-2042265985
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.1-32 was just released yesterday by the way, we can update to that instead of 7.1.1-31?
+Approved.
+
+Reviewed-by: MangoIV <MangoIV@users.noreply.github.com>

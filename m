@@ -1,59 +1,57 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] python312Packages.aiocontextvars: use pyproject = true
-Date: Tue, 07 May 2024 00:45:51 +0000
-Message-ID: <309680.patch.d9cc650f9218@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] python312Packages.apprise: use pyproject = true
+Date: Tue, 07 May 2024 00:45:52 +0000
+Message-ID: <309680.patch.75f054f52c95@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/d9cc650f92185c57a1651f6c5db8c6f2ec43db92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/75f054f52c95d167e567300aaa6d2e9dac00a275
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiocontextvars/default.nix        | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/apprise/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocontextvars/default.nix b/pkgs/development/python-modules/aiocontextvars/default.nix
-index 24f6f1b2e488..d1048db7de98 100644
---- a/pkgs/development/python-modules/aiocontextvars/default.nix
-+++ b/pkgs/development/python-modules/aiocontextvars/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+index 4d65c1babd19..8b7dcea1f352 100644
+--- a/pkgs/development/python-modules/apprise/default.nix
++++ b/pkgs/development/python-modules/apprise/default.nix
+@@ -15,12 +15,13 @@
+ , pyyaml
+ , requests
+ , requests-oauthlib
 +, setuptools
- , pytestCheckHook
- , pytest-asyncio
- , isPy27
-@@ -9,21 +10,24 @@
+ }:
+ 
  buildPythonPackage rec {
-   pname = "aiocontextvars";
-   version = "0.2.2";
+   pname = "apprise";
+   version = "1.7.6";
 -  format = "setuptools";
 +  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -33,6 +34,11 @@ buildPythonPackage rec {
+     installShellFiles
+   ];
+ 
++  build-system = [
++    babel
++    setuptools
++  ];
 +
-   disabled = isPy27;
+   propagatedBuildInputs = [
+     click
+     cryptography
+@@ -43,7 +49,6 @@ buildPythonPackage rec {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "fantix";
--    repo = pname;
-+    repo = "aiocontextvars";
-     rev = "v${version}";
--    sha256 = "0a2gmrm9csiknc8n3si67sgzffkydplh9d7ga1k87ygk2aj22mmk";
-+    hash = "sha256-s1YhpBLz+YNmUO+0BOltfjr3nz4m6mERszNqlmquTyg=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "'pytest-runner'," ""
-+      --replace-fail "'pytest-runner'," ""
-   '';
- 
-+  build-system = [ setuptools ];
-+
    nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
+-    babel
+     gntp
+     paho-mqtt
+     pytest-mock

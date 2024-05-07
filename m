@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-layout-ui: 1.4.7 -> 1.6.10
-Date: Tue, 07 May 2024 09:24:56 +0000
-Message-ID: <309789.patch.74aad22b0db3@nixpkgs.nixlore.dev>
-In-Reply-To: <309789@nixpkgs.nixlore.dev>
-References: <309789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tie: -std=c89 for code written in 1993
+Date: Tue, 07 May 2024 09:27:24 +0000
+Message-ID: <309749.c2097856087@nixpkgs.nixlore.dev>
+In-Reply-To: <309749@nixpkgs.nixlore.dev>
+References: <309749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309789/commits/74aad22b0db3f6871750769731971dbdf2ca40c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309749#issuecomment-2097856087
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlr-layout-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 309749` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/wl/wlr-layout-ui/package.nix b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-index f115bf12159b..efa72ee133d9 100644
---- a/pkgs/by-name/wl/wlr-layout-ui/package.nix
-+++ b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wlr-layout-ui";
--  version = "1.4.7";
-+  version = "1.6.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdev31";
-     repo = "wlr-layout-ui";
--    rev = "${version}";
--    hash = "sha256-3NV02/Lk43h3r17jwmSAqx7wofaHFJKDh+vaWwU17Gw=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-UM1p5b5+xJY6BgPUMXjluIC9zQxe388+gBWTbNQPWYQ=";
-   };
- 
-   postPatch = ''
+  2 packages failed to build:
+
+- cwebbin
+- edit
+
+  1 package built:
+
+- tie

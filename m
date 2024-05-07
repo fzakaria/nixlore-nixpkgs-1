@@ -1,20 +1,17 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beeper is not in the user's timezone
-Date: Tue, 07 May 2024 00:59:25 +0000
-Message-ID: <309683.c2097168137@nixpkgs.nixlore.dev>
-In-Reply-To: <309683@nixpkgs.nixlore.dev>
-References: <309683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.11.3 -> 2.11.5
+Date: Tue, 07 May 2024 01:03:06 +0000
+Message-ID: <309656.r2041890674@nixpkgs.nixlore.dev>
+In-Reply-To: <309656@nixpkgs.nixlore.dev>
+References: <309656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309683#issuecomment-2097168137
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309656#pullrequestreview-2041890674
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samfundev The messages on my system appear to be in the right timezone. To help us figure out the problem, do you have `time.timeZone` set in your config?
+Approved.
 
-Also, is it for all beeper networks/bridges or just a specific one?
-
-
-Lastly, can you paste the output from `timedatectl` on your system?
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>

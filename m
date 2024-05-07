@@ -1,54 +1,86 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python311Packages.qtconsole: 5.5.1 -> 5.5.2
-Date: Tue, 07 May 2024 15:38:41 +0000
-Message-ID: <309869.patch.071d98a387b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python311Packages.pycrdt-websocket: 0.12.7 -> 0.13.3
+Date: Tue, 07 May 2024 15:38:42 +0000
+Message-ID: <309869.patch.a6935a17cfed@nixpkgs.nixlore.dev>
 In-Reply-To: <309869@nixpkgs.nixlore.dev>
 References: <309869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/071d98a387b59bdd50bf73dbed122b9c4cffb195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/a6935a17cfed13c9ae4b492a9f68c5abb8d6b9d9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyter-server/pycrdt-websocket/blob/refs/tags/v0.13.3/CHANGELOG.md
 ---
- .../python-modules/qtconsole/default.nix            | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../pycrdt-websocket/default.nix              | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index db6f65abdda3..43dc6ce2a114 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -11,22 +11,27 @@
+diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
+index 74e34811279f..a0e060b1bf2a 100644
+--- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
++++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
+@@ -3,19 +3,22 @@
+ , fetchFromGitHub
  , pythonOlder
- , pyzmq
- , qtpy
-+, setuptools
- , traitlets
+ , hatchling
+-, aiosqlite
+ , anyio
+ , channels
++, httpx-ws
++, hypercorn
+ , pycrdt
+ , pytest-asyncio
+ , pytestCheckHook
++, sqlite-anyio
++, trio
+ , uvicorn
+ , websockets
  }:
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "5.5.1";
--  format = "setuptools";
-+  version = "5.5.2";
-+  pyproject = true;
+   pname = "pycrdt-websocket";
+-  version = "0.12.7";
++  version = "0.13.3";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oOgGxpUduUkGKOTfgMrslmm2UUnHukD5vwM8AlpbVrw=";
-+    hash = "sha256-a1+xEnSyl0Y3Bq+E3LvVySJzsfYZ5tJdCIdLCohRaYk=";
+   disabled = pythonOlder "3.8";
+@@ -24,20 +27,20 @@ buildPythonPackage rec {
+     owner = "jupyter-server";
+     repo = "pycrdt-websocket";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-e4VEEudsdtfC2ek8wODxxoFuaOwl4GKS1cX3QeshuD8=";
++    hash = "sha256-4kxPRPb8XfbQHYmQqnSNfqywUZxQy5b0qWIryLDtP8w=";
    };
  
--  propagatedBuildInputs = [
+-  nativeBuildInputs = [
 +  build-system = [
-+    setuptools
-+  ];
-+
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [
+-    aiosqlite
 +  dependencies = [
-     ipykernel
-     ipython-genutils
-     jupyter-core
+     anyio
+     pycrdt
++    sqlite-anyio
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     django = [
+       channels
+     ];
+@@ -48,8 +51,11 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    httpx-ws
++    hypercorn
+     pytest-asyncio
+     pytestCheckHook
++    trio
+     uvicorn
+     websockets
+   ];

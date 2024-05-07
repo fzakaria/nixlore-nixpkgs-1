@@ -1,49 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmbim: remove unused systemd dependency
-Date: Tue, 07 May 2024 13:45:13 +0000
-Message-ID: <309840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmbim: remove unused systemd dependency
+Date: Tue, 07 May 2024 13:45:14 +0000
+Message-ID: <309840.patch.234502f34803@nixpkgs.nixlore.dev>
+In-Reply-To: <309840@nixpkgs.nixlore.dev>
+References: <309840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309840/commits/234502f34803c2630d97a55c2d5b98b1108192fc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This was originally a dependency on udev, from back when libmbim used udev rather than directly interacting with sysfs.  It was converted from udev to systemd in 005c3cffc15c ("libmbim: 1.16.2 -> 1.18.0"), presumably just because at the time udev was considered to be a deprecated alias for systemd, because the libmbim source code from that time doesn't mention systemd.  Nowadays, neither udev or systemd is mentioned in the libmbim source code, except that it installs some udev rules of its own.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was originally a dependency on udev, from back when libmbim used
+udev rather than directly interacting with sysfs.  It was converted
+from udev to systemd in 005c3cffc15c ("libmbim: 1.16.2 -> 1.18.0"),
+presumably just because at the time udev was considered to be a
+deprecated alias for systemd, because the libmbim source code from
+that time doesn't mention systemd.  Nowadays, neither udev or systemd
+is mentioned in the libmbim source code, except that it installs some
+udev rules of its own.
 ---
+ pkgs/development/libraries/libmbim/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309840
-base-commit: 66531a9b795afd53a0af1fd4bb0415dded88534a
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index 8ceb1b3b03bf..dfb1c93bb6fb 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -52,7 +52,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     glib
+-    systemd
+     bash-completion
+     bash
+   ];

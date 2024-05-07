@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.3.2 -> 7.3.4
-Date: Tue, 07 May 2024 20:41:28 +0000
-Message-ID: <309832.merged.1715114488@nixpkgs.nixlore.dev>
-In-Reply-To: <309832@nixpkgs.nixlore.dev>
-References: <309832@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quodlibet-full
+Date: Tue, 07 May 2024 20:42:17 +0000
+Message-ID: <309588.c2099273654@nixpkgs.nixlore.dev>
+In-Reply-To: <309588@nixpkgs.nixlore.dev>
+References: <309588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309832
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309588#issuecomment-2099273654
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e39aebd7b5c35b3ba6f3a6007413c71e228a3a2.
+Bisected to 676ca4e68f512dadba80fb87893ea6e1e4d3e116 (gdk-pixbuf: 2.42.10 -> 2.42.11), currently rebuilding with https://github.com/NixOS/nixpkgs/pull/308976 to see if that fixes this issue as well.

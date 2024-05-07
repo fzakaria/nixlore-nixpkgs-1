@@ -1,53 +1,133 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "Andrew Morgan" <andrew@amorgan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mealie: allow writing to the data directory
-Date: Tue, 07 May 2024 23:15:57 +0000
-Message-ID: <309969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mealie: Add `user` option to set user mealie will run as
+Date: Tue, 07 May 2024 23:15:58 +0000
+Message-ID: <309969.patch.727704f3c22c@nixpkgs.nixlore.dev>
+In-Reply-To: <309969@nixpkgs.nixlore.dev>
+References: <309969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309969/commits/727704f3c22c62e571642c38a24a97fb1663ee66
 X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This new option will make it easier for users to use a custom data
+directory. Instead of purely relying on systemd to dynamically generate
+a user (which likely then won't have permission to write to a custom
+data directory), instead you can now specify a user with the correct
+permissions that mealie should run as.
 
-This allows the mealie process to write to the data directory (specified by the `DATA_DIR` environment variable). Adding this option is required when the `DynamicUser` systemd service option is enabled, which is the case here.
-
-See the systemd documentation for a full explanation: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#DynamicUser=
-
-In my case, this was necessary in order to allow mealie to start up correctly when using a custom `DATA_DIR` value. Therefore I can confirm it works via manual testing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `DynamicUser` systemd option will not generate a user if a user with
+the same name already exists.
 ---
+ nixos/modules/services/web-apps/mealie.nix | 70 ++++++++++++++++++++--
+ 1 file changed, 66 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309969
-base-commit: 880aa14c832370655aa986572f2d044b6ee4edae
+diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+index 0d41cffd3d9d..75e2b9ab0e86 100644
+--- a/nixos/modules/services/web-apps/mealie.nix
++++ b/nixos/modules/services/web-apps/mealie.nix
+@@ -9,6 +9,58 @@ in
+ 
+     package = lib.mkPackageOption pkgs "mealie" { };
+ 
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "mealie";
++      description = ''
++        The user mealie will run as. If set to `"mealie"` and a user named `"mealie"`
++        does not already exist, systemd will dynamically create a `"mealie"` user
++        that exists for as long as the `mealie` service is running.
++
++        If a custom data directory for mealie is set (using the `DATA_DIR`
++        environment variable), the dynamically-created `"mealie"` user may not
++        have permission to write to that directory. This is complicated by the
++        fact that dynamic users have a different UID each time they are created.
++
++        In that case, it is recommended to create a user yourself with write
++        permissions to the custom `DATA_DIR`, and supply that user's name to
++        this option.
++
++        Alternatively, you may create a user named `"mealie"`, give it the appropriate
++        permissions and then leave this option as the default value. That user,
++        with a stable UID, will then be used and systemd will not dynamically
++        generate a new one.
++      '';
++      example = lib.literalExpression ''
++        {
++          # Create a user for mealie to run as.
++          users.users.mealie = {
++            isSystemUser = true;
++            description = "Mealie service user";
++            group = "mealie";
++            createHome = false;
++          };
++
++          # Ensure that the data directory allows
++          # the mealie user to read and write to it.
++          systemd.tmpfiles.rules = [
++            "d /path/to/data/directory 0755 mealie mealie -"
++          ];
++
++          # Enable mealie and set a custom data directory.
++          services.mealie = {
++            enable = true;
++            user = "mealie";
++            settings = {
++              DATA_DIR = "/path/to/data/directory";
++
++              // Additional options...
++            };
++          };
++        }
++      '';
++    };
++
+     listenAddress = lib.mkOption {
+       type = lib.types.str;
+       default = "0.0.0.0";
+@@ -48,7 +100,7 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    systemd.services.mealie = {
++    systemd.services.mealie = rec {
+       description = "Mealie, a self hosted recipe manager and meal planner";
+ 
+       after = [ "network-online.target" ];
+@@ -57,7 +109,7 @@ in
+ 
+       environment = {
+         PRODUCTION = "true";
+-        ALEMBIC_CONFIG_FILE="${pkg}/config/alembic.ini";
++        ALEMBIC_CONFIG_FILE = "${pkg}/config/alembic.ini";
+         API_PORT = toString cfg.port;
+         BASE_URL = "http://localhost:${cfg.port}";
+         DATA_DIR = "/var/lib/mealie";
+@@ -66,13 +118,23 @@ in
+ 
+       serviceConfig = {
+         DynamicUser = true;
+-        User = "mealie";
++        User = cfg.user;
+         ExecStartPre = "${pkg}/libexec/init_db";
+         ExecStart = "${lib.getExe pkg} -b ${cfg.listenAddress}:${builtins.toString cfg.port}";
+         EnvironmentFile = lib.mkIf (cfg.credentialsFile != null) cfg.credentialsFile;
+         StateDirectory = "mealie";
+         StandardOutput="journal";
+-      };
++      }
++        # If a custom data directory has been set, then allow the user mealie is
++        # running as to write to it. This is only necessary when systemd has
++        # dynamically generated a user to run mealie as. Otherwise, it is a no-op.
++        #
++        # Also, unset the state directory, as mealie won't be writing to it when
++        # a custom data directory is in use.
++        // lib.mkIf (environment.DATA_DIR != "/var/lib/mealie") {
++          ReadWritePaths = [ environment.DATA_DIR ];
++          StateDirectory = null;
++        };
+     };
+   };
+ }

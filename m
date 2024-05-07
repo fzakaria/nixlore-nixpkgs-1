@@ -1,70 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mujoco: 3.1.4 -> 3.1.5
-Date: Tue, 07 May 2024 21:38:37 +0000
-Message-ID: <309947.patch.eba8c579be0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.mujoco: 3.1.4 -> 3.1.5
+Date: Tue, 07 May 2024 21:38:38 +0000
+Message-ID: <309947.patch.ce7837a468f8@nixpkgs.nixlore.dev>
 In-Reply-To: <309947@nixpkgs.nixlore.dev>
 References: <309947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309947/commits/eba8c579be0ed25731b9bc58ed9314338f03ada3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309947/commits/ce7837a468f87c75730ae72e0e4e94a4313b799b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google-deepmind/mujoco/compare/refs/tags/3.1.4...3.1.5
-
 Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.1.5
 ---
- .../science/robotics/mujoco/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/mujoco/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-index 3013ce74a334..76c18a788c30 100644
---- a/pkgs/applications/science/robotics/mujoco/default.nix
-+++ b/pkgs/applications/science/robotics/mujoco/default.nix
-@@ -12,12 +12,12 @@
- let
-   pin = {
+diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
+index 9237dbb6501c..3c8787488523 100644
+--- a/pkgs/development/python-modules/mujoco/default.nix
++++ b/pkgs/development/python-modules/mujoco/default.nix
+@@ -17,7 +17,7 @@
  
--    # See https://github.com/google-deepmind/mujoco/blob/3.0.0/cmake/MujocoDependencies.cmake#L17-L64
-+    # See https://github.com/google-deepmind/mujoco/blob/<VERSION>/cmake/MujocoDependencies.cmake#L17-L64
-     abseil-cpp = fetchFromGitHub {
-       owner = "abseil";
-       repo = "abseil-cpp";
--      rev = "2f9e432cce407ce0ae50676696666f33a77d42ac";
--      hash = "sha256-D4E11bICKr3Z5RRah7QkfXVsXtuUg32FMmKpiOGjZDM=";
-+      rev = "d7aaad83b488fd62bd51c81ecf16cd938532cc0a";
-+      hash = "sha256-eA2/dZpNOlex1O5PNa3XSZhpMB3AmaIoHzVDI9TD/cg=";
-     };
-     benchmark = fetchFromGitHub {
-       owner = "google";
-@@ -70,8 +70,8 @@ let
-     marchingcubecpp = fetchFromGitHub {
-       owner = "aparis69";
-       repo = "MarchingCubeCpp";
--      rev = "5b79e5d6bded086a0abe276a4b5a69fc17ae9bf1";
--      hash = "sha256-L0DH1GJZ/3vatQAU/KZj/2xTKE6Fwcw9eQYzLdqX2N4=";
-+      rev = "f03a1b3ec29b1d7d865691ca8aea4f1eb2c2873d";
-+      hash = "sha256-90ei0lpJA8XuVGI0rGb3md0Qtq8/bdkU7dUCHpp88Bw=";
-     };
- 
-     tmd = stdenv.mkDerivation rec {
-@@ -129,7 +129,7 @@ let
- 
- in stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "mujoco";
 -  version = "3.1.4";
 +  version = "3.1.5";
  
-   # Bumping version? Make sure to look though the MuJoCo's commit
-   # history for bumped dependency pins!
-@@ -137,7 +137,7 @@ in stdenv.mkDerivation rec {
-     owner = "google-deepmind";
-     repo = "mujoco";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VgD6ditMDpHki7l23Gjip2roA8Oi4MGpxl+4gSLTEFs=";
-+    hash = "sha256-XKN489oexHf2/Gv0MVxXUzqyeJJTJXV99+fNi8shdsg=";
+   pyproject = true;
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   # in the project's CI.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-GdeL1zMri/ArjXyjXTgan48WVPTHDA1/SZxtTYB8QFk=";
++    hash = "sha256-kJm6YAE0HMnji3uUuO96ZzRsdjj6PpT1IHQ6NXiR8pY=";
    };
  
-   patches = [ ./mujoco-system-deps-dont-fetch.patch ];
+   nativeBuildInputs = [ cmake setuptools ];

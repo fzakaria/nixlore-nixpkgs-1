@@ -1,49 +1,110 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.torchsnapshot: init at 0.1.0
-Date: Tue, 07 May 2024 08:32:06 +0000
-Message-ID: <309779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.torchsnapshot: init at 0.1.0
+Date: Tue, 07 May 2024 08:32:07 +0000
+Message-ID: <309779.patch.5cc13d7e058c@nixpkgs.nixlore.dev>
+In-Reply-To: <309779@nixpkgs.nixlore.dev>
+References: <309779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309779/commits/5cc13d7e058cae6b047a308e936dc0aaff8808b5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add python package [torchsnapshot](https://github.com/pytorch/torchsnapshot), a performant, memory-efficient checkpointing library for PyTorch applications, designed with large, complex distributed workloads in mind.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/torchsnapshot/default.nix  | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torchsnapshot/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309779
-base-commit: 720dbae2e22b971dc485aed803b2ed03866bfcbd
+diff --git a/pkgs/development/python-modules/torchsnapshot/default.nix b/pkgs/development/python-modules/torchsnapshot/default.nix
+new file mode 100644
+index 000000000000..62f6fd6b24de
+--- /dev/null
++++ b/pkgs/development/python-modules/torchsnapshot/default.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  aiofiles,
++  aiohttp,
++  importlib-metadata,
++  nest-asyncio,
++  psutil,
++  pyyaml,
++  torch,
++  typing-extensions,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonAtLeast,
++  stdenv,
++}:
++
++buildPythonPackage rec {
++  pname = "torchsnapshot";
++  version = "0.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pytorch";
++    repo = "torchsnapshot";
++    rev = "refs/tags/${version}";
++    hash = "sha256-F8OaxLH8BL6MPNLFv1hBuVmeEdnEQ5w2Qny6by1wP6k=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    aiofiles
++    aiohttp
++    importlib-metadata
++    nest-asyncio
++    psutil
++    pyyaml
++    torch
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "torchsnapshot" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "A performant, memory-efficient checkpointing library for PyTorch applications, designed with large, complex distributed workloads in mind";
++    homepage = "https://github.com/pytorch/torchsnapshot/";
++    changelog = "https://github.com/pytorch/torchsnapshot/releases/tag/${version}";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ GaetanLepage ];
++    broken =
++      # https://github.com/pytorch/torchsnapshot/issues/175
++      pythonAtLeast "3.12"
++      # ModuleNotFoundError: No module named 'torch._C._distributed_c10d'; 'torch._C' is not a package
++      || stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f54378c13b7..af75b2c1a97c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15217,6 +15217,8 @@ self: super: with self; {
+     openai-triton = self.openai-triton-bin;
+   };
+ 
++  torchsnapshot = callPackage ../development/python-modules/torchsnapshot { };
++
+   torchWithCuda = self.torch.override {
+     openai-triton = self.openai-triton-cuda;
+     cudaSupport = true;

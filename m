@@ -1,55 +1,64 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-doc: adapt, fix build
-Date: Tue, 07 May 2024 04:46:58 +0000
-Message-ID: <309735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-doc: adopt, fix build, apply minor changes
+Date: Tue, 07 May 2024 04:46:59 +0000
+Message-ID: <309735.patch.e99bede01dff@nixpkgs.nixlore.dev>
+In-Reply-To: <309735@nixpkgs.nixlore.dev>
+References: <309735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309735/commits/e99bede01dffcdbd1ae0a554bbe0f2e3f53671e8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- adopt `linux-doc` package
-- fix build using docutils patch
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/309482
-
-- https://hydra.nixos.org/build/258419099
-- https://hydra.nixos.org/build/258512885
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/htmldocs.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309735
-base-commit: 2efeb981b4c921f00b84e5cd4e8395eade5f7147
+diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+index dad377db06ab..eb22645d2e9e 100644
+--- a/pkgs/os-specific/linux/kernel/htmldocs.nix
++++ b/pkgs/os-specific/linux/kernel/htmldocs.nix
+@@ -6,8 +6,8 @@
+ , makeFontsConf
+ , perl
+ , python3
+-, sphinx
+ , which
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -15,6 +15,16 @@ stdenv.mkDerivation {
+ 
+   inherit (linux_latest) version src;
+ 
++  patches = [
++    # docutils 0.21 has removed nodes.reprunicode
++    # fixes the `AttributeError` thrown when building docs.
++    (fetchpatch {
++      name = "docutils_fix.patch";
++      url = "https://lore.kernel.org/linux-doc/faf5fa45-2a9d-4573-9d2e-3930bdc1ed65@gmail.com/raw";
++      hash = "sha256-JuV1B/8iDysbH0tl+wr/rdXvoC34uUq25ejMFmD0hio=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs \
+       Documentation/sphinx/parse-headers.pl \
+@@ -48,11 +58,11 @@ stdenv.mkDerivation {
+     cp -r Documentation/* $out/share/doc/linux-doc/
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Linux kernel html documentation";
+     homepage = "https://www.kernel.org/doc/htmldocs/";
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     inherit (linux_latest.meta) license;
+-    maintainers = with maintainers; [ ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
+   };
+ }

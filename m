@@ -1,19 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Tue, 07 May 2024 12:04:15 +0000
-Message-ID: <309585.c2098248206@nixpkgs.nixlore.dev>
-In-Reply-To: <309585@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 23.11]: cargo-duplicates: 0.5.1 -> 0.6.0
+Date: Tue, 07 May 2024 12:07:01 +0000
+Message-ID: <309812.c2098253246@nixpkgs.nixlore.dev>
+In-Reply-To: <309812@nixpkgs.nixlore.dev>
+References: <309812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#issuecomment-2098248206
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309812#issuecomment-2098253246
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's all that many tools which require steam-specific things. I'd be in favour of adding options for the one or two tools which actually need this. I honestly can't think of much else than `protontricks`.
+Result of `nixpkgs-review pr 309812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As a general rule, one should never pollute the global namespace with env vars that only concern a handful of programs.
+  1 package built:
 
-As an escape hatch, you can also always run the tool inside steam-run.
+- cargo-duplicates

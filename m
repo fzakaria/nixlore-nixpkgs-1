@@ -1,51 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mujoco: 3.1.4 -> 3.1.5
-Date: Tue, 07 May 2024 21:38:36 +0000
-Message-ID: <309947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mujoco: 3.1.4 -> 3.1.5
+Date: Tue, 07 May 2024 21:38:37 +0000
+Message-ID: <309947.patch.eba8c579be0e@nixpkgs.nixlore.dev>
+In-Reply-To: <309947@nixpkgs.nixlore.dev>
+References: <309947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309947/commits/eba8c579be0ed25731b9bc58ed9314338f03ada3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/google-deepmind/mujoco/compare/refs/tags/3.1.4...3.1.5
 
 Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.1.5
-
-cc @tmplt @samuela
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/robotics/mujoco/default.nix            | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309947
-base-commit: b641bba3d7309d0c5019ed334db62f64acbb2fd8
+diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+index 3013ce74a334..76c18a788c30 100644
+--- a/pkgs/applications/science/robotics/mujoco/default.nix
++++ b/pkgs/applications/science/robotics/mujoco/default.nix
+@@ -12,12 +12,12 @@
+ let
+   pin = {
+ 
+-    # See https://github.com/google-deepmind/mujoco/blob/3.0.0/cmake/MujocoDependencies.cmake#L17-L64
++    # See https://github.com/google-deepmind/mujoco/blob/<VERSION>/cmake/MujocoDependencies.cmake#L17-L64
+     abseil-cpp = fetchFromGitHub {
+       owner = "abseil";
+       repo = "abseil-cpp";
+-      rev = "2f9e432cce407ce0ae50676696666f33a77d42ac";
+-      hash = "sha256-D4E11bICKr3Z5RRah7QkfXVsXtuUg32FMmKpiOGjZDM=";
++      rev = "d7aaad83b488fd62bd51c81ecf16cd938532cc0a";
++      hash = "sha256-eA2/dZpNOlex1O5PNa3XSZhpMB3AmaIoHzVDI9TD/cg=";
+     };
+     benchmark = fetchFromGitHub {
+       owner = "google";
+@@ -70,8 +70,8 @@ let
+     marchingcubecpp = fetchFromGitHub {
+       owner = "aparis69";
+       repo = "MarchingCubeCpp";
+-      rev = "5b79e5d6bded086a0abe276a4b5a69fc17ae9bf1";
+-      hash = "sha256-L0DH1GJZ/3vatQAU/KZj/2xTKE6Fwcw9eQYzLdqX2N4=";
++      rev = "f03a1b3ec29b1d7d865691ca8aea4f1eb2c2873d";
++      hash = "sha256-90ei0lpJA8XuVGI0rGb3md0Qtq8/bdkU7dUCHpp88Bw=";
+     };
+ 
+     tmd = stdenv.mkDerivation rec {
+@@ -129,7 +129,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mujoco";
+-  version = "3.1.4";
++  version = "3.1.5";
+ 
+   # Bumping version? Make sure to look though the MuJoCo's commit
+   # history for bumped dependency pins!
+@@ -137,7 +137,7 @@ in stdenv.mkDerivation rec {
+     owner = "google-deepmind";
+     repo = "mujoco";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-VgD6ditMDpHki7l23Gjip2roA8Oi4MGpxl+4gSLTEFs=";
++    hash = "sha256-XKN489oexHf2/Gv0MVxXUzqyeJJTJXV99+fNi8shdsg=";
+   };
+ 
+   patches = [ ./mujoco-system-deps-dont-fetch.patch ];

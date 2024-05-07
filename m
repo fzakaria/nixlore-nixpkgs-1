@@ -1,64 +1,38 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "FPS" <mista.tapas@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack2: fix missing dependency: db (required for metadata)
-Date: Tue, 07 May 2024 10:46:49 +0000
-Message-ID: <309801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack2: fix missing dependency: db (required for metadata)
+Date: Tue, 07 May 2024 10:46:50 +0000
+Message-ID: <309801.patch.a7ba7fc4d469@nixpkgs.nixlore.dev>
+In-Reply-To: <309801@nixpkgs.nixlore.dev>
+References: <309801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309801/commits/a7ba7fc4d4697099bf04852c96488c70b6bf6ec1
 X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-jack2 was missing a dependency for metadata functionality to work. This PR adds this dependency.
-
-Before:
-```
-[nix-shell:~]$ jack_property -l
-could not retrieve all properties
-```
-After:
-```
-[nix-shell:~]$ jack_property -l
-4294967302
-key: http://jackaudio.org/metadata/hardware value: Midi Through type: text/plain
-key: http://jackaudio.org/metadata/pretty-name value: Midi Through type: text/plain
-4294967303
-key: http://jackaudio.org/metadata/hardware value: Midi Through type: text/plain
-key: http://jackaudio.org/metadata/pretty-name value: Midi Through type: text/plain
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/jackaudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309801
-base-commit: b9db2ab52d3b32c2342e833a6588ff147d89efaa
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index d13c9315b3c3..e5709d1187ae 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, fetchpatch2, pkg-config, python3Packages, makeWrapper
+-, libsamplerate, libsndfile, readline, eigen, celt
++, libsamplerate, libsndfile, readline, eigen, celt, db
+ , wafHook
+ # Darwin Dependencies
+ , aften, AudioUnit, CoreAudio, libobjc, Accelerate
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config python makeWrapper wafHook ];
+   buildInputs = [ libsamplerate libsndfile readline eigen celt
+-    optDbus optPythonDBus optLibffado optAlsaLib optLibopus
++    optDbus optPythonDBus optLibffado optAlsaLib optLibopus db
+   ] ++ lib.optionals stdenv.isDarwin [
+     aften AudioUnit CoreAudio Accelerate libobjc
+   ];

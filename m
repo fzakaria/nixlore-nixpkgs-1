@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starsector: fix some issues related to the app cli arguments
-Date: Mon, 06 May 2024 14:57:11 +0000
-Message-ID: <297898.merged.1715007431@nixpkgs.nixlore.dev>
-In-Reply-To: <297898@nixpkgs.nixlore.dev>
-References: <297898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pathlib-abc: 0.1.1 -> 0.2.0
+Date: Tue, 07 May 2024 05:17:00 +0000
+Message-ID: <297844.c2097463475@nixpkgs.nixlore.dev>
+In-Reply-To: <297844@nixpkgs.nixlore.dev>
+References: <297844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297898
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297844#issuecomment-2097463475
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b86849b134d63b494fd820c47a005811e599d6b3.
+PR https://github.com/NixOS/nixpkgs/pull/309741  reverts "python3Packages.pathlib-abc: 0.1.1 -> 0.2.0" again

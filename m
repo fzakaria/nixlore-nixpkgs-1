@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mstick99" <mstick99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moar: 1.23.11 -> 1.23.12
-Date: Tue, 07 May 2024 02:10:42 +0000
-Message-ID: <309709.patch.e39e618a65e8@nixpkgs.nixlore.dev>
-In-Reply-To: <309709@nixpkgs.nixlore.dev>
-References: <309709@nixpkgs.nixlore.dev>
+Subject: Package request: kmttg
+Date: Tue, 07 May 2024 02:12:56 +0000
+Message-ID: <309710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309709/commits/e39e618a65e81d19d8b71e539af196c0ab0f3fcb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309710
+X-GitHub-Login: mstick99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index c99c394f100a..dc6b66eae7f3 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "moar";
--  version = "1.23.11";
-+  version = "1.23.12";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-dKsDvtFs1/WToqpfW84dxDAHRN13TUnZKKk26h3pQ18=";
-+    hash = "sha256-Ck3AhPUm8cC38LsTtud0kkRWsWiC8W2Sw6+cE17+Nso=";
-   };
- 
-   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+TiVo To Go and advanced Remote Control
+Kmttg is a Java based program writen to facilitate TivoToGo (TTG) transfers that can download, create pyTivo metadata, decrypt, run comskip & comcut (commercial detection and removal), create closed captions files and re-encode multiple shows selected from Tivos all automatically. The program also has the capability to transfer and process shows automatically from Tivos based on titles and keywords.
+
+**Metadata**
+
+* homepage URL: https://github.com/lart2150/kmttg
+* source URL: https://github.com/lart2150/kmttg/releases
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+wiki: https://sourceforge.net/p/kmttg/wiki/Home/
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309710

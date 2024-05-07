@@ -1,15 +1,20 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rst2pdf
-Date: Tue, 07 May 2024 17:45:17 +0000
-Message-ID: <309378.c2098983122@nixpkgs.nixlore.dev>
-In-Reply-To: <309378@nixpkgs.nixlore.dev>
-References: <309378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcehut: Fix werkzueg dependency build
+Date: Tue, 07 May 2024 18:40:26 +0000
+Message-ID: <309325.r2043914914@nixpkgs.nixlore.dev>
+In-Reply-To: <309325@nixpkgs.nixlore.dev>
+References: <309325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309378#issuecomment-2098983122
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309325#pullrequestreview-2043914914
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by #309438
+Approved.
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/309482
+https://hydra.nixos.org/build/257827262
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

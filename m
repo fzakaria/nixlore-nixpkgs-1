@@ -1,27 +1,25 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appflowy: 0.5.5 -> 0.5.6
-Date: Tue, 07 May 2024 21:14:39 +0000
-Message-ID: <309819.r2044216408@nixpkgs.nixlore.dev>
-In-Reply-To: <309819@nixpkgs.nixlore.dev>
-References: <309819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Tue, 07 May 2024 21:14:40 +0000
+Message-ID: <309911.rc1593102348@nixpkgs.nixlore.dev>
+In-Reply-To: <309911.patch.550c25c5798e@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev> <309911.patch.550c25c5798e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309819#pullrequestreview-2044216408
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#discussion_r1593102348
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -110,6 +110,7 @@
+>  }
+>  
+>  if ($action eq "boot") {
+> +    system("@coreutils@/bin/ln", "-sfn", "$toplevel", "/run/next-system") == 0 or exit 1;
 
-Apps builds and runs well 👍
-
----
-
-Result of `nixpkgs-review pr 309819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- appflowy
-
-Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
+```suggestion
+    # This symlink is used by soft-reboot
+    system("@coreutils@/bin/ln", "-sfn", "$toplevel", "/run/next-system") == 0 or exit 1;
+```

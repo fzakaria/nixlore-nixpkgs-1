@@ -1,46 +1,29 @@
-From: "Lauri Laaksonen" <laaksonel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam-migrate: jailbreak because of too strict upper bound on pqueue
-Date: Tue, 07 May 2024 19:34:50 +0000
-Message-ID: <309920.patch.d206b6d73be5@nixpkgs.nixlore.dev>
-In-Reply-To: <309920@nixpkgs.nixlore.dev>
-References: <309920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.torchrl: 0.3.1 -> 0.4.0
+Date: Tue, 07 May 2024 19:39:40 +0000
+Message-ID: <309919.c2099166624@nixpkgs.nixlore.dev>
+In-Reply-To: <309919@nixpkgs.nixlore.dev>
+References: <309919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309920/commits/d206b6d73be5c8f698671c05c862ec41d2495dd1
-X-GitHub-Login: laaksonel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309919#issuecomment-2099166624
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 309919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 4d23ad6836b7..ce35cf19f40c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1345,6 +1345,10 @@ self: super: {
-     (dontCheckIf (!pkgs.postgresql.doCheck))
-   ];
- 
-+  # Requires pqueue <1.5 but it works fine with pqueue-1.5.0.0
-+  # https://github.com/haskell-beam/beam/pull/705
-+  beam-migrate = doJailbreak super.beam-migrate;
-+
-   users-postgresql-simple = addTestToolDepends [
-     pkgs.postgresql
-     pkgs.postgresqlTestHook
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 66895c194519..05b1433a5764 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -381,7 +381,6 @@ broken-packages:
-   - bdo # failure in job https://hydra.nixos.org/build/233216486 at 2023-09-02
-   - beamable # failure in job https://hydra.nixos.org/build/233211619 at 2023-09-02
-   - beam # failure in job https://hydra.nixos.org/build/233213313 at 2023-09-02
--  - beam-migrate # failure in job https://hydra.nixos.org/build/252730758 at 2024-03-16
-   - beam-mysql # failure in job https://hydra.nixos.org/build/233253237 at 2023-09-02
-   - beam-newtype-field # failure in job https://hydra.nixos.org/build/233206317 at 2023-09-02
-   - bech32 # failure in job https://hydra.nixos.org/build/233194823 at 2023-09-02
+  4 packages marked as broken and skipped:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  4 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist

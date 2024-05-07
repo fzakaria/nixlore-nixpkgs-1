@@ -1,145 +1,76 @@
 From: "Andrew Morgan" <andrew@amorgan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] mealie: remove log to stdout patch
-Date: Tue, 07 May 2024 00:14:12 +0000
-Message-ID: <309671.patch.39d9c796170b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] mealie: use pydantic_2
+Date: Tue, 07 May 2024 00:14:13 +0000
+Message-ID: <309671.patch.202a10076015@nixpkgs.nixlore.dev>
 In-Reply-To: <309671@nixpkgs.nixlore.dev>
 References: <309671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309671/commits/39d9c796170be29b997c11f226bb2302a0898ff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309671/commits/202a10076015e72d63a2439e886278d27f567f1c
 X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of v1.5.0, mealie now logs to stdout/stderr by default.
+In mealie v1.3.0, the dependency on pydantic was bumped from v1 to v2:
+https://github.com/mealie-recipes/mealie/pull/3134
 
-See https://github.com/mealie-recipes/mealie/pull/3104/files#diff-a570ecd18b74cee10c4c22a0c6d35d649cb8b4b4933ff3195173d5f53e7b7d81R20-R31
+Thus the workaround for using pydantic v1 can be removed.
 ---
- .../me/mealie/mealie-logs-to-stdout.patch     | 103 ------------------
- pkgs/by-name/me/mealie/package.nix            |   2 -
- 2 files changed, 105 deletions(-)
- delete mode 100644 pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch
+ pkgs/by-name/me/mealie/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch b/pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch
-deleted file mode 100644
-index 521c5cebcf74..000000000000
---- a/pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch
-+++ /dev/null
-@@ -1,103 +0,0 @@
--diff --git a/mealie/core/root_logger.py b/mealie/core/root_logger.py
--index 29db504f..3da5ef84 100644
----- a/mealie/core/root_logger.py
--+++ b/mealie/core/root_logger.py
--@@ -9,7 +9,6 @@ DATA_DIR = determine_data_dir()
-- 
-- from .config import get_app_settings  # noqa E402
-- 
---LOGGER_FILE = DATA_DIR.joinpath("mealie.log")
-- DATE_FORMAT = "%d-%b-%y %H:%M:%S"
-- LOGGER_FORMAT = "%(levelname)s: %(asctime)s \t%(message)s"
-- 
--@@ -40,19 +39,17 @@ def get_logger_config():
--             level=log_level,
--         )
-- 
---    output_file_handler = logging.FileHandler(LOGGER_FILE)
--     handler_format = logging.Formatter(LOGGER_FORMAT, datefmt=DATE_FORMAT)
---    output_file_handler.setFormatter(handler_format)
-- 
--     # Stdout
--     stdout_handler = logging.StreamHandler(sys.stdout)
--     stdout_handler.setFormatter(handler_format)
-- 
--     return LoggerConfig(
---        handlers=[output_file_handler, stdout_handler],
--+        handlers=[stdout_handler],
--         format="%(levelname)s: %(asctime)s \t%(message)s",
--         date_format="%d-%b-%y %H:%M:%S",
---        logger_file=LOGGER_FILE,
--+        logger_file=None,
--         level=log_level,
--     )
-- 
--diff --git a/mealie/routes/admin/admin_log.py b/mealie/routes/admin/admin_log.py
--index ac12c12e..0de98b99 100644
----- a/mealie/routes/admin/admin_log.py
--+++ b/mealie/routes/admin/admin_log.py
--@@ -1,6 +1,5 @@
-- from fastapi import APIRouter
-- 
---from mealie.core.root_logger import LOGGER_FILE
-- from mealie.core.security import create_file_token
-- 
-- router = APIRouter(prefix="/logs")
--@@ -9,15 +8,13 @@ router = APIRouter(prefix="/logs")
-- @router.get("/{num}")
-- async def get_log(num: int):
--     """Doc Str"""
---    with open(LOGGER_FILE, "rb") as f:
---        log_text = tail(f, num)
---    return log_text
--+    return ""
-- 
-- 
-- @router.get("")
-- async def get_log_file():
--     """Returns a token to download a file"""
---    return {"fileToken": create_file_token(LOGGER_FILE)}
--+    return {"fileToken": create_file_token("nofile")}
-- 
-- 
-- def tail(f, lines=20):
--diff --git a/mealie/routes/admin/admin_maintenance.py b/mealie/routes/admin/admin_maintenance.py
--index 23ef8369..322b580f 100644
----- a/mealie/routes/admin/admin_maintenance.py
--+++ b/mealie/routes/admin/admin_maintenance.py
--@@ -6,7 +6,6 @@ from pathlib import Path
-- 
-- from fastapi import APIRouter, HTTPException
-- 
---from mealie.core.root_logger import LOGGER_FILE
-- from mealie.pkgs.stats import fs_stats
-- from mealie.routes._base import BaseAdminController, controller
-- from mealie.schema.admin import MaintenanceSummary
--@@ -73,8 +72,6 @@ class AdminMaintenanceController(BaseAdminController):
--         Get the maintenance summary
--         """
--         log_file_size = 0
---        with contextlib.suppress(FileNotFoundError):
---            log_file_size = os.path.getsize(LOGGER_FILE)
-- 
--         return MaintenanceSummary(
--             data_dir_size=fs_stats.pretty_size(fs_stats.get_dir_size(self.folders.DATA_DIR)),
--@@ -85,7 +82,7 @@ class AdminMaintenanceController(BaseAdminController):
-- 
--     @router.get("/logs", response_model=MaintenanceLogs)
--     def get_logs(self, lines: int = 200):
---        return MaintenanceLogs(logs=tail_log(LOGGER_FILE, lines))
--+        return MaintenanceLogs(logs="")
-- 
--     @router.get("/storage", response_model=MaintenanceStorageDetails)
--     def get_storage_details(self):
--@@ -137,9 +134,6 @@ class AdminMaintenanceController(BaseAdminController):
--         Purges the logs
--         """
--         try:
---            with contextlib.suppress(FileNotFoundError):
---                os.remove(LOGGER_FILE)
---                LOGGER_FILE.touch()
--             return SuccessResponse.respond("Logs cleaned")
--         except Exception as e:
--             raise HTTPException(status_code=500, detail=ErrorResponse.respond("Failed to clean logs")) from e
 diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index b7a28bda6236..c04ddc99ddf4 100644
+index c04ddc99ddf4..5a9b67b1e7f2 100644
 --- a/pkgs/by-name/me/mealie/package.nix
 +++ b/pkgs/by-name/me/mealie/package.nix
-@@ -42,8 +42,6 @@ in pythonpkgs.buildPythonPackage rec {
+@@ -19,12 +19,7 @@ let
+ 
+   frontend = callPackage (import ./mealie-frontend.nix src version) { };
+ 
+-  pythonpkgs = python3Packages.override {
+-    overrides = self: super: {
+-      pydantic = python3Packages.pydantic_1;
+-    };
+-  };
+-  python = pythonpkgs.python;
++  python = python3Packages.python;
+ 
+   crfpp = stdenv.mkDerivation {
+     pname = "mealie-crfpp";
+@@ -37,14 +32,14 @@ let
+     };
+   };
+ 
+-in pythonpkgs.buildPythonPackage rec {
++in python3Packages.buildPythonPackage rec {
+   pname = "mealie";
    inherit version src;
    pyproject = true;
  
--  patches = [ ./mealie-logs-to-stdout.patch ];
--
    nativeBuildInputs = [
-     pythonpkgs.poetry-core
-     pythonpkgs.pythonRelaxDepsHook
+-    pythonpkgs.poetry-core
+-    pythonpkgs.pythonRelaxDepsHook
++    python3Packages.poetry-core
++    python3Packages.pythonRelaxDepsHook
+     makeWrapper
+   ];
+ 
+@@ -53,7 +48,7 @@ in pythonpkgs.buildPythonPackage rec {
+   doCheck = false;
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs = with pythonpkgs; [
++  propagatedBuildInputs = with python3Packages; [
+     aiofiles
+     alembic
+     aniso8601
+@@ -94,7 +89,7 @@ in pythonpkgs.buildPythonPackage rec {
+ 
+   postInstall = let
+     start_script = writeShellScript "start-mealie" ''
+-      ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
++      ${lib.getExe python3Packages.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
+     '';
+     init_db = writeShellScript "init-mealie-db" ''
+       ${python.interpreter} $OUT/${python.sitePackages}/mealie/scripts/install_model.py

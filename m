@@ -1,29 +1,29 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python311Packages.sqlite-anyio: init at 0.2.0
-Date: Tue, 07 May 2024 15:38:44 +0000
-Message-ID: <309869.patch.158adc865331@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python311Packages.httpx-ws: init at 0.6.0
+Date: Tue, 07 May 2024 15:38:45 +0000
+Message-ID: <309869.patch.e2b160b15e91@nixpkgs.nixlore.dev>
 In-Reply-To: <309869@nixpkgs.nixlore.dev>
 References: <309869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/158adc865331fe2d2d952e8d63da108254221331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309869/commits/e2b160b15e915220248b007ebb778757214e10fb
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlite-anyio/default.nix   | 42 +++++++++++++++++++
+ .../python-modules/httpx-ws/default.nix       | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlite-anyio/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpx-ws/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlite-anyio/default.nix b/pkgs/development/python-modules/sqlite-anyio/default.nix
+diff --git a/pkgs/development/python-modules/httpx-ws/default.nix b/pkgs/development/python-modules/httpx-ws/default.nix
 new file mode 100644
-index 000000000000..80926de7f47a
+index 000000000000..fd02d918f04f
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlite-anyio/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/httpx-ws/default.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,51 +31,77 @@ index 000000000000..80926de7f47a
 +  pythonOlder,
 +  hatchling,
 +  anyio,
++  httpcore,
++  httpx,
++  wsproto,
 +  pytestCheckHook,
++  starlette,
 +  trio,
++  uvicorn,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sqlite-anyio";
-+  version = "0.2.0";
++  pname = "httpx-ws";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "davidbrochart";
-+    repo = "sqlite-anyio";
++    owner = "frankie567";
++    repo = "httpx-ws";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-6khHta7Rzp3g8G/xZnsNZuURFB35JyHz04NTzNJIiBw=";
++    hash = "sha256-eDc21FiGHi98doS4Zbubb/MVw4IjQ1q496TFHCX4xB4=";
 +  };
++
++  # we don't need to use the hatch-regex-commit plugin
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'source = "regex_commit"' "" \
++      --replace-fail 'commit_extra_args = ["-e"]' "" \
++      --replace-fail '"hatch-regex-commit"' "" \
++      --replace-fail 'addopts = "--cov=httpx_ws/ --cov-report=term-missing"' ""
++  '';
 +
 +  build-system = [ hatchling ];
 +
-+  dependencies = [ anyio ];
++  dependencies = [
++    anyio
++    httpcore
++    httpx
++    wsproto
++  ];
 +
-+  pythonImportsCheck = [ "sqlite_anyio" ];
++  pythonImportsCheck = [ "httpx_ws" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    starlette
 +    trio
++    uvicorn
++  ];
++
++  disabledTestPaths = [
++    # hang
++    "tests/test_api.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Asynchronous client for SQLite using AnyIO";
-+    homepage = "https://github.com/davidbrochart/sqlite-anyio";
++    description = "WebSocket support for HTTPX";
++    homepage = "https://github.com/frankie567/httpx-ws";
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f54378c13b7..ba579a179cc1 100644
+index ba579a179cc1..61fd9211801b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14411,6 +14411,8 @@ self: super: with self; {
+@@ -5527,6 +5527,8 @@ self: super: with self; {
  
-   sqlglot = callPackage ../development/python-modules/sqlglot { };
+   httpx-sse = callPackage ../development/python-modules/httpx-sse { };
  
-+  sqlite-anyio = callPackage ../development/python-modules/sqlite-anyio { };
++  httpx-ws = callPackage ../development/python-modules/httpx-ws { };
 +
-   sqlitedict = callPackage ../development/python-modules/sqlitedict { };
+   huawei-lte-api = callPackage ../development/python-modules/huawei-lte-api { };
  
-   sqlite-migrate = callPackage ../development/python-modules/sqlite-migrate { };
+   huey = callPackage ../development/python-modules/huey { };

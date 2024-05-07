@@ -1,20 +1,19 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zx: 7.2.3 -> 8.1.2
-Date: Tue, 07 May 2024 12:28:14 +0000
-Message-ID: <309121.c2098291756@nixpkgs.nixlore.dev>
-In-Reply-To: <309121@nixpkgs.nixlore.dev>
-References: <309121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shear: cleanup and set build env var
+Date: Tue, 07 May 2024 12:32:13 +0000
+Message-ID: <309531.c2098299140@nixpkgs.nixlore.dev>
+In-Reply-To: <309531@nixpkgs.nixlore.dev>
+References: <309531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309121#issuecomment-2098291756
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309531#issuecomment-2098299140
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> renewing my approval, but as mentioned above we should wait until 24.05
+Result of `nixpkgs-review pr 309531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@getchoo Thank you.
+  1 package built:
 
-Can you confirm, however, that this should **not be merged as-is** after 24.05 is released, given it would modify the wrong release notes? (I'm validating whether I understood the release cycle "rules")
-Putting in in another way: did I understand correctly this package will not and must not reach the `nixos-24.05`, not even via a backport (as it would introduce breaking changes)? Just ensuring this doesn't get merged by mistake, given it's already approved. (couldn't find an appropriate label for this situation)
+- cargo-shear

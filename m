@@ -1,20 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.11.3 -> 2.11.5
-Date: Tue, 07 May 2024 01:20:01 +0000
-Message-ID: <309656.c2097189026@nixpkgs.nixlore.dev>
-In-Reply-To: <309656@nixpkgs.nixlore.dev>
-References: <309656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fw-ectool: unstable-2022-12-03 -> 0-unstable-2024-04-24
+Date: Tue, 07 May 2024 01:20:22 +0000
+Message-ID: <309687.c2097189292@nixpkgs.nixlore.dev>
+In-Reply-To: <309687@nixpkgs.nixlore.dev>
+References: <309687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309656#issuecomment-2097189026
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309687#issuecomment-2097189292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309656` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> All Intel systems or just the 13th gen? I don't have have any other system to test this against.
 
-  2 packages built:
+Not sure either, I only have an amd system.
+ 
+> Since this newer version works for AMD, can I add it as a new package, something like `fw-ectool-amd`?
 
-- fastfetch
-- fastfetch.man
+Or report this upstream?

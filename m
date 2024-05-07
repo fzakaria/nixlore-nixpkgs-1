@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retool: 2.3.7 -> 2.3.8
-Date: Tue, 07 May 2024 19:48:44 +0000
-Message-ID: <309924.patch.21564204f739@nixpkgs.nixlore.dev>
-In-Reply-To: <309924@nixpkgs.nixlore.dev>
-References: <309924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipetools: init at 1.1.0
+Date: Tue, 07 May 2024 19:50:28 +0000
+Message-ID: <309716.rc1592984683@nixpkgs.nixlore.dev>
+In-Reply-To: <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
+References: <309716@nixpkgs.nixlore.dev> <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309924/commits/21564204f73973a30614a7c883552d431ed80c02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309716#discussion_r1592984683
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/retool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pipetools/default.nix b/pkgs/development/python-modules/pipetools/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  propagatedBuildInputs = [ setuptools ];
+> +
+> +  pythonImportsCheck = [ "pipetools" ];
+> +
+> +  meta = with lib; {
+> +    description = "A library that enables function composition similar to using Unix pipes";
+> +    homepage = "https://0101.github.io/pipetools/";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/by-name/re/retool/package.nix b/pkgs/by-name/re/retool/package.nix
-index 9d93358c3d14..dd47fa3e6d0a 100644
---- a/pkgs/by-name/re/retool/package.nix
-+++ b/pkgs/by-name/re/retool/package.nix
-@@ -7,7 +7,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "retool";
--  version = "2.3.7";
-+  version = "2.3.8";
- 
-   pyproject = true;
-   disabled = python3.pkgs.pythonOlder "3.10";
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "unexpectedpanda";
-     repo = "retool";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WEx/S6+8lJXu+4yKazzJ55HTGKr38GMRL242FV7KdLQ=";
-+    hash = "sha256-KGBpGZAC0SjStp0aulxVRJMmNwlpvSG0i0rtZgvFCpc=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+```suggestion
+  meta = {
+    description = "A library that enables function composition similar to using Unix pipes";
+    homepage = "https://0101.github.io/pipetools/";
+    license = lib.licenses.mit;
+```

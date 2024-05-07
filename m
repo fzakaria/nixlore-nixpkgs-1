@@ -1,47 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gensim: unbreak with upstream patch
-Date: Tue, 07 May 2024 05:03:02 +0000
-Message-ID: <309734.c2097451303@nixpkgs.nixlore.dev>
-In-Reply-To: <309734@nixpkgs.nixlore.dev>
-References: <309734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xml-tooling-c: adopt, migrate to by name, reformat
+Date: Tue, 07 May 2024 05:06:40 +0000
+Message-ID: <309739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309734#issuecomment-2097451303
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309739
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failures due to python3.12-smart-open-7.0.4 failing: https://hydra.nixos.org/build/258346134
+## Description of changes
 
-Result of `nixpkgs-review pr 309734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- adopt package
+- migrate to `by name`
+- reformat with `nixfmt-rfc-style`
 
-  12 packages failed to build:
+## Things done
 
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  12 packages built:
+---
 
-- python311Packages.bpemb
-- python311Packages.bpemb.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309739
+base-commit: 82cd9ea4846b0472dc574b158afac35014c19372

@@ -1,10 +1,12 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: unstable-2023-12-16 -> 0.9.0
-Date: Tue, 07 May 2024 03:43:11 +0000
-Message-ID: <309719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: unstable-2023-12-16 -> 0.9.0
+Date: Tue, 07 May 2024 03:43:12 +0000
+Message-ID: <309719.patch.c5f4f7823940@nixpkgs.nixlore.dev>
+In-Reply-To: <309719@nixpkgs.nixlore.dev>
+References: <309719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309719/commits/c5f4f7823940379c67836ad3054197de7df09780
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,74 @@ Changelog: https://github.com/azuwis/zigbee2mqtt-networkmap/releases/tag/v0.9.0
 - Format using nixfmt-rfc-style
 - Add passthru.updateScript
 - Add meta.changelog
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../zigbee2mqtt-networkmap/default.nix        | 19 +++++++++++--------
+ .../zigbee2mqtt-networkmap/update.sh          |  9 +++++++++
+ 2 files changed, 20 insertions(+), 8 deletions(-)
+ create mode 100755 pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309719
-base-commit: e48a418291e5ec45c87c9795e6daae945ad421e6
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
+index f8e75ede0156..8de17253e000 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/default.nix
+@@ -1,25 +1,26 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchYarnDeps
+-, mkYarnPackage
++{
++  lib,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  mkYarnPackage,
+ }:
+ 
+ mkYarnPackage rec {
+   pname = "zigbee2mqtt-networkmap";
+-  version = "unstable-2023-12-16";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "azuwis";
+     repo = "zigbee2mqtt-networkmap";
+-    rev = "7851357d78ebc0d1cc3cb5c661267a1e8b4c09e3";
+-    hash = "sha256-x7RVy0stWT6+8f0/0VORVBgGpBbsbyJBC38xIxXhzos=";
++    rev = "v${version}";
++    hash = "sha256-K4DyrurC4AzzJCcB4CS9UlQbUQSWpR7PevA2JFFMRZM=";
+   };
+ 
+   packageJSON = ./package.json;
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-s+vnyUeJKkkA5G0AmsfIG0Zh4bYdDc2B5MSNvdwhjgs=";
++    hash = "sha256-h/5TWaIg8AfY6I/JBRmUF6yCCbxCMs9nRECWEaaK2to=";
+   };
+ 
+   configurePhase = ''
+@@ -49,8 +50,10 @@ mkYarnPackage rec {
+   doDist = false;
+ 
+   passthru.entrypoint = "zigbee2mqtt-networkmap.js";
++  passthru.updateScript = ./update.sh;
+ 
+   meta = with lib; {
++    changelog = "https://github.com/azuwis/zigbee2mqtt-networkmap/releases/tag/v${version}";
+     description = "Home Assistant Custom Card to show Zigbee2mqtt network map";
+     homepage = "https://github.com/azuwis/zigbee2mqtt-networkmap";
+     maintainers = with maintainers; [ azuwis ];
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
+new file mode 100755
+index 000000000000..b2675bc5c3d9
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/zigbee2mqtt-networkmap/update.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++
++set -xe
++
++dirname="$(dirname "$0")"
++
++# nix-update picks the wrong file `pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix`
++nix-update --override-filename "$dirname/default.nix" home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap

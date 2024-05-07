@@ -1,49 +1,40 @@
-From: "Hornwall" <Hornwall@users.noreply.github.com>
+From: "Hannes Hornwall" <hannes@hornwall.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beyond-identity: 2.60.0-0 -> 2.98.0-0
-Date: Tue, 07 May 2024 20:19:16 +0000
-Message-ID: <309930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beyond-identity: 2.60.0-0 -> 2.98.0-0
+Date: Tue, 07 May 2024 20:19:17 +0000
+Message-ID: <309930.patch.e3979999f84a@nixpkgs.nixlore.dev>
+In-Reply-To: <309930@nixpkgs.nixlore.dev>
+References: <309930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309930/commits/e3979999f84a27579f9ce4f0764e197dde033b81
 X-GitHub-Login: Hornwall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://support.beyondidentity.com/hc/en-us/articles/22404716336407-Version-2-97-0-Endpoint-Release-Notes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/beyond-identity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309930
-base-commit: dc79d5b1b32bd4f06ec4a6001f3f21c35a6b270f
+diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
+index 31b3439f0e87..d8d7f2c967f4 100644
+--- a/pkgs/tools/security/beyond-identity/default.nix
++++ b/pkgs/tools/security/beyond-identity/default.nix
+@@ -5,7 +5,7 @@
+ 
+ let
+   pname = "beyond-identity";
+-  version = "2.60.0-0";
++  version = "2.97.0-0";
+   libPath = lib.makeLibraryPath ([ glib glibc openssl tpm2-tss gtk3 gnome.gnome-keyring polkit polkit_gnome ]);
+   meta = with lib; {
+     description = "Passwordless MFA identities for workforces, customers, and developers";
+@@ -22,7 +22,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://packages.beyondidentity.com/public/linux-authenticator/deb/ubuntu/pool/focal/main/b/be/${pname}_${version}/${pname}_${version}_amd64.deb";
+-      hash = "sha512-JrHLf7KkJVbJLxx54OTvOSaIzY3+hjX+bpkeBHKX23YriCJssUUvEP6vlbI4r6gjMMFMhW92k0iikAgD1Tr4ug==";
++      hash = "sha512-aOQi0hG7AZ3lIAPCDgGAjqVmNCuqFC62CjI9XPLBpvbxBgr2yi7alP952i31MufzzruzVweoQb8SWgNIHq/zIw==";
+     };
+ 
+     nativeBuildInputs = [

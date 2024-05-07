@@ -1,17 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafana-alloy: init at 1.0.0
-Date: Tue, 07 May 2024 13:13:29 +0000
-Message-ID: <306048.c2098378284@nixpkgs.nixlore.dev>
-In-Reply-To: <306048@nixpkgs.nixlore.dev>
-References: <306048@nixpkgs.nixlore.dev>
+Date: Tue, 07 May 2024 13:54:30 +0000
+Message-ID: <306048.rc1592528724@nixpkgs.nixlore.dev>
+In-Reply-To: <306048.patch.2fb9ca71b099@nixpkgs.nixlore.dev>
+References: <306048@nixpkgs.nixlore.dev> <306048.patch.2fb9ca71b099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306048#issuecomment-2098378284
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306048#discussion_r1592528724
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have a chance to test-drive this on my systems, and am not willing to merge a PR adding myself as a maintainer if I don't use and maintain it (yet). Additionally, I got some IRL things to deal with.
+> diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +  pname = "grafana-alloy";
+> +  version = "1.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "grafana";
+> +    repo = "alloy";
+> +    sha256 = "sha256-G+lLxdUnE07QXt2wBcS6K3DVHIS35aKCh0TZCzpNgBE=";
 
-Please remove me from the list of maintainers, and check with @emilylange if they're willing to adopt this package.
+Prefer `hash = ...` to `sha256 = ...` Both currently work, but the former will make it easier if the algorithm ever needs to change.
+
+Since there could be different hashing algorithms in use, this make sense.
+
+More info: https://nixos.org/manual/nixpkgs/stable/#fetchurl
+
+> Nixpkgs contributors are currently recommended to use hash.

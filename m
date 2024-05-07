@@ -1,37 +1,27 @@
-From: "stuebinm" <stuebinm@disroot.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gauche: remove dependency onto gaucheBootstrap
-Date: Tue, 07 May 2024 09:54:12 +0000
-Message-ID: <309794.patch.fe06c43d7091@nixpkgs.nixlore.dev>
-In-Reply-To: <309794@nixpkgs.nixlore.dev>
-References: <309794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghcjs-dom: build on js backend of ghc 9.8
+Date: Tue, 07 May 2024 09:56:11 +0000
+Message-ID: <309650.rc1592154769@nixpkgs.nixlore.dev>
+In-Reply-To: <309650.rc1591551001@nixpkgs.nixlore.dev>
+References: <309650@nixpkgs.nixlore.dev> <309650.rc1591551001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309794/commits/fe06c43d7091c56c8e054b71c64ce81628fa6f13
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309650#discussion_r1592154769
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces closure size of the built package by about a third.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +    aeson = disableLibraryProfiling super.aeson;
+> +    ghcjs-base = disableLibraryProfiling super.ghcjs-base;
+> +    ghcjs-dom = disableLibraryProfiling super.ghcjs-dom;
+> +    ghcjs-dom-javascript = disableLibraryProfiling super.ghcjs-dom-javascript;
+> +    jsaddle = disableLibraryProfiling super.jsaddle;
+> +    jsaddle-dom = disableLibraryProfiling super.jsaddle-dom;
+> +  })
 
-The only reference to gaucheBootstrap in the built package was in
-$out/share/gauche-0.98/0.9.13/package-templates/configure, where it is
-incorrect: anyone using the template shipped with the gauche package
-would have unintentially used the bootstrap version of gauche instead.
----
- pkgs/development/interpreters/gauche/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/interpreters/gauche/default.nix b/pkgs/development/interpreters/gauche/default.nix
-index aa58be639b9d..d596455fe015 100644
---- a/pkgs/development/interpreters/gauche/default.nix
-+++ b/pkgs/development/interpreters/gauche/default.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postPatch = ''
-+    substituteInPlace ext/package-templates/configure \
-+      --replace "#!/usr/bin/env gosh" "#!$out/bin/gosh"
-     patchShebangs .
-   '';
- 
+Alternatively we could try applying https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12463…

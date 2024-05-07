@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpdocumentor: add missing build input
-Date: Tue, 07 May 2024 13:00:44 +0000
-Message-ID: <309811.merged.1715086844@nixpkgs.nixlore.dev>
-In-Reply-To: <309811@nixpkgs.nixlore.dev>
-References: <309811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] build-support/php: reorganize files
+Date: Tue, 07 May 2024 13:01:19 +0000
+Message-ID: <309826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309811
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309826
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e141ace2c2094b042ac78e2b10d1abbbc0634b4.
+Bot-based backport to `release-23.11`, triggered by a label in #309605.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309826
+base-commit: b55c430c347619d2ce5177886d2644bb77ca2901

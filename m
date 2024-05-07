@@ -1,15 +1,29 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
-Date: Tue, 07 May 2024 19:41:11 +0000
-Message-ID: <309886.r2043968616@nixpkgs.nixlore.dev>
-In-Reply-To: <309886@nixpkgs.nixlore.dev>
-References: <309886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.torchrl: 0.3.1 -> 0.4.0
+Date: Tue, 07 May 2024 19:41:13 +0000
+Message-ID: <309919.c2099168838@nixpkgs.nixlore.dev>
+In-Reply-To: <309919@nixpkgs.nixlore.dev>
+References: <309919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#pullrequestreview-2043968616
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309919#issuecomment-2099168838
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 309919` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  2 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist

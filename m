@@ -1,32 +1,22 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipetools: init at 1.1.0
-Date: Tue, 07 May 2024 19:50:28 +0000
-Message-ID: <309716.rc1592984683@nixpkgs.nixlore.dev>
-In-Reply-To: <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
-References: <309716@nixpkgs.nixlore.dev> <309716.patch.031f89ddf3b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Tue, 07 May 2024 19:51:09 +0000
+Message-ID: <309911.c2099183739@nixpkgs.nixlore.dev>
+In-Reply-To: <309911@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309716#discussion_r1592984683
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-2099183739
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipetools/default.nix b/pkgs/development/python-modules/pipetools/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  propagatedBuildInputs = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "pipetools" ];
-> +
-> +  meta = with lib; {
-> +    description = "A library that enables function composition similar to using Unix pipes";
-> +    homepage = "https://0101.github.io/pipetools/";
-> +    license = licenses.mit;
+Actually I'm confused. `systemd-journald.socket` remains  and will persist across `soft-reboot`
 
-```suggestion
-  meta = {
-    description = "A library that enables function composition similar to using Unix pipes";
-    homepage = "https://0101.github.io/pipetools/";
-    license = lib.licenses.mit;
+so where is the
+
 ```
+May 07 21:11:02 utm (activate)[6377]: systemd-soft-reboot.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+```
+coming from?

@@ -1,46 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/70] python311Packages.dissect-shellitem: refactor
-Date: Tue, 07 May 2024 22:20:57 +0000
-Message-ID: <309958.patch.5e2dfb91dfe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/70] python311Packages.dissect-shellitem: format with nixfmt
+Date: Tue, 07 May 2024 22:20:58 +0000
+Message-ID: <309958.patch.b8ebece3df5a@nixpkgs.nixlore.dev>
 In-Reply-To: <309958@nixpkgs.nixlore.dev>
 References: <309958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/5e2dfb91dfe8fdf56e9f930ce407f2858db7defa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309958/commits/b8ebece3df5aeb1424bcc998dd7cf2740cd7e405
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-shellitem/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../dissect-shellitem/default.nix             | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissect-shellitem/default.nix b/pkgs/development/python-modules/dissect-shellitem/default.nix
-index 055871003400..fd37a8e73d90 100644
+index fd37a8e73d90..454614199614 100644
 --- a/pkgs/development/python-modules/dissect-shellitem/default.nix
 +++ b/pkgs/development/python-modules/dissect-shellitem/default.nix
-@@ -12,7 +12,7 @@
+@@ -1,12 +1,13 @@
+-{ lib
+-, buildPythonPackage
+-, dissect-cstruct
+-, dissect-util
+-, fetchFromGitHub
+-, setuptools
+-, setuptools-scm
+-, pytestCheckHook
+-, pythonOlder
++{
++  lib,
++  buildPythonPackage,
++  dissect-cstruct,
++  dissect-util,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  pytestCheckHook,
++  pythonOlder,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "dissect-shellitem";
-   version = "3.8";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -23,12 +23,12 @@ buildPythonPackage rec {
-     hash = "sha256-zoq42Au2dNJTryj3GNXJrEGvE0az8psPuMXoJNc74QM=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dissect-cstruct
+@@ -33,13 +34,9 @@ buildPythonPackage rec {
      dissect-util
    ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "dissect.shellitem"
+-  ];
++  pythonImportsCheck = [ "dissect.shellitem" ];
+ 
+   meta = with lib; {
+     description = "Dissect module implementing a parser for the Shellitem structures";

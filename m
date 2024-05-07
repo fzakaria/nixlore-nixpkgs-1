@@ -1,15 +1,28 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-shell -p python39Packages.debugpy` fails
-Date: Tue, 07 May 2024 12:22:23 +0000
-Message-ID: <309603.c2098281261@nixpkgs.nixlore.dev>
-In-Reply-To: <309603@nixpkgs.nixlore.dev>
-References: <309603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 1.6.2 -> 1.6.3
+Date: Tue, 07 May 2024 12:23:28 +0000
+Message-ID: <309686.c2098283098@nixpkgs.nixlore.dev>
+In-Reply-To: <309686@nixpkgs.nixlore.dev>
+References: <309686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309603#issuecomment-2098281261
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309686#issuecomment-2098283098
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use https://lazamar.co.uk/nix-versions/ or git history to find a suitable nixpkgs commit from which to base the shell
+Result of `nixpkgs-review pr 309686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- insulator2
+
+  6 packages built:
+
+- cargo-tauri
+- cinny-desktop
+- kiwitalk
+- pot
+- surrealist
+- treedome

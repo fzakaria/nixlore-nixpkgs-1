@@ -1,21 +1,32 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "xieve" <xieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] edgedb: 4.1.1 -> 5.1.0
-Date: Tue, 07 May 2024 20:12:42 +0000
-Message-ID: <309768.c2099221259@nixpkgs.nixlore.dev>
-In-Reply-To: <309768@nixpkgs.nixlore.dev>
-References: <309768@nixpkgs.nixlore.dev>
+Subject: Re: nixos/samba-wsdd: openFirewall option does not allow multicast traffic
+Date: Tue, 07 May 2024 20:13:04 +0000
+Message-ID: <309910.c2099221766@nixpkgs.nixlore.dev>
+In-Reply-To: <309910@nixpkgs.nixlore.dev>
+References: <309910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309768#issuecomment-2099221259
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309910#issuecomment-2099221766
+X-GitHub-Login: xieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as per https://github.com/NixOS/nixpkgs/issues/303285
+> Working this variant?:
+> 
+> ```
+> networking.firewall.extraCommands = ''
+>   iptables -s 239.255.255.250 -j nixos-fw-accept
+> '';
+> ```
+> 
+> Information from https://github.com/christgau/wsdd#firewall-setup
 
-> 2024-05-01 	all branches 	Restrict all breaking changes with the exception of desktop environments
-
-you can set PR to draft and wait until `Branch-off` then it can be merged into master and will be part of 24.11 release
-
-this all, assuming 5.x is considered "breaking changes" release, that I don't have a strong opinion about
+Oh, I just realized my iptables commands are complete bogus. The reason this works anyway is that firewall.service will fail silently and just not start lol. Here's a config that actually works:
+```nix
+networking.firewall.extraCommands = ''
+  iptables -A nixos-fw -p udp -m conntrack --ctstate NEW -m pkttype --pkt-type multicast -d 239.255.255.250 -j nixos-fw-accept
+  ip6tables -A nixos-fw -p udp -m conntrack --ctstate NEW -m pkttype --pkt-type multicast -d ff02::c -j nixos-fw-accept
+'';
+```
+I'm still improving on this at the moment. IPv4 is not really working.

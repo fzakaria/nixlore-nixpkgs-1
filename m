@@ -1,17 +1,15 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mealie: 1.2.0 -> 1.6.0
-Date: Tue, 07 May 2024 23:18:50 +0000
-Message-ID: <309671.c2099463326@nixpkgs.nixlore.dev>
-In-Reply-To: <309671@nixpkgs.nixlore.dev>
-References: <309671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.kasa-crypt: 0.4.1 -> 0.4.2
+Date: Tue, 07 May 2024 23:19:40 +0000
+Message-ID: <309954.merged.1715123980@nixpkgs.nixlore.dev>
+In-Reply-To: <309954@nixpkgs.nixlore.dev>
+References: <309954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309671#issuecomment-2099463326
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309954
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build of `mealie` is now working on my setup (after a separate change to the package; https://github.com/NixOS/nixpkgs/pull/309969) :tada: 
-
-That PR and this one are separate changes and can be merged independently.
+Merged into master as aab4a7a98457c3a76bd84b01287a665f2f1c6159.

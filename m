@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "purrpurrn" <purrpurrn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.6.0 -> 7.7.0
-Date: Tue, 07 May 2024 20:53:59 +0000
-Message-ID: <309144.c2099294386@nixpkgs.nixlore.dev>
-In-Reply-To: <309144@nixpkgs.nixlore.dev>
-References: <309144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.evafast: Specify upstream branch in `updateScript`
+Date: Tue, 07 May 2024 21:24:40 +0000
+Message-ID: <309509.c2099335538@nixpkgs.nixlore.dev>
+In-Reply-To: <309509@nixpkgs.nixlore.dev>
+References: <309509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309144#issuecomment-2099294386
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309509#issuecomment-2099335538
+X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #309940
+Sorry for the missing branch name 😅. Otherwise this looks fine.

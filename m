@@ -1,33 +1,25 @@
-From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.duckdb: disable flaky test
-Date: Tue, 07 May 2024 06:28:39 +0000
-Message-ID: <309754.patch.f33136f51d91@nixpkgs.nixlore.dev>
-In-Reply-To: <309754@nixpkgs.nixlore.dev>
-References: <309754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.1.1 -> 1.2.0
+Date: Tue, 07 May 2024 06:39:06 +0000
+Message-ID: <309751.c2097556563@nixpkgs.nixlore.dev>
+In-Reply-To: <309751@nixpkgs.nixlore.dev>
+References: <309751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309754/commits/f33136f51d915e6c1d8b9c2a596d8ce2d2f2bcf1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309751#issuecomment-2097556563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/duckdb/duckdb/issues/11961
----
- pkgs/development/python-modules/duckdb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 309751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-index 34f20998ef3d..242502ab1bf6 100644
---- a/pkgs/development/python-modules/duckdb/default.nix
-+++ b/pkgs/development/python-modules/duckdb/default.nix
-@@ -69,6 +69,9 @@ buildPythonPackage rec {
-     # tries to make http request
-     "test_install_non_existent_extension"
- 
-+    # test is flaky https://github.com/duckdb/duckdb/issues/11961
-+    "test_fetchmany"
-+
-     # https://github.com/duckdb/duckdb/issues/10702
-     # tests are racy and interrupt can be delivered before or after target point
-     # causing a later test to fail with a spurious KeyboardInterrupt
+  2 packages failed to build:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  2 packages built:
+
+- python311Packages.blackjax
+- python311Packages.blackjax.dist

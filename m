@@ -1,96 +1,50 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbmc: 5.91.0 -> 5.95.1
-Date: Tue, 07 May 2024 16:20:23 +0000
-Message-ID: <309880.patch.6d35a341f85f@nixpkgs.nixlore.dev>
-In-Reply-To: <309880@nixpkgs.nixlore.dev>
-References: <309880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.llvm: disable tests on 32bit arm
+Date: Tue, 07 May 2024 16:25:42 +0000
+Message-ID: <309881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309880/commits/6d35a341f85f743b1eff5722b600edcfcc779204
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309881
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Do-not-download-sources-in-cmake.patch    | 14 +++++++-------
- pkgs/applications/science/logic/cbmc/default.nix   |  8 ++++----
- 2 files changed, 11 insertions(+), 11 deletions(-)
+## Description of changes
+The test suite is almost always broken on armv7l-linux, let's disable it.
+Closes: https://github.com/NixOS/nixpkgs/issues/309878
 
-diff --git a/pkgs/applications/science/logic/cbmc/0001-Do-not-download-sources-in-cmake.patch b/pkgs/applications/science/logic/cbmc/0001-Do-not-download-sources-in-cmake.patch
-index 181214093ef8..c209ed059e44 100644
---- a/pkgs/applications/science/logic/cbmc/0001-Do-not-download-sources-in-cmake.patch
-+++ b/pkgs/applications/science/logic/cbmc/0001-Do-not-download-sources-in-cmake.patch
-@@ -1,4 +1,4 @@
--From 206084d2e08198b0b5b67733c407bd3fb74affb1 Mon Sep 17 00:00:00 2001
-+From 714f5ebe9ade721abdccf58edfcddba52465cb8d Mon Sep 17 00:00:00 2001
- From: Jiajie Chen <c@jia.je>
- Date: Sun, 2 Jul 2023 22:43:27 +0800
- Subject: [PATCH] Do not download sources in cmake
-@@ -8,7 +8,7 @@ Subject: [PATCH] Do not download sources in cmake
-  1 file changed, 1 insertion(+), 10 deletions(-)
- 
- diff --git a/src/solvers/CMakeLists.txt b/src/solvers/CMakeLists.txt
--index 8bfcf4d13c..6ba858a461 100644
-+index daa0853a57..4bcbbdaa47 100644
- --- a/src/solvers/CMakeLists.txt
- +++ b/src/solvers/CMakeLists.txt
- @@ -123,16 +123,6 @@ foreach(SOLVER ${sat_impl})
-@@ -16,11 +16,11 @@ index 8bfcf4d13c..6ba858a461 100644
-          message(STATUS "Building solvers with cadical")
-  
- -        download_project(PROJ cadical
---            URL https://github.com/arminbiere/cadical/archive/rel-1.5.3.tar.gz
---            PATCH_COMMAND patch -p1 -i ${CBMC_SOURCE_DIR}/../scripts/cadical-1.5.3-patch
-+-            URL https://github.com/arminbiere/cadical/archive/rel-1.7.2.tar.gz
-+-            PATCH_COMMAND patch -p1 -i ${CBMC_SOURCE_DIR}/../scripts/cadical-1.7.2-patch
- -            COMMAND cmake -E copy ${CBMC_SOURCE_DIR}/../scripts/cadical_CMakeLists.txt CMakeLists.txt
- -            COMMAND ./configure
---            URL_MD5 265b1a715000ed3c5b6de36ddd1278a0
-+-            URL_MD5 be646831a017f81b300664e58deba1b5
- -        )
- -
- -        add_subdirectory(${cadical_SOURCE_DIR} ${cadical_BINARY_DIR})
-@@ -32,10 +32,10 @@ index 8bfcf4d13c..6ba858a461 100644
-          target_include_directories(solvers
-              PUBLIC
-              ${cadical_SOURCE_DIR}/src
--+	    ${cadical_INCLUDE_DIR}
-++            ${cadical_INCLUDE_DIR}
-          )
-  
-          target_link_libraries(solvers cadical)
- -- 
--2.40.1
-+2.42.0
- 
-diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
-index 6a878735bb3d..dcf5b5bb37fa 100644
---- a/pkgs/applications/science/logic/cbmc/default.nix
-+++ b/pkgs/applications/science/logic/cbmc/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cbmc";
--  version = "5.91.0";
-+  version = "5.95.1";
- 
-   src = fetchFromGitHub {
-     owner = "diffblue";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-7DzhGEDS9T6WIjGoxOw9Gf/q+tYNFJDPbQUBV3tbn/I=";
-+    sha256 = "sha256-fDLSo5EeHyPTliAqFp+5mfaB0iZXIMXeMyF21fjl5k4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsdOriginal;
-     maintainers = with maintainers; [ jiegec ];
-     platforms = platforms.unix;
--    # https://github.com/diffblue/cbmc/issues/7423
--    broken = stdenv.isLinux && stdenv.isAarch64;
-+    # error: no member named 'aligned_alloc' in the global namespace
-+    broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [X] armv7l-linux (native)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309881
+base-commit: c6f30e65ea44a59a9021fb799823108d30acc6cf

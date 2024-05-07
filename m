@@ -1,31 +1,31 @@
 From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] fix ld.so on rv32nommu
-Date: Tue, 07 May 2024 17:20:20 +0000
-Message-ID: <309896.patch.ad2219814dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] the x86->rv32 cross compile incorrectly used the x86 defconfig, doing the same on aarch64 breaks the build, but there is no rv32 defconfig
+Date: Tue, 07 May 2024 17:20:21 +0000
+Message-ID: <309896.patch.fb8d5026b74b@nixpkgs.nixlore.dev>
 In-Reply-To: <309896@nixpkgs.nixlore.dev>
 References: <309896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/ad2219814dacbb10d028d2a747b3197e7871b3f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/fb8d5026b74b12d7e6d517f816e819feda0c4fe9
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/default.nix | 2 +-
+ pkgs/by-name/uc/uclibc-ng/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index bd639d9b4db4..74ef03e859e2 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -184,7 +184,7 @@ let
-       # don't support dynamic linking, but don't get the `staticMarker`.
-       # `pkgsStatic` sets `isStatic=true`, so `pkgsStatic.hostPlatform` always
-       # has the `staticMarker`.
--      isStatic = final.isWasm || final.isRedox || final.isUClibc;
-+      isStatic = final.isWasm || final.isRedox;# || final.isUClibc; rv32nommu uclibc is static, but also needs an ld.so
- 
-       # Just a guess, based on `system`
-       inherit
+diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
+index 620c24bcd9ad..94effa9513a0 100644
+--- a/pkgs/by-name/uc/uclibc-ng/package.nix
++++ b/pkgs/by-name/uc/uclibc-ng/package.nix
+@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cp libc/sysdeps/linux/riscv64/crt1.S libc/sysdeps/linux/riscv32/crt1.S
+     #rm libc/sysdeps/linux/common/adjtimex.c
+     #rm libc/sysdeps/linux/common/clock_adjtime.c
+-    make defconfig
++    make defconfig ARCH=x86_64 # TODO, FIXME
+     ${configParser}
+     cat << EOF | parseconfig
+     ${nixConfig}

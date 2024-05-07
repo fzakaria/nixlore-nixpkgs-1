@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.scalene: fix build
-Date: Tue, 07 May 2024 12:46:25 +0000
-Message-ID: <309533.merged.1715085985@nixpkgs.nixlore.dev>
-In-Reply-To: <309533@nixpkgs.nixlore.dev>
-References: <309533@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `libdevil` on `x86_64-darwin`
+Date: Tue, 07 May 2024 12:51:31 +0000
+Message-ID: <309078.c2098335500@nixpkgs.nixlore.dev>
+In-Reply-To: <309078@nixpkgs.nixlore.dev>
+References: <309078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309533
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309078#issuecomment-2098335500
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e80dae75bc49b8a077af63992b3ec41686d4b46.
+Ah, nice

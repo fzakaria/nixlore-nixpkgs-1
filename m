@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.minari: init at 0.4.3
-Date: Tue, 07 May 2024 15:07:44 +0000
-Message-ID: <309833.rc1592653774@nixpkgs.nixlore.dev>
-In-Reply-To: <309833.rc1592646096@nixpkgs.nixlore.dev>
-References: <309833@nixpkgs.nixlore.dev> <309833.rc1592646096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: fix build with failing werkzeug dependency
+Date: Tue, 07 May 2024 15:08:07 +0000
+Message-ID: <309728.r2043477088@nixpkgs.nixlore.dev>
+In-Reply-To: <309728@nixpkgs.nixlore.dev>
+References: <309728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309833#discussion_r1592653774
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309728#pullrequestreview-2043477088
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31399,6 +31399,8 @@ with pkgs;
->  
->    manuskript = libsForQt5.callPackage ../applications/editors/manuskript { };
->  
-> +  minari = python3Packages.toPythonApplication python3Packages.minari;
+Approved.
 
-I have found other python packages doing it so I added it.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

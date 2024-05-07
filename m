@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TheHans255" <TheHans255@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
-Date: Tue, 07 May 2024 04:19:35 +0000
-Message-ID: <309718.c2097416178@nixpkgs.nixlore.dev>
-In-Reply-To: <309718@nixpkgs.nixlore.dev>
-References: <309718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Dr Robotnik'ss Ring Racers
+Date: Tue, 07 May 2024 04:20:18 +0000
+Message-ID: <309723.c2097416709@nixpkgs.nixlore.dev>
+In-Reply-To: <309723@nixpkgs.nixlore.dev>
+References: <309723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#issuecomment-2097416178
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309723#issuecomment-2097416709
+X-GitHub-Login: TheHans255
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cdecl
+@viric @donovanglover Thought you might be interested in this review since you two are listed as maintainers of the SRB2Kart package.

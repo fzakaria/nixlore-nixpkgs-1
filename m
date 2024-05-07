@@ -1,19 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-llvm-lines: 0.4.37 -> 0.4.38
-Date: Tue, 07 May 2024 13:03:45 +0000
-Message-ID: <309820.c2098358603@nixpkgs.nixlore.dev>
-In-Reply-To: <309820@nixpkgs.nixlore.dev>
-References: <309820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.34 -> 0.2.35
+Date: Tue, 07 May 2024 13:04:41 +0000
+Message-ID: <309816.c2098360398@nixpkgs.nixlore.dev>
+In-Reply-To: <309816@nixpkgs.nixlore.dev>
+References: <309816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309820#issuecomment-2098358603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309816#issuecomment-2098360398
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 309816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- cargo-llvm-lines
+- cargo-show-asm

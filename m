@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Dr Robotnik'ss Ring Racers
-Date: Tue, 07 May 2024 12:48:52 +0000
-Message-ID: <309723.c2098330595@nixpkgs.nixlore.dev>
-In-Reply-To: <309723@nixpkgs.nixlore.dev>
-References: <309723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] platformsh: 4.17.0 -> 5.0.13
+Date: Tue, 07 May 2024 12:51:55 +0000
+Message-ID: <309681.r2043099043@nixpkgs.nixlore.dev>
+In-Reply-To: <309681@nixpkgs.nixlore.dev>
+References: <309681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309723#issuecomment-2098330595
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309681#pullrequestreview-2043099043
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already made a PR here: https://github.com/NixOS/nixpkgs/pull/306820
+Diff lgtm. Please reword to `platformsh: 4.17.0 -> 5.0.12`.
 
-Can we continue discussion in the original PR? Let me know if you want me to add you as a maintainer!
+Also is it not possible to be built from source now? I prefer to wait longer to see if there is a solution.

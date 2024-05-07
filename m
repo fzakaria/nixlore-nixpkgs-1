@@ -1,71 +1,54 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: 2.39.3 -> 2.40.1
-Date: Tue, 07 May 2024 11:04:27 +0000
-Message-ID: <309805.patch.57bdbabed574@nixpkgs.nixlore.dev>
-In-Reply-To: <309805@nixpkgs.nixlore.dev>
-References: <309805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ags: 1.8.0 -> 1.8.2
+Date: Tue, 07 May 2024 11:04:58 +0000
+Message-ID: <309806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309805/commits/57bdbabed57431940bafd22371c910c187213ea2
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2024-28085
----
- pkgs/os-specific/linux/util-linux/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## Description of changes
+- Update ags: 1.8.0 -> 1.8.2
+- Changelog: https://github.com/Aylur/ags/releases/tag/v1.8.2
+- Diff:  https://github.com/Aylur/ags/compare/v1.8.0...v1.8.2
+- Add update-script, changelog link
+- Add johnrtitor as maintainer
+- Format with `nixfmt-rfc-style`
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index ba989b41a6ca..642480b670c7 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -2,6 +2,7 @@
- , capabilitiesSupport ? stdenv.isLinux
- , libcap_ng
- , libxcrypt
-+, sqlite
- , ncursesSupport ? true
- , ncurses
- , pamSupport ? true
-@@ -20,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
--  version = "2.39.3";
-+  version = "2.40.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
--    hash = "sha256-e2YF5I0aSfQ8xLTPxZ8xPQ3VQC+kC5aBC9Vy4Wff7Q8=";
-+    hash = "sha256-WeZ2qlPMtEtsOfD/4BqPonSJHJG+8UdHUvrZJGHe8k8=";
-   };
- 
-   patches = [
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-   separateDebugInfo = true;
- 
-   postPatch = ''
--    patchShebangs tests/run.sh
-+    patchShebangs tests/run.sh tools/all_syscalls
- 
-     substituteInPlace sys-utils/eject.c \
-       --replace "/bin/umount" "$bin/bin/umount"
-@@ -59,6 +60,7 @@ stdenv.mkDerivation rec {
-     "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
-     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
-     "--disable-su" # provided by shadow
-+    "--with-tmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
-     (lib.enableFeature writeSupport "write")
-     (lib.enableFeature nlsSupport "nls")
-     (lib.withFeature ncursesSupport "ncursesw")
-@@ -80,7 +82,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config installShellFiles ]
-     ++ lib.optionals translateManpages [ po4a ];
- 
--  buildInputs = [ zlib libxcrypt ]
-+  buildInputs = [ zlib libxcrypt sqlite ]
-     ++ lib.optionals pamSupport [ pam ]
-     ++ lib.optionals capabilitiesSupport [ libcap_ng ]
-     ++ lib.optionals ncursesSupport [ ncurses ]
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309806
+base-commit: 4f554f0ff09c4cd34ca201c759c29008d1010eac

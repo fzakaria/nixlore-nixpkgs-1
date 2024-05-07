@@ -1,72 +1,83 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] python312Packages.aiohttp-jinja2: use pyproject = true, enable tests
-Date: Tue, 07 May 2024 00:46:11 +0000
-Message-ID: <309680.patch.3e2a7ed31ef8@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] python312Packages.ase: use pyproject = true, enable tests
+Date: Tue, 07 May 2024 00:46:12 +0000
+Message-ID: <309680.patch.db3041f04201@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/3e2a7ed31ef817a2ba0d207717c2f21b24f951f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/db3041f04201bb53b300308024490a4df03ce26e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiohttp-jinja2/default.nix   | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../python-modules/ase/default.nix            | 34 +++++++++++++++----
+ 1 file changed, 27 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-jinja2/default.nix b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-index 8e78784457ca..9584316d8554 100644
---- a/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-@@ -6,12 +6,13 @@
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
+diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
+index ed3c019146e5..087e7415b58b 100644
+--- a/pkgs/development/python-modules/ase/default.nix
++++ b/pkgs/development/python-modules/ase/default.nix
+@@ -2,18 +2,24 @@
+ , fetchPypi
+ , buildPythonPackage
+ , isPy27
++, pythonAtLeast
 +, setuptools
+ , numpy
+ , scipy
+ , matplotlib
+ , flask
+ , pillow
+ , psycopg2
++, pytestCheckHook
++, pytest-mock
++, pytest-xdist
  }:
  
  buildPythonPackage rec {
-   pname = "aiohttp-jinja2";
-   version = "1.6";
+   pname = "ase";
+   version = "3.22.1";
 -  format = "setuptools";
 +  pyproject = true;
++
+   disabled = isPy27;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -20,7 +21,11 @@ buildPythonPackage rec {
-     hash = "sha256-o6f/UmTlvKUuiuVHu/0HYbcklSMNQ40FtsCRW+YZsOI=";
+   src = fetchPypi {
+@@ -21,14 +27,28 @@ buildPythonPackage rec {
+     hash = "sha256-AE32sOoEsRFMeQ+t/kXUEl6w5TElxmqTQlr4U9gqtDI=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
+-  propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
++  build-system = [ setuptools ];
+ 
+-  checkPhase = ''
+-    $out/bin/ase test
+-  '';
++  dependencies = [ numpy scipy matplotlib flask pillow psycopg2 ];
++
++  nativeCheckInputs = [ pytestCheckHook pytest-mock pytest-xdist ];
+ 
+-  # tests just hang most likely due to something with subprocesses and cli
+-  doCheck = false;
++  disabledTests = [
++    "test_fundamental_params"
++    "test_ase_bandstructure"
++    "test_imports"
++    "test_units"
++    "test_favicon"
++    "test_vibrations_methods" # missing attribute
++    "test_jmol_roundtrip" # missing attribute
++  ]
++  ++ lib.optionals (pythonAtLeast "3.12") [
++    "test_info_calculators"
 +  ];
 +
-+  dependencies = [
-     aiohttp
-     jinja2
-   ];
-@@ -31,8 +36,8 @@ buildPythonPackage rec {
-   ];
++  preCheck = ''
++    export PATH="$out/bin:$PATH"
++  '';
  
-   postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace " --cov=aiohttp_jinja2 --cov-report xml --cov-report html --cov-report term" ""
-+    substituteInPlace pytest.ini \
-+      --replace-fail "--cov=aiohttp_jinja2/ --cov=tests/ --cov-report term" ""
-   '';
+   pythonImportsCheck = [ "ase" ];
  
-   pytestFlagsArray = [
-@@ -44,10 +49,6 @@ buildPythonPackage rec {
-     "aiohttp_jinja2"
-   ];
- 
--  # Tests are outdated (1.5)
--  # pytest.PytestUnhandledCoroutineWarning: async def functions...
--  doCheck = false;
--
-   meta = with lib; {
-     description = "Jinja2 support for aiohttp";
-     homepage = "https://github.com/aio-libs/aiohttp_jinja2";

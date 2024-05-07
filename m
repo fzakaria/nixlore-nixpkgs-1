@@ -1,358 +1,317 @@
 From: "Michael Bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] partial changes for riscv32
-Date: Tue, 07 May 2024 17:20:07 +0000
-Message-ID: <309896.patch.3bf922e8c53c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] it almost builds
+Date: Tue, 07 May 2024 17:20:08 +0000
+Message-ID: <309896.patch.f25f39f2b5e6@nixpkgs.nixlore.dev>
 In-Reply-To: <309896@nixpkgs.nixlore.dev>
 References: <309896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/3bf922e8c53c4a7a9fdbed8e3cf2f9fa9b82c229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309896/commits/f25f39f2b5e60731c733a239944e1a95f4081aea
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/examples.nix                |   5 +
- pkgs/by-name/uc/uclibc-ng/package.nix   |  30 +++-
- pkgs/by-name/uc/uclibc-ng/uclibc.config | 225 ++++++++++++++++++++++++
- 3 files changed, 255 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/uc/uclibc-ng/uclibc.config
+ pkgs/by-name/uc/uclibc-ng/RV32_TIME64_3.patch | 226 ++++++++++++++++++
+ pkgs/by-name/uc/uclibc-ng/package.nix         |  16 +-
+ pkgs/by-name/uc/uclibc-ng/uclibc.config       |   1 +
+ 3 files changed, 238 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/uc/uclibc-ng/RV32_TIME64_3.patch
 
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 8a3726f36968..69ccd705e558 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -134,6 +134,11 @@ rec {
-     libc = "newlib";
-   };
- 
-+  riscv32-nommu = {
-+    config = "riscv32-unknown-linux-uclibc";
-+    libc = "uclibc";
-+  };
-+
-   mips64-embedded = {
-     config = "mips64-none-elf";
-     libc = "newlib";
+diff --git a/pkgs/by-name/uc/uclibc-ng/RV32_TIME64_3.patch b/pkgs/by-name/uc/uclibc-ng/RV32_TIME64_3.patch
+new file mode 100644
+index 000000000000..aefcf5ae2576
+--- /dev/null
++++ b/pkgs/by-name/uc/uclibc-ng/RV32_TIME64_3.patch
+@@ -0,0 +1,226 @@
++diff --git a/extra/Configs/Config.in b/extra/Configs/Config.in
++index 122a7eb71..716c4e06c 100644
++--- a/extra/Configs/Config.in
+++++ b/extra/Configs/Config.in
++@@ -1038,6 +1038,7 @@ config UCLIBC_USE_TIME64
++ 		   TARGET_sh                             || \
++ 		   TARGET_xtensa
++ 	# TODO: add support for other architectures
+++	default y if TARGET_riscv32
++ 	default n
++ 
++ 	help
++diff --git a/libc/sysdeps/linux/common/adjtimex.c b/libc/sysdeps/linux/common/adjtimex.c
++index f45d54371..2fd7977f6 100644
++--- a/libc/sysdeps/linux/common/adjtimex.c
+++++ b/libc/sysdeps/linux/common/adjtimex.c
++@@ -9,8 +9,16 @@
++ #include <sys/syscall.h>
++ #include <sys/timex.h>
++ 
++-
+++#if defined(__NR_adjtimex)
++ _syscall1(int, adjtimex, struct timex *, buf)
+++#else
+++#include <time.h>
+++int adjtimex(struct timex *buf)
+++{
+++    return clock_adjtime(CLOCK_REALTIME, buf);
+++}
+++#endif
+++
++ libc_hidden_def(adjtimex)
++ weak_alias(adjtimex,__adjtimex)
++ #if defined __UCLIBC_NTP_LEGACY__
++diff --git a/libc/sysdeps/linux/common/futimens.c b/libc/sysdeps/linux/common/futimens.c
++index 03e58f4b5..2f3d72420 100644
++--- a/libc/sysdeps/linux/common/futimens.c
+++++ b/libc/sysdeps/linux/common/futimens.c
++@@ -8,7 +8,7 @@
++ 
++ #include <sys/syscall.h>
++ #include <time.h>
++-#ifdef __NR_utimensat
+++#if defined(__NR_utimensat) || defined(__NR_utimensat_time64)
++ /* To avoid superfluous warnings about passing NULL to the non-null annotated
++  * 2nd param "__path" below, we bypass inclusion of sys/stat.h and use
++  * a non annotated, local decl.
++diff --git a/libc/sysdeps/linux/common/not-cancel.h b/libc/sysdeps/linux/common/not-cancel.h
++index 9d1588494..e4fb1d7fe 100644
++--- a/libc/sysdeps/linux/common/not-cancel.h
+++++ b/libc/sysdeps/linux/common/not-cancel.h
++@@ -113,9 +113,9 @@ extern __typeof(pause) __pause_nocancel;
++ #ifdef __NR_nanosleep
++ # define nanosleep_not_cancel(requested_time, remaining) \
++   INLINE_SYSCALL (nanosleep, 2, requested_time, remaining)
++-/*#else
+++#else
++ # define nanosleep_not_cancel(requested_time, remaining) \
++-  __nanosleep_nocancel (requested_time, remaining)*/
+++  __nanosleep_nocancel (requested_time, remaining)
++ #endif
++ 
++ #if 0
++diff --git a/libc/sysdeps/linux/common/utimes.c b/libc/sysdeps/linux/common/utimes.c
++index e6fc578f3..a28594dfd 100644
++--- a/libc/sysdeps/linux/common/utimes.c
+++++ b/libc/sysdeps/linux/common/utimes.c
++@@ -9,7 +9,7 @@
++ #include <sys/syscall.h>
++ #include <sys/time.h>
++ 
++-#if defined __NR_utimensat && !defined __NR_utimes
+++#if (defined (__NR_utimensat) || defined(__NR_utimensat_time64)) && !defined __NR_utimes
++ # include <fcntl.h>
++ # include <stddef.h>
++ int utimes(const char *file, const struct timeval tvp[2])
++@@ -50,6 +50,6 @@ int utimes(const char *file, const struct timeval tvp[2])
++ }
++ #endif
++ 
++-#if defined __NR_utimensat || defined __NR_utimes || defined __NR_utime
+++#if defined __NR_utimensat || defined __NR_utimensat_time64 || defined __NR_utimes || defined __NR_utime
++ libc_hidden_def(utimes)
++ #endif
++diff --git a/libc/sysdeps/linux/common/wait4.c b/libc/sysdeps/linux/common/wait4.c
++index cd042d5e7..486ffaab8 100644
++--- a/libc/sysdeps/linux/common/wait4.c
+++++ b/libc/sysdeps/linux/common/wait4.c
++@@ -10,6 +10,7 @@
++ #include <sys/wait.h>
++ #include <sys/resource.h>
++ 
+++#if defined(__NR_wait4)
++ # define __NR___syscall_wait4 __NR_wait4
++ static __always_inline _syscall4(int, __syscall_wait4, __kernel_pid_t, pid,
++ 				 int *, status, int, opts, struct rusage *, rusage)
++@@ -32,6 +33,59 @@ pid_t __wait4_nocancel(pid_t pid, int *status, int opts, struct rusage *rusage)
++ 	return __syscall_wait4(pid, status, opts, rusage);
++ #endif
++ }
+++
+++#else
+++pid_t __wait4_nocancel(pid_t pid, int *status, int opts, struct rusage *rusage)
+++{
+++	idtype_t type;
+++	int __res;
+++	siginfo_t info;
+++
+++	info.si_pid = 0;
+++
+++	if (pid < -1) {
+++		type = P_PGID;
+++		pid = -pid;
+++	} else if (pid == -1) {
+++		type = P_ALL;
+++	} else if (pid == 0) {
+++		type = P_PGID;
+++	} else {
+++		type = P_PID;
+++	}
+++
+++	__res = INLINE_SYSCALL(waitid, 5, type, pid, &info, opts|WEXITED, rusage);
+++
+++	if ( __res < 0 )
+++		return __res;
+++
+++	if (info.si_pid && status) {
+++			int sw = 0;
+++			switch (info.si_code) {
+++			case CLD_CONTINUED:
+++				sw = 0xffff;
+++				break;
+++			case CLD_DUMPED:
+++				sw = (info.si_status & 0x7f) | 0x80;
+++				break;
+++			case CLD_EXITED:
+++				sw = (info.si_status & 0xff) << 8;
+++				break;
+++			case CLD_KILLED:
+++				sw = info.si_status & 0x7f;
+++				break;
+++			case CLD_STOPPED:
+++			case CLD_TRAPPED:
+++				sw = (info.si_status << 8) + 0x7f;
+++				break;
+++			}
+++			*status = sw;
+++	}
+++
+++	return info.si_pid;
+++}
+++#endif
+++
++ #ifdef __USE_BSD
++ strong_alias(__wait4_nocancel,wait4)
++ #endif
++diff --git a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_gettime.c b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_gettime.c
++index 220df0c37..fccda6976 100644
++--- a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_gettime.c
+++++ b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_gettime.c
++@@ -24,7 +24,7 @@
++ #include "kernel-posix-timers.h"
++ 
++ 
++-#ifdef __NR_timer_gettime
+++#if defined(__NR_timer_gettime) || defined(__NR_timer_gettime64)
++ # ifndef __ASSUME_POSIX_TIMERS
++ static int compat_timer_gettime (timer_t timerid, struct itimerspec *value);
++ #  define timer_gettime static compat_timer_gettime
++diff --git a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_routines.c b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_routines.c
++index 60f2a724c..8c828fbb1 100644
++--- a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_routines.c
+++++ b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_routines.c
++@@ -90,8 +90,13 @@ timer_helper_thread (void *arg)
++ 
++       /* XXX The size argument hopefully will have to be changed to the
++ 	 real size of the user-level sigset_t.  */
+++#if defined(__NR_rt_sigtimedwait_time64) && defined(__UCLIBC_USE_TIME64__)
+++      int result = INLINE_SYSCALL (rt_sigtimedwait_time64, 4, &ss, &si, NULL,
+++				   _NSIG / 8);
+++#else
++       int result = INLINE_SYSCALL (rt_sigtimedwait, 4, &ss, &si, NULL,
++ 				   _NSIG / 8);
+++#endif
++ 
++       LIBC_CANCEL_RESET (oldtype);
++ 
++diff --git a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_settime.c b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_settime.c
++index 1cccf57cb..fca839d64 100644
++--- a/libpthread/nptl/sysdeps/unix/sysv/linux/timer_settime.c
+++++ b/libpthread/nptl/sysdeps/unix/sysv/linux/timer_settime.c
++@@ -27,7 +27,7 @@
++ #include "internal/time64_helpers.h"
++ #endif
++ 
++-#ifdef __NR_timer_settime
+++#if defined(__NR_timer_settime) || defined(__NR_timer_settime64)
++ # ifndef __ASSUME_POSIX_TIMERS
++ static int compat_timer_settime (timer_t timerid, int flags,
++ 				 const struct itimerspec *value,
++diff --git a/librt/mq_receive.c b/librt/mq_receive.c
++index e6fd62b87..217848cca 100644
++--- a/librt/mq_receive.c
+++++ b/librt/mq_receive.c
++@@ -8,7 +8,7 @@
++ 
++ #include <mqueue.h>
++ 
++-#ifdef __NR_mq_timedreceive
+++#if defined(__NR_mq_timedreceive) || defined(__NR_mq_timedreceive_time64)
++ ssize_t mq_receive(mqd_t mqdes, char *msg_ptr, size_t msg_len, unsigned int *msg_prio)
++ {
++ 	return mq_timedreceive(mqdes, msg_ptr, msg_len, msg_prio, NULL);
++diff --git a/librt/mq_send.c b/librt/mq_send.c
++index fb4fa6555..079e804f7 100644
++--- a/librt/mq_send.c
+++++ b/librt/mq_send.c
++@@ -8,7 +8,7 @@
++ 
++ #include <mqueue.h>
++ 
++-#ifdef __NR_mq_timedsend
+++#if defined(__NR_mq_timedsend) || defined(__NR_mq_timedsend_time64)
++ int mq_send(mqd_t mqdes, const char *msg_ptr, size_t msg_len, unsigned int msg_prio)
++ {
++ 	return mq_timedsend(mqdes, msg_ptr, msg_len, msg_prio, NULL);
 diff --git a/pkgs/by-name/uc/uclibc-ng/package.nix b/pkgs/by-name/uc/uclibc-ng/package.nix
-index d2ce33e4bab3..9334b695db00 100644
+index 9334b695db00..b7ff64211b85 100644
 --- a/pkgs/by-name/uc/uclibc-ng/package.nix
 +++ b/pkgs/by-name/uc/uclibc-ng/package.nix
-@@ -6,9 +6,21 @@
- , linuxHeaders
+@@ -7,15 +7,16 @@
  , libiconvReal
  , extraConfig ? ""
-+, makeLinuxHeaders
+ , makeLinuxHeaders
++, fetchpatch
  }:
  
  let
-+  locallinuxHeaders = let version = "6.1"; in
-+    makeLinuxHeaders {
-+      inherit version;
-+      src = fetchurl {
-+        url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
-+        hash = "sha256-LKHxcFGkMPb+0RluSVJxdQcXGs/ZfZZXchJQJwOyXes=";
-+      };
-+      patches = [
-+        ../../../os-specific/linux/kernel-headers/no-relocs.patch # for building x86 kernel headers on non-ELF platforms
-+      ];
-+    };
-   isCross = (stdenv.buildPlatform != stdenv.hostPlatform);
-   configParser = ''
-     function parseconfig {
-@@ -45,7 +57,7 @@ let
-     UCLIBC_HAS_RESOLVER_SUPPORT y
-     UCLIBC_SUSV4_LEGACY y
-     UCLIBC_HAS_THREADS_NATIVE y
--    KERNEL_HEADERS "${linuxHeaders}/include"
-+    KERNEL_HEADERS "${locallinuxHeaders}/include"
-   '' + lib.optionalString (stdenv.hostPlatform.gcc.float or "" == "soft") ''
-     UCLIBC_HAS_FPU n
-   '' + lib.optionalString (stdenv.isAarch32 && isCross) ''
-@@ -55,6 +67,10 @@ let
-     ARCH_WANTS_LITTLE_ENDIAN y
-     ARCH_LITTLE_ENDIAN y
-     UCLIBC_HAS_FPU n
-+  '' + lib.optionalString (stdenv.targetPlatform.config == "riscv32-unknown-linux-uclibc") ''
-+    ARCH_USE_MMU n
-+    TARGET_riscv32 y
-+    UCLIBC_USE_TIME64 y
-   '';
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -63,11 +79,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://downloads.uclibc-ng.org/releases/${finalAttrs.version}/uClibc-ng-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KaTWhKBto0TuPuCazCynZJ1ZKuP/hI9pgUXEbe8F78s=";
-+    sha256 = "sha256-KaTWhKBto0TuPuCazCynZJ1ZKuP/hI9pgUXEbe8F78s=";
+-  locallinuxHeaders = let version = "6.1"; in
++  locallinuxHeaders = let version = "6.6"; in
+     makeLinuxHeaders {
+       inherit version;
+       src = fetchurl {
+         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
+-        hash = "sha256-LKHxcFGkMPb+0RluSVJxdQcXGs/ZfZZXchJQJwOyXes=";
++        hash = "sha256-2SagbGPdisffP4buH/ws4qO4Gi0WhITna1s4mrqOVtA=";
+       };
+       patches = [
+         ../../../os-specific/linux/kernel-headers/no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+@@ -82,10 +83,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-KaTWhKBto0TuPuCazCynZJ1ZKuP/hI9pgUXEbe8F78s=";
    };
  
++  patches = [
++    ./RV32_TIME64_3.patch
++  ];
++
    # 'ftw' needed to build acl, a coreutils dependency
    configurePhase = ''
-+    rm libc/sysdeps/linux/common/adjtimex.c
-+    rm libc/sysdeps/linux/common/clock_adjtime.c
+-    rm libc/sysdeps/linux/common/adjtimex.c
+-    rm libc/sysdeps/linux/common/clock_adjtime.c
++    #rm libc/sysdeps/linux/common/adjtimex.c
++    #rm libc/sysdeps/linux/common/clock_adjtime.c
      make defconfig
      ${configParser}
      cat << EOF | parseconfig
-@@ -76,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -93,9 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ${extraConfig}
      ${stdenv.hostPlatform.uclibc.extraConfig or ""}
      EOF
-     ( set +o pipefail; yes "" | make oldconfig )
-+    cp -v ${./uclibc.config} .config
-+    echo 'KERNEL_HEADERS="${locallinuxHeaders}/include"' >> .config
+-    ( set +o pipefail; yes "" | make oldconfig )
+     cp -v ${./uclibc.config} .config
+     echo 'KERNEL_HEADERS="${locallinuxHeaders}/include"' >> .config
++    ( set +o pipefail; yes "" | make oldconfig )
++    grep --color TIME64 .config
    '';
  
    hardeningDisable = [ "stackprotector" ];
-@@ -86,8 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   makeFlags = [
--    "ARCH=${stdenv.hostPlatform.linuxArch}"
--    "TARGET_ARCH=${stdenv.hostPlatform.linuxArch}"
-+    "ARCH=${stdenv.hostPlatform.linuxArch}32"
-+    "TARGET_ARCH=${stdenv.hostPlatform.linuxArch}32"
-     "VERBOSE=1"
-   ] ++ lib.optionals (isCross) [
-     "CROSS=${stdenv.cc.targetPrefix}"
-@@ -102,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     mkdir -p $out
-     make $makeFlags PREFIX=$out VERBOSE=1 install
--    (cd $out/include && ln -s $(ls -d ${linuxHeaders}/include/* | grep -v "scsi$") .)
-+    (cd $out/include && ln -s $(ls -d ${locallinuxHeaders}/include/* | grep -v "scsi$") .)
-     # libpthread.so may not exist, so I do || true
-     sed -i s@/lib/@$out/lib/@g $out/lib/libc.so $out/lib/libpthread.so || true
- 
 diff --git a/pkgs/by-name/uc/uclibc-ng/uclibc.config b/pkgs/by-name/uc/uclibc-ng/uclibc.config
-new file mode 100644
-index 000000000000..2364b1b75e73
---- /dev/null
+index 2364b1b75e73..91726408de96 100644
+--- a/pkgs/by-name/uc/uclibc-ng/uclibc.config
 +++ b/pkgs/by-name/uc/uclibc-ng/uclibc.config
-@@ -0,0 +1,225 @@
-+#
-+# Automatically generated file; DO NOT EDIT.
-+# uClibc-ng 1.0.47 C Library Configuration
-+#
-+# TARGET_aarch64 is not set
-+# TARGET_alpha is not set
-+# TARGET_arc is not set
-+# TARGET_arm is not set
-+# TARGET_avr32 is not set
-+# TARGET_bfin is not set
-+# TARGET_c6x is not set
-+# TARGET_cris is not set
-+# TARGET_csky is not set
-+# TARGET_frv is not set
-+# TARGET_h8300 is not set
-+# TARGET_hppa is not set
-+# TARGET_i386 is not set
-+# TARGET_ia64 is not set
-+# TARGET_kvx is not set
-+# TARGET_lm32 is not set
-+# TARGET_m68k is not set
-+# TARGET_metag is not set
-+# TARGET_microblaze is not set
-+# TARGET_mips is not set
-+# TARGET_nds32 is not set
-+# TARGET_nios2 is not set
-+# TARGET_or1k is not set
-+# TARGET_powerpc is not set
-+# TARGET_riscv64 is not set
-+TARGET_riscv32=y
-+# TARGET_sh is not set
-+# TARGET_sparc is not set
-+# TARGET_sparc64 is not set
-+# TARGET_tile is not set
-+# TARGET_x86_64 is not set
-+# TARGET_xtensa is not set
-+TARGET_LDSO_NAME="ld-uClibc"
-+TARGET_ARCH_BITS=32
-+
-+#
-+# Target Architecture Features and Options
-+#
-+TARGET_ARCH="riscv32"
-+FORCE_OPTIONS_FOR_ARCH=y
-+TARGET_SUBARCH=""
-+UCLIBC_FORMAT_FLAT=y
-+# UCLIBC_FORMAT_FLAT_SEP_DATA is not set
-+# UCLIBC_FORMAT_SHARED_FLAT is not set
-+ARCH_LITTLE_ENDIAN=y
-+
-+#
-+# Using Little Endian
-+#
-+ARCH_HAS_MMU=y
-+# ARCH_USE_MMU is not set
-+UCLIBC_HAS_FLOATS=y
-+UCLIBC_HAS_FPU=y
-+DO_C99_MATH=y
-+DO_XSI_MATH=y
-+UCLIBC_HAS_LONG_DOUBLE_MATH=y
-+KERNEL_HEADERS="/home/browa22-ext/openadk/target_qemu-riscv32_uclibc-ng_flat_nommu/usr/include"
-+UCLIBC_UCLINUX_BROKEN_MUNMAP=y
-+HAVE_DOT_CONFIG=y
-+
-+#
-+# General Library Settings
-+#
-+DOPIC=y
-+ARCH_HAS_NO_SHARED=y
-+ARCH_HAS_NO_LDSO=y
-+UCLIBC_CTOR_DTOR=y
-+HAS_NO_THREADS=y
-+PTHREADS_STACK_DEFAULT_SIZE=2097152
-+UCLIBC_HAS_SYSLOG=y
-+UCLIBC_HAS_LFS=y
-+MALLOC=y
-+# MALLOC_SIMPLE is not set
-+UCLIBC_DYNAMIC_ATEXIT=y
-+UCLIBC_HAS_UTMPX=y
-+UCLIBC_HAS_UTMP=y
-+UCLIBC_SUSV2_LEGACY=y
-+UCLIBC_SUSV3_LEGACY=y
-+# UCLIBC_SUSV3_LEGACY_MACROS is not set
-+UCLIBC_SUSV4_LEGACY=y
-+# UCLIBC_STRICT_HEADERS is not set
-+# UCLIBC_HAS_STUBS is not set
-+UCLIBC_HAS_SHADOW=y
-+UCLIBC_HAS_PROGRAM_INVOCATION_NAME=y
-+UCLIBC_HAS___PROGNAME=y
-+UCLIBC_HAS_PTY=y
-+ASSUME_DEVPTS=y
-+UNIX98PTY_ONLY=y
-+UCLIBC_HAS_GETPT=y
-+UCLIBC_HAS_LIBUTIL=y
-+UCLIBC_HAS_TM_EXTENSIONS=y
-+UCLIBC_HAS_TZ_CACHING=y
-+UCLIBC_HAS_TZ_FILE=y
-+UCLIBC_HAS_TZ_FILE_READ_MANY=y
-+UCLIBC_TZ_FILE_PATH="/etc/TZ"
-+UCLIBC_FALLBACK_TO_ETC_LOCALTIME=y
-+# UCLIBC_USE_TIME64 is not set
-+
-+#
-+# Advanced Library Settings
-+#
-+UCLIBC_PWD_BUFFER_SIZE=256
-+UCLIBC_GRP_BUFFER_SIZE=256
-+
-+#
-+# Support various families of functions
-+#
-+UCLIBC_LINUX_SPECIFIC=y
-+UCLIBC_HAS_GNU_ERROR=y
-+UCLIBC_BSD_SPECIFIC=y
-+UCLIBC_HAS_BSD_ERR=y
-+UCLIBC_HAS_OBSOLETE_BSD_SIGNAL=y
-+# UCLIBC_HAS_BSD_B64_NTOP_B64_PTON is not set
-+# UCLIBC_HAS_OBSOLETE_SYSV_SIGNAL is not set
-+# UCLIBC_NTP_LEGACY is not set
-+UCLIBC_SV4_DEPRECATED=y
-+UCLIBC_HAS_REALTIME=y
-+UCLIBC_HAS_ADVANCED_REALTIME=y
-+UCLIBC_HAS_EPOLL=y
-+UCLIBC_HAS_XATTR=y
-+# UCLIBC_HAS_PROFILING is not set
-+UCLIBC_HAS_CRYPT_IMPL=y
-+UCLIBC_HAS_SHA256_CRYPT_IMPL=y
-+UCLIBC_HAS_SHA512_CRYPT_IMPL=y
-+UCLIBC_HAS_CRYPT=y
-+UCLIBC_HAS_NETWORK_SUPPORT=y
-+UCLIBC_HAS_SOCKET=y
-+UCLIBC_HAS_IPV4=y
-+UCLIBC_HAS_IPV6=y
-+UCLIBC_USE_NETLINK=y
-+UCLIBC_SUPPORT_AI_ADDRCONFIG=y
-+UCLIBC_HAS_BSD_RES_CLOSE=y
-+UCLIBC_HAS_COMPAT_RES_STATE=y
-+# UCLIBC_HAS_EXTRA_COMPAT_RES_STATE is not set
-+UCLIBC_HAS_RESOLVER_SUPPORT=y
-+# UCLIBC_DNSRAND_MODE_URANDOM is not set
-+# UCLIBC_DNSRAND_MODE_CLOCK is not set
-+UCLIBC_DNSRAND_MODE_PRNGPLUS=y
-+# UCLIBC_DNSRAND_MODE_SIMPLECOUNTER is not set
-+
-+#
-+# String and Stdio Support
-+#
-+UCLIBC_HAS_STRING_GENERIC_OPT=y
-+UCLIBC_HAS_STRING_ARCH_OPT=y
-+UCLIBC_HAS_CTYPE_TABLES=y
-+UCLIBC_HAS_CTYPE_SIGNED=y
-+# UCLIBC_HAS_CTYPE_UNSAFE is not set
-+UCLIBC_HAS_CTYPE_CHECKED=y
-+# UCLIBC_HAS_CTYPE_ENFORCED is not set
-+UCLIBC_HAS_WCHAR=y
-+# UCLIBC_HAS_LIBICONV is not set
-+# UCLIBC_HAS_LIBINTL is not set
-+# UCLIBC_HAS_LOCALE is not set
-+# UCLIBC_HAS_HEXADECIMAL_FLOATS is not set
-+UCLIBC_HAS_GLIBC_CUSTOM_PRINTF=y
-+UCLIBC_PRINTF_SCANF_POSITIONAL_ARGS=9
-+# UCLIBC_HAS_STDIO_BUFSIZ_256 is not set
-+# UCLIBC_HAS_STDIO_BUFSIZ_512 is not set
-+# UCLIBC_HAS_STDIO_BUFSIZ_1024 is not set
-+# UCLIBC_HAS_STDIO_BUFSIZ_2048 is not set
-+UCLIBC_HAS_STDIO_BUFSIZ_4096=y
-+# UCLIBC_HAS_STDIO_BUFSIZ_8192 is not set
-+UCLIBC_HAS_STDIO_BUILTIN_BUFFER_NONE=y
-+# UCLIBC_HAS_STDIO_BUILTIN_BUFFER_4 is not set
-+# UCLIBC_HAS_STDIO_BUILTIN_BUFFER_8 is not set
-+# UCLIBC_HAS_STDIO_SHUTDOWN_ON_ABORT is not set
-+UCLIBC_HAS_STDIO_GETC_MACRO=y
-+UCLIBC_HAS_STDIO_PUTC_MACRO=y
-+UCLIBC_HAS_STDIO_AUTO_RW_TRANSITION=y
-+# UCLIBC_HAS_FOPEN_LARGEFILE_MODE is not set
-+UCLIBC_HAS_FOPEN_EXCLUSIVE_MODE=y
-+UCLIBC_HAS_FOPEN_CLOSEEXEC_MODE=y
-+UCLIBC_HAS_GLIBC_CUSTOM_STREAMS=y
-+UCLIBC_HAS_PRINTF_M_SPEC=y
-+UCLIBC_HAS_ERRNO_MESSAGES=y
-+# UCLIBC_HAS_SYS_ERRLIST is not set
-+UCLIBC_HAS_SIGNUM_MESSAGES=y
-+# UCLIBC_HAS_SYS_SIGLIST is not set
-+UCLIBC_HAS_GNU_GETOPT=y
-+UCLIBC_HAS_GETOPT_LONG=y
-+UCLIBC_HAS_GNU_GETSUBOPT=y
-+UCLIBC_HAS_ARGP=y
-+
-+#
-+# Big and Tall
-+#
-+UCLIBC_HAS_REGEX=y
-+UCLIBC_HAS_FNMATCH=y
-+UCLIBC_HAS_WORDEXP=y
-+UCLIBC_HAS_NFTW=y
-+UCLIBC_HAS_FTW=y
-+UCLIBC_HAS_FTS=y
-+UCLIBC_HAS_GLOB=y
-+UCLIBC_HAS_GNU_GLOB=y
-+
-+#
-+# Library Installation Options
-+#
-+RUNTIME_PREFIX="/"
-+DEVEL_PREFIX="/usr/"
-+MULTILIB_DIR="lib"
-+HARDWIRED_ABSPATH=y
-+
-+#
-+# Security options
-+#
-+# UCLIBC_HAS_SSP is not set
-+UCLIBC_BUILD_NOEXECSTACK=y
-+
-+#
-+# Development/debugging options
-+#
-+CROSS_COMPILER_PREFIX="/home/browa22-ext/openadk/toolchain_qemu-riscv32_uclibc-ng_flat_nommu/usr/bin/riscv32-openadk-linux-uclibc-"
-+UCLIBC_EXTRA_CFLAGS=""
-+# DODEBUG is not set
-+# DOSTRIP is not set
-+# DOASSERTS is not set
-+# UCLIBC_MALLOC_DEBUGGING is not set
-+WARNINGS="-Wall"
-+# EXTRA_WARNINGS is not set
+@@ -99,6 +99,7 @@ UCLIBC_HAS_TZ_FILE_READ_MANY=y
+ UCLIBC_TZ_FILE_PATH="/etc/TZ"
+ UCLIBC_FALLBACK_TO_ETC_LOCALTIME=y
+ # UCLIBC_USE_TIME64 is not set
++UCLIBC_USE_TIME64=y
+ 
+ #
+ # Advanced Library Settings

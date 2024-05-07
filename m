@@ -1,83 +1,69 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] python312Packages.ase: use pyproject = true, enable tests
-Date: Tue, 07 May 2024 00:46:12 +0000
-Message-ID: <309680.patch.db3041f04201@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] python312Packages.asana: use pyproject = true, fix missing dependencies
+Date: Tue, 07 May 2024 00:46:13 +0000
+Message-ID: <309680.patch.4e90cc675459@nixpkgs.nixlore.dev>
 In-Reply-To: <309680@nixpkgs.nixlore.dev>
 References: <309680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/db3041f04201bb53b300308024490a4df03ce26e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309680/commits/4e90cc675459a108a56372ab097a05c89531e2d5
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ase/default.nix            | 34 +++++++++++++++----
- 1 file changed, 27 insertions(+), 7 deletions(-)
+ .../python-modules/asana/default.nix          | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-index ed3c019146e5..087e7415b58b 100644
---- a/pkgs/development/python-modules/ase/default.nix
-+++ b/pkgs/development/python-modules/ase/default.nix
-@@ -2,18 +2,24 @@
- , fetchPypi
+diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
+index a37a70844d6e..bdad7887ba7a 100644
+--- a/pkgs/development/python-modules/asana/default.nix
++++ b/pkgs/development/python-modules/asana/default.nix
+@@ -1,18 +1,19 @@
+ { lib
  , buildPythonPackage
- , isPy27
-+, pythonAtLeast
+ , fetchFromGitHub
+-, pytestCheckHook
+ , pythonOlder
+-, requests
+-, requests-oauthlib
+-, responses
 +, setuptools
- , numpy
- , scipy
- , matplotlib
- , flask
- , pillow
- , psycopg2
++, certifi
+ , six
++, python-dateutil
++, urllib3
 +, pytestCheckHook
-+, pytest-mock
-+, pytest-xdist
  }:
  
  buildPythonPackage rec {
-   pname = "ase";
-   version = "3.22.1";
+   pname = "asana";
+   version = "5.0.3";
 -  format = "setuptools";
 +  pyproject = true;
-+
-   disabled = isPy27;
  
-   src = fetchPypi {
-@@ -21,14 +27,28 @@ buildPythonPackage rec {
-     hash = "sha256-AE32sOoEsRFMeQ+t/kXUEl6w5TElxmqTQlr4U9gqtDI=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,15 +24,17 @@ buildPythonPackage rec {
+     hash = "sha256-9F63DvwMh9NwlTqFuhiXfgRRRxAFjjRYmYzsuOhlQJ0=";
    };
  
--  propagatedBuildInputs = [ numpy scipy matplotlib flask pillow psycopg2 ];
+-  propagatedBuildInputs = [
+-    requests
+-    requests-oauthlib
 +  build-system = [ setuptools ];
- 
--  checkPhase = ''
--    $out/bin/ase test
--  '';
-+  dependencies = [ numpy scipy matplotlib flask pillow psycopg2 ];
 +
-+  nativeCheckInputs = [ pytestCheckHook pytest-mock pytest-xdist ];
++  dependencies = [
++    certifi
+     six
++    python-dateutil
++    urllib3
+   ];
  
--  # tests just hang most likely due to something with subprocesses and cli
--  doCheck = false;
-+  disabledTests = [
-+    "test_fundamental_params"
-+    "test_ase_bandstructure"
-+    "test_imports"
-+    "test_units"
-+    "test_favicon"
-+    "test_vibrations_methods" # missing attribute
-+    "test_jmol_roundtrip" # missing attribute
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.12") [
-+    "test_info_calculators"
-+  ];
-+
-+  preCheck = ''
-+    export PATH="$out/bin:$PATH"
-+  '';
+   nativeCheckInputs = [
+     pytestCheckHook
+-    responses
+   ];
  
-   pythonImportsCheck = [ "ase" ];
- 
+   pythonImportsCheck = [

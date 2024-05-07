@@ -1,15 +1,15 @@
-From: "Icey-Glitch" <Icey-Glitch@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throttled: fix execution
-Date: Tue, 07 May 2024 14:43:05 +0000
-Message-ID: <309377.c2098574952@nixpkgs.nixlore.dev>
-In-Reply-To: <309377@nixpkgs.nixlore.dev>
-References: <309377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlock: 0.3.0 -> 0.3.0-unstable-2024-04-24
+Date: Tue, 07 May 2024 14:54:16 +0000
+Message-ID: <309521.merged.1715093656@nixpkgs.nixlore.dev>
+In-Reply-To: <309521@nixpkgs.nixlore.dev>
+References: <309521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309377#issuecomment-2098574952
-X-GitHub-Login: Icey-Glitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309521
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status on this? I dont want to rush but it would be nice if this was resolved
+Merged into master as 094aae3606aec3134638ec48f72054feea755789.

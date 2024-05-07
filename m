@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-channel: do not set empty nix-path when disabling channels
-Date: Tue, 07 May 2024 03:09:15 +0000
-Message-ID: <273170.c2097363003@nixpkgs.nixlore.dev>
-In-Reply-To: <273170@nixpkgs.nixlore.dev>
-References: <273170@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/oauth2-proxy{,-nginx}:_renamed_from_oauth?= =?utf-8?q?2=5Fproxy,_also_renamed_the_servi=E2=80=A6?=
+Date: Tue, 07 May 2024 21:58:19 +0000
+Message-ID: <273233.c2099383122@nixpkgs.nixlore.dev>
+In-Reply-To: <273233@nixpkgs.nixlore.dev>
+References: <273233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273170#issuecomment-2097363003
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273233#issuecomment-2099383122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Fixed by https://github.com/NixOS/nixpkgs/pull/254405~~
+Didn't notice that because of the with usage 😅 
+
+Was already fixed with #309611

@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update discord packages
-Date: Tue, 07 May 2024 15:26:07 +0000
-Message-ID: <309625.merged.1715095567@nixpkgs.nixlore.dev>
-In-Reply-To: <309625@nixpkgs.nixlore.dev>
-References: <309625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] Update discord packages
+Date: Tue, 07 May 2024 15:26:41 +0000
+Message-ID: <309865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309625
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309865
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd061347dcfad1d763c94efd38630fd086a0115e.
+Bot-based backport to `release-23.11`, triggered by a label in #309625.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/309865
+base-commit: 5ebb010faed681709ea452cbc94d9db6f479787a

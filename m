@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.python-tado: 0.17.5 -> 0.17.6
-Date: Tue, 07 May 2024 21:01:01 +0000
-Message-ID: <309928.c2099303326@nixpkgs.nixlore.dev>
-In-Reply-To: <309928@nixpkgs.nixlore.dev>
-References: <309928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.37.1_=E2=86=92_0.38.0?=
+Date: Tue, 07 May 2024 21:06:41 +0000
+Message-ID: <309895.merged.1715116001@nixpkgs.nixlore.dev>
+In-Reply-To: <309895@nixpkgs.nixlore.dev>
+References: <309895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309928#issuecomment-2099303326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309895
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309928` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.tado
-- python311Packages.python-tado
-- python311Packages.python-tado.dist
-- python312Packages.python-tado
-- python312Packages.python-tado.dist
+Merged into master as 615490b3f45a8c29c34ff7424e8a2fae521a64f4.

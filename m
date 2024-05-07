@@ -1,51 +1,191 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Castxml: update
-Date: Tue, 07 May 2024 01:49:55 +0000
-Message-ID: <309698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] castxml: migrate to by-name
+Date: Tue, 07 May 2024 01:49:56 +0000
+Message-ID: <309698.patch.5502f0657966@nixpkgs.nixlore.dev>
+In-Reply-To: <309698@nixpkgs.nixlore.dev>
+References: <309698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309698/commits/5502f0657966d785d03166924cc965db12590bcb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-0
-
-Closes https://github.com/NixOS/nixpkgs/pull/308975
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/castxml/package.nix        | 72 ++++++++++++++++++++++
+ pkgs/development/tools/castxml/default.nix | 72 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 72 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/ca/castxml/package.nix
+ delete mode 100644 pkgs/development/tools/castxml/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309698
-base-commit: f969f5fa62b5c745ad473d04cab7c74b51dc5a4a
+diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
+new file mode 100644
+index 000000000000..bceafd504dcc
+--- /dev/null
++++ b/pkgs/by-name/ca/castxml/package.nix
+@@ -0,0 +1,72 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libffi
++, libxml2
++, zlib
++, withManual ? true
++, withHTML ? true
++, llvmPackages
++, python3
++}:
++
++let
++  inherit (llvmPackages) libclang llvm;
++  inherit (python3.pkgs) sphinx;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "castxml";
++  version = "0.6.5";
++
++  src = fetchFromGitHub {
++    owner = "CastXML";
++    repo = "CastXML";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-r9Emh2KHjANrg+oWeY8Ags3Gd8k3W68J88bAud+AH6I=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    llvm.dev
++  ] ++ lib.optionals (withManual || withHTML) [
++    sphinx
++  ];
++
++  buildInputs = [
++    libclang
++    libffi
++    libxml2
++    zlib
++  ];
++
++  propagatedBuildInputs = [
++    libclang
++  ];
++
++  cmakeFlags = [
++    "-DCLANG_RESOURCE_DIR=${libclang.dev}/"
++    "-DSPHINX_HTML=${if withHTML then "ON" else "OFF"}"
++    "-DSPHINX_MAN=${if withManual then "ON" else "OFF"}"
++  ];
++
++  # 97% tests passed, 97 tests failed out of 2881
++  # mostly because it checks command line and nix append -isystem and all
++  doCheck = false;
++  # -E exclude 4 tests based on names
++  # see https://github.com/CastXML/CastXML/issues/90
++  checkPhase = ''
++    runHook preCheck
++    ctest -E 'cmd.cc-(gnu|msvc)-((c-src-c)|(src-cxx))-cmd'
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/CastXML/CastXML";
++    description = "C-family Abstract Syntax Tree XML Output";
++    mainProgram = "castxml";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
+deleted file mode 100644
+index bceafd504dcc..000000000000
+--- a/pkgs/development/tools/castxml/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, libffi
+-, libxml2
+-, zlib
+-, withManual ? true
+-, withHTML ? true
+-, llvmPackages
+-, python3
+-}:
+-
+-let
+-  inherit (llvmPackages) libclang llvm;
+-  inherit (python3.pkgs) sphinx;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "castxml";
+-  version = "0.6.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "CastXML";
+-    repo = "CastXML";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-r9Emh2KHjANrg+oWeY8Ags3Gd8k3W68J88bAud+AH6I=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    llvm.dev
+-  ] ++ lib.optionals (withManual || withHTML) [
+-    sphinx
+-  ];
+-
+-  buildInputs = [
+-    libclang
+-    libffi
+-    libxml2
+-    zlib
+-  ];
+-
+-  propagatedBuildInputs = [
+-    libclang
+-  ];
+-
+-  cmakeFlags = [
+-    "-DCLANG_RESOURCE_DIR=${libclang.dev}/"
+-    "-DSPHINX_HTML=${if withHTML then "ON" else "OFF"}"
+-    "-DSPHINX_MAN=${if withManual then "ON" else "OFF"}"
+-  ];
+-
+-  # 97% tests passed, 97 tests failed out of 2881
+-  # mostly because it checks command line and nix append -isystem and all
+-  doCheck = false;
+-  # -E exclude 4 tests based on names
+-  # see https://github.com/CastXML/CastXML/issues/90
+-  checkPhase = ''
+-    runHook preCheck
+-    ctest -E 'cmd.cc-(gnu|msvc)-((c-src-c)|(src-cxx))-cmd'
+-    runHook postCheck
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/CastXML/CastXML";
+-    description = "C-family Abstract Syntax Tree XML Output";
+-    mainProgram = "castxml";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5d5b5cc233ed..3a33594fbe34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -422,8 +422,6 @@ with pkgs;
+ 
+   castget = callPackage ../applications/networking/feedreaders/castget { };
+ 
+-  castxml = callPackage ../development/tools/castxml { };
+-
+   catatonit = callPackage ../applications/virtualization/catatonit { };
+ 
+   catppuccin-catwalk = callPackage ../development/tools/misc/catppuccin-catwalk { };

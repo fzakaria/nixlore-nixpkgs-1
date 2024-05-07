@@ -1,29 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Rconybea" <Rconybea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fish: add `package` option
-Date: Tue, 07 May 2024 04:34:05 +0000
-Message-ID: <309534.rc1591799085@nixpkgs.nixlore.dev>
-In-Reply-To: <309534.rc1590896825@nixpkgs.nixlore.dev>
-References: <309534@nixpkgs.nixlore.dev> <309534.rc1590896825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib-ditaa: init at 1.0.2
+Date: Tue, 07 May 2024 04:35:51 +0000
+Message-ID: <309426.rc1591799949@nixpkgs.nixlore.dev>
+In-Reply-To: <309426.rc1590572218@nixpkgs.nixlore.dev>
+References: <309426@nixpkgs.nixlore.dev> <309426.rc1590572218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309534#discussion_r1591799085
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309426#discussion_r1591799949
+X-GitHub-Login: Rconybea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fish.nix b/nixos/tests/fish.nix
-> @@ -10,6 +10,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->          coreutils
->          procps # kill collides with coreutils' to test https://github.com/NixOS/nixpkgs/issues/56432
->        ];
-> +      # TODO: remove if/when #267880 is merged and this is a default
-> +      services.logrotate.enable = false;
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "sphinxcontrib-ditaa";
+> +  version = "1.0.2";
+> +  format = "setuptools";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "57f2e13b059b38fde89580beca916ac6ca7456b2d706c3ddea9dd4890e5f5bd3";
 
-> This is a bit out of scope of this PR don't you think?
-
-definitely. i just couldn't run this test otherwise due to the issues mentioned there and thought it may be nice to add for others
-
-> Maybe it deserve its own commit.
-
-would that be acceptable in this PR as well or should i make a second? i'll split it for now in any case
+done

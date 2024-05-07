@@ -1,51 +1,113 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.minari: init at 0.4.3
-Date: Tue, 07 May 2024 13:24:40 +0000
-Message-ID: <309833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.nbmake: init at 1.5.3
+Date: Tue, 07 May 2024 13:24:41 +0000
+Message-ID: <309833.patch.11733d0047a7@nixpkgs.nixlore.dev>
+In-Reply-To: <309833@nixpkgs.nixlore.dev>
+References: <309833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309833/commits/11733d0047a7ed6130bb8d2570357a6b6fcead7b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add python package (and application) [minari](https://github.com/Farama-Foundation/Minari), a standard format for offline reinforcement learning datasets, with popular reference datasets and related utilities.
-
-The necessary dependencies are introduced in this same PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nbmake/default.nix         | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nbmake/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/309833
-base-commit: ea97396e31dbdc33fa3eaa7a15a662ade3477955
+diff --git a/pkgs/development/python-modules/nbmake/default.nix b/pkgs/development/python-modules/nbmake/default.nix
+new file mode 100644
+index 000000000000..03606d7b0787
+--- /dev/null
++++ b/pkgs/development/python-modules/nbmake/default.nix
+@@ -0,0 +1,74 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, poetry-core
++, pythonRelaxDepsHook
++, setuptools
++, wheel
++, ipykernel
++, nbclient
++, nbformat
++, pygments
++, pytest
++, pyyaml
++, pytest-xdist
++, pytestCheckHook
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "nbmake";
++  version = "1.5.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "treebeardtech";
++    repo = "nbmake";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sX0YqyBchLlo0QPIpLvl11/gwoiZknG5rBDzmQKiXhs=";
++  };
++
++  build-system = [
++    poetry-core
++    pythonRelaxDepsHook
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    ipykernel
++    nbclient
++    nbformat
++    pygments
++    pytest
++    pyyaml
++  ];
++
++  pythonRelaxDeps = [
++    "nbclient"
++  ];
++
++  pythonImportsCheck = [
++    "nbmake"
++  ];
++
++  nativeCheckInputs = [
++    pytest-xdist
++    pytestCheckHook
++    typing-extensions
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++
++  meta = with lib; {
++    description = "Pytest plugin for testing notebooks";
++    homepage = "https://github.com/treebeardtech/nbmake";
++    changelog = "https://github.com/treebeardtech/nbmake/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d5e00ae23405..cc50b14e4089 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8630,6 +8630,8 @@ self: super: with self; {
+ 
+   nbformat = callPackage ../development/python-modules/nbformat { };
+ 
++  nbmake = callPackage ../development/python-modules/nbmake { };
++
+   nbmerge = callPackage ../development/python-modules/nbmerge { };
+ 
+   nbsmoke = callPackage ../development/python-modules/nbsmoke { };

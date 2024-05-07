@@ -1,25 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchsnapshot: init at 0.1.0
-Date: Tue, 07 May 2024 08:55:00 +0000
-Message-ID: <309779.c2097789253@nixpkgs.nixlore.dev>
-In-Reply-To: <309779@nixpkgs.nixlore.dev>
-References: <309779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-doc: adapt, fix build
+Date: Tue, 07 May 2024 08:55:24 +0000
+Message-ID: <309735.rc1592069363@nixpkgs.nixlore.dev>
+In-Reply-To: <309735.rc1591907634@nixpkgs.nixlore.dev>
+References: <309735@nixpkgs.nixlore.dev> <309735.rc1591907634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309779#issuecomment-2097789253
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309735#discussion_r1592069363
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+> @@ -6,15 +6,23 @@
+> [...]
+>  
+>  stdenv.mkDerivation {
+>    pname = "linux-kernel-latest-htmldocs";
+>  
+>    inherit (linux_latest) version src;
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-  2 packages marked as broken and skipped:
+I added a small comment providing context for the patch.
 
-- python312Packages.torchsnapshot
-- python312Packages.torchsnapshot.dist
-
-  2 packages built:
-
-- python311Packages.torchsnapshot
-- python311Packages.torchsnapshot.dist
+Concerning the patch URL, it seems to be the proper way to access the patch.
+I am not aware of a better way to retrieve it

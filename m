@@ -1,15 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Radicle-cli: 0.6.1 -> 1.0.0-rc8
-Date: Sun, 05 May 2024 15:19:40 +0000
-Message-ID: <301511.closed.1714922380@nixpkgs.nixlore.dev>
-In-Reply-To: <301511@nixpkgs.nixlore.dev>
-References: <301511@nixpkgs.nixlore.dev>
+Subject: Re: Use zstd for linux kernel modules
+Date: Wed, 08 May 2024 13:17:47 +0000
+Message-ID: <301536.closed.1715174267@nixpkgs.nixlore.dev>
+In-Reply-To: <301536@nixpkgs.nixlore.dev>
+References: <301536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301511
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301536
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,82 +1,15 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] textadept: 12.1 -> 12.4
-Date: Wed, 08 May 2024 00:11:43 +0000
-Message-ID: <309986.patch.23f256744192@nixpkgs.nixlore.dev>
-In-Reply-To: <309986@nixpkgs.nixlore.dev>
-References: <309986@nixpkgs.nixlore.dev>
+Subject: Re: kubernetes-helmPlugins.helm-secrets: depends on non-free vault package
+Date: Wed, 08 May 2024 00:14:04 +0000
+Message-ID: <309976.c2099507213@nixpkgs.nixlore.dev>
+In-Reply-To: <309976@nixpkgs.nixlore.dev>
+References: <309976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309986/commits/23f256744192731a03e62b92e81de75e6db7a151
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309976#issuecomment-2099507213
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/textadept/default.nix |  4 ++--
- pkgs/applications/editors/textadept/deps.nix    | 17 +++++++++++------
- 2 files changed, 13 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
-index 536f2cd11009..075c3ecd5bf6 100644
---- a/pkgs/applications/editors/textadept/default.nix
-+++ b/pkgs/applications/editors/textadept/default.nix
-@@ -3,7 +3,7 @@
- , withCurses ? false, ncurses
- }:
- stdenv.mkDerivation rec {
--  version = "12.1";
-+  version = "12.4";
-   pname = "textadept";
- 
-   src = fetchFromGitHub {
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "orbitalquark";
-     repo = "textadept";
-     rev = "textadept_${version}";
--    sha256 = "sha256-ce7U/GR/4zkjnRN3fx3FLecc9vuvFqCONy275SWnpNc=";
-+    sha256 = "sha256-nPgpQeBq5Stv2o0Ke4W2Ltnx6qLe5TIC5a8HSYVkmfI=";
-   };
- 
-   nativeBuildInputs = [ cmake ]
-diff --git a/pkgs/applications/editors/textadept/deps.nix b/pkgs/applications/editors/textadept/deps.nix
-index 4f352bf19b76..f2322fd8a013 100644
---- a/pkgs/applications/editors/textadept/deps.nix
-+++ b/pkgs/applications/editors/textadept/deps.nix
-@@ -1,8 +1,8 @@
- {
-   # scintilla
--  "scintilla536.tgz" = {
--    url = "https://www.scintilla.org/scintilla536.tgz";
--    sha256 = "sha256-ib6CeKg+eBOSWq/il32quH0r1r69F7AXn+cq/dVIyyQ=";
-+  "scintilla550.tgz" = {
-+    url = "https://www.scintilla.org/scintilla550.tgz";
-+    sha256 = "sha256-5VPpVQnwH5KqFX+gLQanEmQuE9aaEewaAqfd8ixAYjE=";
-   };
-   # lexilla
-   "lexilla510.tgz" = {
-@@ -15,9 +15,9 @@
-     sha256 = "sha256-l1qeLMCrhyoZA/GfmXFR20rY5EsUoO5e+1vZJtYdb24=";
-   };
-   # scintillua
--  "e88bbcfecae46b48b79d8156ea7129411b5c847d.zip" = {
--    url = "https://github.com/orbitalquark/scintillua/archive/e88bbcfecae46b48b79d8156ea7129411b5c847d.zip";
--    sha256 = "sha256-sWqpVtcAwysGn86XFwaEkKSPemk2247SydOQi6klFrQ=";
-+  "scintillua_6.3.zip" = {
-+    url = "https://github.com/orbitalquark/scintillua/archive/scintillua_6.3.zip";
-+    sha256 = "sha256-SAFmu3q8T1UtVjdUcFy9NPu0DOLqewvU/Vb9b7XjgQM=";
-   };
-   # lua
-   "lua-5.4.6.tar.gz" = {
-@@ -49,6 +49,11 @@
-     url = "https://github.com/orbitalquark/lua-std-regex/archive/1.0.zip";
-     sha256 = "sha256-W2hKHOfqYyo3qk+YvPJlzZfZ1wxZmMVphSlcaql+dOE=";
-   };
-+  # singleapp
-+  "v3.4.0.zip" = {
-+    url = "https://github.com/itay-grudev/SingleApplication/archive/refs/tags/v3.4.0.zip";
-+    sha256 = "sha256-FwyzM+R9ALpGH9u2RXab4Sqi4Q+p3Qs+8EdfhjPGcXY=";
-+  };
- }
- 
- 
+helm-secrets depends on vault

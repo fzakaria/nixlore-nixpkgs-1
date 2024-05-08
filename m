@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valuta: init at 1.2.0
-Date: Wed, 08 May 2024 12:02:49 +0000
-Message-ID: <309313.rc1593918000@nixpkgs.nixlore.dev>
-In-Reply-To: <309313.patch.35986db01d2c@nixpkgs.nixlore.dev>
-References: <309313@nixpkgs.nixlore.dev> <309313.patch.35986db01d2c@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dbus-python-1.3.2-aarch64-unknown-linux
+Date: Wed, 08 May 2024 12:14:41 +0000
+Message-ID: <309395.c2100442047@nixpkgs.nixlore.dev>
+In-Reply-To: <309395@nixpkgs.nixlore.dev>
+References: <309395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309313#discussion_r1593918000
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309395#issuecomment-2100442047
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/valuta/package.nix b/pkgs/by-name/va/valuta/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    meson
-> +    ninja
-> +    cmake
-> +    pkg-config
-> +    appstream-glib
-> +    blueprint-compiler
-> +    desktop-file-utils
-> +    wrapGAppsHook4
-
-Also please avoid double wrapping, see https://github.com/NixOS/nixpkgs/pull/303848
+It's a valid fix. I made it part of https://github.com/NixOS/nixpkgs/pull/308196

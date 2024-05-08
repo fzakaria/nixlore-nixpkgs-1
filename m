@@ -1,17 +1,15 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackblur-go: init at 1.1.0
-Date: Wed, 08 May 2024 12:24:51 +0000
-Message-ID: <309117.r2045510700@nixpkgs.nixlore.dev>
-In-Reply-To: <309117@nixpkgs.nixlore.dev>
-References: <309117@nixpkgs.nixlore.dev>
+Subject: Re: Flutter can't detect built-in Android Studio JDK (JBR) and connected device
+Date: Wed, 08 May 2024 12:41:03 +0000
+Message-ID: <309467.c2100490007@nixpkgs.nixlore.dev>
+In-Reply-To: <309467@nixpkgs.nixlore.dev>
+References: <309467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309117#pullrequestreview-2045510700
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309467#issuecomment-2100490007
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your contributions! I left the comment about `with.lib`. I would be grateful if you could confirm this.
+Ok, thanks for your suggestions. I think my Android Studio can detect it JBR because it not report anything about failed loading or something else

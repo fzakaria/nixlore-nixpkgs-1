@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weasis: 4.3.0 -> 4.4.0
-Date: Wed, 08 May 2024 16:59:39 +0000
-Message-ID: <309726.r2046192387@nixpkgs.nixlore.dev>
-In-Reply-To: <309726@nixpkgs.nixlore.dev>
-References: <309726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
+Date: Wed, 08 May 2024 17:11:10 +0000
+Message-ID: <309718.c2101037649@nixpkgs.nixlore.dev>
+In-Reply-To: <309718@nixpkgs.nixlore.dev>
+References: <309718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309726#pullrequestreview-2046192387
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#issuecomment-2101037649
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+@ofborg build cdecl

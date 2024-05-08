@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lisp modules - removal of previous variants
-Date: Wed, 08 May 2024 10:13:24 +0000
-Message-ID: <304656.closed.1715163204@nixpkgs.nixlore.dev>
-In-Reply-To: <304656@nixpkgs.nixlore.dev>
-References: <304656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: add default SASL mechanisms when using `cyrus-sasl-xoauth2`
+Date: Wed, 08 May 2024 14:05:17 +0000
+Message-ID: <304658.merged.1715177117@nixpkgs.nixlore.dev>
+In-Reply-To: <304658@nixpkgs.nixlore.dev>
+References: <304658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304656
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304658
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 64341cc2bb7a43376a36d30b4ca39a7ca25a720b.

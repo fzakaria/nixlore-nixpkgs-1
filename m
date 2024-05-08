@@ -1,69 +1,58 @@
-From: "MathiasSven" <MathiasSven@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: luaPackages.lua-resty-openssl can't load openssl
-Date: Wed, 08 May 2024 09:14:47 +0000
-Message-ID: <310052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
+Date: Wed, 08 May 2024 09:14:57 +0000
+Message-ID: <310053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310052
-X-GitHub-Login: MathiasSven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Build for `aarch64-linux` is currently [failing since forever](https://hydra.nixos.org/build/258493808).
 
-`openssl` isn't being loaded:
-```bash
-$ lua
-> a, err = require("resty.openssl")
-> print(a.load_library())
-false   unable to load crypto library
-```
+Upstream does not provide packages for aarch64-linux:
+> Note that these instructions only work for 64 bit Debian-based Linux
+> distributions
 
-I am opening this in hopes of learning how I could have gone about fixing it myself, or have someone point me in the right direction, because after reading all the docs I could find and some of the source code for the Lua infrastructure, I don't get how one handles system dependencies, I have tried altering `LUA_CPATH`, I have tried doing an overwrite with a `postInstall` looking something like
+Source: https://support.signal.org/hc/en-us/articles/360007318471-Signal-Beta
 
-```nix
-postInstall = ''
-    mkdir -p $out/lib/lua/5.1
-    cp -r ${pkgs.openssl.out}/lib/* $out/lib/lua/5.1
-'';
-```
-*Which put that library inside where `lua.luaCpath` points to*
+- Formatted using `nixfmt-rfc-style`
 
-And I have also tried doing `externalDeps = [ pkgs.openssl.out ]`.
+ZHF: #309482
 
-None of these methods have worked. The only thing that works is using `LD_LIBRARY_PATH`. In that case:
+## Things done
 
-```bash
-$ lua
-> a, err = require("resty.openssl")
-> print(a.load_library())
-crypto
-```
-
-### Notify maintainers
-
-I couldn't find any maintainers
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.7, NixOS, 24.05 (Uakari), 24.05.20240423.572af61`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `""`
- - channels(mathiassven): `"home-manager"`
- - nixpkgs: `/nix/store/m5i890m2g4pnyflpn48d1dpzzmwp5q4p-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310052
+GitHub: https://github.com/NixOS/nixpkgs/pull/310053
+base-commit: f046955e70dff0dde5247fec85e4bb450af39c59

@@ -1,34 +1,32 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: add k3s label
-Date: Wed, 08 May 2024 01:07:21 +0000
-Message-ID: <309867.c2099545574@nixpkgs.nixlore.dev>
-In-Reply-To: <309867@nixpkgs.nixlore.dev>
-References: <309867@nixpkgs.nixlore.dev>
+Subject: Package request: nuked-sc55
+Date: Wed, 08 May 2024 01:10:06 +0000
+Message-ID: <309992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309867#issuecomment-2099545574
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309992
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I dont.
+**Project description**
 
-Makes sense. Thanks for answering.
+Roland SC-55 series emulator
 
-> What do you think of using "kubernetes" tag ? 
+**Metadata**
 
-Not a good idea. I think, it is best to keep it separate. As they are separate topics/projects managed by different people for different purposes.
+* homepage URL: n/a
+* source URL: https://github.com/nukeykt/Nuked-SC55
+* license: MAME
+* platforms: linux
 
-K3s is for IoT/Edge, SBCs like Raspberry Pi, heavily patched, stripped and adapted for low resource usage.
-Kubernetes is used in (large) servers, where bloat is fine.
-Think of: RabbitMQ and Mosquito (similar in interface but implemented differently). Or Java and JavaScript (similar in name). Or Application programming vs Embedded programming (opposites in size, macro and micro).
-Different tools, optimized for different purposes.
+---
 
-Different: source code, packaging, maintainers, patches, process, documentation, tests, modules, bugs, etc. Diverging in many ways, even communities.
+Add a :+1: [reaction] to [issues you find important].
 
-> in practice for now it just tags k3s files as you wanted and if kubernetes-related maintainers want to add their soft they can ?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-Upkeep wise I don't see a good reason to conflate Kubernetes with K3s.
-
-I'm only seeking to add K3s tag, which is what I maintain.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/309992

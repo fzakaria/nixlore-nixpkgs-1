@@ -1,27 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ultraleap-hand-tracking: init
-Date: Wed, 08 May 2024 17:50:10 +0000
-Message-ID: <310138.rc1594417818@nixpkgs.nixlore.dev>
-In-Reply-To: <310138.rc1594234927@nixpkgs.nixlore.dev>
-References: <310138@nixpkgs.nixlore.dev> <310138.rc1594234927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halo: init at 2.15.1
+Date: Wed, 08 May 2024 17:50:37 +0000
+Message-ID: <310156.rc1594418505@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310138#discussion_r1594417818
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1594418505
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ul/ultraleap-hand-tracking-control-panel/package.nix b/pkgs/by-name/ul/ultraleap-hand-tracking-control-panel/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    mkdir -p $out/bin $out/share $out/opt
-> +    cp -Tr usr/share $out/share
-> +    cp -Tr opt $out/opt
+> +  src = fetchurl {
+> +    url = "https://github.com/halo-dev/halo/releases/download/v${version}/${pname}-${version}.jar";
+> +    hash = "sha256-6qgbUXd0E38Rhv0Jf1qP54yJhQiB1a/Jr1FYw3bC4qI=";
+> +  };
 > +
-> +    makeWrapper $out/opt/ultraleap-hand-tracking-control-panel/ultraleap-hand-tracking-control-panel $out/bin/ultraleap-hand-tracking-control-panel
-> +
-> +    runHook postInstall
-> +  '';
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    pkgs.rsync
 
-`extraInstallCommands` doesn't seem to be a thing for `stdenv`. I think it's specific to fhsenv wrappers.
+```suggestion
+    rsync
+```

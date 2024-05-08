@@ -1,19 +1,17 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.17.0 -> 0.17.1
-Date: Wed, 08 May 2024 09:34:26 +0000
-Message-ID: <310048.c2100169274@nixpkgs.nixlore.dev>
-In-Reply-To: <310048@nixpkgs.nixlore.dev>
-References: <310048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caligula: init at 0.4.5
+Date: Wed, 08 May 2024 09:38:33 +0000
+Message-ID: <310023.c2100176654@nixpkgs.nixlore.dev>
+In-Reply-To: <310023@nixpkgs.nixlore.dev>
+References: <310023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310048#issuecomment-2100169274
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310023#issuecomment-2100176654
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> is that a bug upstream? or indirectly introduced by this package, specifically?
 
-  1 package built:
-
-- jujutsu
+actually i Looked At Your Issues™ and found it's https://github.com/ifd3f/caligula/issues/105, right?

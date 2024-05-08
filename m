@@ -1,33 +1,33 @@
-From: "Erwin Boskma" <erwin@datarift.nl>
+From: "EsAu79p" <EsAu79p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coredns: run go mod tidy in modBuildPhase
-Date: Wed, 08 May 2024 17:33:44 +0000
-Message-ID: <310159.patch.02308ea35590@nixpkgs.nixlore.dev>
-In-Reply-To: <310159@nixpkgs.nixlore.dev>
-References: <310159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aw-watcher-window-wayland: fix version of rustc-serialize
+Date: Wed, 08 May 2024 17:37:17 +0000
+Message-ID: <310125.r2046269979@nixpkgs.nixlore.dev>
+In-Reply-To: <310125@nixpkgs.nixlore.dev>
+References: <310125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159/commits/02308ea355909a7750d4165029aedbd0a914385a
-X-GitHub-Login: eboskma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310125#pullrequestreview-2046269979
+X-GitHub-Login: EsAu79p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #307750
+Approved.
 
-Go complains about missing go.sum entries when `externalPlugins` is used
----
- pkgs/servers/dns/coredns/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Looks good to me since it fixes the build issue. 
 
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index 994b584232ae..2188efe9fb2f 100644
---- a/pkgs/servers/dns/coredns/default.nix
-+++ b/pkgs/servers/dns/coredns/default.nix
-@@ -34,6 +34,7 @@ in buildGoModule rec {
-     for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do echo $plugin >> plugin.cfg; done
-     for src in ${builtins.toString (attrsToSources externalPlugins)}; do go get $src; done
-     GOOS= GOARCH= go generate
-+    go mod tidy
-     go mod vendor
-   '';
- 
+I no longer use this software since it stopped supporting hyprland. 
+I attempted to test functionality using sway, but it is also dropped. I then quickly attempted to set it up on KDE and Phosh but did not get anything to work. 
+The project itself has not seen any activity for 7 months and also suggests people to use a different project ActivityWatch/aw-watcher-window-wayland#34.  
+
+The program did build and launch but since neither hyprland nor sway expose the idle object that it needs it exits, but that behavior is not related to this PR. 
+```
+thread 'main' panicked at src/idle.rs:79:10:
+Wayland session does not expose a Idle object, this window manager is most likely not supported: Missing
+```
+
+Results of nixpkgs-review is 
+1 package built:
+aw-watcher-window-wayland
+
+Reviewed-by: EsAu79p <EsAu79p@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] trealla: 2.34.0 -> 2.51.7
-Date: Wed, 08 May 2024 00:50:27 +0000
-Message-ID: <308416.c2099533372@nixpkgs.nixlore.dev>
-In-Reply-To: <308416@nixpkgs.nixlore.dev>
-References: <308416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parsec-bin: Add darwin support
+Date: Wed, 08 May 2024 01:04:19 +0000
+Message-ID: <308204.rc1593256022@nixpkgs.nixlore.dev>
+In-Reply-To: <308204.rc1593164004@nixpkgs.nixlore.dev>
+References: <308204@nixpkgs.nixlore.dev> <308204.rc1593164004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308416#issuecomment-2099533372
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308204#discussion_r1593256022
+X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like there's a build failure with ofborg. i took a look but i'm not really familiar with these errors -- could be an upstream issue?
+> diff --git a/pkgs/applications/misc/parsec/generic.nix b/pkgs/applications/misc/parsec/generic.nix
+> @@ -23,34 +23,58 @@
+>  , vulkan-loader
+>  , gnome
+>  , zenity ? gnome.zenity
+> +, darwin
+
+ I believe it is

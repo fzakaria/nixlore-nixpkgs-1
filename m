@@ -1,17 +1,15 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imposm: init at 0.12.0
-Date: Wed, 08 May 2024 19:34:12 +0000
-Message-ID: <309062.r2046491719@nixpkgs.nixlore.dev>
-In-Reply-To: <309062@nixpkgs.nixlore.dev>
-References: <309062@nixpkgs.nixlore.dev>
+Subject: Re: .steamtinkerlaunch-wrapped syntax errors
+Date: Wed, 08 May 2024 19:50:02 +0000
+Message-ID: <309510.c2101314361@nixpkgs.nixlore.dev>
+In-Reply-To: <309510@nixpkgs.nixlore.dev>
+References: <309510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309062#pullrequestreview-2046491719
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309510#issuecomment-2101314361
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: starsep <starsep@users.noreply.github.com>
+You can't really use steamtinkerlaunch on NixOS this way, you will need a FHS compliant environment for it so eg. bottles or Steam. If you want to use it for a game on Steam then edit its launch options and put `steamtinkerlaunch %command%`

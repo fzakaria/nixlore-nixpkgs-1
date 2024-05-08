@@ -1,15 +1,38 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotconf: 1.3 -> 1.4.1
-Date: Wed, 08 May 2024 12:16:47 +0000
-Message-ID: <309540.c2100445749@nixpkgs.nixlore.dev>
-In-Reply-To: <309540@nixpkgs.nixlore.dev>
-References: <309540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackblur-go: init at 1.1.0
+Date: Wed, 08 May 2024 12:23:51 +0000
+Message-ID: <309117.rc1593943988@nixpkgs.nixlore.dev>
+In-Reply-To: <309117.patch.c824630f080e@nixpkgs.nixlore.dev>
+References: <309117@nixpkgs.nixlore.dev> <309117.patch.c824630f080e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309540#issuecomment-2100445749
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309117#discussion_r1593943988
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update fixes a potential vulnerability (https://github.com/williamh/dotconf/commit/ced5b7e629142dd028acee11f55494c667a4ad49) and should probably backported to 23.11.
+> diff --git a/pkgs/by-name/st/stackblur-go/package.nix b/pkgs/by-name/st/stackblur-go/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A fast, almost Gaussian Blur implementation in Go";
+> +    homepage = "https://github.com/esimov/stackblur-go";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ sodiboo ];
+> +    mainProgram = "stackblur";
+> +  };
+
+```suggestion
+  meta = {
+    description = "A fast, almost Gaussian Blur implementation in Go";
+    homepage = "https://github.com/esimov/stackblur-go";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ sodiboo ];
+    mainProgram = "stackblur";
+  };
+```
+
+The use of `with lib;` is discouraged. ref: https://github.com/NixOS/nixpkgs/pull/293767
+You can put `lib.licenses.mit` in `meta.license`, and others too.

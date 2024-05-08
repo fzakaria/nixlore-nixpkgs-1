@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcmanfm-qt: no icons shown
-Date: Wed, 08 May 2024 22:21:54 +0000
-Message-ID: <306741.closed.1715206914@nixpkgs.nixlore.dev>
-In-Reply-To: <306741@nixpkgs.nixlore.dev>
-References: <306741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/incus: add support for soft daemon restarts
+Date: Wed, 08 May 2024 22:38:25 +0000
+Message-ID: <307039.c2101614096@nixpkgs.nixlore.dev>
+In-Reply-To: <307039@nixpkgs.nixlore.dev>
+References: <307039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306741
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307039#issuecomment-2101614096
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> What about `softRestart` or `softReload`?
+
+Thanks for the suggestion. I've updated it to softDaemonRestart and made it the default.

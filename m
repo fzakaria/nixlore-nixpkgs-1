@@ -1,28 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python31{1,2}Packages.{comicon,mandown}: unbreak -- relax deps
-Date: Wed, 08 May 2024 18:57:43 +0000
-Message-ID: <310176.c2101232682@nixpkgs.nixlore.dev>
-In-Reply-To: <310176@nixpkgs.nixlore.dev>
-References: <310176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] arc-browser: 1.38.0-48670 -> 1.40.0-49176
+Date: Wed, 08 May 2024 18:58:44 +0000
+Message-ID: <310161.r2046431910@nixpkgs.nixlore.dev>
+In-Reply-To: <310161@nixpkgs.nixlore.dev>
+References: <310161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310176#issuecomment-2101232682
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310161#pullrequestreview-2046431910
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- comic-mandown
-- comic-mandown.dist
-- python311Packages.comicon
-- python311Packages.comicon.dist
-- python311Packages.mandown
-- python311Packages.mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

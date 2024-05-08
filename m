@@ -1,49 +1,59 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ultraleap-udev-rules: init 5.17.1
-Date: Wed, 08 May 2024 15:18:13 +0000
-Message-ID: <310136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ultraleap-udev-rules: init 5.17.1
+Date: Wed, 08 May 2024 15:18:14 +0000
+Message-ID: <310136.patch.b31fe7ec2072@nixpkgs.nixlore.dev>
+In-Reply-To: <310136@nixpkgs.nixlore.dev>
+References: <310136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310136/commits/b31fe7ec2072a3aaf6fa8ee9ba69e4a7cd92f00e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds udev rules for ultraleap hand tracking devices
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ul/ultraleap-udev-rules/package.nix       | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ul/ultraleap-udev-rules/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310136
-base-commit: 2cf3ffff2195487f1e4d7687d56bd527b80f3590
+diff --git a/pkgs/by-name/ul/ultraleap-udev-rules/package.nix b/pkgs/by-name/ul/ultraleap-udev-rules/package.nix
+new file mode 100644
+index 000000000000..a83f832cb451
+--- /dev/null
++++ b/pkgs/by-name/ul/ultraleap-udev-rules/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchurl
++, binutils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "ultraleap-udev-rules";
++  version = "5.17.1";
++
++  src = fetchurl {
++    url = "https://repo.ultraleap.com/apt/pool/main/u/ultraleap-hand-tracking-service/ultraleap-hand-tracking-service_5.17.1.0-a9f25232-1.0_amd64.deb";
++    hash = "sha256-nZFi5NEzrPf0MMDoEnzDPILaLLtwDx7gTt7/X6uY4OQ=";
++  };
++  
++  buildInputs = [
++    binutils
++  ];
++
++  buildCommand = ''
++    # Unpack
++    ar vx $src
++    tar xvf data.tar.gz
++    mkdir -p $out/lib/udev
++    cp -r lib/udev/rules.d $out/lib/udev
++  '';
++
++  meta = with lib; {
++    description = "Ultraleap Udev Rules";
++    license = licenses.unfree;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ pandapip1 ];
++  };
++}

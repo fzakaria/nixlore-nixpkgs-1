@@ -1,73 +1,49 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Openrazer-daemon broke after system update
-Date: Wed, 08 May 2024 21:11:10 +0000
-Message-ID: <310205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nekoray: enable strictDeps, fix dependency location
+Date: Wed, 08 May 2024 21:18:27 +0000
+Message-ID: <310206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310205
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310206
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As title says, openrazer-daemon no longer work after update.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. update system
-2. reboot
-3. openrazer-daemon fail to start.
+This PR moves a misplaced dependency - `protobuf` - to its proper place.
 
-### Expected behavior
-Openrazer-daemon start on boot.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Manually calling openrazer-daemon -Fv print me this:
-```shell
-openrazer-daemon -Fv
-Traceback (most recent call last):
-  File "/nix/store/s8vsc4p2cyqc2kim2cjvvl85d9fdz54x-python3.11-openrazer-daemon-3.8.0/bin/.openrazer-daemon-wrapped", line 13, in <module>
-    from openrazer_daemon.daemon import RazerDaemon, __version__
-  File "/nix/store/s8vsc4p2cyqc2kim2cjvvl85d9fdz54x-python3.11-openrazer-daemon-3.8.0/lib/python3.11/site-packages/openrazer_daemon/daemon.py", line 20, in <module>
-    from gi.repository import GLib
-  File "/nix/store/40cddha2iiqzbqd6dpal3rlrgvb4p0yc-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/importer.py", line 133, in create_module
-    raise ImportError('cannot import name %s, '
-ImportError: cannot import name GLib, introspection typelib not found
-```
-```shell
-`nix-store -q --requisites /run/current-system | cut -d- -f2- | sort | uniq | grep openrazer
-openrazer-3.8.0-6.8.9
-python3.11-openrazer-3.8.0
-python3.11-openrazer-daemon-3.8.0
-python3.11-openrazer-daemon-3.8.0-man
-unit-openrazer-daemon.service`
-```### Notify maintainers
-@evanjs
-@roelvandijk
-@Lucus16
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.9-xanmod1, NixOS, 24.05 (Uakari), 24.05.20240507.b211b39`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix Super) 2.22.0pre20240422_5ecd820`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/f0ssy3p6898x9k880l23mhd0fl6rvrb2-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310205
+GitHub: https://github.com/NixOS/nixpkgs/pull/310206
+base-commit: 6a77fda9582306c39e07e8f2ac01673b0ef164b7

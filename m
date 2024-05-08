@@ -1,45 +1,27 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 20.0.1 -> 20.0.2
-Date: Wed, 08 May 2024 18:52:33 +0000
-Message-ID: <310180.patch.d78764a62393@nixpkgs.nixlore.dev>
-In-Reply-To: <310180@nixpkgs.nixlore.dev>
-References: <310180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flac123: 0.0.12 -> 2.1.1, reformat, move to pkgs/by-name
+Date: Wed, 08 May 2024 18:54:38 +0000
+Message-ID: <310150.rc1594498542@nixpkgs.nixlore.dev>
+In-Reply-To: <310150.patch.040441451b6d@nixpkgs.nixlore.dev>
+References: <310150@nixpkgs.nixlore.dev> <310150.patch.040441451b6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310180/commits/d78764a623931b10f07a5d6919ab9559a65ffbc3
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310150#discussion_r1594498542
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fl/flac123/package.nix b/pkgs/by-name/fl/flac123/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "flac123";
+> +  version = "2.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flac123";
+> +    repo = "flac123";
+> +    rev = "v2.1.1";
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 088ef8ba9a90..fafe521fbde1 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "20.0.1";
-+  version = "20.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Qgeg/TYjbfzDEXTPqS6GkTOQrLMGc6D3vochuJSqas0=";
-+    hash = "sha256-zXBVqSBq/dLY8oEs0dNZxtjs4H1aKTJYeeazysHvh3w=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-HfTwN53j60sG3mcWPEKeveyf7sEbI2746pTJSn6Zlp0=";
-+  cargoHash = "sha256-jFqLUWdW/UfOc843aWO7RNDx1E6sBhUWB5Xw2+A2u90=";
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
-   outputs = [ "out" "dev" ];
+I'd expect a string interpolation with `version` here instead of `v2.1.1`.

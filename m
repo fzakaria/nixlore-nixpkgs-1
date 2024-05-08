@@ -1,17 +1,19 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap: 2.14.0 -> 2.15.0
-Date: Wed, 08 May 2024 08:49:00 +0000
-Message-ID: <309994.r2045042371@nixpkgs.nixlore.dev>
-In-Reply-To: <309994@nixpkgs.nixlore.dev>
-References: <309994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 3.65 -> 3.66
+Date: Wed, 08 May 2024 08:50:24 +0000
+Message-ID: <309556.c2100080826@nixpkgs.nixlore.dev>
+In-Reply-To: <309556@nixpkgs.nixlore.dev>
+References: <309556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309994#pullrequestreview-2045042371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309556#issuecomment-2100080826
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 309556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+  1 package built:
+
+- seaweedfs

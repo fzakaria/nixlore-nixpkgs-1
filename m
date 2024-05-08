@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.23.6 -> 1.27.0
-Date: Wed, 08 May 2024 21:13:41 +0000
-Message-ID: <308638.c2101492473@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 21:47:35 +0000
+Message-ID: <308638.c2101536319@nixpkgs.nixlore.dev>
 In-Reply-To: <308638@nixpkgs.nixlore.dev>
 References: <308638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308638#issuecomment-2101492473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308638#issuecomment-2101536319
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308638` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 
@@ -23,12 +23,15 @@ Result of `nixpkgs-review pr 308638` run on aarch64-darwin [1](https://github.co
 - python312Packages.llama-index-readers-s3
 - python312Packages.llama-index-readers-s3.dist
 
-  181 packages built:
+  2 packages failed to build:
+
+- checkov
+- checkov.dist
+
+  179 packages built:
 
 - chatblade
 - chatblade.dist
-- checkov
-- checkov.dist
 - imaginer
 - llm (python311Packages.llm)
 - llm.dist (python311Packages.llm.dist)

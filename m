@@ -1,31 +1,47 @@
-From: "IFcoltransG" <IFcoltransG@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Appropriate package guidelines, for package requests
-Date: Wed, 08 May 2024 22:32:12 +0000
-Message-ID: <310220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coost: 3.0.0 -> 3.0.2, migrate to by-name
+Date: Wed, 08 May 2024 22:33:19 +0000
+Message-ID: <310221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310220
-X-GitHub-Login: IFcoltransG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310221
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Context**
-- I created a packaging request (#309024) which was closed.
-- The considerations for closing it seem fair, but I was not aware of those considerations before creating the issue.
-- I haven't been able to find guidelines, either linked from the README or CONTRIBUTING, for which types of projects are good fits to be packaged.
-- As a new NixOS user, I am relying on Nixpkgs while I learn how to make derivations.
-- I wasted maintainer time, as well as my own, in creating that issue.
+## Description of changes
 
-**Expectation**
-- I would expect to find a list of rough criteria that package requesters can check, to ensure their package is right for Nixpkgs. e.g. that it's actively maintained and using modern libraries.
+## Things done
 
-**Reality**
-- If that resource exists, it was not obvious on the README or CONTRIBUTING guides.
-
-**Relevance**
-- I would not have needed to waste maintainer time closing my request.
-- Would allow new NixOS users like myself to feel more comfortable and welcomed: giving confidence about whether their suggested packages are good fits for the repository in advance.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/310220
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310221
+base-commit: 7e8f8290ba4530e37c14a31ac5b8da43704382aa

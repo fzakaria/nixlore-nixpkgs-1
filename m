@@ -1,122 +1,117 @@
-From: "Bruno Rodrigues" <b-rodrigues@linux.fritz.box>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: 2023.12.1+402 -> 2024.04.1+738
-Date: Wed, 08 May 2024 14:42:38 +0000
-Message-ID: <310127.patch.d479b819a1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <310127@nixpkgs.nixlore.dev>
-References: <310127@nixpkgs.nixlore.dev>
+Subject: home-assistant extraComponents "worxlandroid" fails at runtime because of missing "pyworxcloud" dependency
+Date: Wed, 08 May 2024 14:43:58 +0000
+Message-ID: <310128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310127/commits/d479b819a1bddfc64a5ff8b040b6864ad536f613
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310128
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/rstudio/default.nix | 24 +++++++++++++++----
- .../editors/rstudio/use-system-node.patch     | 15 ------------
- 2 files changed, 19 insertions(+), 20 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 72c9ef5a2730..c7f2f45342bf 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , mkDerivation
- , fetchurl
-+, fetchpatch
- , fetchFromGitHub
- , makeDesktopItem
- , copyDesktopItems
-@@ -39,7 +40,7 @@
- 
- let
-   pname = "RStudio";
--  version = "2023.12.1+402";
-+  version = "2024.04.1+748";
-   RSTUDIO_VERSION_MAJOR = lib.versions.major version;
-   RSTUDIO_VERSION_MINOR = lib.versions.minor version;
-   RSTUDIO_VERSION_PATCH = lib.versions.patch version;
-@@ -50,8 +51,8 @@ let
-   src = fetchFromGitHub {
-     owner = "rstudio";
-     repo = "rstudio";
--    rev = version;
--    hash = "sha256-ecMzkpHazg8jEBz9wh8hqRX2UdziOC8b6F+3xxdugy0=";
-+    rev = "v" + version;
-+    hash = "sha256-fzxbhN9NdM0E2rxezj2BMEZ8obUbX0Zw8haDNmfAkWs=";
-   };
- 
-   mathJaxSrc = fetchurl {
-@@ -62,8 +63,8 @@ let
-   rsconnectSrc = fetchFromGitHub {
-     owner = "rstudio";
-     repo = "rsconnect";
--    rev = "v1.2.0";
--    hash = "sha256-ghRz4Frd+I9ShRNNOE/kdk9KjRCj0Z1mPnThueriiUY=";
-+    rev = "v1.2.2";
-+    hash = "sha256-wvM9Bm7Nb6yU9z0o+uF5lB2kdgjOW5wZSk6y48NPF2U=";
-   };
- 
-   # Ideally, rev should match the rstudio release name.
-@@ -118,6 +119,7 @@ in
-       "-DRSTUDIO_USE_SYSTEM_SOCI=ON"
-       "-DRSTUDIO_USE_SYSTEM_BOOST=ON"
-       "-DRSTUDIO_USE_SYSTEM_YAML_CPP=ON"
-+      "-DRSTUDIO_DISABLE_CHECK_FOR_UPDATES=ON"
-       "-DQUARTO_ENABLED=TRUE"
-       "-DPANDOC_VERSION=${pandoc.version}"
-       "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}/lib/rstudio"
-@@ -134,6 +136,13 @@ in
-       ./pandoc-nix-path.patch
-       ./use-system-quarto.patch
-       ./ignore-etc-os-release.patch
-+
-+      (fetchpatch {
-+        name = "use-system-yaml-patch";
-+        url = "https://github.com/rstudio/rstudio/commit/04de8ca8b83dcc7fee9fd65e6ef58c372489d5ef.patch";
-+        hash = "sha256-FHSSOPsw6AAYBj/fgNT6idyxvRj3SG+fbla0UDjug1Y=";
-+      })
-+
-     ];
- 
-     postPatch = ''
-@@ -182,6 +191,11 @@ in
- 
-       unzip -q ${mathJaxSrc} -d dependencies/mathjax-27
- 
-+     # As of Chocolate Cosmos, node 18.19.1 is used for runtime
-+     # 18.18.2 is still used for build
-+     # see https://github.com/rstudio/rstudio/commit/facb5cf1ab38fe77813aaf36590804e4f865d780
-+     mkdir -p dependencies/common/node/18.19.1
-+
-       mkdir -p dependencies/pandoc/${pandoc.version}
-       cp ${pandoc}/bin/pandoc dependencies/pandoc/${pandoc.version}/pandoc
- 
-diff --git a/pkgs/applications/editors/rstudio/use-system-node.patch b/pkgs/applications/editors/rstudio/use-system-node.patch
-index 6e0acf46dda0..5e8b2170da10 100644
---- a/pkgs/applications/editors/rstudio/use-system-node.patch
-+++ b/pkgs/applications/editors/rstudio/use-system-node.patch
-@@ -11,21 +11,6 @@ index d18362b..98cdd4c 100644
-  
-  # enable copilot
-  copilot-enabled=1
--diff --git a/src/cpp/server/CMakeLists.txt b/src/cpp/server/CMakeLists.txt
--index 30dd638..cb4a645 100644
----- a/src/cpp/server/CMakeLists.txt
--+++ b/src/cpp/server/CMakeLists.txt
--@@ -250,10 +250,6 @@ if (UNIX AND NOT APPLE)
--            DESTINATION ${RSERVER_SYSTEMD_DIR})
-- 
--    # install node
---   install(
---      DIRECTORY "${RSTUDIO_DEPENDENCIES_DIR}/common/node/${RSTUDIO_NODE_VERSION}/"
---      DESTINATION "${RSTUDIO_INSTALL_BIN}/node"
---      USE_SOURCE_PERMISSIONS)
-- 
-- elseif(APPLE)
-- 
- diff --git a/src/gwt/build.xml b/src/gwt/build.xml
- index 033d605..f1ee63d 100644
- --- a/src/gwt/build.xml
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure home-assistant
+```nix
+  services = {
+    home-assistant = {
+      enable = true;
+      openFirewall = true;
+      configWritable = true;
+      config = {
+        default_config = {};
+
+        http = {
+          server_host = [
+            "192.168.0.1"
+          ];
+        };
+      };
+
+      extraPackages =
+        python3Packages:
+          with python3Packages; [
+          ];
+
+      extraComponents = [
+        "worxlandroid"
+      ];
+    };
+  };
+```
+2. nixos-rebuild ...
+3. check home-assistant logs
+```
+Logger: homeassistant.setup
+Source: setup.py:322
+First occurred: 16:38:30 (1 occurrences)
+Last logged: 16:38:30
+
+Setup failed for custom integration 'landroid_cloud': Unable to import component: No module named 'pyworxcloud'
+Traceback (most recent call last):
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/setup.py", line 322, in _async_setup_component
+    component = await integration.async_get_component()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 996, in async_get_component
+    self._component_future.result()
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 976, in async_get_component
+    comp = await self.hass.async_add_import_executor_job(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/aav6i2sih47qjwz0shpl4mmpp877v16k-python3-3.12.3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 1036, in _get_component
+    ComponentProtocol, importlib.import_module(self.pkg_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/util/loop.py", line 144, in protected_loop_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/aav6i2sih47qjwz0shpl4mmpp877v16k-python3-3.12.3/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/var/lib/hass/custom_components/landroid_cloud/__init__.py", line 11, in <module>
+    from pyworxcloud import WorxCloud, exceptions
+ModuleNotFoundError: No module named 'pyworxcloud'
+```
+### Expected behavior
+no error
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-shell -p nix-info --run "nix-info -m"
+/nix/store/558iw5j1bk7z6wrg8cp96q2rx03jqj1v-stdenv-linux/setup: line 114: sopsImportKeysHook: command not found
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240505.25865a4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3pif36ks3f56py4wb1dkq6sh0nkf3ygj-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310128

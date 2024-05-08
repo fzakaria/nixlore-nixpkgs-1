@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonplus: init at 0.4.9
-Date: Sat, 04 May 2024 15:07:40 +0000
-Message-ID: <296126.merged.1714835260@nixpkgs.nixlore.dev>
-In-Reply-To: <296126@nixpkgs.nixlore.dev>
-References: <296126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deepin.dtk: move to libsForQt5.dtk; qt6Packages.dtk: init
+Date: Wed, 08 May 2024 03:39:40 +0000
+Message-ID: <296102.closed.1715139580@nixpkgs.nixlore.dev>
+In-Reply-To: <296102@nixpkgs.nixlore.dev>
+References: <296102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296126
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296102
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01567c6386d1ca1e0af7fd70dc659b1bd54f8135.
+Closed without merging.

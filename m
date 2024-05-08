@@ -1,56 +1,49 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/monado: add enableUltraleap option
-Date: Wed, 08 May 2024 15:23:32 +0000
-Message-ID: <310138.patch.7a7d1288181b@nixpkgs.nixlore.dev>
-In-Reply-To: <310138@nixpkgs.nixlore.dev>
-References: <310138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vp: 1.8 -> 1.8-unstable-2017-03-22
+Date: Wed, 08 May 2024 15:24:00 +0000
+Message-ID: <310139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310138/commits/7a7d1288181bc47a1461a71c22f79d780f30e9f1
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310139
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- nixos/modules/services/hardware/monado.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
-index 137b63c77420..619da063c7de 100644
---- a/nixos/modules/services/hardware/monado.nix
-+++ b/nixos/modules/services/hardware/monado.nix
-@@ -22,7 +22,11 @@ in
-   options.services.monado = {
-     enable = mkEnableOption "Monado user service";
- 
--    package = mkPackageOption pkgs "monado" { };
-+    package =
-+      mkPackageOption pkgs "monado" { }
-+      // mkOption {
-+        apply = pkg: pkg.override { ultraleapSupport = cfg.enableUltraleap; };
-+      };
- 
-     defaultRuntime = mkOption {
-       type = types.bool;
-@@ -52,6 +56,8 @@ in
-     highPriority =
-       mkEnableOption "high priority capability for monado-service"
-       // mkOption { default = true; };
-+
-+    enableUltraleap = mkEnableOption "Ultraleap hand tracking Monado driver and system service";
-   };
- 
-   config = mkIf cfg.enable {
-@@ -66,6 +72,10 @@ in
- 
-     services.udev.packages = with pkgs; [ xr-hardware ];
- 
-+    services.ultraleap = mkIf cfg.enableUltraleap {
-+      enable = mkDefault true;
-+    };
-+
-     systemd.user = {
-       services.monado = {
-         description = "Monado XR runtime service module";
+Related to https://github.com/NixOS/nixpkgs/pull/308379
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310139
+base-commit: b3590a77b8b5e67a2bbac22fa4ed50b84ffbef57

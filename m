@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "python3Packages.mayavi: disable for python 3.11"
-Date: Wed, 08 May 2024 16:30:15 +0000
-Message-ID: <310111.c2100961011@nixpkgs.nixlore.dev>
-In-Reply-To: <310111@nixpkgs.nixlore.dev>
-References: <310111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keto: init at 0.13.0-alpha.0
+Date: Wed, 08 May 2024 16:31:51 +0000
+Message-ID: <310141.c2100963779@nixpkgs.nixlore.dev>
+In-Reply-To: <310141@nixpkgs.nixlore.dev>
+References: <310141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310111#issuecomment-2100961011
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310141#issuecomment-2100963779
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.mayavi
-
-@ofborg build python312Packages.mayavi
+You need to pass down the package name in the attr, so the command will be `nix-build -A keto`

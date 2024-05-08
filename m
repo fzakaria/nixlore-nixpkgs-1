@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fscrypt-experimental: 0.3.4 -> 0.3.5
-Date: Wed, 08 May 2024 01:24:41 +0000
-Message-ID: <309995.patch.67d4f8af16e4@nixpkgs.nixlore.dev>
-In-Reply-To: <309995@nixpkgs.nixlore.dev>
-References: <309995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: init at 1.5.0
+Date: Wed, 08 May 2024 01:27:40 +0000
+Message-ID: <309859.rc1593272045@nixpkgs.nixlore.dev>
+In-Reply-To: <309859.patch.23375be5621f@nixpkgs.nixlore.dev>
+References: <309859@nixpkgs.nixlore.dev> <309859.patch.23375be5621f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309995/commits/67d4f8af16e4fdc478da50aeceba303cc41706c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309859#discussion_r1593272045
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fscrypt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Branch=${src.rev}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Version=${version}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.Revision=${src.rev}"
+> +    "-X=github.com/grafana/pyroscope/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "";
 
-diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-index 8b54a1f9a745..2cf5243422e1 100644
---- a/pkgs/os-specific/linux/fscrypt/default.nix
-+++ b/pkgs/os-specific/linux/fscrypt/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoModule rec {
-   pname = "fscrypt";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fscrypt";
-     rev = "v${version}";
--    hash = "sha256-4Im3YWhLs5Q+o4DtpSuSMuKtKqXaICL9/EB0q5um6mQ=";
-+    hash = "sha256-US1jw0XK1BcP037XPhttzBloDU62m4BVSIbsGs9LaJU=";
-   };
- 
-   postPatch = ''
-@@ -19,7 +19,7 @@ buildGoModule rec {
-       --replace "/usr/local" "$out"
-   '';
- 
--  vendorHash = "sha256-APW0XM6fTQOCw4tE1NA5VNN3fBUmsvn99NqqJnB3Q0s=";
-+  vendorHash = "sha256-FuVWV3Rimhd+Pm9wrKGLWQWtbP1hWvoWa22pQT+m2go=";
- 
-   doCheck = false;
- 
+```suggestion
+    description = "An open source continuous profiling platform";
+```

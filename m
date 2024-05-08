@@ -1,40 +1,59 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencomposite: unstable-2024-03-04 -> 0-unstable-2024-05-08
-Date: Wed, 08 May 2024 10:05:31 +0000
-Message-ID: <310066.patch.9a03c6630002@nixpkgs.nixlore.dev>
-In-Reply-To: <310066@nixpkgs.nixlore.dev>
-References: <310066@nixpkgs.nixlore.dev>
+Subject: caddy fails to build on platform riscv64
+Date: Wed, 08 May 2024 10:15:43 +0000
+Message-ID: <310067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310066/commits/9a03c6630002b4c35647daa65ee1d681159d5fd1
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310067
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/op/opencomposite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index cb6e6f8213cf..8e58c90dfdf6 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation {
-   pname = "opencomposite";
--  version = "unstable-2024-03-04";
-+  version = "0-unstable-2024-05-08";
- 
-   src = fetchFromGitLab {
-     owner = "znixian";
-     repo = "OpenOVR";
--    rev = "1bfdf67358add5f573efedbec1fa65d18b790e0e";
--    hash = "sha256-qF5oMI9B5a1oE2gQb/scbom/39Efccja0pTPHHaHMA8=";
-+    rev = "5ddd6024efafa82c7a432c9dd8a67e3d5c3f9b38";
-+    hash = "sha256-m6Xhi6xlDWiVqtYyxpQP2vp5JsB2EKsoXkmd0IYtPQ8=";
-   };
- 
-   nativeBuildInputs = [
+Caddy fails to build for riscv64
+```
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage ./cmd/caddy
+       > buildPhase completed in 41 seconds
+       > Running phase: installPhase
+       > /nix/store/75lnjrxbkj4s6mrd77lqnck64aik88sx-stdenv-linux/setup: line 119: /nix/store/gbvs2sikhr4rn6s5baxwy43y27vbq30s-caddy-riscv64-unknown-linux-gnu-2.7.6/bin/caddy: cannot execute binary file: Exec format error
+       > /nix/store/75lnjrxbkj4s6mrd77lqnck64aik88sx-stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310067

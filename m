@@ -1,55 +1,71 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.pyrad: fix build failing
-Date: Wed, 08 May 2024 19:35:53 +0000
-Message-ID: <310187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.pyrad: fix build failing
+Date: Wed, 08 May 2024 19:35:54 +0000
+Message-ID: <310187.patch.7e2cf7d35222@nixpkgs.nixlore.dev>
+In-Reply-To: <310187@nixpkgs.nixlore.dev>
+References: <310187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310187/commits/7e2cf7d35222dd912a0a3d16b9e0a42402e8c43a
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #309482
-
-## Description of changes
-
 - Failing on ZHF https://hydra.nixos.org/build/258464455
-- Fix `python3Packages.netaddr` to use the correct version
+- Fix netaddr to use the correct version
 - Fix use of deleted methods in python312 causing build fail
-
-## Things done
-
-`2.4` to `2.4-unstable-2023-06-13`
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyrad/default.nix          | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310187
-base-commit: bcd689277f0de79c60ba75642e00eea3f954aafa
+diff --git a/pkgs/development/python-modules/pyrad/default.nix b/pkgs/development/python-modules/pyrad/default.nix
+index 8a7074888716..7f96cb627008 100644
+--- a/pkgs/development/python-modules/pyrad/default.nix
++++ b/pkgs/development/python-modules/pyrad/default.nix
+@@ -6,7 +6,19 @@
+ , netaddr
+ , six
+ , unittestCheckHook
++, fetchPypi
+ }:
++let
++  netaddr_0_8_0 = netaddr.overridePythonAttrs (oldAttrs: rec {
++    version = "0.8.0";
++
++    src = fetchPypi {
++      pname = "netaddr";
++      inherit version;
++      hash = "sha256-1sxXx6B7HZ0ukXqos2rozmHDW6P80bg8oxxaDuK1okM=";
++    };
++  });
++in
+ 
+ buildPythonPackage rec {
+   pname = "pyrad";
+@@ -33,14 +45,21 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    netaddr
++    netaddr_0_8_0
+     six
+   ];
+-
+   preCheck = ''
+     substituteInPlace tests/testServer.py \
+-      --replace "def testBind(self):" "def dontTestBind(self):" \
+-      --replace "def testBindv6(self):" "def dontTestBindv6(self):"
++      --replace-warn "def testBind(self):" "def dontTestBind(self):" \
++      --replace-warn "def testBindv6(self):" "def dontTestBindv6(self):" \
++
++    # A lot of test methods have been deprecated since Python 3.1
++    # and have been removed in Python 3.12.
++    # https://docs.python.org/3/whatsnew/3.11.html#pending-removal-in-python-3-12
++    substituteInPlace tests/*.py \
++      --replace-quiet "self.failUnless"   "self.assertTrue" \
++      --replace-quiet "self.failIf"       "self.assertFalse" \
++      --replace-quiet "self.assertEquals" "self.assertEqual"
+   '';
+ 
+   nativeCheckInputs = [

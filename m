@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
-Date: Mon, 06 May 2024 13:50:43 +0000
-Message-ID: <292148.c2096068129@nixpkgs.nixlore.dev>
-In-Reply-To: <292148@nixpkgs.nixlore.dev>
-References: <292148@nixpkgs.nixlore.dev>
+Subject: Re: FIDO2 fails on firefox
+Date: Wed, 08 May 2024 23:16:02 +0000
+Message-ID: <292134.c2101648164@nixpkgs.nixlore.dev>
+In-Reply-To: <292134@nixpkgs.nixlore.dev>
+References: <292134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#issuecomment-2096068129
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-2101648164
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi @ThePinkUnicorn6, 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3891
+Could you check if on your configuration.nix you have libu2f-host on your udev rules?
+
+```
+    udev = {
+      packages = with pkgs; [ libfido2 fuse ];
+    };
+```
+
+libfido has a lot of udev rules for fido2/webauthn hardware under `/etc/udev/rules.d/70-u2f.rules`

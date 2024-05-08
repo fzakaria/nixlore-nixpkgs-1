@@ -1,53 +1,62 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] komac: 2.1.0 -> 2.2.1
-Date: Wed, 08 May 2024 02:18:49 +0000
-Message-ID: <310006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] komac: 2.1.0 -> 2.2.1
+Date: Wed, 08 May 2024 02:18:50 +0000
+Message-ID: <310006.patch.263d44469384@nixpkgs.nixlore.dev>
+In-Reply-To: <310006@nixpkgs.nixlore.dev>
+References: <310006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310006/commits/263d44469384a8b70558d5829c1e2e34f7b4a152
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/russellbanks/Komac/compare/v2.1.0...v2.2.1
-
-Since 2.2.0, it requires OpenSSL in Linux build https://github.com/russellbanks/Komac/releases/tag/v2.2.0
-
->OpenSSL is now used on Linux rather than rustls as it was causing some issues for Linux users. These binaries will now be noticably smaller, but will require OpenSSL to be installed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ko/komac/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310006
-base-commit: e48a418291e5ec45c87c9795e6daae945ad421e6
+diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
+index 3a87faa3c4ab..b15fc902b256 100644
+--- a/pkgs/by-name/ko/komac/package.nix
++++ b/pkgs/by-name/ko/komac/package.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, pkg-config
++, openssl
+ , rustPlatform
+ , darwin
+ , testers
+@@ -8,12 +10,12 @@
+ }:
+ 
+ let
+-  version = "2.1.0";
++  version = "2.2.1";
+   src = fetchFromGitHub {
+     owner = "russellbanks";
+     repo = "Komac";
+     rev = "v${version}";
+-    hash = "sha256-L8UYpNqjRyqf4hPQwD9LaXWu6jYaP34yTwTxcqg+e2U=";
++    hash = "sha256-dPX8/JUQ+vugd+M/jIjBf4/sNbac0FVQ0obhyAAGI84=";
+   };
+ in
+ rustPlatform.buildRustPackage {
+@@ -21,9 +23,13 @@ rustPlatform.buildRustPackage {
+ 
+   pname = "komac";
+ 
+-  cargoHash = "sha256-J4QZzbyDr4SDt6LlAy9ZdpqgIufZCZHmOC9eu70wMsM=";
++  cargoHash = "sha256-CDPN90X3m/9FRLolAVCIcAuajZbB5OAgLcFXq2ICS8g=";
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [
++  nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
++
++  buildInputs = lib.optionals stdenv.isLinux [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 

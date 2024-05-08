@@ -1,41 +1,112 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.apfs: 0.3.8 -> 0.3.9
-Date: Wed, 08 May 2024 14:49:01 +0000
-Message-ID: <310130.patch.21bd69a51e79@nixpkgs.nixlore.dev>
-In-Reply-To: <310130@nixpkgs.nixlore.dev>
-References: <310130@nixpkgs.nixlore.dev>
+Subject: home-assistant extraComponents "mopidy" fails at runtime because of missing "mopidyapi" dependency
+Date: Wed, 08 May 2024 14:49:49 +0000
+Message-ID: <310131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310130/commits/21bd69a51e79f61e396eaacc767fcde3e39c81b3
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310131
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.9
----
- pkgs/os-specific/linux/apfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
-index 68265f9f826c..8d34d57d4f24 100644
---- a/pkgs/os-specific/linux/apfs/default.nix
-+++ b/pkgs/os-specific/linux/apfs/default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  tag = "0.3.8";
-+  tag = "0.3.9";
- in
- stdenv.mkDerivation {
-   pname = "apfs";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-     owner = "linux-apfs";
-     repo = "linux-apfs-rw";
-     rev = "v${tag}";
--    hash = "sha256-I/wuS4//bUiUW8NGW6aNVPzDtuY2lMUeFiv5y2c7TYY=";
-+    hash = "sha256-KZ/B3sR9x58DTUeHUI0ZPW6bb7vFkPMVXaEZ25m3cP0=";
-   };
- 
-   hardeningDisable = [ "pic" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure home-assistant
+```nix
+  services = {
+    home-assistant = {
+      enable = true;
+      openFirewall = true;
+      configWritable = true;
+      config = {
+        default_config = {};
+
+        http = {
+          server_host = [
+            "192.168.0.1"
+          ];
+        };
+      };
+
+      extraPackages =
+        python3Packages:
+          with python3Packages; [
+          ];
+
+      extraComponents = [
+        "mopidy"
+      ];
+    };
+  };
+```
+2. nixos-rebuild
+3. check home-assistant logs
+```
+Setup failed for custom integration 'mopidy': Unable to import component: No module named 'mopidyapi'
+Traceback (most recent call last):
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/setup.py", line 322, in _async_setup_component
+    component = await integration.async_get_component()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 996, in async_get_component
+    self._component_future.result()
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 976, in async_get_component
+    comp = await self.hass.async_add_import_executor_job(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/aav6i2sih47qjwz0shpl4mmpp877v16k-python3-3.12.3/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/loader.py", line 1036, in _get_component
+    ComponentProtocol, importlib.import_module(self.pkg_path)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/xmd4wgr1imr96431h81ral37v5aqxkq8-homeassistant-2024.5.0/lib/python3.12/site-packages/homeassistant/util/loop.py", line 144, in protected_loop_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/aav6i2sih47qjwz0shpl4mmpp877v16k-python3-3.12.3/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/var/lib/hass/custom_components/mopidy/__init__.py", line 4, in <module>
+    from mopidyapi import MopidyAPI
+ModuleNotFoundError: No module named 'mopidyapi'
+```
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-shell -p nix-info --run "nix-info -m"
+/nix/store/558iw5j1bk7z6wrg8cp96q2rx03jqj1v-stdenv-linux/setup: line 114: sopsImportKeysHook: command not found
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.30, NixOS, 24.05 (Uakari), 24.05.20240505.25865a4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/3pif36ks3f56py4wb1dkq6sh0nkf3ygj-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310131

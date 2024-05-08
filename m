@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight-gui: init at unstable-2023-02-21
-Date: Wed, 08 May 2024 13:52:51 +0000
-Message-ID: <286973.merged.1715176371@nixpkgs.nixlore.dev>
-In-Reply-To: <286973@nixpkgs.nixlore.dev>
-References: <286973@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `haskell-language-server` with GHC 9.6.4
+Date: Wed, 08 May 2024 20:40:13 +0000
+Message-ID: <286893.c2101393953@nixpkgs.nixlore.dev>
+In-Reply-To: <286893@nixpkgs.nixlore.dev>
+References: <286893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286973
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286893#issuecomment-2101393953
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4e3ee2e61c02e1571e1ba425d9bec402a5eb574.
+It works now, closing

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.safety: fix build, disabled tests
-Date: Wed, 08 May 2024 14:31:15 +0000
-Message-ID: <309973.merged.1715178675@nixpkgs.nixlore.dev>
-In-Reply-To: <309973@nixpkgs.nixlore.dev>
-References: <309973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-cim: fix build on LLVM
+Date: Wed, 08 May 2024 14:32:58 +0000
+Message-ID: <309961.r2045860865@nixpkgs.nixlore.dev>
+In-Reply-To: <309961@nixpkgs.nixlore.dev>
+References: <309961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309961#pullrequestreview-2045860865
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 194dbb8e6798784c162ebb0e7954abb7ccb4c097.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

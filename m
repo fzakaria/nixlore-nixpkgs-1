@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-namebar-plugin: drop
-Date: Wed, 08 May 2024 18:46:09 +0000
-Message-ID: <310170.r2046409406@nixpkgs.nixlore.dev>
-In-Reply-To: <310170@nixpkgs.nixlore.dev>
-References: <310170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pgadmin 8.6
+Date: Wed, 08 May 2024 18:50:33 +0000
+Message-ID: <310140.r2046417973@nixpkgs.nixlore.dev>
+In-Reply-To: <310140@nixpkgs.nixlore.dev>
+References: <310140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310170#pullrequestreview-2046409406
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310140#pullrequestreview-2046417973
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

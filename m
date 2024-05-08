@@ -1,56 +1,61 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "python3Packages.mayavi: disable for python 3.11"
-Date: Wed, 08 May 2024 13:35:20 +0000
-Message-ID: <310111.patch.bc72be2e10c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mayavi: mark as broken
+Date: Wed, 08 May 2024 13:35:21 +0000
+Message-ID: <310111.patch.58be3dc4d0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <310111@nixpkgs.nixlore.dev>
 References: <310111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310111/commits/bc72be2e10c8df053351ca9c3a4eb4048d300384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310111/commits/58be3dc4d0b56445426703d4831d554855b8cd27
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 956abdcaeefa5e8f8306004ec8f3c8b347f9b622.
 ---
- pkgs/development/python-modules/mayavi/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                 | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mayavi/default.nix | 5 +++++
+ pkgs/top-level/python-packages.nix                 | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index a34f98cdae39..1eebee06cfa5 100644
+index 1eebee06cfa5..ad41d36ee027 100644
 --- a/pkgs/development/python-modules/mayavi/default.nix
 +++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -10,7 +10,6 @@
+@@ -10,6 +10,7 @@
  , pygments
  , pyqt5
  , pythonOlder
--, pythonAtLeast
++, pythonAtLeast
  , traitsui
  , vtk
  , wrapQtAppsHook
-@@ -20,7 +19,8 @@ buildPythonPackage rec {
+@@ -17,6 +18,7 @@
+ 
+ buildPythonPackage rec {
    pname = "mayavi";
++  # TODO: Remove meta.broken on next release.
    version = "4.8.1";
    format = "setuptools";
--  disabled = pythonOlder "3.8" || pythonAtLeast "3.11";
-+
-+  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
+@@ -85,5 +87,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/enthought/mayavi";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ knedlsepp ];
++    # Should be fixed in a version from after March 26, see:
++    # https://github.com/enthought/mayavi/issues/1284#issuecomment-2020631244
++    broken = pythonAtLeast "3.12";
+   };
+ }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2b19b976c0a..a3c50bc5ef32 100644
+index a3c50bc5ef32..042766b122ba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7253,7 +7253,8 @@ self: super: with self; {
+@@ -7253,7 +7253,7 @@ self: super: with self; {
    maya = callPackage ../development/python-modules/maya { };
  
    mayavi = pkgs.libsForQt5.callPackage ../development/python-modules/mayavi {
--    inherit (self) buildPythonPackage pythonOlder pythonAtLeast pyface pygments numpy packaging vtk traitsui envisage apptools pyqt5;
-+    inherit buildPythonPackage pythonOlder;
-+    inherit (self) pyface pygments numpy packaging vtk traitsui envisage apptools pyqt5;
+-    inherit buildPythonPackage pythonOlder;
++    inherit buildPythonPackage pythonOlder pythonAtLeast;
+     inherit (self) pyface pygments numpy packaging vtk traitsui envisage apptools pyqt5;
    };
  
-   mayim = callPackage ../development/python-modules/mayim { };

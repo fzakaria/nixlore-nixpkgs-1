@@ -1,13 +1,13 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Tue, 07 May 2024 20:51:11 +0000
-Message-ID: <302136.rc1593080372@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 07:12:42 +0000
+Message-ID: <302136.rc1593503851@nixpkgs.nixlore.dev>
 In-Reply-To: <302136.rc1591404448@nixpkgs.nixlore.dev>
 References: <302136@nixpkgs.nixlore.dev> <302136.rc1591404448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1593080372
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1593503851
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      settings = {
 > +        APP_URL = cfg.virtualHost;
 
-In that case, the `virtualHost` is no longer actually a virtual host compatible option. I would leave it as is, as I feel like with weird string replacements we remove options from end users rather than enabling them to configure it appropriately.
+The only thing this string replacement does is removes the "http(s)://" string from the front and the trailing backslash from the virtual host. It's nothing more than a sanity check. If the virtual host definition doesn't have "http(s)://" in the front then the string remains unmodified.
+
+But I get your point. I think what might be done is that I'll make sure that the `APP_URL` option is explicitly documented and the `virtualHost` option by default is set to the same as the `APP_URL` without the "http(s)://", which I think is saner.

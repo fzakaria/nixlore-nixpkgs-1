@@ -1,53 +1,50 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xml-security-c: fix build on darwin, format, small clean up
-Date: Wed, 08 May 2024 12:45:50 +0000
-Message-ID: <310099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xml-security-c: format with nixfmt
+Date: Wed, 08 May 2024 12:45:51 +0000
+Message-ID: <310099.patch.e7d0b599e140@nixpkgs.nixlore.dev>
+In-Reply-To: <310099@nixpkgs.nixlore.dev>
+References: <310099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310099/commits/e7d0b599e1401b1c95c5332e4a43e3b5c0b250fe
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: #309482
-
-I don't have a darwin machine, so I'm just working based on logs, but in theory this PR should fix the build on darwin.
-
-Let's wait for OfBorg or someone who has a darwin machine to test compilation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/xml-security-c/default.nix        | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310099
-base-commit: 27ac1e134fb503a5d7ea1675670dc12227f6ec18
+diff --git a/pkgs/development/libraries/xml-security-c/default.nix b/pkgs/development/libraries/xml-security-c/default.nix
+index 6be958d7d24d..2209e7275d62 100644
+--- a/pkgs/development/libraries/xml-security-c/default.nix
++++ b/pkgs/development/libraries/xml-security-c/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchurl, xalanc, xercesc, openssl, pkg-config }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  xalanc,
++  xercesc,
++  openssl,
++  pkg-config,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xml-security-c";
+@@ -16,7 +24,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ xalanc xercesc openssl ];
++
++  buildInputs = [
++    xalanc
++    xercesc
++    openssl
++  ];
+ 
+   meta = {
+     homepage = "https://santuario.apache.org/";

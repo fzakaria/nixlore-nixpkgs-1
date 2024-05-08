@@ -1,27 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Wed, 08 May 2024 08:39:55 +0000
-Message-ID: <309911.c2100061410@nixpkgs.nixlore.dev>
-In-Reply-To: <309911@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.5.4 -> 0.5.6
+Date: Wed, 08 May 2024 08:40:59 +0000
+Message-ID: <309955.c2100063360@nixpkgs.nixlore.dev>
+In-Reply-To: <309955@nixpkgs.nixlore.dev>
+References: <309955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-2100061410
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309955#issuecomment-2100063360
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving this back to draft. This needs to cook a bit more.
+I have submitted an upstream fix here: https://github.com/dynobo/normcap/pull/640
 
-But just keeping this PR around for notes and feedback
-
-I just realized a pretty serious defect:
-
-soft-reboot re-execs into `SYSTEMD_BINARY_PATH`   (Or into `/run/nextroot/$SYSTEMD_BINARY_PATH` if it exists) (https://github.com/systemd/systemd/blob/18303adcd3a9b16339008b5fa909a7c09247072d/src/core/main.c#L1942)
-
-but we set `SYSTEMD_BINARY_PATH=/run/current-system/systemd/lib/systemd` https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/default.nix#L799
-
-which  means soft-reboot doesn't execute the new systemd version but into the old one.
-
-Maybe we _do_ need to do the `/run/nextroot` population instead
+Perhaps we can backport this to fix `normcap` on Wayland desktops besides GNOME.

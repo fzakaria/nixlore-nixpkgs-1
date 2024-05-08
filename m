@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.granite7: 7.4.0 -> 7.5.0
-Date: Wed, 08 May 2024 12:42:59 +0000
-Message-ID: <309830.merged.1715172179@nixpkgs.nixlore.dev>
-In-Reply-To: <309830@nixpkgs.nixlore.dev>
-References: <309830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
+Date: Wed, 08 May 2024 12:44:05 +0000
+Message-ID: <310053.c2100495718@nixpkgs.nixlore.dev>
+In-Reply-To: <310053@nixpkgs.nixlore.dev>
+References: <310053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309830
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053#issuecomment-2100495718
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ac1e134fb503a5d7ea1675670dc12227f6ec18.
+Relevant: #286188
+
+Currently that PR is also modifying the `pkgs/applications/networking/instant-messengers/signal-desktop/default.nix`

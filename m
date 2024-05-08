@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.shimmy: init at 1.3.0, python311Packages.dm-control: init at 1.0.19, python311Packages.noxe-xunitmp: init at 0.4.1
-Date: Wed, 08 May 2024 00:40:51 +0000
-Message-ID: <309980.r2044418996@nixpkgs.nixlore.dev>
-In-Reply-To: <309980@nixpkgs.nixlore.dev>
-References: <309980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: run with --in-process-gpu flag
+Date: Wed, 08 May 2024 00:45:18 +0000
+Message-ID: <309975.c2099529900@nixpkgs.nixlore.dev>
+In-Reply-To: <309975@nixpkgs.nixlore.dev>
+References: <309975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980#pullrequestreview-2044418996
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309975#issuecomment-2099529900
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ugh I hate all the electron/chromium flags that exist with like no documentation lol, there's probably more applied in the Tetrio code itself that messes with all of this, I wonder if any of those could be the actual root cause of the issue.
+
+Should we make sure that this doesn't cause any performance regressions on more systems without this issue?

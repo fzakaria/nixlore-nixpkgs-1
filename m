@@ -1,31 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] openrocket: fix url
-Date: Wed, 08 May 2024 18:19:10 +0000
-Message-ID: <310169.patch.17e5c8831d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python312Packages.dnfile: fix url
+Date: Wed, 08 May 2024 18:19:11 +0000
+Message-ID: <310169.patch.1e11f4625a75@nixpkgs.nixlore.dev>
 In-Reply-To: <310169@nixpkgs.nixlore.dev>
 References: <310169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310169/commits/17e5c8831d3cebf4e339d9a17aa2627b983dac95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310169/commits/1e11f4625a7535e217ab6039de5bc089c80663b6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrocket/package.nix | 2 +-
+ pkgs/development/python-modules/dnfile/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
-index 384d84d9fa45..b8d83dd8b30d 100644
---- a/pkgs/by-name/op/openrocket/package.nix
-+++ b/pkgs/by-name/op/openrocket/package.nix
-@@ -60,7 +60,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     changelog = "https://github.com/openrocket/openrocket/releases/tag/${finalAttrs.src.rev}";
-     description = "Model-rocketry aerodynamics and trajectory simulation software";
--    homepage = "openrocket.info";
-+    homepage = "https://openrocket.info";
-     license = lib.licenses.gpl3Plus;
-     mainProgram = "openrocket";
-     maintainers = with lib.maintainers; [ tomasajt ];
+diff --git a/pkgs/development/python-modules/dnfile/default.nix b/pkgs/development/python-modules/dnfile/default.nix
+index 40b97b6b6d8a..950f1bb45672 100644
+--- a/pkgs/development/python-modules/dnfile/default.nix
++++ b/pkgs/development/python-modules/dnfile/default.nix
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Module to parse .NET executable files";
+-    homepage = "hhttps://github.com/malwarefrank/dnfile";
++    homepage = "https://github.com/malwarefrank/dnfile";
+     changelog = "https://github.com/malwarefrank/dnfile/blob/v${version}/HISTORY.rst";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];

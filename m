@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.27.6 -> 1.27.7
-Date: Wed, 08 May 2024 16:40:22 +0000
-Message-ID: <310149.patch.3fb880f33724@nixpkgs.nixlore.dev>
-In-Reply-To: <310149@nixpkgs.nixlore.dev>
-References: <310149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keto: init at 0.13.0-alpha.0
+Date: Wed, 08 May 2024 16:42:05 +0000
+Message-ID: <310141.c2100983824@nixpkgs.nixlore.dev>
+In-Reply-To: <310141@nixpkgs.nixlore.dev>
+References: <310141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310149/commits/3fb880f337248535fe73eae1564d4d1a634d7b64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310141#issuecomment-2100983824
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DontEatOreo when I rename it from default.nix to package.nix, the build crashes with
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 99d2f65bf14c..2535675c6497 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,13 +13,13 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.27.6";
-+      version = "1.27.7";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-BZAje6dA3wmJ6feHWIYPPYTA3sp1WGwl4MjUJS7iZCo=";
-+        hash = "sha256-Y/gwQfb3ShOsXsNLomtqUlmYaw7FQQ6IUN1fHSYOouQ=";
-       };
- 
-       vendorHash = "sha256-xVSSFFTqU7jww8YTeXKfa3096c2FmEgkcXvuqFHb12E=";
+`error: getting status of '/home/vlad/nixpkgs/pkgs/by-name/ke/keto/default.nix': No such file or directory`
+
+EDIT: everything's fine, my bad

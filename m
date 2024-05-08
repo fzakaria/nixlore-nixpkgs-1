@@ -1,19 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ags: 1.8.0 -> 1.8.2
-Date: Wed, 08 May 2024 03:22:06 +0000
-Message-ID: <309806.c2099666521@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 03:22:10 +0000
+Message-ID: <309806.r2044554996@nixpkgs.nixlore.dev>
 In-Reply-To: <309806@nixpkgs.nixlore.dev>
 References: <309806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806#issuecomment-2099666521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309806#pullrequestreview-2044554996
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309806` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ags
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

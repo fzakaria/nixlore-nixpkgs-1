@@ -1,88 +1,67 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.reportlab-qrcode: init at 0.1.6
-Date: Wed, 08 May 2024 09:39:56 +0000
-Message-ID: <310062.patch.3507f1341790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless-asn-qr-codes: init at 0.2.0
+Date: Wed, 08 May 2024 09:39:57 +0000
+Message-ID: <310062.patch.c8ccbc21cbb0@nixpkgs.nixlore.dev>
 In-Reply-To: <310062@nixpkgs.nixlore.dev>
 References: <310062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310062/commits/3507f1341790d0d12f7defb538e078022c36fe36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310062/commits/c8ccbc21cbb013b5c138b3293df276b856807c02
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../reportlab-qrcode/default.nix              | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/reportlab-qrcode/default.nix
+ .../pa/paperless-asn-qr-codes/package.nix     | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/pa/paperless-asn-qr-codes/package.nix
 
-diff --git a/pkgs/development/python-modules/reportlab-qrcode/default.nix b/pkgs/development/python-modules/reportlab-qrcode/default.nix
+diff --git a/pkgs/by-name/pa/paperless-asn-qr-codes/package.nix b/pkgs/by-name/pa/paperless-asn-qr-codes/package.nix
 new file mode 100644
-index 000000000000..97d1e9d13732
+index 000000000000..1661d7a5a485
 --- /dev/null
-+++ b/pkgs/development/python-modules/reportlab-qrcode/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/pa/paperless-asn-qr-codes/package.nix
+@@ -0,0 +1,42 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, wheel
-+, qrcode
-+, reportlab
-+, pillow
-+, pytest
-+, pyzbar
++, python3
++, fetchFromGitHub
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "reportlab-qrcode";
-+  version = "0.1.6";
++python3.pkgs.buildPythonApplication rec {
++  pname = "paperless-asn-qr-codes";
++  version = "0.2.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-m/oeuA797MEBOJBIG157VIa7TbEbRRVK/O8Arz/oO/o=";
++  src = fetchFromGitHub {
++    owner = "entropia";
++    repo = "paperless-asn-qr-codes";
++    rev = "v${version}";
++    hash = "sha256-/xCU6xDrmhkua4Iw/BCzhOuqO5GT/0rTJ+Y59wuMz6E=";
 +  };
++
++  prePatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "\"argparse\"," ""
++  '';
 +
 +  nativeBuildInputs = [
-+    setuptools
-+    wheel
++    python3.pkgs.hatch-vcs
++    python3.pkgs.hatchling
 +  ];
 +
-+  propagatedBuildInputs = [
-+    qrcode
++  propagatedBuildInputs = with python3.pkgs; [
 +    reportlab
++    reportlab-qrcode
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    testing = [
-+      pillow
-+      pytest
-+      pyzbar
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "reportlab_qrcode" ];
++  pythonImportsCheck = [ "paperless_asn_qr_codes" ];
 +
 +  meta = with lib; {
-+    description = "Allows to create QR codes for use with the ReportLab PDF library";
-+    homepage = "https://pypi.org/project/reportlab-qrcode/";
-+    license = licenses.mit;
++    description = "Command line utility for generating ASN labels for paperless with both a human-readable representation, as well as a QR code for machine consumption";
++    homepage = "https://github.com/entropia/paperless-asn-qr-codes";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ xanderio ];
++    mainProgram = "paperless-asn-qr-codes";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 652113ae8bd1..956130024ca7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13119,6 +13119,8 @@ self: super: with self; {
- 
-   reportlab = callPackage ../development/python-modules/reportlab { };
- 
-+  reportlab-qrcode = callPackage ../development/python-modules/reportlab-qrcode { };
-+
-   repoze-lru = callPackage ../development/python-modules/repoze-lru { };
- 
-   repoze-sphinx-autointerface = callPackage ../development/python-modules/repoze-sphinx-autointerface { };

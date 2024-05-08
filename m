@@ -1,15 +1,25 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.shimmy: init at 1.3.0, python311Packages.dm-control: init at 1.0.19, python311Packages.noxe-xunitmp: init at 0.4.1
-Date: Wed, 08 May 2024 11:37:24 +0000
-Message-ID: <309980.c2100379174@nixpkgs.nixlore.dev>
-In-Reply-To: <309980@nixpkgs.nixlore.dev>
-References: <309980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
+Date: Wed, 08 May 2024 11:38:15 +0000
+Message-ID: <310053.rc1593887795@nixpkgs.nixlore.dev>
+In-Reply-To: <310053.rc1593779010@nixpkgs.nixlore.dev>
+References: <310053@nixpkgs.nixlore.dev> <310053.rc1593779010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980#issuecomment-2100379174
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053#discussion_r1593887795
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you update the PR title to include all three packages so it's clearer what is being added
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -2,5 +2,7 @@
+>    signal-desktop = if hostPlatform.system == "aarch64-linux"
+>      then callPackage ./signal-desktop-aarch64.nix { }
+>      else callPackage ./signal-desktop.nix { };
+> -  signal-desktop-beta = callPackage ./signal-desktop-beta.nix{ };
+> +  signal-desktop-beta = if hostPlatform.system == "x86_64-linux"
+> +    then callPackage ./signal-desktop-beta.nix { }
+> +    else { };
+
+Good idea. Implemented.

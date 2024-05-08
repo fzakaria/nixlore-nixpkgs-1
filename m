@@ -1,21 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Wed, 08 May 2024 08:22:48 +0000
-Message-ID: <309595.c2100023140@nixpkgs.nixlore.dev>
-In-Reply-To: <309595@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix linking with `lld` 17+
+Date: Wed, 08 May 2024 08:27:12 +0000
+Message-ID: <309887.c2100031572@nixpkgs.nixlore.dev>
+In-Reply-To: <309887@nixpkgs.nixlore.dev>
+References: <309887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2100023140
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309887#issuecomment-2100031572
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 309595` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > Has this one been reported upstream?
 > 
-> 74 packages marked as broken and skipped:
-> 1101 packages failed to build:
-> 96 packages built:
+> As far as I can tell it hasn't but I'm not sure I'm looking in the right places (is this [mailing list](https://lists.gnu.org/archive/html/bug-ncurses/) where `ncurses` issues are reported?).
 
-My 128 GB memory + 50GB swap machine went out of memory :). Restarted now.
+I think that's correct.  Mind reporting it?

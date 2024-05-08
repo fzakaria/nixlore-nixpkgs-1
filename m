@@ -1,17 +1,22 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxqt.libfm-qt: 2.0.1 -> 2.0.2
-Date: Wed, 08 May 2024 21:41:17 +0000
-Message-ID: <310175.r2046776999@nixpkgs.nixlore.dev>
-In-Reply-To: <310175@nixpkgs.nixlore.dev>
-References: <310175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.fuzzytm: 2.0.5 -> 2.0.9
+Date: Wed, 08 May 2024 21:41:39 +0000
+Message-ID: <310174.c2101528402@nixpkgs.nixlore.dev>
+In-Reply-To: <310174@nixpkgs.nixlore.dev>
+References: <310174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310175#pullrequestreview-2046776999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310174#issuecomment-2101528402
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 310174` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python312Packages.fuzzytm
+- python312Packages.fuzzytm.dist

@@ -1,100 +1,28 @@
-From: "John (Github)" <48443038+wangxiaoerYah@users.noreply.github.com>
+From: "pomcom" <pomcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] halo: init at 2.15.1
-Date: Wed, 08 May 2024 17:19:19 +0000
-Message-ID: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
-In-Reply-To: <310156@nixpkgs.nixlore.dev>
-References: <310156@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vmware-workstation
+Date: Wed, 08 May 2024 17:22:03 +0000
+Message-ID: <310121.c2101055053@nixpkgs.nixlore.dev>
+In-Reply-To: <310121@nixpkgs.nixlore.dev>
+References: <310121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156/commits/9c91790c187bfe10c5d001aca6f6fcc65c1e068d
-X-GitHub-Login: wangxiaoerYah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310121#issuecomment-2101055053
+X-GitHub-Login: pomcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-halo: init at 2.15.1 (add notes.)
+It looks to me as if the download via https://download3.vmware.com/ is no longer supported. 
 
-halo: init at 2.15.1
----
- pkgs/by-name/ha/halo/package.nix | 72 ++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/ha/halo/package.nix
+![image](https://github.com/NixOS/nixpkgs/assets/35217302/51f8d2d8-d3d5-49e5-955f-f4b1a66c4d79)
 
-diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-new file mode 100644
-index 000000000000..bbe71993674a
---- /dev/null
-+++ b/pkgs/by-name/ha/halo/package.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+  # official jre size is 500MB, but temurin-jre-bin is 100MB.
-+, temurin-jre-bin
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "halo";
-+  version = "2.15.1";
-+  src = fetchurl {
-+    url = "https://github.com/halo-dev/halo/releases/download/v${version}/${pname}-${version}.jar";
-+    hash = "sha256-6qgbUXd0E38Rhv0Jf1qP54yJhQiB1a/Jr1FYw3bC4qI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    temurin-jre-bin
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  unpackPhase = ''
-+    cp $src halo.jar
-+    # Extract the jar file.
-+    # Because jar vs extract, jar startup time is 4s slower than extract.
-+    java -Djarmode=tools -jar halo.jar extract --layers --launcher
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/halo
-+    find halo -type d -empty -delete
-+    for target in halo/*; do
-+      cp -r $target/* $out/share/halo
-+    done
-+
-+    # 'HALO_WORK_DIR'
-+    # Set the working directory for halo, then plug-ins and other content will be stored in this directory.
-+    # Note: that the '/' symbol is not required at the end of the path.
-+    # default: /var/lib/halo
-+    # 'JVM_OPTS'
-+    # Note: 'apache.lucene' requires us to set HotspotVMOptions.
-+    # You can override this via environment variables.
-+    # default: -Xms256m -Xmx256m
-+    # 'SPRING_CONFIG_LOCATION'
-+    # Note: 'spring.config.location' is used to specify the configuration file location.
-+    # Warning: This variable is based on "HALO_WORK_DIR", you do not need and should not set or override it.
-+    mkdir -p $out/bin
-+    makeWrapper ${temurin-jre-bin}/bin/java $out/bin/halo \
-+      --chdir $out/share/halo \
-+      --set-default HALO_WORK_DIR "/var/lib/halo" \
-+      --set-default JVM_OPTS "-Xms256m -Xmx256m" \
-+      --set SPRING_CONFIG_LOCATION "optional:classpath:/;optional:file:\`\$HALO_WORK_DIR\`/" \
-+      --add-flags "-server \$JVM_OPTS" \
-+      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.halo.run";
-+    description = "Self-hosted dynamic blogging program";
-+    maintainers = with lib.maintainers; [ yah ];
-+    license = lib.licenses.gpl3Only;
-+    platforms = [ "aarch64-linux" "x86_64-linux" ];
-+    mainProgram = "halo";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+}
+The download button now links to:
+https://customerconnect.vmware.com/site-maintenance)
+
+![image](https://github.com/NixOS/nixpkgs/assets/35217302/78f629a1-0f32-401d-a4fa-c463b7b4ec45)
+
+If I understand the following entry correctly, the binary download will remain and will be available again after the move?
+https://knowledge.broadcom.com/external/article?legacyId=97841
+
+https://store-us.vmware.com/workstation_buy_dual
+![image](https://github.com/NixOS/nixpkgs/assets/35217302/99ee0229-bb91-419b-a85f-82de839ecdd1)

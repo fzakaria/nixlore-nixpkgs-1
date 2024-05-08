@@ -1,38 +1,38 @@
-From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.type-infer: add required dep py3langid
-Date: Wed, 08 May 2024 12:36:50 +0000
-Message-ID: <310095.patch.8d2671255151@nixpkgs.nixlore.dev>
-In-Reply-To: <310095@nixpkgs.nixlore.dev>
-References: <310095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dropbox: refactor
+Date: Wed, 08 May 2024 12:41:37 +0000
+Message-ID: <310087.c2100491142@nixpkgs.nixlore.dev>
+In-Reply-To: <310087@nixpkgs.nixlore.dev>
+References: <310087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310095/commits/8d26712551512a758f5606d852650145839be01f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310087#issuecomment-2100491142
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/type-infer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 310087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/type-infer/default.nix b/pkgs/development/python-modules/type-infer/default.nix
-index 1e1021503100..b94b06e8a1cb 100644
---- a/pkgs/development/python-modules/type-infer/default.nix
-+++ b/pkgs/development/python-modules/type-infer/default.nix
-@@ -10,6 +10,7 @@
- , numpy
- , pandas
- , psutil
-+, py3langid
- , python-dateutil
- , scipy
- , toml
-@@ -48,6 +49,7 @@ buildPythonPackage rec {
-     numpy
-     pandas
-     psutil
-+    py3langid
-     python-dateutil
-     scipy
-     toml
+  2 packages failed to build:
+
+- baserow
+- baserow.dist
+
+  13 packages built:
+
+- authentik
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.dropbox
+- python311Packages.dropbox.dist
+- python311Packages.dropbox.doc
+- tandoor-recipes
+
+`baserow` is already broken on master.

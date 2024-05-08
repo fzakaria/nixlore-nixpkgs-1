@@ -1,19 +1,27 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imposm: init at 0.12.0
-Date: Wed, 08 May 2024 01:27:07 +0000
-Message-ID: <309062.r2044459477@nixpkgs.nixlore.dev>
-In-Reply-To: <309062@nixpkgs.nixlore.dev>
-References: <309062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
+Date: Wed, 08 May 2024 01:42:01 +0000
+Message-ID: <309100.rc1593279075@nixpkgs.nixlore.dev>
+In-Reply-To: <309100.rc1593138748@nixpkgs.nixlore.dev>
+References: <309100@nixpkgs.nixlore.dev> <309100.rc1593138748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309062#pullrequestreview-2044459477
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100#discussion_r1593279075
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/as/astro-language-server/package.nix b/pkgs/by-name/as/astro-language-server/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +, stdenvNoCC
+> +, jq
+> +, moreutils
+> +, nodePackages
+> +, cacert
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-LGTM :)
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Fixed this

@@ -1,101 +1,53 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "eboskma" <eboskma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracexec: Packaging improvements from #310158
-Date: Wed, 08 May 2024 17:32:45 +0000
-Message-ID: <310158.patch.57bf7a089624@nixpkgs.nixlore.dev>
-In-Reply-To: <310158@nixpkgs.nixlore.dev>
-References: <310158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coredns: run go mod tidy in modBuildPhase
+Date: Wed, 08 May 2024 17:33:43 +0000
+Message-ID: <310159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310158/commits/57bf7a089624bf59ba7322e3dc08019c85be6399
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159
+X-GitHub-Login: eboskma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tracexec/package.nix | 51 ++++++++++++++++++++++------
- 1 file changed, 41 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-index 055644424b5a..c64094e85223 100644
---- a/pkgs/by-name/tr/tracexec/package.nix
-+++ b/pkgs/by-name/tr/tracexec/package.nix
-@@ -1,37 +1,68 @@
- {
-   lib,
--  rustPlatform,
-+  stdenv,
-   fetchFromGitHub,
-+  rustPlatform,
-+  cargo-about,
-+  nix-update-script,
- }:
--
--rustPlatform.buildRustPackage rec {
-+let
-   pname = "tracexec";
-   version = "0.2.2";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
- 
-   src = fetchFromGitHub {
-     owner = "kxxt";
-     repo = "tracexec";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-X2hLaBndeYLBMnDe2MT4pgZiPj0COHG2uTvAbW+JVd4=";
-   };
- 
-   cargoHash = "sha256-3xANOv+A4soDcKMINy+RnI8l6uS3koZpw3CMIUCmK5A=";
- 
--  # Remove test binaries and only retain tracexec
-+  nativeBuildInputs = [
-+    cargo-about
-+  ];
-+
-+  # Remove RiscV64 specialisation when this is fixed:
-+  # * https://github.com/NixOS/nixpkgs/pull/310158#pullrequestreview-2046944158
-+  # * https://github.com/rust-vmm/seccompiler/pull/72
-+  cargoBuildFlags = lib.optional stdenv.hostPlatform.isRiscV64 "--no-default-features";
-+
-+  preBuild = ''
-+    sed -i '1ino-clearly-defined = true' about.toml  # disable network requests
-+    cargo about generate --config about.toml -o THIRD_PARTY_LICENSES.HTML about.hbs
-+  '';
-+
-+  # Tests don't work for native non-x86 compilation
-+  # because upstream overrides the name of the linker executables,
-+  # see https://github.com/NixOS/nixpkgs/pull/310158#issuecomment-2118845043
-+  doCheck = stdenv.hostPlatform.isx86_64;
-+
-+  checkFlags = [
-+    "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (needs `CAP_SYS_PTRACE`)
-+    "--skip=tracer::test::tracer_emits_exec_event" # needs `/bin/true`
-+  ];
-+
-   postInstall = ''
-+    # Remove test binaries (e.g. `empty-argv`, `corrupted-envp`) and only retain `tracexec`
-     find "$out/bin" -type f \! -name tracexec -print0 | xargs -0 rm -v
-+
-+    install -Dm644 LICENSE -t "$out/share/licenses/${pname}/"
-+    install -Dm644 THIRD_PARTY_LICENSES.HTML -t "$out/share/licenses/${pname}/"
-   '';
- 
--  # ptrace is not allowed in sandbox
--  doCheck = false;
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-+    changelog = "https://github.com/kxxt/tracexec/blob/v${version}/CHANGELOG.md";
-     description = "A small utility for tracing execve{,at} and pre-exec behavior";
-     homepage = "https://github.com/kxxt/tracexec";
--    changelog = "https://github.com/kxxt/tracexec/blob/${src.rev}/CHANGELOG.md";
--    license = lib.licenses.gpl2;
--    maintainers = with lib.maintainers; [ fpletz ];
-+    license = lib.licenses.gpl2Plus;
-     mainProgram = "tracexec";
-+    maintainers = with lib.maintainers; [ fpletz nh2 ];
-     platforms = lib.platforms.linux;
-   };
- }
+Fixes #307750
+
+Go complains about missing go.sum entries when `externalPlugins` is used.
+
+Please note that I am far from a go expert, so if this is a big no-no I apologize.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310159
+base-commit: 4f554f0ff09c4cd34ca201c759c29008d1010eac

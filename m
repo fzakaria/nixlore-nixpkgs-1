@@ -1,27 +1,27 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Wed, 08 May 2024 13:16:10 +0000
-Message-ID: <309585.rc1594016666@nixpkgs.nixlore.dev>
-In-Reply-To: <309585.rc1592704565@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev> <309585.rc1592704565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlfmt: 0.12.0 -> 0.12.1
+Date: Wed, 08 May 2024 13:22:50 +0000
+Message-ID: <309773.rc1594026182@nixpkgs.nixlore.dev>
+In-Reply-To: <309773.rc1592171302@nixpkgs.nixlore.dev>
+References: <309773@nixpkgs.nixlore.dev> <309773.rc1592171302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#discussion_r1594016666
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309773#discussion_r1594026182
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -141,6 +143,28 @@ in {
+> diff --git a/pkgs/development/tools/yamlfmt/default.nix b/pkgs/development/tools/yamlfmt/default.nix
+> @@ -2,13 +2,13 @@
 > [...]
-> +          package = mkOption {
-> +            type = types.package;
-> +            default = pkgs.protontricks;
-> +            defaultText = literalExpression "pkgs.protontricks";
-> +            apply = protontricks: protontricks.overrideAttrs (prev: {
-> +              makeWrapperArgs = prev.makeWrapperArgs ++ (lib.optional (cfg.extraCompatPackages != [ ])
-> +                "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPath}");
-> +            });
+>      owner = "google";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-hT5+7WaFl19iIdXWFPD82BE9z/2wzHKJJvVE4ZpZwsk=";
+> +    sha256 = "sha256-VAXDkD4JLoiTomCNtuex/ZEAZtWDEEg5cxETYemvQW8=";
+>    };
+>  
+>    vendorHash = "sha256-UfULQw7wAEJjTFp6+ACF5Ki04eFKeUEgmbt1c8pUolA=";
 
-Then again, why is it used for the steam package?
+Nice.

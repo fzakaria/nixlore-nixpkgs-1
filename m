@@ -1,27 +1,19 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yamlfmt: 0.12.0 -> 0.12.1
-Date: Wed, 08 May 2024 13:22:50 +0000
-Message-ID: <309773.rc1594026182@nixpkgs.nixlore.dev>
-In-Reply-To: <309773.rc1592171302@nixpkgs.nixlore.dev>
-References: <309773@nixpkgs.nixlore.dev> <309773.rc1592171302@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 13:23:32 +0000
+Message-ID: <309773.r2045651711@nixpkgs.nixlore.dev>
+In-Reply-To: <309773@nixpkgs.nixlore.dev>
+References: <309773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309773#discussion_r1594026182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309773#pullrequestreview-2045651711
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yamlfmt/default.nix b/pkgs/development/tools/yamlfmt/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      owner = "google";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "sha256-hT5+7WaFl19iIdXWFPD82BE9z/2wzHKJJvVE4ZpZwsk=";
-> +    sha256 = "sha256-VAXDkD4JLoiTomCNtuex/ZEAZtWDEEg5cxETYemvQW8=";
->    };
->  
->    vendorHash = "sha256-UfULQw7wAEJjTFp6+ACF5Ki04eFKeUEgmbt1c8pUolA=";
+Approved.
 
-Nice.
+Optionally, migrate this to by-name.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

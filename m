@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.2 -> 4.1.3
-Date: Wed, 08 May 2024 20:06:42 +0000
-Message-ID: <310186.c2101339322@nixpkgs.nixlore.dev>
-In-Reply-To: <310186@nixpkgs.nixlore.dev>
-References: <310186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xml-tooling-c: adopt, migrate to by-name, refactor
+Date: Wed, 08 May 2024 20:07:13 +0000
+Message-ID: <310147.r2046543245@nixpkgs.nixlore.dev>
+In-Reply-To: <310147@nixpkgs.nixlore.dev>
+References: <310147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310186#issuecomment-2101339322
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310147#pullrequestreview-2046543245
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

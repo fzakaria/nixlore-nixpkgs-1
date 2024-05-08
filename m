@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.shimmy: init at 1.3.0, python311Packages.dm-control: init at 1.0.19, python311Packages.noxe-xunitmp: init at 0.4.1
-Date: Wed, 08 May 2024 12:42:02 +0000
-Message-ID: <309980.merged.1715172122@nixpkgs.nixlore.dev>
-In-Reply-To: <309980@nixpkgs.nixlore.dev>
-References: <309980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
+Date: Wed, 08 May 2024 12:42:16 +0000
+Message-ID: <310053.rc1593967733@nixpkgs.nixlore.dev>
+In-Reply-To: <310053.rc1593779010@nixpkgs.nixlore.dev>
+References: <310053@nixpkgs.nixlore.dev> <310053.rc1593779010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053#discussion_r1593967733
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f86695fbdb6b508931a96edb8ab55c4866ba39f6.
+> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+> @@ -2,5 +2,7 @@
+>    signal-desktop = if hostPlatform.system == "aarch64-linux"
+>      then callPackage ./signal-desktop-aarch64.nix { }
+>      else callPackage ./signal-desktop.nix { };
+> -  signal-desktop-beta = callPackage ./signal-desktop-beta.nix{ };
+> +  signal-desktop-beta = if hostPlatform.system == "x86_64-linux"
+> +    then callPackage ./signal-desktop-beta.nix { }
+> +    else { };
+
+Please use `targetPlatform.system` over `hostPlatform.system` because `targetPlatform.system` is the platform for which you are building, while `hostPlatform.system` is the platform where the build is happening.

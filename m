@@ -1,54 +1,70 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pgadmin 8.6
-Date: Wed, 08 May 2024 15:27:19 +0000
-Message-ID: <310140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.libgravatar: init at 1.0.4
+Date: Wed, 08 May 2024 15:27:20 +0000
+Message-ID: <310140.patch.43396e552aee@nixpkgs.nixlore.dev>
+In-Reply-To: <310140@nixpkgs.nixlore.dev>
+References: <310140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310140/commits/43396e552aee214419b3d29b5abe134456de46c8
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update of pgadmin.
-Includes new package [libgravatar](https://github.com/pabluk/libgravatar).
-
-[Release notes](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes_8_6.html)
-
-Fix for CVE-2024-4216 and CVE-2024-4215.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ .../python-modules/libgravatar/default.nix    | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libgravatar/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310140
-base-commit: fb5e2a5aeee22314402ca49ed232d100b777684a
+diff --git a/pkgs/development/python-modules/libgravatar/default.nix b/pkgs/development/python-modules/libgravatar/default.nix
+new file mode 100644
+index 000000000000..f246f61a75a0
+--- /dev/null
++++ b/pkgs/development/python-modules/libgravatar/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "libgravatar";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "pabluk";
++    repo = "libgravatar";
++    rev = "refs/tags/${version}";
++    hash = "sha256-rJv/jfdT+JldxR0kKtXQLOI5wXQYSQRWJnqwExwWjTA=";
++  };
++
++  nativeBuildInputs = with python3Packages; [ setuptools ];
++
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "libgravatar" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/pabluk/libgravatar";
++    description = "A library that provides a Python 3 interface for the Gravatar API";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ gador ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eaf6f19ae2fb..cc9abb7f979c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6638,6 +6638,8 @@ self: super: with self; {
+     inherit (pkgs.config) cudaSupport;
+   };
+ 
++  libgravatar = callPackage ../development/python-modules/libgravatar { };
++
+   libiio = (toPythonModule (pkgs.libiio.override {
+     pythonSupport = true;
+     inherit python;

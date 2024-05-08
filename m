@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.37.5 -> 0.37.6
-Date: Wed, 08 May 2024 21:53:30 +0000
-Message-ID: <310215.patch.3dce926637af@nixpkgs.nixlore.dev>
-In-Reply-To: <310215@nixpkgs.nixlore.dev>
-References: <310215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.FinanceQuote: 1.60 -> 1.61
+Date: Wed, 08 May 2024 21:54:38 +0000
+Message-ID: <310106.r2046800298@nixpkgs.nixlore.dev>
+In-Reply-To: <310106@nixpkgs.nixlore.dev>
+References: <310106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310215/commits/3dce926637afa80181c042561fa0956939d65cd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310106#pullrequestreview-2046800298
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/consul-template/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
-index 5494b699ed4a..d9571cfcaa8d 100644
---- a/pkgs/tools/system/consul-template/default.nix
-+++ b/pkgs/tools/system/consul-template/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "consul-template";
--  version = "0.37.5";
-+  version = "0.37.6";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "consul-template";
-     rev = "v${version}";
--    hash = "sha256-vUNOk0lvlI2K8tIgQVWDDkTwvO5gh9xnkdkx//vP1/U=";
-+    hash = "sha256-YkhU8BFSQpYUfgB5CxtaRJOghfH1uu1gpvArIeWHXEI=";
-   };
- 
-   vendorHash = "sha256-3Z8EiO48+OAg/TnoKUuokLBSXnUUrxe8ZgE1nrILFSg=";
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

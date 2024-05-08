@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crc: 2.34.1 -> 2.36.0
-Date: Wed, 08 May 2024 13:24:49 +0000
-Message-ID: <310107.patch.17386ebad2cc@nixpkgs.nixlore.dev>
-In-Reply-To: <310107@nixpkgs.nixlore.dev>
-References: <310107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-gtk-theme: 7.3.0 -> 8.0.0
+Date: Wed, 08 May 2024 13:25:27 +0000
+Message-ID: <310108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310107/commits/17386ebad2cce6d1d39b2c443f2596a0f6ab1d04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310108
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+https://github.com/elementary/stylesheet/compare/7.3.0...8.0.0
 
-diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-index ef9d7a173b26..18f9b852a243 100644
---- a/pkgs/by-name/cr/crc/package.nix
-+++ b/pkgs/by-name/cr/crc/package.nix
-@@ -7,16 +7,16 @@
- }:
- 
- let
--  openShiftVersion = "4.15.3";
-+  openShiftVersion = "4.15.12";
-   okdVersion = "4.15.0-0.okd-2024-02-23-163410";
--  microshiftVersion = "4.15.3";
-+  microshiftVersion = "4.15.12";
-   podmanVersion = "4.4.4";
-   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
--  gitCommit = "b470b5f68269c93abee8d7139cbd3e3fe3419f93";
--  gitHash = "sha256-80B6eGPnAAeUdKzk9/8VDHjv9tUh85rZSki9PSzqVvg=";
-+  gitCommit = "27c493c19b7f396931c3b94cc3367f572e6af04a";
-+  gitHash = "sha256-uxp3DVYbbjKf1Cjj7GCf9QBxFq3K136k51eymD0U018=";
- in
- buildGoModule rec {
--  version = "2.34.1";
-+  version = "2.36.0";
-   pname = "crc";
- 
-   src = fetchFromGitHub {
+(I plan to land this before #312449)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310108
+base-commit: a10842c7f0343bad733d039c72cf15a6ca0d1eb4

@@ -1,15 +1,29 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] percona: restructure releases according to upstream release policy
+Subject: Re: [PATCH 0/2] python312Packages.pysigma-backend-opensearch: 1.0.1 -> 1.0.2
 Date: Wed, 08 May 2024 09:06:13 +0000
-Message-ID: <309953.c2100112183@nixpkgs.nixlore.dev>
-In-Reply-To: <309953@nixpkgs.nixlore.dev>
-References: <309953@nixpkgs.nixlore.dev>
+Message-ID: <310047.rc1593693428@nixpkgs.nixlore.dev>
+In-Reply-To: <310047.patch.6d4eb100e283@nixpkgs.nixlore.dev>
+References: <310047@nixpkgs.nixlore.dev> <310047.patch.6d4eb100e283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309953#issuecomment-2100112183
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310047#discussion_r1593693428
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now also run our [extended internal NixOS test](https://github.com/flyingcircusio/fc-nixos/pull/1004) against this PR, which verifies e.g. that xtrabackup works.
+> diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
+> @@ -21,24 +22,21 @@ buildPythonPackage rec {
+> [...]
+> -  ];
+> +  pythonRelaxDeps = [ "pysigma" ];
+>  
+> -  nativeBuildInputs = [
+> -    poetry-core
+> -    pythonRelaxDepsHook
+> -  ];
+> +  build-syste = [ poetry-core ];
+
+```suggestion
+  build-system = [ poetry-core ];
+```

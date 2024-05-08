@@ -1,34 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libndp: fix cross compilation to musl
-Date: Wed, 08 May 2024 08:55:38 +0000
-Message-ID: <310050.patch.2b3d191a28dc@nixpkgs.nixlore.dev>
-In-Reply-To: <310050@nixpkgs.nixlore.dev>
-References: <310050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.5.4 -> 0.5.6
+Date: Wed, 08 May 2024 08:56:56 +0000
+Message-ID: <309955.c2100094239@nixpkgs.nixlore.dev>
+In-Reply-To: <309955@nixpkgs.nixlore.dev>
+References: <309955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310050/commits/2b3d191a28dc8ba81adae4ccfa8e2d93c9c89f35
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309955#issuecomment-2100094239
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assume that malloc works properly if cross compiling.
----
- pkgs/development/libraries/libndp/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
-index b04b22da1236..436045da89fb 100644
---- a/pkgs/development/libraries/libndp/default.nix
-+++ b/pkgs/development/libraries/libndp/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
-+  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+  ];
-+
-   meta = with lib; {
-     homepage = "http://libndp.org/";
-     description = "Library for Neighbor Discovery Protocol";
+It was first introduced by https://github.com/dynobo/normcap/commit/6b6e3516a33375bbdd82ae65fd0d8ec1b06184c4, which is only part of 0.5.5

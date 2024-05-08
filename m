@@ -1,42 +1,27 @@
-From: "Ian M. Jones" <ian@ianmjones.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wails: 2.8.1 -> 2.8.2
-Date: Wed, 08 May 2024 22:00:23 +0000
-Message-ID: <310217.patch.2bd868a110fc@nixpkgs.nixlore.dev>
-In-Reply-To: <310217@nixpkgs.nixlore.dev>
-References: <310217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pyrad: fix build failing
+Date: Wed, 08 May 2024 22:13:20 +0000
+Message-ID: <310187.rc1594759723@nixpkgs.nixlore.dev>
+In-Reply-To: <310187.patch.982fe358cae9@nixpkgs.nixlore.dev>
+References: <310187@nixpkgs.nixlore.dev> <310187.patch.982fe358cae9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310217/commits/2bd868a110fc9caecc32863e1c1f1912928765f8
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310187#discussion_r1594759723
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wails/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyrad/default.nix b/pkgs/development/python-modules/pyrad/default.nix
+> @@ -28,33 +41,34 @@ buildPythonPackage rec {
+> [...]
+> -      --replace "def testBindv6(self):" "def dontTestBindv6(self):"
+> +      --replace-warn "def testBind(self):" "def dontTestBind(self):" \
+> +      --replace-warn "def testBindv6(self):" "def dontTestBindv6(self):" \
+> +
+> +    # A lot of test methods have been deprecated since Python 3.1
+> +    # and have been removed in Python 3.12.
+> +    # https://docs.python.org/3/whatsnew/3.11.html#pending-removal-in-python-3-12
+> +    substituteInPlace tests/*.py \
 
-diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
-index 7ebd579ae2df..9a158be022f3 100644
---- a/pkgs/development/tools/wails/default.nix
-+++ b/pkgs/development/tools/wails/default.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule rec {
-   pname = "wails";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "wailsapp";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yIoCKnYKky+BlMjGBNRk0lKyxr3UWMdRsvyW2KUItBk=";
-+    hash = "sha256-oJ/kxYphBTXxt7Da1x4GW/a78YV+m32iC/4N3MDjU/A=";
-   } + "/v2";
- 
--  vendorHash = "sha256-6QFnLuRnSzIqkQkK1qg7VBYxwjK8fSQWz5RxpuyutoY=";
-+  vendorHash = "sha256-15Vo4AKmd9qOF0ea1klTlrXJOUs+IHvsNT2rw4R7ZiU=";
- 
-   proxyVendor = true;
- 
+we should create PR upstream

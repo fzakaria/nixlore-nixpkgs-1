@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 3.5.6 -> 4.0.0
-Date: Wed, 08 May 2024 21:49:09 +0000
-Message-ID: <310071.r2046786721@nixpkgs.nixlore.dev>
-In-Reply-To: <310071@nixpkgs.nixlore.dev>
-References: <310071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.1.0 -> 5.1.1
+Date: Wed, 08 May 2024 21:51:28 +0000
+Message-ID: <310192.merged.1715205088@nixpkgs.nixlore.dev>
+In-Reply-To: <310192@nixpkgs.nixlore.dev>
+References: <310192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310071#pullrequestreview-2046786721
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310192
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as 623069cd159d408cf136c215574e58bb14df1fee.

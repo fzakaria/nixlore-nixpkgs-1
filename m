@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] SDL: adoptions and refactors
-Date: Wed, 08 May 2024 03:21:40 +0000
-Message-ID: <308379.c2099666214@nixpkgs.nixlore.dev>
-In-Reply-To: <308379@nixpkgs.nixlore.dev>
-References: <308379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] trealla: 2.34.0 -> 2.51.7
+Date: Wed, 08 May 2024 03:55:06 +0000
+Message-ID: <308416.c2099690646@nixpkgs.nixlore.dev>
+In-Reply-To: <308416@nixpkgs.nixlore.dev>
+References: <308416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#issuecomment-2099666214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308416#issuecomment-2099690646
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hell, another mass rebuild...
+Hey, it becomes worse. The original expression is broken too!

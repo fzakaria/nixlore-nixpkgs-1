@@ -1,57 +1,66 @@
 From: "Philip Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sgx-azure-dcap-client: fix warnings
-Date: Wed, 08 May 2024 18:44:03 +0000
-Message-ID: <310179.patch.8b050cc91144@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sgx-ssl: openssl: 3.0.12 -> 3.0.13
+Date: Wed, 08 May 2024 18:44:04 +0000
+Message-ID: <310179.patch.3dd129f7db85@nixpkgs.nixlore.dev>
 In-Reply-To: <310179@nixpkgs.nixlore.dev>
 References: <310179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310179/commits/8b050cc91144446f957656b2cc1bcfffae2ab11d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310179/commits/3dd129f7db85e75c407cd09bbfc714ebfb4c2b3e
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/sgx/azure-dcap-client/default.nix          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/sgx/ssl/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-index c21f8ea8a644..99e5c4b1a09c 100644
---- a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-+++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-@@ -16,7 +16,7 @@ let
-     find "$out" -mindepth 1 -delete
-     cp ${lib.concatStringsSep " " list} "$out/"
-   '';
--  headers = linkFarmFromDrvs "azure-dcpa-client-intel-headers" [
-+  headers = linkFarmFromDrvs "azure-dcap-client-intel-headers" [
-     (fetchFromGitHub rec {
-       name = "${repo}-headers";
-       owner = "intel";
-@@ -69,8 +69,8 @@ stdenv.mkDerivation rec {
-     find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
+diff --git a/pkgs/os-specific/linux/sgx/ssl/default.nix b/pkgs/os-specific/linux/sgx/ssl/default.nix
+index 94d7e20b21c4..73cde2e030af 100644
+--- a/pkgs/os-specific/linux/sgx/ssl/default.nix
++++ b/pkgs/os-specific/linux/sgx/ssl/default.nix
+@@ -10,7 +10,7 @@
+ }:
+ let
+   sgxVersion = sgx-sdk.versionTag;
+-  opensslVersion = "3.0.12";
++  opensslVersion = "3.0.13";
+ in
+ stdenv.mkDerivation {
+   pname = "sgx-ssl" + lib.optionalString debug "-debug";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+     let
+       opensslSourceArchive = fetchurl {
+         url = "https://www.openssl.org/source/openssl-${opensslVersion}.tar.gz";
+-        hash = "sha256-+Tyejt3l6RZhGd4xdV/Ie0qjSGNmL2fd/LoU0La2m2E=";
++        hash = "sha256-iFJXU/edO+wn0vp8ZqoLkrOqlJja/ZPXz6SzeAza4xM=";
+       };
+     in
+     ''
+@@ -39,8 +39,8 @@ stdenv.mkDerivation {
  
-     substitute src/Linux/Makefile{.in,} \
--      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
--      --replace '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
-+      --replace-fail '##CURLINC##' '${curl.dev}/include/curl/' \
-+      --replace-fail '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
+     # Skip the tests. Build and run separately (see below).
+     substituteInPlace Linux/sgx/Makefile \
+-      --replace '$(MAKE) -C $(TEST_DIR) all' \
+-                'bash -c "true"'
++      --replace-fail '$(MAKE) -C $(TEST_DIR) all' \
++                     'bash -c "true"'
    '';
  
-   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
-@@ -84,11 +84,11 @@ stdenv.mkDerivation rec {
-   # $(nix-build -A sgx-azure-dcap-client.tests.suite)/bin/tests
-   passthru.tests.suite = callPackage ./test-suite.nix { };
+   nativeBuildInputs = [
+@@ -71,11 +71,11 @@ stdenv.mkDerivation {
+     SIM = callPackage ./tests.nix { sgxMode = "SIM"; inherit opensslVersion; };
+   };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Interfaces between SGX SDKs and the Azure Attestation SGX Certification Cache";
-     homepage = "https://github.com/microsoft/azure-dcap-client";
+     description = "Cryptographic library for Intel SGX enclave applications based on OpenSSL";
+     homepage = "https://github.com/intel/intel-sgx-ssl";
 -    maintainers = with maintainers; [ phlip9 trundle veehaitch ];
 +    maintainers = with lib.maintainers; [ phlip9 trundle veehaitch ];
      platforms = [ "x86_64-linux" ];
--    license = [ licenses.mit ];
-+    license = [ lib.licenses.mit ];
+-    license = [ licenses.bsd3 licenses.openssl ];
++    license = with lib.licenses; [ bsd3 openssl ];
    };
  }

@@ -1,21 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
-Date: Wed, 08 May 2024 19:23:40 +0000
-Message-ID: <309595.r2046474933@nixpkgs.nixlore.dev>
-In-Reply-To: <309595@nixpkgs.nixlore.dev>
-References: <309595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgbinder: 1.1.38 -> 1.1.39
+Date: Wed, 08 May 2024 19:29:03 +0000
+Message-ID: <310015.r2046483363@nixpkgs.nixlore.dev>
+In-Reply-To: <310015@nixpkgs.nixlore.dev>
+References: <310015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#pullrequestreview-2046474933
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310015#pullrequestreview-2046483363
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes are good.
+Waydroid still works, LGTM.
 
-I was not able to finish `nixpkgs-review` due too many packages required to be built.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Reviewed-by: CajuM <CajuM@users.noreply.github.com>

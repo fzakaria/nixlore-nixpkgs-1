@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
-Date: Wed, 08 May 2024 12:44:05 +0000
-Message-ID: <310053.c2100495718@nixpkgs.nixlore.dev>
-In-Reply-To: <310053@nixpkgs.nixlore.dev>
-References: <310053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matugen: init at 2.2.0
+Date: Wed, 08 May 2024 12:46:10 +0000
+Message-ID: <309592.c2100499477@nixpkgs.nixlore.dev>
+In-Reply-To: <309592@nixpkgs.nixlore.dev>
+References: <309592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053#issuecomment-2100495718
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309592#issuecomment-2100499477
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant: #286188
-
-Currently that PR is also modifying the `pkgs/applications/networking/instant-messengers/signal-desktop/default.nix`
+It failed to build this package, at least in my environment, so I think it should be added `SystemConfiguration`. However, I don't know if this happens in other environments, so it would be better to have tests from others.

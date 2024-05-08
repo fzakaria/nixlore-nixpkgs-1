@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 5.1.4 -> 6.0.0
-Date: Wed, 08 May 2024 08:59:18 +0000
-Message-ID: <309657.c2100099351@nixpkgs.nixlore.dev>
-In-Reply-To: <309657@nixpkgs.nixlore.dev>
-References: <309657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.65 -> 1.11.66
+Date: Wed, 08 May 2024 09:01:04 +0000
+Message-ID: <309963.c2100102650@nixpkgs.nixlore.dev>
+In-Reply-To: <309963@nixpkgs.nixlore.dev>
+References: <309963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309657#issuecomment-2100099351
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309963#issuecomment-2100102650
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3898
+@ofborg eval

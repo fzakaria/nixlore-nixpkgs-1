@@ -1,27 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
-Date: Wed, 08 May 2024 18:20:49 +0000
-Message-ID: <309718.rc1594459209@nixpkgs.nixlore.dev>
-In-Reply-To: <309718.rc1594314838@nixpkgs.nixlore.dev>
-References: <309718@nixpkgs.nixlore.dev> <309718.rc1594314838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Wed, 08 May 2024 18:20:51 +0000
+Message-ID: <309911.rc1594459228@nixpkgs.nixlore.dev>
+In-Reply-To: <309911.rc1593187512@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev> <309911.rc1593187512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#discussion_r1594459209
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#discussion_r1594459228
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    gcc
-> +    bison
-> +    flex
-> +    readline
-> +    ncurses
-> +  ];
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -110,6 +110,8 @@
+>  }
+>  
+>  if ($action eq "boot") {
+> +    # /run/next-system/activate is called when systemctl soft-reboot is called
+> +    system("@coreutils@/bin/ln", "-sfn", "$toplevel", "/run/next-system") == 0 or exit 1;
 
-It broke for darwin, so i'll try `"CC=${stdenv.cc.targetPrefix}cc"`
+Doesn't seem necessary. The point of `next-system` is to have a link to activate on soft-reboot, and a `switch` will have already activated the new system. Even on a `soft-reboot`, reactivation shouldn't be necessary.

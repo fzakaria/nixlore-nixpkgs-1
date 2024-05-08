@@ -1,17 +1,16 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 220.240321.0 -> 227.240502.0
-Date: Wed, 08 May 2024 16:56:19 +0000
-Message-ID: <308537.r2046180057@nixpkgs.nixlore.dev>
-In-Reply-To: <308537@nixpkgs.nixlore.dev>
-References: <308537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] SDL: adoptions and refactors
+Date: Wed, 08 May 2024 19:30:19 +0000
+Message-ID: <308379.c2101283160@nixpkgs.nixlore.dev>
+In-Reply-To: <308379@nixpkgs.nixlore.dev>
+References: <308379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308537#pullrequestreview-2046180057
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#issuecomment-2101283160
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+I have fixed them I suppose.
+I will stack them here.

@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] SDL: adoptions and refactors
-Date: Wed, 08 May 2024 21:06:13 +0000
-Message-ID: <308379.rc1594680245@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 21:37:21 +0000
+Message-ID: <308379.rc1594719769@nixpkgs.nixlore.dev>
 In-Reply-To: <308379.rc1594678336@nixpkgs.nixlore.dev>
 References: <308379@nixpkgs.nixlore.dev> <308379.rc1594678336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#discussion_r1594680245
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308379#discussion_r1594719769
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "vp";
 > +    maintainers = with lib.maintainers; [ AndersonTores ];
 
-I think it's better to use the `a -> b` commit message schema for onscripter-en, even if it is a downgrade
+This is not even a downgrade, since the version was misleading. But OK.

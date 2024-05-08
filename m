@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.2.0 -> 1.2.1
-Date: Wed, 08 May 2024 18:11:47 +0000
-Message-ID: <310165.c2101142909@nixpkgs.nixlore.dev>
-In-Reply-To: <310165@nixpkgs.nixlore.dev>
-References: <310165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyenphase: 1.20.2 -> 1.20.3
+Date: Wed, 08 May 2024 18:13:15 +0000
+Message-ID: <310167.c2101147309@nixpkgs.nixlore.dev>
+In-Reply-To: <310167@nixpkgs.nixlore.dev>
+References: <310167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310165#issuecomment-2101142909
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310167#issuecomment-2101147309
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310165` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.enphase_envoy
+- python311Packages.pyenphase
+- python311Packages.pyenphase.dist
+- python312Packages.pyenphase
+- python312Packages.pyenphase.dist

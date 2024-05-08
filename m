@@ -1,27 +1,17 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: fix linking with `lld` 17+
-Date: Wed, 08 May 2024 06:59:29 +0000
-Message-ID: <309884.rc1593489866@nixpkgs.nixlore.dev>
-In-Reply-To: <309884.rc1593242933@nixpkgs.nixlore.dev>
-References: <309884@nixpkgs.nixlore.dev> <309884.rc1593242933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caligula: init at 0.4.5
+Date: Wed, 08 May 2024 07:00:38 +0000
+Message-ID: <310023.c2099879474@nixpkgs.nixlore.dev>
+In-Reply-To: <310023@nixpkgs.nixlore.dev>
+References: <310023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309884#discussion_r1593489866
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310023#issuecomment-2099879474
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-> @@ -28,8 +28,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      ++ lib.optionals stdenv.hostPlatform.isWindows [ "-no-undefined" ]
-> +
-> +      # lld 17 sets `--no-undefined-version` by default and `libxcrypt`'s
-> +      # version script unconditionally lists legacy compatibility symbols, even
-> +      # when not exported: https://github.com/besser82/libxcrypt/issues/181
-> +      ++ lib.optionals lld17Plus ["-Wl,--undefined-version"]
-> +    ;
-> +  in lib.optionals (linkFlags != []) [ "LDFLAGS='${toString linkFlags}'" ];
+@sodiboo yes, I can add myself as a maintainer in separate PR.
 
-Pushed a fix using `LDFLAGS+=`, PTAL
+I've tested and it builds and runs on x86_64-darwin and aarch64-darwin, although it has that bug that prevents it from being used on disks in MacOS Sonoma. Wonder if it's possible to mark those versions as broken for now?

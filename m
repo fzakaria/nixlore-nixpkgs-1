@@ -1,17 +1,15 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2 5.70 prints blank pages for Canon MF743CDW
-Date: Wed, 08 May 2024 02:55:46 +0000
-Message-ID: <310013.c2099645354@nixpkgs.nixlore.dev>
-In-Reply-To: <310013@nixpkgs.nixlore.dev>
-References: <310013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: remove unused systemd input
+Date: Wed, 08 May 2024 03:08:53 +0000
+Message-ID: <309905.merged.1715137733@nixpkgs.nixlore.dev>
+In-Reply-To: <309905@nixpkgs.nixlore.dev>
+References: <309905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310013#issuecomment-2099645354
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309905
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tried setting enable dontStrip and separateDebugInfo, but the package uses a builtin set of scripts to compile, and these values seem to have no effect.
-
-As such, when I try to use gdb, I have no useful symbols and can't figure out what's going wrong.  strace hasn't been helpful either...
+Merged into staging as 5da3ee4ac71d209b33430e62966605ec37df42f0.

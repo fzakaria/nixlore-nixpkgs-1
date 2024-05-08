@@ -1,26 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 3.5.6 -> 4.0.0
-Date: Wed, 08 May 2024 21:49:07 +0000
-Message-ID: <310071.c2101537971@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 21:49:09 +0000
+Message-ID: <310071.r2046786721@nixpkgs.nixlore.dev>
 In-Reply-To: <310071@nixpkgs.nixlore.dev>
 References: <310071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310071#issuecomment-2101537971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310071#pullrequestreview-2046786721
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310071` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- maestral (python311Packages.maestral)
-- maestral-gui
-- maestral-gui.dist
-- maestral.dist (python311Packages.maestral.dist)
-- python311Packages.desktop-notifier
-- python311Packages.desktop-notifier.dist
-- python312Packages.desktop-notifier
-- python312Packages.desktop-notifier.dist
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

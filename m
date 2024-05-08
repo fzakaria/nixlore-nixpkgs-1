@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyenphase: 1.20.2 -> 1.20.3
-Date: Wed, 08 May 2024 18:13:15 +0000
-Message-ID: <310167.c2101147309@nixpkgs.nixlore.dev>
-In-Reply-To: <310167@nixpkgs.nixlore.dev>
-References: <310167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240504 -> 20240506
+Date: Wed, 08 May 2024 18:13:24 +0000
+Message-ID: <310163.c2101147857@nixpkgs.nixlore.dev>
+In-Reply-To: <310163@nixpkgs.nixlore.dev>
+References: <310163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310167#issuecomment-2101147309
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310163#issuecomment-2101147857
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 310163` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  1 package built:
 
-- home-assistant-component-tests.enphase_envoy
-- python311Packages.pyenphase
-- python311Packages.pyenphase.dist
-- python312Packages.pyenphase
-- python312Packages.pyenphase.dist
+- signalbackup-tools

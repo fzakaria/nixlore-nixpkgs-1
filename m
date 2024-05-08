@@ -1,27 +1,27 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Wed, 08 May 2024 18:18:00 +0000
-Message-ID: <309911.rc1594456239@nixpkgs.nixlore.dev>
-In-Reply-To: <309911@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 18:19:46 +0000
+Message-ID: <309911.rc1594458178@nixpkgs.nixlore.dev>
+In-Reply-To: <309911.patch.d200a0131586@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev> <309911.patch.d200a0131586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#discussion_r1594456239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#discussion_r1594458178
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
-> @@ -19,13 +22,12 @@
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -695,6 +697,20 @@ in
 > [...]
-> -            echo "Loading NixOS system via kexec."
-> -            exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
-> +            for p in /run/next-system /run/current-system; do
-> +              if [[ -d $p ]]; then
-> +                echo "Loading NixOS system via kexec."
-> +                exec kexec --load $p/kernel --initrd=$p/initrd --append="$(cat $p/kernel-params) init=$p/init"
-> +              fi
-> +            done
+>        };
+>      };
+> +
+> +    # make sure /run/next-system isn't garbage collected before the next boot
+> +    systemd.tmpfiles.rules = [ "L+ /nix/var/nix/gcroots/next-system - - - - /run/next-system" ];
+> +
+> +    # if /run/next-system exists, activate it before  rebooting
+> +    systemd.services.systemd-soft-reboot-activate-next-system = {
 
-I don't think we should mess with kexec at all in this PR. It's actually got some problems as is and this is only going to make it more confusing.
+What happened to doing this in `ExecStartPre` in `systemd-soft-reboot.service` with a `-` in the front of the command? That seemed quite elegant to me. With a new unit, I'm less sure that the unit ordering is right.

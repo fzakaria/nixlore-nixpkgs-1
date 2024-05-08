@@ -1,27 +1,15 @@
-From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parsec-bin: Add darwin support
-Date: Wed, 08 May 2024 01:04:41 +0000
-Message-ID: <308204.rc1593256169@nixpkgs.nixlore.dev>
-In-Reply-To: <308204.rc1593165346@nixpkgs.nixlore.dev>
-References: <308204@nixpkgs.nixlore.dev> <308204.rc1593165346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Wed, 08 May 2024 01:19:04 +0000
+Message-ID: <308426.c2099554977@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308204#discussion_r1593256169
-X-GitHub-Login: ArkieSoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#issuecomment-2099554977
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/parsec/generic.nix b/pkgs/applications/misc/parsec/generic.nix
-> @@ -23,34 +23,58 @@
-> [...]
-> +, version
-> +, url
-> +, hash
-> +}:
-> +
-> +let
-> +  inherit (stdenv) targetPlatform;
-> +  ARCH = if targetPlatform.isArch64 then "arm64" else "x64";
-
-It is now that I look at it, it was from a template of a derivation. I will remove it.
+Adding yourself to the maintainer list should be a separate commit and should be worded as such `maintainers: add ArkieSoft`

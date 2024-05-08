@@ -1,81 +1,31 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fpdf2: disable failing tests
-Date: Wed, 08 May 2024 09:53:14 +0000
-Message-ID: <309846.c2100202512@nixpkgs.nixlore.dev>
-In-Reply-To: <309846@nixpkgs.nixlore.dev>
-References: <309846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic.modemmanager: fix build
+Date: Wed, 08 May 2024 09:53:50 +0000
+Message-ID: <310043.rc1593762594@nixpkgs.nixlore.dev>
+In-Reply-To: <310043.patch.70f8ca6b42e3@nixpkgs.nixlore.dev>
+References: <310043@nixpkgs.nixlore.dev> <310043.patch.70f8ca6b42e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309846#issuecomment-2100202512
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310043#discussion_r1593762594
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+> @@ -45,26 +49,30 @@ stdenv.mkDerivation rec {
+> [...]
+> -    systemd
+>      bash-completion
+>      dbus
+>      bash # shebangs in share/ModemManager/fcc-unlock.available.d/
+> +  ] ++ lib.optionals withPolkit [
+> +    polkit
+> +  ] ++ lib.optionals withSystemd [
+> +    systemd
 
-  12 packages failed to build:
+Weird that we do not have qrtr dependency.
 
-- comic-mandown
-- comic-mandown.dist
-- python311Packages.comicon
-- python311Packages.comicon.dist
-- python311Packages.mandown
-- python311Packages.mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
+https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/blob/daa829287894273879799a383ed4dc373c6111b0/meson.build#L277
 
-  48 packages built:
-
-- calibre-web
-- calibre-web.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- maigret
-- maigret.dist
-- mdbook-pdf-outline
-- mdbook-pdf-outline.dist
-- pretix
-- pretix.dist
-- python311Packages.camelot
-- python311Packages.camelot.dist
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python311Packages.fpdf2
-- python311Packages.fpdf2.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index.dist
-- python311Packages.pypdf
-- python311Packages.pypdf.dist
-- python311Packages.pypdf.doc
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.camelot
-- python312Packages.camelot.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
-- python312Packages.fpdf2
-- python312Packages.fpdf2.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index.dist
-- python312Packages.pypdf
-- python312Packages.pypdf.dist
-- python312Packages.pypdf.doc
-- sasview
-- sasview.dist
+Apparently, it is propagated from libqmi.

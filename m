@@ -1,41 +1,40 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "bnlrnz" <bnlrnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matugen: init at 2.2.0
-Date: Wed, 08 May 2024 11:33:31 +0000
-Message-ID: <309592.rc1593882116@nixpkgs.nixlore.dev>
-In-Reply-To: <309592.patch.2a66d0227262@nixpkgs.nixlore.dev>
-References: <309592@nixpkgs.nixlore.dev> <309592.patch.2a66d0227262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-layout-ui: 1.4.7 -> 1.6.10
+Date: Wed, 08 May 2024 11:34:09 +0000
+Message-ID: <309789.c2100373165@nixpkgs.nixlore.dev>
+In-Reply-To: <309789@nixpkgs.nixlore.dev>
+References: <309789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309592#discussion_r1593882116
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309789#issuecomment-2100373165
+X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matugen/package.nix b/pkgs/by-name/ma/matugen/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    hash = "sha256-4VX7Rt+ftEH8nwg59eT7TsvHYUf8/euUmwh/JLc4rLc=";
-> +  };
-> +
-> +  cargoHash = "sha256-axBdOzCUwseV2ltgarmIS3IOYLX3q3rXeA2y6y7aNFI=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.Security
-> +  ];
-
-```suggestion
-    darwin.apple_sdk.frameworks.SystemConfiguration
-  ];
-```
-
-```
-       >   = note: ld: framework not found SystemConfiguration
-       >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
-       >
-       >
-       > error: could not compile `matugen` (bin "matugen") due to 1 previous error
-       For full logs, run 'nix-store -l /nix/store/2w6n9hvxgl0vm81j1q09j34v7irjybzz-matugen-2.2.0.drv'.
-```
-
-I tried to build matugen in aarch64-darwin with nixpkgs-unstable(master), but it threw the above error. It's better to add `darwin.apple_sdk.frameworks.System` to buildInputs.
+> fails for me with
+>
+> ```
+> results/wlr-layout-ui/bin/wlrlui
+> Traceback (most recent call last):
+>   File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/bin/.wlrlui-wrapped", line 9, in <module>
+>     sys.exit(main())
+>              ^^^^^^
+>   File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/__init__.py", line 30, in main
+>     load()
+>   File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/screens.py", line 96, in load
+>     load_from_hyprctl()
+>   File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/screens.py", line 52, in load_from_hyprctl
+>     monitors = json.loads(subprocess.getoutput("hyprctl -j monitors all"))
+>                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>   File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/__init__.py", line 346, in loads
+>     return _default_decoder.decode(s)
+>            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+>   File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/decoder.py", line 337, in decode
+>     obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+>                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>   File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/decoder.py", line 355, in raw_decode
+>     raise JSONDecodeError("Expecting value", s, err.value) from None
+> json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+> ```
+What version of hyprland are you running? I tried with the stable 23.11 version (v0.32.3) and the unstable version (v0.39.1) and both worked for me.

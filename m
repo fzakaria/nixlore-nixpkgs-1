@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] element-desktop,electron: fix cross build
-Date: Wed, 08 May 2024 12:12:04 +0000
-Message-ID: <308196.c2100437792@nixpkgs.nixlore.dev>
-In-Reply-To: <308196@nixpkgs.nixlore.dev>
-References: <308196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
+Date: Wed, 08 May 2024 12:18:12 +0000
+Message-ID: <308426.c2100448170@nixpkgs.nixlore.dev>
+In-Reply-To: <308426@nixpkgs.nixlore.dev>
+References: <308426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308196#issuecomment-2100437792
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#issuecomment-2100448170
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the libuv issue got resolved itself, found some other regression and now waiting again for everything to build.
+Please rebase, delete 353738427f22c09b132954b81ff408f5750b18e6 and move 42393392829720f6d25e734454801953de55fcb4 to be before 78d7178372dfbd42ce21f1e4633bab3179c7b0e0

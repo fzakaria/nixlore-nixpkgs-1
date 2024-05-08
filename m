@@ -1,20 +1,23 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: init at 0.2.4-1
-Date: Wed, 08 May 2024 15:34:56 +0000
-Message-ID: <309935.c2100858649@nixpkgs.nixlore.dev>
-In-Reply-To: <309935@nixpkgs.nixlore.dev>
-References: <309935@nixpkgs.nixlore.dev>
+Subject: Re: warp-terminal: crash when opening on wayland
+Date: Wed, 08 May 2024 15:36:33 +0000
+Message-ID: <309938.c2100861838@nixpkgs.nixlore.dev>
+In-Reply-To: <309938@nixpkgs.nixlore.dev>
+References: <309938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309935#issuecomment-2100858649
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309938#issuecomment-2100861838
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sounds not easy. I am fine with merging it as broken for darwin. You do a lot already, maybe let darwin users fix it ?
+> ```
+> 21:34:28 [INFO] Running app with windowing system: Wayland
+> ```
 
-`luarocks-build-treesitter-parser` will try to use the new `tree-sitter build` command if it detects a tree-sitter CLI installation,
-so it shouldn't be too hard to get it working.
+Note that native wayland support is off by default. If you have applied an override, that is crucial information.
 
-I've just pushed a change that [ought to fix it for darwin](https://github.com/nvim-neorocks/luarocks-build-treesitter-parser/actions/runs/8870583640/job/24352534463) :crossed_fingers:
+A warp-terminal dev has stated that wayland support is explicitly still experimental and off by default for this reason. https://github.com/NixOS/nixpkgs/pull/301944#issuecomment-2073494226
+
+Please do not open issues concerning configurations that are explicitly unsupported by upstream.

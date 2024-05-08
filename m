@@ -1,80 +1,52 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "jmpunkt" <jmpunkt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwhois: fix darwin build, format, refactor
-Date: Wed, 08 May 2024 14:34:01 +0000
-Message-ID: <310124.patch.cb1aaa2aad73@nixpkgs.nixlore.dev>
-In-Reply-To: <310124@nixpkgs.nixlore.dev>
-References: <310124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aw-watcher-window-wayland: fix version of rustc-serialize
+Date: Wed, 08 May 2024 14:34:04 +0000
+Message-ID: <310125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310124/commits/cb1aaa2aad731e0b28b0086d57f75c64200a6b72
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310125
+X-GitHub-Login: jmpunkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/jwhois/default.nix | 37 +++++++++++++++++-------
- 1 file changed, 26 insertions(+), 11 deletions(-)
+The bundled version of rustc-serialize can not be compiled with Rust versions starting with 1.76.0.
 
-diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
-index 9026a60e2f3a..99a84fbb11d2 100644
---- a/pkgs/tools/networking/jwhois/default.nix
-+++ b/pkgs/tools/networking/jwhois/default.nix
-@@ -1,23 +1,38 @@
--{lib, stdenv, lynx, fetchurl}:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  lynx,
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "jwhois";
-   version = "4.0";
- 
-   src = fetchurl {
--    url = "mirror://gnu/jwhois/jwhois-${version}.tar.gz";
--    sha256 = "0knn7iaj5v0n6jpmldyv2yk4bcy9dn3kywmv63bwc5drh9kvi6zs";
-+    url = "mirror://gnu/jwhois/jwhois-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-+pu4Z4K5FcbXMLtyP4dtybNFphfbN1qvNBbsIlU81k4=";
-   };
- 
--  postInstall = ''
--    ln -s jwhois $out/bin/whois
--    sed -i -e "s|/usr/bin/lynx|${lynx}/bin/lynx|g" $out/etc/jwhois.conf
--  '';
-+  patches = [
-+    ./connect.patch
-+    ./service-name.patch
-+  ];
- 
--  patches = [ ./connect.patch ./service-name.patch ];
-+  postPatch = ''
-+    # avoids error on darwin where `-Werror=implicit-function-declaration` is set by default
-+    sed 1i'void timeout_init();' -i src/jwhois.c
-+
-+    substituteInPlace example/jwhois.conf \
-+        --replace-fail "/usr/bin/lynx" ${lib.getExe lynx}
-+  '';
- 
-   makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
- 
-+  postInstall = ''
-+    ln -s $out/bin/jwhois $out/bin/whois
-+  '';
-+
-   # Work around error from <stdio.h> on aarch64-darwin:
-   #     error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
-   # TODO: this should probably be fixed at a lower level than this?
-@@ -26,7 +41,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A client for the WHOIS protocol allowing you to query the owner of a domain name";
-     homepage = "https://www.gnu.org/software/jwhois/";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+## Description of changes
+
+https://github.com/NixOS/nixpkgs/issues/309482
+- Failed Build: https://hydra.nixos.org/build/257507793/nixlog/7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310125
+base-commit: 0b76e6184e98e13e1814b8ce33d6930eaf262b52

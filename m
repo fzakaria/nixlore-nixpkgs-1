@@ -1,10 +1,12 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix isILP32 on i686
-Date: Wed, 08 May 2024 05:17:28 +0000
-Message-ID: <310022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix isILP32 on i686
+Date: Wed, 08 May 2024 05:17:29 +0000
+Message-ID: <310022.patch.2488a17a1f80@nixpkgs.nixlore.dev>
+In-Reply-To: <310022@nixpkgs.nixlore.dev>
+References: <310022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310022/commits/2488a17a1f80ffce03818f21c118fc08c371d2dd
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 i686 is ILP32 in both clang and gcc: https://gcc.gnu.org/pipermail/gcc-patches/2020-May/545368.html
 
-Clang actually sets `__ILP32__` on all 32 bit targets, but gcc is very sparing, doing it, I think, only on aarch64 (32 bit abi), mips64 (32 bit abi) and x32 and i686/i386. Probably the reasonable move is that this thing references whatever gcc is doing, since Clang is just `is32Bit`.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Clang actually sets `__ILP32__` on all 32 bit targets, but gcc is very
+sparing, doing it, I think, only on aarch64 (32 bit abi), mips64 (32 bit
+abi) and x32 and i686/i386. Probably the reasonable move is that this
+thing references whatever gcc is doing, since Clang is just `is32Bit`.
 ---
+ lib/systems/inspect.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310022
-base-commit: e5332191028d534302bdad7c138f81005cdb1bff
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index ebc7ab366876..24b12e804cf8 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -84,7 +84,11 @@ rec {
+ 
+     is32bit        = { cpu = { bits = 32; }; };
+     is64bit        = { cpu = { bits = 64; }; };
+-    isILP32        = [ { cpu = { family = "wasm"; bits = 32; }; } ] ++
++    isILP32        = [ { cpu = { family = "wasm"; bits = 32; }; }
++                       # n.b. clang defines __ILP32__ for all 32 bit architectures
++                       # gcc defines __ILP32__ for x86 32 bit and aarch64 32 bit
++                       { cpu = { family = "x86"; bits = 32; }; }
++                     ] ++
+                      map (a: { abi = { abi = a; }; }) [ "n32" "ilp32" "x32" ];
+     isBigEndian    = { cpu = { significantByte = significantBytes.bigEndian; }; };
+     isLittleEndian = { cpu = { significantByte = significantBytes.littleEndian; }; };

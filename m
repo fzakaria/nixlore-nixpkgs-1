@@ -1,27 +1,15 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: substitute path in all desktop files and dbus service files
-Date: Wed, 08 May 2024 17:15:06 +0000
-Message-ID: <308725.rc1594362897@nixpkgs.nixlore.dev>
-In-Reply-To: <308725.rc1594200658@nixpkgs.nixlore.dev>
-References: <308725@nixpkgs.nixlore.dev> <308725.rc1594200658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
+Date: Wed, 08 May 2024 18:30:20 +0000
+Message-ID: <308700.c2101183863@nixpkgs.nixlore.dev>
+In-Reply-To: <308700@nixpkgs.nixlore.dev>
+References: <308700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308725#discussion_r1594362897
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#issuecomment-2101183863
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -36,13 +36,14 @@ symlinkJoin {
-> [...]
-> -    rm $out/$desktop
-> -    rm $out/$autostart
-> -    cp ${fcitx5}/$desktop $out/$desktop
-> -    sed -i $out/$desktop -e "s|^Exec=.*|Exec=$out/bin/fcitx5|g"
-> -    ln -s $out/$desktop $out/$autostart
-> +    pushd $out
-> +    grep_dirs=(share/applications etc/xdg/autostart share/dbus-1/services)
-> +    grep -Rl --include=\*.{desktop,service} "''${grep_dirs[@]}" -e ${fcitx5} | while read -r file; do
-
-done
+Sounds too late for me. Also @Mic92.

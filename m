@@ -1,37 +1,19 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_frostwire_6.9.8_=E2=86=92_6.13.2?=
-Date: Wed, 08 May 2024 12:58:29 +0000
-Message-ID: <310102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.72.0 -> 1.73.0
+Date: Wed, 08 May 2024 12:58:42 +0000
+Message-ID: <310094.c2100521960@nixpkgs.nixlore.dev>
+In-Reply-To: <310094@nixpkgs.nixlore.dev>
+References: <310094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310102
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310094#issuecomment-2100521960
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: frostwire
-- Latest released version: 6.13.2
-- Current version on the unstable channel: 6.9.8
-- Current version on the stable/release channel: 6.9.8
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 310094` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  1 package built:
 
-@gavinrogers
-
-https://github.com/frostwire/frostwire/releases/tag/frostwire-desktop-6.13.2-build-321
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/310102
+- raycast

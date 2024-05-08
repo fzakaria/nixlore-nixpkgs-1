@@ -1,29 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
-Date: Wed, 08 May 2024 13:08:39 +0000
-Message-ID: <309585.rc1594003230@nixpkgs.nixlore.dev>
-In-Reply-To: <309585.rc1592704565@nixpkgs.nixlore.dev>
-References: <309585@nixpkgs.nixlore.dev> <309585.rc1592704565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
+Date: Wed, 08 May 2024 13:15:29 +0000
+Message-ID: <309886.rc1594015669@nixpkgs.nixlore.dev>
+In-Reply-To: <309886.rc1593911042@nixpkgs.nixlore.dev>
+References: <309886@nixpkgs.nixlore.dev> <309886.rc1593911042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#discussion_r1594003230
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1594015669
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -141,6 +143,28 @@ in {
+> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +          package = mkOption {
-> +            type = types.package;
-> +            default = pkgs.protontricks;
-> +            defaultText = literalExpression "pkgs.protontricks";
-> +            apply = protontricks: protontricks.overrideAttrs (prev: {
-> +              makeWrapperArgs = prev.makeWrapperArgs ++ (lib.optional (cfg.extraCompatPackages != [ ])
-> +                "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPath}");
-> +            });
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "bombsquad";
+> +  version = "1.7.34";
+> +  sourceRoot = ".";
+> +  src = fetchurl {
+> +    url = "https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";
+> +    sha1 = archive.sha1;
 
-It's not that it's bad it's just odd/unnecessary.
-
-The purpose of `apply` is to apply some transformation to value that it is the ground truth for external modules too. The need for this is quite rare though. If you only use the transformed value inside the module itself, just do so in the implementation part.
+Oh yes, that makes sense. I've used `nix hash file ~/Downloads/BombSquad_Linux_Arm64_1.7.34.tar.gz` to compute the hashes and put them in the derivation.

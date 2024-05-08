@@ -1,50 +1,93 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "Casey Link" <unnamedrambler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
-Date: Wed, 08 May 2024 05:55:16 +0000
-Message-ID: <310027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clojure-lsp: 2023.08.06-00.28.06 -> 2024.04.22-11.50.26
+Date: Wed, 08 May 2024 05:55:17 +0000
+Message-ID: <310027.patch.61f9022a1dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <310027@nixpkgs.nixlore.dev>
+References: <310027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310027/commits/61f9022a1dd8c9f7437b2152f7007b9ac2afbec1
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/clojure-lsp/clojure-lsp/releases/tag/2024.04.22-11.50.26
 
-fixes #308790
+Also applied the requested cleanups:
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* change sha256 -> hash
+* removed withs
+* documented where the build args come from
+* removed pname usage
+* added meta.changelog
 ---
+ .../tools/misc/clojure-lsp/default.nix        | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310027
-base-commit: c380d4f0612f594588ed9f73606063e24ed06d9e
+diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+index 73f8e6dcd431..b76cbf71df4c 100644
+--- a/pkgs/development/tools/misc/clojure-lsp/default.nix
++++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+@@ -12,23 +12,26 @@
+ 
+ buildGraalvmNativeImage rec {
+   pname = "clojure-lsp";
+-  version = "2023.08.06-00.28.06";
++  version = "2024.04.22-11.50.26";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "clojure-lsp";
++    repo = "clojure-lsp";
+     rev = version;
+-    sha256 = "sha256-wc7M2cPRtdaRzZn3GNu/aCbQ2VqxiDxvu/b7qnBVUBo=";
++    hash = "sha256-GyPIFYR+/BZ+vq6+yuer5HoVILXLWNw1sW8XpJ7q4SA=";
+   };
+ 
+   jar = fetchurl {
+     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
+-    sha256 = "c301821ac6914999a44f5c1cd371d46b248fe9a2e31d43a666d0bc2656cfdd78";
++    hash = "sha256-dB16225A7L3nWplvqlal+5gho+LmqqVGPN9dfasKaPk=";
+   };
+ 
+   extraNativeImageBuildArgs = [
++    # These build args mirror the build.clj upstream
++    # ref: https://github.com/clojure-lsp/clojure-lsp/blob/2024.04.22-11.50.26/cli/build.clj#L141-L144
+     "--no-fallback"
+     "--native-image-info"
++    "--features=clj_easy.graal_build_time.InitClojureClasses"
+   ];
+ 
+   doCheck = true;
+@@ -36,10 +39,10 @@ buildGraalvmNativeImage rec {
+     runHook preCheck
+ 
+     export HOME="$(mktemp -d)"
+-    ./${pname} --version | fgrep -q '${version}'
++    ./clojure-lsp --version | fgrep -q '${version}'
+   ''
+   # TODO: fix classpath issue per https://github.com/NixOS/nixpkgs/pull/153770
+-  #${babashka}/bin/bb integration-test ./${pname}
++  #${babashka}/bin/bb integration-test ./clojure-lsp
+   + ''
+     runHook postCheck
+   '';
+@@ -71,11 +74,12 @@ buildGraalvmNativeImage rec {
+     update-source-version clojure-lsp "$latest_version"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Language Server Protocol (LSP) for Clojure";
+     homepage = "https://github.com/clojure-lsp/clojure-lsp";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ericdallo ];
++    changelog = "https://github.com/clojure-lsp/clojure-lsp/releases/tag/${version}";
++    sourceProvenance =  [ lib.sourceTypes.binaryBytecode ];
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ericdallo ];
+   };
+ }

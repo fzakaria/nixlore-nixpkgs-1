@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.networkmanager: mark unsupported
-Date: Wed, 08 May 2024 09:11:17 +0000
-Message-ID: <310051.r2045102061@nixpkgs.nixlore.dev>
-In-Reply-To: <310051@nixpkgs.nixlore.dev>
-References: <310051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-keycloak: 2.6.0 -> 4.0.0
+Date: Wed, 08 May 2024 09:12:03 +0000
+Message-ID: <309942.c2100123651@nixpkgs.nixlore.dev>
+In-Reply-To: <309942@nixpkgs.nixlore.dev>
+References: <309942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310051#pullrequestreview-2045102061
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309942#issuecomment-2100123651
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Thanks for the feedback and the changes!

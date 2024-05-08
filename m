@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.83 -> 3.2.85
-Date: Wed, 08 May 2024 09:07:04 +0000
-Message-ID: <310044.c2100113815@nixpkgs.nixlore.dev>
-In-Reply-To: <310044@nixpkgs.nixlore.dev>
-References: <310044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normcap: 0.5.4 -> 0.5.6
+Date: Wed, 08 May 2024 09:08:52 +0000
+Message-ID: <309955.r2045095680@nixpkgs.nixlore.dev>
+In-Reply-To: <309955@nixpkgs.nixlore.dev>
+References: <309955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310044#issuecomment-2100113815
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309955#pullrequestreview-2045095680
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
+> It was first introduced by [dynobo/normcap@6b6e351](https://github.com/dynobo/normcap/commit/6b6e3516a33375bbdd82ae65fd0d8ec1b06184c4), which is only part of 0.5.5
 
-- checkov
-- checkov.dist
+We should maybe close this PR and create an issue instead tracking this instead until https://github.com/dynobo/normcap/pull/640 is merged?

@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jackmacwindows.vscode-computercraft: init at 1.1.1
-Date: Wed, 08 May 2024 23:27:53 +0000
-Message-ID: <309971.c2101657605@nixpkgs.nixlore.dev>
-In-Reply-To: <309971@nixpkgs.nixlore.dev>
-References: <309971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: only build on x86_64-linux
+Date: Wed, 08 May 2024 23:34:12 +0000
+Message-ID: <310053.c2101662973@nixpkgs.nixlore.dev>
+In-Reply-To: <310053@nixpkgs.nixlore.dev>
+References: <310053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309971#issuecomment-2101657605
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310053#issuecomment-2101662973
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 309971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vscode-extensions.jackmacwindows.vscode-computercraft
+@kirillrdy Done.

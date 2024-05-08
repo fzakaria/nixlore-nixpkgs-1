@@ -1,15 +1,17 @@
-From: "johannlejeune" <johannlejeune@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
-Date: Wed, 08 May 2024 13:08:21 +0000
-Message-ID: <302570.c2100539374@nixpkgs.nixlore.dev>
-In-Reply-To: <302570@nixpkgs.nixlore.dev>
-References: <302570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: only create /etc/samba/smb.conf when samba is enabled
+Date: Wed, 08 May 2024 20:22:42 +0000
+Message-ID: <302645.c2101362243@nixpkgs.nixlore.dev>
+In-Reply-To: <302645@nixpkgs.nixlore.dev>
+References: <302645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#issuecomment-2100539374
-X-GitHub-Login: johannlejeune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302645#issuecomment-2101362243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alienzj Also, the reason you're still having the issue is because #309324 hasn't landed in branch `nixos-unstable` yet, see https://nixpk.gs/pr-tracker.html?pr=309324
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3902

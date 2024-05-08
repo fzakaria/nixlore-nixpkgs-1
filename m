@@ -1,53 +1,33 @@
-From: "eboskma" <eboskma@users.noreply.github.com>
+From: "Erwin Boskma" <erwin@datarift.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coredns: run go mod tidy in modBuildPhase
-Date: Wed, 08 May 2024 17:33:43 +0000
-Message-ID: <310159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coredns: run go mod tidy in modBuildPhase
+Date: Wed, 08 May 2024 17:33:44 +0000
+Message-ID: <310159.patch.02308ea35590@nixpkgs.nixlore.dev>
+In-Reply-To: <310159@nixpkgs.nixlore.dev>
+References: <310159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310159/commits/02308ea355909a7750d4165029aedbd0a914385a
 X-GitHub-Login: eboskma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes #307750
 
-Go complains about missing go.sum entries when `externalPlugins` is used.
-
-Please note that I am far from a go expert, so if this is a big no-no I apologize.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Go complains about missing go.sum entries when `externalPlugins` is used
 ---
+ pkgs/servers/dns/coredns/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310159
-base-commit: 4f554f0ff09c4cd34ca201c759c29008d1010eac
+diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+index 994b584232ae..2188efe9fb2f 100644
+--- a/pkgs/servers/dns/coredns/default.nix
++++ b/pkgs/servers/dns/coredns/default.nix
+@@ -34,6 +34,7 @@ in buildGoModule rec {
+     for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do echo $plugin >> plugin.cfg; done
+     for src in ${builtins.toString (attrsToSources externalPlugins)}; do go get $src; done
+     GOOS= GOARCH= go generate
++    go mod tidy
+     go mod vendor
+   '';
+ 

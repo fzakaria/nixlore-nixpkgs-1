@@ -1,55 +1,139 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] async-profiler: 2.9 -> 3.0, migrate to by-name & modernize
-Date: Wed, 08 May 2024 11:16:45 +0000
-Message-ID: <310081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] async-profiler: 2.9 -> 3.0, migrate to by-name & modernize
+Date: Wed, 08 May 2024 11:16:46 +0000
+Message-ID: <310081.patch.46a3798b9932@nixpkgs.nixlore.dev>
+In-Reply-To: <310081@nixpkgs.nixlore.dev>
+References: <310081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310081/commits/46a3798b9932bfbd425c6b808ae4eb66a59eb240
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also added `meta.mainProgram`, reformatted with `nixfmt-rfc-style`, and made it build on Java versions >20.
-
-There are several breaking changes in this release, including the removal of the bundled `jattach` tool and the renaming of the tool from `profiler.sh` to `asprof`, which makes me wonder if we should change the wrapped program name from `async-profiler` to `asprof` to reflect upstream. That could be a discussion for later, though.
-
-Part of the [ongoing ZHF campaign for 24.05](https://github.com/NixOS/nixpkgs/issues/309482).
-
-Fixes #295642.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also added meta.mainProgram, reformatted with nixfmt-rfc-style, and made
+it build on Java versions >20.
 ---
+ pkgs/by-name/as/async-profiler/package.nix    | 46 +++++++++++++++++++
+ .../tools/async-profiler/default.nix          | 44 ------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 46 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/as/async-profiler/package.nix
+ delete mode 100644 pkgs/development/tools/async-profiler/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310081
-base-commit: 5caf4b9c39057a8d6df0c2d397032bce552e9769
+diff --git a/pkgs/by-name/as/async-profiler/package.nix b/pkgs/by-name/as/async-profiler/package.nix
+new file mode 100644
+index 000000000000..4e7f2c1761db
+--- /dev/null
++++ b/pkgs/by-name/as/async-profiler/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  jdk,
++  makeWrapper,
++}:
++stdenv.mkDerivation rec {
++  pname = "async-profiler";
++  version = "3.0";
++
++  src = fetchFromGitHub {
++    owner = "jvm-profiling-tools";
++    repo = "async-profiler";
++    rev = "v${version}";
++    hash = "sha256-0CCJoRjRLq4LpiRD0ibzK8So9qSQymePCTYUI60Oy2k=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ jdk ];
++
++  installPhase =
++    let
++      ext = stdenv.hostPlatform.extensions.sharedLibrary;
++    in
++    ''
++      runHook preInstall
++      install -D build/bin/asprof "$out/bin/async-profiler"
++      install -D build/lib/libasyncProfiler${ext} "$out/lib/libasyncProfiler${ext}"
++      runHook postInstall
++    '';
++
++  fixupPhase = ''
++    wrapProgram $out/bin/async-profiler --prefix PATH : ${lib.makeBinPath [ jdk ]}
++  '';
++
++  meta = with lib; {
++    description = "A low overhead sampling profiler for Java that does not suffer from Safepoint bias problem";
++    homepage = "https://github.com/jvm-profiling-tools/async-profiler";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ mschuwalow ];
++    platforms = platforms.all;
++    mainProgram = "async-profiler";
++  };
++}
+diff --git a/pkgs/development/tools/async-profiler/default.nix b/pkgs/development/tools/async-profiler/default.nix
+deleted file mode 100644
+index 57bb70c1dff1..000000000000
+--- a/pkgs/development/tools/async-profiler/default.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, jdk, makeWrapper }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "async-profiler";
+-  version = "2.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "jvm-profiling-tools";
+-    repo = "async-profiler";
+-    rev = "v${version}";
+-    sha256 = "sha256-ngLUg6Fq6Ay06klGa/y8lod8W6rYMqhMhXFn5OBCSpk=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildInputs = [ jdk ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -D "$src/profiler.sh" "$out/bin/async-profiler"
+-    install -D build/jattach "$out/bin/jattach"
+-    install -D build/libasyncProfiler.so "$out/lib/libasyncProfiler.so"
+-    install -D -t "$out/share/java/" build/*.jar
+-    runHook postInstall
+-  '';
+-
+-  fixupPhase = ''
+-    substituteInPlace $out/bin/async-profiler \
+-      --replace 'JATTACH=$SCRIPT_DIR/build/jattach' \
+-                'JATTACH=${placeholder "out"}/bin/jattach' \
+-      --replace 'PROFILER=$SCRIPT_DIR/build/libasyncProfiler.so' \
+-                'PROFILER=${placeholder "out"}/lib/libasyncProfiler.so'
+-
+-    wrapProgram $out/bin/async-profiler --prefix PATH : ${lib.makeBinPath [ jdk ]}
+-  '';
+-
+-  meta = with lib; {
+-    description = "A low overhead sampling profiler for Java that does not suffer from Safepoint bias problem";
+-    homepage    = "https://github.com/jvm-profiling-tools/async-profiler";
+-    license     = licenses.asl20;
+-    maintainers = with maintainers; [ mschuwalow ];
+-    platforms   = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 00a315ee410f..6379188e9123 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3310,8 +3310,6 @@ with pkgs;
+ 
+   async = callPackage ../development/tools/async { };
+ 
+-  async-profiler = callPackage ../development/tools/async-profiler { };
+-
+   atheme = callPackage ../servers/irc/atheme { };
+ 
+   atinout = callPackage ../tools/networking/atinout { };

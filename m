@@ -1,50 +1,40 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: always use xz for compressing modules
-Date: Wed, 08 May 2024 13:31:27 +0000
-Message-ID: <310110.patch.2f04c5f8a306@nixpkgs.nixlore.dev>
-In-Reply-To: <310110@nixpkgs.nixlore.dev>
-References: <310110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "python3Packages.mayavi: disable for python 3.11"
+Date: Wed, 08 May 2024 13:35:19 +0000
+Message-ID: <310111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310110/commits/2f04c5f8a3063206c66fa69a346d2776b8074115
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310111
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change I merged too hastily in #302300 increases the size by
-~30%. This could be improved upon, but in the meantime let's go back
-to xz while keeping zstd-compressed firmware (only 4.4% larger) and
-_support_ for zstd-compressed modules.
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 +-
- pkgs/os-specific/linux/kernel/common-config.nix   | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index c18f3af9219f..b27d4c658bfe 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -53,7 +53,7 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
- - `system.etc.overlay.enable` option was added. If enabled, `/etc` is
-   mounted via an overlayfs instead of being created by a custom perl script.
- 
--- For each supporting version of the Linux kernel firmware blobs and kernel modules
-+- For each supporting version of the Linux kernel firmware blobs
-   are compressed with zstd. For firmware blobs this means an increase of 4.4% in size, however
-   a significantly higher decompression speed.
- 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index cf38897c5070..62922d442697 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -951,8 +951,7 @@ let
-       ZEROPLUS_FF        = yes;
- 
-       MODULE_COMPRESS      = whenOlder "5.13" yes;
--      MODULE_COMPRESS_XZ   = whenOlder "5.13" yes;
--      MODULE_COMPRESS_ZSTD = whenAtLeast "5.13" yes;
-+      MODULE_COMPRESS_XZ   = yes;
- 
-       SYSVIPC            = yes;  # System-V IPC
- 
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310111
+base-commit: 4f554f0ff09c4cd34ca201c759c29008d1010eac

@@ -1,32 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.networkmanager: mark unsupported
-Date: Wed, 08 May 2024 08:58:46 +0000
-Message-ID: <310051.patch.f4c431387c39@nixpkgs.nixlore.dev>
-In-Reply-To: <310051@nixpkgs.nixlore.dev>
-References: <310051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 5.1.4 -> 6.0.0
+Date: Wed, 08 May 2024 08:59:18 +0000
+Message-ID: <309657.c2100099351@nixpkgs.nixlore.dev>
+In-Reply-To: <309657@nixpkgs.nixlore.dev>
+References: <309657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310051/commits/f4c431387c391c343675234ab91ca36194ce2d55
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309657#issuecomment-2100099351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/networkmanager/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index ce96d5019626..e0d1b5946059 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -216,5 +216,9 @@ stdenv.mkDerivation rec {
-     changelog = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/raw/${version}/NEWS";
-     maintainers = teams.freedesktop.members ++ (with maintainers; [ domenkozar obadz ]);
-     platforms = platforms.linux;
-+    badPlatforms = [
-+      # Mandatory shared libraries.
-+      lib.systems.inspect.platformPatterns.isStatic
-+    ];
-   };
- }
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3898

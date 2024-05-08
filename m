@@ -1,85 +1,57 @@
 From: "Philip Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] sgx-psw: 2.23 -> 2.24
-Date: Wed, 08 May 2024 18:44:02 +0000
-Message-ID: <310179.patch.fcc7d2be7535@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] sgx-azure-dcap-client: fix warnings
+Date: Wed, 08 May 2024 18:44:03 +0000
+Message-ID: <310179.patch.8b050cc91144@nixpkgs.nixlore.dev>
 In-Reply-To: <310179@nixpkgs.nixlore.dev>
 References: <310179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310179/commits/fcc7d2be753560cdf34228a398f7a44202f09aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310179/commits/8b050cc91144446f957656b2cc1bcfffae2ab11d
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sgx/psw/default.nix | 38 +++++++++++-----------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+ .../linux/sgx/azure-dcap-client/default.nix          | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-index 42e00071d810..829b0c6525ec 100644
---- a/pkgs/os-specific/linux/sgx/psw/default.nix
-+++ b/pkgs/os-specific/linux/sgx/psw/default.nix
-@@ -29,11 +29,11 @@ stdenv.mkDerivation rec {
-       # Also include the Data Center Attestation Primitives (DCAP) platform
-       # enclaves.
-       dcap = rec {
--        version = "1.20";
-+        version = "1.21";
-         filename = "prebuilt_dcap_${version}.tar.gz";
-         prebuilt = fetchurl {
-           url = "https://download.01.org/intel-sgx/sgx-dcap/${version}/linux/${filename}";
--          hash = "sha256-nPsI89KSBA3cSNTMWyktZP5dkf+BwL3NZ4MuUf6G98o=";
-+          hash = "sha256-/PPD2MyNxoCwzNljIFcpkFvItXbyvymsJ7+Uf4IyZuk=";
-         };
-       };
-     in
-@@ -158,31 +158,31 @@ stdenv.mkDerivation rec {
-     # is helpful to have properly patched versions for non-NixOS distributions.
-     echo "Fixing aesmd.service"
-     substituteInPlace $out/lib/systemd/system/aesmd.service \
--      --replace '@aesm_folder@' \
--                "$out/aesm" \
--      --replace 'Type=forking' \
--                'Type=simple' \
--      --replace "ExecStart=$out/aesm/aesm_service" \
--                "ExecStart=$out/bin/aesm_service --no-daemon"\
--      --replace "/bin/mkdir" \
--                "${coreutils}/bin/mkdir" \
--      --replace "/bin/chown" \
--                "${coreutils}/bin/chown" \
--      --replace "/bin/chmod" \
--                "${coreutils}/bin/chmod" \
--      --replace "/bin/kill" \
--                "${coreutils}/bin/kill"
-+      --replace-fail '@aesm_folder@' \
-+                     "$out/aesm" \
-+      --replace-fail 'Type=forking' \
-+                     'Type=simple' \
-+      --replace-fail "ExecStart=$out/aesm/aesm_service" \
-+                     "ExecStart=$out/bin/aesm_service --no-daemon"\
-+      --replace-fail "/bin/mkdir" \
-+                     "${coreutils}/bin/mkdir" \
-+      --replace-fail "/bin/chown" \
-+                     "${coreutils}/bin/chown" \
-+      --replace-fail "/bin/chmod" \
-+                     "${coreutils}/bin/chmod" \
-+      --replace-fail "/bin/kill" \
-+                     "${coreutils}/bin/kill"
+diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+index c21f8ea8a644..99e5c4b1a09c 100644
+--- a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
++++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
+@@ -16,7 +16,7 @@ let
+     find "$out" -mindepth 1 -delete
+     cp ${lib.concatStringsSep " " list} "$out/"
+   '';
+-  headers = linkFarmFromDrvs "azure-dcpa-client-intel-headers" [
++  headers = linkFarmFromDrvs "azure-dcap-client-intel-headers" [
+     (fetchFromGitHub rec {
+       name = "${repo}-headers";
+       owner = "intel";
+@@ -69,8 +69,8 @@ stdenv.mkDerivation rec {
+     find -L '${headers}' -type f -exec ln -s {} src/Linux/ext/intel \;
+ 
+     substitute src/Linux/Makefile{.in,} \
+-      --replace '##CURLINC##' '${curl.dev}/include/curl/' \
+-      --replace '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
++      --replace-fail '##CURLINC##' '${curl.dev}/include/curl/' \
++      --replace-fail '$(TEST_SUITE): $(PROVIDER_LIB) $(TEST_SUITE_OBJ)' '$(TEST_SUITE): $(TEST_SUITE_OBJ)'
    '';
  
-   passthru.tests = {
-     service = nixosTests.aesmd;
-   };
+   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+@@ -84,11 +84,11 @@ stdenv.mkDerivation rec {
+   # $(nix-build -A sgx-azure-dcap-client.tests.suite)/bin/tests
+   passthru.tests.suite = callPackage ./test-suite.nix { };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Intel SGX Architectural Enclave Service Manager";
-     homepage = "https://github.com/intel/linux-sgx";
--    maintainers = with maintainers; [ phlip9 veehaitch citadelcore ];
-+    maintainers = with lib.maintainers; [ phlip9 veehaitch citadelcore ];
+     description = "Interfaces between SGX SDKs and the Azure Attestation SGX Certification Cache";
+     homepage = "https://github.com/microsoft/azure-dcap-client";
+-    maintainers = with maintainers; [ phlip9 trundle veehaitch ];
++    maintainers = with lib.maintainers; [ phlip9 trundle veehaitch ];
      platforms = [ "x86_64-linux" ];
--    license = with licenses; [ bsd3 ];
-+    license = [ lib.licenses.bsd3 ];
+-    license = [ licenses.mit ];
++    license = [ lib.licenses.mit ];
    };
  }

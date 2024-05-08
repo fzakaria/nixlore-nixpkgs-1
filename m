@@ -1,26 +1,25 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgadmin: 8.5 -> 8.6
-Date: Wed, 08 May 2024 15:27:21 +0000
-Message-ID: <310140.patch.1ad23e2400a3@nixpkgs.nixlore.dev>
-In-Reply-To: <310140@nixpkgs.nixlore.dev>
-References: <310140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xml-security-c: fix build on darwin, format, small clean up
+Date: Wed, 08 May 2024 15:27:33 +0000
+Message-ID: <310099.c2100843871@nixpkgs.nixlore.dev>
+In-Reply-To: <310099@nixpkgs.nixlore.dev>
+References: <310099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310140/commits/1ad23e2400a38ca5e95b7539ac0a980cc419b3a4
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310099#issuecomment-2100843871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/tools/admin/pgadmin/default.nix |   21 +-
- pkgs/tools/admin/pgadmin/yarn.lock   | 6725 ++++++++++++--------------
- 2 files changed, 3091 insertions(+), 3655 deletions(-)
+Result of `nixpkgs-review pr 310099` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-[nixlore: this patch is 512153 bytes, so its hunks are left out. The file headers below are complete.]
+  2 packages failed to build:
 
-diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-diff --git a/pkgs/tools/admin/pgadmin/yarn.lock b/pkgs/tools/admin/pgadmin/yarn.lock
+- opensaml-cpp
+- shibboleth-sp
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1ad23e2400a38ca5e95b7539ac0a980cc419b3a4.patch
+  2 packages built:
+
+- xml-security-c
+- xml-tooling-c

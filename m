@@ -1,27 +1,17 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Refactor postPatch in handheld-daemon and hidapi
-Date: Wed, 08 May 2024 07:30:31 +0000
-Message-ID: <309530.rc1593524906@nixpkgs.nixlore.dev>
-In-Reply-To: <309530.rc1591384206@nixpkgs.nixlore.dev>
-References: <309530@nixpkgs.nixlore.dev> <309530.rc1591384206@nixpkgs.nixlore.dev>
+Subject: Re: Flutter can't detect built-in Android Studio JDK (JBR) and connected device
+Date: Wed, 08 May 2024 08:04:10 +0000
+Message-ID: <309467.c2099988224@nixpkgs.nixlore.dev>
+In-Reply-To: <309467@nixpkgs.nixlore.dev>
+References: <309467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309530#discussion_r1593524906
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309467#issuecomment-2099988224
+X-GitHub-Login: RemcoSchrijver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -34,15 +34,17 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +      --replace-fail /bin/chmod ${toybox}/bin/chmod
-> +
->      # handheld-daemon contains a fork of the python module `hid`, so this hook
->      # is borrowed from the `hid` derivation.
-> +    substituteInPlace src/hhd/controller/lib/hid.py \
-> +      --replace-fail libhidapi ${hidapi}/lib/libhidapi
-> +
->      hidapi=${hidapi}/lib/
+I use [nix-direnv](https://github.com/nix-community/nix-direnv) for activating my dev environments, and I use a flake to load flutter etc.
 
-Got it, just changed `subInPlace` so that it uses the variable
+However looking more closely at your problem, did you ever start up android-studio, and did you initialize your jdk? Because it seems that android studio just did not load this yet.

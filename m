@@ -1,13 +1,13 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
-Date: Wed, 08 May 2024 10:40:23 +0000
-Message-ID: <301730.rc1593822126@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 13:32:36 +0000
+Message-ID: <301730.rc1594040261@nixpkgs.nixlore.dev>
 In-Reply-To: <301730.rc1593718582@nixpkgs.nixlore.dev>
 References: <301730@nixpkgs.nixlore.dev> <301730.rc1593718582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1593822126
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1594040261
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-I could not find any causes for ofborg throwing errors, so this was helpful. I have added the package.json in vscode-spectral to nixpkgs.
-Sorry to bother you, I'd like to confirm my understanding. Does `mkYarnPackage` need package.json because it tries to fetch dependencies with IFD before downloading from GitHub?
+IFD seems to be caused not by fetching dependencies but by calling `importJSON`. `importJSON` executes `readFile` internally.
+https://github.com/NixOS/nixpkgs/blob/82cd9ea4846b0472dc574b158afac35014c19372/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix#L269
+
+https://github.com/NixOS/nixpkgs/blob/82cd9ea4846b0472dc574b158afac35014c19372/lib/trivial.nix#L639-L640
+
+To be honest, I had no idea what the ofborg error said. 🤷

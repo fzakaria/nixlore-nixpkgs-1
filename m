@@ -1,15 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: fix build with Linux >= 6.8
-Date: Wed, 08 May 2024 16:50:43 +0000
-Message-ID: <309948.c2101003866@nixpkgs.nixlore.dev>
-In-Reply-To: <309948@nixpkgs.nixlore.dev>
-References: <309948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
+Date: Wed, 08 May 2024 16:52:26 +0000
+Message-ID: <309718.rc1594334645@nixpkgs.nixlore.dev>
+In-Reply-To: <309718.rc1594314838@nixpkgs.nixlore.dev>
+References: <309718@nixpkgs.nixlore.dev> <309718.rc1594314838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309948#issuecomment-2101003866
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#discussion_r1594334645
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, but long story short, the regression *does* occur :/ I'm pretty disappointed upstream didn't fix this before merging. Oh well, guess we'll just follow upstream and use the workaround until they fix it upstream.
+> diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    gcc
+> +    bison
+> +    flex
+> +    readline
+> +    ncurses
+> +  ];
+
+> (I can't test, though, I'm on a train from Paris to Cannes with terrible connectivity)
+
+*Hello follow french nixer :o*

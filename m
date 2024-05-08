@@ -1,29 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
-Date: Wed, 08 May 2024 16:52:26 +0000
-Message-ID: <309718.rc1594334645@nixpkgs.nixlore.dev>
-In-Reply-To: <309718.rc1594314838@nixpkgs.nixlore.dev>
-References: <309718@nixpkgs.nixlore.dev> <309718.rc1594314838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.glymur: 0.12.5 -> 0.13.2, unbreak, refactor
+Date: Wed, 08 May 2024 16:54:37 +0000
+Message-ID: <309998.rc1594337030@nixpkgs.nixlore.dev>
+In-Reply-To: <309998.rc1594264070@nixpkgs.nixlore.dev>
+References: <309998@nixpkgs.nixlore.dev> <309998.rc1594264070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#discussion_r1594334645
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309998#discussion_r1594337030
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/glymur/default.nix b/pkgs/development/python-modules/glymur/default.nix
+> @@ -13,54 +16,60 @@
 > [...]
-> +
-> +  buildInputs = [
-> +    gcc
-> +    bison
-> +    flex
-> +    readline
-> +    ncurses
-> +  ];
+>  
+> -  nativeBuildInputs = [
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./set-lib-paths.patch;
+> +      openjp2_lib = "${lib.getLib openjpeg}/lib/libopenjp2${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +      tiff_lib = "${lib.getLib libtiff}/lib/libtiff${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +      c_lib = "${lib.getLib glibc}/lib/libc${stdenv.hostPlatform.extensions.sharedLibrary}${lib.optionalString stdenv.isLinux ".6"}";
 
-> (I can't test, though, I'm on a train from Paris to Cannes with terrible connectivity)
-
-*Hello follow french nixer :o*
+Pushed a commit that should disable the tests that use libc when building on darwin

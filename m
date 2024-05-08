@@ -1,51 +1,46 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dim: fix build failure
-Date: Wed, 08 May 2024 11:50:19 +0000
-Message-ID: <310085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dim: fix build failure
+Date: Wed, 08 May 2024 11:50:20 +0000
+Message-ID: <310085.patch.a66b1dc4a4c8@nixpkgs.nixlore.dev>
+In-Reply-To: <310085@nixpkgs.nixlore.dev>
+References: <310085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310085/commits/a66b1dc4a4c8a6ec9053e992841e2863541a4c67
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Who would've thought it's caused by unused imports of all things...? See Dusk-Labs/dim#610, Dusk-Labs/dim#611.
-
-Part of the [ongoing ZHF campaign for 24.05](https://github.com/NixOS/nixpkgs/issues/309482).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Who would've thought it's caused by unused imports of all things...?
 ---
+ pkgs/by-name/di/dim/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310085
-base-commit: 872210e15280615f867a2d67fd2091a05bf5c5a8
+diff --git a/pkgs/by-name/di/dim/package.nix b/pkgs/by-name/di/dim/package.nix
+index 9b59329e766a..bf8140b471a7 100644
+--- a/pkgs/by-name/di/dim/package.nix
++++ b/pkgs/by-name/di/dim/package.nix
+@@ -11,6 +11,7 @@
+   sqlite,
+   libvaSupport ? stdenv.hostPlatform.isLinux,
+   libva,
++  fetchpatch,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "dim";
+@@ -45,6 +46,14 @@ rustPlatform.buildRustPackage rec {
+     # (ffmpeg) binaries in the same directory as the binary. Patch it to use
+     # the working dir and PATH instead.
+     ./relative-paths.diff
++
++    # Upstream has some unused imports that prevent things from compiling...
++    # Remove for next release.
++    (fetchpatch {
++      name = "remove-unused-imports.patch";
++      url = "https://github.com/Dusk-Labs/dim/commit/f62de1d38e6e52f27b1176f0dabbbc51622274cb.patch";
++      hash = "sha256-Gk+RHWtCKN7McfFB3siIOOhwi3+k17MCQr4Ya4RCKjc=";
++    })
+   ];
+ 
+   postConfigure = ''

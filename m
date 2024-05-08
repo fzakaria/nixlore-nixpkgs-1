@@ -1,27 +1,27 @@
-From: "sedbytes" <sedbytes@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
-Date: Wed, 08 May 2024 13:15:29 +0000
-Message-ID: <309886.rc1594015669@nixpkgs.nixlore.dev>
-In-Reply-To: <309886.rc1593911042@nixpkgs.nixlore.dev>
-References: <309886@nixpkgs.nixlore.dev> <309886.rc1593911042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: add protontricks submodule
+Date: Wed, 08 May 2024 13:16:10 +0000
+Message-ID: <309585.rc1594016666@nixpkgs.nixlore.dev>
+In-Reply-To: <309585.rc1592704565@nixpkgs.nixlore.dev>
+References: <309585@nixpkgs.nixlore.dev> <309585.rc1592704565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1594015669
-X-GitHub-Login: sedbytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309585#discussion_r1594016666
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -141,6 +143,28 @@ in {
 > [...]
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  name = "bombsquad";
-> +  version = "1.7.34";
-> +  sourceRoot = ".";
-> +  src = fetchurl {
-> +    url = "https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";
-> +    sha1 = archive.sha1;
+> +          package = mkOption {
+> +            type = types.package;
+> +            default = pkgs.protontricks;
+> +            defaultText = literalExpression "pkgs.protontricks";
+> +            apply = protontricks: protontricks.overrideAttrs (prev: {
+> +              makeWrapperArgs = prev.makeWrapperArgs ++ (lib.optional (cfg.extraCompatPackages != [ ])
+> +                "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPath}");
+> +            });
 
-Oh yes, that makes sense. I've used `nix hash file ~/Downloads/BombSquad_Linux_Arm64_1.7.34.tar.gz` to compute the hashes and put them in the derivation.
+Then again, why is it used for the steam package?

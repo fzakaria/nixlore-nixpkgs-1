@@ -1,19 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytermusic: init at 0.1.0
-Date: Wed, 08 May 2024 12:19:03 +0000
-Message-ID: <306630.c2100449505@nixpkgs.nixlore.dev>
-In-Reply-To: <306630@nixpkgs.nixlore.dev>
-References: <306630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mesa 24.1
+Date: Wed, 08 May 2024 15:13:54 +0000
+Message-ID: <306791.c2100817384@nixpkgs.nixlore.dev>
+In-Reply-To: <306791@nixpkgs.nixlore.dev>
+References: <306791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306630#issuecomment-2100449505
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306791#issuecomment-2100817384
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+rc3 was just released, could you check if there any regressions?
 
-  1 package built:
-
-- ytermusic
+And out of pure curiosity, was there any kind of regression between rc1 and rc2?

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dbus-python-1.3.2-aarch64-unknown-linux
-Date: Wed, 08 May 2024 12:14:41 +0000
-Message-ID: <309395.c2100442047@nixpkgs.nixlore.dev>
-In-Reply-To: <309395@nixpkgs.nixlore.dev>
-References: <309395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotconf: 1.3 -> 1.4.1
+Date: Wed, 08 May 2024 12:16:47 +0000
+Message-ID: <309540.c2100445749@nixpkgs.nixlore.dev>
+In-Reply-To: <309540@nixpkgs.nixlore.dev>
+References: <309540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309395#issuecomment-2100442047
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309540#issuecomment-2100445749
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a valid fix. I made it part of https://github.com/NixOS/nixpkgs/pull/308196
+This update fixes a potential vulnerability (https://github.com/williamh/dotconf/commit/ced5b7e629142dd028acee11f55494c667a4ad49) and should probably backported to 23.11.

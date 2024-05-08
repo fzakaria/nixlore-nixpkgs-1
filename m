@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: 24.17.5 -> 24.19.3
+Subject: [PATCH 1/1] oxker: 0.6.2 -> 0.6.3
 Date: Wed, 08 May 2024 05:02:49 +0000
-Message-ID: <310019.patch.05553e413225@nixpkgs.nixlore.dev>
-In-Reply-To: <310019@nixpkgs.nixlore.dev>
-References: <310019@nixpkgs.nixlore.dev>
+Message-ID: <310020.patch.cbadd83a0efa@nixpkgs.nixlore.dev>
+In-Reply-To: <310020@nixpkgs.nixlore.dev>
+References: <310020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310019/commits/05553e413225bb174fa3990aa63000d48b90b312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310020/commits/cbadd83a0efaf8ac0f8069272dd78a1527e8c270
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/exodus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/oxker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index b6f2539b02da..b4e737fa7805 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
+index 6e97bad8f913..9e7c983d4801 100644
+--- a/pkgs/applications/misc/oxker/default.nix
++++ b/pkgs/applications/misc/oxker/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exodus";
--  version = "24.17.5";
-+  version = "24.19.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "oxker";
+-  version = "0.6.2";
++  version = "0.6.3";
  
-   src = fetchurl {
-     name = "exodus-linux-x64-${finalAttrs.version}.zip";
-     url = "https://downloads.exodus.com/releases/exodus-linux-x64-${finalAttrs.version}.zip";
-     curlOptsList = [ "--user-agent" "Mozilla/5.0" ];
--    hash = "sha256-HlyscqoxGucoQoFgSWN3vEjAnkdAmtBLOhjhWbScPFc=";
-+    hash = "sha256-zqi1En22H3b2pD95C747gF9TtyMCX4TzXC10mP7iUoM=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-pHyIL5Jmldsa0ZNMiYpBD+9zxPv8Blg23nnWD2YmHMI=";
++    sha256 = "sha256-L03r4PHCu+jsUC5vVSG77SR2ak/AsuVAhTd7P1WibAk=";
    };
  
-   nativeBuildInputs = [ unzip ];
+-  cargoHash = "sha256-N1Cv89njL9QCIs3HclcjsqgSUSMEckis8zyVqepeW70=";
++  cargoHash = "sha256-5UxbZZdVioy1OZCbE6qESGKVnVT6TS4VHzsKlQ8XP2c=";
+ 
+   meta = with lib; {
+     description = "A simple tui to view & control docker containers";

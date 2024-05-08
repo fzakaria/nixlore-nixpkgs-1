@@ -1,35 +1,100 @@
 From: "John (Github)" <48443038+wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yah
-Date: Wed, 08 May 2024 17:19:18 +0000
-Message-ID: <310156.patch.24fa114c9b82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] halo: init at 2.15.1
+Date: Wed, 08 May 2024 17:19:19 +0000
+Message-ID: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
 In-Reply-To: <310156@nixpkgs.nixlore.dev>
 References: <310156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156/commits/24fa114c9b82640ea0b996e4d2391777e69cf088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156/commits/9c91790c187bfe10c5d001aca6f6fcc65c1e068d
 X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+halo: init at 2.15.1 (add notes.)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b2cded239a7b..449e5244af3d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22103,6 +22103,12 @@
-     githubId = 2242427;
-     name = "Yoann Ono";
-   };
-+  yah = {
-+    email = "yah@singularpoint.cc";
-+    github = "wangxiaoerYah";
-+    githubId = 48443038;
-+    name = "Yah";
+halo: init at 2.15.1
+---
+ pkgs/by-name/ha/halo/package.nix | 72 ++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ha/halo/package.nix
+
+diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+new file mode 100644
+index 000000000000..bbe71993674a
+--- /dev/null
++++ b/pkgs/by-name/ha/halo/package.nix
+@@ -0,0 +1,72 @@
++{ lib
++, stdenv
++, fetchurl
++, makeWrapper
++  # official jre size is 500MB, but temurin-jre-bin is 100MB.
++, temurin-jre-bin
++}:
++stdenv.mkDerivation rec {
++  pname = "halo";
++  version = "2.15.1";
++  src = fetchurl {
++    url = "https://github.com/halo-dev/halo/releases/download/v${version}/${pname}-${version}.jar";
++    hash = "sha256-6qgbUXd0E38Rhv0Jf1qP54yJhQiB1a/Jr1FYw3bC4qI=";
 +  };
-   yajo = {
-     email = "yajo.sk8@gmail.com";
-     github = "yajo";
++
++  nativeBuildInputs = [
++    makeWrapper
++    temurin-jre-bin
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  unpackPhase = ''
++    cp $src halo.jar
++    # Extract the jar file.
++    # Because jar vs extract, jar startup time is 4s slower than extract.
++    java -Djarmode=tools -jar halo.jar extract --layers --launcher
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/halo
++    find halo -type d -empty -delete
++    for target in halo/*; do
++      cp -r $target/* $out/share/halo
++    done
++
++    # 'HALO_WORK_DIR'
++    # Set the working directory for halo, then plug-ins and other content will be stored in this directory.
++    # Note: that the '/' symbol is not required at the end of the path.
++    # default: /var/lib/halo
++    # 'JVM_OPTS'
++    # Note: 'apache.lucene' requires us to set HotspotVMOptions.
++    # You can override this via environment variables.
++    # default: -Xms256m -Xmx256m
++    # 'SPRING_CONFIG_LOCATION'
++    # Note: 'spring.config.location' is used to specify the configuration file location.
++    # Warning: This variable is based on "HALO_WORK_DIR", you do not need and should not set or override it.
++    mkdir -p $out/bin
++    makeWrapper ${temurin-jre-bin}/bin/java $out/bin/halo \
++      --chdir $out/share/halo \
++      --set-default HALO_WORK_DIR "/var/lib/halo" \
++      --set-default JVM_OPTS "-Xms256m -Xmx256m" \
++      --set SPRING_CONFIG_LOCATION "optional:classpath:/;optional:file:\`\$HALO_WORK_DIR\`/" \
++      --add-flags "-server \$JVM_OPTS" \
++      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://www.halo.run";
++    description = "Self-hosted dynamic blogging program";
++    maintainers = with lib.maintainers; [ yah ];
++    license = lib.licenses.gpl3Only;
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
++    mainProgram = "halo";
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++  };
++}

@@ -1,15 +1,24 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: fix build with Linux >= 6.8
-Date: Wed, 08 May 2024 12:18:24 +0000
-Message-ID: <309948.c2100448513@nixpkgs.nixlore.dev>
-In-Reply-To: <309948@nixpkgs.nixlore.dev>
-References: <309948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.shimmy: init at 1.3.0, python311Packages.dm-control: init at 1.0.19, python311Packages.noxe-xunitmp: init at 0.4.1
+Date: Wed, 08 May 2024 12:19:09 +0000
+Message-ID: <309980.c2100449646@nixpkgs.nixlore.dev>
+In-Reply-To: <309980@nixpkgs.nixlore.dev>
+References: <309980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309948#issuecomment-2100448513
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980#issuecomment-2100449646
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the regression described [here](https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/15#note_1830989470) occur?
+Result of `nixpkgs-review pr 309980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.nose-xunitmp
+- python311Packages.nose-xunitmp.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist

@@ -1,24 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/forgejo: Small cleanups and service capability changes
-Date: Wed, 08 May 2024 15:20:54 +0000
-Message-ID: <306457.rc1594222143@nixpkgs.nixlore.dev>
-In-Reply-To: <306457.rc1593259330@nixpkgs.nixlore.dev>
-References: <306457@nixpkgs.nixlore.dev> <306457.rc1593259330@nixpkgs.nixlore.dev>
+Subject: Re: docker-compose v1 fails to bring up any compose file with podman v5.0
+Date: Wed, 08 May 2024 17:40:44 +0000
+Message-ID: <306398.c2101085298@nixpkgs.nixlore.dev>
+In-Reply-To: <306398@nixpkgs.nixlore.dev>
+References: <306398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457#discussion_r1594222143
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306398#issuecomment-2101085298
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-> @@ -590,15 +604,16 @@ in
->          ReadWritePaths = [ cfg.customDir cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
->          UMask = "0027";
->          # Capabilities
-> -        CapabilityBoundingSet = "";
-> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+Reported upstream: https://github.com/containers/podman/issues/22561
 
-With the option, we could even implement a helpful error message, to set the option if the bind port is privileged.
+https://github.com/NixOS/nixpkgs/blob/23f69f50f72ae19d7bbc7271abe30d8bc859207f/pkgs/applications/virtualization/podman/hardcode-paths.patch may be the cause of this bug.

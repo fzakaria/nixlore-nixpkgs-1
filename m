@@ -1,17 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Tue, 07 May 2024 17:10:58 +0000
-Message-ID: <286496.r2043755757@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: init darwin at 7.5.1
+Date: Wed, 08 May 2024 13:31:58 +0000
+Message-ID: <286188.r2045673137@nixpkgs.nixlore.dev>
+In-Reply-To: <286188@nixpkgs.nixlore.dev>
+References: <286188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#pullrequestreview-2043755757
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286188#pullrequestreview-2045673137
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should squash the commits in such a way that every package gets a single `init` commit, and the order of commits is such that Nixpkgs is able to evaluate correctly after every commit.
-
-Other then that, looks good to me.
+Do we want to add the [beta version for darwin](https://support.signal.org/hc/en-us/articles/360007318471-Signal-Beta) as well?
+https://updates.signal.org/desktop/signal-desktop-beta-mac-universal-7.9.0-beta.1.dmg

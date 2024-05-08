@@ -1,37 +1,49 @@
-From: "IlyaNiklyaev" <ilya.niklyaev@gmail.com>
+From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: don't use system rm and mktemp
-Date: Wed, 08 May 2024 20:09:40 +0000
-Message-ID: <310195.patch.879d59508d54@nixpkgs.nixlore.dev>
-In-Reply-To: <310195@nixpkgs.nixlore.dev>
-References: <310195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unbound: 1.19.3 -> 1.20.0
+Date: Wed, 08 May 2024 20:09:58 +0000
+Message-ID: <310196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310195/commits/879d59508d54c7fde5c61ab41eefaf5f4b18472d
-X-GitHub-Login: IlyaNiklyaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310196
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When response file is enabled (which is default for clang), cc-wrapper uses
-rm and mktemp commands from external $PATH. It breaks clang wrapper on
-systems w/o such tools, and using system tools it's not a good idea in general.
-So we just take these tools from the nix coretools.
----
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index b8d170df01b7..3e4e3c468355 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -246,8 +246,8 @@ if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
- fi
- 
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
--    responseFile=$(mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
--    trap 'rm -f -- "$responseFile"' EXIT
-+    responseFile=$(@coreutils_bin@/bin/mktemp "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-+    trap '@coreutils_bin@/bin/rm -f -- "$responseFile"' EXIT
-     printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
-        ${params+"${params[@]}"} \
+Upgrade to [1.20.0](https://github.com/NLnetLabs/unbound/releases/tag/release-1.20.0) including these [changes](https://github.com/NLnetLabs/unbound/compare/release-1.19.3...release-1.20.0).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310196
+base-commit: 8140c82c5df88b2d2e38adb455830851a5bc9184

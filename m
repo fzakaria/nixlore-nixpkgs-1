@@ -1,21 +1,24 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 5.1.4 -> 6.0.0
-Date: Wed, 08 May 2024 14:20:32 +0000
-Message-ID: <309657.r2045821459@nixpkgs.nixlore.dev>
-In-Reply-To: <309657@nixpkgs.nixlore.dev>
-References: <309657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libndp: fix cross compilation to musl
+Date: Wed, 08 May 2024 14:24:47 +0000
+Message-ID: <310050.rc1594129038@nixpkgs.nixlore.dev>
+In-Reply-To: <310050.patch.2b3d191a28dc@nixpkgs.nixlore.dev>
+References: <310050@nixpkgs.nixlore.dev> <310050.patch.2b3d191a28dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309657#pullrequestreview-2045821459
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310050#discussion_r1594129038
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
+> @@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+>  
+> +  configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
 
-Works on my side.
-
-@wahjava if ugrep has now merged in upstream the new binary I'd mark the other one low prio and open another PR to remove the other one.
-
-Reviewed-by: numkem <numkem@users.noreply.github.com>
+```suggestion
+  configureFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+```

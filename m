@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resp-app: fix broken build after snappy 1.2.0 upgrade
-Date: Wed, 08 May 2024 15:21:20 +0000
-Message-ID: <309874.merged.1715181680@nixpkgs.nixlore.dev>
-In-Reply-To: <309874@nixpkgs.nixlore.dev>
-References: <309874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.networkmanager: mark unsupported
+Date: Wed, 08 May 2024 15:22:00 +0000
+Message-ID: <310051.r2045985206@nixpkgs.nixlore.dev>
+In-Reply-To: <310051@nixpkgs.nixlore.dev>
+References: <310051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309874
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310051#pullrequestreview-2045985206
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594bfa0a251a69690ee8ea382d248d15b9f45c65.
+Approved.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

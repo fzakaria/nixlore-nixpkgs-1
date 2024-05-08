@@ -1,19 +1,15 @@
-From: "mi-ael" <mi-ael@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvas-smb: init at 22.5.6
-Date: Tue, 07 May 2024 23:39:11 +0000
-Message-ID: <308588.c2099478697@nixpkgs.nixlore.dev>
-In-Reply-To: <308588@nixpkgs.nixlore.dev>
-References: <308588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-powder-toy: 97.0.352 -> 98.2.365
+Date: Wed, 08 May 2024 01:25:40 +0000
+Message-ID: <308815.merged.1715131540@nixpkgs.nixlore.dev>
+In-Reply-To: <308815@nixpkgs.nixlore.dev>
+References: <308815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308588#issuecomment-2099478697
-X-GitHub-Login: mi-ael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308815
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- openvas-smb
+Merged into master as 785fe8efb8c07435bf28eb4e06386fbda314e08f.

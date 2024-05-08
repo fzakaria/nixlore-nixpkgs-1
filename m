@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ifd3f" <ifd3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
-Date: Wed, 08 May 2024 17:11:10 +0000
-Message-ID: <309718.c2101037649@nixpkgs.nixlore.dev>
-In-Reply-To: <309718@nixpkgs.nixlore.dev>
-References: <309718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caligula: init at 0.4.5
+Date: Wed, 08 May 2024 17:11:52 +0000
+Message-ID: <310023.c2101038804@nixpkgs.nixlore.dev>
+In-Reply-To: <310023@nixpkgs.nixlore.dev>
+References: <310023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#issuecomment-2101037649
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310023#issuecomment-2101038804
+X-GitHub-Login: ifd3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cdecl
+ > actually i Looked At Your Issues™ and found it's [ifd3f/caligula#105](https://github.com/ifd3f/caligula/issues/105), right?
+
+Yes, that's the one.

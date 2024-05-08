@@ -1,52 +1,74 @@
-From: "jmpunkt" <jmpunkt@users.noreply.github.com>
+From: "Jonas Meurer" <jmpunkt@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aw-watcher-window-wayland: fix version of rustc-serialize
-Date: Wed, 08 May 2024 14:34:04 +0000
-Message-ID: <310125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aw-watcher-window-wayland: fix version of rustc-serialize
+Date: Wed, 08 May 2024 14:34:05 +0000
+Message-ID: <310125.patch.feceab59a5be@nixpkgs.nixlore.dev>
+In-Reply-To: <310125@nixpkgs.nixlore.dev>
+References: <310125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310125/commits/feceab59a5be19fb9a93d470ba8155ef44d0839d
 X-GitHub-Login: jmpunkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled version of rustc-serialize can not be compiled with Rust versions starting with 1.76.0.
-
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/309482
-- Failed Build: https://hydra.nixos.org/build/257507793/nixlog/7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The bundled version of rustc-serialize can not be compiled with Rust
+versions starting with 1.76.0.
 ---
+ .../wayland/aw-watcher-window-wayland/Cargo.lock |  4 ++--
+ .../aw-watcher-window-wayland/default.nix        |  2 ++
+ .../rustc-serialize-fix.patch                    | 16 ++++++++++++++++
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/tools/wayland/aw-watcher-window-wayland/rustc-serialize-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310125
-base-commit: 0b76e6184e98e13e1814b8ce33d6930eaf262b52
+diff --git a/pkgs/tools/wayland/aw-watcher-window-wayland/Cargo.lock b/pkgs/tools/wayland/aw-watcher-window-wayland/Cargo.lock
+index b1cc23695b30..ffdeb1c90618 100644
+--- a/pkgs/tools/wayland/aw-watcher-window-wayland/Cargo.lock
++++ b/pkgs/tools/wayland/aw-watcher-window-wayland/Cargo.lock
+@@ -996,9 +996,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rustc-serialize"
+-version = "0.3.24"
++version = "0.3.25"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "dcf128d1287d2ea9d80910b5f1120d0b8eede3fbf1abe91c40d39ea7d51e6fda"
++checksum = "fe834bc780604f4674073badbad26d7219cadfb4a2275802db12cbae17498401"
+ 
+ [[package]]
+ name = "rustix"
+diff --git a/pkgs/tools/wayland/aw-watcher-window-wayland/default.nix b/pkgs/tools/wayland/aw-watcher-window-wayland/default.nix
+index 6ffaf29a77d3..23075ab03662 100644
+--- a/pkgs/tools/wayland/aw-watcher-window-wayland/default.nix
++++ b/pkgs/tools/wayland/aw-watcher-window-wayland/default.nix
+@@ -16,6 +16,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-xl9+k6xJp5/t1QPOYfnBLyYprhhrzjzByDKkT3dtVVQ=";
+   };
+ 
++  cargoPatches = [ ./rustc-serialize-fix.patch ];
++
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+diff --git a/pkgs/tools/wayland/aw-watcher-window-wayland/rustc-serialize-fix.patch b/pkgs/tools/wayland/aw-watcher-window-wayland/rustc-serialize-fix.patch
+new file mode 100644
+index 000000000000..8d0327e8a457
+--- /dev/null
++++ b/pkgs/tools/wayland/aw-watcher-window-wayland/rustc-serialize-fix.patch
+@@ -0,0 +1,16 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index b1cc23695b30..ffdeb1c90618 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -996,9 +996,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "rustc-serialize"
++-version = "0.3.24"
+++version = "0.3.25"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "dcf128d1287d2ea9d80910b5f1120d0b8eede3fbf1abe91c40d39ea7d51e6fda"
+++checksum = "fe834bc780604f4674073badbad26d7219cadfb4a2275802db12cbae17498401"
++ 
++ [[package]]
++ name = "rustix"

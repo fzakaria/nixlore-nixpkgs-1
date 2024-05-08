@@ -1,15 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] testers: add more parameters, add testVersion to my maintained packages
-Date: Wed, 08 May 2024 19:01:27 +0000
-Message-ID: <306307.c2101238360@nixpkgs.nixlore.dev>
-In-Reply-To: <306307@nixpkgs.nixlore.dev>
-References: <306307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/forgejo: Small cleanups and service capability changes
+Date: Wed, 08 May 2024 19:23:18 +0000
+Message-ID: <306457.rc1594526394@nixpkgs.nixlore.dev>
+In-Reply-To: <306457.rc1593343261@nixpkgs.nixlore.dev>
+References: <306457@nixpkgs.nixlore.dev> <306457.rc1593343261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306307#issuecomment-2101238360
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306457#discussion_r1594526394
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for the feedback, I still intend to continue this but it may take a bit.
+> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
+> @@ -322,6 +322,20 @@ in
+>                  description = "Disable external SSH feature.";
+>                };
+>  
+> +              START_SSH_SERVER = mkOption {
+> +                type = types.bool;
+> +                default = false;
+
+Yup, forgot to run a test build of the manual. Just resolved that error.

@@ -1,49 +1,108 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vp: 1.8 -> 1.8-unstable-2017-03-22
-Date: Wed, 08 May 2024 15:24:00 +0000
-Message-ID: <310139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vp: migrate to by-name
+Date: Wed, 08 May 2024 15:24:01 +0000
+Message-ID: <310139.patch.d2c30a7353b2@nixpkgs.nixlore.dev>
+In-Reply-To: <310139@nixpkgs.nixlore.dev>
+References: <310139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310139/commits/d2c30a7353b2e8786e16218f7d51e2a32f816f32
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Related to https://github.com/NixOS/nixpkgs/pull/308379
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/vp/default.nix | 28 ---------------------------
+ pkgs/by-name/vp/vp/package.nix        | 28 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  7 +++----
+ 3 files changed, 31 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/misc/vp/default.nix
+ create mode 100644 pkgs/by-name/vp/vp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310139
-base-commit: b3590a77b8b5e67a2bbac22fa4ed50b84ffbef57
+diff --git a/pkgs/applications/misc/vp/default.nix b/pkgs/applications/misc/vp/default.nix
+deleted file mode 100644
+index 07dbfef2f5f5..000000000000
+--- a/pkgs/applications/misc/vp/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, SDL, SDL_image }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "vp";
+-  version = "1.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "erikg";
+-    repo = "vp";
+-    rev = "v${version}";
+-    sha256 = "08q6xrxsyj6vj0sz59nix9isqz84gw3x9hym63lz6v8fpacvykdq";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-
+-  buildInputs = [ SDL SDL_image ];
+-
+-  env.NIX_CFLAGS_COMPILE = "-I${SDL}/include/SDL -I${SDL_image}/include/SDL";
+-
+-  meta = with lib; {
+-    homepage = "https://brlcad.org/~erik/";
+-    description = "SDL based picture viewer/slideshow";
+-    platforms = platforms.unix;
+-    license  = licenses.gpl3;
+-    maintainers = [ maintainers.vrthra ];
+-    mainProgram = "vp";
+-  };
+-}
+diff --git a/pkgs/by-name/vp/vp/package.nix b/pkgs/by-name/vp/vp/package.nix
+new file mode 100644
+index 000000000000..07dbfef2f5f5
+--- /dev/null
++++ b/pkgs/by-name/vp/vp/package.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, SDL, SDL_image }:
++
++stdenv.mkDerivation rec {
++  pname = "vp";
++  version = "1.8";
++
++  src = fetchFromGitHub {
++    owner = "erikg";
++    repo = "vp";
++    rev = "v${version}";
++    sha256 = "08q6xrxsyj6vj0sz59nix9isqz84gw3x9hym63lz6v8fpacvykdq";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  buildInputs = [ SDL SDL_image ];
++
++  env.NIX_CFLAGS_COMPILE = "-I${SDL}/include/SDL -I${SDL_image}/include/SDL";
++
++  meta = with lib; {
++    homepage = "https://brlcad.org/~erik/";
++    description = "SDL based picture viewer/slideshow";
++    platforms = platforms.unix;
++    license  = licenses.gpl3;
++    maintainers = [ maintainers.vrthra ];
++    mainProgram = "vp";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a38897c6125b..e5844c1c4355 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14233,10 +14233,9 @@ with pkgs;
+ 
+   vpn-slice = python3Packages.callPackage ../tools/networking/vpn-slice { };
+ 
+-  vp = callPackage ../applications/misc/vp {
+-    # Enable next line for console graphics. Note that
+-    # it requires `sixel` enabled terminals such as mlterm
+-    # or xterm -ti 340
++  vp = callPackage ../by-name/vp/vp/package.nix {
++    # Enable next line for console graphics. Note that it requires `sixel`
++    # enabled terminals such as mlterm or xterm -ti 340
+     SDL = SDL_sixel;
+   };
+ 

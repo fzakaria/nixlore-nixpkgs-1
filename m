@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Wed, 08 May 2024 03:36:43 +0000
-Message-ID: <309911.c2099677234@nixpkgs.nixlore.dev>
-In-Reply-To: <309911@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cornice: fix build and enable tests
+Date: Wed, 08 May 2024 03:36:46 +0000
+Message-ID: <309941.c2099677266@nixpkgs.nixlore.dev>
+In-Reply-To: <309941@nixpkgs.nixlore.dev>
+References: <309941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-2099677234
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309941#issuecomment-2099677266
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the minimal required part of this PR is the two additional upstream units and the wrapper mount point. It's enough for the `nixos-rebuild boot` then `systemctl soft-reboot` workflow to work as `nixos-rebuild boot` already links the system profile to `/nix/var/nix/profiles/system`. There are no need for the `/run/next-system` shenanigans.
+Result of `nixpkgs-review pr 309941` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.cornice
+- python311Packages.cornice.dist
+- python312Packages.cornice
+- python312Packages.cornice.dist

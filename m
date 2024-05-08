@@ -1,87 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python31{1,2}Packages.smart-open: apply patch fix unit tests
-Date: Wed, 08 May 2024 11:47:05 +0000
-Message-ID: <310074.c2100396700@nixpkgs.nixlore.dev>
-In-Reply-To: <310074@nixpkgs.nixlore.dev>
-References: <310074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dim: fix build failure
+Date: Wed, 08 May 2024 11:50:19 +0000
+Message-ID: <310085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310074#issuecomment-2100396700
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310085
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages marked as broken and skipped:
+Who would've thought it's caused by unused imports of all things...? See Dusk-Labs/dim#610, Dusk-Labs/dim#611.
 
-- python311Packages.vllm
-- python311Packages.vllm.dist
+Part of the [ongoing ZHF campaign for 24.05](https://github.com/NixOS/nixpkgs/issues/309482).
 
-  64 packages built:
+## Things done
 
-- python311Packages.bpemb
-- python311Packages.bpemb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- snakemake (python311Packages.snakemake)
-- python311Packages.snakemake-storage-plugin-s3
-- python311Packages.snakemake-storage-plugin-s3.dist
-- python311Packages.snakemake-storage-plugin-xrootd
-- python311Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python311Packages.snakemake.dist)
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- python312Packages.bpemb
-- python312Packages.bpemb.dist
-- python312Packages.fuzzytm
-- python312Packages.fuzzytm.dist
-- python312Packages.gensim
-- python312Packages.gensim.dist
-- python312Packages.natasha
-- python312Packages.natasha.dist
-- python312Packages.navec
-- python312Packages.navec.dist
-- python312Packages.pathy
-- python312Packages.pathy.dist
-- python312Packages.slovnet
-- python312Packages.slovnet.dist
-- python312Packages.smart-open
-- python312Packages.smart-open.dist
-- python312Packages.snakemake
-- python312Packages.snakemake-storage-plugin-s3
-- python312Packages.snakemake-storage-plugin-s3.dist
-- python312Packages.snakemake-storage-plugin-xrootd
-- python312Packages.snakemake-storage-plugin-xrootd.dist
-- python312Packages.snakemake.dist
-- python312Packages.weasel
-- python312Packages.weasel.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/310085
+base-commit: 872210e15280615f867a2d67fd2091a05bf5c5a8

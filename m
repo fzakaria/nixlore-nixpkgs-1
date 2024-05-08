@@ -1,12 +1,12 @@
 From: "Augusto Melo" <4723788+augustomelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] refactor: better use mkdir
-Date: Wed, 08 May 2024 20:51:57 +0000
-Message-ID: <310201.patch.249852871317@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] refactor: use bultin test syntax
+Date: Wed, 08 May 2024 20:51:58 +0000
+Message-ID: <310201.patch.c441b2c6247c@nixpkgs.nixlore.dev>
 In-Reply-To: <310201@nixpkgs.nixlore.dev>
 References: <310201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201/commits/249852871317053d3964efafe13ca31f0fb979bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201/commits/c441b2c6247c2ceacb36d881fd3f0782fbf4e6cc
 X-GitHub-Login: augustomelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Leah Amelia Chen <github@acc.pluie.me>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
-index 91800bef516c..9c927644461b 100644
+index 9c927644461b..17b849da7b7a 100644
 --- a/pkgs/tools/networking/zap/default.nix
 +++ b/pkgs/tools/networking/zap/default.nix
-@@ -62,7 +62,7 @@ let
-     # Copying config and adding version tag before first use to avoid permission
-     # issues if zap tries to copy config on it's own.
-     installPhase = ''
--      mkdir -p "$out/bin" "$out/share"
-+      mkdir -p $out/{bin,share}
-       cp -pR . "$out/share/${pname}/"
- 
-       cat >> "$out/bin/${pname}" << EOF
+@@ -69,7 +69,7 @@ let
+       #!${runtimeShell}
+       export PATH="${lib.makeBinPath [ jre ]}:\$PATH"
+       export JAVA_HOME='${jre}'
+-      if ! [ -f "\$HOME/.ZAP/config.xml" ];then
++      if [[ ! -f "$HOME/.ZAP/config.xml" ]]; then
+         mkdir -p "\$HOME/.ZAP"
+         head -n 2 $out/share/${pname}/xml/config.xml > "\$HOME/.ZAP/config.xml"
+         echo "<version>${version_tag}</version>" >> "\$HOME/.ZAP/config.xml"

@@ -1,101 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.fakeredis: format with nixfmt
-Date: Wed, 08 May 2024 18:24:54 +0000
-Message-ID: <310172.patch.93e545b27141@nixpkgs.nixlore.dev>
-In-Reply-To: <310172@nixpkgs.nixlore.dev>
-References: <310172@nixpkgs.nixlore.dev>
+Subject: Package request: rustls-libssl
+Date: Wed, 08 May 2024 18:26:33 +0000
+Message-ID: <310173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310172/commits/93e545b271419e55f912f946dc426453ab1c075d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310173
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fakeredis/default.nix      | 59 ++++++++-----------
- 1 file changed, 23 insertions(+), 36 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index 1f48eb7376e7..d3ef95253add 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -1,18 +1,19 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, hypothesis
--, jsonpath-ng
--, lupa
--, poetry-core
--, pybloom-live
--, pyprobables
--, pytest-asyncio
--, pytest-mock
--, pytestCheckHook
--, pythonOlder
--, redis
--, sortedcontainers
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hypothesis,
-+  jsonpath-ng,
-+  lupa,
-+  poetry-core,
-+  pybloom-live,
-+  pyprobables,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytestCheckHook,
-+  pythonOlder,
-+  redis,
-+  sortedcontainers,
- }:
- 
- buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-     hash = "sha256-qiqJO8uZ3vy9TpTHmExlUoQ78avPVqlKn0jgvDsKdP0=";
-   };
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     redis
-@@ -46,26 +45,14 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    lua = [
--      lupa
--    ];
--    json = [
--      jsonpath-ng
--    ];
--    bf = [
--      pyprobables
--    ];
--    cf = [
--      pyprobables
--    ];
--    probabilistic = [
--      pyprobables
--    ];
-+    lua = [ lupa ];
-+    json = [ jsonpath-ng ];
-+    bf = [ pyprobables ];
-+    cf = [ pyprobables ];
-+    probabilistic = [ pyprobables ];
-   };
- 
--  pythonImportsCheck = [
--    "fakeredis"
--  ];
-+  pythonImportsCheck = [ "fakeredis" ];
- 
-   disabledTests = [
-     # AssertionError
+rustls-libssl is a partial reimplementation of the OpenSSL 3 libssl ABI. It is written in rust and uses rustls. It does not replace libcrypto: this is still required.
+
+https://www.memorysafety.org/blog/rustls-nginx-compatibility-layer/
+
+**Metadata**
+
+* homepage URL: https://github.com/rustls/rustls-openssl-compat/tree/main/rustls-libssl
+* source URL: https://github.com/rustls/rustls-openssl-compat/tree/main/rustls-libssl
+* license: asl20
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310173

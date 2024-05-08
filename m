@@ -1,17 +1,18 @@
-From: "clot27" <clot27@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _64gram: 1.1.19 -> 1.1.22
-Date: Wed, 08 May 2024 16:25:38 +0000
-Message-ID: <310082.r2046120063@nixpkgs.nixlore.dev>
-In-Reply-To: <310082@nixpkgs.nixlore.dev>
-References: <310082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keto: init at 0.13.0-alpha.0
+Date: Wed, 08 May 2024 16:25:42 +0000
+Message-ID: <310141.c2100952573@nixpkgs.nixlore.dev>
+In-Reply-To: <310141@nixpkgs.nixlore.dev>
+References: <310141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310082#pullrequestreview-2046120063
-X-GitHub-Login: clot27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310141#issuecomment-2100952573
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `pkgs/by-name` automatically detects the package no need to add it to `pkgs/top-level/all-packages.nix`
 
-Reviewed-by: clot27 <clot27@users.noreply.github.com>
+When I remove it from all-packages, I'm getting an error: 
+![image](https://github.com/NixOS/nixpkgs/assets/15896005/9f8fbec0-b32c-4d1e-a452-2706d30d39b3)

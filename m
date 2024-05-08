@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
-Date: Wed, 08 May 2024 13:34:27 +0000
-Message-ID: <309886.r2045678459@nixpkgs.nixlore.dev>
-In-Reply-To: <309886@nixpkgs.nixlore.dev>
-References: <309886@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox not respond any mouse clik on entire menu & it window
+Date: Wed, 08 May 2024 13:41:17 +0000
+Message-ID: <309699.c2100607286@nixpkgs.nixlore.dev>
+In-Reply-To: <309699@nixpkgs.nixlore.dev>
+References: <309699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#pullrequestreview-2045678459
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309699#issuecomment-2100607286
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Would there be any way for you to try it on an X11 GNOME session to see if the issue still persists?

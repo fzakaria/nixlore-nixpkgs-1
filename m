@@ -1,27 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Wed, 08 May 2024 18:19:46 +0000
-Message-ID: <309911.rc1594458178@nixpkgs.nixlore.dev>
-In-Reply-To: <309911.patch.d200a0131586@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev> <309911.patch.d200a0131586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cdecl: adopt, migrate to by-name, reformat, modernize, update source, 2.5 -> 2.5-unstable-2024-05-07, add check phase
+Date: Wed, 08 May 2024 18:20:49 +0000
+Message-ID: <309718.rc1594459209@nixpkgs.nixlore.dev>
+In-Reply-To: <309718.rc1594314838@nixpkgs.nixlore.dev>
+References: <309718@nixpkgs.nixlore.dev> <309718.rc1594314838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#discussion_r1594458178
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309718#discussion_r1594459209
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -695,6 +697,20 @@ in
+> diff --git a/pkgs/by-name/cd/cdecl/package.nix b/pkgs/by-name/cd/cdecl/package.nix
+> @@ -0,0 +1,68 @@
 > [...]
->        };
->      };
 > +
-> +    # make sure /run/next-system isn't garbage collected before the next boot
-> +    systemd.tmpfiles.rules = [ "L+ /nix/var/nix/gcroots/next-system - - - - /run/next-system" ];
-> +
-> +    # if /run/next-system exists, activate it before  rebooting
-> +    systemd.services.systemd-soft-reboot-activate-next-system = {
+> +  buildInputs = [
+> +    gcc
+> +    bison
+> +    flex
+> +    readline
+> +    ncurses
+> +  ];
 
-What happened to doing this in `ExecStartPre` in `systemd-soft-reboot.service` with a `-` in the front of the command? That seemed quite elegant to me. With a new unit, I'm less sure that the unit ordering is right.
+It broke for darwin, so i'll try `"CC=${stdenv.cc.targetPrefix}cc"`

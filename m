@@ -1,27 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.shimmy: init at 1.3.0, python311Packages.dm-control: init at 1.0.19, python311Packages.noxe-xunitmp: init at 0.4.1
-Date: Wed, 08 May 2024 11:05:25 +0000
-Message-ID: <309980.rc1593849344@nixpkgs.nixlore.dev>
-In-Reply-To: <309980.rc1593245144@nixpkgs.nixlore.dev>
-References: <309980@nixpkgs.nixlore.dev> <309980.rc1593245144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-norg: init at 0.2.4-1
+Date: Wed, 08 May 2024 11:07:14 +0000
+Message-ID: <309935.c2100328178@nixpkgs.nixlore.dev>
+In-Reply-To: <309935@nixpkgs.nixlore.dev>
+References: <309935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309980#discussion_r1593849344
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309935#issuecomment-2100328178
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-control/default.nix b/pkgs/development/python-modules/dm-control/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "google-deepmind";
-> +    repo = "dm_control";
-> +    rev = "refs/tags/${version}";
+> nvim-treesitter have dropped tree-sitter-norg on main though 🤷
 
-Waiting for @DontEatOreo before proceeding further. I have no opinion on this. One or the other it's fine for me.
+and this is why the approach you take is the best !
+
+> I'll look into fixing it later. I think we need to use the tree-sitter CLI and clang on Darwin.
+
+sounds not easy. I am fine with merging it as broken for darwin. You do a lot already, maybe let darwin users fix it ?

@@ -1,15 +1,27 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "sedbytes" <sedbytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox not respond any mouse clik on entire menu & it window
-Date: Wed, 08 May 2024 13:41:17 +0000
-Message-ID: <309699.c2100607286@nixpkgs.nixlore.dev>
-In-Reply-To: <309699@nixpkgs.nixlore.dev>
-References: <309699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bombsquad: init at 1.7.34
+Date: Wed, 08 May 2024 13:48:33 +0000
+Message-ID: <309886.rc1594066716@nixpkgs.nixlore.dev>
+In-Reply-To: <309886.rc1594042384@nixpkgs.nixlore.dev>
+References: <309886@nixpkgs.nixlore.dev> <309886.rc1594042384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309699#issuecomment-2100607286
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309886#discussion_r1594066716
+X-GitHub-Login: sedbytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would there be any way for you to try it on an X11 GNOME session to see if the issue still persists?
+> diff --git a/pkgs/by-name/bo/bombsquad/package.nix b/pkgs/by-name/bo/bombsquad/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "bombsquad";
+> +  version = "1.7.34";
+> +  sourceRoot = ".";
+> +  src = fetchurl {
+> +    url = "https://files.ballistica.net/bombsquad/builds/${archive.name}_${finalAttrs.version}.tar.gz";
+> +    hash = archive.hash;
+
+Fixed.

@@ -1,38 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-layout-ui: 1.4.7 -> 1.6.10
-Date: Wed, 08 May 2024 11:14:48 +0000
-Message-ID: <309789.c2100339872@nixpkgs.nixlore.dev>
-In-Reply-To: <309789@nixpkgs.nixlore.dev>
-References: <309789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: run tests again
+Date: Wed, 08 May 2024 11:24:44 +0000
+Message-ID: <309898.rc1593870232@nixpkgs.nixlore.dev>
+In-Reply-To: <309898.rc1592927155@nixpkgs.nixlore.dev>
+References: <309898@nixpkgs.nixlore.dev> <309898.rc1592927155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309789#issuecomment-2100339872
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309898#discussion_r1593870232
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fails for me with
-```
-results/wlr-layout-ui/bin/wlrlui
-Traceback (most recent call last):
-  File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/bin/.wlrlui-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/__init__.py", line 30, in main
-    load()
-  File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/screens.py", line 96, in load
-    load_from_hyprctl()
-  File "/nix/store/xnd24xnqvc7c3a4712bjnql1f46cp2zn-wlr-layout-ui-1.6.10/lib/python3.11/site-packages/wlr_layout_ui/screens.py", line 52, in load_from_hyprctl
-    monitors = json.loads(subprocess.getoutput("hyprctl -j monitors all"))
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/__init__.py", line 346, in loads
-    return _default_decoder.decode(s)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/decoder.py", line 337, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/lpi16513bai8kg2bd841745vzk72475x-python3-3.11.9/lib/python3.11/json/decoder.py", line 355, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
-```
+> diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+> @@ -89,14 +89,18 @@ stdenv.mkDerivation rec {
+> [...]
+>    doInstallCheck = true;
+> -  preInstallCheck = ''
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+>      export G_TEST_DBUS_DAEMON="${dbus}/bin/dbus-daemon"
+>      patchShebangs tools/tests/test-wrapper.sh
+> +    substituteInPlace tools/tests/test-wrapper.sh \
+> +      --replace-fail GI_TYPELIB_PATH= GI_TYPELIB_PATH=$GI_TYPELIB_PATH:
+
+Okay, updated to use the now merged upstream patch.

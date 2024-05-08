@@ -1,37 +1,48 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.23.6 -> 1.27.0
-Date: Wed, 08 May 2024 21:47:35 +0000
-Message-ID: <308638.c2101536319@nixpkgs.nixlore.dev>
+Date: Wed, 08 May 2024 22:07:53 +0000
+Message-ID: <308638.c2101583501@nixpkgs.nixlore.dev>
 In-Reply-To: <308638@nixpkgs.nixlore.dev>
 References: <308638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308638#issuecomment-2101536319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308638#issuecomment-2101583501
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 308638` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - chatgpt-retrieval-plugin
 - chatgpt-retrieval-plugin.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
+- khoj
+- khoj.dist
 
-  2 packages failed to build:
+  12 packages failed to build:
 
-- checkov
-- checkov.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
 
-  179 packages built:
+  178 packages built:
 
 - chatblade
 - chatblade.dist
+- checkov
+- checkov.dist
+- home-assistant-component-tests.openai_conversation
 - imaginer
 - llm (python311Packages.llm)
 - llm.dist (python311Packages.llm.dist)
@@ -41,6 +52,8 @@ Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com
 - openai.dist (python311Packages.openai.dist)
 - pentestgpt
 - pentestgpt.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
 - python311Packages.guidance
 - python311Packages.guidance.dist
 - python311Packages.instructor
@@ -57,11 +70,8 @@ Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com
 - python311Packages.langsmith.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
-- python311Packages.llama-index
 - python311Packages.llama-index-agent-openai
 - python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
 - python311Packages.llama-index-core
 - python311Packages.llama-index-core.dist
 - python311Packages.llama-index-embeddings-gemini
@@ -104,23 +114,24 @@ Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com
 - python311Packages.llama-index-readers-json.dist
 - python311Packages.llama-index-readers-llama-parse
 - python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
 - python311Packages.llama-index-readers-twitter
 - python311Packages.llama-index-readers-twitter.dist
 - python311Packages.llama-index-readers-txtai
 - python311Packages.llama-index-readers-txtai.dist
 - python311Packages.llama-index-readers-weather
 - python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
 - python311Packages.llama-index-vector-stores-google
 - python311Packages.llama-index-vector-stores-google.dist
 - python311Packages.llama-index-vector-stores-postgres
 - python311Packages.llama-index-vector-stores-postgres.dist
 - python311Packages.llama-index-vector-stores-qdrant
 - python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
 - python311Packages.llama-parse
 - python311Packages.llama-parse.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
 - python312Packages.guidance
 - python312Packages.guidance.dist
 - python312Packages.instructor
@@ -137,11 +148,8 @@ Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com
 - python312Packages.langsmith.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
-- python312Packages.llama-index
 - python312Packages.llama-index-agent-openai
 - python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
 - python312Packages.llama-index-core
 - python312Packages.llama-index-core.dist
 - python312Packages.llama-index-embeddings-gemini
@@ -184,21 +192,20 @@ Result of `nixpkgs-review pr 308638` run on x86_64-darwin [1](https://github.com
 - python312Packages.llama-index-readers-json.dist
 - python312Packages.llama-index-readers-llama-parse
 - python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
 - python312Packages.llama-index-readers-twitter
 - python312Packages.llama-index-readers-twitter.dist
 - python312Packages.llama-index-readers-txtai
 - python312Packages.llama-index-readers-txtai.dist
 - python312Packages.llama-index-readers-weather
 - python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
 - python312Packages.llama-index-vector-stores-google
 - python312Packages.llama-index-vector-stores-google.dist
 - python312Packages.llama-index-vector-stores-postgres
 - python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
 - python312Packages.open-interpreter

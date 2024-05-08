@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json-logging: fix tests on python312, small cleanup
-Date: Wed, 08 May 2024 00:16:11 +0000
-Message-ID: <309979.merged.1715127371@nixpkgs.nixlore.dev>
-In-Reply-To: <309979@nixpkgs.nixlore.dev>
-References: <309979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github: add k3s label
+Date: Wed, 08 May 2024 00:16:29 +0000
+Message-ID: <309867.c2099509278@nixpkgs.nixlore.dev>
+In-Reply-To: <309867@nixpkgs.nixlore.dev>
+References: <309867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309979
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309867#issuecomment-2099509278
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a6246d05529839d5aaee3804955760680492ea7.
+I dont. What do you think of using "kubernetes" tag ?  in practice for now it just tags k3s files as you wanted and if kubernetes-related maintainers want to add their soft they can ?

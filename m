@@ -1,17 +1,37 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "lovasoa" <lovasoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emilua: 0.7.2 -> 0.7.3, reformat
-Date: Thu, 09 May 2024 21:43:08 +0000
-Message-ID: <310425.c2103464032@nixpkgs.nixlore.dev>
-In-Reply-To: <310425@nixpkgs.nixlore.dev>
-References: <310425@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_sqlpage_0.15_=E2=86=92_0.20.5?=
+Date: Thu, 09 May 2024 21:44:28 +0000
+Message-ID: <310436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310425#issuecomment-2103464032
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310436
+X-GitHub-Login: lovasoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Line 87 is no longer required in this new release; this issue was fixed in [this commit](https://gitlab.com/emilua/emilua/-/commit/9a149c194cdb987c19251a83bfba64c804bc9155).
+- Package name: sqlpage
+- Latest released version: 0.20.5
 
-`(lib.mesonOption "ipc_actor_msg_max_members_number" "40")`
+- Current version on the unstable channel: 0.15.1
+- Current version on the stable/release channel: 0.20.5
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@dit7ya
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310436

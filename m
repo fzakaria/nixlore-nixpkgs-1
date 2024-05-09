@@ -1,48 +1,53 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hmcl: 3.5.5 -> 3.5.7
-Date: Thu, 09 May 2024 18:40:22 +0000
-Message-ID: <310403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hmcl: update to 3.5.7 from 3.5.5
+Date: Thu, 09 May 2024 18:40:23 +0000
+Message-ID: <310403.patch.a79e24099e46@nixpkgs.nixlore.dev>
+In-Reply-To: <310403@nixpkgs.nixlore.dev>
+References: <310403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310403/commits/a79e24099e460868569e993b735c43961e19cf7e
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update hmcl package to 3.5.7 and add myself as a maintainer since there are none currently
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/hmcl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310403
-base-commit: bc4eacca8c7e764251c7640d065f60b300a742a8
+diff --git a/pkgs/games/hmcl/default.nix b/pkgs/games/hmcl/default.nix
+index 2dd9c7b7884e..f99dc58867bd 100644
+--- a/pkgs/games/hmcl/default.nix
++++ b/pkgs/games/hmcl/default.nix
+@@ -18,10 +18,10 @@
+ }:
+ 
+ let
+-  version = "3.5.5";
++  version = "3.5.7";
+   icon = fetchurl {
+     url = "https://github.com/huanghongxun/HMCL/raw/release-${version}/HMCLauncher/HMCL/HMCL.ico";
+-    hash = "sha256-MWp78rP4b39Scz5/gpsjwaJhSu+K9q3S2B2cD/V31MA=";
++    hash = "sha256-+EYL33VAzKHOMp9iXoJaSGZfv+ymDDYIx6i/1o47Dmc=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/huanghongxun/HMCL/releases/download/release-${version}/HMCL-${version}.jar";
+-    hash = "sha256-bXZF38pd8I8cReuDNrZzDj1hp1Crk+P26JNiikUCg4g=";
++    hash = "sha256-ziqcauetWoFn58kBJ0KnqX5CPNC/Sn7DD/Buxdi977I=";
+   };
+ 
+   dontUnpack = true;
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+       mkdir -p $out/{bin,lib/hmcl}
+       cp $src $out/lib/hmcl/hmcl.jar
+       magick ${icon} hmcl.png
+-      install -Dm644 hmcl.png $out/share/icons/hicolor/32x32/apps/hmcl.png
++      install -Dm644 hmcl-1.png $out/share/icons/hicolor/32x32/apps/hmcl.png
+       makeBinaryWrapper ${jre}/bin/java $out/bin/hmcl \
+         --add-flags "-jar $out/lib/hmcl/hmcl.jar" \
+         --set LD_LIBRARY_PATH ${libpath}

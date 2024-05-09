@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Orca-slicer not starting
-Date: Thu, 09 May 2024 21:02:45 +0000
-Message-ID: <309310.c2103415549@nixpkgs.nixlore.dev>
-In-Reply-To: <309310@nixpkgs.nixlore.dev>
-References: <309310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.39.0 -> 1.45.1
+Date: Thu, 09 May 2024 21:15:50 +0000
+Message-ID: <309402.r2048853210@nixpkgs.nixlore.dev>
+In-Reply-To: <309402@nixpkgs.nixlore.dev>
+References: <309402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309310#issuecomment-2103415549
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309402#pullrequestreview-2048853210
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i tried backporting bambu-slicer to 23.11 and ran into many issues,
+Approved.
 
-the good news is 24.05 is just around a corner, so upgrading to unstable now is essentially same as upgrading to 24.05
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

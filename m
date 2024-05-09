@@ -1,15 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BlackBox Terminal doesn't seems to support Sixel
-Date: Thu, 09 May 2024 16:10:33 +0000
-Message-ID: <310193.c2102973241@nixpkgs.nixlore.dev>
-In-Reply-To: <310193@nixpkgs.nixlore.dev>
-References: <310193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.skein: unbreak by patching distutils,
+Date: Thu, 09 May 2024 16:10:49 +0000
+Message-ID: <310218.merged.1715271049@nixpkgs.nixlore.dev>
+In-Reply-To: <310218@nixpkgs.nixlore.dev>
+References: <310218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310193#issuecomment-2102973241
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310218
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the place where you use `blackbox-terminal`, presumably `environment.systemPackages`, change `blackbox-terminal` to `(blackbox-terminal.override { sixelSupport = true; })`. Check https://nixos.org/manual/nixpkgs/stable/#chap-overrides for more examples
+Merged into master as 42fff1edf96c31bfa7e9e98de329feff2c014e99.

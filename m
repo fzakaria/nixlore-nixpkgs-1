@@ -1,27 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.2.4 -> 9.0.0
-Date: Wed, 08 May 2024 12:39:14 +0000
-Message-ID: <298097.rc1593963555@nixpkgs.nixlore.dev>
-In-Reply-To: <298097.rc1593572722@nixpkgs.nixlore.dev>
-References: <298097@nixpkgs.nixlore.dev> <298097.rc1593572722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlpage : 0.15.1 -> 0.20.0
+Date: Thu, 09 May 2024 21:48:27 +0000
+Message-ID: <298107.r2048894768@nixpkgs.nixlore.dev>
+In-Reply-To: <298107@nixpkgs.nixlore.dev>
+References: <298107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298097#discussion_r1593963555
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298107#pullrequestreview-2048894768
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -124,11 +124,9 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    (fetchpatch {
-> -      url = "https://gitlab.com/qemu-project/qemu/-/commit/99eb313ddbbcf73c1adcdadceba1423b691c6d05.diff";
-> -      sha256 = "sha256-gTRf9XENAfbFB3asYCXnw4OV4Af6VE1W56K2xpYDhgM=";
-> -      revert = true;
-> -    })
-> +    ./revert-ui-cocoa-use-the-standard-about-panel.patch
-> +    # Safe area insets require macOS 11+
-> +    ./revert-ui-cocoa-use-safe-area-insets.patch
+Approved.
 
-I like remove. Sorry for the sloppy language before.
+Reviewed-by: starsep <starsep@users.noreply.github.com>

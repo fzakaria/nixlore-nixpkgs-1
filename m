@@ -1,27 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.curl-cffi: init at 0.6.3
-Date: Thu, 09 May 2024 17:36:19 +0000
-Message-ID: <309401.rc1595770568@nixpkgs.nixlore.dev>
-In-Reply-To: <309401.rc1594127253@nixpkgs.nixlore.dev>
-References: <309401@nixpkgs.nixlore.dev> <309401.rc1594127253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] indico: init at 3.3.2
+Date: Thu, 09 May 2024 17:44:41 +0000
+Message-ID: <309071.rc1595779552@nixpkgs.nixlore.dev>
+In-Reply-To: <309071.patch.b270031a32c7@nixpkgs.nixlore.dev>
+References: <309071@nixpkgs.nixlore.dev> <309071.patch.b270031a32c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309401#discussion_r1595770568
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309071#discussion_r1595779552
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/in/indico/package.nix b/pkgs/by-name/in/indico/package.nix
+> @@ -0,0 +1,215 @@
 > [...]
-> +  format = "pyproject";
-> +  build-system = [
-> +    setuptools
-> +  ];
+> +  pname = "indico";
+> +  version = "3.3.2";
+> +  pyproject = true;
 > +
-> +  nativeBuildInputs = [
-> +    cffi
-> +  ];
+> +  src = fetchFromGitHub {
+> +    owner = "indico";
+> +    repo = "indico";
+> +    rev = "v${version}";
 
-Follow-up PR, if you were curious: #310386
+use `finalAttrs.version` (+ others below)

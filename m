@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
-Date: Thu, 09 May 2024 14:33:12 +0000
-Message-ID: <309937.c2102784782@nixpkgs.nixlore.dev>
-In-Reply-To: <309937@nixpkgs.nixlore.dev>
-References: <309937@nixpkgs.nixlore.dev>
+Subject: Re: nss-cacert fails to build with extra cert
+Date: Thu, 09 May 2024 14:59:57 +0000
+Message-ID: <309623.c2102833672@nixpkgs.nixlore.dev>
+In-Reply-To: <309623@nixpkgs.nixlore.dev>
+References: <309623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102784782
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-2102833672
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost correct! Reset again *but carefully rebase,* as to not pick up anyone else commits
+Apologies, due to the current governance crisis, I am unable to answer to those issues right now, if those issues are solved, I will take a look and see how to solve it. Feel free to send PRs to the relevant projects if they can fix your issues.

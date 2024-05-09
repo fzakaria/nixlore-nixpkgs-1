@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.133.7 -> 0.134.4
+Subject: Re: [PATCH 0/1] quickemu: 4.9.2 -> 4.9.4
 Date: Thu, 09 May 2024 23:18:50 +0000
-Message-ID: <310202.c2103590277@nixpkgs.nixlore.dev>
-In-Reply-To: <310202@nixpkgs.nixlore.dev>
-References: <310202@nixpkgs.nixlore.dev>
+Message-ID: <310409.r2048945960@nixpkgs.nixlore.dev>
+In-Reply-To: <310409@nixpkgs.nixlore.dev>
+References: <310409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310202#issuecomment-2103590277
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310409#pullrequestreview-2048945960
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested basic functionality in `/result/bin`. 
 
-- zed-editor
+EDIT: and used `nixpkgs-review`.
+
+Reviewed-by: FedX-sudo <FedX-sudo@users.noreply.github.com>

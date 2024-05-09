@@ -1,69 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python311Packages.napari-console: format with nixfmt
+Subject: [PATCH 2/6] nixos/pretalx: fix state directory mode
 Date: Thu, 09 May 2024 15:57:05 +0000
-Message-ID: <310365.patch.a99f6f04f074@nixpkgs.nixlore.dev>
-In-Reply-To: <310365@nixpkgs.nixlore.dev>
-References: <310365@nixpkgs.nixlore.dev>
+Message-ID: <310366.patch.b4b316561944@nixpkgs.nixlore.dev>
+In-Reply-To: <310366@nixpkgs.nixlore.dev>
+References: <310366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/a99f6f04f074bfe52167e5ed444046ce2418ba51
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310366/commits/b4b316561944d9916be8c40bcd70a7dc672ca067
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/napari-console/default.nix | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+The state directory contains static files that need to be accessible by
+a webserver, but homeMode defaults to 0750 and switching the generation
+will always force the homeMode, thereby breaking access to the assets.
 
-diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
-index b4025e26667e..ab1dcd12503b 100644
---- a/pkgs/development/python-modules/napari-console/default.nix
-+++ b/pkgs/development/python-modules/napari-console/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, imageio
--, ipykernel
--, ipython
--, napari-plugin-engine
--, pythonOlder
--, qtconsole
--, setuptools-scm
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  imageio,
-+  ipykernel,
-+  ipython,
-+  napari-plugin-engine,
-+  pythonOlder,
-+  qtconsole,
-+  setuptools-scm,
- }:
+Instead, fully rely on systemd to provide the StateDirectory with the
+correct mode.
+---
+ nixos/modules/services/web-apps/pretalx.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+index b062a8b7eeea..e0ce6e72e1b5 100644
+--- a/nixos/modules/services/web-apps/pretalx.nix
++++ b/nixos/modules/services/web-apps/pretalx.nix
+@@ -329,7 +329,11 @@ in
+         serviceConfig = {
+           User = "pretalx";
+           Group = "pretalx";
+-          StateDirectory = [ "pretalx" "pretalx/media" ];
++          StateDirectory = [
++            "pretalx"
++            "pretalx/media"
++          ];
++          StateDirectoryMode = "0750";
+           LogsDirectory = "pretalx";
+           WorkingDirectory = cfg.settings.filesystem.data;
+           SupplementaryGroups = [ "redis-pretalx" ];
+@@ -403,11 +407,9 @@ in
+     };
  
- buildPythonPackage rec {
-@@ -24,9 +25,7 @@ buildPythonPackage rec {
-     hash = "sha256-3gOfiPx06G5c4eaLQ5kP45hUr6yw91esznJFacpO66Q=";
-   };
- 
--  build-system = [
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
- 
-   dependencies = [
-     imageio
-@@ -39,9 +38,7 @@ buildPythonPackage rec {
-   # Circular dependency: napari
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "napari_console"
--  ];
-+  pythonImportsCheck = [ "napari_console" ];
- 
-   meta = with lib; {
-     description = "A plugin that adds a console to napari";
+     users = {
+-      groups."${cfg.group}" = {};
+-      users."${cfg.user}" = {
++      groups.${cfg.group} = {};
++      users.${cfg.user} = {
+         isSystemUser = true;
+-        createHome = true;
+-        home = cfg.settings.filesystem.data;
+         inherit (cfg) group;
+       };
+     };

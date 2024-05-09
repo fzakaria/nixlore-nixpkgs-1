@@ -1,246 +1,29 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "sylvi-3" <sylvi-3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickemu: 4.9.2 -> 4.9.3
-Date: Thu, 09 May 2024 17:12:01 +0000
-Message-ID: <310384.patch.4077327cf7c6@nixpkgs.nixlore.dev>
-In-Reply-To: <310384@nixpkgs.nixlore.dev>
-References: <310384@nixpkgs.nixlore.dev>
+Subject: Re: Vesktop settings missing in vesktop menu
+Date: Thu, 09 May 2024 17:18:24 +0000
+Message-ID: <310227.c2103081948@nixpkgs.nixlore.dev>
+In-Reply-To: <310227@nixpkgs.nixlore.dev>
+References: <310227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310384/commits/4077327cf7c629423c8cfae2861873db6cb0e7d3
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310227#issuecomment-2103081948
+X-GitHub-Login: sylvi-3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quickemu/package.nix  | 101 ++++++++++++++++++++++++++
- pkgs/development/quickemu/default.nix |  98 -------------------------
- pkgs/top-level/all-packages.nix       |   2 -
- 3 files changed, 101 insertions(+), 100 deletions(-)
- create mode 100644 pkgs/by-name/qu/quickemu/package.nix
- delete mode 100644 pkgs/development/quickemu/default.nix
+@Scrumplex
+> Could you provide the startup log when running vesktop from a terminal
 
-diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-new file mode 100644
-index 000000000000..b5c7d07075e3
---- /dev/null
-+++ b/pkgs/by-name/qu/quickemu/package.nix
-@@ -0,0 +1,101 @@
-+{ lib
-+, fetchFromGitHub
-+, stdenv
-+, makeWrapper
-+, qemu
-+, gnugrep
-+, gnused
-+, lsb-release
-+, jq
-+, procps
-+, python3
-+, cdrtools
-+, usbutils
-+, util-linux
-+, socat
-+, spice-gtk
-+, swtpm
-+, unzip
-+, wget
-+, xdg-user-dirs
-+, xrandr
-+, zsync
-+, OVMF
-+, OVMFFull
-+, quickemu
-+, curl
-+, testers
-+, installShellFiles
-+}:
-+let
-+  runtimePaths = [
-+    cdrtools
-+    curl
-+    gnugrep
-+    gnused
-+    jq
-+    lsb-release
-+    procps
-+    python3
-+    qemu
-+    socat
-+    swtpm
-+    unzip
-+    usbutils
-+    util-linux
-+    wget
-+    xdg-user-dirs
-+    xrandr
-+    zsync
-+  ];
-+in
-+
-+stdenv.mkDerivation (finalAttrs : {
-+  pname = "quickemu";
-+  version = "4.9.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "quickemu-project";
-+    repo = "quickemu";
-+    rev = finalAttrs.version;
-+    hash = "sha256-/rByXtk107hq18VVPWf/4nX+hdYHsVrNVrTuC8yoCmw=";
-+  };
-+
-+  postPatch = ''
-+    sed -i \
-+      -e '/OVMF_CODE_4M.secboot.fd/s|ovmfs=(|ovmfs=("${OVMFFull.firmware}","${OVMFFull.variables}" |' \
-+      -e '/OVMF_CODE_4M.fd/s|ovmfs=(|ovmfs=("${OVMF.firmware}","${OVMF.variables}" |' \
-+      -e '/cp "''${VARS_IN}" "''${VARS_OUT}"/a chmod +w "''${VARS_OUT}"' \
-+      -e 's/Icon=.*qemu.svg/Icon=qemu/' \
-+      quickemu
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper installShellFiles ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installManPage docs/quickget.1 docs/quickemu.1 docs/quickemu_conf.1
-+    install -Dm755 -t "$out/bin" chunkcheck quickemu quickget windowskey
-+
-+    # spice-gtk needs to be put in suffix so that when virtualisation.spiceUSBRedirection
-+    # is enabled, the wrapped spice-client-glib-usb-acl-helper is used
-+    for f in chunkcheck quickget quickemu windowskey; do
-+      wrapProgram $out/bin/$f \
-+        --prefix PATH : "${lib.makeBinPath runtimePaths}" \
-+        --suffix PATH : "${lib.makeBinPath [ spice-gtk ]}"
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = testers.testVersion { package = quickemu; };
-+
-+  meta = {
-+    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines";
-+    homepage = "https://github.com/quickemu-project/quickemu";
-+    mainProgram = "quickemu";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fedx-sudo ];
-+  };
-+})
-diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-deleted file mode 100644
-index c8893a4e06b2..000000000000
---- a/pkgs/development/quickemu/default.nix
-+++ /dev/null
-@@ -1,98 +0,0 @@
--{ lib
--, fetchFromGitHub
--, stdenv
--, makeWrapper
--, qemu
--, gnugrep
--, gnused
--, lsb-release
--, jq
--, procps
--, python3
--, cdrtools
--, usbutils
--, util-linux
--, socat
--, spice-gtk
--, swtpm
--, unzip
--, wget
--, xdg-user-dirs
--, xrandr
--, zsync
--, OVMF
--, OVMFFull
--, quickemu
--, testers
--, installShellFiles
--}:
--let
--  runtimePaths = [
--    qemu
--    gnugrep
--    gnused
--    jq
--    lsb-release
--    procps
--    python3
--    cdrtools
--    usbutils
--    util-linux
--    unzip
--    socat
--    swtpm
--    wget
--    xdg-user-dirs
--    xrandr
--    zsync
--  ];
--in
--
--stdenv.mkDerivation rec {
--  pname = "quickemu";
--  version = "4.9.2";
--
--  src = fetchFromGitHub {
--    owner = "quickemu-project";
--    repo = "quickemu";
--    rev = version;
--    hash = "sha256-StYgnFBnEJUkJDyFluMm01xhgejXc99AEldGGxIvZU0=";
--  };
--
--  postPatch = ''
--    sed -i \
--      -e '/OVMF_CODE_4M.secboot.fd/s|ovmfs=(|ovmfs=("${OVMFFull.firmware}","${OVMFFull.variables}" |' \
--      -e '/OVMF_CODE_4M.fd/s|ovmfs=(|ovmfs=("${OVMF.firmware}","${OVMF.variables}" |' \
--      -e '/cp "''${VARS_IN}" "''${VARS_OUT}"/a chmod +w "''${VARS_OUT}"' \
--      -e 's/Icon=.*qemu.svg/Icon=qemu/' \
--      quickemu
--  '';
--
--  nativeBuildInputs = [ makeWrapper installShellFiles ];
--
--  installPhase = ''
--    runHook preInstall
--
--    installManPage docs/quickget.1 docs/quickemu.1 docs/quickemu_conf.1
--    install -Dm755 -t "$out/bin" macrecovery quickemu quickget windowskey
--
--    # spice-gtk needs to be put in suffix so that when virtualisation.spiceUSBRedirection
--    # is enabled, the wrapped spice-client-glib-usb-acl-helper is used
--    for f in macrecovery quickget quickemu windowskey; do
--      wrapProgram $out/bin/$f \
--        --prefix PATH : "${lib.makeBinPath runtimePaths}" \
--        --suffix PATH : "${lib.makeBinPath [ spice-gtk ]}"
--    done
--
--    runHook postInstall
--  '';
--
--  passthru.tests = testers.testVersion { package = quickemu; };
--
--  meta = with lib; {
--    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines";
--    homepage = "https://github.com/quickemu-project/quickemu";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fedx-sudo ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdbd40af2b98..899c881972af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -231,8 +231,6 @@ with pkgs;
-   # Post 24.11 branch-off, this should throw an error in aliases.nix.
-   addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
- 
--  quickemu = callPackage ../development/quickemu { };
--
-   quickgui = callPackage ../applications/virtualization/quickgui { };
- 
-   adcli = callPackage ../os-specific/linux/adcli { };
+This is what it looks like when I run the `vesktop` command:
+```
+❯ vesktop
+
+(electron:20410): Gtk-WARNING **: 13:16:08.048: Theme parsing error: gtk.css:7763:16: 'border-spacing' is not a valid property name
+[20410:0509/131608.094073:ERROR:object_proxy.cc(576)] Failed to call method: org.freedesktop.DBus.Properties.Get: object_path= /org/freedesktop/portal/desktop: org.freedesktop.DBus.Error.InvalidArgs: No such interface “org.freedesktop.portal.FileChooser”
+[20410:0509/131608.094087:ERROR:select_file_dialog_linux_portal.cc(286)] Failed to read portal version property
+Error occurred in handler for 'VencordGetUpdates': Error: No handler registered for 'VencordGetUpdates'
+    at WebContents.<anonymous> (node:electron/js2c/browser_init:2:78494)
+    at WebContents.emit (node:events:514:28)
+```
+I'm on Hyprland, if that helps.

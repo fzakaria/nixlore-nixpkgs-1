@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python31{1,2}Packages.gamble: unbreak
-Date: Thu, 09 May 2024 12:39:51 +0000
-Message-ID: <310316.closed.1715258391@nixpkgs.nixlore.dev>
-In-Reply-To: <310316@nixpkgs.nixlore.dev>
-References: <310316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: improve runtime patching
+Date: Thu, 09 May 2024 12:40:28 +0000
+Message-ID: <310182.c2102585933@nixpkgs.nixlore.dev>
+In-Reply-To: <310182@nixpkgs.nixlore.dev>
+References: <310182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310316
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310182#issuecomment-2102585933
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@WxNzEMof how do I test this? Never reviewed/tested a nixpkgs PR before.

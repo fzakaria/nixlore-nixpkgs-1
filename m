@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.1.39 -> 0.1.42
-Date: Thu, 09 May 2024 23:12:52 +0000
-Message-ID: <310326.c2103585126@nixpkgs.nixlore.dev>
-In-Reply-To: <310326@nixpkgs.nixlore.dev>
-References: <310326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 4.9.2 -> 4.9.4
+Date: Thu, 09 May 2024 23:15:07 +0000
+Message-ID: <310409.c2103587212@nixpkgs.nixlore.dev>
+In-Reply-To: <310409@nixpkgs.nixlore.dev>
+References: <310409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310326#issuecomment-2103585126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310409#issuecomment-2103587212
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 310326` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- uv
+@FedX-sudo I've made the changes you recommended and re-ran `nixpkgs-review`

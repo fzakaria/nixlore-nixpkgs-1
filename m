@@ -1,27 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua51Packages.nfd: fix module not loading
-Date: Wed, 08 May 2024 23:03:36 +0000
-Message-ID: <309026.rc1594790714@nixpkgs.nixlore.dev>
-In-Reply-To: <309026.patch.8710830e8167@nixpkgs.nixlore.dev>
-References: <309026@nixpkgs.nixlore.dev> <309026.patch.8710830e8167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-encryption-sdk-cli: fix build
+Date: Thu, 09 May 2024 03:36:25 +0000
+Message-ID: <308878.r2047089987@nixpkgs.nixlore.dev>
+In-Reply-To: <308878@nixpkgs.nixlore.dev>
+References: <308878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309026#discussion_r1594790714
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308878#pullrequestreview-2047089987
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/nfd/default.nix b/pkgs/development/lua-modules/nfd/default.nix
-> @@ -22,15 +21,22 @@ buildLuarocksPackage {
-> [...]
->  
-> -  fixupPhase = ''
-> +  postInstall = ''
->      find $out -name nfd_zenity.so -execdir mv {} nfd.so \;
->    '';
->  
-> +  doInstallCheck = true;
-> +  installCheckInputs = [ lua51Packages.busted ];
+Approved.
 
-use `lua.pkgs.busted` instead since this will mix a 5.1 version when installing lua_52.pkkgs.nfd
+![approve](https://github.com/NixOS/nixpkgs/assets/42209822/30d59cf7-3b30-4168-8567-e67a440425a4)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

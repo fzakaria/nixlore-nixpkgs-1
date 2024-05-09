@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Thu, 09 May 2024 22:08:00 +0000
-Message-ID: <308854.c2103490673@nixpkgs.nixlore.dev>
-In-Reply-To: <308854@nixpkgs.nixlore.dev>
-References: <308854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
+Date: Thu, 09 May 2024 22:22:26 +0000
+Message-ID: <308801.c2103505034@nixpkgs.nixlore.dev>
+In-Reply-To: <308801@nixpkgs.nixlore.dev>
+References: <308801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#issuecomment-2103490673
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-2103505034
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 308854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- creality-print
+@ofborg test switchTestNg

@@ -1,31 +1,19 @@
-From: "annalee" <168274788+annaleeleaves@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python31{1,2}Packages.fontmake: migrate to pyproject; unbreak
-Date: Thu, 09 May 2024 06:09:29 +0000
-Message-ID: <310282.patch.9964c3c2262d@nixpkgs.nixlore.dev>
-In-Reply-To: <310282@nixpkgs.nixlore.dev>
-References: <310282@nixpkgs.nixlore.dev>
+Subject: Re: BlackBox Terminal doesn't seems to support Sixel
+Date: Thu, 09 May 2024 06:09:42 +0000
+Message-ID: <310193.c2102007788@nixpkgs.nixlore.dev>
+In-Reply-To: <310193@nixpkgs.nixlore.dev>
+References: <310193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310282/commits/9964c3c2262d0157b20bb31811547028d1584f9d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310193#issuecomment-2102007788
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Apologies, seems I was incorrect about the current status,
+VTE can be built [with sixel support](https://github.com/GNOME/vte/blob/f9ca107adf18b58fecb30db662f9b94335676788/meson_options.txt#L96) and blackbox will pick it up. And it appears to be enabled in the current expression:
+https://github.com/NixOS/nixpkgs/blob/1b8f21cb6152b964662fd5c79b54b3b52eb00368/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix#L80
 
-diff --git a/pkgs/development/python-modules/fontmake/default.nix b/pkgs/development/python-modules/fontmake/default.nix
-index d46083361e80..9ad75847b466 100644
---- a/pkgs/development/python-modules/fontmake/default.nix
-+++ b/pkgs/development/python-modules/fontmake/default.nix
-@@ -13,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "fontmake";
-   version = "3.9.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
+as linsui pointed at, `blackbox-terminal.override { sixelSupport = true; }` should give sixel support.

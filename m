@@ -1,21 +1,24 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.9 cannot be installed system wide
-Date: Thu, 09 May 2024 11:43:07 +0000
-Message-ID: <310302.c2102504075@nixpkgs.nixlore.dev>
-In-Reply-To: <310302@nixpkgs.nixlore.dev>
-References: <310302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.36.0 -> 3.37.0
+Date: Thu, 09 May 2024 11:44:01 +0000
+Message-ID: <310252.r2047769243@nixpkgs.nixlore.dev>
+In-Reply-To: <310252@nixpkgs.nixlore.dev>
+References: <310252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310302#issuecomment-2102504075
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310252#pullrequestreview-2047769243
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> python doesn't go in systemPackages anyway, this is why we have mkShell and/or actual python builders in the first place
+Approved.
 
-that seems a bit extreme. I use python as a calculator, and I want it on path.
+```
+3 packages built:
+arduino-ci arduino-cli go-task
+```
 
-> python39.doc builds just fine on master
+Seems to work fine.
 
-can we get a backport of the fix then?
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

@@ -1,51 +1,38 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frostwire: fix incorrect hash
-Date: Thu, 09 May 2024 19:42:15 +0000
-Message-ID: <310416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frostwire: fix incorrect hash
+Date: Thu, 09 May 2024 19:42:16 +0000
+Message-ID: <310416.patch.c4a9c96a003c@nixpkgs.nixlore.dev>
+In-Reply-To: <310416@nixpkgs.nixlore.dev>
+References: <310416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310416/commits/c4a9c96a003c84335f216d32e52bc165fd9499f6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While investigating for broken packages over 18 month (https://github.com/NixOS/nixpkgs/pull/310394), i noticed this package, with a comment from 2022 about changing hash not fixing the issue. I tried again today, and it build successfully (`x86_64-linux`).
-
-- Fix derivation hash that causes build error.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/frostwire/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310416
-base-commit: cc6431d5598071f0021efc6c009c79e5b5fe1617
+diff --git a/pkgs/applications/networking/p2p/frostwire/default.nix b/pkgs/applications/networking/p2p/frostwire/default.nix
+index 9f4261e07c81..9ac924ddd7ac 100644
+--- a/pkgs/applications/networking/p2p/frostwire/default.nix
++++ b/pkgs/applications/networking/p2p/frostwire/default.nix
+@@ -39,7 +39,7 @@ let
+     '';
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-r6YSrbSJbM3063JrX4tCVKFrJxTaLN4Trc+33jzpwcE=";
++    outputHash = "sha256-T3XYnTboPzq2KoR6H4yZj0ZrTZImptz7XhzfyIOlP/E=";
+   };
+ 
+ in stdenv.mkDerivation {
+@@ -94,6 +94,5 @@ in stdenv.mkDerivation {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ gavin ];
+     platforms = [ "x86_64-darwin" "x86_64-linux" "i686-linux" ];
+-    broken = true; # at 2022-09-30, errors with changing hash.
+   };
+ }

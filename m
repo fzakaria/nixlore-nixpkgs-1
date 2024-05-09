@@ -1,39 +1,22 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 19.0.0 -> 19.0.2
-Date: Thu, 09 May 2024 23:38:09 +0000
-Message-ID: <310454.patch.536445db2c75@nixpkgs.nixlore.dev>
-In-Reply-To: <310454@nixpkgs.nixlore.dev>
-References: <310454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.biopython: patch SeqXMLIO parser, refactor
+Date: Thu, 09 May 2024 23:44:46 +0000
+Message-ID: <310411.r2049007427@nixpkgs.nixlore.dev>
+In-Reply-To: <310411@nixpkgs.nixlore.dev>
+References: <310411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310454/commits/536445db2c7538c74264b1a74ad2cab76f813cff
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310411#pullrequestreview-2049007427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2024-31503
----
- pkgs/servers/web-apps/dolibarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/web-apps/dolibarr/default.nix b/pkgs/servers/web-apps/dolibarr/default.nix
-index fa6abf047943..230ae3d1e658 100644
---- a/pkgs/servers/web-apps/dolibarr/default.nix
-+++ b/pkgs/servers/web-apps/dolibarr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dolibarr";
--  version = "19.0.0";
-+  version = "19.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     rev = version;
--    hash = "sha256-Guq3CHdVqGfprXo0O3VriWSfWR/sIgj3Znso1BUeLNY=";
-+    hash = "sha256-HPAcDgJSh3oIrr0vI9C80NR6oDS1KbAiiYR1tL5qrrI=";
-   };
- 
-   dontBuild = true;
+Nice find! Change looks good. minor nits on patch. could copy bellow diff and just exclude first chunk tho
+https://github.com/biopython/biopython/commit/3f9bda7ef44f533dadbaa0de29ac21929bc0b2f1.diff
+
+`python3Packages` will not trigger `ofborg` builds, so python commits should be named `python311Packages.biopython: xxx`.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

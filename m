@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halo: init at 2.15.1
-Date: Thu, 09 May 2024 11:37:27 +0000
-Message-ID: <310156.rc1595333891@nixpkgs.nixlore.dev>
-In-Reply-To: <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
-References: <310156@nixpkgs.nixlore.dev> <310156.patch.9c91790c187b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 4.3.0 -> 4.3.1
+Date: Thu, 09 May 2024 11:37:59 +0000
+Message-ID: <310212.merged.1715254679@nixpkgs.nixlore.dev>
+In-Reply-To: <310212@nixpkgs.nixlore.dev>
+References: <310212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595333891
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310212
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    makeWrapper ${temurin-jre-bin}/bin/java $out/bin/${pname} \
-> +      --chdir $out/application \
-> +      --set-default HALO_WORK_DIR "/var/lib/${pname}" \
-> +      --set-default JVM_OPTS "-Xms256m -Xmx256m" \
-> +      --set SPRING_CONFIG_LOCATION "optional:classpath:/;optional:file:\`\$HALO_WORK_DIR\`/" \
-> +      --add-flags "-server \$JVM_OPTS" \
-> +      --add-flags "org.springframework.boot.loader.launch.JarLauncher"
-
-Not sure if these options should be hardcoded here. It's better to put them in a module.
+Merged into master as 0c9055e82379d4d788909ace2148b323ab3f015a.

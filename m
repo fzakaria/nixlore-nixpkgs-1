@@ -1,30 +1,17 @@
-From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtr: add meta.mainProgram
-Date: Thu, 09 May 2024 07:54:16 +0000
-Message-ID: <310290.patch.6c7320a2e2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <310290@nixpkgs.nixlore.dev>
-References: <310290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pyrad: fix build failing
+Date: Thu, 09 May 2024 07:58:15 +0000
+Message-ID: <310187.c2102152338@nixpkgs.nixlore.dev>
+In-Reply-To: <310187@nixpkgs.nixlore.dev>
+References: <310187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310290/commits/6c7320a2e2aa5fa216fdab5ff93a70e142491e0e
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310187#issuecomment-2102152338
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mtr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/networking/mtr/default.nix b/pkgs/tools/networking/mtr/default.nix
-index e62b4547525a..6343cf53fb2a 100644
---- a/pkgs/tools/networking/mtr/default.nix
-+++ b/pkgs/tools/networking/mtr/default.nix
-@@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.bitwizard.nl/mtr/";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ koral orivej raskin globin ];
-+    mainProgram = "mtr";
-     platforms = platforms.unix;
-   };
- }
+I've taken the liberty to update pyrad from `2.4` to `2.4-unstable-2023-06-13` as a lot of the patches are solved issues upstream.
+https://github.com/pyradius/pyrad/commit/ffe182a44909e8f8278fb3e2ea052ddc097b48b9
+https://github.com/pyradius/pyrad/commit/0d5237d6df4d937aab63a82e0a7c4dc18e58ed88

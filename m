@@ -1,43 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 1.0.5 -> 1.0.6
-Date: Thu, 09 May 2024 10:22:02 +0000
-Message-ID: <310304.patch.0a1e4ef42907@nixpkgs.nixlore.dev>
-In-Reply-To: <310304@nixpkgs.nixlore.dev>
-References: <310304@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: home-assistant (sigstore-rekor-types)
+Date: Thu, 09 May 2024 10:22:34 +0000
+Message-ID: <310122.c2102387049@nixpkgs.nixlore.dev>
+In-Reply-To: <310122@nixpkgs.nixlore.dev>
+References: <310122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310304/commits/0a1e4ef429073cee7ef975258b7170910f817280
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310122#issuecomment-2102387049
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.0.5...1.0.6
-
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.0.6
----
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 48f2dec6b89b..d052898d0d82 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -76,7 +76,7 @@ assert ldacbtSupport -> bluezSupport;
- 
- stdenv.mkDerivation(finalAttrs: {
-   pname = "pipewire";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   outputs = [
-     "out"
-@@ -92,7 +92,7 @@ stdenv.mkDerivation(finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-lgrwN83eywMKdsm0ig9QATDt3U5RboJ4kyILE+ts9Ts=";
-+    sha256 = "sha256-JrKSsYCMNRHHh92Sn/03Bq2gPaXNYTqmwaLXkE0axdA=";
-   };
- 
-   patches = [
+aiogithubapi pins sigstore<2, but that was unpinned in 38f34c95cbec82aaf4471731ff926b624f096d2f.

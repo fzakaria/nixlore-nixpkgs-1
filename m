@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.2.2 -> 2.3.0
-Date: Thu, 09 May 2024 08:04:09 +0000
-Message-ID: <306749.c2102161077@nixpkgs.nixlore.dev>
-In-Reply-To: <306749@nixpkgs.nixlore.dev>
-References: <306749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoprism: 231128-f48ff16ef -> 240420-ef5f14bc4
+Date: Thu, 09 May 2024 11:05:27 +0000
+Message-ID: <306824.c2102451648@nixpkgs.nixlore.dev>
+In-Reply-To: <306824@nixpkgs.nixlore.dev>
+References: <306824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306749#issuecomment-2102161077
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306824#issuecomment-2102451648
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These codes works on linux only. Could you add `lib.optionals stdenv.isLinux` like https://github.com/GaetanLepage/nixpkgs/pull/2/files ?
+Result of `nixpkgs-review pr 306824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done ! Thanks :)
+  1 package built:
+
+- photoprism

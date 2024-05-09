@@ -1,28 +1,47 @@
-From: "Adam Erickson" <5751456+admercs@users.noreply.github.com>
+From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/79] Update README.md
-Date: Thu, 09 May 2024 22:30:50 +0000
-Message-ID: <310445.patch.9ceefe7186a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/79] readme, code, and graphics
+Date: Thu, 09 May 2024 22:30:51 +0000
+Message-ID: <310445.patch.e7c6a702ea54@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/9ceefe7186a317ae6a9a51f8050ff0cc5c701468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/e7c6a702ea545049f2e204b78fced89dc3e0ebff
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ CODE_OF_CONDUCT.md                       | 123 +++++++++++
+ COPYING                                  |  20 --
+ NOTICE                                   |   2 +
+ README.md                                | 254 ++++++++++++++++++-----
+ media/botnix_crab_friendly_bw_1000w.png  | Bin 0 -> 197380 bytes
+ media/botnix_robot_friendly_bw_1000w.png | Bin 0 -> 45607 bytes
+ media/botnix_simple_narrow_bw_1000w.png  | Bin 0 -> 22851 bytes
+ sublicenses/LLAMA2                       | 120 +++++++++++
+ sublicenses/NIXOS                        |  20 ++
+ 9 files changed, 468 insertions(+), 71 deletions(-)
+ create mode 100644 CODE_OF_CONDUCT.md
+ delete mode 100644 COPYING
+ create mode 100644 NOTICE
+ create mode 100644 media/botnix_crab_friendly_bw_1000w.png
+ create mode 100644 media/botnix_robot_friendly_bw_1000w.png
+ create mode 100644 media/botnix_simple_narrow_bw_1000w.png
+ create mode 100644 sublicenses/LLAMA2
+ create mode 100644 sublicenses/NIXOS
 
+[nixlore: this patch is 383304 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/CODE_OF_CONDUCT.md b/CODE_OF_CONDUCT.md
+diff --git a/COPYING b/COPYING
+diff --git a/NOTICE b/NOTICE
 diff --git a/README.md b/README.md
-index d79214b11fd9..7f8c96c88238 100644
---- a/README.md
-+++ b/README.md
-@@ -1,4 +1,4 @@
--# Botnix OS: the Nix-based Linux distribution for robotic intelligence
-+# Botnix OS: the Nix-based Linux distribution for intelligent robotic systems
- 
- The Botnix operating system (OS) is the first Linux distribution focused on *intelligent robotic systems*, also known as
- *autonomous systems* or as *embodiment* in the artificial intelligence (AI) community. Botnix is an abbreviation for
+diff --git a/media/botnix_crab_friendly_bw_1000w.png b/media/botnix_crab_friendly_bw_1000w.png
+diff --git a/media/botnix_robot_friendly_bw_1000w.png b/media/botnix_robot_friendly_bw_1000w.png
+diff --git a/media/botnix_simple_narrow_bw_1000w.png b/media/botnix_simple_narrow_bw_1000w.png
+diff --git a/sublicenses/LLAMA2 b/sublicenses/LLAMA2
+diff --git a/sublicenses/NIXOS b/sublicenses/NIXOS
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e7c6a702ea545049f2e204b78fced89dc3e0ebff.patch

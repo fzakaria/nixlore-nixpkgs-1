@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MintyGitOut" <MintyGitOut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helm-ls: 0.0.15 -> 0.0.16
-Date: Thu, 09 May 2024 16:53:42 +0000
-Message-ID: <310381.patch.4b4808e6f517@nixpkgs.nixlore.dev>
-In-Reply-To: <310381@nixpkgs.nixlore.dev>
-References: <310381@nixpkgs.nixlore.dev>
+Subject: Package request: alacarte
+Date: Thu, 09 May 2024 16:55:46 +0000
+Message-ID: <310382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310381/commits/4b4808e6f517ade32c86295bd8d689598f947b67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310382
+X-GitHub-Login: MintyGitOut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/helm-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/language-servers/helm-ls/default.nix b/pkgs/development/tools/language-servers/helm-ls/default.nix
-index 337e45153f55..587a209562ab 100644
---- a/pkgs/development/tools/language-servers/helm-ls/default.nix
-+++ b/pkgs/development/tools/language-servers/helm-ls/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "helm-ls";
--  version = "0.0.15";
-+  version = "0.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "mrjosh";
-     repo = "helm-ls";
-     rev = "v${version}";
--    hash = "sha256-RRpPmpwEHrORVVXn3mVgGcOAI7nmyrl+gwIuGXAZglY=";
-+    hash = "sha256-y4FYcago8tVK4ru6tLizEgOLsMuryFmJUa2D8fXulDg=";
-   };
- 
--  vendorHash = "sha256-pV1FYhBLP0goetSr9v9iqXbeFTUHLdiIQ3ixqOsmp+Q=";
-+  vendorHash = "sha256-ZeJeLpuac8ecKCOv2gXpT/P4GBFstB6lUaKOhQKFRAE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Alacarte is a menu editor that allows you to edit and manage .desktop files with an easy GUI.
+**Metadata**
+
+* homepage URL: https://gitlab.gnome.org/GNOME/alacarte
+* source URL: https://gitlab.gnome.org/GNOME/alacarte
+* license: gplv2
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/310382

@@ -1,24 +1,15 @@
-From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halo: init at 2.15.1
-Date: Thu, 09 May 2024 06:13:37 +0000
-Message-ID: <310156.rc1595011837@nixpkgs.nixlore.dev>
-In-Reply-To: <310156.rc1594949818@nixpkgs.nixlore.dev>
-References: <310156@nixpkgs.nixlore.dev> <310156.rc1594949818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.24.7 -> 5.24.8
+Date: Thu, 09 May 2024 06:16:09 +0000
+Message-ID: <310243.merged.1715235369@nixpkgs.nixlore.dev>
+In-Reply-To: <310243@nixpkgs.nixlore.dev>
+References: <310243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1595011837
-X-GitHub-Login: wangxiaoerYah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310243
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-> @@ -0,0 +1,61 @@
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, makeWrapper
-> +, temurin-jre-bin
-
-I actually want to use the smallest version, I have tried jre_mini but it doesn't come with spring.
-I will try again with openjdk.
+Merged into master as a4edc30ee850b4c993838dc33e15e3cb011a0089.

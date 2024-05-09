@@ -1,51 +1,56 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminator: don't bleed PATH into session via wrapper
-Date: Thu, 09 May 2024 21:52:31 +0000
-Message-ID: <310437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminator: don't bleed PATH into session via wrapper
+Date: Thu, 09 May 2024 21:52:32 +0000
+Message-ID: <310437.patch.84d482f42312@nixpkgs.nixlore.dev>
+In-Reply-To: <310437@nixpkgs.nixlore.dev>
+References: <310437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310437/commits/84d482f423123e932d83276c4d1ed46fc8956d3c
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: #47290
-
-## Description of changes
-
-`terminator` creates new terminal sessions, but the Python wrapper bleeds changes to `$PATH` into the new session. This fixes that as the changes to `$PATH` are not necessary to make `terminator` work.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../terminal-emulators/terminator/default.nix         | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/310437
-base-commit: 42a5d29b6f94f3f12ca13295cc10ce91d0a21c35
+diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
+index 3eb374af71ab..175d3766594b 100644
+--- a/pkgs/applications/terminal-emulators/terminator/default.nix
++++ b/pkgs/applications/terminal-emulators/terminator/default.nix
+@@ -7,6 +7,7 @@
+ , gtk3
+ , gobject-introspection
+ , libnotify
++, makeBinaryWrapper
+ , wrapGAppsHook3
+ , vte
+ , nixosTests
+@@ -27,6 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+     file
+     intltool
+     gobject-introspection
++    makeBinaryWrapper
+     wrapGAppsHook3
+     python3.pkgs.pytest-runner
+   ];
+@@ -55,8 +57,15 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   dontWrapGApps = true;
+ 
++  # HACK: 'wrapPythonPrograms' will add things to the $PATH in the wrapper. This bleeds into the
++  # terminal session produced by terminator. To avoid this, we force wrapPythonPrograms to only
++  # use gappsWrapperArgs by redefining wrapProgram to ignore its arguments and only apply the
++  # wrapper arguments we want it to use.
++  # TODO: Adjust wrapPythonPrograms to respect an argument that tells it to leave $PATH alone.
+   preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++    wrapProgram() {
++      wrapProgramBinary "$1" "''${gappsWrapperArgs[@]}"
++    }
+   '';
+ 
+   passthru.tests.test = nixosTests.terminal-emulators.terminator;

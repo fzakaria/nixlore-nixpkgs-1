@@ -1,62 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pretalx: adopt and set up code ownership
-Date: Thu, 09 May 2024 15:57:09 +0000
-Message-ID: <310366.patch.622af635bb4e@nixpkgs.nixlore.dev>
-In-Reply-To: <310366@nixpkgs.nixlore.dev>
-References: <310366@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python311Packages.napari-console: adjust inputs
+Date: Thu, 09 May 2024 15:57:10 +0000
+Message-ID: <310365.patch.dfeec1af3340@nixpkgs.nixlore.dev>
+In-Reply-To: <310365@nixpkgs.nixlore.dev>
+References: <310365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310366/commits/622af635bb4e1c65b39bba4a0cbcb0334edb4952
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310365/commits/dfeec1af334043ae8c8a283adea3e8f28ef6c748
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS                          | 3 +++
- nixos/modules/services/web-apps/pretalx.nix | 2 +-
- pkgs/by-name/pr/pretalx/package.nix         | 2 +-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/napari-console/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 3d45e69971b1..71176023cc74 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -345,8 +345,11 @@ pkgs/development/tools/continuous-integration/buildbot @Mic92 @zowoq
+diff --git a/pkgs/development/python-modules/napari-console/default.nix b/pkgs/development/python-modules/napari-console/default.nix
+index ab1dcd12503b..07b8d735736a 100644
+--- a/pkgs/development/python-modules/napari-console/default.nix
++++ b/pkgs/development/python-modules/napari-console/default.nix
+@@ -8,6 +8,7 @@
+   napari-plugin-engine,
+   pythonOlder,
+   qtconsole,
++  qtpy,
+   setuptools-scm,
+ }:
  
- # Pretix
- pkgs/by-name/pr/pretix/ @mweinelt
-+pkgs/by-name/pr/pretalx/ @mweinelt
- nixos/modules/services/web-apps/pretix.nix @mweinelt
-+nixos/modules/services/web-apps/pretalx.nix @mweinelt
- nixos/tests/web-apps/pretix.nix @mweinelt
-+nixos/tests/web-apps/pretalx.nix @mweinelt
+@@ -28,11 +29,10 @@ buildPythonPackage rec {
+   build-system = [ setuptools-scm ];
  
- # incus/lxc/lxd
- nixos/maintainers/scripts/lxd/          @adamcstephens
-diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
-index ee1236391d81..d0b1512f77c5 100644
---- a/nixos/modules/services/web-apps/pretalx.nix
-+++ b/nixos/modules/services/web-apps/pretalx.nix
-@@ -24,7 +24,7 @@ in
+   dependencies = [
+-    imageio
+     ipykernel
+     ipython
+-    napari-plugin-engine
+     qtconsole
++    qtpy
+   ];
  
- {
-   meta = with lib; {
--    maintainers = teams.c3d2.members;
-+    maintainers = with maintainers; [ hexa] ++ teams.c3d2.members;
-   };
- 
-   options.services.pretalx = {
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 266beb9364ba..78b2f8d4df0b 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -42,7 +42,7 @@ let
-     homepage = "https://github.com/pretalx/pretalx";
-     changelog = "https://docs.pretalx.org/en/latest/changelog.html";
-     license = licenses.asl20;
--    maintainers = teams.c3d2.members;
-+    maintainers = with maintainers; [ hexa] ++ teams.c3d2.members;
-     platforms = platforms.linux;
-   };
- 
+   # Circular dependency: napari

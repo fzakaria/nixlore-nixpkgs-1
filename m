@@ -1,31 +1,3383 @@
-From: "Adam Erickson" <5751456+admercs@users.noreply.github.com>
+From: "admercs" <adam.michael.erickson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/79] Update README.md
-Date: Thu, 09 May 2024 22:31:02 +0000
-Message-ID: <310445.patch.3bd48ecb9119@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/79] trim fat
+Date: Thu, 09 May 2024 22:31:03 +0000
+Message-ID: <310445.patch.d4f1615fc665@nixpkgs.nixlore.dev>
 In-Reply-To: <310445@nixpkgs.nixlore.dev>
 References: <310445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/3bd48ecb9119614aba24f19705d473edbcd962d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310445/commits/d4f1615fc665bf507df496468c2f9d14d1abfab5
 X-GitHub-Login: admercs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .gitignore                                    |    5 +
+ Botnix.sln                                    |   46 +
+ .../budgie/budgie-backgrounds/default.nix     |   35 -
+ .../budgie/budgie-control-center/default.nix  |  175 -
+ .../budgie/budgie-control-center/paths.patch  |  185 -
+ .../budgie/budgie-desktop-view/default.nix    |   49 -
+ .../budgie/budgie-desktop/plugins.patch       |  198 -
+ .../budgie/budgie-desktop/wrapper.nix         |   53 -
+ .../budgie-gsettings-overrides/default.nix    |   83 -
+ .../budgie/budgie-screensaver/default.nix     |   61 -
+ pkgs/desktops/budgie/magpie/default.nix       |  166 -
+ .../budgie-analogue-clock-applet/default.nix  |   44 -
+ .../budgie-user-indicator-redux/default.nix   |   53 -
+ pkgs/desktops/cdesktopenv/default.nix         |   74 -
+ .../use-sane-install-dir.patch                |   33 -
+ .../cinnamon-control-center/default.nix       |  104 -
+ .../cinnamon/cinnamon-desktop/default.nix     |   80 -
+ .../cinnamon-gsettings-overrides/default.nix  |   73 -
+ .../cinnamon/cinnamon-menus/default.nix       |   42 -
+ ...001-Use-dbus_glib-instead-of-elogind.patch |   38 -
+ .../csd-backlight-helper-fix.patch            |   49 -
+ .../cinnamon-settings-daemon/default.nix      |  106 -
+ pkgs/desktops/cinnamon/cjs/default.nix        |   72 -
+ pkgs/desktops/cinnamon/default.nix            |   59 -
+ .../cinnamon/mint-cursor-themes/default.nix   |   34 -
+ .../cinnamon/mint-l-icons/default.nix         |   53 -
+ .../cinnamon/mint-l-theme/default.nix         |   47 -
+ .../desktops/cinnamon/mint-themes/default.nix |   44 -
+ .../cinnamon/mint-x-icons/default.nix         |   57 -
+ pkgs/desktops/cinnamon/muffin/fix-paths.patch |   13 -
+ .../nemo-extensions/nemo-emblems/default.nix  |   37 -
+ .../nemo-fileroller/default.nix               |   50 -
+ .../nemo-extensions/nemo-python/default.nix   |   64 -
+ .../load-extensions-from-env.patch            |   27 -
+ .../nemo-python/python-path.patch             |   13 -
+ .../cinnamon/nemo-extensions/srcs.nix         |   15 -
+ .../nemo/load-extensions-from-env.patch       |   40 -
+ pkgs/desktops/cinnamon/nemo/wrapper.nix       |   42 -
+ .../deepin/apps/deepin-album/default.nix      |   64 -
+ .../deepin/apps/deepin-calculator/default.nix |   56 -
+ .../deepin/apps/deepin-camera/default.nix     |  101 -
+ .../apps/deepin-camera/dont_use_libPath.diff  |   24 -
+ .../deepin/apps/deepin-clone/default.nix      |   74 -
+ .../deepin/apps/deepin-draw/default.nix       |   57 -
+ .../deepin/apps/deepin-editor/default.nix     |   64 -
+ .../apps/deepin-image-viewer/default.nix      |   68 -
+ .../apps/deepin-movie-reborn/default.nix      |  131 -
+ .../deepin-movie-reborn/dont_use_libPath.diff |  108 -
+ .../deepin/apps/deepin-music/default.nix      |   87 -
+ .../deepin/apps/deepin-picker/default.nix     |   59 -
+ .../deepin/apps/deepin-reader/default.nix     |   75 -
+ .../apps/deepin-reader/use-pkg-config.diff    |   46 -
+ .../apps/deepin-screen-recorder/default.nix   |   98 -
+ .../dont_use_libPath.diff                     |   36 -
+ .../apps/deepin-screensaver/default.nix       |   69 -
+ .../apps/deepin-shortcut-viewer/default.nix   |   52 -
+ .../deepin/apps/deepin-terminal/default.nix   |   63 -
+ .../deepin/apps/deepin-voice-note/default.nix |   86 -
+ .../use_v23_dbus_interface.diff               |   13 -
+ .../artwork/dde-account-faces/default.nix     |   26 -
+ .../artwork/deepin-desktop-theme/default.nix  |   54 -
+ .../artwork/deepin-gtk-theme/default.nix      |   31 -
+ .../artwork/deepin-icon-theme/default.nix     |   46 -
+ .../artwork/deepin-sound-theme/default.nix    |   26 -
+ .../artwork/deepin-wallpapers/default.nix     |   43 -
+ .../deepin/core/dde-app-services/default.nix  |   71 -
+ .../deepin/core/dde-appearance/default.nix    |   82 -
+ .../core/dde-application-manager/default.nix  |   64 -
+ .../fix-wrapped-name-not-in-whitelist.diff    |   13 -
+ .../deepin/core/dde-clipboard/default.nix     |   58 -
+ .../core/dde-control-center/default.nix       |   97 -
+ .../desktops/deepin/core/dde-dock/default.nix |   89 -
+ .../deepin/core/dde-file-manager/default.nix  |  156 -
+ .../use_v23_dbus_interface.diff               |   13 -
+ .../core/dde-gsettings-schemas/default.nix    |   52 -
+ .../deepin/core/dde-launchpad/default.nix     |   58 -
+ .../deepin/core/dde-network-core/default.nix  |   62 -
+ .../deepin/core/dde-polkit-agent/default.nix  |   57 -
+ .../deepin/core/dde-session-shell/default.nix |  111 -
+ .../deepin/core/dde-session-ui/default.nix    |   84 -
+ .../deepin/core/dde-session/default.nix       |   69 -
+ .../deepin/core/dde-widgets/default.nix       |   48 -
+ .../0001-hardcode-fallback-background.diff    |   15 -
+ .../deepin/core/deepin-kwin/default.nix       |  117 -
+ .../core/deepin-service-manager/default.nix   |   39 -
+ .../core/dpa-ext-gnomekeyring/default.nix     |   53 -
+ pkgs/desktops/deepin/default.nix              |   98 -
+ .../deepin/go-package/dde-api/default.nix     |  115 -
+ .../dde-daemon/0001-dont-set-PATH.diff        |   15 -
+ .../0002-fix-custom-wallpapers-path.diff      |   25 -
+ .../0003-aviod-use-hardcode-path.diff         |  116 -
+ .../0004-fix-build-with-ddcutil-2.patch       |   17 -
+ .../deepin/go-package/dde-daemon/default.nix  |  154 -
+ .../deepin-desktop-schemas/default.nix        |   56 -
+ .../go-package/deepin-pw-check/default.nix    |   70 -
+ .../go-package/go-dbus-factory/default.nix    |   26 -
+ .../go-package/go-gir-generator/default.nix   |   43 -
+ .../deepin/go-package/go-lib/default.nix      |   42 -
+ .../0001-avoid-use-hardcode-path.patch        |   61 -
+ .../deepin/go-package/startdde/default.nix    |   86 -
+ .../library/dde-qt-dbus-factory/default.nix   |   53 -
+ .../deepin-ocr-plugin-manager/default.nix     |   60 -
+ .../deepin/library/deepin-pdfium/default.nix  |   42 -
+ .../deepin-wayland-protocols/default.nix      |   31 -
+ .../deepin/library/disomaster/default.nix     |   40 -
+ .../deepin/library/docparser/default.nix      |   40 -
+ .../deepin/library/dtkcommon/default.nix      |   31 -
+ .../library/dtkcore/fix-pkgconfig-path.patch  |   14 -
+ .../deepin/library/dtkcore/fix-pri-path.patch |   17 -
+ .../deepin/library/dtkdeclarative/default.nix |   72 -
+ .../dtkdeclarative/fix-pkgconfig-path.patch   |   14 -
+ .../library/dtkdeclarative/fix-pri-path.patch |   15 -
+ .../deepin/library/dtkgui/default.nix         |   85 -
+ .../library/dtkgui/fix-pkgconfig-path.patch   |   16 -
+ .../deepin/library/dtkgui/fix-pri-path.patch  |   17 -
+ .../deepin/library/dtkwidget/default.nix      |   87 -
+ .../dtkwidget/fix-pkgconfig-path.patch        |   14 -
+ .../library/dtkwidget/fix-pri-path.patch      |   17 -
+ .../deepin/library/dwayland/default.nix       |   53 -
+ .../deepin/library/gio-qt/default.nix         |   51 -
+ .../deepin/library/image-editor/default.nix   |   54 -
+ .../deepin/library/qt5integration/default.nix |   56 -
+ .../library/qt5platform-plugins/default.nix   |   70 -
+ .../deepin/library/udisks2-qt5/default.nix    |   34 -
+ .../deepin/library/util-dfm/default.nix       |   53 -
+ .../distribution_logo_transparent.svg         |  243 -
+ .../deepin/misc/deepin-turbo/default.nix      |   42 -
+ .../tools/dde-device-formatter/default.nix    |   63 -
+ .../tools/deepin-gettext-tools/default.nix    |   50 -
+ pkgs/desktops/enlightenment/default.nix       |   19 -
+ .../enlightenment/econnman/default.nix        |   51 -
+ .../desktops/enlightenment/ecrire/default.nix |   39 -
+ .../desktops/enlightenment/efl/efl-elua.patch |   14 -
+ .../0001-wrapped-setuid-executables.patch     |  115 -
+ .../0003-setuid-missing-path.patch            |   25 -
+ .../desktops/enlightenment/ephoto/default.nix |   39 -
+ .../desktops/enlightenment/evisum/default.nix |   39 -
+ pkgs/desktops/enlightenment/rage/default.nix  |   47 -
+ .../enlightenment/terminology/default.nix     |   48 -
+ pkgs/desktops/expidus/default.nix             |    4 -
+ pkgs/desktops/gnome-2/default.nix             |   77 -
+ .../gnome-2/desktop/gtksourceview/default.nix |   51 -
+ .../gnome-2/platform/GConf/default.nix        |   38 -
+ .../gnome-2/platform/ORBit2/default.nix       |   74 -
+ .../gnome-2/platform/gnome-common/default.nix |   19 -
+ .../platform/gnome-mime-data/default.nix      |   11 -
+ .../gnome-2/platform/gnome-vfs/default.nix    |   48 -
+ .../gnome-2/platform/gtkglext/default.nix     |   69 -
+ .../gnome-2/platform/libIDL/default.nix       |   23 -
+ .../gnome-2/platform/libart_lgpl/default.nix  |   10 -
+ .../gnome-2/platform/libbonobo/default.nix    |   21 -
+ .../gnome-2/platform/libbonoboui/default.nix  |   18 -
+ .../gnome-2/platform/libglade/default.nix     |   28 -
+ .../gnome-2/platform/libgnome/default.nix     |   23 -
+ .../gnome-2/platform/libgnome/new-glib.patch  |   65 -
+ .../platform/libgnomecanvas/default.nix       |   19 -
+ .../gnome-2/platform/libgnomeui/default.nix   |   29 -
+ pkgs/desktops/gnustep/back/default.nix        |   26 -
+ pkgs/desktops/gnustep/base/default.nix        |   61 -
+ pkgs/desktops/gnustep/base/fixup-paths.patch  |  373 --
+ pkgs/desktops/gnustep/default.nix             |   23 -
+ pkgs/desktops/gnustep/gorm/default.nix        |   15 -
+ pkgs/desktops/gnustep/gui/default.nix         |   19 -
+ pkgs/desktops/gnustep/gui/fixup-all.patch     |   56 -
+ pkgs/desktops/gnustep/gworkspace/default.nix  |   22 -
+ pkgs/desktops/gnustep/libobjc2/default.nix    |   27 -
+ pkgs/desktops/gnustep/make/GNUstep.conf       |  126 -
+ pkgs/desktops/gnustep/make/builder.sh         |  127 -
+ pkgs/desktops/gnustep/make/default.nix        |   38 -
+ pkgs/desktops/gnustep/make/fixup-paths.patch  |  197 -
+ .../gnustep/make/gsmakeDerivation.nix         |   19 -
+ pkgs/desktops/gnustep/make/setup-hook.sh      |   81 -
+ pkgs/desktops/gnustep/make/wrapper.sh         |    4 -
+ .../gnustep/projectcenter/default.nix         |   27 -
+ .../gnustep/systempreferences/default.nix     |   17 -
+ .../lomiri/data/suru-icon-theme/default.nix   |   57 -
+ .../development/gmenuharness/default.nix      |   96 -
+ .../lomiri/development/u1db-qt/default.nix    |  102 -
+ .../qml/lomiri-notifications/default.nix      |   92 -
+ .../2001-Mark-problematic-tests.patch         |  158 -
+ .../lomiri/services/mediascanner2/default.nix |  122 -
+ pkgs/desktops/lumina/default.nix              |   26 -
+ .../lumina/lumina-calculator/default.nix      |   32 -
+ pkgs/desktops/lumina/lumina-pdf/default.nix   |   38 -
+ .../lumina/lumina/LuminaOS-NixOS.cpp.patch    |   26 -
+ pkgs/desktops/lumina/lumina/default.nix       |  113 -
+ .../lxde/core/lxappearance/default.nix        |   45 -
+ ...ppearance-0.6.3-xdg.system.data.dirs.patch |   27 -
+ .../lxde/core/lxmenu-data/default.nix         |   20 -
+ pkgs/desktops/lxde/core/lxpanel/default.nix   |   74 -
+ pkgs/desktops/lxde/core/lxrandr/default.nix   |   37 -
+ pkgs/desktops/lxde/core/lxsession/default.nix |   67 -
+ .../core/lxsession/xmlcatalog_patch.patch     |   23 -
+ pkgs/desktops/lxde/core/lxtask/default.nix    |   39 -
+ pkgs/desktops/lxde/default.nix                |   25 -
+ pkgs/desktops/lxqt/compton-conf/default.nix   |   52 -
+ pkgs/desktops/lxqt/default.nix                |  108 -
+ pkgs/desktops/lxqt/libfm-qt/default.nix       |   57 -
+ pkgs/desktops/lxqt/liblxqt/default.nix        |   62 -
+ .../lxqt/liblxqt/fix-application-path.patch   |   23 -
+ pkgs/desktops/lxqt/libqtxdg/default.nix       |   49 -
+ pkgs/desktops/lxqt/libsysstat/default.nix     |   41 -
+ pkgs/desktops/lxqt/lximage-qt/default.nix     |   58 -
+ pkgs/desktops/lxqt/lxqt-about/default.nix     |   49 -
+ pkgs/desktops/lxqt/lxqt-admin/default.nix     |   59 -
+ pkgs/desktops/lxqt/lxqt-archiver/default.nix  |   55 -
+ .../lxqt-build-tools/LXQtConfigVars.cmake     |    7 -
+ .../lxqt/lxqt-build-tools/default.nix         |   70 -
+ .../lxqt/lxqt-build-tools/setup-hook.sh       |   15 -
+ pkgs/desktops/lxqt/lxqt-config/default.nix    |   79 -
+ .../desktops/lxqt/lxqt-globalkeys/default.nix |   51 -
+ pkgs/desktops/lxqt/lxqt-menu-data/default.nix |   36 -
+ .../lxqt/lxqt-notificationd/default.nix       |   51 -
+ .../lxqt/lxqt-openssh-askpass/default.nix     |   52 -
+ pkgs/desktops/lxqt/lxqt-panel/default.nix     |   83 -
+ pkgs/desktops/lxqt/lxqt-policykit/default.nix |   60 -
+ .../lxqt/lxqt-powermanagement/default.nix     |   57 -
+ pkgs/desktops/lxqt/lxqt-qtplugin/default.nix  |   56 -
+ pkgs/desktops/lxqt/lxqt-runner/default.nix    |   61 -
+ pkgs/desktops/lxqt/lxqt-session/default.nix   |   62 -
+ pkgs/desktops/lxqt/lxqt-sudo/default.nix      |   53 -
+ pkgs/desktops/lxqt/lxqt-themes/default.nix    |   34 -
+ pkgs/desktops/lxqt/pavucontrol-qt/default.nix |   45 -
+ pkgs/desktops/lxqt/pcmanfm-qt/default.nix     |   59 -
+ pkgs/desktops/lxqt/qlipper/default.nix        |   39 -
+ pkgs/desktops/lxqt/qps/default.nix            |   49 -
+ pkgs/desktops/lxqt/qterminal/default.nix      |   48 -
+ pkgs/desktops/lxqt/qtermwidget/default.nix    |   43 -
+ pkgs/desktops/lxqt/qtxdg-tools/default.nix    |   41 -
+ pkgs/desktops/lxqt/screengrab/default.nix     |   56 -
+ .../lxqt/xdg-desktop-portal-lxqt/default.nix  |   49 -
+ pkgs/desktops/mate/caja-dropbox/default.nix   |   65 -
+ .../mate/caja-dropbox/fix-cli-paths.patch     |   11 -
+ .../desktops/mate/caja-extensions/default.nix |   73 -
+ .../caja-extensions/hardcode-gsettings.patch  |  169 -
+ .../mate/caja-with-extensions/default.nix     |   29 -
+ pkgs/desktops/mate/caja/default.nix           |   55 -
+ pkgs/desktops/mate/default.nix                |  101 -
+ pkgs/desktops/mate/eom/default.nix            |   63 -
+ pkgs/desktops/mate/libmatekbd/default.nix     |   41 -
+ pkgs/desktops/mate/libmatemixer/default.nix   |   49 -
+ pkgs/desktops/mate/marco/default.nix          |   64 -
+ pkgs/desktops/mate/mate-applets/default.nix   |   79 -
+ .../mate/mate-backgrounds/default.nix         |   44 -
+ pkgs/desktops/mate/mate-calc/default.nix      |   49 -
+ pkgs/desktops/mate/mate-common/default.nix    |   27 -
+ pkgs/desktops/mate/mate-desktop/default.nix   |   46 -
+ .../mate/mate-icon-theme-faenza/default.nix   |   52 -
+ .../desktops/mate/mate-icon-theme/default.nix |   55 -
+ .../mate/mate-indicator-applet/default.nix    |   66 -
+ pkgs/desktops/mate/mate-menus/default.nix     |   49 -
+ pkgs/desktops/mate/mate-netbook/default.nix   |   56 -
+ .../mate/mate-notification-daemon/default.nix |   56 -
+ pkgs/desktops/mate/mate-panel/default.nix     |   75 -
+ pkgs/desktops/mate/mate-polkit/default.nix    |   47 -
+ .../mate/mate-power-manager/default.nix       |   65 -
+ .../mate/mate-screensaver/default.nix         |   61 -
+ .../mate/mate-sensors-applet/default.nix      |   58 -
+ .../mate/mate-session-manager/default.nix     |   75 -
+ .../mate/mate-settings-daemon/default.nix     |   66 -
+ .../mate/mate-settings-daemon/wrapped.nix     |   38 -
+ pkgs/desktops/mate/mate-terminal/default.nix  |   54 -
+ pkgs/desktops/mate/mate-themes/default.nix    |   60 -
+ pkgs/desktops/mate/mate-tweak/default.nix     |   86 -
+ .../desktops/mate/mate-user-guide/default.nix |   46 -
+ pkgs/desktops/mate/mate-utils/default.nix     |   72 -
+ pkgs/desktops/mate/mozo/default.nix           |   54 -
+ pkgs/desktops/mate/python-caja/default.nix    |   47 -
+ .../pantheon/apps/appcenter/default.nix       |   82 -
+ .../apps/elementary-calculator/default.nix    |   64 -
+ .../apps/elementary-calendar/default.nix      |   77 -
+ .../apps/elementary-camera/default.nix        |   74 -
+ .../pantheon/apps/elementary-dock/default.nix |   85 -
+ .../apps/elementary-feedback/default.nix      |   74 -
+ .../fix-metadata-path.patch                   |   20 -
+ .../apps/elementary-files/default.nix         |   76 -
+ .../apps/elementary-iconbrowser/default.nix   |   66 -
+ .../pantheon/apps/elementary-mail/default.nix |   85 -
+ .../apps/elementary-music/default.nix         |   78 -
+ .../apps/elementary-photos/default.nix        |  100 -
+ .../apps/elementary-screenshot/default.nix    |   65 -
+ .../apps/elementary-tasks/default.nix         |   75 -
+ .../apps/elementary-terminal/default.nix      |   75 -
+ .../apps/elementary-videos/default.nix        |   63 -
+ .../pantheon/apps/sideload/default.nix        |   67 -
+ .../apps/switchboard-plugs/a11y/default.nix   |   69 -
+ .../switchboard-plugs/a11y/fix-paths.patch    |   13 -
+ .../apps/switchboard-plugs/about/default.nix  |   79 -
+ .../applications/default.nix                  |   55 -
+ .../switchboard-plugs/bluetooth/default.nix   |   66 -
+ .../switchboard-plugs/datetime/default.nix    |   69 -
+ .../datetime/fix-paths.patch                  |   15 -
+ .../switchboard-plugs/display/default.nix     |   53 -
+ .../switchboard-plugs/keyboard/default.nix    |   77 -
+ .../keyboard/fix-paths.patch                  |   39 -
+ ...hide-install-unlisted-engines-button.patch |   78 -
+ .../mouse-touchpad/default.nix                |   69 -
+ .../mouse-touchpad/fix-paths.patch            |   13 -
+ .../switchboard-plugs/network/fix-paths.patch |   26 -
+ .../notifications/default.nix                 |   63 -
+ .../onlineaccounts/default.nix                |   55 -
+ .../pantheon-shell/default.nix                |   73 -
+ .../apps/switchboard-plugs/power/default.nix  |   61 -
+ .../switchboard-plugs/printers/default.nix    |   54 -
+ .../security-privacy/default.nix              |   64 -
+ .../switchboard-plugs/sharing/default.nix     |   51 -
+ .../apps/switchboard-plugs/sound/default.nix  |   57 -
+ .../apps/switchboard-plugs/wacom/default.nix  |   60 -
+ .../pantheon/apps/switchboard/default.nix     |   65 -
+ .../apps/switchboard/plugs-path-env.patch     |   21 -
+ .../pantheon/apps/switchboard/wrapper.nix     |   63 -
+ .../artwork/elementary-gtk-theme/default.nix  |   47 -
+ .../artwork/elementary-icon-theme/default.nix |   66 -
+ .../elementary-redacted-script/default.nix    |   36 -
+ .../elementary-sound-theme/default.nix        |   38 -
+ .../artwork/elementary-wallpapers/default.nix |   46 -
+ pkgs/desktops/pantheon/default.nix            |  251 -
+ .../elementary-default-settings/default.nix   |   79 -
+ .../launchers/gala-multitaskingview.dockitem  |    2 -
+ .../io.elementary.appcenter.dockitem          |    2 -
+ .../launchers/io.elementary.calendar.dockitem |    2 -
+ .../launchers/io.elementary.files.dockitem    |    2 -
+ .../launchers/io.elementary.mail.dockitem     |    2 -
+ .../launchers/io.elementary.music.dockitem    |    2 -
+ .../launchers/io.elementary.photos.dockitem   |    2 -
+ .../io.elementary.switchboard.dockitem        |    2 -
+ .../launchers/io.elementary.tasks.dockitem    |    2 -
+ .../launchers/io.elementary.videos.dockitem   |    2 -
+ .../launchers/org.gnome.Epiphany.dockitem     |    2 -
+ .../plank-dockitems.gschema.override          |    2 -
+ .../desktop/elementary-greeter/default.nix    |  128 -
+ .../hardcode-fallback-background.patch        |   22 -
+ .../sysconfdir-install.patch                  |   25 -
+ .../elementary-gsettings-schemas/default.nix  |   52 -
+ .../desktop/elementary-onboarding/default.nix |   60 -
+ .../desktop/elementary-print-shim/default.nix |   44 -
+ .../elementary-session-settings/default.nix   |  156 -
+ .../pantheon-mimeapps.list                    |  168 -
+ .../elementary-shortcut-overlay/default.nix   |   56 -
+ .../desktop/file-roller-contract/default.nix  |   53 -
+ .../file-roller-contract/exec-path.patch      |   22 -
+ .../pantheon/desktop/gala/default.nix         |   87 -
+ .../pantheon/desktop/gala/plugins-dir.patch   |   21 -
+ .../wingpanel-indicators/a11y/default.nix     |   58 -
+ .../applications-menu/default.nix             |   96 -
+ .../applications-menu/fix-paths.patch         |   42 -
+ .../bluetooth/default.nix                     |   65 -
+ .../wingpanel-indicators/datetime/default.nix |   78 -
+ .../datetime/fix-paths.patch                  |   26 -
+ .../wingpanel-indicators/keyboard/default.nix |   66 -
+ .../keyboard/fix-paths.patch                  |   13 -
+ .../nightlight/default.nix                    |   53 -
+ .../notifications/default.nix                 |   55 -
+ .../wingpanel-indicators/power/default.nix    |   68 -
+ .../power/fix-paths.patch                     |   13 -
+ .../wingpanel-indicators/session/default.nix  |   55 -
+ .../wingpanel-indicators/sound/default.nix    |   68 -
+ .../pantheon/desktop/wingpanel/default.nix    |   83 -
+ .../desktop/wingpanel/indicators.patch        |   21 -
+ .../pantheon/desktop/wingpanel/wrapper.nix    |   61 -
+ pkgs/desktops/pantheon/granite/7/default.nix  |   73 -
+ pkgs/desktops/pantheon/granite/default.nix    |   66 -
+ .../pantheon/services/contractor/default.nix  |   58 -
+ .../elementary-capnet-assist/default.nix      |   67 -
+ .../elementary-notifications/default.nix      |   59 -
+ .../elementary-settings-daemon/default.nix    |   75 -
+ .../pantheon-agent-geoclue2/default.nix       |   61 -
+ .../pantheon-agent-polkit/default.nix         |   53 -
+ .../xdg-desktop-portal-pantheon/default.nix   |   59 -
+ .../pantheon-tweaks/fix-paths.patch           |   13 -
+ .../wingpanel-indicator-ayatana/default.nix   |   62 -
+ .../fix-libapplication-dir.patch              |   13 -
+ .../addons/bismuth/0001-esbuild-config.patch  |   13 -
+ .../3rdparty/addons/bismuth/default.nix       |   53 -
+ .../3rdparty/addons/caffeine-plus.nix         |   38 -
+ .../plasma-5/3rdparty/addons/krunner-ssh.nix  |   43 -
+ .../3rdparty/addons/krunner-symbols.nix       |   47 -
+ .../plasma-5/3rdparty/addons/polonium.nix     |   51 -
+ .../3rdparty/addons/virtual-desktop-bar.nix   |   42 -
+ .../kwin/scripts/dynamic-workspaces.nix       |   48 -
+ .../3rdparty/kwin/scripts/krohnkite.nix       |   48 -
+ .../plasma-5/3rdparty/kwin/scripts/kzones.nix |   53 -
+ .../3rdparty/kwin/scripts/parachute.nix       |   46 -
+ .../plasma-5/3rdparty/kwin/scripts/tiling.nix |   53 -
+ .../plasma-5/3rdparty/lightly/default.nix     |   46 -
+ pkgs/desktops/plasma-5/aura-browser.nix       |   17 -
+ pkgs/desktops/plasma-5/bluedevil.nix          |   39 -
+ pkgs/desktops/plasma-5/breeze-grub.nix        |   14 -
+ .../plasma-5/breeze-plymouth/default.nix      |   48 -
+ .../breeze-plymouth/install-paths.patch       |   19 -
+ pkgs/desktops/plasma-5/breeze-qt5.nix         |   39 -
+ pkgs/desktops/plasma-5/default.nix            |  194 -
+ pkgs/desktops/plasma-5/discover.nix           |   66 -
+ pkgs/desktops/plasma-5/fetch.sh               |    1 -
+ pkgs/desktops/plasma-5/flatpak-kcm.nix        |   20 -
+ pkgs/desktops/plasma-5/kactivitymanagerd.nix  |   31 -
+ pkgs/desktops/plasma-5/kde-cli-tools.nix      |   50 -
+ .../0001-gsettings-schemas-path.patch         |   21 -
+ pkgs/desktops/plasma-5/kdecoration.nix        |    8 -
+ pkgs/desktops/plasma-5/kdeplasma-addons.nix   |   47 -
+ pkgs/desktops/plasma-5/kgamma5.nix            |   15 -
+ pkgs/desktops/plasma-5/khotkeys.nix           |   32 -
+ .../kinfocenter/0001-tool-paths.patch         |   51 -
+ .../desktops/plasma-5/kinfocenter/default.nix |  103 -
+ pkgs/desktops/plasma-5/kmenuedit.nix          |   25 -
+ pkgs/desktops/plasma-5/kpipewire.nix          |   28 -
+ pkgs/desktops/plasma-5/kscreen.nix            |   44 -
+ pkgs/desktops/plasma-5/kscreenlocker.nix      |   40 -
+ pkgs/desktops/plasma-5/ksshaskpass.nix        |   15 -
+ pkgs/desktops/plasma-5/ksystemstats.nix       |   15 -
+ pkgs/desktops/plasma-5/kwallet-pam.nix        |   21 -
+ .../plasma-5/kwayland-integration.nix         |   22 -
+ ...er-CAP_SYS_NICE-from-the-ambient-set.patch |   40 -
+ ...-executable-name-for-.desktop-search.patch |  114 -
+ .../plasma-5/kwin/0001-follow-symlinks.patch  |   25 -
+ .../plasma-5/kwin/0002-xwayland.patch         |   25 -
+ ...lugins-qpa-allow-using-nixos-wrapper.patch |   26 -
+ pkgs/desktops/plasma-5/kwin/default.nix       |  157 -
+ pkgs/desktops/plasma-5/kwrited.nix            |   15 -
+ pkgs/desktops/plasma-5/layer-shell-qt.nix     |   17 -
+ pkgs/desktops/plasma-5/libkscreen/default.nix |   26 -
+ .../libkscreen/libkscreen-backends-path.patch |   28 -
+ .../0001-qdiriterator-follow-symlinks.patch   |   24 -
+ .../plasma-5/libksysguard/default.nix         |   52 -
+ pkgs/desktops/plasma-5/milou.nix              |   28 -
+ pkgs/desktops/plasma-5/oxygen-sounds.nix      |    8 -
+ pkgs/desktops/plasma-5/oxygen.nix             |   39 -
+ .../patches/0001-fix-add-executable-bit.patch |   25 -
+ pkgs/desktops/plasma-5/plank-player.nix       |   17 -
+ pkgs/desktops/plasma-5/plasma-bigscreen.nix   |   47 -
+ .../plasma-5/plasma-browser-integration.nix   |   41 -
+ .../plasma-5/plasma-desktop/default.nix       |  145 -
+ .../plasma-desktop/hwclock-path.patch         |   24 -
+ .../plasma-5/plasma-desktop/kcm-access.patch  |   13 -
+ .../plasma-desktop/no-discover-shortcut.patch |   13 -
+ .../plasma-5/plasma-desktop/tzdir.patch       |   18 -
+ pkgs/desktops/plasma-5/plasma-disks.nix       |   50 -
+ .../plasma-5/plasma-integration/default.nix   |   41 -
+ .../plasma-5/plasma-mobile/default.nix        |   77 -
+ .../desktops/plasma-5/plasma-nano/default.nix |   12 -
+ .../plasma-nm/0002-openvpn-binary-path.patch  |   13 -
+ pkgs/desktops/plasma-5/plasma-nm/default.nix  |   78 -
+ pkgs/desktops/plasma-5/plasma-pa.nix          |   43 -
+ .../plasma-5/plasma-remotecontrollers.nix     |   42 -
+ pkgs/desktops/plasma-5/plasma-sdk.nix         |   42 -
+ .../plasma-5/plasma-systemmonitor.nix         |   36 -
+ pkgs/desktops/plasma-5/plasma-thunderbolt.nix |   16 -
+ .../plasma-vault/0001-encfs-path.patch        |   31 -
+ .../plasma-vault/0002-cryfs-path.patch        |   25 -
+ .../plasma-vault/0003-fusermount-path.patch   |   25 -
+ .../plasma-vault/0004-gocryptfs-path.patch    |   13 -
+ .../plasma-5/plasma-vault/default.nix         |   42 -
+ pkgs/desktops/plasma-5/plasma-welcome.nix     |   44 -
+ .../plasma-5/plasma-workspace-wallpapers.nix  |    6 -
+ .../plasma-workspace/0001-startkde.patch      |   74 -
+ .../0002-absolute-wallpaper-install-dir.patch |    9 -
+ .../plasma-5/plasma-workspace/default.nix     |  177 -
+ pkgs/desktops/plasma-5/polkit-kde-agent.nix   |   31 -
+ pkgs/desktops/plasma-5/powerdevil.nix         |   45 -
+ pkgs/desktops/plasma-5/qqc2-breeze-style.nix  |   25 -
+ pkgs/desktops/plasma-5/sddm-kcm.nix           |   33 -
+ pkgs/desktops/plasma-5/srcs.nix               |  486 --
+ pkgs/desktops/plasma-5/systemsettings.nix     |   51 -
+ .../plasma-5/xdg-desktop-portal-kde.nix       |   50 -
+ pkgs/desktops/rox/rox-filer/default.nix       |   97 -
+ .../rox-filer-2.11-in-source-build.patch      |   16 -
+ pkgs/desktops/surf-display/default.nix        |   57 -
+ pkgs/desktops/surf-display/pdf-makefile.patch |   24 -
+ .../xfce/applications/catfish/default.nix     |   88 -
+ .../xfce/applications/gigolo/default.nix      |   18 -
+ .../xfce/applications/orage/default.nix       |   35 -
+ .../xfce/applications/parole/default.nix      |   49 -
+ .../xfce/applications/xfburn/default.nix      |   18 -
+ .../xfce4-dict/configure-gio.patch            |   11 -
+ .../xfce/applications/xfce4-dict/default.nix  |   38 -
+ .../applications/xfce4-notifyd/default.nix    |   51 -
+ .../xfce4-panel-profiles/default.nix          |   30 -
+ .../xfce4-screensaver/default.nix             |   62 -
+ .../xfce4-taskmanager/default.nix             |   39 -
+ .../xfce4-volumed-pulse/default.nix           |   17 -
+ .../xfce/applications/xfdashboard/default.nix |   46 -
+ .../xfce/art/xfce4-icon-theme/default.nix     |   38 -
+ .../xfce/art/xfwm4-themes/default.nix         |   23 -
+ pkgs/desktops/xfce/automakeAddFlags.sh        |    7 -
+ pkgs/desktops/xfce/core/exo/default.nix       |   32 -
+ .../xfce/core/thunar-volman/default.nix       |   18 -
+ pkgs/desktops/xfce/core/thunar/wrapper.nix    |   41 -
+ pkgs/desktops/xfce/core/tumbler/default.nix   |   44 -
+ .../xfce/core/xfce4-appfinder/default.nix     |   17 -
+ .../xfce/core/xfce4-dev-tools/default.nix     |   42 -
+ .../xfce/core/xfce4-dev-tools/setup-hook.sh   |   12 -
+ .../xfce/core/xfce4-panel/default.nix         |   54 -
+ .../xfce4-panel/xfce4-panel-datadir.patch     |   24 -
+ .../xfce/core/xfce4-power-manager/default.nix |   41 -
+ .../xfce/core/xfce4-session/default.nix       |   55 -
+ .../xfce/core/xfce4-settings/default.nix      |   52 -
+ pkgs/desktops/xfce/core/xfconf/default.nix    |   23 -
+ pkgs/desktops/xfce/core/xfdesktop/default.nix |   26 -
+ pkgs/desktops/xfce/core/xfwm4/default.nix     |   31 -
+ pkgs/desktops/xfce/mkXfceDerivation.nix       |   61 -
+ .../xfce4-battery-plugin/default.nix          |   32 -
+ .../xfce4-clipman-plugin/default.nix          |   38 -
+ .../xfce4-cpufreq-plugin/default.nix          |   15 -
+ .../xfce4-cpugraph-plugin/default.nix         |   38 -
+ .../xfce4-datetime-plugin/default.nix         |   31 -
+ .../xfce4-dockbarx-plugin/default.nix         |   71 -
+ .../xfce4-embed-plugin/default.nix            |   49 -
+ .../xfce4-eyes-plugin/default.nix             |   50 -
+ .../xfce4-fsguard-plugin/default.nix          |   52 -
+ .../xfce4-genmon-plugin/default.nix           |   50 -
+ .../xfce4-i3-workspaces-plugin/default.nix    |   46 -
+ .../xfce4-mailwatch-plugin/default.nix        |   58 -
+ .../xfce4-mpc-plugin/default.nix              |   52 -
+ .../xfce4-namebar-plugin/default.nix          |   43 -
+ .../xfce4-netload-plugin/default.nix          |   30 -
+ .../xfce4-pulseaudio-plugin/default.nix       |   49 -
+ .../xfce4-sensors-plugin/default.nix          |   53 -
+ .../xfce4-systemload-plugin/default.nix       |   46 -
+ .../xfce4-time-out-plugin/default.nix         |   33 -
+ .../xfce4-timer-plugin/default.nix            |   56 -
+ .../xfce4-verve-plugin/default.nix            |   30 -
+ .../xfce4-weather-plugin/default.nix          |   64 -
+ .../xfce4-windowck-plugin/default.nix         |   47 -
+ .../xfce4-xkb-plugin/default.nix              |   38 -
+ .../xfce/thunar-plugins/archive/default.nix   |   39 -
+ .../xfce/thunar-plugins/dropbox/default.nix   |   43 -
+ .../thunar-plugins/media-tags/default.nix     |   37 -
+ pkgs/games/0ad/data.nix                       |   26 -
+ pkgs/games/0ad/default.nix                    |   14 -
+ pkgs/games/0ad/rootdir_env.patch              |   39 -
+ pkgs/games/0ad/spidermonkey-cargo-toml.patch  |   15 -
+ pkgs/games/0ad/wrapper.nix                    |   24 -
+ pkgs/games/1oom/default.nix                   |   32 -
+ pkgs/games/2048-cli/default.nix               |   62 -
+ pkgs/games/2048-in-terminal/default.nix       |   30 -
+ pkgs/games/20kly/default.nix                  |   46 -
+ pkgs/games/7kaa/default.nix                   |   76 -
+ pkgs/games/90secondportraits/default.nix      |   52 -
+ pkgs/games/BeatSaberModManager/default.nix    |   77 -
+ pkgs/games/BeatSaberModManager/deps.nix       |   99 -
+ pkgs/games/abbaye-des-morts/default.nix       |   35 -
+ pkgs/games/abuse/abuse.sh                     |   18 -
+ pkgs/games/abuse/default.nix                  |   54 -
+ pkgs/games/ace-of-penguins/default.nix        |   78 -
+ .../fixup-miscompilations.patch               |   80 -
+ pkgs/games/adom/default.nix                   |   60 -
+ pkgs/games/airshipper/Cargo.lock              | 5355 -----------------
+ pkgs/games/airstrike/default.nix              |   36 -
+ pkgs/games/alienarena/default.nix             |   42 -
+ pkgs/games/amoeba/data.nix                    |   24 -
+ pkgs/games/amoeba/default.nix                 |   45 -
+ pkgs/games/amoeba/include-string-h.patch      |   12 -
+ pkgs/games/among-sus/default.nix              |   30 -
+ pkgs/games/andyetitmoves/default.nix          |   73 -
+ pkgs/games/animatch/default.nix               |   41 -
+ .../anki/patches/disable-auto-update.patch    |   15 -
+ .../remove-the-gl-library-workaround.patch    |   19 -
+ .../patches/skip-formatting-python-code.patch |   21 -
+ pkgs/games/anki/sync-server.nix               |   40 -
+ pkgs/games/antsimulator/default.nix           |   40 -
+ pkgs/games/arena/default.nix                  |   75 -
+ pkgs/games/arx-libertatis/default.nix         |   62 -
+ pkgs/games/asc/default.nix                    |   85 -
+ pkgs/games/assaultcube/default.nix            |   98 -
+ pkgs/games/astromenace/default.nix            |   40 -
+ pkgs/games/atanks/default.nix                 |   23 -
+ pkgs/games/azimuth/default.nix                |   51 -
+ pkgs/games/badlion-client/default.nix         |   32 -
+ pkgs/games/ballerburg/default.nix             |   55 -
+ pkgs/games/banner/default.nix                 |   27 -
+ pkgs/games/bastet/default.nix                 |   45 -
+ pkgs/games/blackshades/default.nix            |   43 -
+ pkgs/games/blightmud/default.nix              |   68 -
+ pkgs/games/blobby/blobby.sh                   |   10 -
+ pkgs/games/blobby/default.nix                 |   37 -
+ .../blobwars/blobwars-2.00-glibc-2.38.patch   |   11 -
+ pkgs/games/blobwars/default.nix               |   36 -
+ pkgs/games/blockattack/default.nix            |   58 -
+ pkgs/games/boohu/default.nix                  |   29 -
+ pkgs/games/braincurses/default.nix            |   28 -
+ pkgs/games/brogue-ce/default.nix              |   63 -
+ pkgs/games/brogue/default.nix                 |   59 -
+ pkgs/games/brutalmaze/default.nix             |   34 -
+ pkgs/games/bsdgames/default.nix               |   69 -
+ pkgs/games/btanks/default.nix                 |   51 -
+ pkgs/games/bzflag/default.nix                 |   25 -
+ pkgs/games/cataclysm-dda/builder.nix          |   49 -
+ pkgs/games/cataclysm-dda/common.nix           |  103 -
+ pkgs/games/cataclysm-dda/default.nix          |   43 -
+ pkgs/games/cataclysm-dda/git.nix              |   41 -
+ pkgs/games/cataclysm-dda/lib.nix              |   46 -
+ pkgs/games/cataclysm-dda/locale-path.patch    |   18 -
+ pkgs/games/cataclysm-dda/pkgs/default.nix     |   29 -
+ .../pkgs/tilesets/UndeadPeople/default.nix    |   23 -
+ pkgs/games/cataclysm-dda/stable.nix           |   53 -
+ pkgs/games/cataclysm-dda/wrapper.nix          |   47 -
+ pkgs/games/cbonsai/default.nix                |   29 -
+ pkgs/games/cdogs-sdl/default.nix              |   64 -
+ pkgs/games/cgoban/default.nix                 |   39 -
+ pkgs/games/chessdb/default.nix                |   28 -
+ pkgs/games/chessx/default.nix                 |   73 -
+ pkgs/games/chiaki/default.nix                 |   66 -
+ pkgs/games/chromium-bsu/default.nix           |   68 -
+ pkgs/games/cl-wordle/default.nix              |   24 -
+ pkgs/games/classicube/default.nix             |  102 -
+ pkgs/games/classicube/fix-linking.patch       |   13 -
+ pkgs/games/classicube/font-location.patch     |   16 -
+ pkgs/games/cockatrice/default.nix             |   29 -
+ pkgs/games/colobot/data.nix                   |   41 -
+ pkgs/games/colobot/default.nix                |   41 -
+ pkgs/games/commandergenius/default.nix        |   44 -
+ pkgs/games/construo/default.nix               |   35 -
+ .../crack-attack-1.1.14-gcc43.patch           |   10 -
+ .../crack-attack-1.1.14-glut.patch            |   10 -
+ pkgs/games/crack-attack/default.nix           |   36 -
+ pkgs/games/crossfire/crossfire-arch.nix       |   27 -
+ pkgs/games/crossfire/crossfire-client.nix     |   32 -
+ pkgs/games/crossfire/crossfire-maps.nix       |   27 -
+ pkgs/games/crossfire/default.nix              |   28 -
+ pkgs/games/crrcsim/default.nix                |   28 -
+ pkgs/games/crrcsim/gcc6.patch                 |   13 -
+ pkgs/games/curseofwar/default.nix             |   37 -
+ pkgs/games/cutechess/default.nix              |   45 -
+ pkgs/games/cuyo/default.nix                   |   21 -
+ pkgs/games/darkplaces/default.nix             |   58 -
+ pkgs/games/deliantra/0001-abs.patch           |   17 -
+ pkgs/games/deliantra/0002-datadir.patch       |   11 -
+ pkgs/games/deliantra/0003-swap.patch          |   14 -
+ pkgs/games/deliantra/arch.nix                 |   25 -
+ pkgs/games/deliantra/data.nix                 |   21 -
+ pkgs/games/deliantra/maps.nix                 |   25 -
+ pkgs/games/deliantra/server.nix               |   55 -
+ pkgs/games/devilutionx/default.nix            |  129 -
+ pkgs/games/domination/default.nix             |  108 -
+ .../doom-ports/chocolate-doom/default.nix     |   49 -
+ pkgs/games/doom-ports/crispy-doom/default.nix |   36 -
+ pkgs/games/doom-ports/dhewm3/default.nix      |   45 -
+ pkgs/games/doom-ports/doomrunner/default.nix  |   60 -
+ pkgs/games/doom-ports/doomseeker/default.nix  |   28 -
+ .../doom-ports/doomseeker/fix_paths.patch     |   40 -
+ .../doom-ports/doomseeker/qt_build_fix.patch  |   47 -
+ .../doom-ports/eternity-engine/default.nix    |   31 -
+ .../doom-ports/eureka-editor/default.nix      |   36 -
+ pkgs/games/doom-ports/gzdoom/default.nix      |  114 -
+ pkgs/games/doom-ports/odamex/default.nix      |   54 -
+ pkgs/games/doom-ports/prboom-plus/default.nix |   62 -
+ .../games/doom-ports/rbdoom-3-bfg/default.nix |   88 -
+ pkgs/games/doom-ports/slade/default.nix       |   68 -
+ pkgs/games/doom-ports/slade/git.nix           |   73 -
+ .../doom-ports/zandronum/add_gitinfo.patch    |   15 -
+ pkgs/games/doom-ports/zandronum/default.nix   |  103 -
+ .../zandronum/dont_update_gitinfo.patch       |   19 -
+ pkgs/games/doom-ports/zandronum/fmod.nix      |   45 -
+ pkgs/games/doom-ports/zandronum/sqlite.nix    |   28 -
+ .../zandronum/zan_configure_impurity.patch    |   69 -
+ pkgs/games/doom-ports/zdoom/bcc-git.nix       |   32 -
+ .../doom-ports/zdoom/bcc-warning-fix.patch    |   25 -
+ pkgs/games/doom-ports/zdoom/default.nix       |   55 -
+ pkgs/games/doom-ports/zdoom/zdbsp.nix         |   37 -
+ pkgs/games/duckmarines/default.nix            |   55 -
+ pkgs/games/dwarf-fortress/default.nix         |  117 -
+ pkgs/games/dwarf-fortress/df_permission       |   40 -
+ pkgs/games/dwarf-fortress/dfhack/default.nix  |  171 -
+ .../dwarf-therapist/default.nix               |   40 -
+ .../dwarf-therapist/dwarf-therapist.in        |   25 -
+ .../dwarf-therapist/wrapper.nix               |   60 -
+ pkgs/games/dwarf-fortress/game.json           |  139 -
+ pkgs/games/dwarf-fortress/game.nix            |  109 -
+ pkgs/games/dwarf-fortress/lazy-pack.nix       |   56 -
+ .../legends-browser/default.nix               |   37 -
+ pkgs/games/dwarf-fortress/soundsense.nix      |   37 -
+ pkgs/games/dwarf-fortress/themes/default.nix  |   21 -
+ pkgs/games/dwarf-fortress/themes/themes.json  |   87 -
+ pkgs/games/dwarf-fortress/themes/update.sh    |    8 -
+ pkgs/games/dwarf-fortress/unfuck.nix          |  134 -
+ pkgs/games/dwarf-fortress/update.sh           |   42 -
+ pkgs/games/dwarf-fortress/wrapper/default.nix |  182 -
+ pkgs/games/dwarf-fortress/wrapper/dfhack.in   |   11 -
+ .../wrapper/dwarf-fortress-init.in            |   45 -
+ .../dwarf-fortress/wrapper/dwarf-fortress.in  |    9 -
+ .../dwarf-fortress/wrapper/soundSense.in      |   10 -
+ pkgs/games/dxx-rebirth/assets.nix             |   55 -
+ pkgs/games/dxx-rebirth/full.nix               |   30 -
+ pkgs/games/easyrpg-player/default.nix         |  135 -
+ pkgs/games/eboard/default.nix                 |   26 -
+ pkgs/games/eboard/eboard.patch                |   16 -
+ pkgs/games/ecwolf/default.nix                 |   51 -
+ pkgs/games/eduke32/default.nix                |  123 -
+ pkgs/games/egoboo/default.nix                 |   65 -
+ pkgs/games/eidolon/Cargo.lock                 | 2087 -------
+ pkgs/games/eidolon/default.nix                |   38 -
+ pkgs/games/empty-epsilon/default.nix          |   85 -
+ pkgs/games/endgame-singularity/default.nix    |   60 -
+ pkgs/games/endless-sky/default.nix            |   68 -
+ pkgs/games/endless-sky/fixes.patch            |   53 -
+ pkgs/games/enigma/default.nix                 |   46 -
+ pkgs/games/etlegacy/default.nix               |  141 -
+ pkgs/games/everspace/default.nix              |  118 -
+ pkgs/games/extremetuxracer/default.nix        |   41 -
+ pkgs/games/exult/default.nix                  |   62 -
+ pkgs/games/ezquake/default.nix                |   41 -
+ pkgs/games/factorio/mods.nix                  |  213 -
+ pkgs/games/factorio/update.py                 |  190 -
+ pkgs/games/factorio/utils.nix                 |   51 -
+ pkgs/games/fairymax/default.nix               |   49 -
+ pkgs/games/fallout-ce/build.nix               |   77 -
+ pkgs/games/fallout-ce/fallout-ce.nix          |   20 -
+ pkgs/games/fallout-ce/fallout2-ce.nix         |   23 -
+ pkgs/games/fish-fillets-ng/default.nix        |   41 -
+ pkgs/games/fish-fillets-ng/icon.xpm           |   39 -
+ pkgs/games/flare/default.nix                  |   24 -
+ pkgs/games/flare/desktop.patch                |   15 -
+ pkgs/games/flare/engine.nix                   |   27 -
+ pkgs/games/flare/game.nix                     |   23 -
+ pkgs/games/flightgear/default.nix             |   58 -
+ pkgs/games/fltrator/default.nix               |   45 -
+ pkgs/games/forge-mtg/default.nix              |   65 -
+ pkgs/games/forge-mtg/no-launch4j.patch        |  466 --
+ pkgs/games/freeciv/default.nix                |   86 -
+ pkgs/games/freedink/default.nix               |   63 -
+ pkgs/games/freedroid/default.nix              |   53 -
+ pkgs/games/freedroidrpg/default.nix           |   76 -
+ pkgs/games/freedroidrpg/drop-build-deps.patch |   15 -
+ pkgs/games/freenukum/default.nix              |   74 -
+ pkgs/games/freeorion/default.nix              |   87 -
+ pkgs/games/freeorion/fix-paths.sh             |    6 -
+ pkgs/games/freeorion/fix-paths.xslt           |   13 -
+ pkgs/games/freesweep/default.nix              |   37 -
+ pkgs/games/frogatto/data.nix                  |   25 -
+ pkgs/games/frogatto/default.nix               |   43 -
+ pkgs/games/frogatto/engine.nix                |   51 -
+ pkgs/games/frozen-bubble/default.nix          |   37 -
+ .../games/frozen-bubble/fix-compilation.patch |   33 -
+ pkgs/games/fsg/default.nix                    |   40 -
+ pkgs/games/fsg/wxgtk-3.2.patch                |   68 -
+ pkgs/games/fteqw/default.nix                  |   90 -
+ pkgs/games/fteqw/generic.nix                  |   61 -
+ pkgs/games/galaxis/default.nix                |   47 -
+ pkgs/games/gambit/default.nix                 |   54 -
+ pkgs/games/gamehub/default.nix                |   67 -
+ pkgs/games/gamepad-tool/default.nix           |   47 -
+ .../garden-of-coloured-lights/default.nix     |   33 -
+ pkgs/games/gargoyle/darwin.sh                 |   54 -
+ pkgs/games/gargoyle/default.nix               |   75 -
+ pkgs/games/gav/default.nix                    |   27 -
+ pkgs/games/gav/gcc.patch                      |   12 -
+ pkgs/games/gcompris/default.nix               |   69 -
+ pkgs/games/gemrb/default.nix                  |   89 -
+ pkgs/games/gimx/conf.patch                    |   26 -
+ pkgs/games/gimx/custom/Dualshock4.xml         |  104 -
+ pkgs/games/gimx/default.nix                   |   86 -
+ pkgs/games/gl-117/default.nix                 |   24 -
+ pkgs/games/gl-gsync-demo/default.nix          |   38 -
+ pkgs/games/globulation/default.nix            |   69 -
+ pkgs/games/globulation/header-order.patch     |   23 -
+ .../globulation/public-buildproject.patch     |   21 -
+ pkgs/games/gltron/default.nix                 |   30 -
+ pkgs/games/gltron/gentoo-prototypes.patch     |   27 -
+ pkgs/games/gmad/default.nix                   |   35 -
+ pkgs/games/gnome-hexgl/default.nix            |   43 -
+ pkgs/games/gnonograms/default.nix             |   66 -
+ pkgs/games/gnubg/default.nix                  |   38 -
+ pkgs/games/gnuchess/default.nix               |   28 -
+ pkgs/games/gnugo/default.nix                  |   30 -
+ pkgs/games/gnujump/default.nix                |   42 -
+ pkgs/games/gnujump/gnujump.xpm                |   64 -
+ pkgs/games/gnushogi/default.nix               |   37 -
+ pkgs/games/gogui/default.nix                  |   95 -
+ pkgs/games/gotypist/default.nix               |   26 -
+ pkgs/games/grapejuice/default.nix             |  138 -
+ pkgs/games/graphwar/default.nix               |   66 -
+ pkgs/games/gscrabble/default.nix              |   44 -
+ pkgs/games/gshogi/default.nix                 |   40 -
+ pkgs/games/gtetrinet/default.nix              |   45 -
+ pkgs/games/gtypist/default.nix                |   28 -
+ pkgs/games/gweled/default.nix                 |   34 -
+ pkgs/games/harmonist/default.nix              |   30 -
+ pkgs/games/hase/default.nix                   |   57 -
+ pkgs/games/hase/prefer-dynamic.patch          |   13 -
+ pkgs/games/heroic/fhsenv.nix                  |  141 -
+ .../heroic/fix-non-steam-shortcuts.patch      |   13 -
+ pkgs/games/heroic/remove-drm-support.patch    |   28 -
+ pkgs/games/hex-a-hop/default.nix              |   45 -
+ pkgs/games/hexgui/default.nix                 |   36 -
+ pkgs/games/hheretic/default.nix               |   57 -
+ pkgs/games/hhexen/default.nix                 |   57 -
+ pkgs/games/hikounomizu/default.nix            |   81 -
+ pkgs/games/hmcl/default.nix                   |   97 -
+ pkgs/games/icbm3d/default.nix                 |   24 -
+ pkgs/games/infra-arcana/default.nix           |   49 -
+ pkgs/games/instead/default.nix                |   71 -
+ pkgs/games/iortcw/default.nix                 |   27 -
+ pkgs/games/ironwail/default.nix               |   91 -
+ pkgs/games/itch/butler.nix                    |   44 -
+ pkgs/games/itch/default.nix                   |   94 -
+ pkgs/games/itchiodl/default.nix               |   35 -
+ pkgs/games/ivan/default.nix                   |   70 -
+ pkgs/games/ja2-stracciatella/default.nix      |   62 -
+ .../remove-rust-buildstep.patch               |   73 -
+ pkgs/games/jfsw/default.nix                   |   57 -
+ pkgs/games/julius/default.nix                 |   32 -
+ pkgs/games/jumpnbump/default.nix              |   55 -
+ pkgs/games/jumpy/Cargo.lock                   | 5117 ----------------
+ pkgs/games/jumpy/default.nix                  |   85 -
+ pkgs/games/kabeljau/default.nix               |   40 -
+ pkgs/games/katawa-shoujo/default.nix          |  181 -
+ pkgs/games/keen4/default.nix                  |   50 -
+ pkgs/games/keeperrl/default.nix               |   91 -
+ pkgs/games/klavaro/default.nix                |   57 -
+ pkgs/games/kobodeluxe/default.nix             |   25 -
+ pkgs/games/kobodeluxe/glibc29.patch           |   83 -
+ pkgs/games/koboredux/default.nix              |   94 -
+ pkgs/games/koules/default.nix                 |   77 -
+ pkgs/games/ldmud/default.nix                  |  102 -
+ pkgs/games/leela-zero/default.nix             |   37 -
+ pkgs/games/left4gore/default.nix              |   48 -
+ pkgs/games/lgames/barrage/default.nix         |   32 -
+ pkgs/games/lgames/lbreakout2/default.nix      |   48 -
+ pkgs/games/lgames/lpairs2/default.nix         |   41 -
+ pkgs/games/lgames/ltris/default.nix           |   39 -
+ pkgs/games/lgogdownloader/default.nix         |   66 -
+ pkgs/games/liberal-crime-squad/default.nix    |   30 -
+ pkgs/games/liberation-circuit/default.nix     |   42 -
+ pkgs/games/libremines/default.nix             |   41 -
+ pkgs/games/lincity/default.nix                |   42 -
+ pkgs/games/lincity/ng.nix                     |   84 -
+ pkgs/games/linthesia/default.nix              |   55 -
+ pkgs/games/liquidwar/5.nix                    |   31 -
+ pkgs/games/liquidwar/default.nix              |   53 -
+ pkgs/games/lugaru/default.nix                 |   31 -
+ pkgs/games/macopix/default.nix                |   35 -
+ pkgs/games/maelstrom/default.nix              |   39 -
+ pkgs/games/maelstrom/fix-compilation.patch    |   42 -
+ pkgs/games/manaplus/default.nix               |   33 -
+ pkgs/games/mar1d/default.nix                  |   46 -
+ pkgs/games/mari0/default.nix                  |   58 -
+ pkgs/games/mars/default.nix                   |   34 -
+ pkgs/games/mchprs/Cargo.lock                  | 3052 ----------
+ pkgs/games/mchprs/default.nix                 |   51 -
+ pkgs/games/megaglest/default.nix              |   88 -
+ pkgs/games/methane/default.nix                |   70 -
+ ...1-fix-include-path-for-SDL2-on-linux.patch |   33 -
+ pkgs/games/mindustry/default.nix              |  253 -
+ pkgs/games/minecraft-servers/default.nix      |   24 -
+ pkgs/games/minecraft-servers/derivation.nix   |   37 -
+ pkgs/games/minecraft-servers/update.py        |  159 -
+ pkgs/games/minecraft-servers/versions.json    |  116 -
+ pkgs/games/minecraft/default.nix              |  160 -
+ pkgs/games/minecraft/update.sh                |    7 -
+ pkgs/games/minetest/default.nix               |  138 -
+ pkgs/games/mnemosyne/default.nix              |   82 -
+ pkgs/games/moon-buggy/default.nix             |   26 -
+ pkgs/games/mrrescue/default.nix               |   58 -
+ pkgs/games/n2048/default.nix                  |   26 -
+ pkgs/games/nanosaur/default.nix               |   47 -
+ pkgs/games/nanosaur2/default.nix              |   47 -
+ pkgs/games/netris/default.nix                 |   32 -
+ pkgs/games/neverball/default.nix              |   51 -
+ pkgs/games/newtonwars/default.nix             |   40 -
+ pkgs/games/ninvaders/default.nix              |   24 -
+ pkgs/games/njam/default.nix                   |   28 -
+ pkgs/games/njam/logfile.patch                 |   22 -
+ pkgs/games/npush/default.nix                  |   49 -
+ pkgs/games/npush/run.nix                      |   31 -
+ pkgs/games/nsnake/default.nix                 |   24 -
+ pkgs/games/nudoku/default.nix                 |   41 -
+ pkgs/games/oh-my-git/default.nix              |  134 -
+ pkgs/games/oilrush/default.nix                |   77 -
+ pkgs/games/onscripter-en/default.nix          |   37 -
+ pkgs/games/openarena/Makefile.local           |   12 -
+ pkgs/games/openarena/default.nix              |  113 -
+ pkgs/games/openclonk/default.nix              |   61 -
+ pkgs/games/opendune/default.nix               |   46 -
+ pkgs/games/opendungeons/cmakepaths.patch      |   20 -
+ pkgs/games/opendungeons/default.nix           |   71 -
+ .../opendungeons/fix_link_date_time.patch     |   13 -
+ pkgs/games/openjk/default.nix                 |   89 -
+ pkgs/games/openlierox/default.nix             |   42 -
+ pkgs/games/openloco/default.nix               |   57 -
+ pkgs/games/openmw/default.nix                 |  113 -
+ pkgs/games/openmw/tes3mp.patch                |   13 -
+ pkgs/games/openra/default.nix                 |   12 -
+ pkgs/games/openra/engines/devtest/default.nix |    8 -
+ pkgs/games/openra/engines/devtest/deps.nix    |  113 -
+ pkgs/games/openra/engines/release/default.nix |    8 -
+ pkgs/games/openra/engines/release/deps.nix    |  113 -
+ pkgs/games/openra_2019/common.nix             |   69 -
+ pkgs/games/openra_2019/default.nix            |   74 -
+ pkgs/games/openra_2019/engine.nix             |   57 -
+ pkgs/games/openra_2019/engines.nix            |   41 -
+ pkgs/games/openra_2019/mkdirp.sh              |    4 -
+ pkgs/games/openra_2019/mod-launch-game.sh     |   25 -
+ pkgs/games/openra_2019/mod-update.sh          |  160 -
+ pkgs/games/openra_2019/mod.nix                |  103 -
+ pkgs/games/openra_2019/mods.nix               |  345 --
+ pkgs/games/openra_2019/openra-mod.desktop     |   11 -
+ pkgs/games/openra_2019/packages.nix           |   60 -
+ pkgs/games/openrw/default.nix                 |   53 -
+ pkgs/games/opensoldat/default.nix             |   91 -
+ pkgs/games/openspades/default.nix             |   69 -
+ pkgs/games/opensupaplex/default.nix           |   89 -
+ pkgs/games/openttd/default.nix                |   99 -
+ pkgs/games/openttd/grfcodec.nix               |   28 -
+ pkgs/games/opentyrian/default.nix             |   44 -
+ pkgs/games/openxcom/default.nix               |   54 -
+ pkgs/games/orthorobot/default.nix             |   76 -
+ pkgs/games/osu-lazer/osu.runtimeconfig.json   |    9 -
+ pkgs/games/osu-lazer/update-bin.sh            |   40 -
+ pkgs/games/osu-lazer/update.sh                |   19 -
+ pkgs/games/otto-matic/default.nix             |   44 -
+ pkgs/games/pacvim/default.nix                 |   32 -
+ pkgs/games/papermc/default.nix                |   50 -
+ pkgs/games/pentobi/default.nix                |   38 -
+ pkgs/games/performous/default.nix             |   86 -
+ pkgs/games/performous/performous-cmake.patch  |   17 -
+ pkgs/games/performous/performous-fftw.patch   |   15 -
+ pkgs/games/pinball/default.nix                |   40 -
+ pkgs/games/pingus/default.nix                 |   22 -
+ pkgs/games/pioneer/default.nix                |   69 -
+ pkgs/games/pioneers/default.nix               |   30 -
+ pkgs/games/planetaryannihilation/default.nix  |   42 -
+ pkgs/games/pokerth/default.nix                |   74 -
+ pkgs/games/pokete/default.nix                 |   56 -
+ pkgs/games/pong3d/default.nix                 |   24 -
+ pkgs/games/powermanga/default.nix             |   59 -
+ pkgs/games/principia/default.nix              |   98 -
+ pkgs/games/pro-office-calculator/default.nix  |   24 -
+ pkgs/games/purpur/default.nix                 |   43 -
+ pkgs/games/pysolfc/default.nix                |   67 -
+ pkgs/games/pysolfc/pysolfc-datadir.patch      |   19 -
+ pkgs/games/qgo/default.nix                    |   46 -
+ pkgs/games/qgo/fix-paths.patch                |   50 -
+ pkgs/games/qqwing/default.nix                 |   36 -
+ pkgs/games/qtads/default.nix                  |   27 -
+ pkgs/games/quake2/yquake2/default.nix         |   90 -
+ pkgs/games/quake2/yquake2/games.nix           |   55 -
+ pkgs/games/quake2/yquake2/wrapper.nix         |   31 -
+ pkgs/games/quake3/content/demo.nix            |   29 -
+ pkgs/games/quake3/content/hires.nix           |   26 -
+ pkgs/games/quake3/content/pointrelease.nix    |   29 -
+ pkgs/games/quake3/ioquake/Makefile.local      |    6 -
+ pkgs/games/quake3/ioquake/default.nix         |   90 -
+ pkgs/games/quake3/wrapper/default.nix         |   34 -
+ pkgs/games/quakespasm/default.nix             |  105 -
+ ...kespasm-darwin-makefile-improvements.patch |  111 -
+ pkgs/games/quantumminigolf/default.nix        |   40 -
+ pkgs/games/qzdl/default.nix                   |   65 -
+ pkgs/games/qzdl/non-bundled-inih.patch        |   36 -
+ pkgs/games/r2mod_cli/default.nix              |   38 -
+ pkgs/games/r2modman/steam-launch-fix.patch    |   21 -
+ pkgs/games/racer/default.nix                  |   32 -
+ pkgs/games/racer/mkdir.patch                  |   13 -
+ pkgs/games/randtype/default.nix               |   32 -
+ pkgs/games/raylib-games/default.nix           |   61 -
+ pkgs/games/redeclipse/default.nix             |   48 -
+ pkgs/games/rftg/default.nix                   |   23 -
+ pkgs/games/rigsofrods-bin/default.nix         |   69 -
+ pkgs/games/riko4/default.nix                  |   65 -
+ pkgs/games/rili/default.nix                   |   42 -
+ pkgs/games/rili/moderinze_cpp.patch           |  391 --
+ pkgs/games/rogue/default.nix                  |   25 -
+ ...-config-and-saves-in-XDG_CONFIG_HOME.patch |  106 -
+ pkgs/games/rotp/default.nix                   |   87 -
+ pkgs/games/rott/default.nix                   |   75 -
+ pkgs/games/rpg-cli/default.nix                |   25 -
+ pkgs/games/rrootage/default.nix               |   81 -
+ pkgs/games/runescape-launcher/default.nix     |  155 -
+ pkgs/games/sauerbraten/default.nix            |   79 -
+ pkgs/games/scid-vs-pc/default.nix             |   50 -
+ pkgs/games/scid/default.nix                   |   55 -
+ pkgs/games/scorched3d/default.nix             |   44 -
+ pkgs/games/scorched3d/file-existence.patch    |   37 -
+ pkgs/games/scrolls/default.nix                |   45 -
+ pkgs/games/scummvm/games.nix                  |  155 -
+ pkgs/games/sdlpop/default.nix                 |   72 -
+ pkgs/games/sdlpop/prince.sh                   |   16 -
+ pkgs/games/sfrotz/default.nix                 |   69 -
+ .../disable-beryx.patch                       |   40 -
+ .../disable-git-version.patch                 |   29 -
+ .../games/shattered-pixel-dungeon/generic.nix |  138 -
+ pkgs/games/shattered-pixel-dungeon/rkpd2.nix  |   25 -
+ .../shorter-pixel-dungeon.nix                 |   30 -
+ .../summoning-pixel-dungeon.nix               |   36 -
+ .../games/shticker-book-unwritten/default.nix |   26 -
+ .../shticker-book-unwritten/unwrapped.nix     |   18 -
+ pkgs/games/sienna/default.nix                 |   50 -
+ pkgs/games/sil-q/default.nix                  |   73 -
+ pkgs/games/sil/default.nix                    |   84 -
+ pkgs/games/simutrans/default.nix              |  171 -
+ pkgs/games/sm64ex/coop.nix                    |   41 -
+ pkgs/games/sm64ex/default.nix                 |    9 -
+ pkgs/games/sm64ex/generic.nix                 |   84 -
+ pkgs/games/sm64ex/sm64ex.nix                  |   21 -
+ pkgs/games/snake4/default.nix                 |   30 -
+ pkgs/games/snipes/default.nix                 |   47 -
+ pkgs/games/snis/default.nix                   |   74 -
+ pkgs/games/soi/default.nix                    |   29 -
+ pkgs/games/solarus/default.nix                |   42 -
+ pkgs/games/solicurses/default.nix             |   41 -
+ pkgs/games/space-cadet-pinball/default.nix    |   70 -
+ pkgs/games/space-orbit/default.nix            |   46 -
+ .../space-station-14-launcher/default.nix     |   40 -
+ .../games/space-station-14-launcher/update.sh |   16 -
+ pkgs/games/speed-dreams/default.nix           |   76 -
+ pkgs/games/spring/default.nix                 |   92 -
+ pkgs/games/spring/fix-certs.patch             |   11 -
+ pkgs/games/spring/revert_58b423e.patch        |   16 -
+ pkgs/games/spring/springlobby.nix             |   71 -
+ pkgs/games/srb2/cmake.patch                   |   61 -
+ pkgs/games/srb2/default.nix                   |  118 -
+ pkgs/games/srb2/thirdparty.patch              |   12 -
+ pkgs/games/srb2kart/default.nix               |   87 -
+ pkgs/games/srb2kart/wadlocation.patch         |   61 -
+ pkgs/games/stardust/default.nix               |   33 -
+ pkgs/games/steam-tui/default.nix              |   46 -
+ pkgs/games/steam/build-wrapped.sh             |   47 -
+ pkgs/games/steam/default.nix                  |   38 -
+ pkgs/games/steam/runtime-wrapped.nix          |   45 -
+ pkgs/games/steam/steam.nix                    |   54 -
+ pkgs/games/steam/steamcmd.nix                 |   46 -
+ pkgs/games/steam/steamcmd.sh                  |   27 -
+ pkgs/games/stepmania/default.nix              |   86 -
+ pkgs/games/stockfish/default.nix              |   62 -
+ pkgs/games/stone-kingdoms/default.nix         |   63 -
+ pkgs/games/supertux/default.nix               |   71 -
+ pkgs/games/system-syzygy/Cargo.lock           |  325 -
+ pkgs/games/system-syzygy/default.nix          |   52 -
+ pkgs/games/t4kcommon/default.nix              |   39 -
+ pkgs/games/taisei/0001-lto-fix.patch          |   13 -
+ pkgs/games/taisei/default.nix                 |   46 -
+ pkgs/games/tcl2048/default.nix                |   28 -
+ pkgs/games/tecnoballz/default.nix             |   69 -
+ pkgs/games/teetertorture/default.nix          |   34 -
+ pkgs/games/teeworlds/default.nix              |  122 -
+ .../rename-VERSION-to-VERSION.txt.patch       |   33 -
+ pkgs/games/tennix/default.nix                 |   28 -
+ pkgs/games/terraria-server/default.nix        |   42 -
+ pkgs/games/tes3cmd/default.nix                |   28 -
+ pkgs/games/tetrio-desktop/tetrio-plus.nix     |   27 -
+ pkgs/games/the-butterfly-effect/default.nix   |   39 -
+ pkgs/games/the-powder-toy/default.nix         |   54 -
+ pkgs/games/tibia/default.nix                  |   57 -
+ pkgs/games/tinyfugue/default.nix              |   43 -
+ pkgs/games/titanion/default.nix               |   91 -
+ pkgs/games/tome2/default.nix                  |   49 -
+ pkgs/games/tome4/default.nix                  |   76 -
+ pkgs/games/toppler/default.nix                |   61 -
+ pkgs/games/torcs/default.nix                  |   51 -
+ pkgs/games/torus-trooper/default.nix          |  104 -
+ pkgs/games/tr-patcher/default.nix             |   37 -
+ pkgs/games/trackballs/default.nix             |   24 -
+ pkgs/games/trigger/default.nix                |   54 -
+ pkgs/games/tumiki-fighters/default.nix        |   97 -
+ pkgs/games/tuxpaint/tuxpaint-completion.diff  |   16 -
+ pkgs/games/tuxtype/default.nix                |   43 -
+ pkgs/games/typespeed/default.nix              |   30 -
+ .../typespeed/typespeed-config-in-home.patch  |  148 -
+ pkgs/games/ue4demos/default.nix               |  195 -
+ pkgs/games/ufoai/default.nix                  |   50 -
+ pkgs/games/uhexen2/default.nix                |   67 -
+ pkgs/games/ultimatestunts/default.nix         |   26 -
+ pkgs/games/umoria/default.nix                 |   78 -
+ pkgs/games/unnethack/default.nix              |   72 -
+ pkgs/games/unvanquished/default.nix           |  237 -
+ pkgs/games/uqm/3dovideo.nix                   |   61 -
+ pkgs/games/uqm/default.nix                    |  109 -
+ pkgs/games/urbanterror/Makefile.local         |    5 -
+ pkgs/games/urbanterror/default.nix            |  115 -
+ pkgs/games/ut2004/default.nix                 |    9 -
+ pkgs/games/ut2004/demo.nix                    |   40 -
+ pkgs/games/ut2004/wrapper.nix                 |   46 -
+ ...Ignore-missing-data-for-installation.patch |   27 -
+ pkgs/games/vdrift/default.nix                 |   70 -
+ pkgs/games/vectoroids/default.nix             |   35 -
+ pkgs/games/vessel/default.nix                 |   84 -
+ pkgs/games/vessel/isatty.c                    |    6 -
+ pkgs/games/vimgolf/Gemfile                    |    2 -
+ pkgs/games/vimgolf/Gemfile.lock               |   19 -
+ pkgs/games/vimgolf/default.nix                |   17 -
+ pkgs/games/vimgolf/gemset.nix                 |   43 -
+ pkgs/games/vitetris/default.nix               |   33 -
+ pkgs/games/vms-empire/default.nix             |   61 -
+ pkgs/games/voxelands/default.nix              |   74 -
+ pkgs/games/wargus/default.nix                 |   63 -
+ pkgs/games/wargus/stratagus.nix               |   35 -
+ pkgs/games/warmux/default.nix                 |   37 -
+ pkgs/games/warsow/default.nix                 |   38 -
+ pkgs/games/warsow/engine.nix                  |   59 -
+ pkgs/games/warsow/libpath.patch               |   28 -
+ pkgs/games/warzone2100/default.nix            |  145 -
+ pkgs/games/wesnoth/default.nix                |   51 -
+ pkgs/games/widelands/default.nix              |  102 -
+ pkgs/games/wipeout-rewrite/default.nix        |   71 -
+ pkgs/games/wireworld/default.nix              |   64 -
+ pkgs/games/wolfstoneextract/default.nix       |   29 -
+ pkgs/games/worldofgoo/default.nix             |   75 -
+ pkgs/games/wyvern/cargo-lock.patch            | 4139 -------------
+ pkgs/games/wyvern/default.nix                 |   32 -
+ pkgs/games/xbill/default.nix                  |   49 -
+ pkgs/games/xboard/default.nix                 |   68 -
+ pkgs/games/xbomb/default.nix                  |   23 -
+ pkgs/games/xconq/default.nix                  |   61 -
+ pkgs/games/xcowsay/default.nix                |   39 -
+ pkgs/games/xjump/darwin.patch                 |   21 -
+ pkgs/games/xjump/default.nix                  |   23 -
+ pkgs/games/xmage/default.nix                  |   46 -
+ pkgs/games/xmoto/default.nix                  |   65 -
+ pkgs/games/xonotic/default.nix                |  193 -
+ pkgs/games/xpilot/bloodspilot-client.nix      |   25 -
+ pkgs/games/xpilot/bloodspilot-server.nix      |   27 -
+ pkgs/games/xpilot/default.nix                 |   20 -
+ pkgs/games/xpilot/server-gcc5.patch           |   65 -
+ pkgs/games/xskat/default.nix                  |   30 -
+ pkgs/games/xsnow/default.nix                  |   26 -
+ pkgs/games/xsok/default.nix                   |   46 -
+ pkgs/games/xsokoban/default.nix               |   54 -
+ pkgs/games/xtris/default.nix                  |   29 -
+ pkgs/games/zaz/default.nix                    |   60 -
+ .../0002-add-scaling-factor-to-source.patch   |  161 -
+ pkgs/games/zod/default.nix                    |  115 -
+ pkgs/games/zoom/default.nix                   |   50 -
+ 1121 files changed, 51 insertions(+), 80260 deletions(-)
+ create mode 100644 Botnix.sln
+ delete mode 100644 pkgs/desktops/budgie/budgie-backgrounds/default.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-control-center/default.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-control-center/paths.patch
+ delete mode 100644 pkgs/desktops/budgie/budgie-desktop-view/default.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-desktop/plugins.patch
+ delete mode 100644 pkgs/desktops/budgie/budgie-desktop/wrapper.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-screensaver/default.nix
+ delete mode 100644 pkgs/desktops/budgie/magpie/default.nix
+ delete mode 100644 pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix
+ delete mode 100644 pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
+ delete mode 100644 pkgs/desktops/cdesktopenv/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cjs/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-cursor-themes/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-l-icons/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-l-theme/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-themes/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-x-icons/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/muffin/fix-paths.patch
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-python/load-extensions-from-env.patch
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
+ delete mode 100644 pkgs/desktops/cinnamon/nemo/load-extensions-from-env.patch
+ delete mode 100644 pkgs/desktops/cinnamon/nemo/wrapper.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-album/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-calculator/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-camera/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-clone/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-draw/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-editor/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-music/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-picker/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-reader/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-screensaver/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-terminal/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+ delete mode 100644 pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+ delete mode 100644 pkgs/desktops/deepin/artwork/dde-account-faces/default.nix
+ delete mode 100644 pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
+ delete mode 100644 pkgs/desktops/deepin/artwork/deepin-gtk-theme/default.nix
+ delete mode 100644 pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/deepin/artwork/deepin-sound-theme/default.nix
+ delete mode 100644 pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-app-services/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-appearance/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-application-manager/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-calendar/fix-wrapped-name-not-in-whitelist.diff
+ delete mode 100644 pkgs/desktops/deepin/core/dde-clipboard/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-control-center/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-dock/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-file-manager/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
+ delete mode 100644 pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-launchpad/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-network-core/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-polkit-agent/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-session-shell/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-session-ui/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-session/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dde-widgets/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/deepin-kwin/0001-hardcode-fallback-background.diff
+ delete mode 100644 pkgs/desktops/deepin/core/deepin-kwin/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/deepin-service-manager/default.nix
+ delete mode 100644 pkgs/desktops/deepin/core/dpa-ext-gnomekeyring/default.nix
+ delete mode 100644 pkgs/desktops/deepin/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-api/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0001-dont-set-PATH.diff
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0002-fix-custom-wallpapers-path.diff
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0003-aviod-use-hardcode-path.diff
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/0004-fix-build-with-ddcutil-2.patch
+ delete mode 100644 pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/deepin-desktop-schemas/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/go-gir-generator/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/go-lib/default.nix
+ delete mode 100644 pkgs/desktops/deepin/go-package/startdde/0001-avoid-use-hardcode-path.patch
+ delete mode 100644 pkgs/desktops/deepin/go-package/startdde/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/deepin-pdfium/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/disomaster/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/docparser/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dtkcommon/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dtkcore/fix-pkgconfig-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkcore/fix-pri-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkgui/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dtkgui/fix-pkgconfig-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkgui/fix-pri-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkwidget/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch
+ delete mode 100644 pkgs/desktops/deepin/library/dwayland/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/gio-qt/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/image-editor/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/qt5integration/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/qt5platform-plugins/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/udisks2-qt5/default.nix
+ delete mode 100644 pkgs/desktops/deepin/library/util-dfm/default.nix
+ delete mode 100644 pkgs/desktops/deepin/misc/deepin-desktop-base/distribution_logo_transparent.svg
+ delete mode 100644 pkgs/desktops/deepin/misc/deepin-turbo/default.nix
+ delete mode 100644 pkgs/desktops/deepin/tools/dde-device-formatter/default.nix
+ delete mode 100644 pkgs/desktops/deepin/tools/deepin-gettext-tools/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/econnman/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/ecrire/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/efl/efl-elua.patch
+ delete mode 100644 pkgs/desktops/enlightenment/enlightenment/0001-wrapped-setuid-executables.patch
+ delete mode 100644 pkgs/desktops/enlightenment/enlightenment/0003-setuid-missing-path.patch
+ delete mode 100644 pkgs/desktops/enlightenment/ephoto/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/evisum/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/rage/default.nix
+ delete mode 100644 pkgs/desktops/enlightenment/terminology/default.nix
+ delete mode 100644 pkgs/desktops/expidus/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/GConf/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gnome-common/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gnome-vfs/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gtkglext/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libIDL/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libart_lgpl/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libbonobo/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libbonoboui/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libglade/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnome/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnome/new-glib.patch
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/back/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/base/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/base/fixup-paths.patch
+ delete mode 100644 pkgs/desktops/gnustep/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/gorm/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/gui/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/gui/fixup-all.patch
+ delete mode 100644 pkgs/desktops/gnustep/gworkspace/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/libobjc2/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/make/GNUstep.conf
+ delete mode 100644 pkgs/desktops/gnustep/make/builder.sh
+ delete mode 100644 pkgs/desktops/gnustep/make/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/make/fixup-paths.patch
+ delete mode 100644 pkgs/desktops/gnustep/make/gsmakeDerivation.nix
+ delete mode 100644 pkgs/desktops/gnustep/make/setup-hook.sh
+ delete mode 100644 pkgs/desktops/gnustep/make/wrapper.sh
+ delete mode 100644 pkgs/desktops/gnustep/projectcenter/default.nix
+ delete mode 100644 pkgs/desktops/gnustep/systempreferences/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/data/suru-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/development/gmenuharness/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/development/u1db-qt/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix
+ delete mode 100644 pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
+ delete mode 100644 pkgs/desktops/lomiri/services/mediascanner2/default.nix
+ delete mode 100644 pkgs/desktops/lumina/default.nix
+ delete mode 100644 pkgs/desktops/lumina/lumina-calculator/default.nix
+ delete mode 100644 pkgs/desktops/lumina/lumina-pdf/default.nix
+ delete mode 100644 pkgs/desktops/lumina/lumina/LuminaOS-NixOS.cpp.patch
+ delete mode 100644 pkgs/desktops/lumina/lumina/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxappearance/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxappearance/lxappearance-0.6.3-xdg.system.data.dirs.patch
+ delete mode 100644 pkgs/desktops/lxde/core/lxmenu-data/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxpanel/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxrandr/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxsession/default.nix
+ delete mode 100644 pkgs/desktops/lxde/core/lxsession/xmlcatalog_patch.patch
+ delete mode 100644 pkgs/desktops/lxde/core/lxtask/default.nix
+ delete mode 100644 pkgs/desktops/lxde/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/compton-conf/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/libfm-qt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/liblxqt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/liblxqt/fix-application-path.patch
+ delete mode 100644 pkgs/desktops/lxqt/libqtxdg/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/libsysstat/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lximage-qt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-about/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-admin/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-archiver/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-build-tools/LXQtConfigVars.cmake
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-build-tools/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-build-tools/setup-hook.sh
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-config/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-menu-data/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-notificationd/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-panel/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-policykit/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-powermanagement/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-runner/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-session/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-sudo/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/lxqt-themes/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/qlipper/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/qps/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/qterminal/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/qtermwidget/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/qtxdg-tools/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/screengrab/default.nix
+ delete mode 100644 pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+ delete mode 100644 pkgs/desktops/mate/caja-dropbox/default.nix
+ delete mode 100644 pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch
+ delete mode 100644 pkgs/desktops/mate/caja-extensions/default.nix
+ delete mode 100644 pkgs/desktops/mate/caja-extensions/hardcode-gsettings.patch
+ delete mode 100644 pkgs/desktops/mate/caja-with-extensions/default.nix
+ delete mode 100644 pkgs/desktops/mate/caja/default.nix
+ delete mode 100644 pkgs/desktops/mate/default.nix
+ delete mode 100644 pkgs/desktops/mate/eom/default.nix
+ delete mode 100644 pkgs/desktops/mate/libmatekbd/default.nix
+ delete mode 100644 pkgs/desktops/mate/libmatemixer/default.nix
+ delete mode 100644 pkgs/desktops/mate/marco/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-applets/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-backgrounds/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-calc/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-common/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-desktop/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-icon-theme-faenza/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-indicator-applet/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-menus/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-netbook/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-notification-daemon/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-panel/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-polkit/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-power-manager/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-screensaver/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-sensors-applet/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-session-manager/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-settings-daemon/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-settings-daemon/wrapped.nix
+ delete mode 100644 pkgs/desktops/mate/mate-terminal/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-themes/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-tweak/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-user-guide/default.nix
+ delete mode 100644 pkgs/desktops/mate/mate-utils/default.nix
+ delete mode 100644 pkgs/desktops/mate/mozo/default.nix
+ delete mode 100644 pkgs/desktops/mate/python-caja/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/appcenter/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-files/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-music/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/elementary-videos/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/sideload/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/hide-install-unlisted-engines-button.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/printers/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard/plugs-path-env.patch
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+ delete mode 100644 pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/artwork/elementary-sound-theme/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.switchboard.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-greeter/hardcode-fallback-background.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-greeter/sysconfdir-install.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-print-shim/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-session-settings/pantheon-mimeapps.list
+ delete mode 100644 pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/file-roller-contract/exec-path.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/gala/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel/indicators.patch
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
+ delete mode 100644 pkgs/desktops/pantheon/granite/7/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/granite/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/contractor/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+ delete mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+ delete mode 100644 pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/bismuth/0001-esbuild-config.patch
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/krunner-ssh.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix
+ delete mode 100644 pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/aura-browser.nix
+ delete mode 100644 pkgs/desktops/plasma-5/bluedevil.nix
+ delete mode 100644 pkgs/desktops/plasma-5/breeze-grub.nix
+ delete mode 100644 pkgs/desktops/plasma-5/breeze-plymouth/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/breeze-plymouth/install-paths.patch
+ delete mode 100644 pkgs/desktops/plasma-5/breeze-qt5.nix
+ delete mode 100644 pkgs/desktops/plasma-5/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/discover.nix
+ delete mode 100644 pkgs/desktops/plasma-5/fetch.sh
+ delete mode 100644 pkgs/desktops/plasma-5/flatpak-kcm.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kactivitymanagerd.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kde-cli-tools.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kde-gtk-config/0001-gsettings-schemas-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kdecoration.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kdeplasma-addons.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kgamma5.nix
+ delete mode 100644 pkgs/desktops/plasma-5/khotkeys.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kinfocenter/0001-tool-paths.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kinfocenter/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kmenuedit.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kpipewire.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kscreen.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kscreenlocker.nix
+ delete mode 100644 pkgs/desktops/plasma-5/ksshaskpass.nix
+ delete mode 100644 pkgs/desktops/plasma-5/ksystemstats.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kwallet-pam.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kwayland-integration.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/0001-follow-symlinks.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/0002-xwayland.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/0003-plugins-qpa-allow-using-nixos-wrapper.patch
+ delete mode 100644 pkgs/desktops/plasma-5/kwin/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/kwrited.nix
+ delete mode 100644 pkgs/desktops/plasma-5/layer-shell-qt.nix
+ delete mode 100644 pkgs/desktops/plasma-5/libkscreen/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/libksysguard/0001-qdiriterator-follow-symlinks.patch
+ delete mode 100644 pkgs/desktops/plasma-5/libksysguard/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/milou.nix
+ delete mode 100644 pkgs/desktops/plasma-5/oxygen-sounds.nix
+ delete mode 100644 pkgs/desktops/plasma-5/oxygen.nix
+ delete mode 100644 pkgs/desktops/plasma-5/patches/0001-fix-add-executable-bit.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plank-player.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-bigscreen.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-browser-integration.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-desktop/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-desktop/no-discover-shortcut.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-desktop/tzdir.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-disks.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-integration/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-mobile/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-nano/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-nm/0002-openvpn-binary-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-nm/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-pa.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-remotecontrollers.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-sdk.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-systemmonitor.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-thunderbolt.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-vault/0001-encfs-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-vault/0002-cryfs-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-vault/0003-fusermount-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-vault/0004-gocryptfs-path.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-vault/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-welcome.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-workspace/0001-startkde.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-workspace/0002-absolute-wallpaper-install-dir.patch
+ delete mode 100644 pkgs/desktops/plasma-5/plasma-workspace/default.nix
+ delete mode 100644 pkgs/desktops/plasma-5/polkit-kde-agent.nix
+ delete mode 100644 pkgs/desktops/plasma-5/powerdevil.nix
+ delete mode 100644 pkgs/desktops/plasma-5/qqc2-breeze-style.nix
+ delete mode 100644 pkgs/desktops/plasma-5/sddm-kcm.nix
+ delete mode 100644 pkgs/desktops/plasma-5/srcs.nix
+ delete mode 100644 pkgs/desktops/plasma-5/systemsettings.nix
+ delete mode 100644 pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
+ delete mode 100644 pkgs/desktops/rox/rox-filer/default.nix
+ delete mode 100644 pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch
+ delete mode 100644 pkgs/desktops/surf-display/default.nix
+ delete mode 100644 pkgs/desktops/surf-display/pdf-makefile.patch
+ delete mode 100644 pkgs/desktops/xfce/applications/catfish/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/gigolo/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/orage/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/parole/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfburn/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
+ delete mode 100644 pkgs/desktops/xfce/applications/xfdashboard/default.nix
+ delete mode 100644 pkgs/desktops/xfce/art/xfce4-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/xfce/art/xfwm4-themes/default.nix
+ delete mode 100644 pkgs/desktops/xfce/automakeAddFlags.sh
+ delete mode 100644 pkgs/desktops/xfce/core/exo/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/thunar-volman/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/thunar/wrapper.nix
+ delete mode 100644 pkgs/desktops/xfce/core/tumbler/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-appfinder/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-panel/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-session/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfce4-settings/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfconf/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfdesktop/default.nix
+ delete mode 100644 pkgs/desktops/xfce/core/xfwm4/default.nix
+ delete mode 100644 pkgs/desktops/xfce/mkXfceDerivation.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-verve-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix
+ delete mode 100644 pkgs/desktops/xfce/thunar-plugins/archive/default.nix
+ delete mode 100644 pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
+ delete mode 100644 pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+ delete mode 100644 pkgs/games/0ad/data.nix
+ delete mode 100644 pkgs/games/0ad/default.nix
+ delete mode 100644 pkgs/games/0ad/rootdir_env.patch
+ delete mode 100644 pkgs/games/0ad/spidermonkey-cargo-toml.patch
+ delete mode 100644 pkgs/games/0ad/wrapper.nix
+ delete mode 100644 pkgs/games/1oom/default.nix
+ delete mode 100644 pkgs/games/2048-cli/default.nix
+ delete mode 100644 pkgs/games/2048-in-terminal/default.nix
+ delete mode 100644 pkgs/games/20kly/default.nix
+ delete mode 100644 pkgs/games/7kaa/default.nix
+ delete mode 100644 pkgs/games/90secondportraits/default.nix
+ delete mode 100644 pkgs/games/BeatSaberModManager/default.nix
+ delete mode 100644 pkgs/games/BeatSaberModManager/deps.nix
+ delete mode 100644 pkgs/games/abbaye-des-morts/default.nix
+ delete mode 100644 pkgs/games/abuse/abuse.sh
+ delete mode 100644 pkgs/games/abuse/default.nix
+ delete mode 100644 pkgs/games/ace-of-penguins/default.nix
+ delete mode 100644 pkgs/games/ace-of-penguins/fixup-miscompilations.patch
+ delete mode 100644 pkgs/games/adom/default.nix
+ delete mode 100644 pkgs/games/airshipper/Cargo.lock
+ delete mode 100644 pkgs/games/airstrike/default.nix
+ delete mode 100644 pkgs/games/alienarena/default.nix
+ delete mode 100644 pkgs/games/amoeba/data.nix
+ delete mode 100644 pkgs/games/amoeba/default.nix
+ delete mode 100644 pkgs/games/amoeba/include-string-h.patch
+ delete mode 100644 pkgs/games/among-sus/default.nix
+ delete mode 100644 pkgs/games/andyetitmoves/default.nix
+ delete mode 100644 pkgs/games/animatch/default.nix
+ delete mode 100644 pkgs/games/anki/patches/disable-auto-update.patch
+ delete mode 100644 pkgs/games/anki/patches/remove-the-gl-library-workaround.patch
+ delete mode 100644 pkgs/games/anki/patches/skip-formatting-python-code.patch
+ delete mode 100644 pkgs/games/anki/sync-server.nix
+ delete mode 100644 pkgs/games/antsimulator/default.nix
+ delete mode 100644 pkgs/games/arena/default.nix
+ delete mode 100644 pkgs/games/arx-libertatis/default.nix
+ delete mode 100644 pkgs/games/asc/default.nix
+ delete mode 100644 pkgs/games/assaultcube/default.nix
+ delete mode 100644 pkgs/games/astromenace/default.nix
+ delete mode 100644 pkgs/games/atanks/default.nix
+ delete mode 100644 pkgs/games/azimuth/default.nix
+ delete mode 100644 pkgs/games/badlion-client/default.nix
+ delete mode 100644 pkgs/games/ballerburg/default.nix
+ delete mode 100644 pkgs/games/banner/default.nix
+ delete mode 100644 pkgs/games/bastet/default.nix
+ delete mode 100644 pkgs/games/blackshades/default.nix
+ delete mode 100644 pkgs/games/blightmud/default.nix
+ delete mode 100644 pkgs/games/blobby/blobby.sh
+ delete mode 100644 pkgs/games/blobby/default.nix
+ delete mode 100644 pkgs/games/blobwars/blobwars-2.00-glibc-2.38.patch
+ delete mode 100644 pkgs/games/blobwars/default.nix
+ delete mode 100644 pkgs/games/blockattack/default.nix
+ delete mode 100644 pkgs/games/boohu/default.nix
+ delete mode 100644 pkgs/games/braincurses/default.nix
+ delete mode 100644 pkgs/games/brogue-ce/default.nix
+ delete mode 100644 pkgs/games/brogue/default.nix
+ delete mode 100644 pkgs/games/brutalmaze/default.nix
+ delete mode 100644 pkgs/games/bsdgames/default.nix
+ delete mode 100644 pkgs/games/btanks/default.nix
+ delete mode 100644 pkgs/games/bzflag/default.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/builder.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/common.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/default.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/git.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/lib.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/locale-path.patch
+ delete mode 100644 pkgs/games/cataclysm-dda/pkgs/default.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/pkgs/tilesets/UndeadPeople/default.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/stable.nix
+ delete mode 100644 pkgs/games/cataclysm-dda/wrapper.nix
+ delete mode 100644 pkgs/games/cbonsai/default.nix
+ delete mode 100644 pkgs/games/cdogs-sdl/default.nix
+ delete mode 100644 pkgs/games/cgoban/default.nix
+ delete mode 100644 pkgs/games/chessdb/default.nix
+ delete mode 100644 pkgs/games/chessx/default.nix
+ delete mode 100644 pkgs/games/chiaki/default.nix
+ delete mode 100644 pkgs/games/chromium-bsu/default.nix
+ delete mode 100644 pkgs/games/cl-wordle/default.nix
+ delete mode 100644 pkgs/games/classicube/default.nix
+ delete mode 100644 pkgs/games/classicube/fix-linking.patch
+ delete mode 100644 pkgs/games/classicube/font-location.patch
+ delete mode 100644 pkgs/games/cockatrice/default.nix
+ delete mode 100644 pkgs/games/colobot/data.nix
+ delete mode 100644 pkgs/games/colobot/default.nix
+ delete mode 100644 pkgs/games/commandergenius/default.nix
+ delete mode 100644 pkgs/games/construo/default.nix
+ delete mode 100644 pkgs/games/crack-attack/crack-attack-1.1.14-gcc43.patch
+ delete mode 100644 pkgs/games/crack-attack/crack-attack-1.1.14-glut.patch
+ delete mode 100644 pkgs/games/crack-attack/default.nix
+ delete mode 100644 pkgs/games/crossfire/crossfire-arch.nix
+ delete mode 100644 pkgs/games/crossfire/crossfire-client.nix
+ delete mode 100644 pkgs/games/crossfire/crossfire-maps.nix
+ delete mode 100644 pkgs/games/crossfire/default.nix
+ delete mode 100644 pkgs/games/crrcsim/default.nix
+ delete mode 100644 pkgs/games/crrcsim/gcc6.patch
+ delete mode 100644 pkgs/games/curseofwar/default.nix
+ delete mode 100644 pkgs/games/cutechess/default.nix
+ delete mode 100644 pkgs/games/cuyo/default.nix
+ delete mode 100644 pkgs/games/darkplaces/default.nix
+ delete mode 100644 pkgs/games/deliantra/0001-abs.patch
+ delete mode 100644 pkgs/games/deliantra/0002-datadir.patch
+ delete mode 100644 pkgs/games/deliantra/0003-swap.patch
+ delete mode 100644 pkgs/games/deliantra/arch.nix
+ delete mode 100644 pkgs/games/deliantra/data.nix
+ delete mode 100644 pkgs/games/deliantra/maps.nix
+ delete mode 100644 pkgs/games/deliantra/server.nix
+ delete mode 100644 pkgs/games/devilutionx/default.nix
+ delete mode 100644 pkgs/games/domination/default.nix
+ delete mode 100644 pkgs/games/doom-ports/chocolate-doom/default.nix
+ delete mode 100644 pkgs/games/doom-ports/crispy-doom/default.nix
+ delete mode 100644 pkgs/games/doom-ports/dhewm3/default.nix
+ delete mode 100644 pkgs/games/doom-ports/doomrunner/default.nix
+ delete mode 100644 pkgs/games/doom-ports/doomseeker/default.nix
+ delete mode 100644 pkgs/games/doom-ports/doomseeker/fix_paths.patch
+ delete mode 100644 pkgs/games/doom-ports/doomseeker/qt_build_fix.patch
+ delete mode 100644 pkgs/games/doom-ports/eternity-engine/default.nix
+ delete mode 100644 pkgs/games/doom-ports/eureka-editor/default.nix
+ delete mode 100644 pkgs/games/doom-ports/gzdoom/default.nix
+ delete mode 100644 pkgs/games/doom-ports/odamex/default.nix
+ delete mode 100644 pkgs/games/doom-ports/prboom-plus/default.nix
+ delete mode 100644 pkgs/games/doom-ports/rbdoom-3-bfg/default.nix
+ delete mode 100644 pkgs/games/doom-ports/slade/default.nix
+ delete mode 100644 pkgs/games/doom-ports/slade/git.nix
+ delete mode 100644 pkgs/games/doom-ports/zandronum/add_gitinfo.patch
+ delete mode 100644 pkgs/games/doom-ports/zandronum/default.nix
+ delete mode 100644 pkgs/games/doom-ports/zandronum/dont_update_gitinfo.patch
+ delete mode 100644 pkgs/games/doom-ports/zandronum/fmod.nix
+ delete mode 100644 pkgs/games/doom-ports/zandronum/sqlite.nix
+ delete mode 100644 pkgs/games/doom-ports/zandronum/zan_configure_impurity.patch
+ delete mode 100644 pkgs/games/doom-ports/zdoom/bcc-git.nix
+ delete mode 100644 pkgs/games/doom-ports/zdoom/bcc-warning-fix.patch
+ delete mode 100644 pkgs/games/doom-ports/zdoom/default.nix
+ delete mode 100644 pkgs/games/doom-ports/zdoom/zdbsp.nix
+ delete mode 100644 pkgs/games/duckmarines/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/df_permission
+ delete mode 100644 pkgs/games/dwarf-fortress/dfhack/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/dwarf-therapist/dwarf-therapist.in
+ delete mode 100644 pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/game.json
+ delete mode 100644 pkgs/games/dwarf-fortress/game.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/lazy-pack.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/legends-browser/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/soundsense.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/themes/default.nix
+ delete mode 100644 pkgs/games/dwarf-fortress/themes/themes.json
+ delete mode 100755 pkgs/games/dwarf-fortress/themes/update.sh
+ delete mode 100644 pkgs/games/dwarf-fortress/unfuck.nix
+ delete mode 100755 pkgs/games/dwarf-fortress/update.sh
+ delete mode 100644 pkgs/games/dwarf-fortress/wrapper/default.nix
+ delete mode 100755 pkgs/games/dwarf-fortress/wrapper/dfhack.in
+ delete mode 100644 pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
+ delete mode 100644 pkgs/games/dwarf-fortress/wrapper/dwarf-fortress.in
+ delete mode 100644 pkgs/games/dwarf-fortress/wrapper/soundSense.in
+ delete mode 100644 pkgs/games/dxx-rebirth/assets.nix
+ delete mode 100644 pkgs/games/dxx-rebirth/full.nix
+ delete mode 100644 pkgs/games/easyrpg-player/default.nix
+ delete mode 100644 pkgs/games/eboard/default.nix
+ delete mode 100644 pkgs/games/eboard/eboard.patch
+ delete mode 100644 pkgs/games/ecwolf/default.nix
+ delete mode 100644 pkgs/games/eduke32/default.nix
+ delete mode 100644 pkgs/games/egoboo/default.nix
+ delete mode 100644 pkgs/games/eidolon/Cargo.lock
+ delete mode 100644 pkgs/games/eidolon/default.nix
+ delete mode 100644 pkgs/games/empty-epsilon/default.nix
+ delete mode 100644 pkgs/games/endgame-singularity/default.nix
+ delete mode 100644 pkgs/games/endless-sky/default.nix
+ delete mode 100644 pkgs/games/endless-sky/fixes.patch
+ delete mode 100644 pkgs/games/enigma/default.nix
+ delete mode 100644 pkgs/games/etlegacy/default.nix
+ delete mode 100644 pkgs/games/everspace/default.nix
+ delete mode 100644 pkgs/games/extremetuxracer/default.nix
+ delete mode 100644 pkgs/games/exult/default.nix
+ delete mode 100644 pkgs/games/ezquake/default.nix
+ delete mode 100644 pkgs/games/factorio/mods.nix
+ delete mode 100755 pkgs/games/factorio/update.py
+ delete mode 100644 pkgs/games/factorio/utils.nix
+ delete mode 100644 pkgs/games/fairymax/default.nix
+ delete mode 100644 pkgs/games/fallout-ce/build.nix
+ delete mode 100644 pkgs/games/fallout-ce/fallout-ce.nix
+ delete mode 100644 pkgs/games/fallout-ce/fallout2-ce.nix
+ delete mode 100644 pkgs/games/fish-fillets-ng/default.nix
+ delete mode 100644 pkgs/games/fish-fillets-ng/icon.xpm
+ delete mode 100644 pkgs/games/flare/default.nix
+ delete mode 100644 pkgs/games/flare/desktop.patch
+ delete mode 100644 pkgs/games/flare/engine.nix
+ delete mode 100644 pkgs/games/flare/game.nix
+ delete mode 100644 pkgs/games/flightgear/default.nix
+ delete mode 100644 pkgs/games/fltrator/default.nix
+ delete mode 100644 pkgs/games/forge-mtg/default.nix
+ delete mode 100644 pkgs/games/forge-mtg/no-launch4j.patch
+ delete mode 100644 pkgs/games/freeciv/default.nix
+ delete mode 100644 pkgs/games/freedink/default.nix
+ delete mode 100644 pkgs/games/freedroid/default.nix
+ delete mode 100644 pkgs/games/freedroidrpg/default.nix
+ delete mode 100644 pkgs/games/freedroidrpg/drop-build-deps.patch
+ delete mode 100644 pkgs/games/freenukum/default.nix
+ delete mode 100644 pkgs/games/freeorion/default.nix
+ delete mode 100644 pkgs/games/freeorion/fix-paths.sh
+ delete mode 100644 pkgs/games/freeorion/fix-paths.xslt
+ delete mode 100644 pkgs/games/freesweep/default.nix
+ delete mode 100644 pkgs/games/frogatto/data.nix
+ delete mode 100644 pkgs/games/frogatto/default.nix
+ delete mode 100644 pkgs/games/frogatto/engine.nix
+ delete mode 100644 pkgs/games/frozen-bubble/default.nix
+ delete mode 100644 pkgs/games/frozen-bubble/fix-compilation.patch
+ delete mode 100644 pkgs/games/fsg/default.nix
+ delete mode 100644 pkgs/games/fsg/wxgtk-3.2.patch
+ delete mode 100644 pkgs/games/fteqw/default.nix
+ delete mode 100644 pkgs/games/fteqw/generic.nix
+ delete mode 100644 pkgs/games/galaxis/default.nix
+ delete mode 100644 pkgs/games/gambit/default.nix
+ delete mode 100644 pkgs/games/gamehub/default.nix
+ delete mode 100644 pkgs/games/gamepad-tool/default.nix
+ delete mode 100644 pkgs/games/garden-of-coloured-lights/default.nix
+ delete mode 100644 pkgs/games/gargoyle/darwin.sh
+ delete mode 100644 pkgs/games/gargoyle/default.nix
+ delete mode 100644 pkgs/games/gav/default.nix
+ delete mode 100644 pkgs/games/gav/gcc.patch
+ delete mode 100644 pkgs/games/gcompris/default.nix
+ delete mode 100644 pkgs/games/gemrb/default.nix
+ delete mode 100644 pkgs/games/gimx/conf.patch
+ delete mode 100644 pkgs/games/gimx/custom/Dualshock4.xml
+ delete mode 100644 pkgs/games/gimx/default.nix
+ delete mode 100644 pkgs/games/gl-117/default.nix
+ delete mode 100644 pkgs/games/gl-gsync-demo/default.nix
+ delete mode 100644 pkgs/games/globulation/default.nix
+ delete mode 100644 pkgs/games/globulation/header-order.patch
+ delete mode 100644 pkgs/games/globulation/public-buildproject.patch
+ delete mode 100644 pkgs/games/gltron/default.nix
+ delete mode 100644 pkgs/games/gltron/gentoo-prototypes.patch
+ delete mode 100644 pkgs/games/gmad/default.nix
+ delete mode 100644 pkgs/games/gnome-hexgl/default.nix
+ delete mode 100644 pkgs/games/gnonograms/default.nix
+ delete mode 100644 pkgs/games/gnubg/default.nix
+ delete mode 100644 pkgs/games/gnuchess/default.nix
+ delete mode 100644 pkgs/games/gnugo/default.nix
+ delete mode 100644 pkgs/games/gnujump/default.nix
+ delete mode 100644 pkgs/games/gnujump/gnujump.xpm
+ delete mode 100644 pkgs/games/gnushogi/default.nix
+ delete mode 100644 pkgs/games/gogui/default.nix
+ delete mode 100644 pkgs/games/gotypist/default.nix
+ delete mode 100644 pkgs/games/grapejuice/default.nix
+ delete mode 100644 pkgs/games/graphwar/default.nix
+ delete mode 100644 pkgs/games/gscrabble/default.nix
+ delete mode 100644 pkgs/games/gshogi/default.nix
+ delete mode 100644 pkgs/games/gtetrinet/default.nix
+ delete mode 100644 pkgs/games/gtypist/default.nix
+ delete mode 100644 pkgs/games/gweled/default.nix
+ delete mode 100644 pkgs/games/harmonist/default.nix
+ delete mode 100644 pkgs/games/hase/default.nix
+ delete mode 100644 pkgs/games/hase/prefer-dynamic.patch
+ delete mode 100644 pkgs/games/heroic/fhsenv.nix
+ delete mode 100644 pkgs/games/heroic/fix-non-steam-shortcuts.patch
+ delete mode 100644 pkgs/games/heroic/remove-drm-support.patch
+ delete mode 100644 pkgs/games/hex-a-hop/default.nix
+ delete mode 100644 pkgs/games/hexgui/default.nix
+ delete mode 100644 pkgs/games/hheretic/default.nix
+ delete mode 100644 pkgs/games/hhexen/default.nix
+ delete mode 100644 pkgs/games/hikounomizu/default.nix
+ delete mode 100644 pkgs/games/hmcl/default.nix
+ delete mode 100644 pkgs/games/icbm3d/default.nix
+ delete mode 100644 pkgs/games/infra-arcana/default.nix
+ delete mode 100644 pkgs/games/instead/default.nix
+ delete mode 100644 pkgs/games/iortcw/default.nix
+ delete mode 100644 pkgs/games/ironwail/default.nix
+ delete mode 100644 pkgs/games/itch/butler.nix
+ delete mode 100644 pkgs/games/itch/default.nix
+ delete mode 100644 pkgs/games/itchiodl/default.nix
+ delete mode 100644 pkgs/games/ivan/default.nix
+ delete mode 100644 pkgs/games/ja2-stracciatella/default.nix
+ delete mode 100644 pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
+ delete mode 100644 pkgs/games/jfsw/default.nix
+ delete mode 100644 pkgs/games/julius/default.nix
+ delete mode 100644 pkgs/games/jumpnbump/default.nix
+ delete mode 100644 pkgs/games/jumpy/Cargo.lock
+ delete mode 100644 pkgs/games/jumpy/default.nix
+ delete mode 100644 pkgs/games/kabeljau/default.nix
+ delete mode 100644 pkgs/games/katawa-shoujo/default.nix
+ delete mode 100644 pkgs/games/keen4/default.nix
+ delete mode 100644 pkgs/games/keeperrl/default.nix
+ delete mode 100644 pkgs/games/klavaro/default.nix
+ delete mode 100644 pkgs/games/kobodeluxe/default.nix
+ delete mode 100644 pkgs/games/kobodeluxe/glibc29.patch
+ delete mode 100644 pkgs/games/koboredux/default.nix
+ delete mode 100644 pkgs/games/koules/default.nix
+ delete mode 100644 pkgs/games/ldmud/default.nix
+ delete mode 100644 pkgs/games/leela-zero/default.nix
+ delete mode 100644 pkgs/games/left4gore/default.nix
+ delete mode 100644 pkgs/games/lgames/barrage/default.nix
+ delete mode 100644 pkgs/games/lgames/lbreakout2/default.nix
+ delete mode 100644 pkgs/games/lgames/lpairs2/default.nix
+ delete mode 100644 pkgs/games/lgames/ltris/default.nix
+ delete mode 100644 pkgs/games/lgogdownloader/default.nix
+ delete mode 100644 pkgs/games/liberal-crime-squad/default.nix
+ delete mode 100644 pkgs/games/liberation-circuit/default.nix
+ delete mode 100644 pkgs/games/libremines/default.nix
+ delete mode 100644 pkgs/games/lincity/default.nix
+ delete mode 100644 pkgs/games/lincity/ng.nix
+ delete mode 100644 pkgs/games/linthesia/default.nix
+ delete mode 100644 pkgs/games/liquidwar/5.nix
+ delete mode 100644 pkgs/games/liquidwar/default.nix
+ delete mode 100644 pkgs/games/lugaru/default.nix
+ delete mode 100644 pkgs/games/macopix/default.nix
+ delete mode 100644 pkgs/games/maelstrom/default.nix
+ delete mode 100644 pkgs/games/maelstrom/fix-compilation.patch
+ delete mode 100644 pkgs/games/manaplus/default.nix
+ delete mode 100644 pkgs/games/mar1d/default.nix
+ delete mode 100644 pkgs/games/mari0/default.nix
+ delete mode 100644 pkgs/games/mars/default.nix
+ delete mode 100644 pkgs/games/mchprs/Cargo.lock
+ delete mode 100644 pkgs/games/mchprs/default.nix
+ delete mode 100644 pkgs/games/megaglest/default.nix
+ delete mode 100644 pkgs/games/methane/default.nix
+ delete mode 100644 pkgs/games/mindustry/0001-fix-include-path-for-SDL2-on-linux.patch
+ delete mode 100644 pkgs/games/mindustry/default.nix
+ delete mode 100644 pkgs/games/minecraft-servers/default.nix
+ delete mode 100644 pkgs/games/minecraft-servers/derivation.nix
+ delete mode 100755 pkgs/games/minecraft-servers/update.py
+ delete mode 100644 pkgs/games/minecraft-servers/versions.json
+ delete mode 100644 pkgs/games/minecraft/default.nix
+ delete mode 100755 pkgs/games/minecraft/update.sh
+ delete mode 100644 pkgs/games/minetest/default.nix
+ delete mode 100644 pkgs/games/mnemosyne/default.nix
+ delete mode 100644 pkgs/games/moon-buggy/default.nix
+ delete mode 100644 pkgs/games/mrrescue/default.nix
+ delete mode 100644 pkgs/games/n2048/default.nix
+ delete mode 100644 pkgs/games/nanosaur/default.nix
+ delete mode 100644 pkgs/games/nanosaur2/default.nix
+ delete mode 100644 pkgs/games/netris/default.nix
+ delete mode 100644 pkgs/games/neverball/default.nix
+ delete mode 100644 pkgs/games/newtonwars/default.nix
+ delete mode 100644 pkgs/games/ninvaders/default.nix
+ delete mode 100644 pkgs/games/njam/default.nix
+ delete mode 100644 pkgs/games/njam/logfile.patch
+ delete mode 100644 pkgs/games/npush/default.nix
+ delete mode 100644 pkgs/games/npush/run.nix
+ delete mode 100644 pkgs/games/nsnake/default.nix
+ delete mode 100644 pkgs/games/nudoku/default.nix
+ delete mode 100644 pkgs/games/oh-my-git/default.nix
+ delete mode 100644 pkgs/games/oilrush/default.nix
+ delete mode 100644 pkgs/games/onscripter-en/default.nix
+ delete mode 100644 pkgs/games/openarena/Makefile.local
+ delete mode 100644 pkgs/games/openarena/default.nix
+ delete mode 100644 pkgs/games/openclonk/default.nix
+ delete mode 100644 pkgs/games/opendune/default.nix
+ delete mode 100644 pkgs/games/opendungeons/cmakepaths.patch
+ delete mode 100644 pkgs/games/opendungeons/default.nix
+ delete mode 100644 pkgs/games/opendungeons/fix_link_date_time.patch
+ delete mode 100644 pkgs/games/openjk/default.nix
+ delete mode 100644 pkgs/games/openlierox/default.nix
+ delete mode 100644 pkgs/games/openloco/default.nix
+ delete mode 100644 pkgs/games/openmw/default.nix
+ delete mode 100644 pkgs/games/openmw/tes3mp.patch
+ delete mode 100644 pkgs/games/openra/default.nix
+ delete mode 100644 pkgs/games/openra/engines/devtest/default.nix
+ delete mode 100644 pkgs/games/openra/engines/devtest/deps.nix
+ delete mode 100644 pkgs/games/openra/engines/release/default.nix
+ delete mode 100644 pkgs/games/openra/engines/release/deps.nix
+ delete mode 100644 pkgs/games/openra_2019/common.nix
+ delete mode 100644 pkgs/games/openra_2019/default.nix
+ delete mode 100644 pkgs/games/openra_2019/engine.nix
+ delete mode 100644 pkgs/games/openra_2019/engines.nix
+ delete mode 100644 pkgs/games/openra_2019/mkdirp.sh
+ delete mode 100644 pkgs/games/openra_2019/mod-launch-game.sh
+ delete mode 100755 pkgs/games/openra_2019/mod-update.sh
+ delete mode 100644 pkgs/games/openra_2019/mod.nix
+ delete mode 100644 pkgs/games/openra_2019/mods.nix
+ delete mode 100644 pkgs/games/openra_2019/openra-mod.desktop
+ delete mode 100644 pkgs/games/openra_2019/packages.nix
+ delete mode 100644 pkgs/games/openrw/default.nix
+ delete mode 100644 pkgs/games/opensoldat/default.nix
+ delete mode 100644 pkgs/games/openspades/default.nix
+ delete mode 100644 pkgs/games/opensupaplex/default.nix
+ delete mode 100644 pkgs/games/openttd/default.nix
+ delete mode 100644 pkgs/games/openttd/grfcodec.nix
+ delete mode 100644 pkgs/games/opentyrian/default.nix
+ delete mode 100644 pkgs/games/openxcom/default.nix
+ delete mode 100644 pkgs/games/orthorobot/default.nix
+ delete mode 100644 pkgs/games/osu-lazer/osu.runtimeconfig.json
+ delete mode 100755 pkgs/games/osu-lazer/update-bin.sh
+ delete mode 100755 pkgs/games/osu-lazer/update.sh
+ delete mode 100644 pkgs/games/otto-matic/default.nix
+ delete mode 100644 pkgs/games/pacvim/default.nix
+ delete mode 100644 pkgs/games/papermc/default.nix
+ delete mode 100644 pkgs/games/pentobi/default.nix
+ delete mode 100644 pkgs/games/performous/default.nix
+ delete mode 100644 pkgs/games/performous/performous-cmake.patch
+ delete mode 100644 pkgs/games/performous/performous-fftw.patch
+ delete mode 100644 pkgs/games/pinball/default.nix
+ delete mode 100644 pkgs/games/pingus/default.nix
+ delete mode 100644 pkgs/games/pioneer/default.nix
+ delete mode 100644 pkgs/games/pioneers/default.nix
+ delete mode 100644 pkgs/games/planetaryannihilation/default.nix
+ delete mode 100644 pkgs/games/pokerth/default.nix
+ delete mode 100644 pkgs/games/pokete/default.nix
+ delete mode 100644 pkgs/games/pong3d/default.nix
+ delete mode 100644 pkgs/games/powermanga/default.nix
+ delete mode 100644 pkgs/games/principia/default.nix
+ delete mode 100644 pkgs/games/pro-office-calculator/default.nix
+ delete mode 100644 pkgs/games/purpur/default.nix
+ delete mode 100644 pkgs/games/pysolfc/default.nix
+ delete mode 100644 pkgs/games/pysolfc/pysolfc-datadir.patch
+ delete mode 100644 pkgs/games/qgo/default.nix
+ delete mode 100644 pkgs/games/qgo/fix-paths.patch
+ delete mode 100644 pkgs/games/qqwing/default.nix
+ delete mode 100644 pkgs/games/qtads/default.nix
+ delete mode 100644 pkgs/games/quake2/yquake2/default.nix
+ delete mode 100644 pkgs/games/quake2/yquake2/games.nix
+ delete mode 100644 pkgs/games/quake2/yquake2/wrapper.nix
+ delete mode 100644 pkgs/games/quake3/content/demo.nix
+ delete mode 100644 pkgs/games/quake3/content/hires.nix
+ delete mode 100644 pkgs/games/quake3/content/pointrelease.nix
+ delete mode 100644 pkgs/games/quake3/ioquake/Makefile.local
+ delete mode 100644 pkgs/games/quake3/ioquake/default.nix
+ delete mode 100644 pkgs/games/quake3/wrapper/default.nix
+ delete mode 100644 pkgs/games/quakespasm/default.nix
+ delete mode 100644 pkgs/games/quakespasm/quakespasm-darwin-makefile-improvements.patch
+ delete mode 100644 pkgs/games/quantumminigolf/default.nix
+ delete mode 100644 pkgs/games/qzdl/default.nix
+ delete mode 100644 pkgs/games/qzdl/non-bundled-inih.patch
+ delete mode 100644 pkgs/games/r2mod_cli/default.nix
+ delete mode 100644 pkgs/games/r2modman/steam-launch-fix.patch
+ delete mode 100644 pkgs/games/racer/default.nix
+ delete mode 100644 pkgs/games/racer/mkdir.patch
+ delete mode 100644 pkgs/games/randtype/default.nix
+ delete mode 100644 pkgs/games/raylib-games/default.nix
+ delete mode 100644 pkgs/games/redeclipse/default.nix
+ delete mode 100644 pkgs/games/rftg/default.nix
+ delete mode 100644 pkgs/games/rigsofrods-bin/default.nix
+ delete mode 100644 pkgs/games/riko4/default.nix
+ delete mode 100644 pkgs/games/rili/default.nix
+ delete mode 100644 pkgs/games/rili/moderinze_cpp.patch
+ delete mode 100644 pkgs/games/rogue/default.nix
+ delete mode 100644 pkgs/games/rotp/0001-store-config-and-saves-in-XDG_CONFIG_HOME.patch
+ delete mode 100644 pkgs/games/rotp/default.nix
+ delete mode 100644 pkgs/games/rott/default.nix
+ delete mode 100644 pkgs/games/rpg-cli/default.nix
+ delete mode 100644 pkgs/games/rrootage/default.nix
+ delete mode 100644 pkgs/games/runescape-launcher/default.nix
+ delete mode 100644 pkgs/games/sauerbraten/default.nix
+ delete mode 100644 pkgs/games/scid-vs-pc/default.nix
+ delete mode 100644 pkgs/games/scid/default.nix
+ delete mode 100644 pkgs/games/scorched3d/default.nix
+ delete mode 100644 pkgs/games/scorched3d/file-existence.patch
+ delete mode 100644 pkgs/games/scrolls/default.nix
+ delete mode 100644 pkgs/games/scummvm/games.nix
+ delete mode 100644 pkgs/games/sdlpop/default.nix
+ delete mode 100644 pkgs/games/sdlpop/prince.sh
+ delete mode 100644 pkgs/games/sfrotz/default.nix
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/disable-beryx.patch
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/generic.nix
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/rkpd2.nix
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix
+ delete mode 100644 pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+ delete mode 100644 pkgs/games/shticker-book-unwritten/default.nix
+ delete mode 100644 pkgs/games/shticker-book-unwritten/unwrapped.nix
+ delete mode 100644 pkgs/games/sienna/default.nix
+ delete mode 100644 pkgs/games/sil-q/default.nix
+ delete mode 100644 pkgs/games/sil/default.nix
+ delete mode 100644 pkgs/games/simutrans/default.nix
+ delete mode 100644 pkgs/games/sm64ex/coop.nix
+ delete mode 100644 pkgs/games/sm64ex/default.nix
+ delete mode 100644 pkgs/games/sm64ex/generic.nix
+ delete mode 100644 pkgs/games/sm64ex/sm64ex.nix
+ delete mode 100644 pkgs/games/snake4/default.nix
+ delete mode 100644 pkgs/games/snipes/default.nix
+ delete mode 100644 pkgs/games/snis/default.nix
+ delete mode 100644 pkgs/games/soi/default.nix
+ delete mode 100644 pkgs/games/solarus/default.nix
+ delete mode 100644 pkgs/games/solicurses/default.nix
+ delete mode 100644 pkgs/games/space-cadet-pinball/default.nix
+ delete mode 100644 pkgs/games/space-orbit/default.nix
+ delete mode 100644 pkgs/games/space-station-14-launcher/default.nix
+ delete mode 100755 pkgs/games/space-station-14-launcher/update.sh
+ delete mode 100644 pkgs/games/speed-dreams/default.nix
+ delete mode 100644 pkgs/games/spring/default.nix
+ delete mode 100644 pkgs/games/spring/fix-certs.patch
+ delete mode 100644 pkgs/games/spring/revert_58b423e.patch
+ delete mode 100644 pkgs/games/spring/springlobby.nix
+ delete mode 100644 pkgs/games/srb2/cmake.patch
+ delete mode 100644 pkgs/games/srb2/default.nix
+ delete mode 100644 pkgs/games/srb2/thirdparty.patch
+ delete mode 100644 pkgs/games/srb2kart/default.nix
+ delete mode 100644 pkgs/games/srb2kart/wadlocation.patch
+ delete mode 100644 pkgs/games/stardust/default.nix
+ delete mode 100644 pkgs/games/steam-tui/default.nix
+ delete mode 100644 pkgs/games/steam/build-wrapped.sh
+ delete mode 100644 pkgs/games/steam/default.nix
+ delete mode 100644 pkgs/games/steam/runtime-wrapped.nix
+ delete mode 100644 pkgs/games/steam/steam.nix
+ delete mode 100644 pkgs/games/steam/steamcmd.nix
+ delete mode 100644 pkgs/games/steam/steamcmd.sh
+ delete mode 100644 pkgs/games/stepmania/default.nix
+ delete mode 100644 pkgs/games/stockfish/default.nix
+ delete mode 100644 pkgs/games/stone-kingdoms/default.nix
+ delete mode 100644 pkgs/games/supertux/default.nix
+ delete mode 100644 pkgs/games/system-syzygy/Cargo.lock
+ delete mode 100644 pkgs/games/system-syzygy/default.nix
+ delete mode 100644 pkgs/games/t4kcommon/default.nix
+ delete mode 100644 pkgs/games/taisei/0001-lto-fix.patch
+ delete mode 100644 pkgs/games/taisei/default.nix
+ delete mode 100644 pkgs/games/tcl2048/default.nix
+ delete mode 100644 pkgs/games/tecnoballz/default.nix
+ delete mode 100644 pkgs/games/teetertorture/default.nix
+ delete mode 100644 pkgs/games/teeworlds/default.nix
+ delete mode 100644 pkgs/games/teeworlds/rename-VERSION-to-VERSION.txt.patch
+ delete mode 100644 pkgs/games/tennix/default.nix
+ delete mode 100644 pkgs/games/terraria-server/default.nix
+ delete mode 100644 pkgs/games/tes3cmd/default.nix
+ delete mode 100644 pkgs/games/tetrio-desktop/tetrio-plus.nix
+ delete mode 100644 pkgs/games/the-butterfly-effect/default.nix
+ delete mode 100644 pkgs/games/the-powder-toy/default.nix
+ delete mode 100644 pkgs/games/tibia/default.nix
+ delete mode 100644 pkgs/games/tinyfugue/default.nix
+ delete mode 100644 pkgs/games/titanion/default.nix
+ delete mode 100644 pkgs/games/tome2/default.nix
+ delete mode 100644 pkgs/games/tome4/default.nix
+ delete mode 100644 pkgs/games/toppler/default.nix
+ delete mode 100644 pkgs/games/torcs/default.nix
+ delete mode 100644 pkgs/games/torus-trooper/default.nix
+ delete mode 100644 pkgs/games/tr-patcher/default.nix
+ delete mode 100644 pkgs/games/trackballs/default.nix
+ delete mode 100644 pkgs/games/trigger/default.nix
+ delete mode 100644 pkgs/games/tumiki-fighters/default.nix
+ delete mode 100644 pkgs/games/tuxpaint/tuxpaint-completion.diff
+ delete mode 100644 pkgs/games/tuxtype/default.nix
+ delete mode 100644 pkgs/games/typespeed/default.nix
+ delete mode 100644 pkgs/games/typespeed/typespeed-config-in-home.patch
+ delete mode 100644 pkgs/games/ue4demos/default.nix
+ delete mode 100644 pkgs/games/ufoai/default.nix
+ delete mode 100644 pkgs/games/uhexen2/default.nix
+ delete mode 100644 pkgs/games/ultimatestunts/default.nix
+ delete mode 100644 pkgs/games/umoria/default.nix
+ delete mode 100644 pkgs/games/unnethack/default.nix
+ delete mode 100644 pkgs/games/unvanquished/default.nix
+ delete mode 100644 pkgs/games/uqm/3dovideo.nix
+ delete mode 100644 pkgs/games/uqm/default.nix
+ delete mode 100644 pkgs/games/urbanterror/Makefile.local
+ delete mode 100644 pkgs/games/urbanterror/default.nix
+ delete mode 100644 pkgs/games/ut2004/default.nix
+ delete mode 100644 pkgs/games/ut2004/demo.nix
+ delete mode 100644 pkgs/games/ut2004/wrapper.nix
+ delete mode 100644 pkgs/games/vdrift/0001-Ignore-missing-data-for-installation.patch
+ delete mode 100644 pkgs/games/vdrift/default.nix
+ delete mode 100644 pkgs/games/vectoroids/default.nix
+ delete mode 100644 pkgs/games/vessel/default.nix
+ delete mode 100644 pkgs/games/vessel/isatty.c
+ delete mode 100644 pkgs/games/vimgolf/Gemfile
+ delete mode 100644 pkgs/games/vimgolf/Gemfile.lock
+ delete mode 100644 pkgs/games/vimgolf/default.nix
+ delete mode 100644 pkgs/games/vimgolf/gemset.nix
+ delete mode 100644 pkgs/games/vitetris/default.nix
+ delete mode 100644 pkgs/games/vms-empire/default.nix
+ delete mode 100644 pkgs/games/voxelands/default.nix
+ delete mode 100644 pkgs/games/wargus/default.nix
+ delete mode 100644 pkgs/games/wargus/stratagus.nix
+ delete mode 100644 pkgs/games/warmux/default.nix
+ delete mode 100644 pkgs/games/warsow/default.nix
+ delete mode 100644 pkgs/games/warsow/engine.nix
+ delete mode 100644 pkgs/games/warsow/libpath.patch
+ delete mode 100644 pkgs/games/warzone2100/default.nix
+ delete mode 100644 pkgs/games/wesnoth/default.nix
+ delete mode 100644 pkgs/games/widelands/default.nix
+ delete mode 100644 pkgs/games/wipeout-rewrite/default.nix
+ delete mode 100644 pkgs/games/wireworld/default.nix
+ delete mode 100644 pkgs/games/wolfstoneextract/default.nix
+ delete mode 100644 pkgs/games/worldofgoo/default.nix
+ delete mode 100644 pkgs/games/wyvern/cargo-lock.patch
+ delete mode 100644 pkgs/games/wyvern/default.nix
+ delete mode 100644 pkgs/games/xbill/default.nix
+ delete mode 100644 pkgs/games/xboard/default.nix
+ delete mode 100644 pkgs/games/xbomb/default.nix
+ delete mode 100644 pkgs/games/xconq/default.nix
+ delete mode 100644 pkgs/games/xcowsay/default.nix
+ delete mode 100644 pkgs/games/xjump/darwin.patch
+ delete mode 100644 pkgs/games/xjump/default.nix
+ delete mode 100644 pkgs/games/xmage/default.nix
+ delete mode 100644 pkgs/games/xmoto/default.nix
+ delete mode 100644 pkgs/games/xonotic/default.nix
+ delete mode 100644 pkgs/games/xpilot/bloodspilot-client.nix
+ delete mode 100644 pkgs/games/xpilot/bloodspilot-server.nix
+ delete mode 100644 pkgs/games/xpilot/default.nix
+ delete mode 100644 pkgs/games/xpilot/server-gcc5.patch
+ delete mode 100644 pkgs/games/xskat/default.nix
+ delete mode 100644 pkgs/games/xsnow/default.nix
+ delete mode 100644 pkgs/games/xsok/default.nix
+ delete mode 100644 pkgs/games/xsokoban/default.nix
+ delete mode 100644 pkgs/games/xtris/default.nix
+ delete mode 100644 pkgs/games/zaz/default.nix
+ delete mode 100644 pkgs/games/zod/0002-add-scaling-factor-to-source.patch
+ delete mode 100644 pkgs/games/zod/default.nix
+ delete mode 100644 pkgs/games/zoom/default.nix
 
-diff --git a/README.md b/README.md
-index 09a07f21f91d..16d73f20c5ea 100644
---- a/README.md
-+++ b/README.md
-@@ -7,7 +7,7 @@
- [![Botnix Build](https://github.com/nervosys/botnix/actions/workflows/test_build.yml/badge.svg)](https://github.com/nervosys/botnix/actions/workflows/test_build.yml)
- -->
- 
--# An operating system for autonomous systems
-+# The operating system for autonomous systems
- 
- ## Announcements
- 
+[nixlore: this patch is 2725343 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/.gitignore b/.gitignore
+diff --git a/Botnix.sln b/Botnix.sln
+diff --git a/pkgs/desktops/budgie/budgie-backgrounds/default.nix b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-control-center/default.nix b/pkgs/desktops/budgie/budgie-control-center/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-control-center/paths.patch b/pkgs/desktops/budgie/budgie-control-center/paths.patch
+diff --git a/pkgs/desktops/budgie/budgie-desktop-view/default.nix b/pkgs/desktops/budgie/budgie-desktop-view/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-desktop/plugins.patch b/pkgs/desktops/budgie/budgie-desktop/plugins.patch
+diff --git a/pkgs/desktops/budgie/budgie-desktop/wrapper.nix b/pkgs/desktops/budgie/budgie-desktop/wrapper.nix
+diff --git a/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix b/pkgs/desktops/budgie/budgie-gsettings-overrides/default.nix
+diff --git a/pkgs/desktops/budgie/budgie-screensaver/default.nix b/pkgs/desktops/budgie/budgie-screensaver/default.nix
+diff --git a/pkgs/desktops/budgie/magpie/default.nix b/pkgs/desktops/budgie/magpie/default.nix
+diff --git a/pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix b/pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix
+diff --git a/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix b/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
+diff --git a/pkgs/desktops/cdesktopenv/default.nix b/pkgs/desktops/cdesktopenv/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch b/pkgs/desktops/cinnamon/cinnamon-common/use-sane-install-dir.patch
+diff --git a/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix b/pkgs/desktops/cinnamon/cinnamon-control-center/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-menus/default.nix b/pkgs/desktops/cinnamon/cinnamon-menus/default.nix
+diff --git a/pkgs/desktops/cinnamon/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch b/pkgs/desktops/cinnamon/cinnamon-session/0001-Use-dbus_glib-instead-of-elogind.patch
+diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/csd-backlight-helper-fix.patch
+diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-cursor-themes/default.nix b/pkgs/desktops/cinnamon/mint-cursor-themes/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-l-icons/default.nix b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-l-theme/default.nix b/pkgs/desktops/cinnamon/mint-l-theme/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-themes/default.nix b/pkgs/desktops/cinnamon/mint-themes/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-x-icons/default.nix b/pkgs/desktops/cinnamon/mint-x-icons/default.nix
+diff --git a/pkgs/desktops/cinnamon/muffin/fix-paths.patch b/pkgs/desktops/cinnamon/muffin/fix-paths.patch
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/default.nix
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/load-extensions-from-env.patch b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/load-extensions-from-env.patch
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch b/pkgs/desktops/cinnamon/nemo-extensions/nemo-python/python-path.patch
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix b/pkgs/desktops/cinnamon/nemo-extensions/srcs.nix
+diff --git a/pkgs/desktops/cinnamon/nemo/load-extensions-from-env.patch b/pkgs/desktops/cinnamon/nemo/load-extensions-from-env.patch
+diff --git a/pkgs/desktops/cinnamon/nemo/wrapper.nix b/pkgs/desktops/cinnamon/nemo/wrapper.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-album/default.nix b/pkgs/desktops/deepin/apps/deepin-album/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-calculator/default.nix b/pkgs/desktops/deepin/apps/deepin-calculator/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/default.nix b/pkgs/desktops/deepin/apps/deepin-camera/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-camera/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-clone/default.nix b/pkgs/desktops/deepin/apps/deepin-clone/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-draw/default.nix b/pkgs/desktops/deepin/apps/deepin-draw/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-editor/default.nix b/pkgs/desktops/deepin/apps/deepin-editor/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix b/pkgs/desktops/deepin/apps/deepin-movie-reborn/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-movie-reborn/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-music/default.nix b/pkgs/desktops/deepin/apps/deepin-music/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-picker/default.nix b/pkgs/desktops/deepin/apps/deepin-picker/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/default.nix b/pkgs/desktops/deepin/apps/deepin-reader/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff b/pkgs/desktops/deepin/apps/deepin-reader/use-pkg-config.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix b/pkgs/desktops/deepin/apps/deepin-screen-recorder/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff b/pkgs/desktops/deepin/apps/deepin-screen-recorder/dont_use_libPath.diff
+diff --git a/pkgs/desktops/deepin/apps/deepin-screensaver/default.nix b/pkgs/desktops/deepin/apps/deepin-screensaver/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-shortcut-viewer/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix b/pkgs/desktops/deepin/apps/deepin-voice-note/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/apps/deepin-voice-note/use_v23_dbus_interface.diff
+diff --git a/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix b/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix
+diff --git a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
+diff --git a/pkgs/desktops/deepin/artwork/deepin-gtk-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-gtk-theme/default.nix
+diff --git a/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-icon-theme/default.nix
+diff --git a/pkgs/desktops/deepin/artwork/deepin-sound-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-sound-theme/default.nix
+diff --git a/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix b/pkgs/desktops/deepin/artwork/deepin-wallpapers/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-app-services/default.nix b/pkgs/desktops/deepin/core/dde-app-services/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-appearance/default.nix b/pkgs/desktops/deepin/core/dde-appearance/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-application-manager/default.nix b/pkgs/desktops/deepin/core/dde-application-manager/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-calendar/fix-wrapped-name-not-in-whitelist.diff b/pkgs/desktops/deepin/core/dde-calendar/fix-wrapped-name-not-in-whitelist.diff
+diff --git a/pkgs/desktops/deepin/core/dde-clipboard/default.nix b/pkgs/desktops/deepin/core/dde-clipboard/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-control-center/default.nix b/pkgs/desktops/deepin/core/dde-control-center/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-dock/default.nix b/pkgs/desktops/deepin/core/dde-dock/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-file-manager/default.nix b/pkgs/desktops/deepin/core/dde-file-manager/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff b/pkgs/desktops/deepin/core/dde-file-manager/use_v23_dbus_interface.diff
+diff --git a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-launchpad/default.nix b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-network-core/default.nix b/pkgs/desktops/deepin/core/dde-network-core/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/core/dde-polkit-agent/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session-shell/default.nix b/pkgs/desktops/deepin/core/dde-session-shell/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session-ui/default.nix b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-session/default.nix b/pkgs/desktops/deepin/core/dde-session/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-widgets/default.nix b/pkgs/desktops/deepin/core/dde-widgets/default.nix
+diff --git a/pkgs/desktops/deepin/core/deepin-kwin/0001-hardcode-fallback-background.diff b/pkgs/desktops/deepin/core/deepin-kwin/0001-hardcode-fallback-background.diff
+diff --git a/pkgs/desktops/deepin/core/deepin-kwin/default.nix b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
+diff --git a/pkgs/desktops/deepin/core/deepin-service-manager/default.nix b/pkgs/desktops/deepin/core/deepin-service-manager/default.nix
+diff --git a/pkgs/desktops/deepin/core/dpa-ext-gnomekeyring/default.nix b/pkgs/desktops/deepin/core/dpa-ext-gnomekeyring/default.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/dde-api/default.nix b/pkgs/desktops/deepin/go-package/dde-api/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0001-dont-set-PATH.diff b/pkgs/desktops/deepin/go-package/dde-daemon/0001-dont-set-PATH.diff
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0002-fix-custom-wallpapers-path.diff b/pkgs/desktops/deepin/go-package/dde-daemon/0002-fix-custom-wallpapers-path.diff
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0003-aviod-use-hardcode-path.diff b/pkgs/desktops/deepin/go-package/dde-daemon/0003-aviod-use-hardcode-path.diff
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/0004-fix-build-with-ddcutil-2.patch b/pkgs/desktops/deepin/go-package/dde-daemon/0004-fix-build-with-ddcutil-2.patch
+diff --git a/pkgs/desktops/deepin/go-package/dde-daemon/default.nix b/pkgs/desktops/deepin/go-package/dde-daemon/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/go-package/deepin-desktop-schemas/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix b/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix b/pkgs/desktops/deepin/go-package/go-dbus-factory/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-package/go-gir-generator/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/go-lib/default.nix b/pkgs/desktops/deepin/go-package/go-lib/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/startdde/0001-avoid-use-hardcode-path.patch b/pkgs/desktops/deepin/go-package/startdde/0001-avoid-use-hardcode-path.patch
+diff --git a/pkgs/desktops/deepin/go-package/startdde/default.nix b/pkgs/desktops/deepin/go-package/startdde/default.nix
+diff --git a/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix b/pkgs/desktops/deepin/library/dde-qt-dbus-factory/default.nix
+diff --git a/pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix b/pkgs/desktops/deepin/library/deepin-ocr-plugin-manager/default.nix
+diff --git a/pkgs/desktops/deepin/library/deepin-pdfium/default.nix b/pkgs/desktops/deepin/library/deepin-pdfium/default.nix
+diff --git a/pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix b/pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix
+diff --git a/pkgs/desktops/deepin/library/disomaster/default.nix b/pkgs/desktops/deepin/library/disomaster/default.nix
+diff --git a/pkgs/desktops/deepin/library/docparser/default.nix b/pkgs/desktops/deepin/library/docparser/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkcommon/default.nix b/pkgs/desktops/deepin/library/dtkcommon/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkcore/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkcore/fix-pkgconfig-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkcore/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkcore/fix-pri-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/default.nix b/pkgs/desktops/deepin/library/dtkdeclarative/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pkgconfig-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkdeclarative/fix-pri-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkgui/default.nix b/pkgs/desktops/deepin/library/dtkgui/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkgui/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkgui/fix-pkgconfig-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkgui/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkgui/fix-pri-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkwidget/default.nix b/pkgs/desktops/deepin/library/dtkwidget/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch b/pkgs/desktops/deepin/library/dtkwidget/fix-pkgconfig-path.patch
+diff --git a/pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch b/pkgs/desktops/deepin/library/dtkwidget/fix-pri-path.patch
+diff --git a/pkgs/desktops/deepin/library/dwayland/default.nix b/pkgs/desktops/deepin/library/dwayland/default.nix
+diff --git a/pkgs/desktops/deepin/library/gio-qt/default.nix b/pkgs/desktops/deepin/library/gio-qt/default.nix
+diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
+diff --git a/pkgs/desktops/deepin/library/qt5integration/default.nix b/pkgs/desktops/deepin/library/qt5integration/default.nix
+diff --git a/pkgs/desktops/deepin/library/qt5platform-plugins/default.nix b/pkgs/desktops/deepin/library/qt5platform-plugins/default.nix
+diff --git a/pkgs/desktops/deepin/library/udisks2-qt5/default.nix b/pkgs/desktops/deepin/library/udisks2-qt5/default.nix
+diff --git a/pkgs/desktops/deepin/library/util-dfm/default.nix b/pkgs/desktops/deepin/library/util-dfm/default.nix
+diff --git a/pkgs/desktops/deepin/misc/deepin-desktop-base/distribution_logo_transparent.svg b/pkgs/desktops/deepin/misc/deepin-desktop-base/distribution_logo_transparent.svg
+diff --git a/pkgs/desktops/deepin/misc/deepin-turbo/default.nix b/pkgs/desktops/deepin/misc/deepin-turbo/default.nix
+diff --git a/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix b/pkgs/desktops/deepin/tools/dde-device-formatter/default.nix
+diff --git a/pkgs/desktops/deepin/tools/deepin-gettext-tools/default.nix b/pkgs/desktops/deepin/tools/deepin-gettext-tools/default.nix
+diff --git a/pkgs/desktops/enlightenment/default.nix b/pkgs/desktops/enlightenment/default.nix
+diff --git a/pkgs/desktops/enlightenment/econnman/default.nix b/pkgs/desktops/enlightenment/econnman/default.nix
+diff --git a/pkgs/desktops/enlightenment/ecrire/default.nix b/pkgs/desktops/enlightenment/ecrire/default.nix
+diff --git a/pkgs/desktops/enlightenment/efl/efl-elua.patch b/pkgs/desktops/enlightenment/efl/efl-elua.patch
+diff --git a/pkgs/desktops/enlightenment/enlightenment/0001-wrapped-setuid-executables.patch b/pkgs/desktops/enlightenment/enlightenment/0001-wrapped-setuid-executables.patch
+diff --git a/pkgs/desktops/enlightenment/enlightenment/0003-setuid-missing-path.patch b/pkgs/desktops/enlightenment/enlightenment/0003-setuid-missing-path.patch
+diff --git a/pkgs/desktops/enlightenment/ephoto/default.nix b/pkgs/desktops/enlightenment/ephoto/default.nix
+diff --git a/pkgs/desktops/enlightenment/evisum/default.nix b/pkgs/desktops/enlightenment/evisum/default.nix
+diff --git a/pkgs/desktops/enlightenment/rage/default.nix b/pkgs/desktops/enlightenment/rage/default.nix
+diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
+diff --git a/pkgs/desktops/expidus/default.nix b/pkgs/desktops/expidus/default.nix
+diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/GConf/default.nix b/pkgs/desktops/gnome-2/platform/GConf/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/gnome-common/default.nix b/pkgs/desktops/gnome-2/platform/gnome-common/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix b/pkgs/desktops/gnome-2/platform/gnome-mime-data/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/gnome-vfs/default.nix b/pkgs/desktops/gnome-2/platform/gnome-vfs/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/gtkglext/default.nix b/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libIDL/default.nix b/pkgs/desktops/gnome-2/platform/libIDL/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libart_lgpl/default.nix b/pkgs/desktops/gnome-2/platform/libart_lgpl/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libbonobo/default.nix b/pkgs/desktops/gnome-2/platform/libbonobo/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libbonoboui/default.nix b/pkgs/desktops/gnome-2/platform/libbonoboui/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libglade/default.nix b/pkgs/desktops/gnome-2/platform/libglade/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libgnome/default.nix b/pkgs/desktops/gnome-2/platform/libgnome/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libgnome/new-glib.patch b/pkgs/desktops/gnome-2/platform/libgnome/new-glib.patch
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix b/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix b/pkgs/desktops/gnome-2/platform/libgnomeui/default.nix
+diff --git a/pkgs/desktops/gnustep/back/default.nix b/pkgs/desktops/gnustep/back/default.nix
+diff --git a/pkgs/desktops/gnustep/base/default.nix b/pkgs/desktops/gnustep/base/default.nix
+diff --git a/pkgs/desktops/gnustep/base/fixup-paths.patch b/pkgs/desktops/gnustep/base/fixup-paths.patch
+diff --git a/pkgs/desktops/gnustep/default.nix b/pkgs/desktops/gnustep/default.nix
+diff --git a/pkgs/desktops/gnustep/gorm/default.nix b/pkgs/desktops/gnustep/gorm/default.nix
+diff --git a/pkgs/desktops/gnustep/gui/default.nix b/pkgs/desktops/gnustep/gui/default.nix
+diff --git a/pkgs/desktops/gnustep/gui/fixup-all.patch b/pkgs/desktops/gnustep/gui/fixup-all.patch
+diff --git a/pkgs/desktops/gnustep/gworkspace/default.nix b/pkgs/desktops/gnustep/gworkspace/default.nix
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+diff --git a/pkgs/desktops/gnustep/make/GNUstep.conf b/pkgs/desktops/gnustep/make/GNUstep.conf
+diff --git a/pkgs/desktops/gnustep/make/builder.sh b/pkgs/desktops/gnustep/make/builder.sh
+diff --git a/pkgs/desktops/gnustep/make/default.nix b/pkgs/desktops/gnustep/make/default.nix
+diff --git a/pkgs/desktops/gnustep/make/fixup-paths.patch b/pkgs/desktops/gnustep/make/fixup-paths.patch
+diff --git a/pkgs/desktops/gnustep/make/gsmakeDerivation.nix b/pkgs/desktops/gnustep/make/gsmakeDerivation.nix
+diff --git a/pkgs/desktops/gnustep/make/setup-hook.sh b/pkgs/desktops/gnustep/make/setup-hook.sh
+diff --git a/pkgs/desktops/gnustep/make/wrapper.sh b/pkgs/desktops/gnustep/make/wrapper.sh
+diff --git a/pkgs/desktops/gnustep/projectcenter/default.nix b/pkgs/desktops/gnustep/projectcenter/default.nix
+diff --git a/pkgs/desktops/gnustep/systempreferences/default.nix b/pkgs/desktops/gnustep/systempreferences/default.nix
+diff --git a/pkgs/desktops/lomiri/data/suru-icon-theme/default.nix b/pkgs/desktops/lomiri/data/suru-icon-theme/default.nix
+diff --git a/pkgs/desktops/lomiri/development/gmenuharness/default.nix b/pkgs/desktops/lomiri/development/gmenuharness/default.nix
+diff --git a/pkgs/desktops/lomiri/development/u1db-qt/default.nix b/pkgs/desktops/lomiri/development/u1db-qt/default.nix
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix b/pkgs/desktops/lomiri/qml/lomiri-notifications/default.nix
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
+diff --git a/pkgs/desktops/lomiri/services/mediascanner2/default.nix b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
+diff --git a/pkgs/desktops/lumina/default.nix b/pkgs/desktops/lumina/default.nix
+diff --git a/pkgs/desktops/lumina/lumina-calculator/default.nix b/pkgs/desktops/lumina/lumina-calculator/default.nix
+diff --git a/pkgs/desktops/lumina/lumina-pdf/default.nix b/pkgs/desktops/lumina/lumina-pdf/default.nix
+diff --git a/pkgs/desktops/lumina/lumina/LuminaOS-NixOS.cpp.patch b/pkgs/desktops/lumina/lumina/LuminaOS-NixOS.cpp.patch
+diff --git a/pkgs/desktops/lumina/lumina/default.nix b/pkgs/desktops/lumina/lumina/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxappearance/default.nix b/pkgs/desktops/lxde/core/lxappearance/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxappearance/lxappearance-0.6.3-xdg.system.data.dirs.patch b/pkgs/desktops/lxde/core/lxappearance/lxappearance-0.6.3-xdg.system.data.dirs.patch
+diff --git a/pkgs/desktops/lxde/core/lxmenu-data/default.nix b/pkgs/desktops/lxde/core/lxmenu-data/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxrandr/default.nix b/pkgs/desktops/lxde/core/lxrandr/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxsession/default.nix b/pkgs/desktops/lxde/core/lxsession/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxsession/xmlcatalog_patch.patch b/pkgs/desktops/lxde/core/lxsession/xmlcatalog_patch.patch
+diff --git a/pkgs/desktops/lxde/core/lxtask/default.nix b/pkgs/desktops/lxde/core/lxtask/default.nix
+diff --git a/pkgs/desktops/lxde/default.nix b/pkgs/desktops/lxde/default.nix
+diff --git a/pkgs/desktops/lxqt/compton-conf/default.nix b/pkgs/desktops/lxqt/compton-conf/default.nix
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/liblxqt/default.nix b/pkgs/desktops/lxqt/liblxqt/default.nix
+diff --git a/pkgs/desktops/lxqt/liblxqt/fix-application-path.patch b/pkgs/desktops/lxqt/liblxqt/fix-application-path.patch
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+diff --git a/pkgs/desktops/lxqt/libsysstat/default.nix b/pkgs/desktops/lxqt/libsysstat/default.nix
+diff --git a/pkgs/desktops/lxqt/lximage-qt/default.nix b/pkgs/desktops/lxqt/lximage-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-about/default.nix b/pkgs/desktops/lxqt/lxqt-about/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-admin/default.nix b/pkgs/desktops/lxqt/lxqt-admin/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-archiver/default.nix b/pkgs/desktops/lxqt/lxqt-archiver/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/LXQtConfigVars.cmake b/pkgs/desktops/lxqt/lxqt-build-tools/LXQtConfigVars.cmake
+diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/default.nix b/pkgs/desktops/lxqt/lxqt-build-tools/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-build-tools/setup-hook.sh b/pkgs/desktops/lxqt/lxqt-build-tools/setup-hook.sh
+diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-menu-data/default.nix b/pkgs/desktops/lxqt/lxqt-menu-data/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-notificationd/default.nix b/pkgs/desktops/lxqt/lxqt-notificationd/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-policykit/default.nix b/pkgs/desktops/lxqt/lxqt-policykit/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix b/pkgs/desktops/lxqt/lxqt-powermanagement/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-runner/default.nix b/pkgs/desktops/lxqt/lxqt-runner/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-session/default.nix b/pkgs/desktops/lxqt/lxqt-session/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-sudo/default.nix b/pkgs/desktops/lxqt/lxqt-sudo/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-themes/default.nix b/pkgs/desktops/lxqt/lxqt-themes/default.nix
+diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+diff --git a/pkgs/desktops/lxqt/qlipper/default.nix b/pkgs/desktops/lxqt/qlipper/default.nix
+diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
+diff --git a/pkgs/desktops/lxqt/qterminal/default.nix b/pkgs/desktops/lxqt/qterminal/default.nix
+diff --git a/pkgs/desktops/lxqt/qtermwidget/default.nix b/pkgs/desktops/lxqt/qtermwidget/default.nix
+diff --git a/pkgs/desktops/lxqt/qtxdg-tools/default.nix b/pkgs/desktops/lxqt/qtxdg-tools/default.nix
+diff --git a/pkgs/desktops/lxqt/screengrab/default.nix b/pkgs/desktops/lxqt/screengrab/default.nix
+diff --git a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+diff --git a/pkgs/desktops/mate/caja-dropbox/default.nix b/pkgs/desktops/mate/caja-dropbox/default.nix
+diff --git a/pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch b/pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch
+diff --git a/pkgs/desktops/mate/caja-extensions/default.nix b/pkgs/desktops/mate/caja-extensions/default.nix
+diff --git a/pkgs/desktops/mate/caja-extensions/hardcode-gsettings.patch b/pkgs/desktops/mate/caja-extensions/hardcode-gsettings.patch
+diff --git a/pkgs/desktops/mate/caja-with-extensions/default.nix b/pkgs/desktops/mate/caja-with-extensions/default.nix
+diff --git a/pkgs/desktops/mate/caja/default.nix b/pkgs/desktops/mate/caja/default.nix
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+diff --git a/pkgs/desktops/mate/eom/default.nix b/pkgs/desktops/mate/eom/default.nix
+diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
+diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
+diff --git a/pkgs/desktops/mate/mate-backgrounds/default.nix b/pkgs/desktops/mate/mate-backgrounds/default.nix
+diff --git a/pkgs/desktops/mate/mate-calc/default.nix b/pkgs/desktops/mate/mate-calc/default.nix
+diff --git a/pkgs/desktops/mate/mate-common/default.nix b/pkgs/desktops/mate/mate-common/default.nix
+diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
+diff --git a/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix b/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix
+diff --git a/pkgs/desktops/mate/mate-icon-theme/default.nix b/pkgs/desktops/mate/mate-icon-theme/default.nix
+diff --git a/pkgs/desktops/mate/mate-indicator-applet/default.nix b/pkgs/desktops/mate/mate-indicator-applet/default.nix
+diff --git a/pkgs/desktops/mate/mate-menus/default.nix b/pkgs/desktops/mate/mate-menus/default.nix
+diff --git a/pkgs/desktops/mate/mate-netbook/default.nix b/pkgs/desktops/mate/mate-netbook/default.nix
+diff --git a/pkgs/desktops/mate/mate-notification-daemon/default.nix b/pkgs/desktops/mate/mate-notification-daemon/default.nix
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+diff --git a/pkgs/desktops/mate/mate-polkit/default.nix b/pkgs/desktops/mate/mate-polkit/default.nix
+diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
+diff --git a/pkgs/desktops/mate/mate-screensaver/default.nix b/pkgs/desktops/mate/mate-screensaver/default.nix
+diff --git a/pkgs/desktops/mate/mate-sensors-applet/default.nix b/pkgs/desktops/mate/mate-sensors-applet/default.nix
+diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/default.nix b/pkgs/desktops/mate/mate-settings-daemon/default.nix
+diff --git a/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix b/pkgs/desktops/mate/mate-settings-daemon/wrapped.nix
+diff --git a/pkgs/desktops/mate/mate-terminal/default.nix b/pkgs/desktops/mate/mate-terminal/default.nix
+diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
+diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+diff --git a/pkgs/desktops/mate/mate-utils/default.nix b/pkgs/desktops/mate/mate-utils/default.nix
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
+diff --git a/pkgs/desktops/mate/python-caja/default.nix b/pkgs/desktops/mate/python-caja/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix b/pkgs/desktops/pantheon/apps/elementary-feedback/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch b/pkgs/desktops/pantheon/apps/elementary-feedback/fix-metadata-path.patch
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix b/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-music/default.nix b/pkgs/desktops/pantheon/apps/elementary-music/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/elementary-videos/default.nix b/pkgs/desktops/pantheon/apps/elementary-videos/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/bluetooth/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/hide-install-unlisted-engines-button.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/hide-install-unlisted-engines-button.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/power/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/printers/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/printers/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sharing/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/wacom/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard/default.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/plugs-path-env.patch b/pkgs/desktops/pantheon/apps/switchboard/plugs-path-env.patch
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-gtk-theme/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix b/pkgs/desktops/pantheon/artwork/elementary-redacted-script/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-sound-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-sound-theme/default.nix
+diff --git a/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix b/pkgs/desktops/pantheon/artwork/elementary-wallpapers/default.nix
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/gala-multitaskingview.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.appcenter.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.calendar.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.files.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.mail.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.music.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.photos.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.switchboard.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.switchboard.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.tasks.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/io.elementary.videos.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem b/pkgs/desktops/pantheon/desktop/elementary-default-settings/launchers/org.gnome.Epiphany.dockitem
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override b/pkgs/desktops/pantheon/desktop/elementary-default-settings/overrides/plank-dockitems.gschema.override
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/hardcode-fallback-background.patch b/pkgs/desktops/pantheon/desktop/elementary-greeter/hardcode-fallback-background.patch
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/sysconfdir-install.patch b/pkgs/desktops/pantheon/desktop/elementary-greeter/sysconfdir-install.patch
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-print-shim/default.nix b/pkgs/desktops/pantheon/desktop/elementary-print-shim/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/pantheon-mimeapps.list b/pkgs/desktops/pantheon/desktop/elementary-session-settings/pantheon-mimeapps.list
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix b/pkgs/desktops/pantheon/desktop/elementary-shortcut-overlay/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix b/pkgs/desktops/pantheon/desktop/file-roller-contract/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/file-roller-contract/exec-path.patch b/pkgs/desktops/pantheon/desktop/file-roller-contract/exec-path.patch
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch b/pkgs/desktops/pantheon/desktop/gala/plugins-dir.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/datetime/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/keyboard/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/nightlight/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/indicators.patch b/pkgs/desktops/pantheon/desktop/wingpanel/indicators.patch
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix b/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
+diff --git a/pkgs/desktops/pantheon/granite/7/default.nix b/pkgs/desktops/pantheon/granite/7/default.nix
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+diff --git a/pkgs/desktops/pantheon/services/contractor/default.nix b/pkgs/desktops/pantheon/services/contractor/default.nix
+diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+diff --git a/pkgs/desktops/pantheon/services/elementary-notifications/default.nix b/pkgs/desktops/pantheon/services/elementary-notifications/default.nix
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
+diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
+diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+diff --git a/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch b/pkgs/desktops/pantheon/third-party/pantheon-tweaks/fix-paths.patch
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/default.nix
+diff --git a/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch b/pkgs/desktops/pantheon/third-party/wingpanel-indicator-ayatana/fix-libapplication-dir.patch
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/0001-esbuild-config.patch b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/0001-esbuild-config.patch
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix b/pkgs/desktops/plasma-5/3rdparty/addons/bismuth/default.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix b/pkgs/desktops/plasma-5/3rdparty/addons/caffeine-plus.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/krunner-ssh.nix b/pkgs/desktops/plasma-5/3rdparty/addons/krunner-ssh.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix b/pkgs/desktops/plasma-5/3rdparty/addons/krunner-symbols.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix b/pkgs/desktops/plasma-5/3rdparty/addons/polonium.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix b/pkgs/desktops/plasma-5/3rdparty/addons/virtual-desktop-bar.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/dynamic-workspaces.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/krohnkite.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/kzones.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/parachute.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix b/pkgs/desktops/plasma-5/3rdparty/kwin/scripts/tiling.nix
+diff --git a/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix b/pkgs/desktops/plasma-5/3rdparty/lightly/default.nix
+diff --git a/pkgs/desktops/plasma-5/aura-browser.nix b/pkgs/desktops/plasma-5/aura-browser.nix
+diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
+diff --git a/pkgs/desktops/plasma-5/breeze-grub.nix b/pkgs/desktops/plasma-5/breeze-grub.nix
+diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
+diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/install-paths.patch b/pkgs/desktops/plasma-5/breeze-plymouth/install-paths.patch
+diff --git a/pkgs/desktops/plasma-5/breeze-qt5.nix b/pkgs/desktops/plasma-5/breeze-qt5.nix
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
+diff --git a/pkgs/desktops/plasma-5/fetch.sh b/pkgs/desktops/plasma-5/fetch.sh
+diff --git a/pkgs/desktops/plasma-5/flatpak-kcm.nix b/pkgs/desktops/plasma-5/flatpak-kcm.nix
+diff --git a/pkgs/desktops/plasma-5/kactivitymanagerd.nix b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
+diff --git a/pkgs/desktops/plasma-5/kde-cli-tools.nix b/pkgs/desktops/plasma-5/kde-cli-tools.nix
+diff --git a/pkgs/desktops/plasma-5/kde-gtk-config/0001-gsettings-schemas-path.patch b/pkgs/desktops/plasma-5/kde-gtk-config/0001-gsettings-schemas-path.patch
+diff --git a/pkgs/desktops/plasma-5/kdecoration.nix b/pkgs/desktops/plasma-5/kdecoration.nix
+diff --git a/pkgs/desktops/plasma-5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
+diff --git a/pkgs/desktops/plasma-5/kgamma5.nix b/pkgs/desktops/plasma-5/kgamma5.nix
+diff --git a/pkgs/desktops/plasma-5/khotkeys.nix b/pkgs/desktops/plasma-5/khotkeys.nix
+diff --git a/pkgs/desktops/plasma-5/kinfocenter/0001-tool-paths.patch b/pkgs/desktops/plasma-5/kinfocenter/0001-tool-paths.patch
+diff --git a/pkgs/desktops/plasma-5/kinfocenter/default.nix b/pkgs/desktops/plasma-5/kinfocenter/default.nix
+diff --git a/pkgs/desktops/plasma-5/kmenuedit.nix b/pkgs/desktops/plasma-5/kmenuedit.nix
+diff --git a/pkgs/desktops/plasma-5/kpipewire.nix b/pkgs/desktops/plasma-5/kpipewire.nix
+diff --git a/pkgs/desktops/plasma-5/kscreen.nix b/pkgs/desktops/plasma-5/kscreen.nix
+diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
+diff --git a/pkgs/desktops/plasma-5/ksshaskpass.nix b/pkgs/desktops/plasma-5/ksshaskpass.nix
+diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
+diff --git a/pkgs/desktops/plasma-5/kwallet-pam.nix b/pkgs/desktops/plasma-5/kwallet-pam.nix
+diff --git a/pkgs/desktops/plasma-5/kwayland-integration.nix b/pkgs/desktops/plasma-5/kwayland-integration.nix
+diff --git a/pkgs/desktops/plasma-5/kwin/0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch b/pkgs/desktops/plasma-5/kwin/0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch
+diff --git a/pkgs/desktops/plasma-5/kwin/0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch b/pkgs/desktops/plasma-5/kwin/0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
+diff --git a/pkgs/desktops/plasma-5/kwin/0001-follow-symlinks.patch b/pkgs/desktops/plasma-5/kwin/0001-follow-symlinks.patch
+diff --git a/pkgs/desktops/plasma-5/kwin/0002-xwayland.patch b/pkgs/desktops/plasma-5/kwin/0002-xwayland.patch
+diff --git a/pkgs/desktops/plasma-5/kwin/0003-plugins-qpa-allow-using-nixos-wrapper.patch b/pkgs/desktops/plasma-5/kwin/0003-plugins-qpa-allow-using-nixos-wrapper.patch
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+diff --git a/pkgs/desktops/plasma-5/kwrited.nix b/pkgs/desktops/plasma-5/kwrited.nix
+diff --git a/pkgs/desktops/plasma-5/layer-shell-qt.nix b/pkgs/desktops/plasma-5/layer-shell-qt.nix
+diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
+diff --git a/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch b/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch
+diff --git a/pkgs/desktops/plasma-5/libksysguard/0001-qdiriterator-follow-symlinks.patch b/pkgs/desktops/plasma-5/libksysguard/0001-qdiriterator-follow-symlinks.patch
+diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
+diff --git a/pkgs/desktops/plasma-5/milou.nix b/pkgs/desktops/plasma-5/milou.nix
+diff --git a/pkgs/desktops/plasma-5/oxygen-sounds.nix b/pkgs/desktops/plasma-5/oxygen-sounds.nix
+diff --git a/pkgs/desktops/plasma-5/oxygen.nix b/pkgs/desktops/plasma-5/oxygen.nix
+diff --git a/pkgs/desktops/plasma-5/patches/0001-fix-add-executable-bit.patch b/pkgs/desktops/plasma-5/patches/0001-fix-add-executable-bit.patch
+diff --git a/pkgs/desktops/plasma-5/plank-player.nix b/pkgs/desktops/plasma-5/plank-player.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-bigscreen.nix b/pkgs/desktops/plasma-5/plasma-bigscreen.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-browser-integration.nix b/pkgs/desktops/plasma-5/plasma-browser-integration.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch b/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch b/pkgs/desktops/plasma-5/plasma-desktop/kcm-access.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/no-discover-shortcut.patch b/pkgs/desktops/plasma-5/plasma-desktop/no-discover-shortcut.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/tzdir.patch b/pkgs/desktops/plasma-5/plasma-desktop/tzdir.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-disks.nix b/pkgs/desktops/plasma-5/plasma-disks.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-integration/default.nix b/pkgs/desktops/plasma-5/plasma-integration/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-mobile/default.nix b/pkgs/desktops/plasma-5/plasma-mobile/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-nano/default.nix b/pkgs/desktops/plasma-5/plasma-nano/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/0002-openvpn-binary-path.patch b/pkgs/desktops/plasma-5/plasma-nm/0002-openvpn-binary-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix b/pkgs/desktops/plasma-5/plasma-remotecontrollers.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-sdk.nix b/pkgs/desktops/plasma-5/plasma-sdk.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-systemmonitor.nix b/pkgs/desktops/plasma-5/plasma-systemmonitor.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-thunderbolt.nix b/pkgs/desktops/plasma-5/plasma-thunderbolt.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-vault/0001-encfs-path.patch b/pkgs/desktops/plasma-5/plasma-vault/0001-encfs-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-vault/0002-cryfs-path.patch b/pkgs/desktops/plasma-5/plasma-vault/0002-cryfs-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-vault/0003-fusermount-path.patch b/pkgs/desktops/plasma-5/plasma-vault/0003-fusermount-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-vault/0004-gocryptfs-path.patch b/pkgs/desktops/plasma-5/plasma-vault/0004-gocryptfs-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-vault/default.nix b/pkgs/desktops/plasma-5/plasma-vault/default.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-welcome.nix b/pkgs/desktops/plasma-5/plasma-welcome.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix b/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/0001-startkde.patch b/pkgs/desktops/plasma-5/plasma-workspace/0001-startkde.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/0002-absolute-wallpaper-install-dir.patch b/pkgs/desktops/plasma-5/plasma-workspace/0002-absolute-wallpaper-install-dir.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+diff --git a/pkgs/desktops/plasma-5/polkit-kde-agent.nix b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
+diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
+diff --git a/pkgs/desktops/plasma-5/qqc2-breeze-style.nix b/pkgs/desktops/plasma-5/qqc2-breeze-style.nix
+diff --git a/pkgs/desktops/plasma-5/sddm-kcm.nix b/pkgs/desktops/plasma-5/sddm-kcm.nix
+diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
+diff --git a/pkgs/desktops/plasma-5/systemsettings.nix b/pkgs/desktops/plasma-5/systemsettings.nix
+diff --git a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
+diff --git a/pkgs/desktops/rox/rox-filer/default.nix b/pkgs/desktops/rox/rox-filer/default.nix
+diff --git a/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch b/pkgs/desktops/rox/rox-filer/rox-filer-2.11-in-source-build.patch
+diff --git a/pkgs/desktops/surf-display/default.nix b/pkgs/desktops/surf-display/default.nix
+diff --git a/pkgs/desktops/surf-display/pdf-makefile.patch b/pkgs/desktops/surf-display/pdf-makefile.patch
+diff --git a/pkgs/desktops/xfce/applications/catfish/default.nix b/pkgs/desktops/xfce/applications/catfish/default.nix
+diff --git a/pkgs/desktops/xfce/applications/gigolo/default.nix b/pkgs/desktops/xfce/applications/gigolo/default.nix
+diff --git a/pkgs/desktops/xfce/applications/orage/default.nix b/pkgs/desktops/xfce/applications/orage/default.nix
+diff --git a/pkgs/desktops/xfce/applications/parole/default.nix b/pkgs/desktops/xfce/applications/parole/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfburn/default.nix b/pkgs/desktops/xfce/applications/xfburn/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch b/pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix b/pkgs/desktops/xfce/applications/xfce4-panel-profiles/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix b/pkgs/desktops/xfce/applications/xfce4-taskmanager/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix b/pkgs/desktops/xfce/applications/xfce4-volumed-pulse/default.nix
+diff --git a/pkgs/desktops/xfce/applications/xfdashboard/default.nix b/pkgs/desktops/xfce/applications/xfdashboard/default.nix
+diff --git a/pkgs/desktops/xfce/art/xfce4-icon-theme/default.nix b/pkgs/desktops/xfce/art/xfce4-icon-theme/default.nix
+diff --git a/pkgs/desktops/xfce/art/xfwm4-themes/default.nix b/pkgs/desktops/xfce/art/xfwm4-themes/default.nix
+diff --git a/pkgs/desktops/xfce/automakeAddFlags.sh b/pkgs/desktops/xfce/automakeAddFlags.sh
+diff --git a/pkgs/desktops/xfce/core/exo/default.nix b/pkgs/desktops/xfce/core/exo/default.nix
+diff --git a/pkgs/desktops/xfce/core/thunar-volman/default.nix b/pkgs/desktops/xfce/core/thunar-volman/default.nix
+diff --git a/pkgs/desktops/xfce/core/thunar/wrapper.nix b/pkgs/desktops/xfce/core/thunar/wrapper.nix
+diff --git a/pkgs/desktops/xfce/core/tumbler/default.nix b/pkgs/desktops/xfce/core/tumbler/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-appfinder/default.nix b/pkgs/desktops/xfce/core/xfce4-appfinder/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix b/pkgs/desktops/xfce/core/xfce4-dev-tools/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch b/pkgs/desktops/xfce/core/xfce4-panel/xfce4-panel-datadir.patch
+diff --git a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-session/default.nix b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfconf/default.nix b/pkgs/desktops/xfce/core/xfconf/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfdesktop/default.nix b/pkgs/desktops/xfce/core/xfdesktop/default.nix
+diff --git a/pkgs/desktops/xfce/core/xfwm4/default.nix b/pkgs/desktops/xfce/core/xfwm4/default.nix
+diff --git a/pkgs/desktops/xfce/mkXfceDerivation.nix b/pkgs/desktops/xfce/mkXfceDerivation.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-clipman-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpufreq-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-datetime-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-dockbarx-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-eyes-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-fsguard-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-genmon-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mpc-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-netload-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-sensors-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-systemload-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-time-out-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-timer-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-verve-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-verve-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-weather-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-windowck-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-xkb-plugin/default.nix
+diff --git a/pkgs/desktops/xfce/thunar-plugins/archive/default.nix b/pkgs/desktops/xfce/thunar-plugins/archive/default.nix
+diff --git a/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix b/pkgs/desktops/xfce/thunar-plugins/dropbox/default.nix
+diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+diff --git a/pkgs/games/0ad/data.nix b/pkgs/games/0ad/data.nix
+diff --git a/pkgs/games/0ad/default.nix b/pkgs/games/0ad/default.nix
+diff --git a/pkgs/games/0ad/rootdir_env.patch b/pkgs/games/0ad/rootdir_env.patch
+diff --git a/pkgs/games/0ad/spidermonkey-cargo-toml.patch b/pkgs/games/0ad/spidermonkey-cargo-toml.patch
+diff --git a/pkgs/games/0ad/wrapper.nix b/pkgs/games/0ad/wrapper.nix
+diff --git a/pkgs/games/1oom/default.nix b/pkgs/games/1oom/default.nix
+diff --git a/pkgs/games/2048-cli/default.nix b/pkgs/games/2048-cli/default.nix
+diff --git a/pkgs/games/2048-in-terminal/default.nix b/pkgs/games/2048-in-terminal/default.nix
+diff --git a/pkgs/games/20kly/default.nix b/pkgs/games/20kly/default.nix
+diff --git a/pkgs/games/7kaa/default.nix b/pkgs/games/7kaa/default.nix
+diff --git a/pkgs/games/90secondportraits/default.nix b/pkgs/games/90secondportraits/default.nix
+diff --git a/pkgs/games/BeatSaberModManager/default.nix b/pkgs/games/BeatSaberModManager/default.nix
+diff --git a/pkgs/games/BeatSaberModManager/deps.nix b/pkgs/games/BeatSaberModManager/deps.nix
+diff --git a/pkgs/games/abbaye-des-morts/default.nix b/pkgs/games/abbaye-des-morts/default.nix
+diff --git a/pkgs/games/abuse/abuse.sh b/pkgs/games/abuse/abuse.sh
+diff --git a/pkgs/games/abuse/default.nix b/pkgs/games/abuse/default.nix
+diff --git a/pkgs/games/ace-of-penguins/default.nix b/pkgs/games/ace-of-penguins/default.nix
+diff --git a/pkgs/games/ace-of-penguins/fixup-miscompilations.patch b/pkgs/games/ace-of-penguins/fixup-miscompilations.patch
+diff --git a/pkgs/games/adom/default.nix b/pkgs/games/adom/default.nix
+diff --git a/pkgs/games/airshipper/Cargo.lock b/pkgs/games/airshipper/Cargo.lock
+diff --git a/pkgs/games/airstrike/default.nix b/pkgs/games/airstrike/default.nix
+diff --git a/pkgs/games/alienarena/default.nix b/pkgs/games/alienarena/default.nix
+diff --git a/pkgs/games/amoeba/data.nix b/pkgs/games/amoeba/data.nix
+diff --git a/pkgs/games/amoeba/default.nix b/pkgs/games/amoeba/default.nix
+diff --git a/pkgs/games/amoeba/include-string-h.patch b/pkgs/games/amoeba/include-string-h.patch
+diff --git a/pkgs/games/among-sus/default.nix b/pkgs/games/among-sus/default.nix
+diff --git a/pkgs/games/andyetitmoves/default.nix b/pkgs/games/andyetitmoves/default.nix
+diff --git a/pkgs/games/animatch/default.nix b/pkgs/games/animatch/default.nix
+diff --git a/pkgs/games/anki/patches/disable-auto-update.patch b/pkgs/games/anki/patches/disable-auto-update.patch
+diff --git a/pkgs/games/anki/patches/remove-the-gl-library-workaround.patch b/pkgs/games/anki/patches/remove-the-gl-library-workaround.patch
+diff --git a/pkgs/games/anki/patches/skip-formatting-python-code.patch b/pkgs/games/anki/patches/skip-formatting-python-code.patch
+diff --git a/pkgs/games/anki/sync-server.nix b/pkgs/games/anki/sync-server.nix
+diff --git a/pkgs/games/antsimulator/default.nix b/pkgs/games/antsimulator/default.nix
+diff --git a/pkgs/games/arena/default.nix b/pkgs/games/arena/default.nix
+diff --git a/pkgs/games/arx-libertatis/default.nix b/pkgs/games/arx-libertatis/default.nix
+diff --git a/pkgs/games/asc/default.nix b/pkgs/games/asc/default.nix
+diff --git a/pkgs/games/assaultcube/default.nix b/pkgs/games/assaultcube/default.nix
+diff --git a/pkgs/games/astromenace/default.nix b/pkgs/games/astromenace/default.nix
+diff --git a/pkgs/games/atanks/default.nix b/pkgs/games/atanks/default.nix
+diff --git a/pkgs/games/azimuth/default.nix b/pkgs/games/azimuth/default.nix
+diff --git a/pkgs/games/badlion-client/default.nix b/pkgs/games/badlion-client/default.nix
+diff --git a/pkgs/games/ballerburg/default.nix b/pkgs/games/ballerburg/default.nix
+diff --git a/pkgs/games/banner/default.nix b/pkgs/games/banner/default.nix
+diff --git a/pkgs/games/bastet/default.nix b/pkgs/games/bastet/default.nix
+diff --git a/pkgs/games/blackshades/default.nix b/pkgs/games/blackshades/default.nix
+diff --git a/pkgs/games/blightmud/default.nix b/pkgs/games/blightmud/default.nix
+diff --git a/pkgs/games/blobby/blobby.sh b/pkgs/games/blobby/blobby.sh
+diff --git a/pkgs/games/blobby/default.nix b/pkgs/games/blobby/default.nix
+diff --git a/pkgs/games/blobwars/blobwars-2.00-glibc-2.38.patch b/pkgs/games/blobwars/blobwars-2.00-glibc-2.38.patch
+diff --git a/pkgs/games/blobwars/default.nix b/pkgs/games/blobwars/default.nix
+diff --git a/pkgs/games/blockattack/default.nix b/pkgs/games/blockattack/default.nix
+diff --git a/pkgs/games/boohu/default.nix b/pkgs/games/boohu/default.nix
+diff --git a/pkgs/games/braincurses/default.nix b/pkgs/games/braincurses/default.nix
+diff --git a/pkgs/games/brogue-ce/default.nix b/pkgs/games/brogue-ce/default.nix
+diff --git a/pkgs/games/brogue/default.nix b/pkgs/games/brogue/default.nix
+diff --git a/pkgs/games/brutalmaze/default.nix b/pkgs/games/brutalmaze/default.nix
+diff --git a/pkgs/games/bsdgames/default.nix b/pkgs/games/bsdgames/default.nix
+diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
+diff --git a/pkgs/games/bzflag/default.nix b/pkgs/games/bzflag/default.nix
+diff --git a/pkgs/games/cataclysm-dda/builder.nix b/pkgs/games/cataclysm-dda/builder.nix
+diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
+diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+diff --git a/pkgs/games/cataclysm-dda/lib.nix b/pkgs/games/cataclysm-dda/lib.nix
+diff --git a/pkgs/games/cataclysm-dda/locale-path.patch b/pkgs/games/cataclysm-dda/locale-path.patch
+diff --git a/pkgs/games/cataclysm-dda/pkgs/default.nix b/pkgs/games/cataclysm-dda/pkgs/default.nix
+diff --git a/pkgs/games/cataclysm-dda/pkgs/tilesets/UndeadPeople/default.nix b/pkgs/games/cataclysm-dda/pkgs/tilesets/UndeadPeople/default.nix
+diff --git a/pkgs/games/cataclysm-dda/stable.nix b/pkgs/games/cataclysm-dda/stable.nix
+diff --git a/pkgs/games/cataclysm-dda/wrapper.nix b/pkgs/games/cataclysm-dda/wrapper.nix
+diff --git a/pkgs/games/cbonsai/default.nix b/pkgs/games/cbonsai/default.nix
+diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
+diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
+diff --git a/pkgs/games/chessdb/default.nix b/pkgs/games/chessdb/default.nix
+diff --git a/pkgs/games/chessx/default.nix b/pkgs/games/chessx/default.nix
+diff --git a/pkgs/games/chiaki/default.nix b/pkgs/games/chiaki/default.nix
+diff --git a/pkgs/games/chromium-bsu/default.nix b/pkgs/games/chromium-bsu/default.nix
+diff --git a/pkgs/games/cl-wordle/default.nix b/pkgs/games/cl-wordle/default.nix
+diff --git a/pkgs/games/classicube/default.nix b/pkgs/games/classicube/default.nix
+diff --git a/pkgs/games/classicube/fix-linking.patch b/pkgs/games/classicube/fix-linking.patch
+diff --git a/pkgs/games/classicube/font-location.patch b/pkgs/games/classicube/font-location.patch
+diff --git a/pkgs/games/cockatrice/default.nix b/pkgs/games/cockatrice/default.nix
+diff --git a/pkgs/games/colobot/data.nix b/pkgs/games/colobot/data.nix
+diff --git a/pkgs/games/colobot/default.nix b/pkgs/games/colobot/default.nix
+diff --git a/pkgs/games/commandergenius/default.nix b/pkgs/games/commandergenius/default.nix
+diff --git a/pkgs/games/construo/default.nix b/pkgs/games/construo/default.nix
+diff --git a/pkgs/games/crack-attack/crack-attack-1.1.14-gcc43.patch b/pkgs/games/crack-attack/crack-attack-1.1.14-gcc43.patch
+diff --git a/pkgs/games/crack-attack/crack-attack-1.1.14-glut.patch b/pkgs/games/crack-attack/crack-attack-1.1.14-glut.patch
+diff --git a/pkgs/games/crack-attack/default.nix b/pkgs/games/crack-attack/default.nix
+diff --git a/pkgs/games/crossfire/crossfire-arch.nix b/pkgs/games/crossfire/crossfire-arch.nix
+diff --git a/pkgs/games/crossfire/crossfire-client.nix b/pkgs/games/crossfire/crossfire-client.nix
+diff --git a/pkgs/games/crossfire/crossfire-maps.nix b/pkgs/games/crossfire/crossfire-maps.nix
+diff --git a/pkgs/games/crossfire/default.nix b/pkgs/games/crossfire/default.nix
+diff --git a/pkgs/games/crrcsim/default.nix b/pkgs/games/crrcsim/default.nix
+diff --git a/pkgs/games/crrcsim/gcc6.patch b/pkgs/games/crrcsim/gcc6.patch
+diff --git a/pkgs/games/curseofwar/default.nix b/pkgs/games/curseofwar/default.nix
+diff --git a/pkgs/games/cutechess/default.nix b/pkgs/games/cutechess/default.nix
+diff --git a/pkgs/games/cuyo/default.nix b/pkgs/games/cuyo/default.nix
+diff --git a/pkgs/games/darkplaces/default.nix b/pkgs/games/darkplaces/default.nix
+diff --git a/pkgs/games/deliantra/0001-abs.patch b/pkgs/games/deliantra/0001-abs.patch
+diff --git a/pkgs/games/deliantra/0002-datadir.patch b/pkgs/games/deliantra/0002-datadir.patch
+diff --git a/pkgs/games/deliantra/0003-swap.patch b/pkgs/games/deliantra/0003-swap.patch
+diff --git a/pkgs/games/deliantra/arch.nix b/pkgs/games/deliantra/arch.nix
+diff --git a/pkgs/games/deliantra/data.nix b/pkgs/games/deliantra/data.nix
+diff --git a/pkgs/games/deliantra/maps.nix b/pkgs/games/deliantra/maps.nix
+diff --git a/pkgs/games/deliantra/server.nix b/pkgs/games/deliantra/server.nix
+diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
+diff --git a/pkgs/games/doom-ports/chocolate-doom/default.nix b/pkgs/games/doom-ports/chocolate-doom/default.nix
+diff --git a/pkgs/games/doom-ports/crispy-doom/default.nix b/pkgs/games/doom-ports/crispy-doom/default.nix
+diff --git a/pkgs/games/doom-ports/dhewm3/default.nix b/pkgs/games/doom-ports/dhewm3/default.nix
+diff --git a/pkgs/games/doom-ports/doomrunner/default.nix b/pkgs/games/doom-ports/doomrunner/default.nix
+diff --git a/pkgs/games/doom-ports/doomseeker/default.nix b/pkgs/games/doom-ports/doomseeker/default.nix
+diff --git a/pkgs/games/doom-ports/doomseeker/fix_paths.patch b/pkgs/games/doom-ports/doomseeker/fix_paths.patch
+diff --git a/pkgs/games/doom-ports/doomseeker/qt_build_fix.patch b/pkgs/games/doom-ports/doomseeker/qt_build_fix.patch
+diff --git a/pkgs/games/doom-ports/eternity-engine/default.nix b/pkgs/games/doom-ports/eternity-engine/default.nix
+diff --git a/pkgs/games/doom-ports/eureka-editor/default.nix b/pkgs/games/doom-ports/eureka-editor/default.nix
+diff --git a/pkgs/games/doom-ports/gzdoom/default.nix b/pkgs/games/doom-ports/gzdoom/default.nix
+diff --git a/pkgs/games/doom-ports/odamex/default.nix b/pkgs/games/doom-ports/odamex/default.nix
+diff --git a/pkgs/games/doom-ports/prboom-plus/default.nix b/pkgs/games/doom-ports/prboom-plus/default.nix
+diff --git a/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix b/pkgs/games/doom-ports/rbdoom-3-bfg/default.nix
+diff --git a/pkgs/games/doom-ports/slade/default.nix b/pkgs/games/doom-ports/slade/default.nix
+diff --git a/pkgs/games/doom-ports/slade/git.nix b/pkgs/games/doom-ports/slade/git.nix
+diff --git a/pkgs/games/doom-ports/zandronum/add_gitinfo.patch b/pkgs/games/doom-ports/zandronum/add_gitinfo.patch
+diff --git a/pkgs/games/doom-ports/zandronum/default.nix b/pkgs/games/doom-ports/zandronum/default.nix
+diff --git a/pkgs/games/doom-ports/zandronum/dont_update_gitinfo.patch b/pkgs/games/doom-ports/zandronum/dont_update_gitinfo.patch
+diff --git a/pkgs/games/doom-ports/zandronum/fmod.nix b/pkgs/games/doom-ports/zandronum/fmod.nix
+diff --git a/pkgs/games/doom-ports/zandronum/sqlite.nix b/pkgs/games/doom-ports/zandronum/sqlite.nix
+diff --git a/pkgs/games/doom-ports/zandronum/zan_configure_impurity.patch b/pkgs/games/doom-ports/zandronum/zan_configure_impurity.patch
+diff --git a/pkgs/games/doom-ports/zdoom/bcc-git.nix b/pkgs/games/doom-ports/zdoom/bcc-git.nix
+diff --git a/pkgs/games/doom-ports/zdoom/bcc-warning-fix.patch b/pkgs/games/doom-ports/zdoom/bcc-warning-fix.patch
+diff --git a/pkgs/games/doom-ports/zdoom/default.nix b/pkgs/games/doom-ports/zdoom/default.nix
+diff --git a/pkgs/games/doom-ports/zdoom/zdbsp.nix b/pkgs/games/doom-ports/zdoom/zdbsp.nix
+diff --git a/pkgs/games/duckmarines/default.nix b/pkgs/games/duckmarines/default.nix
+diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+diff --git a/pkgs/games/dwarf-fortress/df_permission b/pkgs/games/dwarf-fortress/df_permission
+diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/dwarf-therapist.in b/pkgs/games/dwarf-fortress/dwarf-therapist/dwarf-therapist.in
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
+diff --git a/pkgs/games/dwarf-fortress/game.json b/pkgs/games/dwarf-fortress/game.json
+diff --git a/pkgs/games/dwarf-fortress/game.nix b/pkgs/games/dwarf-fortress/game.nix
+diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
+diff --git a/pkgs/games/dwarf-fortress/legends-browser/default.nix b/pkgs/games/dwarf-fortress/legends-browser/default.nix
+diff --git a/pkgs/games/dwarf-fortress/soundsense.nix b/pkgs/games/dwarf-fortress/soundsense.nix
+diff --git a/pkgs/games/dwarf-fortress/themes/default.nix b/pkgs/games/dwarf-fortress/themes/default.nix
+diff --git a/pkgs/games/dwarf-fortress/themes/themes.json b/pkgs/games/dwarf-fortress/themes/themes.json
+diff --git a/pkgs/games/dwarf-fortress/themes/update.sh b/pkgs/games/dwarf-fortress/themes/update.sh
+diff --git a/pkgs/games/dwarf-fortress/unfuck.nix b/pkgs/games/dwarf-fortress/unfuck.nix
+diff --git a/pkgs/games/dwarf-fortress/update.sh b/pkgs/games/dwarf-fortress/update.sh
+diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+diff --git a/pkgs/games/dwarf-fortress/wrapper/dfhack.in b/pkgs/games/dwarf-fortress/wrapper/dfhack.in
+diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
+diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress.in
+diff --git a/pkgs/games/dwarf-fortress/wrapper/soundSense.in b/pkgs/games/dwarf-fortress/wrapper/soundSense.in
+diff --git a/pkgs/games/dxx-rebirth/assets.nix b/pkgs/games/dxx-rebirth/assets.nix
+diff --git a/pkgs/games/dxx-rebirth/full.nix b/pkgs/games/dxx-rebirth/full.nix
+diff --git a/pkgs/games/easyrpg-player/default.nix b/pkgs/games/easyrpg-player/default.nix
+diff --git a/pkgs/games/eboard/default.nix b/pkgs/games/eboard/default.nix
+diff --git a/pkgs/games/eboard/eboard.patch b/pkgs/games/eboard/eboard.patch
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
+diff --git a/pkgs/games/egoboo/default.nix b/pkgs/games/egoboo/default.nix
+diff --git a/pkgs/games/eidolon/Cargo.lock b/pkgs/games/eidolon/Cargo.lock
+diff --git a/pkgs/games/eidolon/default.nix b/pkgs/games/eidolon/default.nix
+diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
+diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
+diff --git a/pkgs/games/endless-sky/fixes.patch b/pkgs/games/endless-sky/fixes.patch
+diff --git a/pkgs/games/enigma/default.nix b/pkgs/games/enigma/default.nix
+diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+diff --git a/pkgs/games/everspace/default.nix b/pkgs/games/everspace/default.nix
+diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
+diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
+diff --git a/pkgs/games/ezquake/default.nix b/pkgs/games/ezquake/default.nix
+diff --git a/pkgs/games/factorio/mods.nix b/pkgs/games/factorio/mods.nix
+diff --git a/pkgs/games/factorio/update.py b/pkgs/games/factorio/update.py
+diff --git a/pkgs/games/factorio/utils.nix b/pkgs/games/factorio/utils.nix
+diff --git a/pkgs/games/fairymax/default.nix b/pkgs/games/fairymax/default.nix
+diff --git a/pkgs/games/fallout-ce/build.nix b/pkgs/games/fallout-ce/build.nix
+diff --git a/pkgs/games/fallout-ce/fallout-ce.nix b/pkgs/games/fallout-ce/fallout-ce.nix
+diff --git a/pkgs/games/fallout-ce/fallout2-ce.nix b/pkgs/games/fallout-ce/fallout2-ce.nix
+diff --git a/pkgs/games/fish-fillets-ng/default.nix b/pkgs/games/fish-fillets-ng/default.nix
+diff --git a/pkgs/games/fish-fillets-ng/icon.xpm b/pkgs/games/fish-fillets-ng/icon.xpm
+diff --git a/pkgs/games/flare/default.nix b/pkgs/games/flare/default.nix
+diff --git a/pkgs/games/flare/desktop.patch b/pkgs/games/flare/desktop.patch
+diff --git a/pkgs/games/flare/engine.nix b/pkgs/games/flare/engine.nix
+diff --git a/pkgs/games/flare/game.nix b/pkgs/games/flare/game.nix
+diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+diff --git a/pkgs/games/fltrator/default.nix b/pkgs/games/fltrator/default.nix
+diff --git a/pkgs/games/forge-mtg/default.nix b/pkgs/games/forge-mtg/default.nix
+diff --git a/pkgs/games/forge-mtg/no-launch4j.patch b/pkgs/games/forge-mtg/no-launch4j.patch
+diff --git a/pkgs/games/freeciv/default.nix b/pkgs/games/freeciv/default.nix
+diff --git a/pkgs/games/freedink/default.nix b/pkgs/games/freedink/default.nix
+diff --git a/pkgs/games/freedroid/default.nix b/pkgs/games/freedroid/default.nix
+diff --git a/pkgs/games/freedroidrpg/default.nix b/pkgs/games/freedroidrpg/default.nix
+diff --git a/pkgs/games/freedroidrpg/drop-build-deps.patch b/pkgs/games/freedroidrpg/drop-build-deps.patch
+diff --git a/pkgs/games/freenukum/default.nix b/pkgs/games/freenukum/default.nix
+diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
+diff --git a/pkgs/games/freeorion/fix-paths.sh b/pkgs/games/freeorion/fix-paths.sh
+diff --git a/pkgs/games/freeorion/fix-paths.xslt b/pkgs/games/freeorion/fix-paths.xslt
+diff --git a/pkgs/games/freesweep/default.nix b/pkgs/games/freesweep/default.nix
+diff --git a/pkgs/games/frogatto/data.nix b/pkgs/games/frogatto/data.nix
+diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
+diff --git a/pkgs/games/frogatto/engine.nix b/pkgs/games/frogatto/engine.nix
+diff --git a/pkgs/games/frozen-bubble/default.nix b/pkgs/games/frozen-bubble/default.nix
+diff --git a/pkgs/games/frozen-bubble/fix-compilation.patch b/pkgs/games/frozen-bubble/fix-compilation.patch
+diff --git a/pkgs/games/fsg/default.nix b/pkgs/games/fsg/default.nix
+diff --git a/pkgs/games/fsg/wxgtk-3.2.patch b/pkgs/games/fsg/wxgtk-3.2.patch
+diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
+diff --git a/pkgs/games/fteqw/generic.nix b/pkgs/games/fteqw/generic.nix
+diff --git a/pkgs/games/galaxis/default.nix b/pkgs/games/galaxis/default.nix
+diff --git a/pkgs/games/gambit/default.nix b/pkgs/games/gambit/default.nix
+diff --git a/pkgs/games/gamehub/default.nix b/pkgs/games/gamehub/default.nix
+diff --git a/pkgs/games/gamepad-tool/default.nix b/pkgs/games/gamepad-tool/default.nix
+diff --git a/pkgs/games/garden-of-coloured-lights/default.nix b/pkgs/games/garden-of-coloured-lights/default.nix
+diff --git a/pkgs/games/gargoyle/darwin.sh b/pkgs/games/gargoyle/darwin.sh
+diff --git a/pkgs/games/gargoyle/default.nix b/pkgs/games/gargoyle/default.nix
+diff --git a/pkgs/games/gav/default.nix b/pkgs/games/gav/default.nix
+diff --git a/pkgs/games/gav/gcc.patch b/pkgs/games/gav/gcc.patch
+diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
+diff --git a/pkgs/games/gemrb/default.nix b/pkgs/games/gemrb/default.nix
+diff --git a/pkgs/games/gimx/conf.patch b/pkgs/games/gimx/conf.patch
+diff --git a/pkgs/games/gimx/custom/Dualshock4.xml b/pkgs/games/gimx/custom/Dualshock4.xml
+diff --git a/pkgs/games/gimx/default.nix b/pkgs/games/gimx/default.nix
+diff --git a/pkgs/games/gl-117/default.nix b/pkgs/games/gl-117/default.nix
+diff --git a/pkgs/games/gl-gsync-demo/default.nix b/pkgs/games/gl-gsync-demo/default.nix
+diff --git a/pkgs/games/globulation/default.nix b/pkgs/games/globulation/default.nix
+diff --git a/pkgs/games/globulation/header-order.patch b/pkgs/games/globulation/header-order.patch
+diff --git a/pkgs/games/globulation/public-buildproject.patch b/pkgs/games/globulation/public-buildproject.patch
+diff --git a/pkgs/games/gltron/default.nix b/pkgs/games/gltron/default.nix
+diff --git a/pkgs/games/gltron/gentoo-prototypes.patch b/pkgs/games/gltron/gentoo-prototypes.patch
+diff --git a/pkgs/games/gmad/default.nix b/pkgs/games/gmad/default.nix
+diff --git a/pkgs/games/gnome-hexgl/default.nix b/pkgs/games/gnome-hexgl/default.nix
+diff --git a/pkgs/games/gnonograms/default.nix b/pkgs/games/gnonograms/default.nix
+diff --git a/pkgs/games/gnubg/default.nix b/pkgs/games/gnubg/default.nix
+diff --git a/pkgs/games/gnuchess/default.nix b/pkgs/games/gnuchess/default.nix
+diff --git a/pkgs/games/gnugo/default.nix b/pkgs/games/gnugo/default.nix
+diff --git a/pkgs/games/gnujump/default.nix b/pkgs/games/gnujump/default.nix
+diff --git a/pkgs/games/gnujump/gnujump.xpm b/pkgs/games/gnujump/gnujump.xpm
+diff --git a/pkgs/games/gnushogi/default.nix b/pkgs/games/gnushogi/default.nix
+diff --git a/pkgs/games/gogui/default.nix b/pkgs/games/gogui/default.nix
+diff --git a/pkgs/games/gotypist/default.nix b/pkgs/games/gotypist/default.nix
+diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
+diff --git a/pkgs/games/graphwar/default.nix b/pkgs/games/graphwar/default.nix
+diff --git a/pkgs/games/gscrabble/default.nix b/pkgs/games/gscrabble/default.nix
+diff --git a/pkgs/games/gshogi/default.nix b/pkgs/games/gshogi/default.nix
+diff --git a/pkgs/games/gtetrinet/default.nix b/pkgs/games/gtetrinet/default.nix
+diff --git a/pkgs/games/gtypist/default.nix b/pkgs/games/gtypist/default.nix
+diff --git a/pkgs/games/gweled/default.nix b/pkgs/games/gweled/default.nix
+diff --git a/pkgs/games/harmonist/default.nix b/pkgs/games/harmonist/default.nix
+diff --git a/pkgs/games/hase/default.nix b/pkgs/games/hase/default.nix
+diff --git a/pkgs/games/hase/prefer-dynamic.patch b/pkgs/games/hase/prefer-dynamic.patch
+diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
+diff --git a/pkgs/games/heroic/fix-non-steam-shortcuts.patch b/pkgs/games/heroic/fix-non-steam-shortcuts.patch
+diff --git a/pkgs/games/heroic/remove-drm-support.patch b/pkgs/games/heroic/remove-drm-support.patch
+diff --git a/pkgs/games/hex-a-hop/default.nix b/pkgs/games/hex-a-hop/default.nix
+diff --git a/pkgs/games/hexgui/default.nix b/pkgs/games/hexgui/default.nix
+diff --git a/pkgs/games/hheretic/default.nix b/pkgs/games/hheretic/default.nix
+diff --git a/pkgs/games/hhexen/default.nix b/pkgs/games/hhexen/default.nix
+diff --git a/pkgs/games/hikounomizu/default.nix b/pkgs/games/hikounomizu/default.nix
+diff --git a/pkgs/games/hmcl/default.nix b/pkgs/games/hmcl/default.nix
+diff --git a/pkgs/games/icbm3d/default.nix b/pkgs/games/icbm3d/default.nix
+diff --git a/pkgs/games/infra-arcana/default.nix b/pkgs/games/infra-arcana/default.nix
+diff --git a/pkgs/games/instead/default.nix b/pkgs/games/instead/default.nix
+diff --git a/pkgs/games/iortcw/default.nix b/pkgs/games/iortcw/default.nix
+diff --git a/pkgs/games/ironwail/default.nix b/pkgs/games/ironwail/default.nix
+diff --git a/pkgs/games/itch/butler.nix b/pkgs/games/itch/butler.nix
+diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
+diff --git a/pkgs/games/itchiodl/default.nix b/pkgs/games/itchiodl/default.nix
+diff --git a/pkgs/games/ivan/default.nix b/pkgs/games/ivan/default.nix
+diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
+diff --git a/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch b/pkgs/games/ja2-stracciatella/remove-rust-buildstep.patch
+diff --git a/pkgs/games/jfsw/default.nix b/pkgs/games/jfsw/default.nix
+diff --git a/pkgs/games/julius/default.nix b/pkgs/games/julius/default.nix
+diff --git a/pkgs/games/jumpnbump/default.nix b/pkgs/games/jumpnbump/default.nix
+diff --git a/pkgs/games/jumpy/Cargo.lock b/pkgs/games/jumpy/Cargo.lock
+diff --git a/pkgs/games/jumpy/default.nix b/pkgs/games/jumpy/default.nix
+diff --git a/pkgs/games/kabeljau/default.nix b/pkgs/games/kabeljau/default.nix
+diff --git a/pkgs/games/katawa-shoujo/default.nix b/pkgs/games/katawa-shoujo/default.nix
+diff --git a/pkgs/games/keen4/default.nix b/pkgs/games/keen4/default.nix
+diff --git a/pkgs/games/keeperrl/default.nix b/pkgs/games/keeperrl/default.nix
+diff --git a/pkgs/games/klavaro/default.nix b/pkgs/games/klavaro/default.nix
+diff --git a/pkgs/games/kobodeluxe/default.nix b/pkgs/games/kobodeluxe/default.nix
+diff --git a/pkgs/games/kobodeluxe/glibc29.patch b/pkgs/games/kobodeluxe/glibc29.patch
+diff --git a/pkgs/games/koboredux/default.nix b/pkgs/games/koboredux/default.nix
+diff --git a/pkgs/games/koules/default.nix b/pkgs/games/koules/default.nix
+diff --git a/pkgs/games/ldmud/default.nix b/pkgs/games/ldmud/default.nix
+diff --git a/pkgs/games/leela-zero/default.nix b/pkgs/games/leela-zero/default.nix
+diff --git a/pkgs/games/left4gore/default.nix b/pkgs/games/left4gore/default.nix
+diff --git a/pkgs/games/lgames/barrage/default.nix b/pkgs/games/lgames/barrage/default.nix
+diff --git a/pkgs/games/lgames/lbreakout2/default.nix b/pkgs/games/lgames/lbreakout2/default.nix
+diff --git a/pkgs/games/lgames/lpairs2/default.nix b/pkgs/games/lgames/lpairs2/default.nix
+diff --git a/pkgs/games/lgames/ltris/default.nix b/pkgs/games/lgames/ltris/default.nix
+diff --git a/pkgs/games/lgogdownloader/default.nix b/pkgs/games/lgogdownloader/default.nix
+diff --git a/pkgs/games/liberal-crime-squad/default.nix b/pkgs/games/liberal-crime-squad/default.nix
+diff --git a/pkgs/games/liberation-circuit/default.nix b/pkgs/games/liberation-circuit/default.nix
+diff --git a/pkgs/games/libremines/default.nix b/pkgs/games/libremines/default.nix
+diff --git a/pkgs/games/lincity/default.nix b/pkgs/games/lincity/default.nix
+diff --git a/pkgs/games/lincity/ng.nix b/pkgs/games/lincity/ng.nix
+diff --git a/pkgs/games/linthesia/default.nix b/pkgs/games/linthesia/default.nix
+diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
+diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
+diff --git a/pkgs/games/lugaru/default.nix b/pkgs/games/lugaru/default.nix
+diff --git a/pkgs/games/macopix/default.nix b/pkgs/games/macopix/default.nix
+diff --git a/pkgs/games/maelstrom/default.nix b/pkgs/games/maelstrom/default.nix
+diff --git a/pkgs/games/maelstrom/fix-compilation.patch b/pkgs/games/maelstrom/fix-compilation.patch
+diff --git a/pkgs/games/manaplus/default.nix b/pkgs/games/manaplus/default.nix
+diff --git a/pkgs/games/mar1d/default.nix b/pkgs/games/mar1d/default.nix
+diff --git a/pkgs/games/mari0/default.nix b/pkgs/games/mari0/default.nix
+diff --git a/pkgs/games/mars/default.nix b/pkgs/games/mars/default.nix
+diff --git a/pkgs/games/mchprs/Cargo.lock b/pkgs/games/mchprs/Cargo.lock
+diff --git a/pkgs/games/mchprs/default.nix b/pkgs/games/mchprs/default.nix
+diff --git a/pkgs/games/megaglest/default.nix b/pkgs/games/megaglest/default.nix
+diff --git a/pkgs/games/methane/default.nix b/pkgs/games/methane/default.nix
+diff --git a/pkgs/games/mindustry/0001-fix-include-path-for-SDL2-on-linux.patch b/pkgs/games/mindustry/0001-fix-include-path-for-SDL2-on-linux.patch
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+diff --git a/pkgs/games/minecraft-servers/default.nix b/pkgs/games/minecraft-servers/default.nix
+diff --git a/pkgs/games/minecraft-servers/derivation.nix b/pkgs/games/minecraft-servers/derivation.nix
+diff --git a/pkgs/games/minecraft-servers/update.py b/pkgs/games/minecraft-servers/update.py
+diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+diff --git a/pkgs/games/minecraft/update.sh b/pkgs/games/minecraft/update.sh
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+diff --git a/pkgs/games/mnemosyne/default.nix b/pkgs/games/mnemosyne/default.nix
+diff --git a/pkgs/games/moon-buggy/default.nix b/pkgs/games/moon-buggy/default.nix
+diff --git a/pkgs/games/mrrescue/default.nix b/pkgs/games/mrrescue/default.nix
+diff --git a/pkgs/games/n2048/default.nix b/pkgs/games/n2048/default.nix
+diff --git a/pkgs/games/nanosaur/default.nix b/pkgs/games/nanosaur/default.nix
+diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
+diff --git a/pkgs/games/netris/default.nix b/pkgs/games/netris/default.nix
+diff --git a/pkgs/games/neverball/default.nix b/pkgs/games/neverball/default.nix
+diff --git a/pkgs/games/newtonwars/default.nix b/pkgs/games/newtonwars/default.nix
+diff --git a/pkgs/games/ninvaders/default.nix b/pkgs/games/ninvaders/default.nix
+diff --git a/pkgs/games/njam/default.nix b/pkgs/games/njam/default.nix
+diff --git a/pkgs/games/njam/logfile.patch b/pkgs/games/njam/logfile.patch
+diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
+diff --git a/pkgs/games/npush/run.nix b/pkgs/games/npush/run.nix
+diff --git a/pkgs/games/nsnake/default.nix b/pkgs/games/nsnake/default.nix
+diff --git a/pkgs/games/nudoku/default.nix b/pkgs/games/nudoku/default.nix
+diff --git a/pkgs/games/oh-my-git/default.nix b/pkgs/games/oh-my-git/default.nix
+diff --git a/pkgs/games/oilrush/default.nix b/pkgs/games/oilrush/default.nix
+diff --git a/pkgs/games/onscripter-en/default.nix b/pkgs/games/onscripter-en/default.nix
+diff --git a/pkgs/games/openarena/Makefile.local b/pkgs/games/openarena/Makefile.local
+diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+diff --git a/pkgs/games/openclonk/default.nix b/pkgs/games/openclonk/default.nix
+diff --git a/pkgs/games/opendune/default.nix b/pkgs/games/opendune/default.nix
+diff --git a/pkgs/games/opendungeons/cmakepaths.patch b/pkgs/games/opendungeons/cmakepaths.patch
+diff --git a/pkgs/games/opendungeons/default.nix b/pkgs/games/opendungeons/default.nix
+diff --git a/pkgs/games/opendungeons/fix_link_date_time.patch b/pkgs/games/opendungeons/fix_link_date_time.patch
+diff --git a/pkgs/games/openjk/default.nix b/pkgs/games/openjk/default.nix
+diff --git a/pkgs/games/openlierox/default.nix b/pkgs/games/openlierox/default.nix
+diff --git a/pkgs/games/openloco/default.nix b/pkgs/games/openloco/default.nix
+diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
+diff --git a/pkgs/games/openmw/tes3mp.patch b/pkgs/games/openmw/tes3mp.patch
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+diff --git a/pkgs/games/openra/engines/devtest/default.nix b/pkgs/games/openra/engines/devtest/default.nix
+diff --git a/pkgs/games/openra/engines/devtest/deps.nix b/pkgs/games/openra/engines/devtest/deps.nix
+diff --git a/pkgs/games/openra/engines/release/default.nix b/pkgs/games/openra/engines/release/default.nix
+diff --git a/pkgs/games/openra/engines/release/deps.nix b/pkgs/games/openra/engines/release/deps.nix
+diff --git a/pkgs/games/openra_2019/common.nix b/pkgs/games/openra_2019/common.nix
+diff --git a/pkgs/games/openra_2019/default.nix b/pkgs/games/openra_2019/default.nix
+diff --git a/pkgs/games/openra_2019/engine.nix b/pkgs/games/openra_2019/engine.nix
+diff --git a/pkgs/games/openra_2019/engines.nix b/pkgs/games/openra_2019/engines.nix
+diff --git a/pkgs/games/openra_2019/mkdirp.sh b/pkgs/games/openra_2019/mkdirp.sh
+diff --git a/pkgs/games/openra_2019/mod-launch-game.sh b/pkgs/games/openra_2019/mod-launch-game.sh
+diff --git a/pkgs/games/openra_2019/mod-update.sh b/pkgs/games/openra_2019/mod-update.sh
+diff --git a/pkgs/games/openra_2019/mod.nix b/pkgs/games/openra_2019/mod.nix
+diff --git a/pkgs/games/openra_2019/mods.nix b/pkgs/games/openra_2019/mods.nix
+diff --git a/pkgs/games/openra_2019/openra-mod.desktop b/pkgs/games/openra_2019/openra-mod.desktop
+diff --git a/pkgs/games/openra_2019/packages.nix b/pkgs/games/openra_2019/packages.nix
+diff --git a/pkgs/games/openrw/default.nix b/pkgs/games/openrw/default.nix
+diff --git a/pkgs/games/opensoldat/default.nix b/pkgs/games/opensoldat/default.nix
+diff --git a/pkgs/games/openspades/default.nix b/pkgs/games/openspades/default.nix
+diff --git a/pkgs/games/opensupaplex/default.nix b/pkgs/games/opensupaplex/default.nix
+diff --git a/pkgs/games/openttd/default.nix b/pkgs/games/openttd/default.nix
+diff --git a/pkgs/games/openttd/grfcodec.nix b/pkgs/games/openttd/grfcodec.nix
+diff --git a/pkgs/games/opentyrian/default.nix b/pkgs/games/opentyrian/default.nix
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+diff --git a/pkgs/games/orthorobot/default.nix b/pkgs/games/orthorobot/default.nix
+diff --git a/pkgs/games/osu-lazer/osu.runtimeconfig.json b/pkgs/games/osu-lazer/osu.runtimeconfig.json
+diff --git a/pkgs/games/osu-lazer/update-bin.sh b/pkgs/games/osu-lazer/update-bin.sh
+diff --git a/pkgs/games/osu-lazer/update.sh b/pkgs/games/osu-lazer/update.sh
+diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
+diff --git a/pkgs/games/pacvim/default.nix b/pkgs/games/pacvim/default.nix
+diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+diff --git a/pkgs/games/pentobi/default.nix b/pkgs/games/pentobi/default.nix
+diff --git a/pkgs/games/performous/default.nix b/pkgs/games/performous/default.nix
+diff --git a/pkgs/games/performous/performous-cmake.patch b/pkgs/games/performous/performous-cmake.patch
+diff --git a/pkgs/games/performous/performous-fftw.patch b/pkgs/games/performous/performous-fftw.patch
+diff --git a/pkgs/games/pinball/default.nix b/pkgs/games/pinball/default.nix
+diff --git a/pkgs/games/pingus/default.nix b/pkgs/games/pingus/default.nix
+diff --git a/pkgs/games/pioneer/default.nix b/pkgs/games/pioneer/default.nix
+diff --git a/pkgs/games/pioneers/default.nix b/pkgs/games/pioneers/default.nix
+diff --git a/pkgs/games/planetaryannihilation/default.nix b/pkgs/games/planetaryannihilation/default.nix
+diff --git a/pkgs/games/pokerth/default.nix b/pkgs/games/pokerth/default.nix
+diff --git a/pkgs/games/pokete/default.nix b/pkgs/games/pokete/default.nix
+diff --git a/pkgs/games/pong3d/default.nix b/pkgs/games/pong3d/default.nix
+diff --git a/pkgs/games/powermanga/default.nix b/pkgs/games/powermanga/default.nix
+diff --git a/pkgs/games/principia/default.nix b/pkgs/games/principia/default.nix
+diff --git a/pkgs/games/pro-office-calculator/default.nix b/pkgs/games/pro-office-calculator/default.nix
+diff --git a/pkgs/games/purpur/default.nix b/pkgs/games/purpur/default.nix
+diff --git a/pkgs/games/pysolfc/default.nix b/pkgs/games/pysolfc/default.nix
+diff --git a/pkgs/games/pysolfc/pysolfc-datadir.patch b/pkgs/games/pysolfc/pysolfc-datadir.patch
+diff --git a/pkgs/games/qgo/default.nix b/pkgs/games/qgo/default.nix
+diff --git a/pkgs/games/qgo/fix-paths.patch b/pkgs/games/qgo/fix-paths.patch
+diff --git a/pkgs/games/qqwing/default.nix b/pkgs/games/qqwing/default.nix
+diff --git a/pkgs/games/qtads/default.nix b/pkgs/games/qtads/default.nix
+diff --git a/pkgs/games/quake2/yquake2/default.nix b/pkgs/games/quake2/yquake2/default.nix
+diff --git a/pkgs/games/quake2/yquake2/games.nix b/pkgs/games/quake2/yquake2/games.nix
+diff --git a/pkgs/games/quake2/yquake2/wrapper.nix b/pkgs/games/quake2/yquake2/wrapper.nix
+diff --git a/pkgs/games/quake3/content/demo.nix b/pkgs/games/quake3/content/demo.nix
+diff --git a/pkgs/games/quake3/content/hires.nix b/pkgs/games/quake3/content/hires.nix
+diff --git a/pkgs/games/quake3/content/pointrelease.nix b/pkgs/games/quake3/content/pointrelease.nix
+diff --git a/pkgs/games/quake3/ioquake/Makefile.local b/pkgs/games/quake3/ioquake/Makefile.local
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+diff --git a/pkgs/games/quake3/wrapper/default.nix b/pkgs/games/quake3/wrapper/default.nix
+diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
+diff --git a/pkgs/games/quakespasm/quakespasm-darwin-makefile-improvements.patch b/pkgs/games/quakespasm/quakespasm-darwin-makefile-improvements.patch
+diff --git a/pkgs/games/quantumminigolf/default.nix b/pkgs/games/quantumminigolf/default.nix
+diff --git a/pkgs/games/qzdl/default.nix b/pkgs/games/qzdl/default.nix
+diff --git a/pkgs/games/qzdl/non-bundled-inih.patch b/pkgs/games/qzdl/non-bundled-inih.patch
+diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
+diff --git a/pkgs/games/r2modman/steam-launch-fix.patch b/pkgs/games/r2modman/steam-launch-fix.patch
+diff --git a/pkgs/games/racer/default.nix b/pkgs/games/racer/default.nix
+diff --git a/pkgs/games/racer/mkdir.patch b/pkgs/games/racer/mkdir.patch
+diff --git a/pkgs/games/randtype/default.nix b/pkgs/games/randtype/default.nix
+diff --git a/pkgs/games/raylib-games/default.nix b/pkgs/games/raylib-games/default.nix
+diff --git a/pkgs/games/redeclipse/default.nix b/pkgs/games/redeclipse/default.nix
+diff --git a/pkgs/games/rftg/default.nix b/pkgs/games/rftg/default.nix
+diff --git a/pkgs/games/rigsofrods-bin/default.nix b/pkgs/games/rigsofrods-bin/default.nix
+diff --git a/pkgs/games/riko4/default.nix b/pkgs/games/riko4/default.nix
+diff --git a/pkgs/games/rili/default.nix b/pkgs/games/rili/default.nix
+diff --git a/pkgs/games/rili/moderinze_cpp.patch b/pkgs/games/rili/moderinze_cpp.patch
+diff --git a/pkgs/games/rogue/default.nix b/pkgs/games/rogue/default.nix
+diff --git a/pkgs/games/rotp/0001-store-config-and-saves-in-XDG_CONFIG_HOME.patch b/pkgs/games/rotp/0001-store-config-and-saves-in-XDG_CONFIG_HOME.patch
+diff --git a/pkgs/games/rotp/default.nix b/pkgs/games/rotp/default.nix
+diff --git a/pkgs/games/rott/default.nix b/pkgs/games/rott/default.nix
+diff --git a/pkgs/games/rpg-cli/default.nix b/pkgs/games/rpg-cli/default.nix
+diff --git a/pkgs/games/rrootage/default.nix b/pkgs/games/rrootage/default.nix
+diff --git a/pkgs/games/runescape-launcher/default.nix b/pkgs/games/runescape-launcher/default.nix
+diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
+diff --git a/pkgs/games/scid-vs-pc/default.nix b/pkgs/games/scid-vs-pc/default.nix
+diff --git a/pkgs/games/scid/default.nix b/pkgs/games/scid/default.nix
+diff --git a/pkgs/games/scorched3d/default.nix b/pkgs/games/scorched3d/default.nix
+diff --git a/pkgs/games/scorched3d/file-existence.patch b/pkgs/games/scorched3d/file-existence.patch
+diff --git a/pkgs/games/scrolls/default.nix b/pkgs/games/scrolls/default.nix
+diff --git a/pkgs/games/scummvm/games.nix b/pkgs/games/scummvm/games.nix
+diff --git a/pkgs/games/sdlpop/default.nix b/pkgs/games/sdlpop/default.nix
+diff --git a/pkgs/games/sdlpop/prince.sh b/pkgs/games/sdlpop/prince.sh
+diff --git a/pkgs/games/sfrotz/default.nix b/pkgs/games/sfrotz/default.nix
+diff --git a/pkgs/games/shattered-pixel-dungeon/disable-beryx.patch b/pkgs/games/shattered-pixel-dungeon/disable-beryx.patch
+diff --git a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+diff --git a/pkgs/games/shattered-pixel-dungeon/generic.nix b/pkgs/games/shattered-pixel-dungeon/generic.nix
+diff --git a/pkgs/games/shattered-pixel-dungeon/rkpd2.nix b/pkgs/games/shattered-pixel-dungeon/rkpd2.nix
+diff --git a/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/shorter-pixel-dungeon.nix
+diff --git a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
+diff --git a/pkgs/games/shticker-book-unwritten/unwrapped.nix b/pkgs/games/shticker-book-unwritten/unwrapped.nix
+diff --git a/pkgs/games/sienna/default.nix b/pkgs/games/sienna/default.nix
+diff --git a/pkgs/games/sil-q/default.nix b/pkgs/games/sil-q/default.nix
+diff --git a/pkgs/games/sil/default.nix b/pkgs/games/sil/default.nix
+diff --git a/pkgs/games/simutrans/default.nix b/pkgs/games/simutrans/default.nix
+diff --git a/pkgs/games/sm64ex/coop.nix b/pkgs/games/sm64ex/coop.nix
+diff --git a/pkgs/games/sm64ex/default.nix b/pkgs/games/sm64ex/default.nix
+diff --git a/pkgs/games/sm64ex/generic.nix b/pkgs/games/sm64ex/generic.nix
+diff --git a/pkgs/games/sm64ex/sm64ex.nix b/pkgs/games/sm64ex/sm64ex.nix
+diff --git a/pkgs/games/snake4/default.nix b/pkgs/games/snake4/default.nix
+diff --git a/pkgs/games/snipes/default.nix b/pkgs/games/snipes/default.nix
+diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
+diff --git a/pkgs/games/soi/default.nix b/pkgs/games/soi/default.nix
+diff --git a/pkgs/games/solarus/default.nix b/pkgs/games/solarus/default.nix
+diff --git a/pkgs/games/solicurses/default.nix b/pkgs/games/solicurses/default.nix
+diff --git a/pkgs/games/space-cadet-pinball/default.nix b/pkgs/games/space-cadet-pinball/default.nix
+diff --git a/pkgs/games/space-orbit/default.nix b/pkgs/games/space-orbit/default.nix
+diff --git a/pkgs/games/space-station-14-launcher/default.nix b/pkgs/games/space-station-14-launcher/default.nix
+diff --git a/pkgs/games/space-station-14-launcher/update.sh b/pkgs/games/space-station-14-launcher/update.sh
+diff --git a/pkgs/games/speed-dreams/default.nix b/pkgs/games/speed-dreams/default.nix
+diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+diff --git a/pkgs/games/spring/fix-certs.patch b/pkgs/games/spring/fix-certs.patch
+diff --git a/pkgs/games/spring/revert_58b423e.patch b/pkgs/games/spring/revert_58b423e.patch
+diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
+diff --git a/pkgs/games/srb2/cmake.patch b/pkgs/games/srb2/cmake.patch
+diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
+diff --git a/pkgs/games/srb2/thirdparty.patch b/pkgs/games/srb2/thirdparty.patch
+diff --git a/pkgs/games/srb2kart/default.nix b/pkgs/games/srb2kart/default.nix
+diff --git a/pkgs/games/srb2kart/wadlocation.patch b/pkgs/games/srb2kart/wadlocation.patch
+diff --git a/pkgs/games/stardust/default.nix b/pkgs/games/stardust/default.nix
+diff --git a/pkgs/games/steam-tui/default.nix b/pkgs/games/steam-tui/default.nix
+diff --git a/pkgs/games/steam/build-wrapped.sh b/pkgs/games/steam/build-wrapped.sh
+diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
+diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
+diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+diff --git a/pkgs/games/steam/steamcmd.nix b/pkgs/games/steam/steamcmd.nix
+diff --git a/pkgs/games/steam/steamcmd.sh b/pkgs/games/steam/steamcmd.sh
+diff --git a/pkgs/games/stepmania/default.nix b/pkgs/games/stepmania/default.nix
+diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
+diff --git a/pkgs/games/stone-kingdoms/default.nix b/pkgs/games/stone-kingdoms/default.nix
+diff --git a/pkgs/games/supertux/default.nix b/pkgs/games/supertux/default.nix
+diff --git a/pkgs/games/system-syzygy/Cargo.lock b/pkgs/games/system-syzygy/Cargo.lock
+diff --git a/pkgs/games/system-syzygy/default.nix b/pkgs/games/system-syzygy/default.nix
+diff --git a/pkgs/games/t4kcommon/default.nix b/pkgs/games/t4kcommon/default.nix
+diff --git a/pkgs/games/taisei/0001-lto-fix.patch b/pkgs/games/taisei/0001-lto-fix.patch
+diff --git a/pkgs/games/taisei/default.nix b/pkgs/games/taisei/default.nix
+diff --git a/pkgs/games/tcl2048/default.nix b/pkgs/games/tcl2048/default.nix
+diff --git a/pkgs/games/tecnoballz/default.nix b/pkgs/games/tecnoballz/default.nix
+diff --git a/pkgs/games/teetertorture/default.nix b/pkgs/games/teetertorture/default.nix
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+diff --git a/pkgs/games/teeworlds/rename-VERSION-to-VERSION.txt.patch b/pkgs/games/teeworlds/rename-VERSION-to-VERSION.txt.patch
+diff --git a/pkgs/games/tennix/default.nix b/pkgs/games/tennix/default.nix
+diff --git a/pkgs/games/terraria-server/default.nix b/pkgs/games/terraria-server/default.nix
+diff --git a/pkgs/games/tes3cmd/default.nix b/pkgs/games/tes3cmd/default.nix
+diff --git a/pkgs/games/tetrio-desktop/tetrio-plus.nix b/pkgs/games/tetrio-desktop/tetrio-plus.nix
+diff --git a/pkgs/games/the-butterfly-effect/default.nix b/pkgs/games/the-butterfly-effect/default.nix
+diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
+diff --git a/pkgs/games/tibia/default.nix b/pkgs/games/tibia/default.nix
+diff --git a/pkgs/games/tinyfugue/default.nix b/pkgs/games/tinyfugue/default.nix
+diff --git a/pkgs/games/titanion/default.nix b/pkgs/games/titanion/default.nix
+diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
+diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
+diff --git a/pkgs/games/toppler/default.nix b/pkgs/games/toppler/default.nix
+diff --git a/pkgs/games/torcs/default.nix b/pkgs/games/torcs/default.nix
+diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
+diff --git a/pkgs/games/tr-patcher/default.nix b/pkgs/games/tr-patcher/default.nix
+diff --git a/pkgs/games/trackballs/default.nix b/pkgs/games/trackballs/default.nix
+diff --git a/pkgs/games/trigger/default.nix b/pkgs/games/trigger/default.nix
+diff --git a/pkgs/games/tumiki-fighters/default.nix b/pkgs/games/tumiki-fighters/default.nix
+diff --git a/pkgs/games/tuxpaint/tuxpaint-completion.diff b/pkgs/games/tuxpaint/tuxpaint-completion.diff
+diff --git a/pkgs/games/tuxtype/default.nix b/pkgs/games/tuxtype/default.nix
+diff --git a/pkgs/games/typespeed/default.nix b/pkgs/games/typespeed/default.nix
+diff --git a/pkgs/games/typespeed/typespeed-config-in-home.patch b/pkgs/games/typespeed/typespeed-config-in-home.patch
+diff --git a/pkgs/games/ue4demos/default.nix b/pkgs/games/ue4demos/default.nix
+diff --git a/pkgs/games/ufoai/default.nix b/pkgs/games/ufoai/default.nix
+diff --git a/pkgs/games/uhexen2/default.nix b/pkgs/games/uhexen2/default.nix
+diff --git a/pkgs/games/ultimatestunts/default.nix b/pkgs/games/ultimatestunts/default.nix
+diff --git a/pkgs/games/umoria/default.nix b/pkgs/games/umoria/default.nix
+diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
+diff --git a/pkgs/games/uqm/3dovideo.nix b/pkgs/games/uqm/3dovideo.nix
+diff --git a/pkgs/games/uqm/default.nix b/pkgs/games/uqm/default.nix
+diff --git a/pkgs/games/urbanterror/Makefile.local b/pkgs/games/urbanterror/Makefile.local
+diff --git a/pkgs/games/urbanterror/default.nix b/pkgs/games/urbanterror/default.nix
+diff --git a/pkgs/games/ut2004/default.nix b/pkgs/games/ut2004/default.nix
+diff --git a/pkgs/games/ut2004/demo.nix b/pkgs/games/ut2004/demo.nix
+diff --git a/pkgs/games/ut2004/wrapper.nix b/pkgs/games/ut2004/wrapper.nix
+diff --git a/pkgs/games/vdrift/0001-Ignore-missing-data-for-installation.patch b/pkgs/games/vdrift/0001-Ignore-missing-data-for-installation.patch
+diff --git a/pkgs/games/vdrift/default.nix b/pkgs/games/vdrift/default.nix
+diff --git a/pkgs/games/vectoroids/default.nix b/pkgs/games/vectoroids/default.nix
+diff --git a/pkgs/games/vessel/default.nix b/pkgs/games/vessel/default.nix
+diff --git a/pkgs/games/vessel/isatty.c b/pkgs/games/vessel/isatty.c
+diff --git a/pkgs/games/vimgolf/Gemfile b/pkgs/games/vimgolf/Gemfile
+diff --git a/pkgs/games/vimgolf/Gemfile.lock b/pkgs/games/vimgolf/Gemfile.lock
+diff --git a/pkgs/games/vimgolf/default.nix b/pkgs/games/vimgolf/default.nix
+diff --git a/pkgs/games/vimgolf/gemset.nix b/pkgs/games/vimgolf/gemset.nix
+diff --git a/pkgs/games/vitetris/default.nix b/pkgs/games/vitetris/default.nix
+diff --git a/pkgs/games/vms-empire/default.nix b/pkgs/games/vms-empire/default.nix
+diff --git a/pkgs/games/voxelands/default.nix b/pkgs/games/voxelands/default.nix
+diff --git a/pkgs/games/wargus/default.nix b/pkgs/games/wargus/default.nix
+diff --git a/pkgs/games/wargus/stratagus.nix b/pkgs/games/wargus/stratagus.nix
+diff --git a/pkgs/games/warmux/default.nix b/pkgs/games/warmux/default.nix
+diff --git a/pkgs/games/warsow/default.nix b/pkgs/games/warsow/default.nix
+diff --git a/pkgs/games/warsow/engine.nix b/pkgs/games/warsow/engine.nix
+diff --git a/pkgs/games/warsow/libpath.patch b/pkgs/games/warsow/libpath.patch
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+diff --git a/pkgs/games/widelands/default.nix b/pkgs/games/widelands/default.nix
+diff --git a/pkgs/games/wipeout-rewrite/default.nix b/pkgs/games/wipeout-rewrite/default.nix
+diff --git a/pkgs/games/wireworld/default.nix b/pkgs/games/wireworld/default.nix
+diff --git a/pkgs/games/wolfstoneextract/default.nix b/pkgs/games/wolfstoneextract/default.nix
+diff --git a/pkgs/games/worldofgoo/default.nix b/pkgs/games/worldofgoo/default.nix
+diff --git a/pkgs/games/wyvern/cargo-lock.patch b/pkgs/games/wyvern/cargo-lock.patch
+diff --git a/pkgs/games/wyvern/default.nix b/pkgs/games/wyvern/default.nix
+diff --git a/pkgs/games/xbill/default.nix b/pkgs/games/xbill/default.nix
+diff --git a/pkgs/games/xboard/default.nix b/pkgs/games/xboard/default.nix
+diff --git a/pkgs/games/xbomb/default.nix b/pkgs/games/xbomb/default.nix
+diff --git a/pkgs/games/xconq/default.nix b/pkgs/games/xconq/default.nix
+diff --git a/pkgs/games/xcowsay/default.nix b/pkgs/games/xcowsay/default.nix
+diff --git a/pkgs/games/xjump/darwin.patch b/pkgs/games/xjump/darwin.patch
+diff --git a/pkgs/games/xjump/default.nix b/pkgs/games/xjump/default.nix
+diff --git a/pkgs/games/xmage/default.nix b/pkgs/games/xmage/default.nix
+diff --git a/pkgs/games/xmoto/default.nix b/pkgs/games/xmoto/default.nix
+diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
+diff --git a/pkgs/games/xpilot/bloodspilot-client.nix b/pkgs/games/xpilot/bloodspilot-client.nix
+diff --git a/pkgs/games/xpilot/bloodspilot-server.nix b/pkgs/games/xpilot/bloodspilot-server.nix
+diff --git a/pkgs/games/xpilot/default.nix b/pkgs/games/xpilot/default.nix
+diff --git a/pkgs/games/xpilot/server-gcc5.patch b/pkgs/games/xpilot/server-gcc5.patch
+diff --git a/pkgs/games/xskat/default.nix b/pkgs/games/xskat/default.nix
+diff --git a/pkgs/games/xsnow/default.nix b/pkgs/games/xsnow/default.nix
+diff --git a/pkgs/games/xsok/default.nix b/pkgs/games/xsok/default.nix
+diff --git a/pkgs/games/xsokoban/default.nix b/pkgs/games/xsokoban/default.nix
+diff --git a/pkgs/games/xtris/default.nix b/pkgs/games/xtris/default.nix
+diff --git a/pkgs/games/zaz/default.nix b/pkgs/games/zaz/default.nix
+diff --git a/pkgs/games/zod/0002-add-scaling-factor-to-source.patch b/pkgs/games/zod/0002-add-scaling-factor-to-source.patch
+diff --git a/pkgs/games/zod/default.nix b/pkgs/games/zod/default.nix
+diff --git a/pkgs/games/zoom/default.nix b/pkgs/games/zoom/default.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d4f1615fc665bf507df496468c2f9d14d1abfab5.patch

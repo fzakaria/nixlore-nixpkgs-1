@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: booting with bcachefs compression on is broken
-Date: Thu, 09 May 2024 19:43:49 +0000
-Message-ID: <309388.c2103305455@nixpkgs.nixlore.dev>
-In-Reply-To: <309388@nixpkgs.nixlore.dev>
-References: <309388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix haskellPackages.dependent-monoidal-map and related libs
+Date: Thu, 09 May 2024 20:28:06 +0000
+Message-ID: <309181.c2103369407@nixpkgs.nixlore.dev>
+In-Reply-To: <309181@nixpkgs.nixlore.dev>
+References: <309181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309388#issuecomment-2103305455
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309181#issuecomment-2103369407
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JohnRTitor: What kernel version is 24.05 expected to ship with?
-
-https://github.com/koverstreet/bcachefs-tools/issues/261#issuecomment-2103297285
-
-TLDR: 6.9, I'm tracking this, and will downgrade at the end of the merge window for 24.05, if it comes to it.
+Thank you

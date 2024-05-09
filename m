@@ -1,30 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.schemdraw: 0.18 -> 0.19, update dependencies
-Date: Wed, 08 May 2024 11:50:25 +0000
-Message-ID: <307968.c2100402016@nixpkgs.nixlore.dev>
-In-Reply-To: <307968@nixpkgs.nixlore.dev>
-References: <307968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autosuspend: 6.1.1 -> 7.0.0
+Date: Thu, 09 May 2024 03:57:50 +0000
+Message-ID: <307804.merged.1715227070@nixpkgs.nixlore.dev>
+In-Reply-To: <307804@nixpkgs.nixlore.dev>
+References: <307804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307968#issuecomment-2100402016
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307804
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 307968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- python311Packages.schemdraw
-- python311Packages.schemdraw.dist
-- python311Packages.ziafont
-- python311Packages.ziafont.dist
-- python311Packages.ziamath
-- python311Packages.ziamath.dist
-- python312Packages.schemdraw
-- python312Packages.schemdraw.dist
-- python312Packages.ziafont
-- python312Packages.ziafont.dist
-- python312Packages.ziamath
-- python312Packages.ziamath.dist
+Merged into master as 1b8f21cb6152b964662fd5c79b54b3b52eb00368.

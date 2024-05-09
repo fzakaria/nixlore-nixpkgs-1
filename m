@@ -1,25 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luaPackages.lua-resty-openssl can't load openssl
-Date: Thu, 09 May 2024 15:54:39 +0000
-Message-ID: <310052.c2102942825@nixpkgs.nixlore.dev>
-In-Reply-To: <310052@nixpkgs.nixlore.dev>
-References: <310052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brickstore: init at 0-unstable-2024-05-02
+Date: Thu, 09 May 2024 15:59:25 +0000
+Message-ID: <309937.c2102950939@nixpkgs.nixlore.dev>
+In-Reply-To: <309937@nixpkgs.nixlore.dev>
+References: <309937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310052#issuecomment-2102942825
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309937#issuecomment-2102950939
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would you like to become a maintainer ? 
-openresty is going to be even more broken after the next staging-next merge because of a change I made (basically it relies on submodules but I disabled it for practical reasons). 
+When I was originally asking you to run that command, there were 5 commits, hence the `HEAD~5`. The numbering starts from 1, where 1 is the latest commit *(as `HEAD~1`)*, and as you increment the number, you go further down the commit history
 
-You dont describe how you get your lua environment. 
-Durign the build, we rely on luarocks to install dependencies, you can check with  drv.luarocksConfig.
-Maybe a path here needs to be hardcoded, anyhow adding a test like you did:
-```
-> a, err = require("resty.openssl")
-> print(a.load_library())
-```
-would be nice (or run upstream's tests if there are any)
+EDIT: You can read further about `HEAD` on https://git-scm.com/docs/gitglossary#def_HEAD

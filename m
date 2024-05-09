@@ -1,13 +1,13 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
-Date: Wed, 08 May 2024 13:41:48 +0000
-Message-ID: <301730.rc1594056338@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 16:01:20 +0000
+Message-ID: <301730.rc1595656052@nixpkgs.nixlore.dev>
 In-Reply-To: <301730.rc1593718582@nixpkgs.nixlore.dev>
 References: <301730@nixpkgs.nixlore.dev> <301730.rc1593718582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1594056338
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1595656052
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-I see. I don't understand it perfectly, but I will try to read `mkYarnPackage` and other various derivations. Thank you very much.
+FYI: https://github.com/NixOS/nixpkgs/issues/296856
+It explained why `packageJSON` would cause an IFD.
+And it seems that we should not have used mkYarnPackage in the first place. 🫠

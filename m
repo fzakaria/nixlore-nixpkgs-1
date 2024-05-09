@@ -1,17 +1,37 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BlackBox Terminal doesn't seems to support Sixel
-Date: Thu, 09 May 2024 16:02:12 +0000
-Message-ID: <310193.c2102955590@nixpkgs.nixlore.dev>
-In-Reply-To: <310193@nixpkgs.nixlore.dev>
-References: <310193@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Automate `package adoption` label
+Date: Thu, 09 May 2024 16:03:12 +0000
+Message-ID: <310364.c2102957768@nixpkgs.nixlore.dev>
+In-Reply-To: <310364@nixpkgs.nixlore.dev>
+References: <310364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310193#issuecomment-2102955590
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310364#issuecomment-2102957768
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys, I see you have reopened the issue. I understand that **by default it is disabled**, that's exactly what I wanted to mention yesterday, when I opened the issue. _Sorry if I opened the issue and mislabeled it_, that was my mistake for sure! I want to know if you/I can enable sixel from the configuration or at least understand why it is disabled?
+Some recent pr with package adoption:
 
-I also understand that it is not yet supported, as mentioned. However in the Blackbox repository tracking you see that some users enabled it, and it was working.
+- #310188
+- #310187
+- #310147
+- #309998
+- #309739
+- #309735
+- #309718
+- #309586
+- #309258
+- #308362
+- #308360
+- #308054
+- #307896
+- #307560 
+- #307518
+- #307507
+- #307494
+- #307254
+- #307224
+- #307015
+- #307009

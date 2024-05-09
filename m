@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] liboqs: 0.8.0 -> 0.10.0, migrate to by name
-Date: Thu, 09 May 2024 14:23:51 +0000
-Message-ID: <310224.rc1595523615@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 14:26:05 +0000
+Message-ID: <310224.rc1595526614@nixpkgs.nixlore.dev>
 In-Reply-To: <310224.rc1595464282@nixpkgs.nixlore.dev>
 References: <310224@nixpkgs.nixlore.dev> <310224.rc1595464282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310224#discussion_r1595523615
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310224#discussion_r1595526614
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ cmake ];
 > +  nativeBuildInputs = [ cmake ninja ];
 
-The use of ninja is only beneficial for incremental builds. As long as gnumake works I'd prefer that, to reduce build closure size.
+I removed it then

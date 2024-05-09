@@ -1,15 +1,25 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] halo: init at 2.15.1
-Date: Thu, 09 May 2024 05:37:58 +0000
-Message-ID: <310156.c2101974786@nixpkgs.nixlore.dev>
-In-Reply-To: <310156@nixpkgs.nixlore.dev>
-References: <310156@nixpkgs.nixlore.dev>
+Date: Thu, 09 May 2024 05:38:02 +0000
+Message-ID: <310156.rc1594987899@nixpkgs.nixlore.dev>
+In-Reply-To: <310156.rc1594986225@nixpkgs.nixlore.dev>
+References: <310156@nixpkgs.nixlore.dev> <310156.rc1594986225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#issuecomment-2101974786
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310156#discussion_r1594987899
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not required to build it from source but it's preferred.
+> diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
+> @@ -0,0 +1,57 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, makeWrapper
+> +, temurin-jre-bin
+> +, rsync
+> +, ...
+
+Thank you 🙏, I will change it immediately.
